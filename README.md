@@ -25,7 +25,7 @@ Doel per schooltype: vmbo tot niveau 8 (2F), havo tot niveau 11 (3F), vwo tot ni
 - **Automatisch:** deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)
 - **Wetenschappelijke onderbouwing:** [VERANTWOORDING.md](VERANTWOORDING.md)
 
-Live (zodra GitHub Pages aanstaat): `https://groefsema1984.github.io/taalopniveua/`.
+Live (zodra GitHub Pages aanstaat): `https://groefsema1984.github.io/taalopniveau/`.
 Zonder server-URL draait de app in testmodus (alles blijft op het apparaat). De server-URL zet je bij het bouwen:
 `ENDPOINT=https://script.google.com/macros/s/.../exec python3 src/build.py`.
 
