@@ -41,8 +41,13 @@ Taal op Niveau heeft een **eigen** Google Sheet en Apps Script, los van Rekenen 
 1. Maak een nieuwe Google Sheet, bijv. "Taal op Niveau – resultaten". Kies Extensies › Apps Script.
 2. Plak de inhoud van `server/Code.gs` in het script en sla op.
 3. Projectinstellingen › Scripteigenschappen: voeg `DOCENT_CODE` toe met een eigen code.
+   Voeg ook `MASTER_CODE` toe met je persoonlijke master-ontwikkelaarscode (dezelfde als in je andere apps).
 4. Kies de functie `setup` en klik op Uitvoeren (geef toestemming). De tabbladen worden aangemaakt.
 5. Implementeren › Nieuwe implementatie › Web-app: uitvoeren als **jijzelf**, toegang **iedereen**. Kopieer de URL.
 6. Bouw de app met die URL: `ENDPOINT=<de URL> python3 src/build.py` en zet de nieuwe `index.html` op GitHub.
 
 Na een wijziging in Code.gs: Implementeren › Implementaties beheren › bewerken › Nieuwe versie (de URL blijft dan hetzelfde).
+
+## Master-ontwikkelaarsinlog (alleen voor de maker)
+Eén persoonlijke code opent al je apps tegelijk. Typ hem in het veld **Docentcode** (zonder server: **Ontwikkelaarscode**) van het docentscherm. De app zet de ontwikkelaarsmodus aan (alle niveaus open, elk vraagtype bekijken) en opent, als de server de code kent, ook het docentendashboard. Daarna blijft dit apparaat ontgrendeld, ook in de Dock-app en in je andere apps op groefsema1984.github.io. *Master-inlog uitzetten op dit apparaat* (menu 🛠 Ontwikkelaar) vergrendelt alles weer.
+In de app staat alleen een hash van de code (`src/master.js`, in alle apps gelijk). Nieuwe code: `node tools/masterhash.js "nieuwe code"`.
