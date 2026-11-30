@@ -16,6 +16,8 @@ jobs:
         run: node tools/controleer.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
+      - name: Beveiliging (server)
+        run: node tools/beveiligingstest.js
       - name: index.html is opnieuw gebouwd uit src/
         run: |
           python3 src/build.py /tmp/index.html
@@ -31,3 +33,4 @@ jobs:
           sleep 1
           node tools/apptest.js
           node tools/installtest.js
+          node tools/xsstest.js
