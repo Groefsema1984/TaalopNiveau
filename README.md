@@ -16,7 +16,7 @@ offline wachtrij, itemanalyse) en dezelfde huisstijl. Twaalf niveaus, vier domei
 
 Doel per schooltype: vmbo tot niveau 8 (2F), havo tot niveau 11 (3F), vwo tot niveau 12 (4F).
 
-- **App:** `index.html` (één bestand, gebouwd uit `src/` met `python3 src/build.py`)
+- **App:** `index.html` met de app-code in `app.<bouwcode>.js`, allebei gebouwd uit `src/` met `python3 src/build.py` (commit ze samen; de bouw ruimt oude app-bestanden op)
 - **Vragenbank:** `src/inhoud/` (lezen, luisteren, schema's, fictie, woordenschat, spelling, grammatica, schrijven en spreken; 327 leerdoelen, 60 leesteksten)
 - **Server:** `server/Code.gs` (eigen Google Apps Script + eigen Google Sheet; zie [HANDLEIDING-DOCENT.md](HANDLEIDING-DOCENT.md))
 - **Controle van alle opgaven:** `node tools/controleer.js`
