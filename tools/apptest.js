@@ -83,6 +83,13 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>!!document.querySelector('.dicteeknop')&&!document.querySelector('#qbody .leestekst')&&window._gesproken.length===1&&window._gesproken[0].length>100),'luisteren: fragment wordt voorgelezen, tekst niet in beeld');
   await p.evaluate(()=>{ startOefen({modus:'ld',ld:'L5.schema',niv:5}) }); await p.waitForTimeout(400);
   ok(await p.evaluate(()=>!!document.querySelector('#qbody .leestekst table, #qbody .leestekst .staaf')),'schema: tabel of grafiek staat in beeld');
+  // instaptoets: 20 vragen uit alle vier domeinen, elke vraag wordt getoond; alles goed = omhoog, alles fout = laagste niveau
+  const instap=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit=[];
+    for(const goed of [true,false]){ S.klas='groep 7'; const doms=new Set(); startInstap(); let n=0;
+      while(n<INSTAP_N){ doms.add(Q.it.dom); if(!(itemHtml(Q.it)||'').length) return 'lege vraag '+Q.it.ld; instapAntwoord({goed,zeker:true}); n++ }
+      uit.push([n,doms.size,S.plaatsing.niv,STARTNIVEAU_KLAS['groep 7']]) }
+    S=kopie; bewaar(false); go('home'); return uit });
+  ok(Array.isArray(instap)&&instap[0][0]===20&&instap[0][1]===4&&instap[0][2]>instap[0][3]&&instap[1][2]===1,'instaptoets taal: '+JSON.stringify(instap)+' alles goed '+(instap[0]&&instap[0][2])+' (start '+(instap[0]&&instap[0][3])+'), alles fout '+(instap[1]&&instap[1][2]));
   ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' / '):''));
   await b.close();
   console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle apptests geslaagd'); process.exit(fouten?1:0);
