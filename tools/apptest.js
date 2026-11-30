@@ -4,8 +4,8 @@ const {chromium}=require('playwright');
 const path=require('path');
 const {maakServer}=require('./gs-mock.js');
 const {props,bladen,ctx,post}=maakServer(path.join(__dirname,'..','server','Code.gs'));
-props.DOCENT_CODE='geheim'; ctx.setup();
-const acc=post({actie:'nieuw2',naam:'Anna Proef',klas:'klas 1 vwo'});
+props.DOCENT_CODE='geheim'; props.INSCHRIJFCODE='WELKOM-2026'; ctx.setup();
+const acc=post({actie:'nieuw2',inschrijfcode:'WELKOM-2026',naam:'Anna Proef',klas:'klas 1 vwo'});
 const URL='http://127.0.0.1:8765/index.html';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
 (async()=>{
