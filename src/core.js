@@ -2,7 +2,8 @@
 // ===== Taal op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 // Zusje van Rekenen op Niveau: dezelfde opbouw (12 niveaus, 4 domeinen, instaptoets, adaptief oefenen, taaltoets),
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
-const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&window.TON_ENDPOINT)||"";   // URL van de Google Apps Script web-app van Taal op Niveau (leeg = testmodus, alleen op dit apparaat)
+const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
+const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
 const BOUW = '/*BOUW*/';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.

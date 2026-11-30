@@ -9,7 +9,7 @@ const acc=post({actie:'nieuw2',naam:'Anna Proef',klas:'klas 1 vwo'});
 const URL='http://127.0.0.1:8765/index.html';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
 (async()=>{
-  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1180,height:820}}); const p=await c.newPage();
+  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1180,height:820}}); await c.addInitScript(()=>{ window.TON_ENDPOINT='' }); const p=await c.newPage();
   const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   let posts=0, kapot=false;
   await c.route(/script\.google\.com/,async r=>{ posts++; if(kapot) return r.fulfill({status:200,contentType:'text/html',body:'<html><body>Autorisatie is vereist om deze actie uit te voeren.</body></html>'}); const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
