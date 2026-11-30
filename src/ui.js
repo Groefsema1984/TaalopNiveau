@@ -101,6 +101,7 @@ welkom(){
     `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}</div>
    <p class="mid" style="margin-top:20px"><a href="#" onclick="demoStart();return false">Eerst rondkijken? Bekijk de demo (zonder account)</a></p>
    ${GEZIN.url?`<p class="mid" style="margin-top:20px"><a href="#" onclick="go('gezinKoppel');return false">Thuis oefenen met een ouderaccount? Koppel hier dit apparaat.</a></p>`:''}
+   <div class="kaart zusje" style="margin-top:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><span class="eyebrow" style="color:var(--knop)">Ook op niveau oefenen</span><h3 style="margin:6px 0 4px">Rekenen op Niveau</h3><p class="zacht" style="margin:0">Getallen, verhoudingen, meten en verbanden op jouw niveau. Dezelfde aanpak, van groep 3 tot vwo-eindniveau.</p></div><a class="knop zacht" href="https://rekenenopniveau.nl/" rel="noopener">Naar Rekenen op Niveau →</a></div>
    ${installLink()}</div>${VOET()}`;
 },
 code(){
