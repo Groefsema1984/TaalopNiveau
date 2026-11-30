@@ -7,6 +7,9 @@ eindniveau vmbo (2F), niveau 11 eindniveau havo (3F), niveau 12 eindniveau vwo (
 ## Domeinen
 - **Lezen:** woorden lezen (groep 3–5), letterlijk begrijpen, tussen de regels lezen, hoofdzaak en opbouw, verwijs- en signaalwoorden,
   tekstdoel, feit en mening, argumentatie. Elke leesvraag hoort bij een echte tekst (verhaal, informatieve tekst, betoog, column, recensie).
+  Daarnaast **schema's, tabellen en grafieken** (roosters, dienstregelingen, prijslijsten, enquêtes, misleidende grafieken) en
+  **luisteren**: de app leest een fragment voor (mededeling, interview, podcast, debat, toespraak) en de tekst staat niet in beeld.
+  Luisteropgaven zitten alleen in het oefenen, niet in de instaptoets of niveautoets (niet elke klas heeft koptelefoons).
 - **Woordenschat:** betekenis, het goede woord in de zin (zelf schrijven), synoniemen en tegenstellingen, woordvorming, uitdrukkingen, schooltaal.
 - **Spelling:** klanken en klankgroepen, spellingregels (verdubbelen, verlengen, tussen-n), werkwoordspelling (tegenwoordige tijd, d/t/dt,
   't kofschip, voltooid deelwoord, bijvoeglijk gebruikt deelwoord, Engelse werkwoorden), hoofdletters en leestekens, leenwoorden. Spellingwoorden
@@ -15,6 +18,9 @@ eindniveau vmbo (2F), niveau 11 eindniveau havo (3F), niveau 12 eindniveau vwo (
   schrijven. Schrijven kan niet automatisch worden nagekeken; daarom oefent de app deelvaardigheden die wel na te kijken zijn: zinnen en alinea's
   ordenen, verbindingswoorden kiezen, de fout in een tekst vinden en herschrijven, en drie antwoorden vergelijken met een kijkwijzer.
   Laat leerlingen daarnaast echte teksten schrijven en bespreek die in de klas.
+  **Spreken en gesprekken** (om de twee niveaus): beurt nemen en luisteren, spreekbeurt, presenteren, discussiëren, debatteren en formeel
+  spreken. De app oefent de kennis achter het spreken; het spreken zelf blijft iets voor in de klas.
+- Welke leerdoelen er per niveau zijn en hoe ze aansluiten bij het referentiekader, staat in [DEKKING.md](DEKKING.md).
 
 ## Voor leerlingen
 1. Open de app op de iPad (tip: Deel › Zet op beginscherm). Kies "Nieuw account", vul je naam in en kies je groep of klas. Schrijf je
