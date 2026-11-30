@@ -57,7 +57,7 @@ function voorleesTekst(){
 function stopVoorlezen(){ try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
 // dictee: één woord of zin uitspreken (rustig tempo)
-function spreek(t){ stopVoorlezen(); STEM.bezig=true; stemRoos(t).then(ok=>{ if(!ok){ STEM.bezig=false; apparaatStem(t,.8) } }) }
+function spreek(t){ stopVoorlezen(); STEM.bezig=true; stemRoos(t).then(ok=>{ if(!ok){ STEM.bezig=false; apparaatStem(t,t.length>120?.9:.8) } }) }
 function voorlezen(){
   if(bezigMetVoorlezen()){ stopVoorlezen(); return }
   const t=voorleesTekst(); if(!t) return;

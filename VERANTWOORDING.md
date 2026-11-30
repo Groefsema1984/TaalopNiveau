@@ -55,7 +55,11 @@ verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Gok om overmoed
 - De niveaus en toetsen zijn nog **niet geijkt** op een normgroep of vergeleken met de doorstroomtoets; een gehaald niveau is een indicatie.
 - De vragenbank is door één maker samengesteld (met automatische controle op vorm). Laat vóór gebruik op grote schaal een neerlandicus of
   taalcoördinator de inhoud nakijken, vooral de lees- en schrijfvragen op niveau 9–12.
-- Spreken, luisteren en gesprekken voeren (ook onderdelen van het referentiekader) zitten niet in de app.
+- Mondelinge taalvaardigheid zit er deels in. **Luisteren** wordt geoefend met voorgelezen fragmenten (alleen bij oefenen, niet in toetsen).
+  Bij **spreken en gesprekken** toetst de app de kennis en strategieën (beurtwisseling, opbouw van een presentatie, reageren op argumenten,
+  register), niet het spreken zelf. Echte presentaties en gesprekken blijven een taak voor de les.
+- Schematische teksten (tabellen, roosters, grafieken, formulieren) uit het referentiekader zijn een eigen onderdeel van Lezen.
+- Welke leerdoelen bij welk onderdeel van het referentiekader horen, staat in DEKKING.md (gemaakt met `node tools/dekking.js`).
 
 ## Gegevens
 Zoals in Rekenen op Niveau: alleen naam, groep/klas en oefengegevens, opgeslagen in een eigen Google Sheet van de school.

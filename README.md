@@ -3,7 +3,7 @@
 Eén adaptieve leerlijn Nederlands zonder klasgrenzen, van groep 3 tot vwo-eindniveau. Een losse app, het zusje van Rekenen op Niveau: dezelfde
 opbouw, dezelfde motor (adaptief oefenen, foutenbank, herhaalplanning, instaptoets, niveautoets, docentenscherm, ouders,
 offline wachtrij, itemanalyse) en dezelfde huisstijl. Twaalf niveaus, vier domeinen:
-**Lezen** (zakelijke teksten én fictie en literatuur), **Woordenschat**, **Spelling** en **Grammatica en schrijven**.
+**Lezen en luisteren** (zakelijke teksten, schema's en grafieken, fictie en literatuur, luisterfragmenten), **Woordenschat**, **Spelling** en **Grammatica, schrijven en spreken**.
 
 | Niveau | Doelgroep | Referentie |
 |---|---|---|
@@ -17,9 +17,11 @@ offline wachtrij, itemanalyse) en dezelfde huisstijl. Twaalf niveaus, vier domei
 Doel per schooltype: vmbo tot niveau 8 (2F), havo tot niveau 11 (3F), vwo tot niveau 12 (4F).
 
 - **App:** `index.html` (één bestand, gebouwd uit `src/` met `python3 src/build.py`)
-- **Vragenbank:** `src/inhoud/` (lezen, fictie, woordenschat, spelling, grammatica en schrijven; 275 leerdoelen, 51 leesteksten)
+- **Vragenbank:** `src/inhoud/` (lezen, luisteren, schema's, fictie, woordenschat, spelling, grammatica, schrijven en spreken; 327 leerdoelen, 60 leesteksten)
 - **Server:** `server/Code.gs` (eigen Google Apps Script + eigen Google Sheet; zie [HANDLEIDING-DOCENT.md](HANDLEIDING-DOCENT.md))
 - **Controle van alle opgaven:** `node tools/controleer.js`
+- **Dekking van het referentiekader:** `node tools/dekking.js` maakt [DEKKING.md](DEKKING.md)
+- **Generale repetitie op de iPad:** [TESTLIJST.md](TESTLIJST.md)
 - **Test van de server zonder Google:** `node tools/servertest.js`
 - **Test van de app in de browser:** `python3 -m http.server 8765` (in de map van de repo) en dan `node tools/apptest.js`
 - **Automatisch:** deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)

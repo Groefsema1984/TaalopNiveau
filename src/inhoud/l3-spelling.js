@@ -229,7 +229,7 @@ SB(S_('S6.saboteur',6,'werkwoorden','Zoek de fout: werkwoorden in een tekst','Co
 P(S_('S7.engels',7,'werkwoorden','Engelse werkwoorden vervoegen','Engelse werkwoorden vervoeg je volgens de Nederlandse regels. Neem de Nederlandse stam (updaten → update) en gebruik \'t kofschip met de laatste <b>letter die je hoort</b>: updaten → updatete, geüpdatet; downloaden → downloadde, gedownload; chatten → chatte, gechat; skaten → skatete, geskatet.',{tag:'kofschip'}),[
  'Gisteren ___ (updaten) ik mijn telefoon.|updatete|updatede§Je hoort een t aan het eind van de stam: -te.|update§De zin gaat over gisteren: verleden tijd.|updaitte',
  'Ik heb het bestand ___ (downloaden).|gedownload|gedownloadt§Verleng: het gedownloade bestand. Je hoort een d.|gedownloaded§Dat is Engels.|downloadt',
- 'Wij ___ (chatten) tot laat in de avond.|chatten§Meervoud tegenwoordige tijd: hele werkwoord. Of verleden tijd: chatten (stam chat + te + n = chatten).|chatte§Wij is meervoud.|chatted§Dat is Engels.|chatden',
+ 'Wij ___ (chatten) tot laat in de avond.|chatten|chatte§Wij is meervoud.|chatted§Dat is Engels.|chatden',
  'Mijn broer heeft het hele weekend ___ (gamen).|gegamed|gegamet§Je hoort aan het eind van de stam een m (game): niet in \'t kofschip, dus d.|gegaamd|gamede',
  'De app ___ (crashen) steeds.|crasht|crashed§Dat is Engels. Nederlands: stam crash + t.|crashd|crash§Het onderwerp is enkelvoud: stam + t.',
  'Hij heeft de foto ___ (liken).|geliket|geliked§Dat is Engels. De stam eindigt op de klank k: in \'t kofschip, dus t.|gelikt|gelaikt',

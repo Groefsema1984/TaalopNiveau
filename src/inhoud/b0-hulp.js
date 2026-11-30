@@ -110,12 +110,12 @@ function VG(def,regels){
 }
 // ---------- drie antwoorden vergelijken (schrijven) ----------
 function V3(def,regels){
-  const pool=regels.map(x=>{ const [vraag,goed,bijna,fout,kijk,tekst]=x.split('|').map(y=>(y||'').trim()); return {vraag,goed,bijna,fout,kijk:kijk.split(';').map(k=>k.trim()),tekst} });
+  const pool=regels.map(x=>{ const [vraag,goed,bijnaR,foutR,kijk,tekst]=x.split('|').map(y=>(y||'').trim()); const [bijna,bfb]=splitOpt(bijnaR), [fout,ffb]=splitOpt(foutR); return {vraag,goed,bijna,fout,bfb,ffb,kijk:kijk.split(';').map(k=>k.trim()),tekst} });   // achter § mag eigen feedback staan
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     tekst:v=>v.tekst?`<p>${v.tekst}</p>`:'',
     vraag:v=>`${v.vraag} Welk antwoord is het best?`,
-    opties:v=>[[esc(v.goed),true],[esc(v.bijna),false,'Dit antwoord is bijna goed. '+v.kijk[0],'stijl'],[esc(v.fout),false,'Dit antwoord voldoet niet. '+v.kijk.join(' '),'stijl']],
+    opties:v=>[[esc(v.goed),true],[esc(v.bijna),false,'Dit antwoord is bijna goed. '+(v.bfb||v.kijk[0]),'stijl'],[esc(v.fout),false,'Dit antwoord voldoet niet. '+(v.ffb||v.kijk.join(' ')),'stijl']],
     v3:v=>({vraag:v.vraag,goed:esc(v.goed),bijna:esc(v.bijna),fout:esc(v.fout),kijkwijzer:v.kijk}),
     goedUitleg:v=>v.kijk.join(' ')
   },def,{pool}));
