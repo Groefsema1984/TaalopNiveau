@@ -28,7 +28,8 @@
  *   leerlingen tegelijk de server aankan. Ruim daarna op met "ruimTestOp".
  */
 // Versie van dit script. De app kijkt hiernaar en meldt het in het docentenscherm als dit bestand verouderd is.
-const SERVER_VERSIE = 4;   // 4 = 30-11-2026: nieuwe accounts alleen met een inschrijfcode (scripteigenschap INSCHRIJFCODE)
+const SERVER_VERSIE = 5;   // 5 = 30-11-2026: beveiligingstest (rem op codes, voorlezen alleen voor leerlingen, schone invoer)
+                           // 4 = 30-11-2026: nieuwe accounts alleen met een inschrijfcode (scripteigenschap INSCHRIJFCODE)
 const CFG = {
   DOCENT_CODE: 'VERANDER-MIJ',          // liever in Scripteigenschappen (DOCENT_CODE), zie de installatie hierboven
   // gelijk aan KLASSEN in de app: groep 3 t/m 8, daarna klas 1 t/m 4 vmbo, 1 t/m 5 havo, 1 t/m 6 vwo
@@ -174,8 +175,10 @@ function doPost(e) {
     }
   } catch (err) {
     const fout = String(err.message || err);
+    // bewuste wachttijd tegen raden: pas hier, nadat het slot is losgelaten (anders wachten alle leerlingen mee)
+    if (err.wacht) Utilities.sleep(Math.min(err.wacht, 3000));
     // onverwachte fouten (geen gewone meldingen zoals een foute code) in het Logboek, zodat je ze in de Sheet terugziet
-    if (!/herstelcode|docentcode|bestaat niet|Onbekend|Vul je|Kies|druk/.test(fout)) { try { log_(String(d.id || ''), '', '', 'serverfout', d.actie + ': ' + fout + (err.stack ? ' | ' + String(err.stack).slice(0, 300) : '')); } catch (x) {} }
+    if (!/herstelcode|docentcode|bestaat niet|Onbekend|Vul je|Kies|druk|pogingen|inschrijfcode/.test(fout)) { try { log_(String(d.id || ''), '', '', 'serverfout', d.actie + ': ' + fout + (err.stack ? ' | ' + String(err.stack).slice(0, 300) : '')); } catch (x) {} }
     return uit_({ ok: false, fout: fout });
   }
 }
@@ -193,6 +196,25 @@ function voegToe_(b, rijen) {
   if (!rijen.length) return;
   metSlot_(function () { b.getRange(b.getLastRow() + 1, 1, rijen.length, rijen[0].length).setValues(rijen); });
 }
+// Fout met een bewuste wachttijd (tegen raden). doPost wacht pas nadat het slot is losgelaten.
+function traag_(tekst, ms) { const e = new Error(tekst); e.wacht = ms || 1000; return e; }
+// Rem per soort (doc = docentcode, inschr = inschrijfcode, herst = herstellen): hooguit `max` foute pogingen
+// per 10 minuten voor de hele server. Daarna is die ingang 10 minuten dicht, ook voor de juiste code.
+function remSleutel_(soort) { return 'rem' + soort + Math.floor(Date.now() / 600000); }
+function rem_(soort, max) {
+  const n = Number(CacheService.getScriptCache().get(remSleutel_(soort)) || 0);
+  if (n >= max) throw new Error('Te veel foute pogingen. Probeer het over 10 minuten opnieuw.');
+}
+function remTel_(soort) { const c = CacheService.getScriptCache(), k = remSleutel_(soort); c.put(k, String(Number(c.get(k) || 0) + 1), 700); }
+// willekeurig getal 0 … n-1 uit een cryptografisch sterke bron (UUID v4), niet Math.random
+function rndGetal_(n) { return parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 8), 16) % n; }
+function getal_(x, std) { const n = Number(x); return isFinite(n) ? n : (std || 0); }
+// naam zoals de leerling hem intypt: geen HTML-tekens en geen formule-begin (= + - @) in de Sheet
+function schoonNaam_(x) {
+  return String(x || '').replace(/[<>"`&\\\u0000-\u001f]/g, '').trim().replace(/\s+/g, ' ').replace(/^[=+\-@'\s]+/, '').slice(0, 60);
+}
+// sjabloonsleutel (leerdoel|vorm) uit de app: geen HTML- of scripttekens, geen formule-begin
+function goedSj_(sj) { return !!sj && !/[<>"'`&\\]/.test(sj) && !/^[=+\-@]/.test(sj); }
 function uit_(o) { o.sv = SERVER_VERSIE; return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 // =====================================================================
@@ -208,16 +230,17 @@ function inschrijfCode_(c) {
   return lijst.indexOf(c.toUpperCase()) >= 0 ? c.toUpperCase() : '';
 }
 function nieuw_(d, intern) {   // intern: editorfuncties (belastingtest, testleerling) hebben geen code nodig
+  if (!intern) rem_('inschr', 20);
   const ic = intern ? 'editor' : inschrijfCode_(d.inschrijfcode);
-  if (!ic) { Utilities.sleep(1200); throw new Error('Een nieuw account maken kan alleen met een inschrijfcode. Vraag die aan S. Groefsema.'); }
-  const naam = String(d.naam || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+  if (!ic) { remTel_('inschr'); throw traag_('Een nieuw account maken kan alleen met een inschrijfcode. Vraag die aan S. Groefsema.', 1200); }
+  const naam = schoonNaam_(d.naam);
   const klas = String(d.klas || '');
   if (naam.length < 3) throw new Error('Vul je voor- en achternaam in');
   if (CFG.KLASSEN.indexOf(klas) < 0) throw new Error('Onbekende klas');
   const sp = sheet_('Leerlingen'); const ids = kolom_(sp, 1); const codes = kolom_(sp, 4).map(String);
   const pre = /^groep/.test(klas) ? 'G' + klas.match(/\d/)[0] : ({ vmbo: 'VM', havo: 'HA', vwo: 'VW' }[klas.split(' ')[2]] || 'K') + klas.match(/\d/)[0];   // G3 … G8, VM1, HA2, VW6
   let id; do { id = pre + '-' + rndTekst_(4); } while (ids.indexOf(id) >= 0);
-  let code; do { code = String(Math.floor(100000 + Math.random() * 900000)); } while (codes.indexOf("'" + code) >= 0 || codes.indexOf(code) >= 0);
+  let code; do { code = String(100000 + rndGetal_(900000)); } while (codes.indexOf("'" + code) >= 0 || codes.indexOf(code) >= 0);
   const nu = new Date(); const ki = klasInst_(klas);
   const rij = [id, naam, klas, "'" + code, nu, nu, ki.start, ki.start, 0, 0, 0, '', '', '', '', 0, 0, 0, 0];
   sp.appendRow(rij);
@@ -226,8 +249,9 @@ function nieuw_(d, intern) {   // intern: editorfuncties (belastingtest, testlee
 }
 
 function herstel_(d) {
-  const r = zoek_(d.id); if (!r) throw new Error('Dit leerling-ID bestaat niet. Controleer je invoer.');
-  controleerCode_(r, d.code);
+  rem_('herst', 60);
+  const r = zoek_(d.id); if (!r) { remTel_('herst'); throw traag_('Dit leerling-ID bestaat niet. Controleer je invoer.', 1000); }
+  try { controleerCode_(r, d.code); } catch (e) { remTel_('herst'); throw e; }
   let staat = leesStaat_(r.id) || {};
   if (staat.niv && (staat.ver || 1) < VER) { staat = migreer_(staat); schrijfStaat_(r.id, staat); migreerLeerling_(r); }
   staat.ver = VER; staat.id = r.id; staat.naam = r.naam; staat.klas = r.klas; staat.code = String(d.code);
@@ -277,10 +301,11 @@ function sync_(d) {
 // =====================================================================
 function docentCode_() { return PropertiesService.getScriptProperties().getProperty('DOCENT_CODE') || CFG.DOCENT_CODE; }
 function checkDocent_(d) {
+  rem_('doc', 30);
   if (isMaster_(d.docentcode)) return;
   const code = String(docentCode_());
   if (code === 'VERANDER-MIJ') throw new Error('Er is nog geen docentcode ingesteld. Zet in Apps Script bij Projectinstellingen > Scripteigenschappen: DOCENT_CODE = jouw code.');
-  if (String(d.docentcode) !== code) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+  if (String(d.docentcode) !== code) { remTel_('doc'); throw traag_('Onjuiste docentcode', 1500); }
 }
 /** Master-ontwikkelaarscode van de maker (scripteigenschap MASTER_CODE, in al zijn apps dezelfde). Niet ingesteld = uit. */
 function isMaster_(c) {
@@ -407,7 +432,7 @@ function verwerkEvents_(r, events) {
     gezien[eid] = 1;
     const tijd = ev.tijd ? new Date(ev.tijd) : new Date();
     if (ev.t === 'fout') {
-      fRij.push([eid, tijd, r.id, r.naam, r.klas, num_(ev.niveau), DOMEINEN[ev.domein] || ev.domein || '', tekst_(ev.leerdoel),
+      fRij.push([eid, tijd, r.id, r.naam, r.klas, num_(ev.niveau), DOMEINEN[ev.domein] || tekst_(ev.domein), tekst_(ev.leerdoel),
         tekst_(ev.opgave), tekst_(ev.type), num_(ev.trede), tekst_(ev.gegeven), tekst_(ev.juist),
         ev.zeker === true ? 'Zeker (!)' : ev.zeker === false ? 'Gok (?)' : '', tekst_(ev.fouttype),
         (ev.regelkaart || ev.rekenmachine) ? 'ja' : 'nee', ev.spiegelGoed === true ? 'ja' : ev.spiegelGoed === false ? 'nee' : '', tekst_(ev.misc)]);
@@ -475,7 +500,7 @@ function werkSjablonenBij_(items) {
   const L = leesSjablonen_(); const pos = {};
   L.rijen.forEach(function (x, i) { pos[x[0]] = i; });
   items.forEach(function (ev) {
-    const sj = String(ev.sj || '').slice(0, 60); if (!sj) return;
+    const sj = String(ev.sj || '').slice(0, 60); if (!goedSj_(sj)) return;
     let i = pos[sj];
     if (i === undefined) { i = L.rijen.length; pos[sj] = i; L.rijen.push([sj, tekst_(ev.ld), tekst_(ev.vorm), num_(ev.niv), 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', '', '', '', '', '']); }
     const x = L.rijen[i];
@@ -525,7 +550,7 @@ function itemanalyse_(d) {
 // docent: sjabloon handmatig vrijgeven, blokkeren, of terug naar automatisch ('')
 function sjabloonStatus_(d) {
   checkDocent_(d); verwerkWachtrij_(true);
-  const L = leesSjablonen_(); const sj = String(d.sj || ''); const st = ['vrijgegeven', 'geblokkeerd', ''].indexOf(d.status) >= 0 ? d.status : '';
+  const L = leesSjablonen_(); const sj = String(d.sj || '').slice(0, 60); if (!goedSj_(sj)) throw new Error('Onbekend sjabloon'); const st = ['vrijgegeven', 'geblokkeerd', ''].indexOf(d.status) >= 0 ? d.status : '';
   let i = -1; L.rijen.forEach(function (x, j) { if (x[0] === sj) i = j; });
   if (i < 0) { L.rijen.push([sj, sj.split('|')[0], sj.split('|')[1] || '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', '', '', '', '', '']); i = L.rijen.length - 1; }
   L.rijen[i][18] = st; L.rijen[i][19] = new Date(); beoordeel_(L.rijen[i]);
@@ -571,14 +596,14 @@ function schrijfVoortgang_(r, staat, oud) {
 }
 
 function schrijfSamenvatting_(r, s) {
-  const niv = s.niv || 1;
+  const niv = NIVEAUS.indexOf(getal_(s.niv)) >= 0 ? getal_(s.niv) : 1;
   const dom = s.dom || {};
   const pct = DOMEIN_IDS.map(function (d) { const x = dom[niv + '.' + d]; return x ? Math.round(x.b || 0) : ''; });
   const fb = s.fb || {}; let open = 0, zf = 0;
   Object.keys(fb).forEach(function (k) { const f = fb[k]; if (!f.opgelost) { open++; if (f.zf) zf++; } });
   const toetsen = (s.toetsen || []).filter(function (t) { return t.geslaagd; }).length;
-  const rij = [new Date(), niv, s.max || niv, Math.round((s.tijd || 0) / 60), Math.round(((s.week || {})[weekId_()] || 0) / 60),
-    s.aantal || 0].concat(pct, [open, zf, toetsen]);
+  const rij = [new Date(), niv, NIVEAUS.indexOf(getal_(s.max)) >= 0 ? getal_(s.max) : niv, Math.round(getal_(s.tijd) / 60), Math.round(getal_((s.week || {})[weekId_()]) / 60),
+    Math.max(0, Math.round(getal_(s.aantal)))].concat(pct, [open, zf, toetsen]);
   sheet_('Leerlingen').getRange(r.rij, 6, 1, rij.length).setValues([rij]);
 }
 
@@ -610,6 +635,7 @@ function tts_(d) {
   const P = PropertiesService.getScriptProperties();
   const key = P.getProperty('ELEVENLABS_KEY'), voice = P.getProperty('ELEVENLABS_VOICE');
   if (!key || !voice || P.getProperty('STEM_AAN') === 'nee') return { ok: false, uit: true };
+  const lln = zoek_(d.id); if (!lln || lln.mislukt >= CFG.MAX_MISLUKT || String(d.code || '') !== lln.code) return { ok: false, fout: 'Stem niet beschikbaar' };
   const tekst = String(d.tekst || '').replace(/\s+/g, ' ').trim().slice(0, 400); if (!tekst) return { ok: false, fout: 'Geen tekst' };
   const hash = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, voice + '|' + tekst)).slice(0, 40);
   const cache = CacheService.getScriptCache(); const hit = cache.get('tts' + hash);
@@ -734,8 +760,8 @@ function controleerCode_(r, code) {
   const sp = sheet_('Leerlingen');
   if (r.mislukt >= CFG.MAX_MISLUKT) throw new Error('Te veel foute pogingen. Vraag je docent om je account vrij te geven.');
   if (String(code) !== r.code) {
-    sp.getRange(r.rij, KOL_MISLUKT).setValue(r.mislukt + 1); Utilities.sleep(1000);
-    throw new Error('De herstelcode klopt niet.');
+    sp.getRange(r.rij, KOL_MISLUKT).setValue(r.mislukt + 1);
+    throw traag_('De herstelcode klopt niet.', 1000);
   }
   if (r.mislukt) sp.getRange(r.rij, KOL_MISLUKT).setValue(0);
 }
@@ -755,7 +781,7 @@ function schrijfStaat_(id, json) {
   else metSlot_(function () { if (!rijVan_(db, 'D', id)) db.appendRow(rij); });
 }
 function log_(id, naam, klas, actie, details) { sheet_('Logboek').appendRow([new Date(), id, naam, klas, actie, details]); }
-function rndTekst_(n) { const t = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < n; i++) s += t[Math.floor(Math.random() * t.length)]; return s; }
+function rndTekst_(n) { const t = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; while (s.length < n) s += t[rndGetal_(32)]; return s; }
 function weekId_(d) {
   d = d || new Date(); const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
   const dn = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dn); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
