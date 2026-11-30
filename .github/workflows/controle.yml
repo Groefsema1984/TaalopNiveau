@@ -39,3 +39,4 @@ jobs:
           node tools/apptest.js
           node tools/installtest.js
           node tools/xsstest.js
+          node tools/contacttest.js
