@@ -337,3 +337,9 @@ body[data-fase="midden"] .leestekst{font-size:20px}
 .leestekst .staaf{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
 .leestekst .staaf span:first-child{min-width:110px}
 .leestekst .staaf i{display:block;height:14px;background:var(--acc);border-radius:3px}
+
+/* installeren als app */
+.inststappen{margin:8px 0 0;padding-left:22px;line-height:1.55}
+.inststappen li{margin:6px 0}
+details.kaart{margin-top:10px}
+details.kaart summary{cursor:pointer;list-style-position:inside}
