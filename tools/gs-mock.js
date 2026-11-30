@@ -28,7 +28,7 @@ const ctx={ console, JSON, Math, Date, Number, String, Object, Array, isFinite,
   PropertiesService:{ getScriptProperties:()=>({ getProperty:k=>props[k]===undefined?null:props[k], setProperty:(k,v)=>{props[k]=String(v)} }) },
   CacheService:{ getScriptCache:()=>({ get:k=>cache[k]||null, put:(k,v)=>{cache[k]=v}, getAll:ks=>{const o={};ks.forEach(k=>{if(cache[k])o[k]=cache[k]});return o}, putAll:o=>Object.assign(cache,o), removeAll(){} }) },
   LockService:{ getScriptLock:()=>({tryLock:()=>true,waitLock(){},releaseLock(){}}), getDocumentLock:()=>({tryLock:()=>true,releaseLock(){}}) },
-  Utilities:{ sleep(){} }, Logger:{ log:m=>console.log('  log:',m) },
+  Utilities:{ sleep(){}, getUuid:()=>require('crypto').randomUUID() }, Logger:{ log:m=>console.log('  log:',m) },
   ContentService:{ createTextOutput:t=>({ t, setMimeType(){ return JSON.parse(t) } }), MimeType:{JSON:1} }
 };
 vm.createContext(ctx);

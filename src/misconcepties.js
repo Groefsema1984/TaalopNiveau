@@ -39,4 +39,4 @@ function misTag(fb,tag){
   const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase(); if(!t.trim()) return '';
   const m=MISCONCEPTIES.find(x=>x.re.test(t)); return m?m.naam:'Overige denkfout';
 }
-const misTip = naam => (MISCONCEPTIES.find(m=>m.naam===naam)||{}).tip||'';
+const misTip = naam => (MISCONCEPTIES.find(m=>m.naam===naam||ontsmet(m.naam)===naam)||{}).tip||'';
