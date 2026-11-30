@@ -28,7 +28,7 @@
  *   leerlingen tegelijk de server aankan. Ruim daarna op met "ruimTestOp".
  */
 // Versie van dit script. De app kijkt hiernaar en meldt het in het docentenscherm als dit bestand verouderd is.
-const SERVER_VERSIE = 3;   // 3 = 29-11-2026: klasbestendig opslaan, terugblik van vandaag, docentcode in scripteigenschappen
+const SERVER_VERSIE = 4;   // 4 = 30-11-2026: nieuwe accounts alleen met een inschrijfcode (scripteigenschap INSCHRIJFCODE)
 const CFG = {
   DOCENT_CODE: 'VERANDER-MIJ',          // liever in Scripteigenschappen (DOCENT_CODE), zie de installatie hierboven
   // gelijk aan KLASSEN in de app: groep 3 t/m 8, daarna klas 1 t/m 4 vmbo, 1 t/m 5 havo, 1 t/m 6 vwo
@@ -198,7 +198,18 @@ function uit_(o) { o.sv = SERVER_VERSIE; return ContentService.createTextOutput(
 // =====================================================================
 // Leerling-acties
 // =====================================================================
-function nieuw_(d) {
+// Nieuwe accounts alleen met een inschrijfcode van de beheerder: scripteigenschap INSCHRIJFCODE
+// (meerdere codes gescheiden door komma's, elk minstens 6 tekens). Zonder eigenschap kan niemand zelf een account maken.
+function inschrijfCode_(c) {
+  c = String(c || '').trim(); if (!c) return '';
+  if (isMaster_(c)) return 'master';
+  const lijst = String(PropertiesService.getScriptProperties().getProperty('INSCHRIJFCODE') || '').split(',')
+    .map(function (x) { return x.trim().toUpperCase(); }).filter(function (x) { return x.length >= 6; });
+  return lijst.indexOf(c.toUpperCase()) >= 0 ? c.toUpperCase() : '';
+}
+function nieuw_(d, intern) {   // intern: editorfuncties (belastingtest, testleerling) hebben geen code nodig
+  const ic = intern ? 'editor' : inschrijfCode_(d.inschrijfcode);
+  if (!ic) { Utilities.sleep(1200); throw new Error('Een nieuw account maken kan alleen met een inschrijfcode. Vraag die aan S. Groefsema.'); }
   const naam = String(d.naam || '').trim().replace(/\s+/g, ' ').slice(0, 60);
   const klas = String(d.klas || '');
   if (naam.length < 3) throw new Error('Vul je voor- en achternaam in');
@@ -210,7 +221,7 @@ function nieuw_(d) {
   const nu = new Date(); const ki = klasInst_(klas);
   const rij = [id, naam, klas, "'" + code, nu, nu, ki.start, ki.start, 0, 0, 0, '', '', '', '', 0, 0, 0, 0];
   sp.appendRow(rij);
-  log_(id, naam, klas, 'nieuw', 'startniveau ' + ki.start);
+  log_(id, naam, klas, 'nieuw', 'startniveau ' + ki.start + ' · inschrijfcode ' + ic);
   return { ok: true, id: id, code: code, klasinst: ki };
 }
 
@@ -798,7 +809,7 @@ function merge_(a, b, pad) {
 // (10 antwoorden per keer) en rekent uit hoeveel leerlingen de server tegelijk aankan. Daarna "ruimTestOp".
 // =====================================================================
 function belastingTest() {
-  const n = nieuw_({ naam: 'Belasting Test', klas: CFG.KLASSEN[CFG.KLASSEN.length - 1] });
+  const n = nieuw_({ naam: 'Belasting Test', klas: CFG.KLASSEN[CFG.KLASSEN.length - 1] }, true);
   const tijden = []; const dom = {};
   for (let k = 0; k < 15; k++) {
     const nu = Date.now(); dom['8.G'] = { b: 40 + k, st: 'oefenen', n: k * 10, l: nu, u: nu };
@@ -830,7 +841,7 @@ function ruimTestOp() {
 // Testfunctie: draai in de editor om te controleren of alles werkt (maakt een testleerling in de laatste klas)
 // =====================================================================
 function test() {
-  const n = nieuw_({ naam: 'Test Leerling', klas: CFG.KLASSEN[CFG.KLASSEN.length - 1] });
+  const n = nieuw_({ naam: 'Test Leerling', klas: CFG.KLASSEN[CFG.KLASSEN.length - 1] }, true);
   const staat = { ver: 2, upd: Date.now(), niv: 3, max: 3, tijd: 120, aantal: 5,
     dom: { '3.G': { b: 64, st: 'oefenen', n: 5, l: Date.now(), u: Date.now() } }, fb: {}, toetsen: [] };
   const s = sync_({ id: n.id, code: n.code, staat: staat, events: [
