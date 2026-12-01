@@ -1,4 +1,4 @@
-// Taal op Niveau © 2026 S. Groefsema. Browsertest van het contactformulier.
+// Taal op Niveau © 2026 Op Niveau. Browsertest van het contactformulier.
 // Start eerst: python3 -m http.server 8765, dan: node tools/contacttest.js   (FOTO=map → schermafdrukken)
 const {chromium}=require('playwright');
 const path=require('path'); const {maakServer}=require('./gs-mock.js');

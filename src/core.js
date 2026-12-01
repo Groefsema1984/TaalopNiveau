@@ -1,4 +1,4 @@
-// Taal op Niveau © 2026 S. Groefsema. Alle rechten voorbehouden. Zie LICENSE.
+// Taal op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Taal op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 // Zusje van Rekenen op Niveau: dezelfde opbouw (12 niveaus, 4 domeinen, instaptoets, adaptief oefenen, taaltoets),
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.

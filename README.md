@@ -35,4 +35,4 @@ Taal op Niveau gebruikt eigen opslagsleutels (`taalniveau-…`) en een eigen ser
 het naast Rekenen op Niveau op hetzelfde domein (github.io) kan draaien zonder dat de apps elkaars gegevens raken.
 
 ## Eigendom
-© 2026 S. Groefsema. Alle rechten voorbehouden. Zie [LICENSE](LICENSE).
+© 2026 Op Niveau. Alle rechten voorbehouden. Zie [LICENSE](LICENSE).
