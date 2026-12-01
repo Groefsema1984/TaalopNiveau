@@ -6,7 +6,7 @@ const FOTO={start:'1481627834876-b7833e8f5570',L:'1512820790803-83ca734da794',W:
 // foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
 const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
 const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><b>Taal op <span class="o">Niveau</span></b><span>Eén adaptieve taalleerlijn zonder klasgrenzen, van groep 3 tot vwo-eindniveau.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 S. Groefsema · Alle rechten voorbehouden · Foto's: Unsplash${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><b>Taal op <span class="o">Niveau</span></b><span>Eén adaptieve taalleerlijn zonder klasgrenzen, van groep 3 tot vwo-eindniveau.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden · Foto's: Unsplash${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -57,7 +57,7 @@ async function nieuwAccount(){
   if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
   if(naam.length<3||!naam.includes(' ')){ melding('Vul je voor- én achternaam in.'); return }
   const inschrijfcode=($('#wCode')&&$('#wCode').value||'').trim();
-  if(serverModus()&&inschrijfcode.length<6){ melding('Vul de inschrijfcode in. Die krijg je van S. Groefsema.'); return }
+  if(serverModus()&&inschrijfcode.length<6){ melding('Vul de inschrijfcode in. Die krijg je van je leerkracht of via Contact onderaan de pagina.'); return }
   const btn=$('#wMaak'); btn.disabled=true; btn.textContent='Bezig…';
   S=nieuweStaat(); S.naam=naam; S.klas=klas;
   if(serverModus()){
@@ -91,7 +91,7 @@ welkom(){
     <label class="label">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
     <label class="label">Je groep of klas</label>${klasSelect('wKlas')}
     ${serverModus()?`<label class="label">Inschrijfcode</label><input type="text" id="wCode" autocomplete="off" autocapitalize="characters">
-    <p class="zacht" style="margin:6px 0 0;font-size:14px">Een nieuw account maken kan alleen met een inschrijfcode van S. Groefsema.</p>`:''}
+    <p class="zacht" style="margin:6px 0 0;font-size:14px">Een nieuw account maken kan alleen met een inschrijfcode. Die krijg je van je leerkracht of via Contact.</p>`:''}
     <div class="voet"><button class="knop vol" id="wMaak" onclick="nieuwAccount()">Account maken</button></div></div>
    ${serverModus()?`<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
     <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuwe iPad, of de app opnieuw geopend? Vul je leerling-ID en herstelcode in. Je voortgang komt terug.</p>

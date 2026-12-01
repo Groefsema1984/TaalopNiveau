@@ -1,4 +1,4 @@
-// ===== Master-ontwikkelaarsinlog van S. Groefsema (in al zijn apps precies hetzelfde bestand) =====
+// ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
 // - Intypen kan in elk docent-inlogveld. Daarna blijft dit apparaat ontgrendeld (localStorage 'gs-master').
@@ -29,13 +29,13 @@ async function gsMasterIn(code){
 // vergrendelt dit apparaat weer (in alle apps tegelijk)
 function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} }
 
-// Taal op Niveau © 2026 S. Groefsema. Alle rechten voorbehouden. Zie LICENSE.
+// Taal op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Taal op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 // Zusje van Rekenen op Niveau: dezelfde opbouw (12 niveaus, 4 domeinen, instaptoets, adaptief oefenen, taaltoets),
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '62415f2993';
+const BOUW = 'a8d2464635';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -4171,7 +4171,7 @@ const FOTO={start:'1481627834876-b7833e8f5570',L:'1512820790803-83ca734da794',W:
 // foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
 const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
 const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><b>Taal op <span class="o">Niveau</span></b><span>Eén adaptieve taalleerlijn zonder klasgrenzen, van groep 3 tot vwo-eindniveau.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 S. Groefsema · Alle rechten voorbehouden · Foto's: Unsplash${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><b>Taal op <span class="o">Niveau</span></b><span>Eén adaptieve taalleerlijn zonder klasgrenzen, van groep 3 tot vwo-eindniveau.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden · Foto's: Unsplash${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -4222,7 +4222,7 @@ async function nieuwAccount(){
   if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
   if(naam.length<3||!naam.includes(' ')){ melding('Vul je voor- én achternaam in.'); return }
   const inschrijfcode=($('#wCode')&&$('#wCode').value||'').trim();
-  if(serverModus()&&inschrijfcode.length<6){ melding('Vul de inschrijfcode in. Die krijg je van S. Groefsema.'); return }
+  if(serverModus()&&inschrijfcode.length<6){ melding('Vul de inschrijfcode in. Die krijg je van je leerkracht of via Contact onderaan de pagina.'); return }
   const btn=$('#wMaak'); btn.disabled=true; btn.textContent='Bezig…';
   S=nieuweStaat(); S.naam=naam; S.klas=klas;
   if(serverModus()){
@@ -4256,7 +4256,7 @@ welkom(){
     <label class="label">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
     <label class="label">Je groep of klas</label>${klasSelect('wKlas')}
     ${serverModus()?`<label class="label">Inschrijfcode</label><input type="text" id="wCode" autocomplete="off" autocapitalize="characters">
-    <p class="zacht" style="margin:6px 0 0;font-size:14px">Een nieuw account maken kan alleen met een inschrijfcode van S. Groefsema.</p>`:''}
+    <p class="zacht" style="margin:6px 0 0;font-size:14px">Een nieuw account maken kan alleen met een inschrijfcode. Die krijg je van je leerkracht of via Contact.</p>`:''}
     <div class="voet"><button class="knop vol" id="wMaak" onclick="nieuwAccount()">Account maken</button></div></div>
    ${serverModus()?`<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
     <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuwe iPad, of de app opnieuw geopend? Vul je leerling-ID en herstelcode in. Je voortgang komt terug.</p>
@@ -4629,7 +4629,7 @@ gezinGesloten(){
 },
 });
 
-// © 2026 S. Groefsema · De app installeren: op de iPad (Safari: Zet op beginscherm), Chromebook, Android en computer.
+// © 2026 Op Niveau · De app installeren: op de iPad (Safari: Zet op beginscherm), Chromebook, Android en computer.
 // Zelfde bestand in Rekenen op Niveau en Taal op Niveau. Geen tracking: alleen een vlag op het apparaat.
 const INST={prompt:null,klaar:false};
 const INST_APP=(document.querySelector('meta[name="apple-mobile-web-app-title"]')||{}).content||document.title;
@@ -5725,7 +5725,7 @@ if(DEV){
   const _over=opgaveOverslaan; opgaveOverslaan=function(){ try{ melding('Vangnet: '+Q.it.ld+'|'+Q.it.vorm+' rendert niet goed en is overgeslagen.') }catch(e){} return _over() };
 }
 
-// Taal op Niveau © 2026 S. Groefsema. Contactformulier en demofilmpje.
+// Taal op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
 // Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
 // Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).

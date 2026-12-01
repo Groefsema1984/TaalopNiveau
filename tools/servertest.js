@@ -1,4 +1,4 @@
-// Taal op Niveau © 2026 S. Groefsema. Test van server/Code.gs zonder Google (nagebootste Sheet, zie gs-mock.js).
+// Taal op Niveau © 2026 Op Niveau. Test van server/Code.gs zonder Google (nagebootste Sheet, zie gs-mock.js).
 // Draai: node tools/servertest.js
 const path=require('path');
 const {maakServer}=require('./gs-mock.js');

@@ -1,4 +1,4 @@
-// Taal op Niveau © 2026 S. Groefsema. Maakt DEKKING.md: alle leerdoelen per niveau en onderdeel, gekoppeld aan het
+// Taal op Niveau © 2026 Op Niveau. Maakt DEKKING.md: alle leerdoelen per niveau en onderdeel, gekoppeld aan het
 // Referentiekader taal (1F–4F). Toont ook gaten: onderdelen zonder leerdoel op een niveau waar het referentiekader ze wél vraagt.
 // Gebruik: node tools/dekking.js
 const fs=require('fs'),path=require('path'),vm=require('vm'); const src=path.join(__dirname,'..','src');

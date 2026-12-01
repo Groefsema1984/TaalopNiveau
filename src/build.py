@@ -1,4 +1,4 @@
-# Taal op Niveau © 2026 S. Groefsema · bouwt index.html uit src/ (zelfde opzet als src/build.py van Rekenen op Niveau)
+# Taal op Niveau © 2026 Op Niveau · bouwt index.html uit src/ (zelfde opzet als src/build.py van Rekenen op Niveau)
 import os,sys,glob,hashlib,re
 d=os.path.dirname(os.path.abspath(__file__))
 r=lambda f:open(os.path.join(d,f),encoding='utf-8').read()

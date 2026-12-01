@@ -45,7 +45,7 @@ Taal op Niveau is één doorlopende taalleerlijn van groep 3 tot vwo-eindniveau.
 • Voor docenten: een overzicht van de groep, met signalen per leerling.
 
 Werkt met een account van school of van een ouder. Geen advertenties, geen tracking.
-Gemaakt door een docent; © S. Groefsema.
+Gemaakt door een docent; © Op Niveau.
 
 ## In de app
 
