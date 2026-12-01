@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '40ddd88723';
+const BOUW = 'c240bb00e8';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -4208,7 +4208,7 @@ function menu(){
 }
 function profiel(){
   const p=$('#profiel'); if(!p) return;
-  if(!S||!S.naam){ p.innerHTML=`<button class="knop zacht klein" onclick="go('docentLogin')">Docent</button>`; return }
+  if(!S||!S.naam){ p.innerHTML=`<a class="vpnavlink" href="https://taalenrekenenopniveau.nl/">Voor ouders</a>${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}`; return }
   p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
 }
 function melding(t,ms=3500){ const d=document.createElement('div'); d.className='melding'; d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
@@ -4244,31 +4244,7 @@ function kiesKlas(){ const k=$('#kKlas').value; if(!KLASSEN.includes(k)){ meldin
 function uitloggen(){ if(!confirm(S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
 
 const SCHERMEN = {
-welkom(){
-  return `<section class="foto held" style="${foto('start',1800)}"><div class="in"><div>
-    <span class="eyebrow">Taal op Niveau</span>
-    <h1>Word sterker in taal, stap voor stap</h1>
-    <p>Lezen, woordenschat, spelling en grammatica in één adaptieve leerlijn, van groep 3 tot vwo-eindniveau. Je start met een korte instaptoets op het niveau van je groep of klas. Daarna oefen je precies op jouw niveau, met uitleg bij elke fout.</p>
-    <button class="knop groot" onclick="document.getElementById('aanmelden').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#wNaam').focus(),400)">Start</button>
-    <ul class="usp"><li>Op jouw niveau</li><li>Uitleg bij elke fout</li><li>Van 1F tot 4F</li></ul></div></div></section>
-   <div class="wrap" id="aanmelden" style="max-width:1000px"><div class="welkom-grid">
-   <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Eerste keer</span><h3 style="margin:6px 0 0">Ik ben nieuw</h3>
-    <label class="label">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
-    <label class="label">Je groep of klas</label>${klasSelect('wKlas')}
-    ${serverModus()?`<label class="label">Inschrijfcode</label><input type="text" id="wCode" autocomplete="off" autocapitalize="characters">
-    <p class="zacht" style="margin:6px 0 0;font-size:14px">Een nieuw account maken kan alleen met een inschrijfcode. Die krijg je van je leerkracht of via Contact.</p>`:''}
-    <div class="voet"><button class="knop vol" id="wMaak" onclick="nieuwAccount()">Account maken</button></div></div>
-   ${serverModus()?`<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
-    <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuwe iPad, of de app opnieuw geopend? Vul je leerling-ID en herstelcode in. Je voortgang komt terug.</p>
-    <label class="label">Leerling-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. K1-K7QM">
-    <label class="label">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6">
-    <div class="voet"><button class="knop zacht vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>`:
-    `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}</div>
-   <p class="mid" style="margin-top:20px"><a href="#" onclick="demoStart();return false">Eerst rondkijken? Bekijk de demo (zonder account)</a></p>
-   ${GEZIN.url?`<p class="mid" style="margin-top:20px"><a href="#" onclick="go('gezinKoppel');return false">Thuis oefenen met een ouderaccount? Koppel hier dit apparaat.</a></p>`:''}
-   <div class="kaart zusje" style="margin-top:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><span class="eyebrow" style="color:var(--knop)">Ook op niveau oefenen</span><h3 style="margin:6px 0 4px">Rekenen op Niveau</h3><p class="zacht" style="margin:0">Getallen, verhoudingen, meten en verbanden op jouw niveau. Dezelfde aanpak, van groep 3 tot vwo-eindniveau.</p></div><a class="knop zacht" href="https://rekenenopniveau.nl/" rel="noopener">Naar Rekenen op Niveau →</a></div>
-   ${installLink()}</div>${VOET()}`;
-},
+// welkom (voorpagina) en inloggen staan in voorpagina.js
 code(){
   return `<div class="wrap" style="max-width:560px"><div class="kaart mid"><div class="groot">🔐</div>
    <h2 style="margin-top:0">Bewaar deze gegevens goed</h2><p>Hiermee haal je je voortgang terug op een andere iPad of als de app gewist is. <b>Maak nu een screenshot.</b></p>
@@ -4572,7 +4548,7 @@ function start(){
   if(location.hash==='#docent') return go('docentLogin');
   if(GEZIN_KOPPEL&&GEZIN.url) return go('gezinKoppel');
   if(location.hash==='#installeren') return go('installeren');
-  if(!S||!S.naam) return go('welkom');
+  if(!S||!S.naam) return go(location.hash==='#inloggen'?'inloggen':'welkom');
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');
   go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500);
@@ -4592,7 +4568,7 @@ const gezinUrl = ()=>GEZIN.url?GEZIN.url.replace(/\/$/,'')+'/functions/v1/app?ap
 const GEZIN_KOPPEL = (()=>{ try{ return (new URLSearchParams(location.search).get('koppel')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12) }catch(e){ return '' } })();
 // Mag dit kind nu oefenen? De server stuurt bij elke opslag mee tot wanneer het abonnement loopt (inclusief coulance).
 function gezinToegang(){ if(!S||!S.gezin) return true; const t=S.toegang; if(!t) return true; return t.ok!==false&&(!t.tot||Date.now()<t.tot) }
-function gezinBlok(naam){ return S&&S.gezin&&!gezinToegang()&&!['gezinGesloten','account','welkom','gezinKoppel','docentLogin'].includes(naam)?'gezinGesloten':naam }
+function gezinBlok(naam){ return S&&S.gezin&&!gezinToegang()&&!['gezinGesloten','account','welkom','inloggen','gezinKoppel','docentLogin'].includes(naam)?'gezinGesloten':naam }
 // na elke opslag: de server meldt de stand van het abonnement
 function gezinStand(t){ if(!S||!S.gezin||!t) return; const was=gezinToegang(); S.toegang={ok:!!t.ok,tot:t.tot||0,status:t.status||''}; try{ localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){}
   if(was&&!gezinToegang()&&scherm!=='quiz') go('gezinGesloten'); else if(!was&&gezinToegang()&&scherm==='gezinGesloten') go(S.niv?'home':'instapIntro') }
@@ -4617,7 +4593,7 @@ gezinKoppel(){
    <label class="label">Koppelcode</label><input type="text" id="gzCode" autocapitalize="characters" autocomplete="off" placeholder="ABCD-EFGH" maxlength="12" value="${esc(GEZIN_KOPPEL)}">
    <div class="voet"><button class="knop vol" id="gzStart" onclick="gezinStart()">Koppelen</button></div>
    <p class="klein zacht">Nog geen code? Je ouder maakt die op <a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">het ouderportaal</a>. Een code werkt één keer en 15 minuten lang.</p></div>
-   <p class="mid"><a href="#" onclick="go('welkom');return false">Terug</a></p></div>${VOET()}`;
+   <p class="mid"><a href="#" onclick="go('inloggen');return false">Terug</a></p></div>${VOET()}`;
 },
 gezinGesloten(){
   const st=(S&&S.toegang&&S.toegang.status)||'';
@@ -5257,7 +5233,7 @@ SCHERMEN.docentLogin=function(){
    ${serverModus()?`<label class="label">Docentcode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop vol" onclick="docentIn()">Inloggen</button></div>`:
    `<p class="zacht">Testmodus: er is nog geen server ingesteld. Je ziet alleen de leerling op dit apparaat.</p><div class="voet"><button class="knop vol" onclick="docentLokaal()">Bekijk leerling op dit apparaat</button></div>
    <label class="label">Ontwikkelaarscode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop zacht" onclick="docentIn()">Ontgrendel</button></div>`}
-   <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'home':'welkom')">← Terug</button></div></div></div>`;
+   <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'home':'inloggen')">← Terug</button></div></div></div>`;
 };
 async function docentIn(){
   const code=$('#dCode')?$('#dCode').value.trim():''; if(!code) return;
@@ -5797,3 +5773,122 @@ function demoFilm(){
 function demoFilmToets(e){ if(e.key==='Escape') demoFilmSluit() }
 function demoFilmSluit(){ const d=document.getElementById('filmVenster'); if(!d) return; try{ $('#demoVideo').pause() }catch(e){} d.remove(); document.removeEventListener('keydown',demoFilmToets) }
 const demoFilmKnop=(licht)=>!DEMOFILM?'':`<button class="knop groot ${licht?'':'filmknop'}" onclick="demoFilm()" type="button">▶ Bekijk hoe het werkt <span style="opacity:.75;font-weight:600">(${DEMOFILM.duur})</span></button>`;
+
+// ===== Voorpagina en inlogpagina =====
+// taal-op-niveau.nl opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.
+// Rechtsboven staat de knop Inloggen. Die opent de inlogpagina (#inloggen) met alle manieren om in te loggen.
+// Leerlingen die al ingelogd zijn gaan meteen naar hun dashboard.
+const VP = {
+  app: 'Taal op Niveau', ander: 'Rekenen op Niveau', anderUrl: 'https://rekenenopniveau.nl/',
+  anderTekst: 'Getallen, verhoudingen, meten en verbanden. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
+  basis: 'https://taalenrekenenopniveau.nl/',
+  kop: 'Taal oefenen op precies het goede niveau',
+  intro: 'Taal op Niveau is een online oefenprogramma voor leerlingen van groep 3 tot en met vwo 6. Een korte instaptoets zoekt uit wat je al kunt. Daarna oefen je lezen, woordenschat, spelling en grammatica precies op jouw niveau, met uitleg bij elke fout.',
+  usp: ['Op jouw niveau', 'Uitleg bij elke fout', 'Van 1F tot 4F'],
+  domeinen: 'Lezen · Woordenschat · Spelling · Grammatica en schrijven',
+  niveaus: 'Twaalf niveaus, van de eerste letters en woordjes in groep 3 tot het eindniveau van het vwo (4F).',
+  kenmerken: [
+    ['🎯', 'Op het eigen niveau', 'Een korte instaptoets bepaalt waar je begint. Gaat het goed, dan worden de opgaven moeilijker. Gaat het mis, dan makkelijker. Zo oefen je niet te makkelijk en niet te moeilijk.'],
+    ['💡', 'Uitleg bij elke fout', 'Bij een fout krijg je uitleg met de regel erbij, bijvoorbeeld bij werkwoordspelling. Daarna komt meteen een vergelijkbare opgave.'],
+    ['📖', 'Lezen en voorlezen', 'Leesteksten en luisteropdrachten die passen bij je niveau, van korte verhaaltjes tot betogen. Opgaven en teksten kunnen worden voorgelezen.'],
+    ['🎓', 'Toetsen en oefentoetsen', 'Een niveau is pas gehaald na een toets. Er zijn oefentoetsen voor de doorstroomtoets in groep 8 en voor 2F, 3F en 4F.']
+  ],
+  schermen: [
+    ['lezen', 'Begrijpend lezen', 'Teksten op jouw niveau met vragen erbij, al vanaf de instaptoets. Elke tekst kan worden voorgelezen.'],
+    ['dashboard', 'Je eigen dashboard', 'Per onderdeel zie je hoe ver je bent en wat nog aandacht nodig heeft.'],
+    ['uitleg', 'Uitleg bij een fout', 'Je ziet waarom het fout was en welke regel erbij hoort. De fout komt later terug in de foutenbank.'],
+    ['oefentoets', 'Oefentoetsen', 'Oefenen voor de doorstroomtoets in groep 8 en voor 2F, 3F en 4F.'],
+    ['ouders', 'Meekijken als ouder', 'Hoeveel er is geoefend, wat goed gaat en wat nog moeite kost, met een tip voor thuis.'],
+    ['niveaus', 'Twaalf niveaus', 'Van de eerste letters in groep 3 tot het eindniveau van het vwo. Iedereen gaat in zijn eigen tempo omhoog.']
+  ],
+  scholenKop: 'Taal op Niveau in de klas',
+  startKop: 'Al een account?',
+  scholen: 'Scholen kunnen Taal op Niveau in de klas gebruiken. De leerkracht ziet in een dashboard hoe de groep ervoor staat en welke onderdelen extra aandacht nodig hebben. Een proefperiode is gratis. Neem contact op voor de mogelijkheden.'
+};
+
+const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;
+const vpNaarInloggen = () => { try { if (location.hash !== '#inloggen') history.pushState(null, '', '#inloggen') } catch (e) {} go('inloggen') };
+const vpNaarVoorpagina = () => { try { if (location.hash) history.replaceState(null, '', location.pathname + location.search) } catch (e) {} go('welkom') };
+// terugknop van de browser: van de inlogpagina terug naar de voorpagina (en weer vooruit)
+window.addEventListener('popstate', () => {
+  if (S && S.naam) return;
+  if (location.hash === '#inloggen' && scherm !== 'inloggen') go('inloggen');
+  else if (location.hash !== '#inloggen' && scherm === 'inloggen') go('welkom');
+});
+
+SCHERMEN.welkom = function () {
+  if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
+  const ladder = NIVEAUS.map(x => `<li><b>${x.n}</b><span>${esc(x.ref)}</span></li>`).join('');
+  return `<section class="foto held vpheld" style="${foto('start', 1800)}"><div class="in"><div>
+    <span class="eyebrow">${esc(VP.app)} · groep 3 tot en met vwo</span>
+    <h1>${esc(VP.kop)}</h1>
+    <p>${esc(VP.intro)}</p>
+    <div class="heldknoppen"><button class="knop groot" onclick="vpNaarInloggen()">Inloggen</button>${typeof DEMOFILM !== 'undefined' && DEMOFILM ? demoFilmKnop() : typeof demoStart === 'function' ? '<button class="knop groot filmknop" type="button" onclick="demoStart()">Probeer de demo</button>' : ''}</div>
+    <ul class="usp">${VP.usp.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div></div></section>
+   <main class="vp">
+   <section class="vpblok"><div class="vpin">
+    <span class="eyebrow vpey">Wat is ${esc(VP.app)}?</span>
+    <h2>Eén leerlijn zonder klasgrenzen</h2>
+    <p class="vplead">Niet het niveau van de klas telt, maar dat van de leerling. Wie verder is, gaat door. Wie iets nog lastig vindt, krijgt extra oefening en uitleg. Het werkt in de browser op Chromebook, iPad, laptop en telefoon.</p>
+    <div class="vpkenmerken">${VP.kenmerken.map(([i, t, x]) => `<div class="kaart vpkenmerk"><span class="vpicoon" aria-hidden="true">${i}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div>
+   </div></section>
+   <section class="vpblok vpgrijs"><div class="vpin">
+    <span class="eyebrow vpey">Voor wie?</span>
+    <h2>Van groep 3 tot en met vwo 6</h2>
+    <p class="vplead">${esc(VP.niveaus)} Iedere leerling begint op het niveau dat bij hem of haar past. Onderdelen: ${esc(VP.domeinen)}.</p>
+    <ol class="vpladder" aria-label="De twaalf niveaus">${ladder}</ol>
+   </div></section>
+   <section class="vpblok" id="zo-ziet-het-eruit"><div class="vpin">
+    <span class="eyebrow vpey">Zo ziet het eruit</span>
+    <h2>Een kijkje in de app</h2>
+    <div class="vpschermen">${VP.schermen.map(([f, t, x]) => `<figure class="kaart"><img src="voorpagina/${f}.jpg" alt="${esc(t)}" loading="lazy" width="960" height="640"><figcaption><b>${esc(t)}</b>${esc(x)}</figcaption></figure>`).join('')}</div>
+    ${typeof DEMOFILM !== 'undefined' && DEMOFILM ? `<div class="kaart vpfilm"><div><h3>Liever een filmpje?</h3><p class="zacht">${esc(VP.film||'')}</p></div><button class="knop" onclick="demoFilm()" type="button">▶ Speel het filmpje af</button></div>` : ''}
+   </div></section>
+   <section class="vpblok vpgrijs"><div class="vpin"><div class="vptwee">
+    <div class="kaart vpdoel"><span class="eyebrow vpey">Voor ouders</span><h3>Thuis oefenen</h3>
+     <p>Met een ouderaccount oefent uw kind thuis op het eigen niveau. U ziet wat goed gaat en wat nog aandacht nodig heeft. Uw kind heeft geen e-mailadres of wachtwoord nodig: u koppelt het apparaat met een code.</p>
+     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
+    <div class="kaart vpdoel"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
+     <p>${esc(VP.scholen)}</p>
+     <div class="vprij"><button class="knop zacht" onclick="go('contact')">Neem contact op</button></div></div>
+   </div></div></section>
+   <section class="vpblok"><div class="vpin">
+    <div class="kaart vpprivacy"><h3>Veilig en zonder reclame</h3><ul>
+     <li>Geen reclame, geen tracking-cookies en geen verkoop van gegevens.</li>
+     <li>Van een leerling bewaren we zo weinig mogelijk: geen foto's, geen adres, geen geboortedatum.</li>
+     ${VP.privacy ? `<li>${esc(VP.privacy)}</li>` : ''}</ul></div>
+    <div class="kaart vpstart"><div><h3>${esc(VP.startKop)}</h3><p class="zacht">Log in en ga verder waar je gebleven was.</p></div><button class="knop" onclick="vpNaarInloggen()">Inloggen</button></div>
+    <div class="kaart zusje vpzus"><div style="flex:1;min-width:220px"><span class="eyebrow vpey">Ook op niveau oefenen</span><h3 style="margin:6px 0 4px">${esc(VP.ander)}</h3><p class="zacht" style="margin:0">${esc(VP.anderTekst)}</p></div><a class="knop zacht" href="${VP.anderUrl}" rel="noopener">Naar ${esc(VP.ander)} →</a></div>
+    ${installLink()}
+   </div></section></main>${VOET()}`;
+};
+
+// Inlogpagina: alle manieren om binnen te komen op één plek.
+SCHERMEN.inloggen = function () {
+  if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
+  const tegel = (ey, t, x, knop, actie) => `<div class="kaart vptegel"><span class="eyebrow vpey">${ey}</span><h3>${t}</h3><p class="zacht">${x}</p><button class="knop vol" onclick="${actie}">${knop}</button></div>`;
+  const tegels = [
+    typeof PILOTS !== 'undefined' ? tegel('School', 'Ik heb een kaartje van school', 'Log in met de code op je kaartje.', 'Inloggen met kaartje', "go('pilotWelkom')") : '',
+    typeof GEZIN !== 'undefined' && GEZIN.url ? tegel('Thuis', 'Thuis met een ouderaccount', 'Je ouder maakt een koppelcode in het ouderportaal.', 'Koppel dit apparaat', "go('gezinKoppel')") : '',
+    typeof demoStart === 'function' ? tegel('Demo', 'Eerst rondkijken', 'Probeer de app zonder account. Er wordt niets bewaard.', 'Bekijk de demo', 'demoStart()') : ''
+  ].filter(Boolean);
+  return `<div class="wrap vpinlog" style="max-width:1000px">
+   <p class="vpterug"><a href="#" onclick="vpNaarVoorpagina();return false">← Terug naar de voorpagina</a></p>
+   <h1>Inloggen</h1><p class="zacht vplead">Kies hoe je wilt inloggen.</p>
+   ${tegels.length ? `<div class="vptegels">${tegels.join('')}</div>` : ''}
+   <div class="welkom-grid" id="aanmelden" style="margin-top:22px">
+   ${serverModus() ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
+    <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuw apparaat, of de app opnieuw geopend? Vul je leerling-ID en herstelcode in. Je voortgang komt terug.</p>
+    <label class="label" for="hId">Leerling-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. K1-K7QM">
+    <label class="label" for="hCode">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6" onkeydown="if(event.key==='Enter')herstelAccount()">
+    <div class="voet"><button class="knop vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>` :
+    `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}
+   <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Eerste keer</span><h3 style="margin:6px 0 0">Ik ben nieuw</h3>
+    <label class="label" for="wNaam">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
+    <label class="label" for="wKlas">Je groep of klas</label>${klasSelect('wKlas')}
+    ${serverModus() ? `<label class="label" for="wCode">Inschrijfcode</label><input type="text" id="wCode" autocomplete="off" autocapitalize="characters">
+    <p class="zacht" style="margin:6px 0 0;font-size:14px">Een nieuw account maken kan alleen met een inschrijfcode. Die krijg je van je leerkracht. Thuis oefenen? Dan maakt je ouder een <a href="${VP.basis}">ouderaccount</a>.</p>` : ''}
+    <div class="voet"><button class="knop zacht vol" id="wMaak" onclick="nieuwAccount()">Account maken</button></div></div></div>
+   <p class="mid zacht" style="margin-top:22px">Ben je leerkracht? <a href="#" onclick="go('docentLogin');return false">Log hier in als docent</a>.</p>
+   ${installLink()}</div>${VOET()}`;
+};

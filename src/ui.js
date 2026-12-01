@@ -43,7 +43,7 @@ function menu(){
 }
 function profiel(){
   const p=$('#profiel'); if(!p) return;
-  if(!S||!S.naam){ p.innerHTML=`<button class="knop zacht klein" onclick="go('docentLogin')">Docent</button>`; return }
+  if(!S||!S.naam){ p.innerHTML=`<a class="vpnavlink" href="https://taalenrekenenopniveau.nl/">Voor ouders</a>${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}`; return }
   p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
 }
 function melding(t,ms=3500){ const d=document.createElement('div'); d.className='melding'; d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
@@ -79,31 +79,7 @@ function kiesKlas(){ const k=$('#kKlas').value; if(!KLASSEN.includes(k)){ meldin
 function uitloggen(){ if(!confirm(S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
 
 const SCHERMEN = {
-welkom(){
-  return `<section class="foto held" style="${foto('start',1800)}"><div class="in"><div>
-    <span class="eyebrow">Taal op Niveau</span>
-    <h1>Word sterker in taal, stap voor stap</h1>
-    <p>Lezen, woordenschat, spelling en grammatica in één adaptieve leerlijn, van groep 3 tot vwo-eindniveau. Je start met een korte instaptoets op het niveau van je groep of klas. Daarna oefen je precies op jouw niveau, met uitleg bij elke fout.</p>
-    <button class="knop groot" onclick="document.getElementById('aanmelden').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#wNaam').focus(),400)">Start</button>
-    <ul class="usp"><li>Op jouw niveau</li><li>Uitleg bij elke fout</li><li>Van 1F tot 4F</li></ul></div></div></section>
-   <div class="wrap" id="aanmelden" style="max-width:1000px"><div class="welkom-grid">
-   <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Eerste keer</span><h3 style="margin:6px 0 0">Ik ben nieuw</h3>
-    <label class="label">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
-    <label class="label">Je groep of klas</label>${klasSelect('wKlas')}
-    ${serverModus()?`<label class="label">Inschrijfcode</label><input type="text" id="wCode" autocomplete="off" autocapitalize="characters">
-    <p class="zacht" style="margin:6px 0 0;font-size:14px">Een nieuw account maken kan alleen met een inschrijfcode. Die krijg je van je leerkracht of via Contact.</p>`:''}
-    <div class="voet"><button class="knop vol" id="wMaak" onclick="nieuwAccount()">Account maken</button></div></div>
-   ${serverModus()?`<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
-    <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuwe iPad, of de app opnieuw geopend? Vul je leerling-ID en herstelcode in. Je voortgang komt terug.</p>
-    <label class="label">Leerling-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. K1-K7QM">
-    <label class="label">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6">
-    <div class="voet"><button class="knop zacht vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>`:
-    `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}</div>
-   <p class="mid" style="margin-top:20px"><a href="#" onclick="demoStart();return false">Eerst rondkijken? Bekijk de demo (zonder account)</a></p>
-   ${GEZIN.url?`<p class="mid" style="margin-top:20px"><a href="#" onclick="go('gezinKoppel');return false">Thuis oefenen met een ouderaccount? Koppel hier dit apparaat.</a></p>`:''}
-   <div class="kaart zusje" style="margin-top:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><span class="eyebrow" style="color:var(--knop)">Ook op niveau oefenen</span><h3 style="margin:6px 0 4px">Rekenen op Niveau</h3><p class="zacht" style="margin:0">Getallen, verhoudingen, meten en verbanden op jouw niveau. Dezelfde aanpak, van groep 3 tot vwo-eindniveau.</p></div><a class="knop zacht" href="https://rekenenopniveau.nl/" rel="noopener">Naar Rekenen op Niveau →</a></div>
-   ${installLink()}</div>${VOET()}`;
-},
+// welkom (voorpagina) en inloggen staan in voorpagina.js
 code(){
   return `<div class="wrap" style="max-width:560px"><div class="kaart mid"><div class="groot">🔐</div>
    <h2 style="margin-top:0">Bewaar deze gegevens goed</h2><p>Hiermee haal je je voortgang terug op een andere iPad of als de app gewist is. <b>Maak nu een screenshot.</b></p>
@@ -407,7 +383,7 @@ function start(){
   if(location.hash==='#docent') return go('docentLogin');
   if(GEZIN_KOPPEL&&GEZIN.url) return go('gezinKoppel');
   if(location.hash==='#installeren') return go('installeren');
-  if(!S||!S.naam) return go('welkom');
+  if(!S||!S.naam) return go(location.hash==='#inloggen'?'inloggen':'welkom');
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');
   go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500);
