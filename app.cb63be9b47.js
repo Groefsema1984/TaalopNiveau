@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'cb8d259cc4';
+const BOUW = 'cb63be9b47';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -4175,7 +4175,7 @@ const FOTO={start:'1481627834876-b7833e8f5570',L:'1512820790803-83ca734da794',W:
 // foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
 const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
 const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="150" height="44"><span>© 2026 Op Niveau${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span><nav class="voetlinks" aria-label="Voettekst"><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="#" onclick="go('contact');return false">Contact</a><a href="https://op-niveau.nl/privacy.html">Privacy</a><a href="https://op-niveau.nl/voorwaarden.html">Voorwaarden</a></nav></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="150" height="44"><span>© 2026 Op Niveau${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span><nav class="voetlinks" aria-label="Voettekst"><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/contact.html">Contact</a><a href="https://op-niveau.nl/privacy.html">Privacy</a><a href="https://op-niveau.nl/voorwaarden.html">Voorwaarden</a></nav></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -4204,7 +4204,7 @@ function toegankelijk(root){
   $$('button',root).forEach(b=>{ if(!b.getAttribute('aria-label')&&b.title&&!/[A-Za-z]{3}/.test(b.textContent)) b.setAttribute('aria-label',b.title) });
 }
 // menu voor bezoekers die niet ingelogd zijn: hetzelfde als op op-niveau.nl
-const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De apps</a><a href="#zo-ziet-het-eruit" onclick="vpNaar('zo-ziet-het-eruit');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="#voor-scholen" onclick="vpNaar('voor-scholen');return false">Voor scholen</a>`;
+const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De apps</a><a href="#zo-werkt-het" onclick="vpNaar('zo-werkt-het');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/#scholen">Voor scholen</a>`;
 function menu(){
   const m=$('#menu'); if(!m) return;
   const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!(typeof SCHOOL!=='undefined'&&SCHOOL)?OPEN_MENU():'';
@@ -4217,7 +4217,7 @@ function menu(){
 }
 function profiel(){
   const p=$('#profiel'); if(!p) return;
-  if(!S||!S.naam){ p.innerHTML=`${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="vpnavlink" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}<a class="knop klein vpinlogknop" href="https://op-niveau.nl/account.html?aanmelden=1">Aanmelden</a>`; return }
+  if(!S||!S.naam){ p.innerHTML=`<a class="vpnavlink" href="https://op-niveau.nl/account.html">Ouderportaal</a>${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen leerling</a>`}`; return }
   p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
 }
 function melding(t,ms=3500){ const d=document.createElement('div'); d.className='melding'; d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
@@ -5770,7 +5770,7 @@ if(DEV){
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
 // Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
 const CONTACT_APP = 'taal';
-const CONTACT_MAIL = 'info@rekenenopniveau.nl';
+const CONTACT_MAIL = 'info@taalenrekenenopniveau.nl';
 const DEMOFILM = null;   // nog geen demofilmpje voor Taal op Niveau: zet hier {src,poster,vtt,duur} zoals in Rekenen op Niveau
 let contactStart = 0;
 
@@ -5841,34 +5841,55 @@ const demoFilmKnop=(licht)=>!DEMOFILM?'':`<button class="knop groot ${licht?'':'
 // ===== Voorpagina en inlogpagina =====
 // taal-op-niveau.nl opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.
 // Rechtsboven staat de knop Inloggen. Die opent de inlogpagina (#inloggen) met alle manieren om in te loggen.
-// Leerlingen die al ingelogd zijn gaan meteen naar hun dashboard.
+// Leerlingen die al ingelogd zijn gaan meteen naar hun dashboard; een schoollink (/dekerkuil) opent meteen het inlogscherm van de school.
+// Vaste opbouw van elke vakpagina (zelfde in Rekenen, Taal en Topo; keuze Sander 2-12, "format A"):
+// kop zoals op-niveau.nl · hero · filmpje · wat oefent uw kind · zo werkt het (4 vaste kaarten) · zo ziet het eruit (6)
+// · voor wie en welke niveaus · aan de slag (alles via op-niveau.nl) · ook Op Niveau (de andere twee vakken) · voettekst.
+// Alleen het VP-blok hieronder verschilt per vak. Aanmelden, prijzen, ouderportaal, scholen, contact en privacy staan op op-niveau.nl.
 const VP = {
-  app: 'Taal op Niveau', ander: 'Rekenen op Niveau', anderUrl: 'https://rekenenopniveau.nl/',
-  anderTekst: 'Getallen, verhoudingen, meten en verbanden. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
+  app: 'Taal op Niveau', vak: 'taal',
   basis: 'https://op-niveau.nl/',
+  doelgroep: 'groep 3 tot en met 6 vwo',
   kop: 'Taal oefenen op precies het goede niveau',
-  intro: 'Taal op Niveau is een online oefenprogramma voor leerlingen van groep 3 tot en met vwo 6. Een korte instaptoets zoekt uit wat je al kunt. Daarna oefen je lezen, woordenschat, spelling en grammatica precies op jouw niveau, met uitleg bij elke fout.',
-  usp: ['Op jouw niveau', 'Uitleg bij elke fout', 'Van 1F tot 4F'],
-  domeinen: 'Lezen · Woordenschat · Spelling · Grammatica en schrijven',
-  niveaus: 'Twaalf niveaus, van de eerste letters en woordjes in groep 3 tot het eindniveau van het vwo (4F).',
-  kenmerken: [
-    ['🎯', 'Op het eigen niveau', 'Een korte instaptoets bepaalt waar je begint. Gaat het goed, dan worden de opgaven moeilijker. Gaat het mis, dan makkelijker. Zo oefen je niet te makkelijk en niet te moeilijk.'],
-    ['💡', 'Uitleg bij elke fout', 'Bij een fout krijg je uitleg met de regel erbij, bijvoorbeeld bij werkwoordspelling. Daarna komt meteen een vergelijkbare opgave.'],
-    ['📖', 'Lezen en voorlezen', 'Leesteksten en luisteropdrachten die passen bij je niveau, van korte verhaaltjes tot betogen. Opgaven en teksten kunnen worden voorgelezen.'],
-    ['🎓', 'Toetsen en oefentoetsen', 'Een niveau is pas gehaald na een toets. Er zijn oefentoetsen voor de doorstroomtoets in groep 8 en voor 2F, 3F en 4F.']
+  intro: 'Taal op Niveau is een online oefenprogramma voor groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het lezen, woordenschat, spelling en grammatica precies op het eigen niveau, met uitleg bij elke fout.',
+  usp: ['Op het eigen niveau', 'Uitleg bij elke fout', 'Teksten worden voorgelezen'],
+  film: { src: 'demo/uitleg-taal.mp4', poster: 'demo/poster-taal.jpg', tekst: 'Zo werkt Taal op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
+  onderdelen: [
+    ['Lezen', 'Begrijpend lezen met teksten op het eigen niveau, van korte verhaaltjes tot betogen. Elke tekst kan worden voorgelezen.'],
+    ['Woordenschat', 'Woorden begrijpen en gebruiken: betekenis, synoniemen, spreekwoorden en woorden uit schoolvakken.'],
+    ['Spelling', 'Woorden goed schrijven, met dictee om naar te luisteren. Werkwoordspelling met de regel erbij.'],
+    ['Grammatica en schrijven', 'Zinsdelen, woordsoorten en leestekens, en zinnen en teksten goed opbouwen.']
+  ],
+  werkt: [
+    'Een korte instaptoets bepaalt waar uw kind begint. Gaat het goed, dan worden de opgaven moeilijker; gaat het mis, dan makkelijker.',
+    'Bij een fout ziet uw kind waarom het fout was en welke regel erbij hoort, bijvoorbeeld bij werkwoordspelling. Daarna komt meteen een vergelijkbare opgave.',
+    'Wat geleerd is, komt na een paar dagen, een week en een maand terug. Fouten gaan naar de foutenbank en worden later opnieuw geoefend.',
+    'Een niveau is pas gehaald na een niveautoets. Er zijn oefentoetsen voor de doorstroomtoets in groep 8 en voor 2F, 3F en 4F.'
   ],
   schermen: [
-    ['lezen', 'Begrijpend lezen', 'Teksten op jouw niveau met vragen erbij, al vanaf de instaptoets. Elke tekst kan worden voorgelezen.'],
-    ['dashboard', 'Je eigen dashboard', 'Per onderdeel zie je hoe ver je bent en wat nog aandacht nodig heeft.'],
-    ['uitleg', 'Uitleg bij een fout', 'Je ziet waarom het fout was en welke regel erbij hoort. De fout komt later terug in de foutenbank.'],
+    ['lezen', 'Begrijpend lezen', 'Teksten op het eigen niveau met vragen erbij, al vanaf de instaptoets. Elke tekst kan worden voorgelezen.'],
+    ['dashboard', 'Het eigen dashboard', 'Per onderdeel ziet uw kind hoe ver het is en wat nog aandacht nodig heeft.'],
+    ['uitleg', 'Uitleg bij een fout', 'Uw kind ziet waarom het fout was en welke regel erbij hoort. De fout komt later terug in de foutenbank.'],
     ['oefentoets', 'Oefentoetsen', 'Oefenen voor de doorstroomtoets in groep 8 en voor 2F, 3F en 4F.'],
     ['ouders', 'Meekijken als ouder', 'Hoeveel er is geoefend, wat goed gaat en wat nog moeite kost, met een tip voor thuis.'],
     ['niveaus', 'Twaalf niveaus', 'Van de eerste letters in groep 3 tot het eindniveau van het vwo. Iedereen gaat in zijn eigen tempo omhoog.']
   ],
-  scholenKop: 'Taal op Niveau in de klas',
-  startKop: 'Al een account?',
-  scholen: 'Scholen kunnen Taal op Niveau in de klas gebruiken. De leerkracht ziet in een dashboard hoe de groep ervoor staat en welke onderdelen extra aandacht nodig hebben. Een proefperiode is gratis. Neem contact op voor de mogelijkheden.'
+  niveaus: 'Twaalf niveaus, van de eerste letters en woordjes in groep 3 tot het eindniveau van 6 vwo (4F). Uw kind begint op het niveau dat past, niet op het niveau van de klas.'
 };
+// De drie vakken, in dezelfde volgorde en met dezelfde tekst als op op-niveau.nl
+const VP_VAKKEN = [
+  ['rekenen', 'Rekenen op Niveau', 'Groep 3 tot en met 6 vwo', 'Getallen, verhoudingen, meten en meetkunde, verbanden.', 'https://rekenenopniveau.nl/'],
+  ['taal', 'Taal op Niveau', 'Groep 3 tot en met 6 vwo', 'Lezen, woordenschat, spelling en grammatica, met voorleesknop.', 'https://taal-op-niveau.nl/'],
+  ['topo', 'Topo op Niveau', 'Groep 4 tot en met de brugklas', 'Nederland, Europa en de wereld op een echte kaart.', 'https://topoopniveau.nl/']
+];
+// Vier vaste kaarten "Zo werkt het" (koppen en iconen zijn in elk vak gelijk)
+const VP_WERKT = [
+  ['Op het eigen niveau', '<path d="M4 18h4v-4h4v-4h4V6h4"/><path d="M16 6h4v4"/>'],
+  ['Uitleg bij elke fout', '<path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/>'],
+  ['Slim herhalen', '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>'],
+  ['Toetsen', '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 4-4.5"/>']
+];
+const vpIcoon = d => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
 const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;
 // de terugknop van de browser regelt terug.js
@@ -5883,46 +5904,50 @@ function vpNaar(id) {
 SCHERMEN.welkom = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
   const ladder = NIVEAUS.map(x => `<li><b>${x.n}</b><span>${esc(x.ref)}</span></li>`).join('');
+  const B = VP.basis;
   return `<section class="foto held vpheld" style="${foto('start', 1800)}"><div class="in"><div>
-    <span class="eyebrow">${esc(VP.app)} · groep 3 tot en met vwo</span>
+    <span class="eyebrow">${esc(VP.app)} · ${esc(VP.doelgroep)}</span>
     <h1>${esc(VP.kop)}</h1>
     <p>${esc(VP.intro)}</p>
-    <div class="heldknoppen"><button class="knop groot" onclick="vpNaarInloggen()">Inloggen</button>${typeof DEMOFILM !== 'undefined' && DEMOFILM ? demoFilmKnop() : ''}</div>
+    <div class="heldknoppen"><a class="knop groot vpactie" href="${B}account.html?aanmelden=1">Probeer 7 dagen gratis</a>${VP.film ? `<button class="knop groot filmknop" type="button" onclick="vpNaar('filmpje')">▶ Bekijk het filmpje</button>` : ''}</div>
     <ul class="usp">${VP.usp.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div></div></section>
    <main class="vp">
-   <section class="vpblok"><div class="vpin">
-    <span class="eyebrow vpey">Wat is ${esc(VP.app)}?</span>
-    <h2>Eén leerlijn zonder klasgrenzen</h2>
-    <p class="vplead">Niet het niveau van de klas telt, maar dat van de leerling. Wie verder is, gaat door. Wie iets nog lastig vindt, krijgt extra oefening en uitleg. Het werkt in de browser op Chromebook, iPad, laptop en telefoon.</p>
-    <div class="vpkenmerken">${VP.kenmerken.map(([i, t, x]) => `<div class="kaart vpkenmerk"><span class="vpicoon" aria-hidden="true">${i}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div>
-   </div></section>
+   ${VP.film ? `<section class="vpblok" id="filmpje"><div class="vpin vpfilmblok">
+    <span class="eyebrow vpey">Het filmpje</span>
+    <h2>Zo werkt ${esc(VP.app)}</h2>
+    <figure class="kaart vpvideo"><video controls playsinline preload="metadata" poster="${VP.film.poster}"><source src="${VP.film.src}" type="video/mp4"></video><figcaption>${esc(VP.film.tekst)}</figcaption></figure>
+   </div></section>` : ''}
    <section class="vpblok vpgrijs"><div class="vpin">
-    <span class="eyebrow vpey">Voor wie?</span>
-    <h2>Van groep 3 tot en met vwo 6</h2>
-    <p class="vplead">${esc(VP.niveaus)} Iedere leerling begint op het niveau dat bij hem of haar past. Onderdelen: ${esc(VP.domeinen)}.</p>
-    <ol class="vpladder" aria-label="De twaalf niveaus">${ladder}</ol>
+    <span class="eyebrow vpey">Wat oefent uw kind?</span>
+    <h2>${VP.onderdelen.length === 3 ? 'Drie' : 'Vier'} onderdelen</h2>
+    <div class="vponderdelen">${VP.onderdelen.map(([t, x]) => `<div class="kaart vponderdeel"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div>
    </div></section>
-   <section class="vpblok" id="zo-ziet-het-eruit"><div class="vpin">
+   <section class="vpblok" id="zo-werkt-het"><div class="vpin">
+    <span class="eyebrow vpey">Zo werkt het</span>
+    <h2>Elke app werkt op dezelfde slimme manier</h2>
+    <div class="vpkenmerken">${VP_WERKT.map(([t, ic], i) => `<div class="kaart vpkenmerk"><span class="vpicoon">${vpIcoon(ic)}</span><h3>${esc(t)}</h3><p>${esc(VP.werkt[i])}</p></div>`).join('')}</div>
+   </div></section>
+   <section class="vpblok vpgrijs" id="zo-ziet-het-eruit"><div class="vpin">
     <span class="eyebrow vpey">Zo ziet het eruit</span>
     <h2>Een kijkje in de app</h2>
     <div class="vpschermen">${VP.schermen.map(([f, t, x], i) => `<figure class="kaart"><img src="voorpagina/${f}.jpg" alt="${esc(t)}" loading="lazy" width="960" height="640"><figcaption><b>${i + 1}. ${esc(t)}</b>${esc(x)}</figcaption></figure>`).join('')}</div>
-    ${typeof DEMOFILM !== 'undefined' && DEMOFILM ? `<div class="kaart vpfilm"><div><h3>Liever een filmpje?</h3><p class="zacht">${esc(VP.film||'')}</p></div><button class="knop" onclick="demoFilm()" type="button">▶ Speel het filmpje af</button></div>` : ''}
    </div></section>
-   <section class="vpblok vpgrijs"><div class="vpin"><div class="vptwee">
-    <div class="kaart vpdoel"><span class="eyebrow vpey">Voor ouders</span><h3>Thuis oefenen</h3>
-     <p>Met een ouderaccount oefent uw kind thuis op het eigen niveau. U ziet wat goed gaat en wat nog aandacht nodig heeft. Uw kind heeft geen e-mailadres of wachtwoord nodig: u koppelt het apparaat met een code.</p>
-     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="knop zacht" href="${VP.basis}account.html">Ouderportaal</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
-    <div class="kaart vpdoel" id="voor-scholen"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
-     <p>${esc(VP.scholen)}</p>
-     <div class="vprij"><button class="knop zacht" onclick="go('contact')">Neem contact op</button></div></div>
-   </div></div></section>
    <section class="vpblok"><div class="vpin">
-    <div class="kaart vpprivacy"><h3>Veilig en zonder reclame</h3><ul>
-     <li>Geen reclame, geen tracking-cookies en geen verkoop van gegevens.</li>
-     <li>Van een leerling bewaren we zo weinig mogelijk: geen foto's, geen adres, geen geboortedatum.</li>
-     ${VP.privacy ? `<li>${esc(VP.privacy)}</li>` : ''}</ul></div>
-    <div class="kaart vpstart"><div><h3>${esc(VP.startKop)}</h3><p class="zacht">Log in en ga verder waar je gebleven was.</p></div><button class="knop" onclick="vpNaarInloggen()">Inloggen</button></div>
-    <div class="kaart zusje vpzus"><div style="flex:1;min-width:220px"><span class="eyebrow vpey">Ook op niveau oefenen</span><h3 style="margin:6px 0 4px">${esc(VP.ander)}</h3><p class="zacht" style="margin:0">${esc(VP.anderTekst)}</p></div><a class="knop zacht" href="${VP.anderUrl}" rel="noopener">Naar ${esc(VP.ander)} →</a></div>
+    <span class="eyebrow vpey">Voor wie en welke niveaus?</span>
+    <h2>Van ${esc(VP.doelgroep)}</h2>
+    <p class="vplead">${esc(VP.niveaus)}</p>
+    <ol class="vpladder" aria-label="De twaalf niveaus">${ladder}</ol>
+   </div></section>
+   <section class="vpblok vpgrijs" id="aan-de-slag"><div class="vpin">
+    <div class="kaart vpstartblok"><div><span class="eyebrow vpey">Aan de slag</span><h2>Probeer 7 dagen gratis</h2>
+     <p>U regelt alles op op-niveau.nl: een ouderaccount maken, een of meer apps kiezen en uw kind toevoegen. De eerste 7 dagen zijn gratis, daarna vanaf €2,50 per maand. Uw kind heeft geen e-mailadres of wachtwoord nodig: u koppelt het apparaat met een code uit het ouderportaal.</p></div>
+     <div class="vprij"><a class="knop vpactie" href="${B}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${B}prijzen.html">Prijzen</a><a class="knop zacht" href="${B}account.html">Ouderportaal</a></div></div>
+   </div></section>
+   <section class="vpblok"><div class="vpin">
+    <span class="eyebrow vpey">Ook Op Niveau</span>
+    <h2>Combineer met een andere app</h2>
+    <div class="vpzussen">${VP_VAKKEN.filter(v => v[0] !== VP.vak).map(([k, n, g, x, u]) => `<a class="kaart vpzuskaart" data-vak="${k}" href="${u}"><span class="eyebrow">${esc(g)}</span><h3>${esc(n)}</h3><p>${esc(x)}</p><b>Meer over ${esc(n.replace(' op Niveau', ''))} →</b></a>`).join('')}</div>
+    <div class="kaart vpstart"><div><h3>Heeft uw kind al een koppelcode of een kaartje van school?</h3><p class="zacht">Dan logt het hier in en gaat het verder waar het gebleven was.</p></div><button class="knop" onclick="vpNaarInloggen()">Inloggen leerling</button></div>
     ${installLink()}
    </div></section></main>${VOET()}`;
 };

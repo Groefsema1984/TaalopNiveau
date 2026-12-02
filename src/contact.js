@@ -3,7 +3,7 @@
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
 // Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
 const CONTACT_APP = 'taal';
-const CONTACT_MAIL = 'info@rekenenopniveau.nl';
+const CONTACT_MAIL = 'info@taalenrekenenopniveau.nl';
 const DEMOFILM = null;   // nog geen demofilmpje voor Taal op Niveau: zet hier {src,poster,vtt,duur} zoals in Rekenen op Niveau
 let contactStart = 0;
 
