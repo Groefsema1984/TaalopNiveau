@@ -93,7 +93,7 @@ function SB(def,regels){
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     vraag:v=>`${v.intro}<br>${v.zinnen.map((z,i)=>`<span class="nr">${i+1}</span>${esc(z)}`).join('<br>')}<br><b>In welke zin staat een fout?</b>`,
-    opties:v=>v.zinnen.map((z,i)=>[`Zin ${i+1}`,i===v.fout,i===v.fout?'':'Deze zin is goed. '+v.uitleg,v.tag||def.tag||'']),
+    opties:v=>v.zinnen.map((z,i)=>[`Zin ${i+1}`,i===v.fout,i===v.fout?'':'Deze zin is goed. Tip voor de foute zin: '+v.uitleg,v.tag||def.tag||'']),
     sab:v=>({intro:v.intro,stappen:v.zinnen.map(esc),fout:v.fout,juist:v.juist,alt:sabAlt(v),vrij:!!def.vrij,fw:v.fw,vraag:def.vrij?`Herschrijf "${v.fw}" zodat het goed is.`:`Hoe moet "${v.fw}" wel?`,uitleg:v.uitleg,goed:v.goed,tag:v.tag||def.tag||''}),
     goedUitleg:v=>`Het moet zijn: <b>${esc(v.juist)}</b>. ${v.uitleg}`
   },def,{pool}));
@@ -128,7 +128,7 @@ function woordenschat(niv,regels){
   const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e[veld]&&x[veld]!==e.syn&&x[veld]!==e.teg)).slice(0,n).map(x=>x[veld]);
   const gat=e=>e.zin.replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
   L({id:`W${niv}.betekenis`,niv,dom:'W',sub:'betekenis',naam:'Wat betekent het woord?',flits:true,
-    uitleg:'Lees het woord en denk aan een zin waarin je het gebruikt. Kies dan de betekenis die in die zin past. Twijfel je? Strepen eerst weg wat zeker niet kan.',
+    uitleg:'Lees het woord en denk aan een zin waarin je het gebruikt. Kies dan de betekenis die in die zin past. Twijfel je? Streep eerst weg wat zeker niet kan.',
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'bet')} },
     vraag:v=>`Wat betekent <b>${esc(v.e.w)}</b>?`,
     opties:v=>[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${v.e.w}" betekent: ${v.e.bet}.`,'woord'])),
@@ -248,8 +248,8 @@ function WWB(def,regels){ // voltooid deelwoord als bijvoeglijk naamwoord, of ve
   const lijst=regels.map(parseWW).filter(w=>w.bn);
   return L(Object.assign({sub:'werkwoorden',
     uitleg:'Staat de vorm vóór een zelfstandig naamwoord (de <b>verhuisde</b> kast)? Dan is het een voltooid deelwoord als bijvoeglijk naamwoord: voltooid deelwoord + e. Is het de persoonsvorm in de verleden tijd (hij <b>verhuisde</b>)? Dan stam + te/de. Let op: het beantwoorde formulier (beantwoord + e), maar hij beantwoordde (beantwoord + de).',
-    gen:r=>{ const w=r.pick(lijst); const bn=r.ja(.6); return {w,bn,goed:bn?w.vd+'e':w.vt,naam:r.naam()} },
-    vraag:v=>v.bn?`Schrijf de goede vorm.<br><i>Op tafel lag ${v.w.bn.replace(/^(de|het|een) /,'$1 ___ ('+v.w.inf+') ')}.</i>`:`Schrijf de goede vorm (verleden tijd).<br><i>Gisteren ___ (${esc(v.w.inf)}) ${v.naam} ${esc(v.w.aanv)}.</i>`,
+    gen:r=>{ const w=r.pick(lijst); const bn=r.ja(.6); return {w,bn,goed:bn?w.vd.replace(/([^aeiou][aeiou])([bdfgklmnprstz])$/,'$1$2$2')+'e':w.vt,naam:r.naam()} },
+    vraag:v=>v.bn?`Schrijf de goede vorm.<br><i>Dit is ${v.w.bn.replace(/^(de|het|een) /,'$1 ___ ('+v.w.inf+') ')}.</i>`:`Schrijf de goede vorm (verleden tijd).<br><i>Gisteren ___ (${esc(v.w.inf)}) ${v.naam} ${esc(v.w.aanv)}.</i>`,
     antw:v=>v.goed,
     fouten:v=>{ const f=[]; const vd=v.w.vd, vt=v.w.vt;
       if(v.bn){ if(vt!==v.goed) f.push([vt,'Dit is de verleden tijd. Hier staat het woord vóór een zelfstandig naamwoord: voltooid deelwoord + e.','kofschip']); f.push([vd,'Vóór een zelfstandig naamwoord komt er een -e achter het voltooid deelwoord.','kofschip']); f.push([vd+'de','Eén d of t te veel: het voltooid deelwoord ('+vd+') + e.','kofschip']) }

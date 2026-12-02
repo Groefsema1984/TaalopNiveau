@@ -250,7 +250,7 @@ P({id:'S10.notatie',niv:10,dom:'S',sub:'leestekens',naam:'Getallen, data, bedrag
  'Welke schrijfwijze is correct?|Het aandeel steeg met 12 procent.|Het aandeel steeg met twaalf %.§Een symbool zet je alleen achter cijfers: 12%.|Het aandeel steeg met %12.|Het aandeel steeg met 12-procent.',
 ]);
 P({id:'S11.koppelteken',niv:11,dom:'S',sub:'leenwoorden',naam:'Koppelteken en samenstellingen met cijfers en afkortingen',tag:'tussenn',
-  uitleg:'Koppelteken bij samenstellingen met een cijfer of afkorting (A4-tje, 3D-printer, tv-programma, cd-speler), bij klinkerbotsing (zee-egel, auto-ongeluk), bij gelijkwaardige delen (Spaans-Portugees, rood-wit-blauw) en bij een samenstelling waarvan een deel uit meerdere woorden bestaat (de lange-afstandsloper). Samenstellingen schrijf je verder aan elkaar.'},[
+  uitleg:'Koppelteken bij samenstellingen met een cijfer of afkorting (A4-formaat, 3D-printer, tv-programma, cd-speler), bij klinkerbotsing (zee-egel, auto-ongeluk), bij gelijkwaardige delen (Spaans-Portugees, rood-wit-blauw) en bij een samenstelling waarvan een deel uit meerdere woorden bestaat (de lange-afstandsloper). Samenstellingen schrijf je verder aan elkaar. Let op: een verkleinwoord van een cijfer of letter krijgt een apostrof (A4\'tje, sms\'je).'},[
  'Welke schrijfwijze is correct?|een tv-programma|een tvprogramma§Bij een afkorting in een samenstelling: koppelteken.|een tv programma|een TV programma',
  'Welke schrijfwijze is correct?|een 3D-printer|een 3D printer§Samenstelling met een cijfer: koppelteken.|een 3Dprinter|een 3-D printer',
  'Welke schrijfwijze is correct?|een auto-ongeluk|een autoongeluk§Klinkerbotsing (o-o): koppelteken.|een auto ongeluk|een autoöngeluk',

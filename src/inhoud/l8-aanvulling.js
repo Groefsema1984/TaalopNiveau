@@ -9,7 +9,7 @@ P(Z_('Z3.zinsbouw',3,'zinsbouw','Twee zinnen aan elkaar: en, maar, want, omdat',
  'Welke zin is goed?|We gaan naar buiten, want de zon schijnt.|We gaan naar buiten, want de zon schijnen.|We gaan naar buiten, want schijnt de zon.§Na want blijft de volgorde gewoon.|We gaan naar buiten, want de zon schijnt het.',
  'Welke zin is goed?|Ik wil buiten spelen, maar het regent.|Ik wil buiten spelen, maar regent het.§Na maar blijft de volgorde gewoon.|Ik wil buiten spelen, maar het regenen.|Ik wil buiten spelen, maar het regent niet regent.',
  'Welk woord past? <i>Sam is moe, ___ hij heeft slecht geslapen.</i>|want|maar§Er is geen tegenstelling.|en|of',
- 'Welk woord past? <i>Ik heb honger, ___ ik heb niets te eten.</i>|maar|want§Er volgt geen reden.|omdat|dus',
+ 'Welk woord past? <i>Ik wil buiten spelen, ___ het regent.</i>|maar|want§Regen is geen reden om buiten te willen spelen.|omdat|dus',
  'Welke zin is goed?|Ze lacht, omdat de clown valt.|Ze lacht, omdat valt de clown.|Ze lacht, omdat de clown vallen.|Ze lacht, omdat de clown valt hij.',
  'Welk woord past? <i>Ik ga naar bed, ___ het is al laat.</i>|want|maar|of|en toch',
  'Welke zin is goed?|Tom komt niet, omdat hij op vakantie is.|Tom komt niet, omdat hij is op vakantie.§Na omdat: werkwoord achteraan.|Tom komt niet, omdat is hij op vakantie.|Tom komt niet, omdat op vakantie hij is.'
@@ -76,7 +76,7 @@ P(Z_('Z8.woordsoorten',8,'woordsoorten','Soorten voornaamwoorden','Persoonlijk (
  'Welk soort voornaamwoord is <b>die</b>? <i>Die schoenen wil ik hebben.</i>|aanwijzend|betrekkelijk§Hier begint geen bijzin; "die" wijst iets aan.|bezittelijk|onbepaald',
  'Welk soort voornaamwoord is <b>hun</b>? <i>Hun huis staat aan het water.</i>|bezittelijk|persoonlijk§Hier gaat het om van wie het huis is.|aanwijzend|wederkerend'
 ]);
-P(Z_('Z10.woordsoorten',10,'woordsoorten','Woorden met meer functies: er, het, dat, als','Sommige woorden hebben meerdere functies. "Er" kan plaats aangeven (ik woon er), een voornaamwoordelijk bijwoord vormen (ik denk erover), onbepaald onderwerp inleiden (er loopt een kat) of aantal aangeven (ik heb er drie). "Dat" kan lidwoordachtig aanwijzend, betrekkelijk of een voegwoord zijn. "Als" is vergelijkend of voorwaardelijk.',{tag:'woordsoort'}),[
+P(Z_('Z10.woordsoorten',10,'woordsoorten','Woorden met meer functies: er, het, dat, als','Sommige woorden hebben meerdere functies. "Er" kan plaats aangeven (ik woon er), een voornaamwoordelijk bijwoord vormen (ik denk erover), onbepaald onderwerp inleiden (er loopt een kat) of aantal aangeven (ik heb er drie). "Dat" kan een aanwijzend voornaamwoord (dat boek), een betrekkelijk voornaamwoord (het boek dat ik las) of een voegwoord (ik weet dat je komt) zijn. "Als" is vergelijkend of voorwaardelijk.',{tag:'woordsoort'}),[
  'Welke functie heeft <b>er</b>? <i>Er staat een man voor de deur.</i>|voorlopig onderwerp (plaatsonderwerp)|plaats (daar)|hoeveelheid|deel van een voornaamwoordelijk bijwoord',
  'Welke functie heeft <b>er</b>? <i>Ik heb er nog drie.</i>|hoeveelheid|plaats|voorlopig onderwerp|voegwoord',
  'Welke functie heeft <b>er</b>? <i>Ik heb er lang over nagedacht.</i>|deel van een voornaamwoordelijk bijwoord (erover)|plaats|hoeveelheid|voorlopig onderwerp',
@@ -158,8 +158,8 @@ TEKST(2,{titel:'Een dag op de boerderij',tekst:['De klas van juf Ans gaat naar d
  ['verbanden','"Dat doet hij met een machine." Wat doet hij met een machine?','de koeien melken','de kippen voeren','de kalfjes eten geven','de klas ophalen'],
  ['verbanden','Wat gebeurt er aan het eind?','Iedereen krijgt een beker verse melk.','De kalfjes drinken uit een fles.','De boer melkt de koeien.','De kinderen gaan zwemmen.'],
  ['afleiden','Waarom drinken de kalfjes uit een fles?','Ze zijn nog te klein om zelf te eten.','Ze hebben dorst van het spelen.§Daar staat niets over in de tekst.','De boer heeft geen emmer.','Ze houden niet van gras.']]});
-TEKST(3,{titel:'Waarom hebben zebra’s strepen?',tekst:['Zebra’s zijn de enige paarden met strepen. Al heel lang vragen wetenschappers zich af waarom.','Eerst dachten ze dat de strepen zebra’s helpen om zich te verstoppen voor leeuwen. Maar leeuwen zien zebra’s ook gewoon met strepen.','Nu weten we meer. Vliegen landen bijna nooit op zebra’s. De strepen maken de vliegen in de war. Zo worden zebra’s minder vaak gestoken. Dat is belangrijk, want vliegen kunnen ziektes overbrengen.'],vragen:[
- ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','De strepen beschermen zebra’s waarschijnlijk tegen vliegen.','Zebra’s zijn paarden.§Dat is een detail.','Leeuwen eten zebra’s.','Wetenschappers weten niets.'],
+TEKST(3,{titel:'Waarom hebben zebra’s strepen?',tekst:['Zebra’s lijken op paarden, maar ze hebben strepen. Al heel lang vragen wetenschappers zich af waarom.','Eerst dachten ze dat de strepen zebra’s helpen om zich te verstoppen voor leeuwen. Maar leeuwen zien zebra’s ook gewoon met strepen.','Nu weten we meer. Vliegen landen bijna nooit op zebra’s. De strepen maken de vliegen in de war. Zo worden zebra’s minder vaak gestoken. Dat is belangrijk, want vliegen kunnen ziektes overbrengen.'],vragen:[
+ ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','De strepen beschermen zebra’s waarschijnlijk tegen vliegen.','Zebra’s lijken op paarden.§Dat is een detail.','Leeuwen eten zebra’s.','Wetenschappers weten niets.'],
  ['verbanden','Welk woord laat een tegenstelling zien in de tweede alinea?','Maar','Eerst','Al','gewoon'],
  ['verbanden','"Dat is belangrijk." Wat is belangrijk?','dat zebra’s minder vaak gestoken worden','dat leeuwen zebra’s zien','dat zebra’s paarden zijn','dat wetenschappers vragen stellen'],
  ['hoofdzaak','Hoe is de tekst opgebouwd?','vraag, oud idee, nieuw antwoord','probleem, oplossing, nog een probleem','verhaal met een begin en een eind','alleen een opsomming van dieren'],
@@ -279,7 +279,7 @@ PO({id:'S11.regels',niv:11,dom:'S',sub:'regels',naam:'Lastige spellingregels: tr
  'Welke spelling is goed?|tweeënhalf|twee en half|twee-en-half|tweeenhalf'
 ]);
 PO({id:'S12.regels',niv:12,dom:'S',sub:'regels',naam:'Spelling van bastaardwoorden en woorden uit het Latijn',tag:'regel',
-  uitleg:'Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), rhythme is ritme geworden, maar theorie (th), synthese (y), chaos (ch als k). Let op dubbele medeklinkers: accommodatie, commissie, millennium. Kijk bij twijfel naar verwante woorden of naar het Engels/Frans.'},[
+  uitleg:'Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is een woord wel vernederlandst: rhythme werd ritme. Let op dubbele medeklinkers: accommodatie, commissie, millennium. Kijk bij twijfel naar verwante woorden of naar het Engels/Frans.'},[
  'Welke spelling is goed?|accommodatie|accomodatie|acommodatie|akkommodatie',
  'Welke spelling is goed?|millennium|millenium|milennium|millenniun',
  'Welke spelling is goed?|commissie|comissie|kommissie|commisie',
