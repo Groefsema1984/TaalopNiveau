@@ -50,10 +50,10 @@ function doelNiveau(klas){ const m=String(klas||'').match(/^klas \d (\w+)/); ret
 const STARTNIVEAU_KLAS = Object.fromEntries(KLASSEN.map(k=>[k,startNiveau(k)]));
 function migreer(st){ if(st&&typeof st==='object'&&!st.ver) st.ver=VER; return st }
 const DOMEINEN = [
-  {id:'L',naam:'Lezen',kort:'Lezen',k:'#f08a09',ic:'📖'},
-  {id:'W',naam:'Woordenschat',kort:'Woorden',k:'#1b8fb0',ic:'💬'},
-  {id:'S',naam:'Spelling',kort:'Spelling',k:'#3f8f3a',ic:'✏️'},
-  {id:'Z',naam:'Grammatica en schrijven',kort:'Zinnen',k:'#7a5bd6',ic:'🧩'}
+  {id:'L',naam:'Lezen',kort:'Lezen',k:'#127F76',ic:'📖'},
+  {id:'W',naam:'Woordenschat',kort:'Woorden',k:'#1F6FA8',ic:'💬'},
+  {id:'S',naam:'Spelling',kort:'Spelling',k:'#C8651A',ic:'✏️'},
+  {id:'Z',naam:'Grammatica en schrijven',kort:'Zinnen',k:'#6544B8',ic:'🧩'}
 ];
 const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
 const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de check" is
