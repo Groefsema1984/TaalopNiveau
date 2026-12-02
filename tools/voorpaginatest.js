@@ -28,13 +28,19 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   await p.click('.topnav .vpnavlink'); await p.waitForTimeout(300);
   ok(await p.evaluate(()=>location.hash==='#inloggen'&&scherm==='inloggen'),'Inloggen opent de inlogpagina (#inloggen)');
   ok(await p.locator('#hId').count()===1&&await p.locator('#wNaam').count()===1,'inlogpagina: herstellen en nieuw account');
-  await p.click('text=Bekijk de demo'); await p.waitForTimeout(400);
-  ok(await p.evaluate(()=>S&&S.demo&&scherm==='instapIntro'),'demo zonder account werkt nog');
+  ok(await p.locator('text=Bekijk de demo').count()===0&&await p.locator('text=Probeer de demo').count()===0,'geen vrije demo zonder account of koppelcode');
+  await p.evaluate(()=>demoStart()); await p.waitForTimeout(400);
+  ok(await p.evaluate(()=>S&&S.demo&&S.demoTot>Date.now()&&scherm==='instapIntro'),'demo (alleen voor een presentatie) geldt maar een uur');
   // terugknop browser
   await p.click('.topnav .logo'); await p.waitForTimeout(300);
   ok(await p.evaluate(()=>scherm==='instapIntro'||scherm==='home'),'logo gaat met ingelogd kind naar het startscherm');
   const p2=await c.newPage(); await p2.goto(URL+'#inloggen'); await p2.waitForTimeout(400);
   ok(await p2.evaluate(()=>S&&S.naam&&scherm!=='inloggen'),'met een ingelogde leerling slaat #inloggen over');
+  // een oud demo-profiel op dit apparaat (zonder einddatum) geeft geen toegang meer
+  const c4=await b.newContext(); await c4.route(/unsplash|script\.google\.com|supabase/,r=>r.abort()); const p4=await c4.newPage();
+  await p4.goto(URL); await p4.evaluate(()=>{ localStorage.setItem(KEY,JSON.stringify(Object.assign(nieuweStaat(),{id:'DEMO-AB12',code:'DEMO',naam:'Demo',klas:'groep 7',demo:true}))) });
+  await p4.reload(); await p4.waitForTimeout(400);
+  ok(await p4.evaluate(()=>!S&&scherm==='welkom'),'oud demo-profiel is weg: terug naar de voorpagina');
   const c2=await b.newContext(); await c2.route(/unsplash|script\.google\.com|supabase/,r=>r.abort()); const p3=await c2.newPage(); p3.on('pageerror',e=>errs.push(e.message));
   await p3.goto(URL+'#inloggen'); await p3.waitForTimeout(400); ok(await p3.evaluate(()=>scherm==='inloggen'),'direct link #inloggen');
   await p3.goto(URL); await p3.waitForTimeout(300); await p3.click('.topnav .vpnavlink'); await p3.waitForTimeout(200); await p3.goBack(); await p3.waitForTimeout(300);
