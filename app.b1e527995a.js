@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1a29957799';
+const BOUW = 'b1e527995a';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -4080,6 +4080,93 @@ PO({id:'S12.regels',niv:12,dom:'S',sub:'regels',naam:'Spelling van bastaardwoord
 // ===== Slot van de vragenbank: leesleerdoelen maken uit alle teksten (dit bestand wordt als laatste geladen) =====
 leesLeerdoelen();
 
+// ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
+// Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
+// (werkwoordsvormen, meervoud, verkleinwoorden) oefent het ook door het zelf te typen.
+// 1) Zelf typen: leerdoelen met een vraagbank waarin elk antwoord één kort woord(groepje) is en de vraag
+//    duidelijk maakt wat er moet komen (een open plek met het hele werkwoord, "meervoud van", ...).
+// 2) Zin verbeteren: bij "Welke zin is goed?" ziet het kind één foute zin (een van de afleiders die maar een paar
+//    tekens verschilt) en typt de zin goed over. Hoofdletters en leestekens tellen dan mee.
+// 3) Koppelen: leerdoelen waarin elke vraag één woord of uitdrukking uitlicht en het antwoord een korte betekenis is.
+// Meerkeuze blijft bestaan; de app wisselt af. Spelling telt bij typen gewoon mee (geen tikfout-coulance in Taal).
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').trim();
+  // vraag waarin duidelijk is wat er moet komen: het hele werkwoord of grondwoord staat erbij, of het is een vaste opdracht
+  const OPEN_VRAAG=/___[^(]*\([a-zë .…]+\)|\(([a-zë ]+)\)\s*$|meervoud van|verkleinwoord van|maak je van|zelfstandig naamwoord hoort bij|^Eén [^,]+, (twee|drie|vier|zes|veel) …$/i;
+  // gesloten keuze die elk kind kent (de/het, hun/hen/zij, die/dat/wat): daar mag een open plek zonder hint
+  const GESLOTEN={'Z2.lidwoord':1,'Z7.hunhen':1,'Z9.betrekkelijk':1};
+  const NIET_OPEN=/Kies het goede woord|Welke? (zin|notatie|schrijfwijze|teken|leesteken)|afkorting|overtreffende trap/i;
+  const kortWoord=g=>{ const t=kaal(g); return t.length>0&&t.length<=30&&t.split(/\s+/).length<=3&&!/[.?!]$/.test(t)&&!/[<>]/.test(g) };
+  const openOk=(ld,q)=>kortWoord(q.goed)&&!NIET_OPEN.test(kaal(q.vraag))&&(OPEN_VRAAG.test(kaal(q.vraag))||(GESLOTEN[ld.id]&&/___/.test(q.vraag)));
+  const term=q=>{ const b=String(q.vraag).match(/<b>([^<]{2,60})<\/b>/); if(b) return b[1].trim();
+    const a=String(q.vraag).match(/"([^"]{2,70})"/); return a?a[1].trim():'' };
+  const lev=(a,b)=>{ if(Math.abs(a.length-b.length)>6) return 99; const d=Array.from({length:b.length+1},(_,i)=>i);
+    for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t } } return d[b.length] };
+  const ZIN_VRAAG=/^Welke? (zin|schrijfwijze|notatie)[^?]*\?$|^Welke zin is (goed|correct)/i;
+  // de foute zin die het dichtst bij de goede ligt (1 tot 4 tekens anders), anders geen
+  const bijnaZin=v=>{ const g=kaal(v.goed); let best=null, bd=5; v.fout.forEach(f=>{ const t=kaal(f[0]); const d=lev(t,g); if(d>0&&d<bd){ bd=d; best=t } }); return best };
+  let open=0, kp=0, verb=0;
+  for(const ld of LDS){
+    const pool=ld.pool; if(!pool||!pool.length||ld.dom==='L'||ld.antw) continue;
+    // 1) zelf typen: alleen de vragen die er geschikt voor zijn (de rest blijft meerkeuze)
+    const ok=pool.filter(q=>openOk(ld,q));
+    if(ok.length>=4&&ok.length>=pool.length/2){
+      ld.openOk=v=>openOk(ld,v);
+      ld.antw=v=>kaal(v.goed);
+      ld.fouten=v=>v.fout.map(f=>[kaal(f[0]),f[1]||'',f[2]||ld.tag||'']);
+      open++; continue;
+    }
+    // 1b) verwarwoorden: zelf typen, met de twee woorden die je door elkaar haalt als hint
+    const vw=pool.filter(q=>/^Kies het goede woord/.test(kaal(q.vraag))&&kortWoord(q.goed)&&q.fout.length&&kortWoord(q.fout[0][0]));
+    if(ld.niv>=3&&vw.length>=4&&vw.length>=pool.length/2){
+      ld.typVerwar=true;
+      ld.openOk=v=>/^Kies het goede woord/.test(kaal(v.vraag))&&kortWoord(v.goed)&&v.fout.length>0&&kortWoord(v.fout[0][0]);
+      ld.antw=v=>kaal(v.goed);
+      ld.fouten=v=>v.fout.map(f=>[kaal(f[0]),f[1]||'',f[2]||ld.tag||'']);
+      open++; continue;
+    }
+    // 2) zin verbeteren (vanaf groep 5)
+    const zin=pool.filter(q=>ZIN_VRAAG.test(kaal(q.vraag))&&kaal(q.goed).length<=90&&bijnaZin(q));
+    if(ld.niv>=3&&zin.length>=4&&zin.length>=pool.length/2){
+      ld.verbeter=true; ld.hoofd=true; ld.leesteken=true;
+      ld.openOk=v=>ZIN_VRAAG.test(kaal(v.vraag))&&!!bijnaZin(v);
+      ld.antw=v=>kaal(v.goed);
+      ld.fouten=v=>v.fout.map(f=>[kaal(f[0]),f[1]||'Deze zin is nog niet goed. Kijk naar hoofdletters, leestekens en spelling.',f[2]||ld.tag||'']);
+      verb++; continue;
+    }
+    // 3) koppelen
+    if(ld.koppel) continue;
+    // alleen vragen met hetzelfde patroon (bv. 'Wat betekent: "#"?'), zodat het uitgelichte deel echt het onderwerp is
+    const patroon=q=>{ const t=term(q); return t?kaal(String(q.vraag).split(t).join('#')):'' };
+    const n={}; pool.forEach(q=>{ const p=patroon(q); if(p) n[p]=(n[p]||0)+1 });
+    const BETEKENIS=/\bWat (betekent|bedoelt|bedoel je|doet|doe je|is een|is de|is het)\b/i;
+    const vaak=Object.keys(n).filter(p=>n[p]>=5);
+    const paren=[], links=new Set(), rechts=new Set();
+    pool.forEach(q=>{ const t=term(q), g=kaal(q.goed); if(!t||!g||g.length>60||/___|~/.test(q.vraag)||!(vaak.includes(patroon(q))||BETEKENIS.test(kaal(q.vraag)))) return;
+      const lk=t.toLowerCase(), rk=g.toLowerCase(); if(links.has(lk)||rechts.has(rk)) return; links.add(lk); rechts.add(rk); paren.push([esc(t),esc(g)]) });
+    if(paren.length>=5){ ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:r.shuffle(paren).slice(0,4)}); kp++ }
+  }
+  // een open vorm bij een vraag die er niet geschikt voor is → meerkeuze met hetzelfde zaadje
+  const _maakItemVorm=maakItem;
+  maakItem=function(id,opt={}){ let it=_maakItemVorm(id,opt); const ld=LD[id];
+    if(ld&&ld.openOk&&(it.vorm==='open'||it.vorm==='faded2')&&!ld.openOk(it.v)) it=_maakItemVorm(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
+    if(ld&&ld.typVerwar&&it.vorm==='open'){ const twee=[kaal(it.v.goed),kaal(it.v.fout[0][0])].sort((a,b)=>a.localeCompare(b,'nl'));
+      it.vraag=String(it.vraag).replace('Kies het goede woord','Typ het goede woord')+`<br><i>Kies uit: ${esc(twee[0])} of ${esc(twee[1])}</i>` }
+    if(ld&&ld.verbeter&&it.vorm==='open'){ it.vraag=`Deze zin bevat een fout. Typ de zin goed over.<span class="breedvak"></span><br><i>${esc(bijnaZin(it.v))}</i>` }
+    return it };
+  // synoniemen en tegenstellingen: koppelen met de woordenlijst van het niveau (verzameld uit de generator)
+  for(const ld of LDS){ if(ld.sub!=='relaties'||ld.koppel||!/\.relaties$/.test(ld.id)) continue;
+    const syn=new Map(), teg=new Map();
+    for(let s=1;s<=400;s++){ let v; try{ v=ld.gen(RNG(s*31+7)) }catch(e){ break } if(!v||!v.e) break;
+      if(v.e.syn&&!syn.has(v.e.w)) syn.set(v.e.w,v.e.syn); if(v.e.teg&&!teg.has(v.e.w)) teg.set(v.e.w,v.e.teg) }
+    const uniek=m=>{ const r=new Set(), out=[]; m.forEach((b,w)=>{ const k=b.toLowerCase(); if(!r.has(k)&&!m.has(b)){ r.add(k); out.push([esc(w),esc(b)]) } }); return out };
+    const ps=uniek(syn), pt=uniek(teg);
+    if(ps.length>=5) ld.koppel=(v,r)=>({vraag:'Koppel elk woord aan een woord dat (bijna) hetzelfde betekent.',paren:r.shuffle(ps).slice(0,4)});
+    else if(pt.length>=5) ld.koppel=(v,r)=>({vraag:'Koppel elk woord aan het tegenovergestelde.',paren:r.shuffle(pt).slice(0,4)});
+    if(ld.koppel) kp++ }
+  if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__vormenExtra={open,verbeter:verb,koppel:kp};
+})();
+
 // ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij taal is dat de regel of de
 // strategie: na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
@@ -4494,7 +4581,7 @@ function toonFeedback(it,res){
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
     const zf=res.zeker===true?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
-    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>.</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
+    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?"":"."}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1';
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
