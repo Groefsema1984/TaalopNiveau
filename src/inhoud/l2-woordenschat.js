@@ -250,7 +250,7 @@ woordenschat(12,[
  'deductie|het afleiden van een conclusie uit algemene regels|Via ~ kwam de detective tot de dader.||inductie',
  'inductie|het afleiden van een algemene regel uit losse waarnemingen|Na honderd witte zwanen concludeerde hij via ~ dat alle zwanen wit zijn.||deductie',
  'eufemisme|een verzachtende omschrijving voor iets onaangenaams|"Heengaan" is een ~ voor sterven.||',
- 'ironie|iets zeggen terwijl je het tegenovergestelde bedoelt|"Lekker weertje," zei hij vol ~ in de stromende regen.||',
+ 'ironie|iets zeggen terwijl je het tegenovergestelde bedoelt|"Lekker weertje", zei hij vol ~ in de stromende regen.||',
  'suggestief|iets doet vermoeden zonder het te zeggen|De vraag van de journalist was erg ~.||',
  'hegemonie|overheersing, een dominante positie|De ~ van het bedrijf op de markt is zorgwekkend.|overheersing|',
  'dogmatisch|vasthoudend aan een leer zonder kritiek toe te laten|Hij is erg ~ in zijn opvattingen.|star|ruimdenkend',
@@ -489,7 +489,7 @@ P({id:'W10.figuurlijk',niv:10,dom:'W',sub:'figuurlijk',naam:'Ironie, sarcasme en
  'Wat betekent "met een korreltje zout nemen"?|iets niet helemaal letterlijk of serieus nemen|iets lekkerder maken|iets precies volgen|iets weggooien',
  'Een politicus noemt een bezuiniging "een herschikking van middelen". Wat doet hij?|hij gebruikt een verzachtende omschrijving (eufemisme)|hij overdrijft|hij is ironisch|hij geeft een definitie',
  'Wat is een <b>retorische vraag</b>?|een vraag waarop je geen antwoord verwacht, om iets te benadrukken|een moeilijke vraag|een vraag in een toets|een vraag aan een politicus',
- '"Gelukkig hebben we nog geen gebrek aan regels," schrijft de columnist over alle nieuwe regels. Welke toon?|ironisch, hij vindt het te veel regels|blij met de regels|neutraal|verdrietig',
+ '"Gelukkig hebben we nog geen gebrek aan regels", schrijft de columnist over alle nieuwe regels. Welke toon?|ironisch, hij vindt het te veel regels|blij met de regels|neutraal|verdrietig',
 ]);
 P({id:'W11.figuurlijk',niv:11,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen in betogen en columns',
   uitleg:'Schrijvers van betogen en columns gebruiken uitdrukkingen om hun mening kracht bij te zetten. Begrijp je de uitdrukking, dan begrijp je vaak het standpunt.'},[
