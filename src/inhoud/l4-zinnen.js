@@ -43,12 +43,12 @@ VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees alle zinnen
  'Zet de woorden in de goede volgorde.|Na # school # speel # ik # buiten.']);
 P(Z_('Z2.lidwoord',2,'woordsoorten','De of het?','Voor een zelfstandig naamwoord staat de, het of een. Een verkleinwoord is altijd een het-woord: het huisje. Meervoud is altijd de: de huizen.',{flits:true,tag:'woordsoort'}),[
  'Welk woord past? ___ huis is groot.|Het|De§Huis is een het-woord.|Een§Een begint hier met een hoofdletter maar zegt niet welk huis.',
- 'Welk woord past? ___ tafel is rond.|De|Het§Tafel is een de-woord.|Den',
+ 'Welk woord past? ___ tafel is rond.|De|Het§Tafel is een de-woord.|Dat§Tafel is een de-woord: die tafel, niet dat tafel.',
  'Welk woord past? ___ boompje groeit.|Het|De§Een verkleinwoord is altijd een het-woord.|Des',
  'Welk woord past? ___ kinderen spelen.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
- 'Welk woord past? ___ paard eet hooi.|Het|De§Paard is een het-woord.|Den',
+ 'Welk woord past? ___ paard eet hooi.|Het|De§Paard is een het-woord.|Die§Paard is een het-woord: dat paard, niet die paard.',
  'Welk woord past? ___ appel is rood.|De|Het§Appel is een de-woord.|Des',
- 'Welk woord past? ___ meisje lacht.|Het|De§Meisje is een verkleinwoord: het.|Den',
+ 'Welk woord past? ___ meisje lacht.|Het|De§Meisje is een verkleinwoord: het.|Die§Meisje is een het-woord: dat meisje, niet die meisje.',
  'Welk woord past? ___ boeken liggen op tafel.|De|Het§Meervoud is altijd de.|Een',
  'uitleg:Verkleinwoord: het. Meervoud: de. De rest moet je leren door het vaak te horen en te lezen.']);
 T(Z_('Z2.werkwoord',2,'woordsoorten','Tik het werkwoord aan','Een werkwoord zegt wat iemand doet (lopen, eten) of is. Je kunt er "ik" voor zetten: ik loop, ik eet.',{tag:'woordsoort'}),[
@@ -228,7 +228,7 @@ P(Z_('Z9.zinsdelen',9,'zinsdelen','Zinsdelen benoemen','Ontleed in vaste volgord
  'Welk zinsdeel is <b>aan de directeur</b>? <i>De leerlingen boden aan de directeur een petitie aan.</i>|meewerkend voorwerp|voorzetselvoorwerp§Aanbieden heeft geen vast voorzetsel; aan wie? → meewerkend voorwerp.|bijwoordelijke bepaling|lijdend voorwerp',
  'Welk zinsdeel is <b>op een antwoord</b>? <i>Wij wachten al weken op een antwoord.</i>|voorzetselvoorwerp|bijwoordelijke bepaling§Wachten op is een vaste combinatie.|meewerkend voorwerp|lijdend voorwerp',
  'Welk zinsdeel is <b>een goede leider</b>? <i>Zij bleek een goede leider.</i>|naamwoordelijk deel van het gezegde|lijdend voorwerp§Bleek is een koppelwerkwoord: er is geen lijdend voorwerp.|onderwerp|bijwoordelijke bepaling',
- 'Welk zinsdeel is <b>door de wind</b>? <i>Het dak werd door de wind beschadigd.</i>|bijwoordelijke bepaling (handelende persoon)|onderwerp§Het onderwerp is het dak.|lijdend voorwerp§In een lijdende zin is er geen lijdend voorwerp.|meewerkend voorwerp',
+ 'Welk zinsdeel is <b>door de wind</b>? <i>Het dak werd door de wind beschadigd.</i>|handelend voorwerp (een soort bijwoordelijke bepaling)|onderwerp§Het onderwerp is het dak.|lijdend voorwerp§In een lijdende zin is er geen lijdend voorwerp.|meewerkend voorwerp',
  'Welk zinsdeel is <b>het verslag</b>? <i>Het verslag heeft de docent gisteren nagekeken.</i>|lijdend voorwerp|onderwerp§Wie heeft nagekeken? De docent. Het verslag is wat er nagekeken is.|bijwoordelijke bepaling|meewerkend voorwerp',
  'Welk zinsdeel is <b>tijdens de pauze</b>? <i>Tijdens de pauze speelden de leerlingen een spel.</i>|bijwoordelijke bepaling|voorzetselvoorwerp§Spelen heeft geen vast voorzetsel; het zegt wanneer.|onderwerp|meewerkend voorwerp',
  'Welk zinsdeel is <b>dat het gaat regenen</b>? <i>Ik denk dat het gaat regenen.</i>|lijdend voorwerp (een bijzin)|onderwerp|bijwoordelijke bepaling|meewerkend voorwerp',
@@ -311,7 +311,7 @@ P(Z_('Z12.formuleren',12,'formuleren','Precies formuleren op 4F-niveau','Op 4F-n
  'Welke zin is correct?|Dit voorstel verdient de voorkeur boven het vorige.|Dit voorstel verdient de voorkeur dan het vorige.§Voorkeur … boven, niet dan.|Dit voorstel heeft de voorkeur als het vorige.|Dit voorstel verdient de voorkeur over het vorige.',
  'Welke zin is correct?|Het kabinet is er niet in geslaagd de doelen te halen.|Het kabinet is er niet in gelukt de doelen te halen.§Contaminatie: erin slagen + lukken.|Het kabinet is niet geslaagd de doelen te halen.|Het kabinet is er niet in geslaagd om de doelen te halen te.',
  'Welke zin is correct?|Dit betekent een verbetering ten opzichte van vorig jaar.|Dit betekent een verbetering ten opzichte tot vorig jaar.§Ten opzichte van, niet tot.|Dit betekent een verbetering in vergelijking met vorig jaar mee.|Dit betekent een verbetering in opzichte van vorig jaar.',
- 'Welke zin is ondubbelzinnig?|De politie heeft de demonstranten met spandoeken weggestuurd; de spandoeken waren van de demonstranten.|De politie stuurde de demonstranten met spandoeken weg.§Hadden de demonstranten of de politie de spandoeken?|Met spandoeken stuurde de politie de demonstranten weg.|De demonstranten werden met spandoeken door de politie weggestuurd.',
+ 'Welke zin is dubbelzinnig?|De politie stuurde de demonstranten met spandoeken weg.|De politie stuurde de demonstranten, die spandoeken bij zich hadden, weg.§Hier is duidelijk dat de demonstranten de spandoeken hadden.|De demonstranten werden met hun spandoeken in de hand door de politie weggestuurd.§Hier is duidelijk dat de demonstranten de spandoeken hadden.|De politie, die geen spandoeken had, stuurde de demonstranten weg.§Hier is duidelijk dat de politie geen spandoeken had.',
  'Welke zin is correct?|Niemand twijfelt eraan dat het klimaat verandert.|Niemand twijfelt er niet aan dat het klimaat verandert.§Dubbele ontkenning: niemand + niet.|Niemand betwijfelt eraan dat het klimaat verandert.§Contaminatie: twijfelen aan + betwijfelen.|Niemand twijfelt erover dat het klimaat verandert.',
  'Welke zin is correct?|Het besluit is genomen naar aanleiding van de klachten.|Het besluit is genomen naar aanleiding door de klachten.|Het besluit is genomen naar aanleiding over de klachten.|Het besluit is genomen in aanleiding van de klachten.§Naar aanleiding van, niet in.',
  'Welke zin is correct?|Zowel de inhoud als de vorm schiet tekort.|Zowel de inhoud als ook de vorm schiet tekort.§Zowel … als, zonder ook.|Zowel de inhoud alsmede de vorm schiet tekort.|Zowel de inhoud en de vorm schiet tekort.§Zowel … als, niet en.',

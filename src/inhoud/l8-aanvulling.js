@@ -237,7 +237,7 @@ P(Z_('Z12.woordsoorten',12,'woordsoorten','Taalbeschouwing: modaliteit en woordk
  'Welke formulering drukt de minste zekerheid uit?|Het zou kunnen dat de prijzen stijgen.|De prijzen stijgen.|De prijzen zullen stijgen.|Het staat vast dat de prijzen stijgen.',
  'Wat is de functie van "blijkt" in: <i>Het plan blijkt te duur.</i>?|Het geeft aan dat de conclusie op waarneming of onderzoek berust.|Het maakt de zin onzekerder dan "is".§"Blijkt" baseert zich juist op een vaststelling.|Het is een hulpwerkwoord van tijd.|Het verbergt het onderwerp.',
  'Wat is een nominalisatie?|een werkwoord of bijvoeglijk naamwoord dat als zelfstandig naamwoord wordt gebruikt (beslissen → de besluitvorming)|een zin zonder onderwerp|een lijdende vorm|een samengesteld woord',
- 'Wat is het effect van: <i>Er wordt besloten tot sluiting van de afdeling.</i>?|De verantwoordelijke blijft onzichtbaar en de tekst wordt afstandelijk.|De tekst wordt persoonlijker.|De zin wordt actiever.|De lezer weet precies wie besluit.',
+ 'Wat is het effect van deze zin? <i>Er wordt besloten tot sluiting van de afdeling.</i>|De verantwoordelijke blijft onzichtbaar en de tekst wordt afstandelijk.|De tekst wordt persoonlijker.|De zin wordt actiever.|De lezer weet precies wie besluit.',
  'Welke herschrijving is het meest direct?|Het bestuur sluit de afdeling.|Tot sluiting van de afdeling wordt overgegaan.|De sluiting van de afdeling is besloten.|Er is sprake van sluiting van de afdeling.',
  'Welk woord heeft hier een deontische (verplichtende) betekenis? <i>Leerlingen moeten hun telefoon inleveren.</i>|moeten|leerlingen|hun|inleveren',
  'Welk woord heeft hier een epistemische (zekerheids)betekenis? <i>Hij moet de trein gemist hebben.</i>|moet|hij|trein|gemist',
