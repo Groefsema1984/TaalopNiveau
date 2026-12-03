@@ -13,7 +13,7 @@ const VP = {
   kop: 'Taal oefenen op precies het goede niveau',
   intro: 'Taal op Niveau is een online oefenprogramma voor groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het lezen, woordenschat, spelling en grammatica precies op het eigen niveau, met uitleg bij elke fout.',
   usp: ['Op het eigen niveau', 'Uitleg bij elke fout', 'Teksten worden voorgelezen'],
-  film: { src: 'demo/uitleg-taal.mp4', poster: 'demo/poster-taal.jpg', tekst: 'Zo werkt Taal op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
+  film: { src: 'demo/uitleg-taal.mp4', poster: 'demo/poster-taal-v2.jpg', tekst: 'Zo werkt Taal op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
   onderdelen: [
     ['Lezen', 'Begrijpend lezen met teksten op het eigen niveau, van korte verhaaltjes tot betogen. Elke tekst kan worden voorgelezen.'],
     ['Woordenschat', 'Woorden begrijpen en gebruiken: betekenis, synoniemen, spreekwoorden en woorden uit schoolvakken.'],
@@ -140,3 +140,20 @@ SCHERMEN.inloggen = function () {
    <p class="mid zacht" style="margin-top:22px">Ben je leerkracht? <a href="#" onclick="go('docentLogin');return false">Log hier in als docent</a>.</p>
    ${installLink()}</div>${VOET()}`;
 };
+
+// Kop en hero van de voorpagina als één vlak (zoals op op-niveau.nl): de hoogtes gaan naar CSS, zodat raster en kleurverloop doorlopen.
+function vpNaad() {
+  const k = document.querySelector('.topnav'), h = document.querySelector('.vpheld');
+  if (!k || !h) { document.body.classList.remove('vpnaad'); return; }
+  document.body.style.setProperty('--kopH', k.offsetHeight + 'px');
+  document.body.style.setProperty('--heldH', h.offsetHeight + 'px');
+  document.body.classList.add('vpnaad');
+}
+(function () {
+  const app = document.getElementById('app');
+  if (app && window.MutationObserver) new MutationObserver(vpNaad).observe(app, { childList: true });
+  window.addEventListener('resize', vpNaad);
+  const k = document.querySelector('.topnav');
+  if (window.ResizeObserver) { const ro = new ResizeObserver(vpNaad); if (k) ro.observe(k); if (app) ro.observe(app); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(vpNaad);
+})();
