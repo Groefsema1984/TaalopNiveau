@@ -426,3 +426,6 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .vpzuskaart[data-vak="rekenen"]{border-top-color:#C8651A}.vpzuskaart[data-vak="taal"]{border-top-color:#127F76}.vpzuskaart[data-vak="topo"]{border-top-color:#9A6B00}
 .vpzuskaart h3{margin:2px 0}.vpzuskaart p{margin:0 0 6px;color:var(--zacht)}.vpzuskaart b{color:var(--knop)}
 .vpzuskaart:hover{border-color:var(--knop)}
+/* zin verbeteren: hele zin overtypen → breed invulvak */
+#qbody:has(.breedvak) .reken.taalin{display:block;width:100%;max-width:none}
+#qbody:has(.breedvak) .taalin input{width:100%;max-width:none;box-sizing:border-box}
