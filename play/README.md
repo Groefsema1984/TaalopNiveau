@@ -32,7 +32,7 @@ Alternatief (Claude of een terminal): `npm i -g @bubblewrap/cli`, dan in deze ma
 **Naam:** Taal op Niveau
 **Korte beschrijving (max. 80 tekens):** Lezen, woorden, spelling en grammatica oefenen op je eigen niveau.
 **Categorie:** Onderwijs · **Doelgroep:** 6 t/m 12 jaar en 13 jaar en ouder (valt onder het Families-beleid)
-**Contact:** info@rekenenopniveau.nl · **Privacyverklaring:** https://taal-op-niveau.nl/privacy (nog te maken)
+**Contact:** info@op-niveau.nl · **Privacyverklaring:** https://taal-op-niveau.nl/privacy (nog te maken)
 
 **Volledige beschrijving:**
 
