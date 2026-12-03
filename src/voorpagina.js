@@ -117,7 +117,7 @@ SCHERMEN.inloggen = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
   const tegel = (ey, t, x, knop, actie) => `<div class="kaart vptegel"><span class="eyebrow vpey">${ey}</span><h3>${t}</h3><p class="zacht">${x}</p><button class="knop vol" onclick="${actie}">${knop}</button></div>`;
   const tegels = [
-    typeof PILOTS !== 'undefined' ? tegel('School', 'Ik heb een kaartje van school', 'Log in met de code op je kaartje.', 'Inloggen met kaartje', "go('pilotWelkom')") : '',
+    tegel('School', 'Ik heb een kaartje van school', 'Log in met de code op je kaartje.', 'Inloggen met kaartje', "go('pilotWelkom')"),
     typeof GEZIN !== 'undefined' && GEZIN.url ? tegel('Thuis', 'Thuis met een ouderaccount', 'Je ouder maakt een koppelcode in het ouderportaal.', 'Koppel dit apparaat', "go('gezinKoppel')") : ''
   ].filter(Boolean);
   return `<div class="wrap vpinlog" style="max-width:1000px">

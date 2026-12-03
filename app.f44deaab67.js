@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1d72db9499';
+const BOUW = 'f44deaab67';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -202,11 +202,19 @@ const SERVER_MIN = 3;
 // welke server: docentacties altijd naar de eigen server, leerlingacties naar die van het ouderaccount als dat gekoppeld is
 function serverUrl(data){ if(data&&data.docentcode!==undefined) return DATA_ENDPOINT_URL; return (S&&S.srv)||DATA_ENDPOINT_URL }
 async function api(actie,data,url){
-  let r; try{ r=await fetch(url||serverUrl(data),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
+  // school op het platform (school.js): de leerkracht is ingelogd met de docentcode van de groep (DOC.token)
+  const sch=!!(data&&data.docentcode!==undefined&&typeof DOC!=='undefined'&&DOC.token);
+  if(sch&&actie==='itemanalyse') return {ok:true,min:30,sjablonen:[]};   // de analyse van de opgaven doet Op Niveau centraal
+  if(sch&&(actie==='sjabloonstatus'||actie==='steminstelling')) throw new Error('Dit regelt Op Niveau voor alle scholen tegelijk.');
+  const body=Object.assign({actie:sch&&SCHOOL_ACTIE[actie]||actie},data), kop={'Content-Type':'text/plain;charset=utf-8'};
+  if(sch){ delete body.docentcode; kop.Authorization='Bearer '+DOC.token }
+  let r; try{ r=await fetch(sch?schoolSrv():url||serverUrl(data),{method:'POST',headers:kop,body:JSON.stringify(body)}) }
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
   try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
-  serverVersie=j.sv||1; if(!j.ok) throw new Error(j.fout||'Serverfout');
+  if(sch&&r.status===401){ docentSchoolUit(); throw new Error(j.fout||'Log opnieuw in met de docentcode.') }
+  serverVersie=sch?99:(j.sv||1); if(!j.ok) throw new Error(j.fout||'Serverfout');
+  if(sch) j=schoolAntwoord(actie,j);
   // docentenscherm: gegevens die (deels) door leerlingen zijn ingevuld, kunnen nooit HTML of script worden
   return data&&data.docentcode!==undefined?ontsmet(j):j;
 }
@@ -232,10 +240,12 @@ async function sync(){
   const upd=S.upd, metStaat=upd!==laatstVerstuurd();
   try{
     // gezin: naam en groep beheert de ouder in het portaal; de stand van het abonnement hoort niet in de staat
-    const uit=()=>S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S;
-    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{}));
-    if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
-    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin) Object.assign(S,bew) }
+    // school: de voornaam blijft op het apparaat; het klassenoverzicht krijgt een kleine samenvatting met alleen getallen
+    const uit=()=>S.school?Object.assign({},S,{naam:'',school:undefined,klasinst:undefined}):S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S;
+    const extra=()=>S.school&&typeof samenvattingRij==='function'?{samenvatting:samenvattingRij()}:{};
+    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?Object.assign({staat:uit()},extra()):{}));
+    if(j.vraagStaat) j=await api('sync2',Object.assign({id:S.id,code:S.code,staat:uit(),events:[]},extra()));
+    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang,school:S.school}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin||bew.school) Object.assign(S,bew) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
     const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
     if(j.klasinst) S.klasinst=j.klasinst;
@@ -4305,7 +4315,8 @@ function menu(){
 }
 function profiel(){
   const p=$('#profiel'); if(!p) return;
-  if(!S||!S.naam){ p.innerHTML=`<a class="vpnavlink" href="https://op-niveau.nl/account.html">Ouderportaal</a>${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen leerling</a>`}`; return }
+  if(!S||!S.naam){ if(SCHOOL){ p.innerHTML=scherm==='pilotWelkom'||scherm==='welkom'?'':`<button class="knop zacht klein" onclick="go('docentLogin')">Docent</button>`; return }
+    p.innerHTML=`<a class="vpnavlink" href="https://op-niveau.nl/account.html">Ouderportaal</a>${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen leerling</a>`}`; return }
   p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
 }
 function melding(t,ms=3500){ const d=document.createElement('div'); d.className='melding'; d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
@@ -4338,7 +4349,7 @@ async function herstelAccount(){
   catch(e){ melding(esc(e.message)) }
 }
 function kiesKlas(){ const k=$('#kKlas').value; if(!KLASSEN.includes(k)){ melding('Kies je groep of klas.'); return } S.klas=k; S.klasU=Date.now(); bewaar(); go(S.niv?'home':'instapIntro') }
-function uitloggen(){ if(!confirm(S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
+function uitloggen(){ if(!confirm(S&&S.school?'Weet je zeker dat je wilt uitloggen? Met de code op je kaartje log je later weer in.':S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
 
 const SCHERMEN = {
 // welkom (voorpagina) en inloggen staan in voorpagina.js
@@ -4439,7 +4450,7 @@ klasKiezen(){
 },
 account(){
   return `<div class="wrap smal"><h1>Account</h1><div class="kaart">
-   ${S.gezin?`<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · thuis met ouderaccount</p>
+   ${S.school?schoolAccountHtml():S.gezin?`<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · thuis met ouderaccount</p>
    <p class="klein zacht">Naam en groep past je ouder aan in <a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">het ouderportaal</a>.${S.toegang&&S.toegang.tot?' Abonnement loopt tot '+datumKort(S.toegang.tot)+'.':''}</p>`:
    `<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · <a href="#" onclick="go('klasKiezen');return false">groep of klas wijzigen</a></p>
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
@@ -4833,7 +4844,7 @@ function sjabloonFilter(ld,vs){
 async function haalSjablonen(){
   if(!serverModus()||demoModus) return;
   if(Date.now()-(SJ.t||0)<6*36e5) return;          // hooguit eens per 6 uur
-  try{ const j=await api('sjablonen',{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
+  try{ const j=await api('sjablonen',S&&(S.gezin||S.school)?{id:S.id,code:S.code}:{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
 }
 // is de leerling sterk op dit onderdeel? (voor de discriminatie: maken sterke leerlingen hem vaker goed?)
 const leerlingSterk = it => !!S&&(it.niv<(S.niv||1)||domB(it.niv,it.dom)>=DREMPEL);
@@ -5392,9 +5403,10 @@ let DOC={code:'',data:null,klas:''};
 function metStaat(st,f){ const oud=S; S=Object.assign(nieuweStaat(),st); try{ return f() } finally { S=oud } }
 
 SCHERMEN.docentLogin=function(){
+  if(DOC.token&&!DOC.data&&!DOC.bezig){ DOC.bezig=true; setTimeout(()=>docentSchoolStart().finally(()=>{DOC.bezig=false}),0) }
   if(gsMaster()&&serverModus()&&!DOC.data&&!DOC.masterBezig){ DOC.masterBezig=true; setTimeout(()=>masterIn(gsMasterCode(),true),0) }
   return `<div class="wrap" style="max-width:520px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Docent</span><h2 style="margin:6px 0 10px">Docentendashboard</h2>
-   ${serverModus()?`<label class="label">Docentcode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop vol" onclick="docentIn()">Inloggen</button></div>`:
+   ${serverModus()||SCHOOL?`<label class="label">Docentcode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop vol" onclick="docentIn()">Inloggen</button></div>`:
    `<p class="zacht">Testmodus: er is nog geen server ingesteld. Je ziet alleen de leerling op dit apparaat.</p><div class="voet"><button class="knop vol" onclick="docentLokaal()">Bekijk leerling op dit apparaat</button></div>
    <label class="label">Ontwikkelaarscode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop zacht" onclick="docentIn()">Ontgrendel</button></div>`}
    <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'home':'inloggen')">← Terug</button></div></div></div>`;
@@ -5402,6 +5414,7 @@ SCHERMEN.docentLogin=function(){
 async function docentIn(){
   const code=$('#dCode')?$('#dCode').value.trim():''; if(!code) return;
   if(/^demo$/i.test(code)) return docentDemo();
+  if(isDocentcode(code)) return docentSchoolIn(code);   // docentcode van de groep (platform van Op Niveau)
   if(await gsMasterIn(code)) return masterIn(gsMasterCode(),false);
   try{ const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; go('docent') }catch(e){ melding(esc(e.message)) }
 }
@@ -5428,7 +5441,7 @@ function docentLokaal(){
     'Lezen %':domB(S.niv,'L'),'Woordenschat %':domB(S.niv,'W'),'Spelling %':domB(S.niv,'S'),'Grammatica en schrijven %':domB(S.niv,'Z'),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas).length};
   DOC.data={klassen:KLASSEN,leerlingen:[r],topfouten:[],klasinst:{},lokaal:true}; go('docent');
 }
-async function docentVernieuw(){ if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent') }catch(e){ melding(esc(e.message)) } }
+async function docentVernieuw(){ if(DOC.data&&DOC.data.lokaal) return docentLokaal(); if(DOC.data&&DOC.data.demo) return docentDemo(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent') }catch(e){ melding(esc(e.message)) } }
 
 const KOLOM=['Lezen %','Woordenschat %','Spelling %','Grammatica en schrijven %'];
 SCHERMEN.docent=function(){
@@ -5437,7 +5450,7 @@ SCHERMEN.docent=function(){
   const pc=v=>v===''||v==null?'<td class="zacht">–</td>':`<td><span class="pctcel ${v>=80?'hoog':v<50?'laag':''}">${v}%</span></td>`;
   const perNiv={}; ll.forEach(l=>{ const n=l['Huidig niveau']||0; perNiv[n]=(perNiv[n]||0)+1 });
   const inst=DOC.klas&&d.klasinst?d.klasinst[DOC.klas]:null;
-  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
+  return `<div class="wrap"><div class="top"><h1>Docentendashboard${d.school?' · '+esc(d.school.naam):''}</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button>${DOC.token?'<button class="knop zacht klein" onclick="docKaartjesSchool()">Codekaartjes</button>':'<button class="knop zacht klein" onclick="docStem()">Voorleesstem</button>'}<button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${DOC.token?'<button class="knop zacht klein" onclick="docentUitloggen()">Uitloggen</button>':''}${d.lokaal||DOC.token?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
    ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Taaltoets mag automatisch open</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
@@ -5445,7 +5458,7 @@ SCHERMEN.docent=function(){
    ${terugblikHtml(d)}
    ${signaalSamenvatting(ll)}
    <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th>${KOLOM.map(k=>`<th>${k.replace(' %','').replace('Grammatica en schrijven','Zinnen')}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>Signalen</th><th>ID / code</th></tr></thead><tbody>
-   ${ll.map(l=>`<tr class="klik" onclick="docentLeerling('${esc(l['Leerling-ID'])}')"><td><b>${esc(l.Naam)}</b></td><td>${esc(l.Klas)}</td><td><b>${l['Huidig niveau']||'–'}</b></td>${KOLOM.map(k=>pc(l[k])).join('')}<td>${l['Open fouten']||0}</td><td>${l['Zeker én fout (open)']?`<b style="color:var(--fout)">${l['Zeker én fout (open)']}</b>`:0}</td><td>${l['Toetsen geslaagd']||0}</td><td>${l['Oefentijd deze week (min)']||0}</td><td>${datumKort(l['Laatst gezien'])}</td><td class="klein">${signalenHtml(l)}</td><td class="zacht klein">${esc(l['Leerling-ID'])}<br>${esc(l.Herstelcode||'')}</td></tr>`).join('')||'<tr><td colspan="13" class="zacht">Nog geen leerlingen.</td></tr>'}
+   ${ll.map(l=>`<tr class="klik" onclick="docentLeerling('${esc(l['Leerling-ID'])}')"><td><b>${esc(l.Naam)}</b></td><td>${esc(l.Klas)}</td><td><b>${l['Huidig niveau']||'–'}</b></td>${KOLOM.map(k=>pc(l[k])).join('')}<td>${l['Open fouten']||0}</td><td>${l['Zeker én fout (open)']?`<b style="color:var(--fout)">${l['Zeker én fout (open)']}</b>`:0}</td><td>${l['Toetsen geslaagd']||0}</td><td>${l['Oefentijd deze week (min)']||0}</td><td>${datumKort(l['Laatst gezien'])}</td><td class="klein">${signalenHtml(l)}</td><td class="zacht klein">${DOC.token?'':esc(l['Leerling-ID'])+'<br>'+esc(l.Herstelcode||'')}</td></tr>`).join('')||'<tr><td colspan="13" class="zacht">Nog geen leerlingen.</td></tr>'}
    </tbody></table></div>
    ${d.topmisc&&d.topmisc.length?`<h2 class="sectie">Denkfouten${DOC.klas?' in '+esc(DOC.klas):''}</h2><p class="zacht klein">Fouten gegroepeerd per misconceptie, over alle leerdoelen heen. Begin bij de bovenste: die komt bij de meeste leerlingen voor.</p><div class="kaart tabelwrap"><table><thead><tr><th>Denkfout</th><th>Leerlingen</th><th>Keer</th><th>Waarvan zeker</th><th>Komt voor bij</th><th>Tip voor een mini-instructie</th></tr></thead><tbody>${d.topmisc.map(t=>`<tr><td><b>${esc(t.naam)}</b></td><td>${t.leerlingen}</td><td>${t.keer}</td><td>${t.zeker}</td><td class="klein">${t.leerdoelen.map(x=>esc(LD[x]?LD[x].naam:x)).join('<br>')}</td><td class="klein">${esc(misTip(t.naam))}</td></tr>`).join('')}</tbody></table></div>`:''}
    ${instructieGroepjesHtml(d)}
@@ -5585,6 +5598,130 @@ function bordOpgave(ldId,i){
     <div class="bordvoet"><button class="knop" onclick="const u=$('#bordUit');u.hidden=!u.hidden;this.textContent=u.hidden?'Toon de uitwerking':'Verberg de uitwerking'">Toon de uitwerking</button><button class="knop zacht" onclick="bordOpgave('${ldId}',${i})">Andere opgave</button><button class="knop zacht" onclick="$('#bord').remove()">Sluiten</button></div></div>`;
   document.body.appendChild(el); try{ toegankelijk(el) }catch(e){}
 }
+
+// ===== Op school via het platform van Op Niveau (Supabase, EU): geen namen, geen e-mailadressen =====
+// Leerling: logt in met de code van het kaartje (10 tekens). Op de server staat alleen een nummer in de groep.
+// De voornaam die de leerling intypt, blijft op dit apparaat. Leerkracht: logt in met de docentcode van de groep.
+// Hetzelfde kaartje werkt in Rekenen op Niveau en Taal op Niveau; de voortgang staat per app apart.
+const schoolSrv = ()=>GEZIN.url.replace(/\/$/,'')+'/functions/v1/school?app='+GEZIN_APP;
+// schoolpagina: ?school=KU opent meteen het inlogscherm met het kaartje (onthouden op dit apparaat); ?school=geen zet het terug
+const SCHOOL = (()=>{ try{ const p=new URLSearchParams(location.search).get('school');
+  if(p!==null){ const s=p.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4); if(!s||s==='GEEN'){ localStorage.removeItem('ton-school'); return '' } localStorage.setItem('ton-school',s); return s }
+  return localStorage.getItem('ton-school')||'' }catch(e){ return '' } })();
+const schoolNaam = ()=>(S&&S.school&&S.school.naam)||'je school';
+
+// ---------- leerling ----------
+async function schoolStart(){
+  const code=$('#pCode').value.trim(), naam=$('#pNaam').value.trim().replace(/[<>"&'`\\]/g,'').replace(/\s+/g,' ').slice(0,30);
+  const demo=/^demo$/i.test(code.replace(/\s+/g,''));
+  if(!demo&&code.replace(/[^A-Za-z0-9]/g,'').length!==10){ melding('Deze code klopt niet. Kijk goed naar je kaartje.'); return }
+  if(naam.length<2){ melding('Vul je voornaam in.'); return }
+  if(!$('#pToe').checked){ melding('Zet eerst het vinkje. Je ouder of verzorger moet weten dat je meedoet.'); return }
+  if(demo){ demoStart(); S.naam=naam; bewaar(false); return }
+  if(S&&S.id&&!S.school&&!S.demo&&!confirm('Op dit apparaat staat al een account. Dat wordt vervangen door je schoolaccount. Doorgaan?')) return;
+  const btn=$('#pStart'); btn.disabled=true; btn.textContent='Bezig…';
+  try{ const srv=schoolSrv(), j=await api('aanmelden',{code},srv);
+    S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
+    Object.assign(S,{id:j.id,code:j.code,klas:j.klas,naam,srv,toestemming:Date.now(),klasinst:j.klasinst,
+      school:{naam:String(j.school||''),klas:String(j.klasnaam||''),nr:String(j.naam||'')}});
+    try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){} bewaar(false);
+    melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(naam)+'!'); go(S.niv?'home':'instapIntro'); planSync(1500,true);
+  }catch(e){ btn.disabled=false; btn.textContent='Start'; melding(esc(e.message)) }
+}
+function schoolNieuweNaam(){
+  const n=($('#sNaam')?$('#sNaam').value:'').trim().replace(/[<>"&'`\\]/g,'').replace(/\s+/g,' ').slice(0,30);
+  if(n.length<2){ melding('Vul je voornaam in.'); return }
+  S.naam=n; bewaar(false); melding('Opgeslagen op dit apparaat.'); go('account');
+}
+function schoolAccountHtml(){
+  if(!S||!S.school) return '';
+  return `<p><b>${esc(S.naam)}</b> · ${esc(S.school.naam)} · ${esc(S.school.klas)} · ${esc(S.school.nr)}</p>
+   <label class="label" for="sNaam">Je voornaam (blijft alleen op dit apparaat)</label><input type="text" id="sNaam" maxlength="30" value="${esc(S.naam||'')}">
+   <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="schoolNieuweNaam()">Opslaan</button></div>
+   <p class="klein zacht">Op een andere computer log je in met de code van je kaartje. Kaartje kwijt? Vraag je juf of meester om een nieuwe code. <a href="#" onclick="go('pilotInfo');return false">Over je gegevens</a></p>`;
+}
+
+SCHERMEN.pilotWelkom=function(){
+  return `<section class="foto held pilotheld"><div class="in"><div>
+    <span class="eyebrow">Taal op Niveau · op school</span>
+    <h1>Welkom bij Taal op Niveau</h1>
+    <p>Je oefent met lezen, woordenschat, spelling en grammatica, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.</p></div></div></section>
+   <div class="wrap" style="max-width:680px"><div class="kaart pilotkaart">
+    <span class="eyebrow" style="color:var(--knop)">Inloggen</span><h3 style="margin:6px 0 0">Log in met je kaartje</h3>
+    <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXXX-XXXXX" maxlength="13" style="font-size:22px;letter-spacing:.06em">
+    <label class="label" for="pNaam">Je voornaam <span class="zacht">(blijft alleen op deze computer)</span></label><input type="text" id="pNaam" autocomplete="off" maxlength="30">
+    <div class="pilotuitleg"><b>Zo werkt het</b><ul>
+     <li>Je oefent met taal op jouw niveau.</li>
+     <li>Je juf of meester ziet hoe het gaat, aan je nummer. Je naam staat er niet bij.</li>
+     <li>Je naam gaat niet over internet. Alleen je code en wat je oefent.</li>
+     <li>Wil je stoppen? Dat mag altijd. Zeg het tegen je juf of meester.</li></ul>
+     <a href="#" onclick="go('pilotInfo');return false">Meer lezen (voor ouders)</a></div>
+    <label class="toevink"><input type="checkbox" id="pToe"> Mijn ouder of verzorger weet dat ik op school met Taal op Niveau oefen.</label>
+    <div class="voet"><button class="knop vol groot" id="pStart" onclick="schoolStart()">Start</button></div></div>
+    <p class="zacht mid klein" style="margin-top:18px">Kaartje kwijt? Vraag je juf of meester om een nieuwe code.${SCHOOL?' · <a href="#" onclick="go(\'docentLogin\');return false">Ik ben leerkracht</a>':' · <a href="#" onclick="go(\'inloggen\');return false">Terug</a>'}</p>${installLink()}</div>${VOET()}`;
+};
+SCHERMEN.pilotInfo=function(){
+  return `<div class="wrap smal"><h1>Over je gegevens</h1><div class="kaart pilotinfo">
+   <p>De school van uw kind gebruikt Taal op Niveau, een taalprogramma dat zich aanpast aan het niveau van uw kind. De school blijft verantwoordelijk voor de gegevens. De maker van het programma (Op Niveau) verwerkt ze in opdracht van de school, volgens een verwerkersovereenkomst.</p>
+   <h3>Wat wordt er opgeslagen?</h3><ul>
+    <li>De code van het kaartje, de groep en het nummer op de klassenlijst.</li>
+    <li>Wat uw kind oefent: antwoorden, fouten, toetsuitslagen, niveau en oefentijd.</li>
+    <li><b>Niet</b>: de naam, het e-mailadres of een foto van uw kind. De voornaam die uw kind invult, blijft alleen op het eigen apparaat. Welke naam bij welk nummer hoort, staat alleen op de papieren lijst van de leerkracht.</li></ul>
+   <h3>Waar en wie kan erbij?</h3><ul>
+    <li>De gegevens staan versleuteld op het platform van Op Niveau, op servers in de Europese Unie (Ierland). Inlogcodes staan er alleen als onleesbare code (hash) op.</li>
+    <li>De leerkracht ziet met de docentcode van de groep alleen de eigen groep. Ook de leerkracht staat niet met naam of e-mailadres op de server.</li>
+    <li>Er is geen reclame, er worden geen gegevens verkocht of gedeeld, en er wordt niet gevolgd met cookies.</li>
+    <li>De voorleesknop gebruikt de stem van het apparaat zelf. Er gaat niets naar een andere dienst.</li></ul>
+   <h3>Uw rechten</h3><p>Meedoen is vrijwillig en stoppen kan altijd. U kunt vragen welke gegevens er zijn of ze laten wissen. Dat regelt de leerkracht direct vanuit het programma. Vragen over privacy kunt u stellen aan de school.</p>
+   <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'account':'pilotWelkom')">← Terug</button></div></div></div>${VOET()}`;
+};
+
+// ---------- leerkracht: docentcode van de groep (16 tekens), sessie alleen in dit tabblad ----------
+const DOC_SESSIE='ton-docent-sessie';
+function zetDocentSessie(x){ try{ x?sessionStorage.setItem(DOC_SESSIE,JSON.stringify(x)):sessionStorage.removeItem(DOC_SESSIE) }catch(e){} }
+(()=>{ try{ const x=JSON.parse(sessionStorage.getItem(DOC_SESSIE)||'null'); if(x&&x.t&&x.tot>Date.now()){ DOC.token=x.t; DOC.code='school' } }catch(e){} })();
+const isDocentcode=c=>/^[A-Za-z0-9]{4}[- ]?[A-Za-z0-9]{4}[- ]?[A-Za-z0-9]{4}[- ]?[A-Za-z0-9]{4}$/.test(c);
+async function docentSchoolIn(code){
+  try{ const j=await api('docent_code',{code},schoolSrv()); DOC.token=j.token; DOC.code='school'; DOC.klas='';
+    zetDocentSessie({t:j.token,tot:Date.now()+(j.uur||12)*36e5-6e4}); await docentSchoolStart() }
+  catch(e){ melding(esc(e.message)) }
+}
+async function docentSchoolStart(){ try{ DOC.data=await api('overzicht',{docentcode:'school'}); go('docent') }catch(e){ melding(esc(e.message),7000); go('docentLogin') } }
+function docentSchoolUit(){ zetDocentSessie(null); DOC.token=''; DOC.data=null; DOC.code=''; DOC.nieuw=null }
+function docentUitloggen(){ docentSchoolUit(); go('docentLogin') }
+// school op het platform: dezelfde knoppen, andere namen voor de acties
+const SCHOOL_ACTIE={codes:'klas_leerlingen',vervangcode:'leerling_nieuwe_code',extracode:'leerling_erbij',wis:'leerling_verwijderen'};
+function schoolAntwoord(actie,j){
+  if(actie==='extracode'){ const l=(j.leerlingen||[])[0]||{}; return Object.assign(j,{code:l.code,nr:l.nummer,id:l.id}) }
+  return j;
+}
+// kleine samenvatting van één leerling voor het klassenoverzicht: alleen getallen, geen naam
+function samenvattingRij(){
+  return {'Huidig niveau':S.niv,'Hoogst ontgrendeld':S.max,'Oefentijd totaal (min)':Math.round((S.tijd||0)/60),'Oefentijd deze week (min)':Math.round(((S.week||{})[weekId()]||0)/60),'Opgaven gemaakt':S.aantal||0,
+    'Lezen %':domB(S.niv,'L'),'Woordenschat %':domB(S.niv,'W'),'Spelling %':domB(S.niv,'S'),'Grammatica en schrijven %':domB(S.niv,'Z'),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas||{}).length};
+}
+// codekaartjes van de groep: nieuwe code, extra kaartje, gegevens wissen
+async function docKaartjesSchool(){ try{ DOC.kaartjes=await api('codes',{docentcode:DOC.code}); go('kaartjesSchool') }catch(e){ melding(esc(e.message)) } }
+async function docSchoolCode(id){ if(!confirm('Een nieuwe code maken voor dit nummer? De oude code werkt dan niet meer. De voortgang blijft bewaard.')) return;
+  try{ const j=await api('vervangcode',{docentcode:DOC.code,id}); const l=DOC.kaartjes.leerlingen.find(x=>x.id===id)||{}; DOC.nieuw=[{nr:j.nummer||l.nummer,code:j.code}]; docKaartjesSchool() }catch(e){ melding(esc(e.message)) } }
+async function docSchoolExtra(){ if(!confirm('Een extra kaartje maken voor een nieuwe leerling?')) return;
+  try{ const j=await api('extracode',{docentcode:DOC.code}); DOC.nieuw=[{nr:j.nr,code:j.code}]; docKaartjesSchool() }catch(e){ melding(esc(e.message)) } }
+async function docSchoolWis(id,nr){ if(!confirm('Alle gegevens van nummer '+nr+' definitief wissen? Dit kan niet ongedaan worden gemaakt. De code werkt daarna niet meer.')) return;
+  try{ await api('wis',{docentcode:DOC.code,id}); melding('De gegevens zijn gewist.'); DOC.data=await api('overzicht',{docentcode:DOC.code}); docKaartjesSchool() }catch(e){ melding(esc(e.message)) } }
+SCHERMEN.kaartjesSchool=function(){
+  const k=DOC.kaartjes||{leerlingen:[]}, kl=k.klas||{}, sch=(DOC.data&&DOC.data.school)||{}, nieuw=DOC.nieuw||[];
+  const link=location.origin+location.pathname.replace(/index\.html$/,'')+(SCHOOL?'?school='+SCHOOL:'#inloggen');
+  return `<div class="wrap geenprint"><div class="top"><button class="terug" onclick="DOC.nieuw=null;go('docent')">← Klassenoverzicht</button><h1>Kaartjes ${esc(kl.naam||'')}</h1></div>
+   <div class="kaart" style="margin:14px 0"><p style="margin-top:0">De codes staan versleuteld op de server: niemand kan ze teruglezen, ook Op Niveau niet. Kaartje kwijt? Maak een nieuwe code voor dat nummer. Welk nummer bij welke leerling hoort, staat alleen op jouw papieren lijst. Hetzelfde kaartje werkt ook in Rekenen op Niveau.</p>
+   <div class="voet" style="justify-content:flex-start;margin-top:0">${nieuw.length?'<button class="knop" onclick="window.print()">Nieuw kaartje afdrukken</button>':''}<button class="knop zacht" onclick="docSchoolExtra()">Extra kaartje (nieuwe leerling)</button></div></div>
+   <div class="kaart tabelwrap"><table><thead><tr><th>Nummer</th><th>Laatst gezien</th><th>Apparaten</th><th></th></tr></thead><tbody>
+   ${k.leerlingen.map(l=>`<tr><td><b>${+l.nummer}</b></td><td>${l.gezien?datumKort(+new Date(l.gezien)):'nog niet'}</td><td>${+l.apparaten||0}</td><td><button class="knop zacht klein" onclick="docSchoolCode('${esc(l.id)}')">Nieuwe code</button> <button class="knop zacht klein" onclick="docSchoolWis('${esc(l.id)}',${+l.nummer})">Wissen</button></td></tr>`).join('')||'<tr><td colspan="4" class="zacht">Nog geen kaartjes.</td></tr>'}
+   </tbody></table></div></div>
+   <div class="kaartjes">${nieuw.map(x=>`<div class="codekaartje"><div class="ck-kop"><b>Taal op <span>Niveau</span></b><small>${esc(sch.naam||'')}</small></div>
+    <div class="ck-nr">${esc(kl.naam||'')} · nummer ${+x.nr}</div><div class="ck-code">${esc(x.code)}</div>
+    <div class="ck-naam">Naam: </div>
+    <div class="ck-uitleg">Ga naar <b>${esc(link.replace(/^https?:\/\//,''))}</b> en vul deze code in. Tip: zet de app op je beginscherm. Bewaar dit kaartje goed en laat niemand anders je code gebruiken.</div></div>`).join('')}</div>`;
+};
 
 // ===== Ouderoverzicht: wekelijks rapportje (sterk, moeite, tip voor thuis), te printen of te delen =====
 // Gebruikt alleen wat al op het apparaat staat; er worden geen nieuwe persoonsgegevens verzameld.
@@ -5866,61 +6003,41 @@ if(DEV){
 }
 
 // Taal op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
-// Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
-// server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
+// Contact: het bericht gaat via het eigen mailprogramma naar info@ (mailto). De app bewaart niets: geen naam, geen e-mailadres.
 // Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
 const CONTACT_APP = 'taal';
 const CONTACT_MAIL = 'info@taalenrekenenopniveau.nl';
 const DEMOFILM = null;   // nog geen demofilmpje voor Taal op Niveau: zet hier {src,poster,vtt,duur} zoals in Rekenen op Niveau
-let contactStart = 0;
 
 SCHERMEN.contact = function(){
-  contactStart = Date.now();
   const rol = (S&&S.naam)?'leerling':'';
   const opt = (w,t)=>`<option value="${w}" ${w===rol?'selected':''}>${t}</option>`;
   return `<section class="foto held klein"><div class="in"><div><span class="eyebrow">Contact</span><h1>Stel je vraag</h1>
-     <p>Een vraag over de app, een idee, of wilt u met uw school meedoen? Laat een bericht achter. U krijgt binnen een paar werkdagen antwoord per e-mail.</p></div></div></section>
+     <p>Een vraag over de app, een idee, of wilt u met uw school meedoen? Stuur ons een mail. U krijgt binnen een paar werkdagen antwoord.</p></div></div></section>
    <div class="wrap" style="max-width:680px"><div class="kaart" id="contactKaart">
     <form id="contactForm" onsubmit="contactVerstuur(event)" novalidate>
      <label class="label" for="cRol">Ik ben</label>
      <select id="cRol">${opt('','Kies…')}${opt('ouder','Ouder of verzorger')}${opt('leerkracht','Leerkracht of docent')}${opt('schoolleiding','Schoolleiding of bestuur')}${opt('leerling','Leerling')}${opt('anders','Iets anders')}</select>
-     <label class="label" for="cNaam">Naam</label><input type="text" id="cNaam" autocomplete="name" maxlength="60" value="${S&&S.naam?esc(S.naam):''}">
-     <label class="label" for="cMail">E-mailadres <span class="zacht">(om u te antwoorden)</span></label><input type="email" id="cMail" autocomplete="email" maxlength="120" inputmode="email">
      <label class="label" for="cOnderwerp">Onderwerp</label><input type="text" id="cOnderwerp" maxlength="120">
      <label class="label" for="cBericht">Bericht</label><textarea id="cBericht" rows="6" maxlength="3000"></textarea>
-     <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Laat dit leeg <input type="text" id="cWebsite" tabindex="-1" autocomplete="off"></label></div>
-     <p class="zacht klein" style="margin:12px 0 0">We gebruiken uw naam en e-mailadres alleen om dit bericht te beantwoorden. Na afhandeling worden ze binnen twaalf maanden gewist. Leerlingen: vraag het eerst aan je ouder of leerkracht.</p>
-     <div class="voet"><button class="knop vol" id="cKnop" type="submit">Verstuur bericht</button></div>
+     <p class="zacht klein" style="margin:12px 0 0">Na een klik op de knop opent uw eigen mailprogramma met het bericht erin. De app bewaart niets. Uw mail beantwoorden we en daarna verwijderen we hem. Leerlingen: vraag het eerst aan je ouder of leerkracht.</p>
+     <div class="voet"><button class="knop vol" id="cKnop" type="submit">Open mijn mailprogramma</button></div>
     </form></div>
     <p class="mid zacht klein" style="margin-top:16px">Liever mailen? <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a></p>
     <p class="mid"><a href="#" onclick="go(S&&S.niv?'home':'welkom');return false">← Terug</a></p></div>${VOET()}`;
 };
 
 function contactMailto(v){
-  const tekst = `${v.bericht}\n\n${v.naam}${v.rol?' ('+v.rol+')':''}`;
+  const tekst = `${v.bericht}${v.rol?'\n\n('+v.rol+')':''}`;
   return `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(v.onderwerp||'Vraag over '+(CONTACT_APP==='taal'?'Taal':'Rekenen')+' op Niveau')}&body=${encodeURIComponent(tekst)}`;
 }
-async function contactVerstuur(e){
+function contactVerstuur(e){
   if(e) e.preventDefault();
-  const v = { rol:$('#cRol').value, naam:$('#cNaam').value.trim(), email:$('#cMail').value.trim(), onderwerp:$('#cOnderwerp').value.trim(), bericht:$('#cBericht').value.trim() };
+  const v = { rol:$('#cRol').value, onderwerp:$('#cOnderwerp').value.trim(), bericht:$('#cBericht').value.trim() };
   if(!v.rol){ melding('Kies wie u bent.'); return }
-  if(v.naam.length<2){ melding('Vul uw naam in.'); return }
-  if(!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v.email)){ melding('Vul een geldig e-mailadres in, dan kunnen we u antwoorden.'); return }
   if(v.bericht.length<5){ melding('Vul uw bericht in.'); return }
-  const knop=$('#cKnop'); knop.disabled=true; knop.textContent='Bezig met versturen…';
-  try{
-    if(!DATA_ENDPOINT_URL) throw new Error('geen server');
-    await api('contact', Object.assign({app:CONTACT_APP, website:$('#cWebsite').value, ms:Date.now()-contactStart}, v), DATA_ENDPOINT_URL);
-    $('#contactKaart').innerHTML=`<div class="mid"><div class="groot">✉️</div><h2 style="margin-top:0">Bedankt voor uw bericht</h2>
-      <p>We hebben het goed ontvangen en antwoorden zo snel mogelijk op <b>${esc(v.email)}</b>.</p>
-      <div class="voet" style="justify-content:center"><button class="knop" onclick="go(S&&S.niv?'home':'welkom')">Terug naar de app</button></div></div>`;
-  }catch(err){
-    knop.disabled=false; knop.textContent='Verstuur bericht';
-    if(/te veel/i.test(err.message||'')){ melding(esc(err.message),6000); return }
-    if(/naam|e-mail|bericht/i.test(err.message||'')&&!/server|verbinding/i.test(err.message)){ melding(esc(err.message)); return }
-    // geen verbinding of de server kent het contactformulier nog niet: via het mailprogramma
-    $('#contactKaart').insertAdjacentHTML('beforeend',`<div class="fb hint" style="margin-top:16px"><b>Versturen lukte nu niet.</b><p>Stuur uw bericht dan per e-mail. Uw tekst staat er al in: <a href="${esc(contactMailto(v))}">open uw mailprogramma</a>, of mail naar ${CONTACT_MAIL}.</p></div>`);
-  }
+  location.href=contactMailto(v);
+  $('#contactKaart').insertAdjacentHTML('beforeend',`<div class="fb hint" style="margin-top:16px"><b>Uw mailprogramma opent nu.</b><p>Opent er niets? Mail dan naar <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a>. U kunt uw tekst hierboven kopiëren.</p></div>`);
 }
 
 // ---------- demofilmpje ----------
@@ -6057,7 +6174,7 @@ SCHERMEN.inloggen = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
   const tegel = (ey, t, x, knop, actie) => `<div class="kaart vptegel"><span class="eyebrow vpey">${ey}</span><h3>${t}</h3><p class="zacht">${x}</p><button class="knop vol" onclick="${actie}">${knop}</button></div>`;
   const tegels = [
-    typeof PILOTS !== 'undefined' ? tegel('School', 'Ik heb een kaartje van school', 'Log in met de code op je kaartje.', 'Inloggen met kaartje', "go('pilotWelkom')") : '',
+    tegel('School', 'Ik heb een kaartje van school', 'Log in met de code op je kaartje.', 'Inloggen met kaartje', "go('pilotWelkom')"),
     typeof GEZIN !== 'undefined' && GEZIN.url ? tegel('Thuis', 'Thuis met een ouderaccount', 'Je ouder maakt een koppelcode in het ouderportaal.', 'Koppel dit apparaat', "go('gezinKoppel')") : ''
   ].filter(Boolean);
   return `<div class="wrap vpinlog" style="max-width:1000px">

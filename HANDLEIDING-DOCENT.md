@@ -37,6 +37,14 @@ de foutenbank en keren gespreid terug; beheerste onderdelen komen terug na 2 dag
 leerdoelen (bijvoorbeeld tegenwoordige tijd en voltooid deelwoord). Bij meerkeuze telt een goed antwoord voor 60% (gokkans); een leerdoel met
 een open vorm geldt pas als beheerst na een goed zelf geschreven antwoord.
 
+## Op school (platform van Op Niveau)
+
+Scholen werken via het platform van Op Niveau (servers in de EU). Op de server staan geen namen en geen e-mailadressen.
+
+- **Leerlingen** loggen in met de code op hun kaartje (10 tekens). Via de schoolpagina (`?school=KU`) of via Inloggen, Ik heb een kaartje van school. Hetzelfde kaartje werkt ook in Rekenen op Niveau. De voornaam die een leerling invult, blijft op het eigen apparaat.
+- **Leerkrachten** loggen in bij Docent met de docentcode van hun groep (16 tekens). De sessie geldt alleen in dat tabblad en verloopt na 12 uur. Bij Codekaartjes maak je een nieuwe code, een extra kaartje of wis je alle gegevens van een nummer.
+- Welke naam bij welk nummer hoort, staat alleen op de papieren lijst van de leerkracht.
+
 ## Docentenscherm
 Klik op **Docent** en vul je docentcode in. Je ziet per klas niveau en domeinscores (Lezen, Woordenschat, Spelling, Zinnen), de
 hardnekkigste fouten, denkfouten per categorie (bijv. "werkwoord tegenwoordige tijd: t vergeten", "hoofdzaak en bijzaak verwarren"),
