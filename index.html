@@ -733,6 +733,31 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 #qbody:has(.breedvak) .reken.taalin{display:block;width:100%;max-width:none}
 #qbody:has(.breedvak) .taalin input{width:100%;max-width:none;box-sizing:border-box}
 
+/* op school: inloggen met kaartje, codekaartjes afdrukken */
+.pilotheld{background:linear-gradient(120deg,#171c24 0%,#2b313b 55%,#123a3a 100%)}
+.pilotheld.held{min-height:300px}
+.pilotuitleg{background:color-mix(in srgb,var(--knop) 7%,transparent);border-radius:12px;padding:14px 18px;margin:18px 0 6px;font-size:16px}
+.pilotuitleg ul{margin:8px 0 8px;padding-left:20px}.pilotuitleg li{margin:3px 0}
+.toevink{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-weight:700;cursor:pointer}
+.toevink input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--knop)}
+.pilotinfo h3{margin:20px 0 6px}.pilotinfo ul{padding-left:20px}.pilotinfo li{margin:4px 0}
+.pilotbalk{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pilotbalk .knop{margin-left:auto}
+.kaartjes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1000px;margin:0 auto 40px;background:#fff;color:#171c24}
+.codekaartje{border:1px dashed #9aa0a8;padding:12px 14px;min-height:170px;display:flex;flex-direction:column;gap:6px;break-inside:avoid;page-break-inside:avoid;font-family:Raleway,system-ui,sans-serif}
+.ck-kop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.ck-kop span{color:var(--knop)}.ck-logo{width:34px;height:auto;align-self:center;flex:none}.ck-kop b{margin-right:auto}.ck-kop small{color:#5b6270;text-align:right}
+.ck-nr{font-weight:800;font-size:15px}
+.ck-code{font:800 22px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#171c24;background:#eef6f6;border-radius:6px;padding:4px 8px;text-align:center}
+.ck-naam{border-bottom:1px solid #9aa0a8;font-size:13px;color:#5b6270;padding-bottom:12px}
+.ck-uitleg{font-size:11px;line-height:1.35;color:#3a404a}.ck-uitleg b{overflow-wrap:anywhere}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff!important}
+  header,nav,footer,#menu,#profiel,.geenprint,.voettekst,.melding{display:none!important}
+  .kaartjes{max-width:none;margin:0}
+  .codekaartje{height:52mm;min-height:0;overflow:hidden;gap:4px;padding:10px 12px}
+  .ck-naam{padding-bottom:8px}
+}
+
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand in Rekenen op Niveau en Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
    Lettertypen en logo's staan in huisstijl/ (kopie van het huisstijlpakket). Schoolthema's (schoolthema.js) gaan hier boven. */
@@ -811,7 +836,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.38f9e4bfdb.js"></script>
+<script src="app.0c4b73b1e5.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
