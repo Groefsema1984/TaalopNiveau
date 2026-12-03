@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1d72db9499';
+const BOUW = 'aad0c1015a';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -63,8 +63,8 @@ const NIVEAUS = [
   {n:8,ref:'2F',titel:'Niveau 2F',                        sub:'Alle onderdelen van 2F door elkaar: eindniveau vmbo'},
   {n:9,ref:'2F → 3F',titel:'Op weg naar 3F',              sub:'Argumentatie, tekststructuren, formuleren en stijl'},
   {n:10,ref:'3F',titel:'3F in aanloop',                   sub:'Betogen analyseren, verwarwoorden, zinsontleding'},
-  {n:11,ref:'3F',titel:'3F eindniveau havo',              sub:'Samenvatten, drogredenen, publieksgericht schrijven'},
-  {n:12,ref:'4F',titel:'4F eindniveau vwo',               sub:'Complexe betogen, precisie, academisch taalgebruik'}
+  {n:11,ref:'3F',titel:'3F-eindniveau havo',              sub:'Samenvatten, drogredenen, publieksgericht schrijven'},
+  {n:12,ref:'4F',titel:'4F-eindniveau vwo',               sub:'Complexe betogen, precisie, academisch taalgebruik'}
 ];
 // subdomeinen (onderdelen): het wiel op de domeinpagina heeft per onderdeel een ring per niveau
 const SUBDOMEINEN = {
@@ -730,7 +730,7 @@ const BADGES = [
   {id:'o500',e:'🏋️',naam:'500 opgaven',uit:'500 opgaven gemaakt',test:()=>S.aantal>=500},
   {id:'sab',e:'🕵️',naam:'Saboteur-jager',uit:'10 Saboteurs ontmaskerd (fout in een tekst gevonden en verbeterd)',test:()=>(S.sabGoed||0)>=10},
   {id:'fb10',e:'🧹',naam:'Opruimer',uit:'10 fouten uit je foutenbank opgelost',test:()=>Object.values(S.fb).filter(f=>f.opgelost).length>=10},
-  {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle vier domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
+  {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle vier de domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
   {id:'dip1',e:'🎓',naam:'Eerste diploma',uit:'Een taaltoets gehaald',test:()=>Object.keys(S.diplomas).length>=1},
   {id:'2f',e:'🏅',naam:'Niveau 8 (2F-niveau)',uit:'Taaltoets van Niveau 8 gehaald',test:()=>!!S.diplomas[8]},
   {id:'3f',e:'🏅',naam:'Niveau 11 (3F-niveau)',uit:'Taaltoets van Niveau 11 gehaald',test:()=>!!S.diplomas[11]},
@@ -1128,7 +1128,7 @@ TEKST(2,{titel:'Het nest',tekst:['In de lente bouwt een merel een nest in onze h
  ['verbanden','Waarom piepen de jonkies?','Ze hebben honger.','Ze zijn bang.§Na "want" staat de reden.','Ze hebben het koud.','Ze willen vliegen.'],
  ['hoofdzaak','Waar gaat de tekst vooral over?','hoe jonge merels geboren worden','hoe je een heg snoeit§Kijk naar alle zinnen: waar gaan ze over?','wat merels eten','wanneer het lente is'],
  ['afleiden','In welk seizoen komen de jonkies uit?','in de lente','in de winter§De merel bouwt in de lente en twee weken later komen ze uit.','in de herfst','dat kun je niet weten']]});
-TEKST(2,{titel:'Daan is ziek',tekst:['Daan heeft koorts. Hij moet in bed blijven. Mama brengt hem thee met honing. Daan vindt het saai, want zijn vrienden spelen buiten. Dan belt zijn vriend Ali. "Ik kom je straks een strip brengen," zegt Ali. Daan moet lachen.'],vragen:[
+TEKST(2,{titel:'Daan is ziek',tekst:['Daan heeft koorts. Hij moet in bed blijven. Mama brengt hem thee met honing. Daan vindt het saai, want zijn vrienden spelen buiten. Dan belt zijn vriend Ali. "Ik kom je straks een strip brengen", zegt Ali. Daan moet lachen.'],vragen:[
  ['letterlijk','Wat brengt mama?','thee met honing','soep§Lees nog eens: wat brengt mama?','een strip','een ijsje'],
  ['letterlijk','Wie belt Daan op?','Ali','mama','de dokter§Zoek de naam van de beller.','oma'],
  ['verbanden','Waarom vindt Daan het saai?','Zijn vrienden spelen buiten en hij niet.','Hij heeft geen thee.§Lees wat er na "want" staat.','Hij heeft geen strip.','Mama is weg.'],
@@ -1149,7 +1149,7 @@ TEKST(3,{titel:'De egel',tekst:['Een egel is een klein dier met stekels op zijn 
  ['afleiden','Wanneer heb je de meeste kans om een egel te zien?','\'s avonds of \'s nachts in de zomer','overdag in de winter§Overdag slapen ze en in de winter houden ze een winterslaap.','\'s middags in de lente','\'s ochtends vroeg in de winter'],
  ['hoofdzaak','Waar gaat alinea 2 over?','wat en wanneer een egel eet','hoe een egel zich beschermt§Dat staat in alinea 1.','de winterslaap','hoeveel stekels een egel heeft'],
  ['verbanden','"Zo kunnen andere dieren hem niet makkelijk opeten." Wat betekent "zo" hier?','door zich op te rollen tot een bal','door hard weg te rennen§Zoek terug wat de egel doet als hij schrikt.','door te slapen','door slakken te eten']]});
-TEKST(3,{titel:'De verloren knuffel',tekst:['Noor had haar knuffelkonijn Flap overal mee naartoe genomen. Maar na het bezoek aan de dierentuin was Flap weg. Noor huilde de hele weg naar huis.','Thuis pakte papa de telefoon. Hij belde de dierentuin. "Ja hoor," zei een mevrouw, "er ligt een grijs konijn bij de ingang." De volgende dag reden ze terug. Flap zat op de balie, met een strikje om zijn nek.'],vragen:[
+TEKST(3,{titel:'De verloren knuffel',tekst:['Noor had haar knuffelkonijn Flap overal mee naartoe genomen. Maar na het bezoek aan de dierentuin was Flap weg. Noor huilde de hele weg naar huis.','Thuis pakte papa de telefoon. Hij belde de dierentuin. "Ja hoor", zei een mevrouw, "er ligt een grijs konijn bij de ingang." De volgende dag reden ze terug. Flap zat op de balie, met een strikje om zijn nek.'],vragen:[
  ['letterlijk','Wat voor knuffel is Flap?','een konijn','een beer§Lees de eerste zin nog eens.','een aap','een olifant'],
  ['letterlijk','Waar lag Flap?','bij de ingang van de dierentuin','in de auto§Wat zegt de mevrouw?','bij de apen','thuis onder het bed'],
  ['afleiden','Hoe voelde Noor zich op de terugweg naar huis?','verdrietig','boos§Ze huilde; dat past het best bij verdriet.','blij','opgelucht'],
@@ -1170,7 +1170,7 @@ TEKST(4,{titel:'Vulkanen',tekst:['Diep onder de grond is het zo heet dat steen s
  ['hoofdzaak','Wat is het onderwerp van de tekst?','vulkanen','lava§Lava is maar een deel van de tekst.','wetenschappers','hitte'],
  ['hoofdzaak','Welke alinea gaat over vulkanen die lang niet zijn uitgebarsten?','alinea 3','alinea 1','alinea 2§Alinea 2 gaat over lava.','geen enkele alinea'],
  ['verbanden','"Die zijn al heel lang niet uitgebarsten." Waar verwijst "die" naar?','slapende vulkanen','wetenschappers§Wetenschappers barsten niet uit.','lavastromen','de aardkorst']]});
-TEKST(4,{titel:'Het geheim van de zolder',tekst:['Al weken hoorde Mees \'s nachts gekras boven zijn kamer. "Dat is de wind," zei zijn moeder. Maar Mees geloofde het niet. Wind kraste niet in een ritme: tik-tik, kras, tik-tik.','Op zaterdag pakte hij een zaklamp en klom de trap naar de zolder op. Zijn hart bonsde. In de hoek, achter een oude koffer, zag hij twee glimmende oogjes. Het was een eekhoorn! Ze had een nest gebouwd van oude kranten, en er lagen drie piepkleine eekhoorntjes in.','Mees sloop weer naar beneden. Hij besloot het nog even niet te vertellen. Hij wilde eerst zelf een plan bedenken, zodat de eekhoorns niet weg zouden worden gejaagd.'],vragen:[
+TEKST(4,{titel:'Het geheim van de zolder',tekst:['Al weken hoorde Mees \'s nachts gekras boven zijn kamer. "Dat is de wind", zei zijn moeder. Maar Mees geloofde het niet. Wind kraste niet in een ritme: tik-tik, kras, tik-tik.','Op zaterdag pakte hij een zaklamp en klom de trap naar de zolder op. Zijn hart bonsde. In de hoek, achter een oude koffer, zag hij twee glimmende oogjes. Het was een eekhoorn! Ze had een nest gebouwd van oude kranten, en er lagen drie piepkleine eekhoorntjes in.','Mees sloop weer naar beneden. Hij besloot het nog even niet te vertellen. Hij wilde eerst zelf een plan bedenken, zodat de eekhoorns niet weg zouden worden gejaagd.'],vragen:[
  ['letterlijk','Wat had de eekhoorn gebruikt voor het nest?','oude kranten','takjes en gras§Lees nog eens wat er in alinea 2 staat.','een oude koffer','kleren'],
  ['afleiden','Waarom geloofde Mees niet dat het de wind was?','Het geluid had een vast ritme.','Het waaide niet.§Daar staat niets over. Waarom twijfelde hij?','Zijn moeder lachte.','Hij had de eekhoorn al gezien.'],
  ['afleiden','Hoe voelde Mees zich toen hij de trap op klom?','gespannen','verveeld§Zijn hart bonsde: wat betekent dat?','boos','blij'],
@@ -1194,7 +1194,7 @@ TEKST(5,{titel:'Waarom gapen we?',tekst:['Iedereen gaapt, gemiddeld zo\'n vijf t
  ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','Waarom we gapen is niet helemaal duidelijk, maar er zijn verklaringen.','Gapen is besmettelijk.§Dat gaat alleen over alinea 3.','Mensen gapen vijf tot tien keer per dag.','Zuurstof is belangrijk voor je hersenen.'],
  ['kritisch','Wat is het doel van deze tekst?','informeren','overtuigen§De schrijver wil je niet ergens van overtuigen.','amuseren','instrueren'],
  ['verbanden','"Daardoor kun je weer beter opletten." Waardoor?','doordat er koel bloed naar je hoofd stroomt','doordat je moe bent§Zoek terug wat er in de zin daarvoor staat.','doordat je iemand anders ziet gapen','doordat je extra zuurstof krijgt']]});
-TEKST(5,{titel:'De nieuwe',tekst:['Op de eerste schooldag na de zomer stond er een onbekende jongen bij het hek. Hij droeg een te grote jas en keek naar zijn schoenen. "Dat is de nieuwe," fluisterde Fenna. "Hij komt uit Syrië. Hij spreekt geen Nederlands."','In de klas zette juf Ineke hem naast Jesse. Jesse zuchtte. Hij had naast zijn vriend Ravi willen zitten. De nieuwe jongen, Karim, zei de hele ochtend niets. Bij rekenen schoof hij zijn schrift naar Jesse toe. Alle sommen waren goed, ook de moeilijke.','In de pauze stond Karim alleen. Jesse keek naar de voetballende jongens, en toen weer naar Karim. Hij pakte de bal en liep naar hem toe. "Voetbal?" vroeg hij. Voor het eerst die dag lachte Karim.'],vragen:[
+TEKST(5,{titel:'De nieuwe',tekst:['Op de eerste schooldag na de zomer stond er een onbekende jongen bij het hek. Hij droeg een te grote jas en keek naar zijn schoenen. "Dat is de nieuwe", fluisterde Fenna. "Hij komt uit Syrië. Hij spreekt geen Nederlands."','In de klas zette juf Ineke hem naast Jesse. Jesse zuchtte. Hij had naast zijn vriend Ravi willen zitten. De nieuwe jongen, Karim, zei de hele ochtend niets. Bij rekenen schoof hij zijn schrift naar Jesse toe. Alle sommen waren goed, ook de moeilijke.','In de pauze stond Karim alleen. Jesse keek naar de voetballende jongens, en toen weer naar Karim. Hij pakte de bal en liep naar hem toe. "Voetbal?" vroeg hij. Voor het eerst die dag lachte Karim.'],vragen:[
  ['afleiden','Waarom keek Karim naar zijn schoenen bij het hek?','Hij voelde zich onzeker.','Zijn schoenen waren vies.§Er staat niets over vieze schoenen. Wat zegt zijn houding?','Hij zocht iets.','Hij was boos op Fenna.'],
  ['letterlijk','Naast wie had Jesse willen zitten?','naast Ravi','naast Karim§Karim werd naast hem gezet, maar dat wilde hij niet.','naast Fenna','naast juf Ineke'],
  ['afleiden','Wat laat het rekenschrift zien over Karim?','Hij is goed in rekenen, ook al spreekt hij geen Nederlands.','Hij spiekt bij Jesse.§Hij schoof zijn schrift juist naar Jesse.','Hij vindt rekenen saai.','Hij heeft hulp nodig bij rekenen.'],
@@ -1266,7 +1266,7 @@ TEKST(8,{titel:'Fast fashion',tekst:['Een T-shirt voor vijf euro, een spijkerbro
  ['verbanden','Welk verband geeft "omdat" aan in: "omdat kleding zo goedkoop is, gooien we het ook snel weg"?','oorzaak en gevolg','tegenstelling','opsomming','vergelijking§Het gaat om een reden of oorzaak.'],
  ['kritisch','Welke uitspraak is een mening van de schrijver?','De belangrijkste stap is de simpelste: minder kopen.','Rana Plaza stortte in 2013 in.§Dat is een controleerbaar feit.','Naaisters werken soms twaalf uur per dag.','Een Nederlander koopt ongeveer veertig kledingstukken per jaar.'],
  ['kritisch','Welk tekstdoel past het best bij deze tekst?','informeren en aanzetten tot nadenken over je koopgedrag','amuseren','instrueren hoe je kleding maakt§Er staan geen instructies.','een gebeurtenis navertellen']]});
-TEKST(8,{titel:'Opa\'s moestuin',tekst:['Elke zaterdag fietste ik met opa naar zijn volkstuin aan de rand van de stad. Ik vond het vreselijk. Terwijl mijn vrienden gameden, stond ik met mijn handen in de klei onkruid te trekken. Opa praatte weinig. Hij wees, ik deed.','Op een zaterdag in juni was opa er niet. Hij lag in het ziekenhuis, zei mama, met zijn hart. "Iemand moet de tomaten water geven," zei ze, en ze keek naar mij. Met tegenzin fietste ik alleen naar de tuin.','De tomaten hingen slap. Ik vulde de gieter, keer op keer, tot de aarde donker en zwaar was. Daarna trok ik onkruid, precies zoals opa me had geleerd: met de wortel erbij, anders komt het terug. Toen ik klaar was, ging ik op zijn bankje zitten. Pas toen zag ik hoe mooi het was: de rijen bonen, de bloeiende courgettes, een merel die een worm uit de grond trok.','Opa kwam twee weken later thuis. De eerste zaterdag dat hij weer mocht fietsen, stond ik om negen uur al met mijn jas aan bij de deur.'],vragen:[
+TEKST(8,{titel:'Opa\'s moestuin',tekst:['Elke zaterdag fietste ik met opa naar zijn volkstuin aan de rand van de stad. Ik vond het vreselijk. Terwijl mijn vrienden gameden, stond ik met mijn handen in de klei onkruid te trekken. Opa praatte weinig. Hij wees, ik deed.','Op een zaterdag in juni was opa er niet. Hij lag in het ziekenhuis, zei mama, met zijn hart. "Iemand moet de tomaten water geven", zei ze, en ze keek naar mij. Met tegenzin fietste ik alleen naar de tuin.','De tomaten hingen slap. Ik vulde de gieter, keer op keer, tot de aarde donker en zwaar was. Daarna trok ik onkruid, precies zoals opa me had geleerd: met de wortel erbij, anders komt het terug. Toen ik klaar was, ging ik op zijn bankje zitten. Pas toen zag ik hoe mooi het was: de rijen bonen, de bloeiende courgettes, een merel die een worm uit de grond trok.','Opa kwam twee weken later thuis. De eerste zaterdag dat hij weer mocht fietsen, stond ik om negen uur al met mijn jas aan bij de deur.'],vragen:[
  ['afleiden','Hoe veranderde de houding van de verteller tegenover de moestuin?','Van een hekel aan de tuin naar waardering ervoor.','Van waardering naar een hekel.§Lees het begin en het einde nog eens.','Hij bleef de tuin vreselijk vinden.','Hij was altijd al dol op de tuin.'],
  ['afleiden','Wat zegt de laatste zin over de verteller?','Hij heeft er nu zin in om met opa naar de tuin te gaan.','Hij wil met zijn vrienden gamen.§Hij staat al vroeg klaar: waarvoor?','Hij moet van mama mee.','Hij gaat naar het ziekenhuis.'],
  ['letterlijk','Waarom moest je volgens opa onkruid met de wortel eruit trekken?','Anders komt het terug.','Anders groeien de tomaten niet.§Zoek de zin met "anders".','Anders wordt de grond droog.','Anders komen er merels.'],
@@ -1323,7 +1323,7 @@ TEKST(10,{titel:'Betoog: Verbied reclame voor ongezond eten gericht op kinderen'
  ['verbanden','Welk verband geeft "Tegelijk" aan in alinea 1?','het naast elkaar zetten van twee feiten die samenhangen','een tegenstelling§De feiten ondersteunen elkaar juist.','een voorwaarde','een doel'],
  ['hoofdzaak','Welke functie heeft alinea 4?','Ze ondersteunt het standpunt met voorbeelden uit andere landen en sluit af met een oproep.','Ze geeft een tegenargument.','Ze leidt het onderwerp in.§Dat doet alinea 1.','Ze beschrijft hoe reclame werkt.'],
  ['kritisch','Welke zwakte kun je opmerken in het argument over Chili?','De daling in verkoop hoeft niet alleen door het reclameverbod te komen.','Chili ligt te ver weg.§De afstand doet niet ter zake voor de redenering.','Er wordt geen getal genoemd.','Chili heeft geen overgewicht.']]});
-TEKST(10,{titel:'De gerepareerde viool',tekst:['Het was de viool van zijn grootvader geweest, en daarvóór van diens vader. Toen Elias hem als twaalfjarige kreeg, zat er een barst in het blad, van de kam tot aan het f-gat. "Die laat je maken," had zijn moeder gezegd, maar het geld was er nooit.','Nu, twintig jaar later, legde de vioolbouwer het instrument voorzichtig op zijn werkbank. Hij streek met zijn duim over de barst, alsof hij een litteken voelde. "Ik kan hem dichtmaken," zei hij. "Maar u zult hem horen. Hout vergeet niet."','Elias aarzelde. Hij had op deze viool zijn eerste toonladder gespeeld, zijn eerste examen, het afscheid van zijn grootvader in de koude kerk. Elke kras was een herinnering. Hij dacht aan de klank, iets dof in de hoge tonen, die hij zo goed kende dat hij hem niet meer hoorde.','"Laat maar," zei hij ten slotte, en hij legde zijn hand op de kast. "Ik denk dat ik hem zo moet houden."'],vragen:[
+TEKST(10,{titel:'De gerepareerde viool',tekst:['Het was de viool van zijn grootvader geweest, en daarvóór van diens vader. Toen Elias hem als twaalfjarige kreeg, zat er een barst in het blad, van de kam tot aan het f-gat. "Die laat je maken", had zijn moeder gezegd, maar het geld was er nooit.','Nu, twintig jaar later, legde de vioolbouwer het instrument voorzichtig op zijn werkbank. Hij streek met zijn duim over de barst, alsof hij een litteken voelde. "Ik kan hem dichtmaken", zei hij. "Maar u zult hem horen. Hout vergeet niet."','Elias aarzelde. Hij had op deze viool zijn eerste toonladder gespeeld, zijn eerste examen, het afscheid van zijn grootvader in de koude kerk. Elke kras was een herinnering. Hij dacht aan de klank, iets dof in de hoge tonen, die hij zo goed kende dat hij hem niet meer hoorde.','"Laat maar", zei hij ten slotte, en hij legde zijn hand op de kast. "Ik denk dat ik hem zo moet houden."'],vragen:[
  ['afleiden','Wat bedoelt de vioolbouwer met "Hout vergeet niet"?','Ook na de reparatie blijft de barst invloed hebben op de klank.','Hout is een sterk materiaal.§Het gaat over de gevolgen van de barst.','De viool is heel oud.','Hout kan zich dingen herinneren zoals mensen.'],
  ['afleiden','Waarom besluit Elias de viool niet te laten repareren?','De barst en de krassen horen bij de herinneringen die hij aan de viool heeft.','Hij heeft geen geld.§Dat was twintig jaar eerder het probleem.','Hij vertrouwt de vioolbouwer niet.','Hij speelt niet meer.'],
  ['afleiden','Welke vergelijking gebruikt de schrijver om de barst te beschrijven?','een litteken','een rivier','een herinnering§Kijk naar het woord "alsof".','een snaar'],
@@ -1335,7 +1335,7 @@ TEKST(10,{titel:'De gerepareerde viool',tekst:['Het was de viool van zijn grootv
 TEKST(11,{titel:'Algoritmes als poortwachters',tekst:['Wat we op sociale media te zien krijgen, wordt niet bepaald door toeval of door een redacteur, maar door algoritmes. Deze rekenregels selecteren uit een overvloed aan berichten wat ons het langst aan het scherm kluistert. Dat lijkt onschuldig, maar het heeft verstrekkende gevolgen voor hoe we de wereld zien.','Algoritmes zijn geoptimaliseerd voor betrokkenheid: likes, reacties en kijktijd. Uit onderzoek blijkt dat berichten die woede of angst oproepen, meer betrokkenheid genereren dan neutrale berichten. Een algoritme dat op betrokkenheid stuurt, zal dus – zonder dat iemand dat bewust wil – emotionele en polariserende inhoud bevoordelen.','Daarbij komt het verschijnsel van de filterbubbel. Omdat het algoritme ons vooral toont wat aansluit bij eerder gedrag, krijgen we steeds meer van hetzelfde te zien. Andere perspectieven raken buiten beeld. Sommige onderzoekers nuanceren dit overigens: gebruikers zoeken ook zelf actief naar bevestiging, en ook vóór sociale media lazen mensen vooral kranten die bij hun opvattingen pasten.','Toch is er een wezenlijk verschil met vroeger. Een krant was een herkenbare keuze, met een zichtbare redactie die verantwoording aflegde. Een algoritme is onzichtbaar, verandert voortdurend en is eigendom van bedrijven die hun werking als bedrijfsgeheim beschouwen. De Europese Unie probeert daar met nieuwe wetgeving iets aan te doen, door platforms te verplichten inzicht te geven in hoe hun aanbevelingssystemen werken.'],vragen:[
  ['hoofdzaak','Wat is de centrale stelling van de tekst?','Algoritmes bepalen ongemerkt ons wereldbeeld en zijn daarbij weinig transparant.','Sociale media zijn verslavend.§Dat is niet het centrale punt.','Kranten zijn beter dan sociale media.','De EU verbiedt algoritmes.'],
  ['afleiden','Waarom bevoordelen algoritmes volgens de tekst polariserende inhoud?','Zulke inhoud levert meer betrokkenheid op, en daarop is het algoritme ingesteld.','Bedrijven willen bewust polarisatie.§De tekst zegt juist: zonder dat iemand dat bewust wil.','Gebruikers vragen erom.','Redacteuren kiezen het.'],
- ['verbanden','Welke functie heeft de zin "Sommige onderzoekers nuanceren dit overigens"?','Hij introduceert een nuancering van het filterbubbel-argument.','Hij geeft een extra argument voor de filterbubbel.§Nuanceren betekent: minder stellig maken.','Hij vat de tekst samen.','Hij geeft een oorzaak van woede.'],
+ ['verbanden','Welke functie heeft de zin "Sommige onderzoekers nuanceren dit overigens"?','Hij introduceert een nuancering van het filterbubbelargument.','Hij geeft een extra argument voor de filterbubbel.§Nuanceren betekent: minder stellig maken.','Hij vat de tekst samen.','Hij geeft een oorzaak van woede.'],
  ['kritisch','Welk verschil met kranten benadrukt de schrijver in alinea 4?','Een algoritme is onzichtbaar en legt geen verantwoording af.','Kranten zijn goedkoper.§Prijs komt niet aan bod.','Kranten bevatten geen emotie.','Algoritmes zijn ouder.'],
  ['hoofdzaak','Welke opbouw heeft de tekst?','probleemstelling – oorzaken – nuancering – maatregel','verhaal – moraal','stelling – argumenten – conclusie zonder nuance§Er is wel nuance in alinea 3.','vraag – antwoord – vraag'],
  ['afleiden','Wat betekent "poortwachters" in de titel?','Algoritmes bepalen welke informatie bij ons binnenkomt.','Algoritmes beveiligen onze gegevens.§Het gaat om selectie van informatie.','Algoritmes bewaken onze huizen.','Algoritmes houden kinderen van sociale media af.'],
@@ -1385,7 +1385,7 @@ TEKST(12,{titel:'Essay: Moeten we dieren rechten geven?',tekst:['In 2017 kende e
 // Zelfde opzet als l1-lezen.js. Extra aandacht voor leesprocessen die op een niveau nog weinig vragen hadden.
 
 // ---------- Niveau 4 ----------
-TEKST(4,{titel:'De bibliotheekbus',tekst:['In sommige dorpen is geen bibliotheek. Daar komt één keer per week de bibliotheekbus. In de bus staan wel drieduizend boeken, strips en tijdschriften.','De bus stopt op dinsdagmiddag van twee tot vier uur bij de school. Kinderen mogen dan vijf boeken lenen. Na drie weken moeten de boeken terug. Ben je te laat, dan betaal je tien cent per boek per week.','De chauffeur heet Joke. Ze rijdt al twintig jaar met de bus. "Het mooiste vind ik als een kind zegt dat het een boek helemaal uit heeft," zegt ze.'],vragen:[
+TEKST(4,{titel:'De bibliotheekbus',tekst:['In sommige dorpen is geen bibliotheek. Daar komt één keer per week de bibliotheekbus. In de bus staan wel drieduizend boeken, strips en tijdschriften.','De bus stopt op dinsdagmiddag van twee tot vier uur bij de school. Kinderen mogen dan vijf boeken lenen. Na drie weken moeten de boeken terug. Ben je te laat, dan betaal je tien cent per boek per week.','De chauffeur heet Joke. Ze rijdt al twintig jaar met de bus. "Het mooiste vind ik als een kind zegt dat het een boek helemaal uit heeft", zegt ze.'],vragen:[
  ['letterlijk','Op welke dag komt de bibliotheekbus bij de school?','dinsdag','donderdag§Zoek de dag terug in alinea 2.','maandag','woensdag'],
  ['letterlijk','Hoeveel boeken mag een kind lenen?','vijf','drie§Drie is het aantal weken.','tien','twintig'],
  ['letterlijk','Wat kost het als je een boek één week te laat terugbrengt?','tien cent','tien euro§Lees nog eens goed.','niets','een euro'],
@@ -1432,7 +1432,7 @@ TEKST(9,{titel:'De zesde massa-extinctie?',tekst:['In de geschiedenis van de aar
  ['kritisch','Waarom vinden sommige wetenschappers de term overdreven?','Het verlies is nog lang niet zo groot als bij eerdere massa-extincties.','Ze geloven niet dat soorten uitsterven.§Ze erkennen het probleem wel.','De term is te moeilijk.','De mens heeft er niets mee te maken.'],
  ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','Soorten sterven door menselijk handelen veel sneller uit, maar dat is grotendeels te voorkomen.','Dinosauriërs stierven uit door een meteoriet.§Dat is de inleiding.','Wetenschappers zijn het nooit eens.','Minder vlees eten is gezond.'],
  ['kritisch','Welk tekstdoel past het best?','informeren en de lezer laten nadenken over handelen','amuseren','instrueren hoe je een natuurgebied beheert','een persoonlijk verhaal vertellen']]});
-TEKST(9,{titel:'Het examen',tekst:['De klok in de gymzaal tikte luider dan Ilias zich herinnerde. Tweehonderd tafeltjes in rijen, en op elk tafeltje een envelop. Hij had zich maandenlang voorbereid, maar nu hij zat, leek alles wat hij wist in een la te zijn geschoven waarvan hij de sleutel kwijt was.','Hij keek naar het raam. Buiten fietste een man voorbij met een kind achterop dat een ballon vasthield. Ilias dacht aan zijn opa, die hem had leren fietsen op het pleintje achter de flat. "Niet naar je voeten kijken," had opa gezegd, "kijk waar je heen wilt."','Hij haalde adem, scheurde de envelop open en las de eerste vraag. Niet naar je voeten kijken. Langzaam, als een deur die klemt maar toch opengaat, kwam het antwoord terug.'],vragen:[
+TEKST(9,{titel:'Het examen',tekst:['De klok in de gymzaal tikte luider dan Ilias zich herinnerde. Tweehonderd tafeltjes in rijen, en op elk tafeltje een envelop. Hij had zich maandenlang voorbereid, maar nu hij zat, leek alles wat hij wist in een la te zijn geschoven waarvan hij de sleutel kwijt was.','Hij keek naar het raam. Buiten fietste een man voorbij met een kind achterop dat een ballon vasthield. Ilias dacht aan zijn opa, die hem had leren fietsen op het pleintje achter de flat. "Niet naar je voeten kijken", had opa gezegd, "kijk waar je heen wilt."','Hij haalde adem, scheurde de envelop open en las de eerste vraag. Niet naar je voeten kijken. Langzaam, als een deur die klemt maar toch opengaat, kwam het antwoord terug.'],vragen:[
  ['afleiden','Wat bedoelt de schrijver met "in een la geschoven waarvan hij de sleutel kwijt was"?','Ilias weet het wel, maar kan door de spanning niet bij zijn kennis komen.','Ilias heeft zijn spullen thuis laten liggen.§Het is beeldspraak.','Ilias heeft niets geleerd.','Ilias is een sleutel kwijt.'],
  ['letterlijk','Waar vindt het examen plaats?','in de gymzaal','in een klaslokaal','in de aula§Lees de eerste zin.','buiten'],
  ['afleiden','Waarom denkt Ilias aan de woorden van zijn opa?','Ze helpen hem om zich op het doel te richten in plaats van op zijn angst.','Hij mist zijn opa en wil naar huis.§Kijk wat er daarna gebeurt.','Hij wil na het examen gaan fietsen.','Zijn opa zit ook in de zaal.'],
@@ -1466,7 +1466,7 @@ TEKST(11,{titel:'Het nut van verveling',tekst:['Verveling heeft een slechte naam
  ['kritisch','Welke waarde heeft het experiment in alinea 2 voor het betoog?','Het ondersteunt de bewering dat verveling creativiteit kan bevorderen.','Het bewijst dat verveling altijd goed is.§Eén experiment bewijst niet alles; alinea 3 nuanceert.','Het weerlegt de hoofdgedachte.','Het is niet relevant.'],
  ['afleiden','Wat bedoelt de schrijver met "de gedachten laten dwalen"?','zonder doel nadenken en associëren','in slaap vallen§Het gaat om denken zonder afleiding.','iets vergeten','piekeren over problemen'],
  ['kritisch','Welk tekstdoel past het best?','beschouwen en de lezer aanzetten tot een andere kijk op verveling','informeren over smartphones§Dat is een bijzaak.','instrueren hoe je je verveelt','amuseren met anekdotes']]});
-TEKST(11,{titel:'Fragment: De erfenis',tekst:['Het testament werd voorgelezen in een kamer die naar stof en oude koffie rook. De notaris, een magere man met een stem als schuurpapier, las zonder op te kijken. Marieke zat tussen haar twee broers in, die elkaar sinds de begrafenis niet hadden aangekeken.','"Het huis aan de Lindelaan," las de notaris, "laat ik na aan mijn dochter Marieke." Ruben ademde hoorbaar uit. Joost bleef roerloos zitten, zijn handen gevouwen alsof hij bad, maar Marieke zag zijn knokkels wit worden.','Buiten op de stoep stak Joost een sigaret op, het eerste in tien jaar. "Ze heeft altijd geweten wat ze deed," zei hij, zonder te zeggen wie hij bedoelde. Marieke wilde zeggen dat ze het huis niet wilde, dat ze het zouden verkopen en delen. Maar de woorden bleven steken, en Joost liep al weg.'],vragen:[
+TEKST(11,{titel:'Fragment: De erfenis',tekst:['Het testament werd voorgelezen in een kamer die naar stof en oude koffie rook. De notaris, een magere man met een stem als schuurpapier, las zonder op te kijken. Marieke zat tussen haar twee broers in, die elkaar sinds de begrafenis niet hadden aangekeken.','"Het huis aan de Lindelaan", las de notaris, "laat ik na aan mijn dochter Marieke." Ruben ademde hoorbaar uit. Joost bleef roerloos zitten, zijn handen gevouwen alsof hij bad, maar Marieke zag zijn knokkels wit worden.','Buiten op de stoep stak Joost een sigaret op, het eerste in tien jaar. "Ze heeft altijd geweten wat ze deed", zei hij, zonder te zeggen wie hij bedoelde. Marieke wilde zeggen dat ze het huis niet wilde, dat ze het zouden verkopen en delen. Maar de woorden bleven steken, en Joost liep al weg.'],vragen:[
  ['afleiden','Wat zegt "zijn knokkels wit worden" over Joost?','Hij is boos of gespannen, al laat hij dat niet zien.','Hij heeft het koud.§Het is een teken van emotie.','Hij bidt echt.','Hij is blij voor Marieke.'],
  ['afleiden','Wie bedoelt Joost waarschijnlijk met "Ze heeft altijd geweten wat ze deed"?','hun moeder, die het testament maakte','Marieke§Mogelijk, maar het testament is van een ouder; lees "mijn dochter".','de notaris','een buurvrouw'],
  ['afleiden','Wat zegt de sigaret ("het eerste in tien jaar") over Joost?','De situatie raakt hem zo dat hij terugvalt in een oude gewoonte.','Hij rookt elke dag.§Lees: het eerste in tien jaar.','Hij viert iets.','Hij heeft het koud.'],
@@ -1742,7 +1742,7 @@ woordenschat(12,[
  'deductie|het afleiden van een conclusie uit algemene regels|Via ~ kwam de detective tot de dader.||inductie',
  'inductie|het afleiden van een algemene regel uit losse waarnemingen|Na honderd witte zwanen concludeerde hij via ~ dat alle zwanen wit zijn.||deductie',
  'eufemisme|een verzachtende omschrijving voor iets onaangenaams|"Heengaan" is een ~ voor sterven.||',
- 'ironie|iets zeggen terwijl je het tegenovergestelde bedoelt|"Lekker weertje," zei hij vol ~ in de stromende regen.||',
+ 'ironie|iets zeggen terwijl je het tegenovergestelde bedoelt|"Lekker weertje", zei hij vol ~ in de stromende regen.||',
  'suggestief|iets doet vermoeden zonder het te zeggen|De vraag van de journalist was erg ~.||',
  'hegemonie|overheersing, een dominante positie|De ~ van het bedrijf op de markt is zorgwekkend.|overheersing|',
  'dogmatisch|vasthoudend aan een leer zonder kritiek toe te laten|Hij is erg ~ in zijn opvattingen.|star|ruimdenkend',
@@ -1981,7 +1981,7 @@ P({id:'W10.figuurlijk',niv:10,dom:'W',sub:'figuurlijk',naam:'Ironie, sarcasme en
  'Wat betekent "met een korreltje zout nemen"?|iets niet helemaal letterlijk of serieus nemen|iets lekkerder maken|iets precies volgen|iets weggooien',
  'Een politicus noemt een bezuiniging "een herschikking van middelen". Wat doet hij?|hij gebruikt een verzachtende omschrijving (eufemisme)|hij overdrijft|hij is ironisch|hij geeft een definitie',
  'Wat is een <b>retorische vraag</b>?|een vraag waarop je geen antwoord verwacht, om iets te benadrukken|een moeilijke vraag|een vraag in een toets|een vraag aan een politicus',
- '"Gelukkig hebben we nog geen gebrek aan regels," schrijft de columnist over alle nieuwe regels. Welke toon?|ironisch, hij vindt het te veel regels|blij met de regels|neutraal|verdrietig',
+ '"Gelukkig hebben we nog geen gebrek aan regels", schrijft de columnist over alle nieuwe regels. Welke toon?|ironisch, hij vindt het te veel regels|blij met de regels|neutraal|verdrietig',
 ]);
 P({id:'W11.figuurlijk',niv:11,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen in betogen en columns',
   uitleg:'Schrijvers van betogen en columns gebruiken uitdrukkingen om hun mening kracht bij te zetten. Begrijp je de uitdrukking, dan begrijp je vaak het standpunt.'},[
@@ -2280,8 +2280,8 @@ sp('S5.leenwoorden',5,'leenwoorden','Leenwoorden: c, x, y, eau en ou',KAT.LEEN,[
  'bureau|Mijn boeken liggen op mijn ~.|buro,bureo|eau klinkt als oo.','garage|De auto staat in de ~.|garaazje,garasje|g klinkt als zj.','centrum|We winkelen in het ~.|sentrum,centrumm|c klinkt hier als s.','menu|Wat staat er op het ~?|menuu,menoe|Uit het Frans.',
  'chauffeur|De ~ rijdt de bus.|sjoffeur,chauffeurr|ch klinkt als sj, au als oo.','camping|We kamperen op een ~.|kemping,camfing|Uit het Engels.','examen|Mijn zus heeft ~.|eksamen,egzamen|x klinkt als ks.','hobby|Tekenen is mijn ~.|hobbie,hoby|y klinkt als ie.',
  'citroen|Een ~ is zuur.|sitroen,citroun|c klinkt hier als s.','journalist|De ~ schrijft voor de krant.|zjoernalist,journalisd|j klinkt als zj, ou als oe.','restaurant|We eten in een ~.|restorant,restaurand|au klinkt als oo.']);
-P(S_('S5.leestekens',5,'leestekens','Directe rede en hoofdletters bij namen','Directe rede: wat iemand letterlijk zegt staat tussen aanhalingstekens. Staat de spreker ervoor, dan komt er een dubbele punt. Staat de spreker erachter, dan staat er een komma (of ? of !) vóór het sluitteken. Namen van talen, volken en feestdagen krijgen een hoofdletter: Engels, Nederlanders, Kerstmis.',{tag:'hoofdletter'}),[
- 'Welke zin is goed?|"Ik ben moe," zei Sem.|"Ik ben moe." zei Sem.§Staat de spreker erachter, dan een komma in plaats van een punt.|"Ik ben moe" zei Sem.§Er hoort een komma bij.|Ik ben moe, zei Sem.§Wat Sem zegt, staat tussen aanhalingstekens.',
+P(S_('S5.leestekens',5,'leestekens','Directe rede en hoofdletters bij namen','Directe rede: wat iemand letterlijk zegt staat tussen aanhalingstekens. Staat de spreker ervoor, dan komt er een dubbele punt. Staat de spreker erachter, dan komt er een komma ná het sluitteken ("Ik ben moe", zei Sem). Een vraagteken of uitroepteken blijft binnen de aanhalingstekens ("Kom je?" vroeg Sem). Namen van talen, volken en feestdagen krijgen een hoofdletter: Engels, Nederlanders, Kerstmis.',{tag:'hoofdletter'}),[
+ 'Welke zin is goed?|"Ik ben moe", zei Sem.|"Ik ben moe." zei Sem.§Staat de spreker erachter, dan een komma in plaats van een punt.|"Ik ben moe" zei Sem.§Er hoort een komma bij.|Ik ben moe, zei Sem.§Wat Sem zegt, staat tussen aanhalingstekens.',
  'Welke zin is goed?|Ik leer Engels en Frans.|Ik leer engels en frans.§Talen krijgen een hoofdletter.|Ik leer Engels en frans.§Ook Frans is een taal.|ik leer Engels en Frans.',
  'Welke zin is goed?|Met Kerstmis eten we bij oma.|Met kerstmis eten we bij oma.§Feestdagen krijgen een hoofdletter.|Met Kerstmis eten we bij Oma.§Oma is hier geen naam.|met Kerstmis eten we bij oma.',
  'Welke zin is goed?|Moeder vroeg: "Heb je je huiswerk af?"|Moeder vroeg: "heb je je huiswerk af?"§Na de dubbele punt begint het citaat met een hoofdletter.|Moeder vroeg "Heb je je huiswerk af?"§Er hoort een dubbele punt voor.|Moeder vroeg: "Heb je je huiswerk af"?§Het vraagteken hoort bij de vraag: binnen de aanhalingstekens.',
@@ -2536,7 +2536,7 @@ P(S_('S12.leestekens',12,'leestekens','Interpunctie in complexe zinnen','Op 4F-n
  'Welke zin is het best gepunctueerd?|De conclusie is helder: het beleid werkt niet.|De conclusie is helder; het beleid werkt niet.§Een uitleg of conclusie kondig je aan met een dubbele punt.|De conclusie is helder, het beleid werkt niet.§Twee hoofdzinnen met alleen een komma: dat is een komma-fout.|De conclusie is helder het beleid werkt niet.',
  'Welke zin is goed?|Hij schreef – en dat verbaasde iedereen – een positieve recensie.|Hij schreef, en dat verbaasde iedereen – een positieve recensie.§Gebruik twee dezelfde tekens rond een uitweiding.|Hij schreef – en dat verbaasde iedereen, een positieve recensie.|Hij schreef en dat verbaasde iedereen een positieve recensie.',
  'Welke zin bevat een kommafout?|De vergadering duurde lang, niemand had nog energie.|De vergadering duurde lang; niemand had nog energie.§Een puntkomma tussen twee hoofdzinnen is goed.|De vergadering duurde lang. Niemand had nog energie.|De vergadering duurde lang, zodat niemand nog energie had.',
- 'Welke zin is goed?|"Wie wil," zei de voorzitter, "mag nu reageren."|"Wie wil" zei de voorzitter "mag nu reageren."§Een onderbroken citaat krijgt komma\'s rond de aanduiding van de spreker.|"Wie wil," zei de voorzitter, "Mag nu reageren."§Het citaat loopt door: geen hoofdletter.|"Wie wil", zei de voorzitter: "mag nu reageren."',
+ 'Welke zin is goed?|"Wie wil", zei de voorzitter, "mag nu reageren."|"Wie wil" zei de voorzitter "mag nu reageren."§Een onderbroken citaat krijgt komma\'s rond de aanduiding van de spreker.|"Wie wil", zei de voorzitter, "Mag nu reageren."§Het citaat loopt door: geen hoofdletter.|"Wie wil", zei de voorzitter: "mag nu reageren."',
  'uitleg:Komma\'s rond een bijzin maken hem uitbreidend (geldt voor allen); zonder komma\'s is hij beperkend. Twee hoofdzinnen scheid je niet met alleen een komma.']);
 SB(S_('S12.saboteur',12,'werkwoorden','Eindredactie op 4F-niveau','Lees als eindredacteur: controleer werkwoorden, congruentie, interpunctie en woordkeus. De fout is subtiel.',{tag:'dt'}),[
  'Lees het fragment uit een essay.|De vraag of literatuur ons beter maakt, is oud. # Al bij Aristoteles {word→wordt} zij gesteld. # Moderne onderzoekers zijn sceptischer. # Zij wijzen erop dat lezers vooral bevestiging zoeken.|Zij (de vraag) is het onderwerp, achter de persoonsvorm: wordt.|dt',
@@ -2913,7 +2913,7 @@ P({id:'L3.fictie',niv:3,dom:'L',sub:'fictie',naam:'Hoe voelt de hoofdpersoon zic
  FRAG('Toen de hamster dood was, wilde Lieke niet meer eten.')+'Hoe voelt Lieke zich?|verdrietig|vrolijk|nieuwsgierig',
  FRAG('Max kijkt steeds naar de klok. Hij gaapt en zucht.')+'Hoe voelt Max zich?|verveeld|bang§Gapen en zuchten passen bij verveling.|trots',
  FRAG('"Kijk, dat heb ik helemaal zelf gemaakt!" zegt Yara en ze houdt de taart omhoog.')+'Hoe voelt Yara zich?|trots|jaloers|boos',
- FRAG('Ties kijkt naar de nieuwe fiets van zijn buurjongen. "Die wil ik ook," moppert hij.')+'Hoe voelt Ties zich?|jaloers|trots§Hij is niet trots, hij wil iets wat een ander heeft.|blij',
+ FRAG('Ties kijkt naar de nieuwe fiets van zijn buurjongen. "Die wil ik ook", moppert hij.')+'Hoe voelt Ties zich?|jaloers|trots§Hij is niet trots, hij wil iets wat een ander heeft.|blij',
  FRAG('In het donkere bos hoort Ilse takken kraken. Ze houdt haar adem in.')+'Hoe voelt Ilse zich?|bang|vrolijk|verveeld',
 ]);
 P({id:'L4.fictie',niv:4,dom:'L',sub:'fictie',naam:'Soorten verhalen: sprookje, fabel, gedicht',
@@ -2965,7 +2965,7 @@ P({id:'L8.fictie',niv:8,dom:'L',sub:'fictie',naam:'Personages: karakter en motie
  FRAG('Aan het begin is Jonas een egoïst die alleen aan zichzelf denkt. Na de brand helpt hij de buren hun huis op te bouwen.')+'Wat voor personage is Jonas?|een rond personage, want hij verandert|een vlak personage§Een vlak personage verandert niet; Jonas wel.|een bijfiguur',
  FRAG('De gemene stiefmoeder is in het hele sprookje alleen maar gemeen.')+'Wat voor personage is de stiefmoeder?|een vlak personage|een rond personage§Ze heeft maar één kant en verandert niet.|de verteller',
  FRAG('Hamid steelt een brood, omdat zijn kleine zusje al twee dagen niets heeft gegeten.')+'Wat is het motief van Hamid?|hij wil zijn zusje te eten geven|hij houdt van stelen§Er staat een reden bij: zijn zusje heeft honger.|hij heeft zelf honger',
- FRAG('"Natuurlijk help ik je," zei Vera met een glimlach. Toen hij weg was, gooide ze zijn huiswerk in de prullenbak.')+'Wat leer je over het karakter van Vera?|ze doet aardig, maar is onbetrouwbaar|ze is behulpzaam§Wat ze doet, spreekt haar woorden tegen.|ze is vergeetachtig',
+ FRAG('"Natuurlijk help ik je", zei Vera met een glimlach. Toen hij weg was, gooide ze zijn huiswerk in de prullenbak.')+'Wat leer je over het karakter van Vera?|ze doet aardig, maar is onbetrouwbaar|ze is behulpzaam§Wat ze doet, spreekt haar woorden tegen.|ze is vergeetachtig',
  FRAG('De oude visser praat weinig. Maar elke ochtend legt hij een vis bij de deur van de weduwe.')+'Welke eigenschap past het best bij de visser?|zorgzaam, zonder het te laten merken|onvriendelijk§Hij praat weinig, maar zijn daad laat iets anders zien.|lui',
  'Wat is een <b>antagonist</b>?|de tegenstander van de hoofdpersoon|de hoofdpersoon zelf§Dat is de protagonist.|de verteller',
  FRAG('Liv liegt tegen haar ouders over het feest, omdat ze bang is dat ze anders haar vrienden kwijtraakt.')+'Wat is het motief van Liv?|ze wil haar vrienden niet kwijtraken|ze wil haar ouders pesten|ze vergeet de waarheid',
@@ -3056,7 +3056,7 @@ P({id:'L12.argumentatie',niv:12,dom:'L',sub:'kritisch',naam:'Argumentatiestructu
  '"Thuiswerken is goed: je bespaart reistijd, je hebt minder afleiding en het is beter voor het milieu." Welke structuur is dit?|nevenschikkend (meervoudig)|onderschikkend§De drie argumenten steunen elk los het standpunt.|enkelvoudig',
  '"Weliswaar kost de nieuwe dijk veel geld, maar de schade van een overstroming is vele malen groter." Wat doet de schrijver?|een tegenargument toegeven en het daarna ontkrachten|een nieuw standpunt innemen§Het standpunt blijft hetzelfde.|een persoonlijke aanval',
  '"Critici zeggen dat de maatregel de vrijheid inperkt. Dat is onjuist: niemand wordt iets verboden; er wordt alleen een prijs aan gekoppeld." Wat doet de schrijver?|een tegenargument weerleggen|een argument geven voor het standpunt van de critici|een voorbeeld geven§Er staat geen voorbeeld; het tegenargument wordt bestreden.',
- '"Je kunt beter met het OV gaan, want het is goedkoper." Welk onuitgesproken argument (verzwegen premisse) zit hierachter?|je moet de goedkoopste manier kiezen|het OV is altijd op tijd§Daar zegt het argument niets over.|auto\'s zijn verboden',
+ '"Je kunt beter met het ov gaan, want het is goedkoper." Welk onuitgesproken argument (verzwegen premisse) zit hierachter?|je moet de goedkoopste manier kiezen|het OV is altijd op tijd§Daar zegt het argument niets over.|auto\'s zijn verboden',
  '"Hij heeft een rijbewijs, dus hij mag autorijden." Welke verzwegen premisse maakt dit argument geldig?|wie een rijbewijs heeft, mag autorijden|hij heeft een auto§Een auto hebben is iets anders dan mogen rijden.|hij is ouder dan achttien',
  'Een betoog noemt drie argumenten voor, en eindigt met: "Natuurlijk zijn er ook bezwaren, maar die wegen niet op tegen de voordelen." Wat ontbreekt er voor een sterke afweging?|de bezwaren worden niet genoemd en niet weerlegd|er zijn te veel argumenten§Drie argumenten is prima.|er staat geen standpunt',
  'Wat is het verschil tussen een <b>pragmatisch</b> en een <b>principieel</b> argument?|pragmatisch: wijst op gevolgen of nut; principieel: beroept zich op waarden of rechten|pragmatisch is altijd sterker§Geen van beide is altijd sterker.|principieel is een drogreden',
@@ -4188,7 +4188,7 @@ const REGELKAART = {
   regels:['Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.','Korte klank in een gesloten klankgroep: medeklinker dubbel als er een klinker volgt: bak-ken, pet-ten.','ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.','-ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).'],
   werkwoorden:['Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (loop jij, word je).','Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in \'t kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.','Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisde gezin.','Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).'],
   leestekens:['Hoofdletter: aan het begin van een zin, bij namen van mensen, plaatsen, landen, dagen? Nee: dagen en maanden met kleine letter.','Punt aan het eind van een mededeling, vraagteken bij een vraag, uitroepteken bij een uitroep of bevel.','Komma tussen twee hoofdzinnen of tussen een bijzin en een hoofdzin; bij een opsomming tussen de delen (niet voor "en").','Aanhalingstekens om wat iemand letterlijk zegt: Ze zei: "Ik kom morgen."'],
-  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
+  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, Koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
   letterlijk:['Lees eerst de vraag. Zoek in de tekst het stuk waar het over gaat. Lees dat stuk nog eens precies.'],
   afleiden:['Het staat er niet letterlijk. Zoek aanwijzingen in de tekst en combineer ze met wat je al weet.'],
   hoofdzaak:['Onderwerp = waar gaat de tekst over (een paar woorden). Hoofdgedachte = wat is het belangrijkste dat de schrijver erover zegt (een hele zin).','Kijk naar titel, eerste en laatste alinea en de kernzinnen (vaak de eerste zin van een alinea).'],
@@ -4371,7 +4371,7 @@ home(){
       <div class="dkvoet"><button class="knop klein" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="go('domein',{dom:'${d.id}'})">Bekijk je voortgang</button><button class="knop zacht klein" onclick="startOefen({modus:'domein',dom:'${d.id}'})">Oefen</button></div></div>` };
   const toets = S.diplomas[n] ? `<p>Je hebt de taaltoets van Niveau ${n} gehaald. 🎓</p>` :
     toetsOpen(n) ? `<p>Alle domeinen staan op 80% of hoger. Je mag de taaltoets van Niveau ${n} maken.</p><button class="knop vol" onclick="go('toetsIntro',{niv:${n}})">Start de taaltoets</button>` :
-    `<p class="zacht klein">De taaltoets van Niveau ${n} gaat open als alle vier domeinen op 80% staan.</p>${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
+    `<p class="zacht klein">De taaltoets van Niveau ${n} gaat open als alle vier de domeinen op 80% staan.</p>${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
   return `<section class="foto niveaukop" style="${foto('start',1800)}"><div class="in">
      <div><span class="eyebrow">Niveau ${n} · ${esc(N.ref)}</span><h1>${esc(N.titel)}</h1><p>${esc(N.sub)}</p>
      <div class="ladder">${NIVEAUS.map(x=>`<span class="${x.n<n||S.diplomas[x.n]?'af':x.n===n?'nu':''}" title="Niveau ${x.n}">${S.diplomas[x.n]?'✓':x.n}</span>`).join('')}</div></div>
@@ -4587,6 +4587,7 @@ function toonFeedback(it,res){
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel') fb.insertAdjacentHTML('beforeend','<p class="zacht klein">Geen zorgen: je oefent dit onderdeel straks nog eens met tussenstappen.</p>');
   }
+  try{ meldKnop(it,res) }catch(e){}
   try{ woordenMarkeren(fb) }catch(e){}
   fb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -4824,7 +4825,7 @@ naRender=function(){
 const SJ_KEY='taalniveau-sjablonen';
 let SJ=(()=>{ try{ const x=JSON.parse(localStorage.getItem(SJ_KEY)||'null'); if(x&&x.blok) return x }catch(e){} return {blok:[],sterk:[],t:0} })();
 const sjKey = (ld,vorm) => ld+'|'+vorm;
-const sjGeblokkeerd = k => SJ.blok.includes(k);
+const sjGeblokkeerd = k => (SJ.blok.includes(k)&&!VRIJGEGEVEN.includes(k))||UITGEZET.includes(k);
 // welke vormen mag maakItem kiezen? geblokkeerde eruit (behalve als er dan niets overblijft), sterke dubbel
 function sjabloonFilter(ld,vs){
   const ok=vs.filter(v=>!sjGeblokkeerd(sjKey(ld.id,v))); const l=ok.length?ok:vs;
@@ -4833,7 +4834,7 @@ function sjabloonFilter(ld,vs){
 async function haalSjablonen(){
   if(!serverModus()||demoModus) return;
   if(Date.now()-(SJ.t||0)<6*36e5) return;          // hooguit eens per 6 uur
-  try{ const j=await api('sjablonen',{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
+  try{ const j=await api('sjablonen',S&&S.gezin?{id:S.id,code:S.code}:{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
 }
 // is de leerling sterk op dit onderdeel? (voor de discriminatie: maken sterke leerlingen hem vaker goed?)
 const leerlingSterk = it => !!S&&(it.niv<(S.niv||1)||domB(it.niv,it.dom)>=DREMPEL);
@@ -4841,6 +4842,63 @@ function itemEvent(it,res,skip=false){
   if(!it||!S||['spiegel','herhaal'].includes(it.bron)) return;   // die zijn gekozen op zwakte: geen eerlijke meting
   const sec=Math.round((Date.now()-(Q&&Q.t0||Date.now()))/1000);
   event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it)});
+}
+
+// ===== Twijfelvragen: melden, uitzetten en vervangen (zie KWALITEIT.md, punt 5) =====
+// 1. Onder de feedback staat "Klopt deze vraag niet?". Een melding gaat als event mee met de gewone opslag.
+// 2. De server zet een vraag automatisch uit als twee of meer kinderen hem melden, en een opgavesjabloon als de
+//    cijfers slecht zijn (bijna iedereen fout, vaak overgeslagen, sterke leerlingen fout). De app haalt die lijst op.
+// 3. Elke maand komt er een rapport (kwaliteit/rapporten/ in de repo rekentrainer). Claude kijkt elke twijfelvraag na,
+//    vervangt hem door een betere en zet hem tot die tijd hieronder vast uit.
+// Sleutels: 'leerdoel|vorm' (een hele opgavesjabloon) of 'vq:…' (één vraag, zie vraagCode).
+const UITGEZET = [
+];
+// door de maandcontrole nagekeken en in orde bevonden: niet meer automatisch uitzetten
+const VRIJGEGEVEN = [
+];
+// vaste code per vraag: vraagtekst + goed antwoord (de vraagtekst alleen is vaak gelijk, bv. "Welke zin is goed?")
+function vraagCode(it){
+  const goed=it&&it.opties?((it.opties.find(o=>o.goed)||{}).t||''):(it&&it.antw!=null?it.antw:'');
+  const t=String((it&&it.vraag||'')+'|'+goed).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  let h=2166136261; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619) }
+  return 'vq:'+(h>>>0).toString(36);
+}
+const GEMELD_KEY=SJ_KEY+'-gemeld';
+let GEMELD=(()=>{ try{ return JSON.parse(localStorage.getItem(GEMELD_KEY)||'[]') }catch(e){ return [] } })();
+function vraagUit(it){ const c=vraagCode(it); return !VRIJGEGEVEN.includes(c)&&(UITGEZET.includes(c)||SJ.blok.includes(c)||GEMELD.includes(c)) }
+// maakItem: een uitgezette vraag niet tonen, maar een andere uit hetzelfde leerdoel
+if(typeof maakItem==='function'){
+  const maakItemOrigineel=maakItem;
+  maakItem=function(ldId,opt={}){
+    let it=maakItemOrigineel(ldId,opt);
+    for(let i=1;i<=12&&vraagUit(it);i++) it=maakItemOrigineel(ldId,Object.assign({},opt,{seed:(opt.seed||it.seed||1)+i*7919}));
+    return it;
+  };
+}
+let MELD=null;
+const MELD_REDENEN=[['antwoord','Het goede antwoord klopt niet'],['meer','Er zijn meer goede antwoorden'],['onduidelijk','De vraag is onduidelijk'],['taal','Er staat een taalfout in']];
+function meldKnop(it,res){
+  MELD=null; const fb=$('#qfb');
+  if(!fb||!it||!S||!S.id||S.demo||demoModus||!serverModus()) return;
+  MELD={it,res};
+  fb.insertAdjacentHTML('beforeend',`<div id="meldVak" style="margin-top:10px"><button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button></div>`);
+}
+function meldOpen(){
+  const vak=$('#meldVak'); if(!vak||!MELD) return;
+  vak.innerHTML=`<div class="kaart" style="padding:14px"><b>Wat klopt er niet?</b>
+    ${MELD_REDENEN.map(([k,t],i)=>`<label style="display:block;margin-top:8px"><input type="radio" name="meldReden" value="${k}"${i?'':' checked'}> ${t}</label>`).join('')}
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knop klein" onclick="meldStuur()">Versturen</button><button type="button" class="knop zacht klein" onclick="meldDicht()">Annuleren</button></div></div>`;
+}
+function meldDicht(){ const vak=$('#meldVak'); if(vak) vak.innerHTML=`<button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button>` }
+const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+function meldStuur(){
+  if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
+  const vc=vraagCode(it);
+  event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden:r?r.value:'antwoord',
+    vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'',
+    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(res&&res.gegeven,120),goed:!!(res&&res.goed)});
+  if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
+  MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }
 
 // ===== Gespreide herhaling, zichtbaar voor de leerling =====
@@ -5030,7 +5088,7 @@ function instapKlaar(niv){
    <p>Je maakte ${S.plaatsing.vragen} opgaven en had er ${S.plaatsing.goed} goed. ${vorige&&vorige!==niv?`Je stond eerst op Niveau ${vorige}.`:''}</p>
    <div style="text-align:left;margin:16px auto;max-width:380px">${Object.keys(perNiv).sort().map(n=>`<div class="minirij"><span>Niveau ${n}</span>${balk(100*perNiv[n][0]/perNiv[n][1])}<b>${perNiv[n][0]}/${perNiv[n][1]}</b></div>`).join('')}</div>
    ${DOMEINEN.some(d=>S.plaatsing.profiel[d.id]<niv)?`<div class="kaart melden" style="text-align:left"><b>Extra aandacht:</b> in ${DOMEINEN.filter(d=>S.plaatsing.profiel[d.id]<niv).map(d=>`${d.naam} (rond Niveau ${S.plaatsing.profiel[d.id]})`).join(', ')} ging het nog wat lastiger. Daar krijg je in het begin vaker opgaven van een lager niveau om de basis stevig te maken.</div>`:''}
-   <p>Vanaf nu oefen je op jouw niveau. Elk onderdeel begint met een uitgelegd voorbeeld, daarna doe je het steeds meer zelf. Staan alle vier domeinen op 80%, dan maak je de taaltoets en ga je naar het volgende niveau.</p>
+   <p>Vanaf nu oefen je op jouw niveau. Elk onderdeel begint met een uitgelegd voorbeeld, daarna doe je het steeds meer zelf. Staan alle vier de domeinen op 80%, dan maak je de taaltoets en ga je naar het volgende niveau.</p>
    <div class="voet" style="justify-content:center"><button class="knop groot" onclick="go('home')">Naar mijn dashboard</button></div></div></div>`});
 }
 
@@ -5043,7 +5101,7 @@ SCHERMEN.toetsIntro=function(p){
   const n=p.niv, herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6;
   return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Formatieve taaltoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
-   <p>${herk?`Je maakt alleen opgaven uit de domeinen die de vorige keer onder 80% bleven: <b>${doms.map(d=>DOM[d].naam).join(', ')}</b>.`:'Een gemengde toets over alle vier domeinen: leesteksten, woorden, spelling en zinnen, met open en gesloten vragen en minstens één Saboteur.'}</p>
+   <p>${herk?`Je maakt alleen opgaven uit de domeinen die de vorige keer onder 80% bleven: <b>${doms.map(d=>DOM[d].naam).join(', ')}</b>.`:'Een gemengde toets over alle vier de domeinen: leesteksten, woorden, spelling en zinnen, met open en gesloten vragen en minstens één Saboteur.'}</p>
    <ul class="lijst"><li>${doms.length*per} opgaven. Je krijgt pas na de toets te zien wat goed en fout was.</li><li>Gehaald als je per domein minstens 80% goed hebt. Zit je in een domein net onder die grens, dan krijg je daar 4 extra vragen. Met 70% van alle vragen in dat domein goed haal je het dan alsnog.${n<nivMax()?` Dan ga je door naar Niveau ${n+1}.`:''}</li><li>Lees rustig. Bij leesvragen mag je de tekst zo vaak teruglezen als je wilt.</li></ul>
    <div class="voet"><button class="knop groot" onclick="startToets(${n})">Start de toets</button></div></div></div>`;
 };
