@@ -71,9 +71,9 @@ P({id:'W6.verwar',niv:6,dom:'W',sub:'context',naam:'Verwarwoorden: dankzij of do
  'Kies het goede woord: "___ zijn blessure won hij de wedstrijd."|Ondanks|Dankzij§De blessure hielp niet; hij won hoewel hij geblesseerd was.|Door',
 ]);
 P({id:'W7.verwar',niv:7,dom:'W',sub:'context',naam:'Verwarwoorden: bijna of zowat, irriteren, nauwelijks',
-  uitleg:'Let op woorden die vaak verkeerd gebruikt worden. Irriteren = ergeren (iets irriteert mij), niet "ik irriteer me aan" (dat is "ik erger me aan"). Nauwelijks = bijna niet. Nagenoeg = bijna helemaal. Sowieso = in elk geval. Overigens = trouwens.'},[
+  uitleg:'Let op woorden die vaak verkeerd gebruikt worden. Irriteren = ergeren: dat geluid irriteert me, ik irriteer me aan dat geluid, ik erger me aan dat geluid. Het vaste voorzetsel is aan. Nauwelijks = bijna niet. Nagenoeg = bijna helemaal. Sowieso = in elk geval. Overigens = trouwens.'},[
  'Wat betekent: "Ik had nauwelijks geslapen"?|ik had bijna niet geslapen|ik had heel goed geslapen§"Nauwelijks" is juist: bijna niet.|ik had te lang geslapen',
- 'Welke zin is correct Nederlands?|Ik erger me aan dat geluid.|Ik irriteer me aan dat geluid.§Correct is: dat geluid irriteert me, of: ik erger me aan dat geluid.|Ik erger mij op dat geluid.',
+ 'Welke zin is correct Nederlands?|Ik erger me aan dat geluid.|Ik erger me op dat geluid.§Het vaste voorzetsel is aan: je ergert je aan iets.|Ik erger me met dat geluid.§Het vaste voorzetsel is aan: je ergert je aan iets.',
  'Kies het goede woord: "Het werk is ___ af; alleen de laatste bladzijde nog."|nagenoeg|nauwelijks§Nauwelijks = bijna niet. Het werk is bijna helemaal af.|ternauwernood',
  'Wat betekent: "Hij ontsnapte ternauwernood"?|hij ontsnapte maar net|hij ontsnapte niet§Hij ontsnapte wel, maar het scheelde heel weinig.|hij ontsnapte makkelijk',
  'Kies het goede woord: "Ik kom ___, ook als het regent."|sowieso|overigens§Overigens = trouwens.|nauwelijks',
@@ -227,12 +227,12 @@ P({id:'S8.afkort',niv:8,dom:'S',sub:'leestekens',naam:'Afkortingen en symbolen',
  'Hoe schrijf je de afkorting van "kilogram"?|kg|kg.§Eenheden krijgen geen punt.|Kg|KG.',
 ]);
 P({id:'S9.hoofdletters',niv:9,dom:'S',sub:'leestekens',naam:'Hoofdletters: talen, feestdagen, titels, aardrijkskunde',tag:'hoofdletter',
-  uitleg:'Hoofdletter: namen van talen en volken (Nederlands, Fransen), feestdagen (Kerstmis, Pasen, Koningsdag), aardrijkskundige namen (de Noordzee, Zuid-Holland), historische perioden (de Middeleeuwen, de Tweede Wereldoorlog). Kleine letter: dagen en maanden (maandag, juni), windrichtingen (het noorden), godsdiensten en hun aanhangers (de islam, christenen).'},[
+  uitleg:'Hoofdletter: namen van talen en volken (Nederlands, Fransen), feestdagen (Kerstmis, Pasen, Koningsdag), aardrijkskundige namen (de Noordzee, Zuid-Holland), historische gebeurtenissen en tijdperken met een eigennaam (de Tweede Wereldoorlog, de Gouden Eeuw). Kleine letter: dagen en maanden (maandag, juni), periodenamen als de middeleeuwen en de renaissance, windrichtingen (het noorden), godsdiensten en hun aanhangers (de islam, christenen).'},[
  'Welke zin is goed?|We vieren Pasen in april.|We vieren pasen in april.§Feestdagen krijgen een hoofdletter.|We vieren Pasen in April.§Maanden krijgen geen hoofdletter.',
  'Welke zin is goed?|Ze spreekt vloeiend Frans.|Ze spreekt vloeiend frans.§Talen krijgen een hoofdletter.|Ze Spreekt vloeiend Frans.',
  'Welke zin is goed?|In het noorden van Nederland ligt de Waddenzee.|In het Noorden van Nederland ligt de Waddenzee.§Windrichtingen krijgen een kleine letter.|In het noorden van Nederland ligt de waddenzee.§Namen van zeeën krijgen een hoofdletter.',
  'Welke zin is goed?|De islam en het christendom zijn wereldgodsdiensten.|De Islam en het Christendom zijn wereldgodsdiensten.§Namen van godsdiensten krijgen een kleine letter.|De islam en het Christendom zijn wereldgodsdiensten.',
- 'Welke zin is goed?|In de Middeleeuwen bouwde men kastelen.|In de middeleeuwen bouwde men kastelen.§Historische perioden krijgen een hoofdletter.|In De Middeleeuwen bouwde men kastelen.',
+ 'Welke zin is goed?|In de middeleeuwen bouwde men kastelen.|In de Middeleeuwen bouwde men kastelen.§Periodenamen als de middeleeuwen en de renaissance schrijf je met een kleine letter (Woordenlijst).|In De middeleeuwen bouwde men kastelen.§Het lidwoord de midden in de zin krijgt geen hoofdletter.',
  'Welke zin is goed?|Op Koningsdag is het feest.|Op koningsdag is het feest.§Feestdagen krijgen een hoofdletter.|Op Koningsdag Is het feest.',
  'Welke zin is goed?|Hij woont in Noord-Brabant.|Hij woont in Noord-brabant.§Bij aardrijkskundige namen met een koppelteken: beide delen een hoofdletter.|Hij woont in noord-Brabant.',
  'Welke zin is goed?|Mijn verjaardag is op dinsdag 4 mei.|Mijn verjaardag is op Dinsdag 4 Mei.§Dagen en maanden: kleine letter.|Mijn verjaardag is op dinsdag 4 Mei.',
@@ -260,10 +260,10 @@ P({id:'S11.koppelteken',niv:11,dom:'S',sub:'leenwoorden',naam:'Koppelteken en sa
  'Welke schrijfwijze is correct?|een cd-speler|een cdspeler|een CD speler§Samenstelling met een afkorting: koppelteken.|een c.d.-speler',
 ]);
 P({id:'S12.afleiding',niv:12,dom:'S',sub:'leestekens',naam:'Hoofdletters bij afleidingen en samenstellingen van namen',tag:'hoofdletter',
-  uitleg:'Afleidingen van aardrijkskundige namen houden de hoofdletter: Amsterdams, Fries, Nederlandse. Bij een voorvoegsel of een samenstelling met een naam komt er een koppelteken en houdt de naam zijn hoofdletter: anti-Amerikaans, pro-Europees, Afrika-kenner. In aardrijkskundige namen krijgen alle delen een hoofdletter: Oost-Europees, Zuid-Afrikaans. Titels als oud-minister krijgen midden in de zin een kleine letter.'},[
+  uitleg:'Afleidingen van aardrijkskundige namen houden de hoofdletter: Amsterdams, Fries, Nederlandse. Bij een voorvoegsel voor een naam komt er een koppelteken en houdt de naam zijn hoofdletter: anti-Amerikaans, pro-Europees. Een samenstelling met een naam schrijf je aaneen, met hoofdletter: Afrikakenner, Spanjereis. In aardrijkskundige namen krijgen alle delen een hoofdletter: Oost-Europees, Zuid-Afrikaans. Titels als oud-minister krijgen midden in de zin een kleine letter.'},[
  'Welke schrijfwijze is correct?|een anti-Amerikaanse houding|een antiamerikaanse houding§De naam houdt zijn hoofdletter; dan een koppelteken.|een Anti-Amerikaanse houding|een anti Amerikaanse houding',
  'Welke schrijfwijze is correct?|Oost-Europese landen|Oosteuropese landen|oost-Europese landen§In een aardrijkskundige naam krijgen beide delen een hoofdletter.|Oost-europese landen',
- 'Welke schrijfwijze is correct?|een Afrika-kenner|een afrikakenner|een Afrikakenner§Samenstelling met een naam: koppelteken.|een afrika-kenner',
+ 'Welke schrijfwijze is correct?|een Afrikakenner|een afrikakenner§De naam Afrika houdt zijn hoofdletter.|een afrika-kenner§De naam Afrika houdt zijn hoofdletter.',
  'Welke schrijfwijze is correct?|oud-minister Jansen|Oud-minister Jansen§Midden in een zin krijgt de titel geen hoofdletter.|oud minister Jansen|oudminister Jansen',
  'Welke schrijfwijze is correct?|een Fries paard|een fries paard§Afleiding van een aardrijkskundige naam: hoofdletter.|een Friesch paard|een FRIES paard',
  'Welke schrijfwijze is correct?|pro-Europese partijen|pro-europese partijen§Europese houdt de hoofdletter.|proeuropese partijen|Pro-Europese partijen',
