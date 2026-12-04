@@ -328,6 +328,7 @@ MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). L
 MORFOLOGIK_RULE_NL_NL | oo | bureau is een leenwoord. eau klinkt als oo. Onthoud het woordbeeld.
 MORFOLOGIK_RULE_NL_NL | oo | cadeau is een leenwoord. Uit het Frans: eau klinkt als oo. Onthoud het woordbeeld.
 MORFOLOGIK_RULE_NL_NL | oo | chauffeur is een leenwoord. ch klinkt als sj, au als oo. Onthoud het woordbeeld.
+MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
 MORFOLOGIK_RULE_NL_NL | open-labelstudies | 2Lange tijd werd aangenomen dat een placebo alleen werkt als de patiënt denkt dat hij een echt medicijn krijgt. Onderzoek van de laatste jaren zet dat op losse 
 MORFOLOGIK_RULE_NL_NL | open-labelstudies | Een placebo is een behandeling zonder werkzame stof, bijvoorbeeld een suikerpil. Dat zo'n pil klachten kan verminderen, is al lang bekend: wie verwacht dat een 
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
@@ -414,6 +415,8 @@ NL_SIMPLE_REPLACE_IS_T | is t | De weg is t… afgesloten.
 NL_SIMPLE_REPLACE_MIJNE | mijne | Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."
 NL_SIMPLE_REPLACE_MIJNE | mijne | Typ het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."
 NL_SIMPLE_REPLACE_MN | mn | Dit antwoord voldoet niet. Noem welk boek het is en wat je wilt. Gebruik een nette aanhef en groet. Schrijf correct, zonder afkortingen als mn of thx.
+NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
+NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 NL_SIMPLE_REPLACE_NÍET | níet | Wat kun je níet uit de grafiek halen?
 NL_SIMPLE_REPLACE_NÍET | níet | Welke conclusie kun je níet trekken uit de tabel?
 NL_SIMPLE_REPLACE_OP_T | op t | Achter een stam op t komt geen extra t.
