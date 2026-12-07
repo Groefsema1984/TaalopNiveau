@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://taal-op-niveau.nl/</loc><lastmod>2026-12-01</lastmod><priority>1.0</priority></url>
+  <url><loc>https://taal-op-niveau.nl/spelling-oefenen/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://taal-op-niveau.nl/werkwoordspelling-oefenen/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://taal-op-niveau.nl/begrijpend-lezen-oefenen/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://taal-op-niveau.nl/woordenschat-oefenen/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://taal-op-niveau.nl/doorstroomtoets-taal-oefenen/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
 </urlset>

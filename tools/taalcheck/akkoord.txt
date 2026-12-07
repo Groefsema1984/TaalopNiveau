@@ -67,6 +67,7 @@ MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -
 MORFOLOGIK_RULE_NL_NL | -ch | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig kri
 MORFOLOGIK_RULE_NL_NL | -cht | g of ch, en woorden met -cht
 MORFOLOGIK_RULE_NL_NL | -cide | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
+MORFOLOGIK_RULE_NL_NL | -cie | Woorden met -ig, -lijk en -isch, woorden met -tie, -sie en -cie, en de eerste werkwoordspelling.
 MORFOLOGIK_RULE_NL_NL | -cie | Woorden met -tie, -sie en -cie
 MORFOLOGIK_RULE_NL_NL | -cratie | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -cratie | Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf
@@ -74,10 +75,15 @@ MORFOLOGIK_RULE_NL_NL | -dde | Lastige vormen: -de/-te, -dde/-tte en de bijvoegl
 MORFOLOGIK_RULE_NL_NL | -de | 't kofschip: d → -de.
 MORFOLOGIK_RULE_NL_NL | -de | 't kofschip: l → -de.
 MORFOLOGIK_RULE_NL_NL | -de | De laatste letter van de stam is z (kijk bij v en z naar het hele werkwoord). Die zit niet in 't kofschip, dus -de.
+MORFOLOGIK_RULE_NL_NL | -de | Eindigt de stam op een letter uit 't kofschip (t, k, f, s, ch, p), dan schrijf je -te of -ten: ik fietste. Anders -de of -den: ik speelde.
 MORFOLOGIK_RULE_NL_NL | -de | Kijk naar 't kofschip: de laatste letter van de stam bepaalt -te of -de.
 MORFOLOGIK_RULE_NL_NL | -de | Lastige vormen: -de/-te, -dde/-tte en de bijvoeglijke vorm
+MORFOLOGIK_RULE_NL_NL | -de | Maak de verleden tijd. Hoor je -te, dan eindigt het deelwoord op een t: gefietst. Hoor je -de, dan op een d: gespeeld.
 MORFOLOGIK_RULE_NL_NL | -de | Verleden tijd: 't kofschip (-te of -de)
+MORFOLOGIK_RULE_NL_NL | -de | Wat is 't kofschip? Een ezelsbruggetje voor de verleden tijd. Eindigt de stam van een werkwoord op een t, k, f, s, ch of p, dan krijgt de verleden tijd -te of -
+MORFOLOGIK_RULE_NL_NL | -den | Eindigt de stam op een letter uit 't kofschip (t, k, f, s, ch, p), dan schrijf je -te of -ten: ik fietste. Anders -de of -den: ik speelde.
 MORFOLOGIK_RULE_NL_NL | -den | Verleden tijd van een zwak werkwoord: neem de stam. Zit de laatste letter van de stam in 't kofschip (t, k, f, s, ch, p)? Dan stam + te. Anders stam + de. Meerv
+MORFOLOGIK_RULE_NL_NL | -den | Wat is 't kofschip? Een ezelsbruggetje voor de verleden tijd. Eindigt de stam van een werkwoord op een t, k, f, s, ch of p, dan krijgt de verleden tijd -te of -
 MORFOLOGIK_RULE_NL_NL | -e | Bijvoeglijk naamwoord: -e of niet, stoffelijk -en
 MORFOLOGIK_RULE_NL_NL | -e | Dit is het voltooid deelwoord met -e. Hier is het de persoonsvorm in de verleden tijd: stam + te/de.
 MORFOLOGIK_RULE_NL_NL | -e | Water is een het-woord zonder lidwoord: geen -e.
@@ -115,15 +121,19 @@ MORFOLOGIK_RULE_NL_NL | -ig | Het einde klinkt anders dan je het schrijft. Je ho
 MORFOLOGIK_RULE_NL_NL | -ig | Het einde klinkt anders dan je het schrijft. Je schrijft -ig, nooit -ich.
 MORFOLOGIK_RULE_NL_NL | -ig | Het einde klinkt anders dan je het schrijft. Je schrijft -ig.
 MORFOLOGIK_RULE_NL_NL | -ig | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig kri
+MORFOLOGIK_RULE_NL_NL | -ig | Woorden met -ig, -lijk en -isch, woorden met -tie, -sie en -cie, en de eerste werkwoordspelling.
 MORFOLOGIK_RULE_NL_NL | -isch | -ig, -lijk en -isch
 MORFOLOGIK_RULE_NL_NL | -isch | Bastaardwoorden: -isch, -ief, -iek en c of k
 MORFOLOGIK_RULE_NL_NL | -isch | Het einde klinkt anders dan je het schrijft. -isch.
 MORFOLOGIK_RULE_NL_NL | -isch | Het einde klinkt anders dan je het schrijft. Je schrijft -isch.
 MORFOLOGIK_RULE_NL_NL | -isch | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig kri
+MORFOLOGIK_RULE_NL_NL | -isch | Woorden met -ig, -lijk en -isch, woorden met -tie, -sie en -cie, en de eerste werkwoordspelling.
 MORFOLOGIK_RULE_NL_NL | -je | Een verkleinwoord maak je met -je (huisje), -tje (stoeltje), -pje (boompje) of -etje (balletje). Na een m komt -pje: boom → boompje, raam → raampje.
 MORFOLOGIK_RULE_NL_NL | -je | Een verkleinwoord maak je met -je, -tje, -pje of -etje: huis → huisje, boom → boompje, bal → balletje. Meervoud is meer dan één: boek → boeken, auto → auto's.
+MORFOLOGIK_RULE_NL_NL | -je | Klanken en letters, korte en lange klanken, en woorden met -je, -tje en -pje.
 MORFOLOGIK_RULE_NL_NL | -je | Na de s komt alleen -je.
 MORFOLOGIK_RULE_NL_NL | -je | Na een s komt -je.
+MORFOLOGIK_RULE_NL_NL | -je | Spelling oefenen op het eigen niveau: van klanken en -je, -tje en -pje tot de tussen-n. Met dictee om naar te luisteren en de regel bij elke fout. Probeer het g
 MORFOLOGIK_RULE_NL_NL | -je | Woorden met -je, -tje en -pje
 MORFOLOGIK_RULE_NL_NL | -lijk | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -lijk | -ig, -lijk en -isch
@@ -132,6 +142,7 @@ MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -
 MORFOLOGIK_RULE_NL_NL | -lijk | Het einde klinkt anders dan je het schrijft. -lijk.
 MORFOLOGIK_RULE_NL_NL | -lijk | Het einde klinkt anders dan je het schrijft. Je schrijft -lijk.
 MORFOLOGIK_RULE_NL_NL | -lijk | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig kri
+MORFOLOGIK_RULE_NL_NL | -lijk | Woorden met -ig, -lijk en -isch, woorden met -tie, -sie en -cie, en de eerste werkwoordspelling.
 MORFOLOGIK_RULE_NL_NL | -logie | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -logie | Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf
 MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder".
@@ -139,9 +150,12 @@ MORFOLOGIK_RULE_NL_NL | -loos | Achtervoegsels: -heid, -baar, -loos, -ig, -lijk
 MORFOLOGIK_RULE_NL_NL | -loos | Een achtervoegsel maakt van een woord een ander soort woord. -heid maakt een zelfstandig naamwoord (vrij → vrijheid). -baar betekent "het kan" (eetbaar = je kun
 MORFOLOGIK_RULE_NL_NL | -luhk | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig kri
 MORFOLOGIK_RULE_NL_NL | -meter | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
+MORFOLOGIK_RULE_NL_NL | -pje | Bekijk het antwoord boompje. Na een m komt vaak -pje: boompje, bloempje.
 MORFOLOGIK_RULE_NL_NL | -pje | Een verkleinwoord maak je met -je (huisje), -tje (stoeltje), -pje (boompje) of -etje (balletje). Na een m komt -pje: boom → boompje, raam → raampje.
 MORFOLOGIK_RULE_NL_NL | -pje | Een verkleinwoord maak je met -je, -tje, -pje of -etje: huis → huisje, boom → boompje, bal → balletje. Meervoud is meer dan één: boek → boeken, auto → auto's.
+MORFOLOGIK_RULE_NL_NL | -pje | Klanken en letters, korte en lange klanken, en woorden met -je, -tje en -pje.
 MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt -pje.
+MORFOLOGIK_RULE_NL_NL | -pje | Spelling oefenen op het eigen niveau: van klanken en -je, -tje en -pje tot de tussen-n. Met dictee om naar te luisteren en de regel bij elke fout. Probeer het g
 MORFOLOGIK_RULE_NL_NL | -pje | Woorden met -je, -tje en -pje
 MORFOLOGIK_RULE_NL_NL | -s | Engelse leenwoorden schrijf je meestal zoals in het Engels: computer, meeting, deadline. Het meervoud krijgt meestal -s (computers, meetings). Woorden op -y kri
 MORFOLOGIK_RULE_NL_NL | -s | Eén ding is enkelvoud: één boom. Meer dingen is meervoud: twee bomen. Het meervoud krijgt vaak -en of -s.
@@ -155,6 +169,7 @@ MORFOLOGIK_RULE_NL_NL | -s | Woorden die eindigen op a, o, u, i of y krijgen in 
 MORFOLOGIK_RULE_NL_NL | -scoop | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -sie | Aan het eind van veel woorden hoor je /sie/, maar je schrijft -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emul
 MORFOLOGIK_RULE_NL_NL | -sie | Na een r schrijf je hier -sie.
+MORFOLOGIK_RULE_NL_NL | -sie | Woorden met -ig, -lijk en -isch, woorden met -tie, -sie en -cie, en de eerste werkwoordspelling.
 MORFOLOGIK_RULE_NL_NL | -sie | Woorden met -tie, -sie en -cie
 MORFOLOGIK_RULE_NL_NL | -ssie | Aan het eind van veel woorden hoor je /sie/, maar je schrijft -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emul
 MORFOLOGIK_RULE_NL_NL | -ssie | Na een dubbele s: -ssie.
@@ -162,16 +177,23 @@ MORFOLOGIK_RULE_NL_NL | -t | De stam eindigt op de klank s: 't kofschip, -t, + e
 MORFOLOGIK_RULE_NL_NL | -te | 't kofschip: k → -te.
 MORFOLOGIK_RULE_NL_NL | -te | De laatste letter van de stam is k. Die zit wél in 't kofschip, dus -te.
 MORFOLOGIK_RULE_NL_NL | -te | De laatste letter van de stam is s. Die zit wél in 't kofschip, dus -te.
+MORFOLOGIK_RULE_NL_NL | -te | Eindigt de stam op een letter uit 't kofschip (t, k, f, s, ch, p), dan schrijf je -te of -ten: ik fietste. Anders -de of -den: ik speelde.
 MORFOLOGIK_RULE_NL_NL | -te | Je hoort een t aan het eind van de stam: -te.
 MORFOLOGIK_RULE_NL_NL | -te | Kijk naar 't kofschip: de laatste letter van de stam bepaalt -te of -de.
 MORFOLOGIK_RULE_NL_NL | -te | Lastige vormen: -de/-te, -dde/-tte en de bijvoeglijke vorm
+MORFOLOGIK_RULE_NL_NL | -te | Maak de verleden tijd. Hoor je -te, dan eindigt het deelwoord op een t: gefietst. Hoor je -de, dan op een d: gespeeld.
 MORFOLOGIK_RULE_NL_NL | -te | Verleden tijd: 't kofschip (-te of -de)
 MORFOLOGIK_RULE_NL_NL | -te | Wanneer schrijf je -te in de verleden tijd?
+MORFOLOGIK_RULE_NL_NL | -te | Wat is 't kofschip? Een ezelsbruggetje voor de verleden tijd. Eindigt de stam van een werkwoord op een t, k, f, s, ch of p, dan krijgt de verleden tijd -te of -
+MORFOLOGIK_RULE_NL_NL | -ten | Bekijk het antwoord fietsten. De stam fiets eindigt op een s. Die zit in 't kofschip, dus -ten.
 MORFOLOGIK_RULE_NL_NL | -ten | De laatste letter van de stam is k. Die zit wél in 't kofschip, dus -ten.
 MORFOLOGIK_RULE_NL_NL | -ten | De laatste letter van de stam is s. Die zit wél in 't kofschip, dus -ten.
+MORFOLOGIK_RULE_NL_NL | -ten | Eindigt de stam op een letter uit 't kofschip (t, k, f, s, ch, p), dan schrijf je -te of -ten: ik fietste. Anders -de of -den: ik speelde.
 MORFOLOGIK_RULE_NL_NL | -ten | Verleden tijd van een zwak werkwoord: neem de stam. Zit de laatste letter van de stam in 't kofschip (t, k, f, s, ch, p)? Dan stam + te. Anders stam + de. Meerv
+MORFOLOGIK_RULE_NL_NL | -ten | Wat is 't kofschip? Een ezelsbruggetje voor de verleden tijd. Eindigt de stam van een werkwoord op een t, k, f, s, ch of p, dan krijgt de verleden tijd -te of -
 MORFOLOGIK_RULE_NL_NL | -tie | Aan het eind van veel woorden hoor je /sie/, maar je schrijft -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emul
 MORFOLOGIK_RULE_NL_NL | -tie | Je hoort /sie/, maar je schrijft -tie.
+MORFOLOGIK_RULE_NL_NL | -tie | Woorden met -ig, -lijk en -isch, woorden met -tie, -sie en -cie, en de eerste werkwoordspelling.
 MORFOLOGIK_RULE_NL_NL | -tie | Woorden met -tie, -sie en -cie
 MORFOLOGIK_RULE_NL_NL | -tieus | De goede spelling is ambitieus. Uit het Frans: -tieus.
 MORFOLOGIK_RULE_NL_NL | -tte | Lastige vormen: -de/-te, -dde/-tte en de bijvoeglijke vorm
@@ -236,12 +258,14 @@ MORFOLOGIK_RULE_NL_NL | ch | Als de laatste letter van de stam in 't kofschip zi
 MORFOLOGIK_RULE_NL_NL | ch | Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld: schrijf het woord, bedek het, schrijf het opnieuw e
 MORFOLOGIK_RULE_NL_NL | ch | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | ch | De goede spelling is synchroon. Met y en ch.
+MORFOLOGIK_RULE_NL_NL | ch | Eindigt de stam op een letter uit 't kofschip (t, k, f, s, ch, p), dan schrijf je -te of -ten: ik fietste. Anders -de of -den: ik speelde.
 MORFOLOGIK_RULE_NL_NL | ch | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ch | Leenwoorden komen uit een andere taal en houden vaak hun eigen spelling: cadeau (Frans), computer (Engels), taxi. Leer het woordbeeld en let op de letters die j
 MORFOLOGIK_RULE_NL_NL | ch | Veel leenwoorden behouden hun oorspronkelijke spelling: centrum, cadeau (c), chauffeur, chef (ch als sj), extra (x), quiz (qu). Twijfel je, denk dan aan verwant
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van een zwak werkwoord: neem de stam. Zit de laatste letter van de stam in 't kofschip (t, k, f, s, ch, p)? Dan stam + te. Anders stam + de. Meerv
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
 MORFOLOGIK_RULE_NL_NL | ch | Voltooid deelwoord: meestal ge + stam + t of d. Gebruik 't kofschip (t, k, f, s, ch, p → t, anders d) of verleng het woord: gefietst → de gefietste route (t), v
+MORFOLOGIK_RULE_NL_NL | ch | Wat is 't kofschip? Een ezelsbruggetje voor de verleden tijd. Eindigt de stam van een werkwoord op een t, k, f, s, ch of p, dan krijgt de verleden tijd -te of -
 MORFOLOGIK_RULE_NL_NL | ch | Woorden met c, k, s, ch, sj en x
 MORFOLOGIK_RULE_NL_NL | ch | chauffeur is een leenwoord. ch klinkt als sj, au als oo. Onthoud het woordbeeld.
 MORFOLOGIK_RULE_NL_NL | ch | g of ch, en woorden met -cht
@@ -278,6 +302,7 @@ MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet
 MORFOLOGIK_RULE_NL_NL | grafiektruc | Welke grafiektruc zie je hier?
 MORFOLOGIK_RULE_NL_NL | gu-zin | Hoe schrijf je het? "Ons ___ (gu-zin) heeft vier kinderen."
 MORFOLOGIK_RULE_NL_NL | halver wege | Hij vertrok halver wege de film.
+MORFOLOGIK_RULE_NL_NL | hont | Groep 5 Schrijf je hond of hont?
 MORFOLOGIK_RULE_NL_NL | idio-syn-cra-sie | De goede spelling is idiosyncrasie. Met s: idio-syn-cra-sie.
 MORFOLOGIK_RULE_NL_NL | ieuw | Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.
 MORFOLOGIK_RULE_NL_NL | ieuw | Luister naar de klank: in nieuw schrijf je ieuw.
@@ -343,6 +368,7 @@ MORFOLOGIK_RULE_NL_NL | ou | ei en ij, au en ou, lange en korte klanken, vragen 
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
 MORFOLOGIK_RULE_NL_NL | ou | oe, ie, ui, eu, ei en ou
+MORFOLOGIK_RULE_NL_NL | pannekoek | Groep 7 Schrijf je pannenkoek of pannekoek?
 MORFOLOGIK_RULE_NL_NL | pasen | We vieren pasen in april.
 MORFOLOGIK_RULE_NL_NL | per-ren | Met rr wordt de klank kort: per-ren.
 MORFOLOGIK_RULE_NL_NL | personaal | personaal: zij-vorm, maar je kijkt mee met Emma
@@ -407,8 +433,14 @@ NL_SIMPLE_REPLACE_DE_BRANDT | De brandt | De brandt.
 NL_SIMPLE_REPLACE_DE_VLIEGT | de vliegt | In de vliegt een vogel.
 NL_SIMPLE_REPLACE_DE_ZIJN | de zijn | De oceanen en de zijn zout.
 NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling gemengd: d, t of dt
+NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling oefenen op het eigen niveau: d, t of dt, 't kofschip en het voltooid deelwoord. De regel staat bij elke fout. Van groep 5 tot het eindexamen. 
+NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling oefenen: d, t of dt · Taal op Niveau
+NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling oefenend, t of dt: van groep 5 tot het eindexamen
+NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling: d, t of dt, 't kofschip en het voltooid deelwoord.
+NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling: nooit meer twijfelen over d, t of dt
 NL_SIMPLE_REPLACE_ENDE | ende | Middeleeuwen: ridders, heiligen, moraal (Karel ende Elegast). Renaissance: klassieke oudheid, de mens centraal (Hooft, Vondel). Verlichting: rede en opvoeding. 
 NL_SIMPLE_REPLACE_EN_T | en t | Hoor je aan het eind een t, maar twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.
+NL_SIMPLE_REPLACE_HIJ_VIND | Hij vind | 1F Welke zin is goed? A. Hij vind het leuk. B. Hij vindt het leuk.
 NL_SIMPLE_REPLACE_IS_MAKEN | is maken | Het werkwoord is maken. De zin staat in de tegenwoordige tijd.
 NL_SIMPLE_REPLACE_IS_T | is t | De laatste klank van de stam is t: -te(n).
 NL_SIMPLE_REPLACE_IS_T | is t | De weg is t… afgesloten.
@@ -492,10 +524,13 @@ NOU | nou | "Wat weet jij nou van politiek? Je bent pas zestien." Welke drogrede
 N_PERSOONS | 1 persoonsvorm | Ontleed in vaste volgorde: 1 persoonsvorm, 2 onderwerp, 3 gezegde (werkwoordelijk of naamwoordelijk), 4 lijdend voorwerp, 5 meewerkend voorwerp, 6 voorzetselvoo
 N_PERSOONS | Twee persoonsvormen | Twee persoonsvormen naast elkaar (is, gaan): komma ertussen.
 N_PERSOONS | twee persoonsvormen | Je zet een komma tussen twee persoonsvormen die naast elkaar staan: "Als het regent, blijf ik thuis." Ook bij een uitbreiding of een uitroep: "Sara, kom je?", "
+SPATIES_OM_KOPPEL | -el, -er en be- | Eén of twee medeklinkers, d of t aan het eind (verlengen) en de zwakke e, zoals in -el, -er en be-.
 STAM_ZONDER_IK | ben | 4Ik ben ook uitgenodigd.
 STAM_ZONDER_IK | is rijd | De stam van rijden is rijd, met een d. Die d blijft staan, en daar komt een t achter: rijdt.
 STAM_ZONDER_IK | is rijd | De stam van rijden is rijd, met een d. Die d blijft staan.
 STAM_ZONDER_IK | is snijd | De stam van snijden is snijd, met een d. Die d blijft staan, en daar komt een t achter: snijdt.
+T | t | Bekijk het antwoord B. De stam is vind, en bij hij komt er een t bij: vindt.
+T | t | Bekijk het antwoord wordt. De stam is word. Bij hij komt er een t bij: wordt.
 T | t | Bij jij achter de persoonsvorm valt de t weg: heb jij.
 T | t | Congruentie: de persoonsvorm past bij het onderwerp. Let op: bij "het aantal leerlingen" is aantal het hoofdwoord, dus enkelvoud (bij "een groot aantal leerling
 T | t | De berichten over de wedstrijd waren t….
@@ -513,6 +548,8 @@ T | t | Eén d of t te veel: het voltooid deelwoord (gezet) + e.
 T | t | Eén d of t te veel: het voltooid deelwoord (overtuigd) + e.
 T | t | Eén d of t te veel: het voltooid deelwoord (verteld) + e.
 T | t | Eén d of t te veel: het voltooid deelwoord (verwacht) + e.
+T | t | Eén of twee medeklinkers, d of t aan het eind (verlengen) en de zwakke e, zoals in -el, -er en be-.
+T | t | Groep 5: de stam en de t erachter: ik loop, hij loopt, wij lopen.
 T | t | Hoe controleer je of een voltooid deelwoord op d of t eindigt?
 T | t | Hoe weet je of hond met een d of een t eindigt?
 T | t | Hoor je aan het eind een t, maar twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.
@@ -521,6 +558,8 @@ T | t | Je hoort een t aan het eind van de stam: -te.
 T | t | Je hoort een t aan het eind. Is het een d of een t?
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Let op: bij een vraag met je achter de persoonsvorm valt de t weg, maar alleen als je het onderwerp is ("Word je moe?"). Bij "Wordt je broer moe?" is je broer h
+T | t | Maak de verleden tijd. Hoor je -te, dan eindigt het deelwoord op een t: gefietst. Hoor je -de, dan op een d: gespeeld.
+T | t | Staat het woord jij vóór het werkwoord, dan komt er een t bij: jij wordt. Staat het erachter, dan niet: word jij?
 T | t | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam.
 T | t | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam. Het onderwerp is enkelvoud: dus niet het hele werkwoord.
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
@@ -532,13 +571,21 @@ T | t | Verleng het woord: de gewerkte … (je hoort een t). Of gebruik 't kofsc
 T | t | Verleng het woord: de ontdekte … (je hoort een t). Of gebruik 't kofschip: k zit wél in 't kofschip.
 T | t | Voltooid deelwoord: d of t?
 T | t | Voltooid deelwoord: meestal ge + stam + t of d. Gebruik 't kofschip (t, k, f, s, ch, p → t, anders d) of verleng het woord: gefietst → de gefietste route (t), v
+T | t | Wat is 't kofschip? Een ezelsbruggetje voor de verleden tijd. Eindigt de stam van een werkwoord op een t, k, f, s, ch of p, dan krijgt de verleden tijd -te of -
 T | t | Werkwoord tegenwoordige tijd: t vergeten of te veel
 T | t | Werkwoordspelling gemengd: d, t of dt
+T | t | Werkwoordspelling oefenen op het eigen niveau: d, t of dt, 't kofschip en het voltooid deelwoord. De regel staat bij elke fout. Van groep 5 tot het eindexamen. 
+T | t | Werkwoordspelling oefenen: d, t of dt · Taal op Niveau
+T | t | Werkwoordspelling oefenend, t of dt: van groep 5 tot het eindexamen
+T | t | Werkwoordspelling: d, t of dt, 't kofschip en het voltooid deelwoord.
+T | t | Werkwoordspelling: nooit meer twijfelen over d, t of dt
+T | t | Zoek de stam: het werkwoord zonder -en (word). Bij hij, zij en het komt er een t bij: hij wordt. Bij ik niet: ik word.
 T | t | d of t aan het eind: verlengen
 T2 | 't | 't kofschip: d → -de.
 T2 | 't | 't kofschip: k → -te.
 T2 | 't | 't kofschip: l → -de.
 T2 | 't | Als de laatste letter van de stam in 't kofschip zit (t, k, f, s, ch, p).
+T2 | 't | Bekijk het antwoord fietsten. De stam fiets eindigt op een s. Die zit in 't kofschip, dus -ten.
 T2 | 't | Controleer elk werkwoord: wat is het onderwerp, is het tegenwoordige of verleden tijd, is het een voltooid deelwoord? Gebruik verlengen en 't kofschip.
 T2 | 't | De laatste letter van de stam is k. Die zit wél in 't kofschip, dus -te.
 T2 | 't | De laatste letter van de stam is k. Die zit wél in 't kofschip, dus -ten.
@@ -550,6 +597,8 @@ T2 | 't | Deze zin is goed. Dansen: stam dans, s zit in 't kofschip, dus dansten
 T2 | 't | Deze zin is goed. Fietsen: stam fiets, s zit in 't kofschip: fietste, meervoud fietsten.
 T2 | 't | Deze zin is goed. Tip voor de foute zin: Dansen: stam dans, s zit in 't kofschip, dus dansten.
 T2 | 't | Deze zin is goed. Tip voor de foute zin: Fietsen: stam fiets, s zit in 't kofschip: fietste, meervoud fietsten.
+T2 | 't | Eindigt de stam op een letter uit 't kofschip (t, k, f, s, ch, p), dan schrijf je -te of -ten: ik fietste. Anders -de of -den: ik speelde.
+T2 | 't | Groep 7 en 8: verleden tijd met 't kofschip, het voltooid deelwoord en jij en je.
 T2 | 't | Je hoort aan het eind van de stam een m (game): niet in 't kofschip, dus d.
 T2 | 't | Kijk naar 't kofschip: de laatste letter van de stam bepaalt -te of -de.
 T2 | 't | Laatste letter: k. Zit die in 't kofschip? Ja.
@@ -564,6 +613,9 @@ T2 | 't | Verleng het woord: de gestopte … (je hoort een t). Of gebruik 't kof
 T2 | 't | Verleng het woord: de gewerkte … (je hoort een t). Of gebruik 't kofschip: k zit wél in 't kofschip.
 T2 | 't | Verleng het woord: de ontdekte … (je hoort een t). Of gebruik 't kofschip: k zit wél in 't kofschip.
 T2 | 't | Voltooid deelwoord: meestal ge + stam + t of d. Gebruik 't kofschip (t, k, f, s, ch, p → t, anders d) of verleng het woord: gefietst → de gefietste route (t), v
+T2 | 't | Wat is 't kofschip? Een ezelsbruggetje voor de verleden tijd. Eindigt de stam van een werkwoord op een t, k, f, s, ch of p, dan krijgt de verleden tijd -te of -
+T2 | 't | Werkwoordspelling oefenen op het eigen niveau: d, t of dt, 't kofschip en het voltooid deelwoord. De regel staat bij elke fout. Van groep 5 tot het eindexamen. 
+T2 | 't | Werkwoordspelling: d, t of dt, 't kofschip en het voltooid deelwoord.
 VERHUISD_HIJ | verveeld | 2Toch verveeld hij geen moment.
 VINDT_IK | Staat | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam.
 VINDT_IK | Staat | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam. Het onderwerp is enkelvoud: dus niet het hele werkwoord.
@@ -576,6 +628,7 @@ WIJ_LOOP | We is | Deze zin is goed. We is meervoud: moeten.
 WIJ_LOOP | Wij is | Wij is meervoud.
 WORD_ZONDER_IK | word | 1De aarde word steeds warmer.
 WORD_ZONDER_IK | word | 2Volgens de wethouder word de bieb te weinig bezocht.
+WORD_ZONDER_IK | word | Bekijk het antwoord wordt. De stam is word. Bij hij komt er een t bij: wordt.
 WORD_ZONDER_IK | word | De stam van worden is word, met een d. Die d blijft staan, en daar komt een t achter: wordt.
 WORD_ZONDER_IK | word | De stam van worden is word, met een d. Die d blijft staan.
 X-EN | hui-en | Hoe schrijf je het? "Twee grote ___ (hui-en)."
@@ -584,6 +637,8 @@ X-EN | zee-en | Meervoud van zee: zee-en, met trema.
 XXXYJE | , -er | In veel woorden hoor je een zwakke /u/ die je met een e schrijft: lep-el, bak-ker, be-zoek, ge-zin, ver-haal. Op het eind: -el, -er of -en, niet -ul of -ur.
 XXXYJE | , -tje | Een verkleinwoord maak je met -je (huisje), -tje (stoeltje), -pje (boompje) of -etje (balletje). Na een m komt -pje: boom → boompje, raam → raampje.
 XXXYJE | , -tje | Een verkleinwoord maak je met -je, -tje, -pje of -etje: huis → huisje, boom → boompje, bal → balletje. Meervoud is meer dan één: boek → boeken, auto → auto's.
+XXXYJE | , -tje | Klanken en letters, korte en lange klanken, en woorden met -je, -tje en -pje.
+XXXYJE | , -tje | Spelling oefenen op het eigen niveau: van klanken en -je, -tje en -pje tot de tussen-n. Met dictee om naar te luisteren en de regel bij elke fout. Probeer het g
 XXXYJE | , -tje | Woorden met -je, -tje en -pje
 XXXYJE | hier -tje | Na de l komt hier -tje.
 XXXYJE | komt -tje | Na de l met een lange klank komt -tje.
