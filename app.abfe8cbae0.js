@@ -71,7 +71,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'fc6c3365c5';
+const BOUW = 'abfe8cbae0';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -5852,7 +5852,7 @@ const NIET_DOEN = {
   verbanden:'Sla de kleine woorden (omdat, toch, dus) niet over; daar zit de betekenis.',
   kritisch:'Zeg niet wat de goede mening is; vraag naar argumenten.',
   fictie:'Overhoor niet na elk hoofdstuk; praat over het verhaal zoals je met een volwassene over een film praat.',
-  betekenis:'Laat geen woordenlijstjes stampen zonder voorbeeldzinnen. Woorden blijven hangen als ze vaak in een zin terugkomen.',
+  betekenis:'Laat geen woordenlijstjes stampen zonder voorbeeldzinnen. Uw kind onthoudt woorden beter als ze vaak in een zin terugkomen.',
   context:'Pak niet meteen het woordenboek; eerst raden met de zin erbij, dan controleren.',
   relaties:'Verbeter niet elk woord; prijs het als je kind een nieuw woord probeert.',
   vorming:'Leer geen losse regels zonder voorbeelden; werk vanuit woorden die je kind kent.',
@@ -6299,7 +6299,7 @@ SCHERMEN.welkom = function () {
     <span class="eyebrow">${esc(VP.app)} · ${esc(VP.doelgroep)}</span>
     <h1>${esc(VP.kop)}</h1>
     <p>${esc(VP.intro)}</p>
-    <div class="heldknoppen"><a class="knop groot vpactie" href="${B}account.html?aanmelden=1">Probeer 7 dagen gratis</a>${VP.film ? `<button class="knop groot filmknop" type="button" onclick="vpNaar('filmpje')">▶ Bekijk het filmpje</button>` : ''}</div>
+    <div class="heldknoppen"><a class="knop groot vpactie" href="${B}account.html?aanmelden=1">Probeer 7 dagen gratis</a><a class="knop groot filmknop" href="https://op-niveau.nl/demo/?vak=${VP.vak}">Probeer een paar vragen</a>${VP.film ? `<button class="knop groot filmknop" type="button" onclick="vpNaar('filmpje')">▶ Bekijk het filmpje</button>` : ''}</div>
     <ul class="usp">${VP.usp.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div></div></section>
    <main class="vp">
    ${VP.film ? `<section class="vpblok" id="filmpje"><div class="vpin vpfilmblok">
