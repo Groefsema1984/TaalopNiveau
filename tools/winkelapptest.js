@@ -14,6 +14,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const p=await c.newPage(); p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForURL(/op-niveau\.nl\/app\//,{timeout:8000}).catch(()=>{});
   ok(/op-niveau\.nl\/app\/\?winkel=1/.test(p.url()),'zonder koppeling: voorpagina (met prijzen) overgeslagen, terug naar alle vakken');
+  await p.goto(URL+'?koppelen=1&terug='+encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=taal'));
+  await p.waitForSelector('#gzCode',{timeout:8000}).catch(()=>{}); ok(await p.isVisible('#gzCode'),'?koppelen=1 opent het koppelscherm');
+  if(await p.isVisible('#gzCode')){ await p.fill('#gzCode','ABCD-EFGH'); await p.click('#gzStart');
+    await p.waitForURL(/gekoppeld=taal/,{timeout:10000}).catch(()=>{}); ok(/gekoppeld=taal/.test(p.url()),'na het typen van de code terug naar het startscherm van de app') }
+  await c.clearCookies(); await p.goto(URL+'#leeg'); await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()});
   const terug='https://op-niveau.nl/koppel.html#n=Kim&volgende=1';
   await p.goto(URL+'?koppel=ABCD-EFGH&terug='+encodeURIComponent(terug));
   await p.waitForURL(u=>String(u).startsWith('https://op-niveau.nl/koppel.html'),{timeout:10000}).catch(()=>{});
