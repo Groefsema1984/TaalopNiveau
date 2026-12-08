@@ -44,7 +44,7 @@ function woordenMarkeren(root){
     const s=document.createElement('button'); s.type='button'; s.className='term'; s.textContent=m[1]; s.title=WOORDEN[k]; s.onclick=e=>{ e.preventDefault(); toonWoord(k) }; r.deleteContents(); r.insertNode(s) });
 }
 function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
-// voorlezen: met de stem "Roos" (ElevenLabs, via de server) als die aan staat, anders met de Nederlandse stem van het apparaat.
+// voorlezen: met de stem Aoede (Google, via de server van Op Niveau, zie aoede.js), anders met de Nederlandse stem van het apparaat.
 // Alleen de opgavetekst gaat naar de server, nooit gegevens van de leerling. Elke zin wordt op het apparaat bewaard, zodat hij maar één keer tekens kost.
 let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorage.getItem('ton-stem-actief')==='1' }catch(e){ return false } })()};
 function voorleesTekst(){
@@ -54,15 +54,16 @@ function voorleesTekst(){
   kloon.querySelectorAll('.optie,.sabstap,li').forEach(o=>{ o.textContent=' '+o.textContent.trim().replace(/[.?!]?$/,'. ') }); kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
   return kloon.textContent.replace(/…+|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').trim();
 }
-function stopVoorlezen(){ try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
-const bezigMetVoorlezen=()=>STEM.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
+function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
+const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
 // dictee: één woord of zin uitspreken (rustig tempo)
-function spreek(t){ stopVoorlezen(); STEM.bezig=true; stemRoos(t).then(ok=>{ if(!ok){ STEM.bezig=false; apparaatStem(t,Math.min(t.length>120?.9:.8,leesTempo())) } }) }
+// dictee: rustiger dan gewoon voorlezen. Stem Aoede (aoede.js), anders de stem van het apparaat.
+function spreek(t){ stopVoorlezen(); const r=Math.min(t.length>120?.9:.8,leesTempo()); aoedeLees([{taal:'nl',t}],{tempo:r,aoedeTempo:Math.max(.75,Math.min(1,r+.05)),stem:()=>_stem||besteStem()}) }
 function voorlezen(){
   if(bezigMetVoorlezen()){ stopVoorlezen(); return }
   const t=voorleesTekst(); if(!t) return;
-  STEM.bezig=true;
-  stemRoos(t).then(ok=>{ if(!ok){ STEM.bezig=false; apparaatStem(t) } });
+  // stem Aoede (aoede.js); zinnen die niet lukken leest het apparaat voor
+  aoedeLees([{taal:'nl',t}],{tempo:leesTempo(),aoedeTempo:roosTempo(),stem:()=>_stem||besteStem()});
 }
 const STEM_SLEUTEL='ton-stem';
 // ----- stem van het apparaat: altijd een Nederlandse (nl-NL) stem, rustig tempo -----
