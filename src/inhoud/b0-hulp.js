@@ -92,7 +92,7 @@ function SB(def,regels){
   const pool=regels.map(parseSab);
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
-    vraag:v=>`${v.intro}<br>${v.zinnen.map((z,i)=>`<span class="nr">${i+1}</span>${esc(z)}`).join('<br>')}<br><b>In welke zin staat een fout?</b>`,
+    vraag:v=>`${v.intro}<br>${v.zinnen.map((z,i)=>`<span class="zinnr">${i+1}</span> ${esc(z)}`).join('<br>')}<br><b>In welke zin staat een fout?</b>`,
     opties:v=>v.zinnen.map((z,i)=>[`Zin ${i+1}`,i===v.fout,i===v.fout?'':'Deze zin is goed. Tip voor de foute zin: '+v.uitleg,v.tag||def.tag||'']),
     sab:v=>({intro:v.intro,stappen:v.zinnen.map(esc),fout:v.fout,juist:v.juist,alt:sabAlt(v),vrij:!!def.vrij,fw:v.fw,vraag:def.vrij?`Herschrijf "${v.fw}" zodat het goed is.`:`Hoe moet "${v.fw}" wel?`,uitleg:v.uitleg,goed:v.goed,tag:v.tag||def.tag||''}),
     goedUitleg:v=>`Het moet zijn: <b>${esc(v.juist)}</b>. ${v.uitleg}`

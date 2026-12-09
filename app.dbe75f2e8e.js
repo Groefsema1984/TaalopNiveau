@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '08e39a0790';
+const BOUW = 'dbe75f2e8e';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1110,7 +1110,7 @@ function SB(def,regels){
   const pool=regels.map(parseSab);
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
-    vraag:v=>`${v.intro}<br>${v.zinnen.map((z,i)=>`<span class="nr">${i+1}</span>${esc(z)}`).join('<br>')}<br><b>In welke zin staat een fout?</b>`,
+    vraag:v=>`${v.intro}<br>${v.zinnen.map((z,i)=>`<span class="zinnr">${i+1}</span> ${esc(z)}`).join('<br>')}<br><b>In welke zin staat een fout?</b>`,
     opties:v=>v.zinnen.map((z,i)=>[`Zin ${i+1}`,i===v.fout,i===v.fout?'':'Deze zin is goed. Tip voor de foute zin: '+v.uitleg,v.tag||def.tag||'']),
     sab:v=>({intro:v.intro,stappen:v.zinnen.map(esc),fout:v.fout,juist:v.juist,alt:sabAlt(v),vrij:!!def.vrij,fw:v.fw,vraag:def.vrij?`Herschrijf "${v.fw}" zodat het goed is.`:`Hoe moet "${v.fw}" wel?`,uitleg:v.uitleg,goed:v.goed,tag:v.tag||def.tag||''}),
     goedUitleg:v=>`Het moet zijn: <b>${esc(v.juist)}</b>. ${v.uitleg}`
@@ -2526,15 +2526,15 @@ P(S_('S5.leestekens',5,'leestekens','Directe rede en hoofdletters bij namen','Di
  'Welk woord schrijf je met een hoofdletter?|Pasen|lente§Seizoenen krijgen geen hoofdletter.|zaterdag§Dagen krijgen geen hoofdletter.|vakantie',
  'Welk woord schrijf je met een hoofdletter?|Spaans|augustus§Maanden krijgen geen hoofdletter.|herfst|feest',
  'uitleg:Directe rede: aanhalingstekens; spreker vóór: dubbele punt, spreker erachter: komma. Talen, volken en feestdagen: hoofdletter.']);
-SB(S_('S5.saboteur',5,'werkwoorden','Zoek de spelfout in de tekst','Lees elke zin en controleer de werkwoorden: zoek het onderwerp en de persoonsvorm. Controleer ook woorden met d/t aan het eind (verlengen) en klankgroepen.',{tag:'dt'}),[
+SB(S_('S5.saboteur',5,'werkwoorden','Zoek de spelfout in de tekst','Lees elke zin en controleer de werkwoorden: zoek het onderwerp en de persoonsvorm. Bij de verleden tijd helpt \'t kofschip.',{tag:'dt'}),[
  'Lees het verhaaltje.|Sem gaat elke dag op de fiets naar school. # Hij {fietst→fietst} snel. # Onderweg {wordt→wordt} hij ingehaald door Aya. # Zij {fiets→fietst} nog sneller. # Samen komen ze op tijd aan.|Na Zij (één persoon) komt stam + t: fietst.|dt',
  'Lees het briefje.|Lieve oma, # ik {vindt→vind} het leuk dat je komt. # Mama bakt een taart. # Papa haalt je op van het station. # Tot zaterdag!|Bij ik schrijf je alleen de stam: vind, zonder t.|dt',
  'Lees het verhaaltje.|Daan woont in een groot huis. # Achter het huis ligt een tuin. # In de tuin {staad→staat} een hut. # Daan speelt daar elke middag. # Zijn hond ligt dan in de zon.|Staan: stam staa → staat. Je schrijft geen d.|dt',
  'Lees het verhaaltje.|Gisteren was het feest op school. # De kinderen {dansden→dansten} op muziek. # De juf deelde ijsjes uit. # Iedereen had veel plezier.|Dansen: stam dans, s zit in \'t kofschip, dus dansten.|kofschip',
  'Lees de tekst.|Noor heeft een nieuwe hamster. # Ze {noemd→noemt} hem Pluk. # Pluk rent de hele nacht in zijn rad. # Overdag slaapt hij in zijn huisje.|Ze (één persoon) + stam + t: noemt. De zin staat in de tegenwoordige tijd.|dt',
- 'Lees het verhaaltje.|Vorige week {verhuisden→verhuisden} wij naar Zwolle. # Het nieuwe huis is groot. # Ik heb een eigen {kammer→kamer}. # Mijn broer helpt met de dozen.|Klap het woord: ka-mer. Lange a aan het eind van de klankgroep, dus één m.|klankgroep',
+ 'Lees het verhaaltje.|Vorige week {verhuisden→verhuisden} wij naar Zwolle. # Het nieuwe huis is groot. # Ik heb een eigen kamer. # Papa {schilderte→schilderde} mijn kamer blauw.|Schilderen: de stam is schilder. De r zit niet in \'t kofschip, dus schilderde.|kofschip',
  'Lees de tekst.|Wanneer {word→wordt} jouw broer twaalf? # Hij wordt in mei jarig. # Dan geeft hij een feest. # Ik ben ook uitgenodigd.|Hier is jouw broer het onderwerp, niet jij: stam + t, wordt.|dt',
- 'Lees de tekst.|Mijn opa is heel {oút→oud}. # Hij is negentig jaar. # Toch fietst hij nog elke dag. # Hij zegt: "Bewegen houdt je jong."|Verleng het woord: oude. Dus oud met een d.|klank'].map(x=>x.replace('{fietst→fietst}','fietst').replace('{wordt→wordt}','wordt').replace('{verhuisden→verhuisden}','verhuisden')));
+ 'Lees de tekst.|Mijn opa is heel oud. # Hij is negentig jaar. # Toch {rijd→rijdt} hij nog elke dag op zijn fiets. # Hij zegt: "Bewegen houdt je jong."|Hij (één persoon) + stam + t. De stam is rijd, dus rijdt.|dt'].map(x=>x.replace('{fietst→fietst}','fietst').replace('{wordt→wordt}','wordt').replace('{verhuisden→verhuisden}','verhuisden')));
 
 // ---------- Niveau 6 (groep 8) ----------
 WWB(S_('S6.ww-bn',6,'werkwoorden','Bijvoeglijk gebruikt voltooid deelwoord of verleden tijd',{verwar:['S5.ww-vd','S5.ww-vt']}),WW_ZWAK.filter(x=>x.split('|')[6]));
@@ -2608,7 +2608,7 @@ P(S_('S7.hoofdletters',7,'leestekens','Hoofdletters: aardrijkskunde, instellinge
  'Welke zin is goed?|De Rijn stroomt door Duitsland.|De rijn stroomt door Duitsland.§Een rivier heeft een naam: hoofdletter.|De Rijn stroomt door duitsland.|de Rijn stroomt door Duitsland.',
  'Welke zin is goed?|Mijn vader werkt bij de gemeente Utrecht.|Mijn vader werkt bij de Gemeente Utrecht.§Gemeente is een soortnaam.|Mijn vader werkt bij de gemeente utrecht.|Mijn Vader werkt bij de gemeente Utrecht.',
  'uitleg:Namen en woorden die van namen zijn afgeleid krijgen een hoofdletter; soortnamen en functies niet.']);
-SB(S_('S7.saboteur',7,'werkwoorden','Zoek de fout in een zakelijke tekst','Controleer werkwoorden (onderwerp, tijd, voltooid deelwoord) en lastige woorden. Lees de zin zonder bijzinnen om het onderwerp te vinden.',{tag:'dt'}),[
+SB(S_('S7.saboteur',7,'werkwoorden','Zoek de fout in een zakelijke tekst','Controleer de werkwoorden: onderwerp, tijd en voltooid deelwoord. Lees de zin zonder bijzinnen om het onderwerp te vinden.',{tag:'dt'}),[
  'Lees het bericht van de school.|Beste ouders, # Volgende week {word→wordt} het schoolplein opnieuw ingericht. # De kinderen spelen die week op het grasveld. # Wij danken u voor uw begrip.|Het schoolplein is het onderwerp: stam + t, wordt.|dt',
  'Lees de recensie.|De film duurt twee uur. # Toch {verveeld→verveelt} hij geen moment. # De muziek is spannend. # Ik raad hem iedereen aan.|Hij (de film) + stam + t: verveelt. Het is geen voltooid deelwoord.|dt',
  'Lees de tekst.|Het museum is vorig jaar {verbouwt→verbouwd}. # Er is een nieuwe zaal bij gekomen. # Daar hangen schilderijen van Rembrandt. # De toegang is gratis voor kinderen.|Na "is" volgt een voltooid deelwoord: het verbouwde museum, dus een d.|kofschip',
@@ -2645,7 +2645,7 @@ sp('S8.tussen-n',8,'regels','Tussen-n en tussen-s: lastige gevallen',KAT.TUSSEN,
  'pannenkoek|We bakken ~en.|pannekoek,pannen koek|Pan → pannen: met n.','zonnestraal|Een ~ valt door het raam.|zonnenstraal,zonstraal|Uitzondering: zon heeft hier een -e-, net als zonnebril en zonnebloem.','pijpenstelen|Het regent ~.|pijpestelen,pijpstelen|Pijp → pijpen: met n.','ganzenbord|We spelen ~.|ganzebord,gansbord|Gans → ganzen: met n.',
  'bessensap|Ik drink ~.|bessesap,bessap|Bes → bessen: met n.','hersenschudding|Na de val had ze een ~.|hersensschudding,herseschudding|Hersenen: hersen-, geen extra s.','gedachtegang|Ik volg zijn ~ niet.|gedachtengang,gedachtesgang|Gedachte heeft ook een meervoud op -s (gedachtes): dan geen tussen-n, alleen -e-. Dus gedachtegang.','vredesoverleg|Er is ~ tussen de landen.|vredeoverleg,vredenoverleg|Tussen-s: vredes-.',
  'schapenvlees|In Ierland eten ze veel ~.|schapevlees,schaapvlees|Schaap → schapen: met n.','bananenschil|Pas op voor de ~.|bananeschil,banaanschil|Banaan → bananen: met n.','paardenbloem|In het gras groeit een ~.|paardebloem,paardbloem|Paard → paarden: met n. Sinds 2005 geldt dat ook voor plantnamen.','koninginnenrit|De ~ is de zwaarste etappe.|koninginnerit,koninginrit|Koningin → koninginnen: met n. Alleen Koninginnedag is een uitzondering.']);
-SB(S_('S8.saboteur',8,'werkwoorden','Zoek de fout: werkwoorden en lastige woorden','Lees elke zin kritisch. Zoek bij elke persoonsvorm het onderwerp. Verleng voltooide deelwoorden en controleer leenwoorden.',{tag:'dt'}),[
+SB(S_('S8.saboteur',8,'werkwoorden','Zoek de fout: werkwoorden in langere zinnen','Lees elke zin kritisch. Zoek bij elke persoonsvorm het onderwerp. Verleng voltooide deelwoorden en gebruik \'t kofschip.',{tag:'dt'}),[
  'Lees de tekst over het klimaat.|De aarde {word→wordt} steeds warmer. # Dat komt door de uitstoot van broeikasgassen. # Wetenschappers verwachten dat de zeespiegel stijgt. # Daarom worden de dijken verhoogd.|De aarde (enkelvoud) + stam + t: wordt.|dt',
  'Lees de aankondiging.|Het concert dat gepland stond voor zaterdag, {is uitgestelt→is uitgesteld}. # De zanger is ziek. # Kaartjes blijven geldig. # Een nieuwe datum volgt.|Voltooid deelwoord: het uitgestelde concert, dus een d.|kofschip',
  'Lees de tekst.|Mijn zus {studeerd→studeert} geneeskunde in Leiden. # Ze woont op kamers. # Elk weekend komt ze naar huis. # Dan neemt ze haar was mee.|Mijn zus + stam + t: studeert.|dt',
@@ -2680,13 +2680,13 @@ P(S_('S9.ww-lastig',9,'werkwoorden','Lastige werkwoordsvormen','Let op: bij een 
  'Wat ___ (vinden) jouw ouders van je cijfers?|vinden|vindt§Het onderwerp is jouw ouders: meervoud.|vind|vint',
  'Gisteren ___ (verbranden) ik me aan de pan.|verbrandde|verbrande§Verleden tijd: stam verbrand + de.|verbrand§Dit is de tegenwoordige tijd; de zin gaat over gisteren.|verbrandt§Bij ik nooit stam + t.',
  'uitleg:Is je het onderwerp en staat het achter de persoonsvorm? Dan geen t. Is "je + zelfstandig naamwoord" het onderwerp? Dan wel een t.']);
-SB(S_('S9.saboteur',9,'werkwoorden','Zoek de fout in een betoog','Lees als een redacteur: controleer elke persoonsvorm, elk voltooid deelwoord en lastige woorden. Een fout zit vaak in een lange zin met een bijzin.',{tag:'dt'}),[
+SB(S_('S9.saboteur',9,'werkwoorden','Zoek de fout in een betoog','Lees als een redacteur: controleer elke persoonsvorm en elk voltooid deelwoord. Een fout zit vaak in een lange zin met een bijzin.',{tag:'dt'}),[
  'Lees het fragment uit een betoog.|Veel scholen verbieden de telefoon in de klas. # Dat is volgens mij een goede zaak. # Een leerling die steeds op zijn telefoon {kijkt→kijkt} raakt afgeleid. # Onderzoek {toond→toont} aan dat de concentratie dan daalt. # Bovendien worden er minder ruzies gemaakt.|Onderzoek + stam + t: toont.|dt',
  'Lees het fragment.|De gemeente heeft besloten de bibliotheek te sluiten. # Volgens de wethouder {word→wordt} de bieb te weinig bezocht. # Bewoners zijn het daar niet mee eens. # Zij hebben een petitie aangeboden.|De bieb is het onderwerp: wordt.|dt',
  'Lees het fragment.|Sinds de invoering van de nieuwe regel {zijn→is} het aantal ongelukken gedaald. # Dat blijkt uit cijfers van de politie. # Toch willen sommige politici de regel afschaffen. # Dat lijkt mij onverstandig.|Het onderwerp is het aantal (enkelvoud): is gedaald.|stijl',
  'Lees het fragment.|Iedereen {heb→heeft} recht op goed onderwijs. # Dat staat in de grondwet. # Toch is niet elke school even goed. # Daarom moet de overheid meer investeren.|Iedereen is enkelvoud: heeft.|dt',
  'Lees het fragment.|De directeur {beantwoorde→beantwoordde} alle vragen van de ouders. # Hij legde uit waarom het rooster verandert. # De meeste ouders waren tevreden. # Een paar ouders willen nog een gesprek.|Verleden tijd: stam beantwoord + de: beantwoordde.|kofschip',
- 'Lees het fragment.|Het {onmiddelijke→onmiddellijke} gevolg van de storm was een stroomstoring. # Duizenden huizen zaten zonder licht. # De netbeheerder werkte de hele nacht door. # Pas de volgende ochtend was alles hersteld.|On-middel-lijk: twee keer dubbel.|klank'].map(x=>x.replace('{kijkt→kijkt}','kijkt')));
+ 'Lees het fragment.|De storm {veroorzaakde→veroorzaakte} een grote stroomstoring. # Duizenden huizen zaten zonder licht. # De netbeheerder werkte de hele nacht door. # Pas de volgende ochtend was alles hersteld.|Veroorzaken: de stam is veroorzaak. De k zit in \'t kofschip, dus veroorzaakte.|kofschip'].map(x=>x.replace('{kijkt→kijkt}','kijkt')));
 
 // ---------- Niveau 10 (vwo 4 / 3F) ----------
 sp('S10.lastig',10,'leenwoorden','Lastige woorden in zakelijke teksten',KAT.LASTIG,[
@@ -2713,12 +2713,12 @@ P(S_('S10.leestekens',10,'leestekens','Puntkomma, dubbele punt en gedachtestreep
  'Welk leesteken past het best? <i>De minister zei het duidelijk ___ "Dit gaat niet door."</i>|:|;|,|–',
  'Welke zin is goed?|De oorzaak is bekend: een kortsluiting.|De oorzaak is bekend; een kortsluiting.§Er volgt een uitleg: dubbele punt.|De oorzaak is bekend, een kortsluiting;|De oorzaak: is bekend een kortsluiting.',
  'uitleg:Dubbele punt: er komt iets aan. Puntkomma: twee volledige, nauw verwante zinnen. Gedachtestreepje: uitweiding of wending.']);
-SB(S_('S10.saboteur',10,'werkwoorden','Redigeren: zoek de fout in een zakelijke tekst','Redigeer de tekst: controleer werkwoordspelling, lastige woorden, hoofdletters en verwijswoorden.',{tag:'dt'}),[
+SB(S_('S10.saboteur',10,'werkwoorden','Redigeren: zoek de fout in een zakelijke tekst','Redigeer de tekst: controleer elke persoonsvorm, elk voltooid deelwoord en de verleden tijd.',{tag:'dt'}),[
  'Lees de alinea uit een verslag.|Het onderzoek is uitgevoerd onder 400 leerlingen. # Uit de resultaten {blijkt→blijkt} dat de meeste leerlingen te weinig slapen. # Een kwart van de ondervraagden {geeft→geeft} aan na middernacht naar bed te gaan. # Dit {heeft→hebben} gevolgen voor de schoolprestaties.|Dit is het onderwerp (enkelvoud): heeft.|dt',
  'Lees de alinea.|De school {heeft→heeft} een nieuw beleid opgesteld. # Leerlingen die drie keer te laat {komt→komen}, moeten zich melden. # Ouders worden daarover ingelicht. # Het beleid wordt na een jaar geëvalueerd.|Die verwijst naar leerlingen: meervoud, komen.|dt',
  'Lees de alinea.|De commissie {heeft→heeft} het voorstel {beoordeelt→beoordeeld}. # Zij concludeert dat het plan haalbaar is. # Wel {wordt→wordt} aangeraden de kosten opnieuw te berekenen. # Een definitief besluit volgt in juni.|Voltooid deelwoord: het beoordeelde voorstel, dus een d.|kofschip',
  'Lees de alinea.|De resultaten zijn {representatief→representatief} voor alle scholen. # Toch {moet→moeten} we voorzichtig zijn met conclusies. # De steekproef was namelijk klein. # Vervolgonderzoek {is→is} daarom {noodzakelijk→noodzakelijk}.|We is meervoud: moeten.|dt',
- 'Lees de alinea.|Het {faillisement→faillissement} van het bedrijf kwam als een verrassing. # Honderden werknemers verloren hun baan. # De vakbond eist nu een sociaal plan. # De curator onderzoekt de boekhouding.|Faillissement: dubbel l en dubbel s.|klank'].map(x=>x.replace(/\{([^}→]*)→\1\}/g,'$1')));
+ 'Lees de alinea.|Het faillissement van het bedrijf kwam als een verrassing. # Honderden werknemers verloren hun baan. # De vakbond eist nu een sociaal plan. # De curator {onderzoek→onderzoekt} de boekhouding.|De curator (hij) is het onderwerp: stam + t, onderzoekt.|dt'].map(x=>x.replace(/\{([^}→]*)→\1\}/g,'$1')));
 
 // ---------- Niveau 11 (vwo 5 / 3F) ----------
 sp('S11.lastig',11,'leenwoorden','Lastige woorden en leenwoorden op 3F-niveau',KAT.LASTIG,[
@@ -2744,12 +2744,12 @@ P(S_('S11.hoofdletters',11,'leestekens','Hoofdletters en afkortingen in formele 
  'Welke zin is goed?|Dit staat in artikel 1 van de Grondwet.|Dit staat in artikel 1 van de grondwet.§De Nederlandse Grondwet is een eigennaam.|Dit staat in Artikel 1 van de Grondwet.|Dit staat in artikel 1 van de Grond Wet.',
  'Welke zin is goed?|De twintigste eeuw was een eeuw van grote veranderingen.|De Twintigste Eeuw was een eeuw van grote veranderingen.§Eeuwen krijgen geen hoofdletter.|De twintigste Eeuw was een eeuw van grote veranderingen.|de twintigste eeuw was een eeuw van grote veranderingen.',
  'uitleg:Eigennamen van instellingen en wetten: hoofdletter. Functies, schoolsoorten en eeuwen: kleine letter.']);
-SB(S_('S11.saboteur',11,'werkwoorden','Redigeren op 3F-niveau','Redigeer de tekst als een eindredacteur: werkwoorden, congruentie, lastige woorden en leestekens.',{tag:'dt'}),[
+SB(S_('S11.saboteur',11,'werkwoorden','Redigeren op 3F-niveau','Redigeer de tekst als een eindredacteur: controleer de werkwoordspelling en kijk of onderwerp en persoonsvorm bij elkaar passen.',{tag:'dt'}),[
  'Lees het fragment uit een beschouwing.|Kunstmatige intelligentie verandert de arbeidsmarkt ingrijpend. # Het aantal banen voor eenvoudig kantoorwerk {nemen→neemt} sterk af. # Dat betekent niet dat al het werk verdwijnt. # Wel wordt van werknemers verwacht dat zij zich blijven ontwikkelen.|Het hoofdwoord is aantal (het aantal): enkelvoud, neemt.|stijl',
  'Lees het fragment.|De minister heeft het rapport ontvangen. # Hij {bestudeerd→bestudeert} het de komende weken. # Daarna stuurt hij een reactie naar de Tweede Kamer. # Die reactie wordt in het najaar besproken.|Hij + stam + t: bestudeert.|dt',
  'Lees het fragment.|Het debat over de klimaatwet werd {verdaagt→verdaagd}. # Verschillende partijen wilden eerst meer informatie. # De voorzitter stemde daarmee in. # Het debat wordt over twee weken voortgezet.|Voltooid deelwoord: het verdaagde debat, met een d.|kofschip',
  'Lees het fragment.|Zowel de leerlingen als de docent {was→waren} tevreden over de excursie. # Het programma was goed voorbereid. # De gids vertelde boeiend. # Volgend jaar gaat de excursie opnieuw door.|Zowel … als … : meervoud, waren.|stijl',
- 'Lees het fragment.|De schrijver gebruikt een {pseudoniem→pseudoniem} om zijn privacy te beschermen. # Zijn roman wordt alom geprezen. # Critici noemen het boek {ambitieus→ambitieus} en {pitoresk→pittoresk}. # Toch weet niemand wie hij is.|Pittoresk: met dubbel t.|klank'].map(x=>x.replace(/\{([^}→]*)→\1\}/g,'$1')));
+ 'Lees het fragment.|De schrijver gebruikt een pseudoniem om zijn privacy te beschermen. # Zijn roman {word→wordt} alom geprezen. # Critici noemen het boek ambitieus en origineel. # Toch weet niemand wie hij is.|Zijn roman (hij) is het onderwerp: stam + t, wordt.|dt'].map(x=>x.replace(/\{([^}→]*)→\1\}/g,'$1')));
 
 // ---------- Niveau 12 (vwo 6 / 4F) ----------
 sp('S12.lastig',12,'leenwoorden','Moeilijke woorden op 4F-niveau',KAT.LASTIG,[
@@ -2774,12 +2774,12 @@ P(S_('S12.leestekens',12,'leestekens','Interpunctie in complexe zinnen','Op 4F-n
  'Welke zin bevat een kommafout?|De vergadering duurde lang, niemand had nog energie.|De vergadering duurde lang; niemand had nog energie.§Een puntkomma tussen twee hoofdzinnen is goed.|De vergadering duurde lang. Niemand had nog energie.|De vergadering duurde lang, zodat niemand nog energie had.',
  'Welke zin is goed?|"Wie wil", zei de voorzitter, "mag nu reageren."|"Wie wil" zei de voorzitter "mag nu reageren."§Een onderbroken citaat krijgt komma\'s rond de aanduiding van de spreker.|"Wie wil", zei de voorzitter, "Mag nu reageren."§Het citaat loopt door: geen hoofdletter.|"Wie wil", zei de voorzitter: "mag nu reageren."',
  'uitleg:Komma\'s rond een bijzin maken hem uitbreidend (geldt voor allen); zonder komma\'s is hij beperkend. Twee hoofdzinnen scheid je niet met alleen een komma.']);
-SB(S_('S12.saboteur',12,'werkwoorden','Eindredactie op 4F-niveau','Lees als eindredacteur: controleer werkwoorden, congruentie, interpunctie en woordkeus. De fout is subtiel.',{tag:'dt'}),[
+SB(S_('S12.saboteur',12,'werkwoorden','Eindredactie op 4F-niveau','Lees als eindredacteur: controleer de werkwoordspelling en kijk of onderwerp en persoonsvorm bij elkaar passen. De fout is subtiel.',{tag:'dt'}),[
  'Lees het fragment uit een essay.|De vraag of literatuur ons beter maakt, is oud. # Al bij Aristoteles {word→wordt} zij gesteld. # Moderne onderzoekers zijn sceptischer. # Zij wijzen erop dat lezers vooral bevestiging zoeken.|Zij (de vraag) is het onderwerp, achter de persoonsvorm: wordt.|dt',
  'Lees het fragment.|De door de regering {voorgestelde→voorgestelde} hervorming stuit op verzet. # Critici menen dat zij de kloof tussen arm en rijk {vergroot→vergroot}. # Een meerderheid van de Kamer {staan→staat} echter achter het plan. # Het debat belooft spannend te worden.|Het hoofdwoord is meerderheid: enkelvoud, staat.|stijl',
  'Lees het fragment.|In zijn laatste roman {verkend→verkent} de auteur de grenzen van het geheugen. # De verteller weet niet meer wat echt gebeurd is. # Daardoor ontstaat een onbetrouwbaar perspectief. # Het effect is vervreemdend.|De auteur + stam + t: verkent.|dt',
  'Lees het fragment.|Het onderzoek, dat in 2019 {startte→startte}, is inmiddels afgerond. # De onderzoekers {concludeerden→concludeerden} dat het effect klein is. # Toch {word→wordt} het programma voortgezet. # Dat roept vragen op.|Het programma is het onderwerp: wordt.|dt',
- 'Lees het fragment.|De {connaiseur→connaisseur} proefde de wijn met gesloten ogen. # Hij noemde het aroma complex maar evenwichtig. # Zijn oordeel was voor de wijnboer van groot belang. # Een positieve recensie kan de verkoop verdubbelen.|Connaisseur: dubbel n en dubbel s.|klank'].map(x=>x.replace(/\{([^}→]*)→\1\}/g,'$1')));
+ 'Lees het fragment.|De connaisseur {proefte→proefde} de wijn met gesloten ogen. # Hij noemde het aroma complex maar evenwichtig. # Zijn oordeel was voor de wijnboer van groot belang. # Een positieve recensie kan de verkoop verdubbelen.|Proeven heeft in het hele werkwoord een v, en de v zit niet in \'t kofschip: proefde.|kofschip'].map(x=>x.replace(/\{([^}→]*)→\1\}/g,'$1')));
 
 // ===== Grammatica en schrijven: zinsbouw, woordsoorten, zinsdelen, formuleren en tekst schrijven, Niveau 1 t/m 12 =====
 // Didactiek: grammatica is hier een hulpmiddel voor spelling (persoonsvorm en onderwerp voor de werkwoordspelling) en voor
@@ -4341,6 +4341,8 @@ leesLeerdoelen();
   const ZIN_VRAAG=/^Welke? (zin|schrijfwijze|notatie)[^?]*\?$|^Welke zin is (goed|correct)/i;
   // de foute zin die het dichtst bij de goede ligt (1 tot 4 tekens anders), anders geen
   const bijnaZin=v=>{ const g=kaal(v.goed); let best=null, bd=5; v.fout.forEach(f=>{ const t=kaal(f[0]); const d=lev(t,g); if(d>0&&d<bd){ bd=d; best=t } }); return best };
+  const ALLEEN_MC=/^(Welke? (spelling|schrijfwijze|meervoud|notatie|vorm)\b|Hoe schrijf je (het|dit woord)\b)/i;
+  const openGeschikt=q=>!(ALLEEN_MC.test(kaal(q.vraag))&&!/\([^)]+\)/.test(kaal(q.vraag)));
   let open=0, kp=0, verb=0;
   for(const ld of LDS){
     const pool=ld.pool; if(!pool||!pool.length||ld.dom==='L'||ld.antw) continue;
@@ -4382,6 +4384,12 @@ leesLeerdoelen();
       const lk=t.toLowerCase(), rk=g.toLowerCase(); if(links.has(lk)||rechts.has(rk)) return; links.add(lk); rechts.add(rk); paren.push([esc(t),esc(g)]) });
     if(paren.length>=5){ ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:r.shuffle(paren).slice(0,4)}); kp++ }
   }
+  // 4) leerdoelen die al zelf schrijven hadden (meerkeuze én typen): een vraag die alleen met de keuzes te beantwoorden is
+  //    ("Welke spelling is goed?", "Hoe schrijf je het?" zonder het woord of een hint erbij) blijft meerkeuze
+  for(const ld of LDS){ if(!ld.antw||ld.openOk||!ld.opties||!ld.pool||!ld.pool.length||!ld.pool[0].vraag) continue;
+    const n=ld.pool.filter(openGeschikt).length;
+    if(!n){ delete ld.antw; delete ld.fouten }   // geen enkele vraag is zonder keuzes te beantwoorden: alleen meerkeuze
+    else if(n<ld.pool.length) ld.openOk=openGeschikt }
   // een open vorm bij een vraag die er niet geschikt voor is → meerkeuze met hetzelfde zaadje
   const _maakItemVorm=maakItem;
   maakItem=function(id,opt={}){ let it=_maakItemVorm(id,opt); const ld=LD[id];
