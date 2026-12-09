@@ -12,6 +12,8 @@ const {LDS,maakItem,vormen,SUBDOMEINEN,LD,NIVEAUS,DOMEINEN,normTekst,TEKSTEN}=ct
 const tekst=s=>String(s).replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/g,'x');
 const N=+process.env.N||300;
 for(const ld of LDS){
+  // zoek-de-fout bij werkwoordspelling: de fout moet ook echt een werkwoordfout zijn
+  if(ld.sub==='werkwoorden'&&ld.pool) ld.pool.forEach(v=>{ if(v.fw!==undefined&&!['dt','kofschip','stijl'].includes(v.tag)) meld(ld,'zoek-de-fout zonder werkwoordfout: '+v.fw+' → '+v.juist) });
   if(!SUBDOMEINEN[ld.dom]||!SUBDOMEINEN[ld.dom].some(s=>s.id===ld.sub)) meld(ld,'onbekend subdomein '+ld.sub);
   if(!(ld.niv>=1&&ld.niv<=12)) meld(ld,'niveau '+ld.niv);
   if(!ld.opties&&!ld.antw) meld(ld,'geen meerkeuze en geen open vorm (instaptoets en toets hebben er één nodig)');
@@ -25,6 +27,7 @@ for(const ld of LDS){
       const alles=[it.vraag,it.tekst,(it.opties||[]).map(o=>o.t).join(' ')].join(' ');
       if(/undefined|NaN|\[object|null|§/.test(tekst(alles))){ meld(ld,vorm+': tekst bevat undefined/null: '+tekst(it.vraag).slice(0,140)); break }
       if(vorm==='open'){ if(typeof it.antw!=='string'||!it.antw.trim()){ meld(ld,'open: geen antwoord'); break }
+        if(it.vorm==='open'&&/^(Welke? (spelling|schrijfwijze|meervoud|notatie|vorm)\b|Hoe schrijf je (het|dit woord)\b)/i.test(tekst(it.vraag).trim())&&!/\([^)]+\)/.test(tekst(it.vraag))){ meld(ld,'open vraag zonder woord of hint (alleen met keuzes te beantwoorden): '+tekst(it.vraag).slice(0,100)); break }
         const fl=(ld.fouten?ld.fouten(it.v):[]); if(fl.some(f=>normTekst(f[0],ld)===normTekst(it.antw,ld))){ meld(ld,'een "fout" antwoord is gelijk aan het goede: '+it.antw); break } }
       if(vorm==='mc'){ if(it.opties.length<3){ meld(ld,'mc heeft maar '+it.opties.length+' opties: '+tekst(it.vraag).slice(0,100)); break }
         const t=it.opties.map(o=>tekst(o.t).trim()); // hoofdletters tellen mee (leestekenvragen) if(new Set(t).size!==t.length){ meld(ld,'dubbele mc-opties: '+t.join(' | ')); break }
