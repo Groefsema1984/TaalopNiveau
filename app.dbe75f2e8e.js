@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'e0022b3ff6';
+const BOUW = 'dbe75f2e8e';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -4387,7 +4387,9 @@ leesLeerdoelen();
   // 4) leerdoelen die al zelf schrijven hadden (meerkeuze én typen): een vraag die alleen met de keuzes te beantwoorden is
   //    ("Welke spelling is goed?", "Hoe schrijf je het?" zonder het woord of een hint erbij) blijft meerkeuze
   for(const ld of LDS){ if(!ld.antw||ld.openOk||!ld.opties||!ld.pool||!ld.pool.length||!ld.pool[0].vraag) continue;
-    if(ld.pool.some(q=>!openGeschikt(q))) ld.openOk=openGeschikt }
+    const n=ld.pool.filter(openGeschikt).length;
+    if(!n){ delete ld.antw; delete ld.fouten }   // geen enkele vraag is zonder keuzes te beantwoorden: alleen meerkeuze
+    else if(n<ld.pool.length) ld.openOk=openGeschikt }
   // een open vorm bij een vraag die er niet geschikt voor is → meerkeuze met hetzelfde zaadje
   const _maakItemVorm=maakItem;
   maakItem=function(id,opt={}){ let it=_maakItemVorm(id,opt); const ld=LD[id];

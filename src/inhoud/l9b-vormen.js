@@ -69,7 +69,9 @@
   // 4) leerdoelen die al zelf schrijven hadden (meerkeuze én typen): een vraag die alleen met de keuzes te beantwoorden is
   //    ("Welke spelling is goed?", "Hoe schrijf je het?" zonder het woord of een hint erbij) blijft meerkeuze
   for(const ld of LDS){ if(!ld.antw||ld.openOk||!ld.opties||!ld.pool||!ld.pool.length||!ld.pool[0].vraag) continue;
-    if(ld.pool.some(q=>!openGeschikt(q))) ld.openOk=openGeschikt }
+    const n=ld.pool.filter(openGeschikt).length;
+    if(!n){ delete ld.antw; delete ld.fouten }   // geen enkele vraag is zonder keuzes te beantwoorden: alleen meerkeuze
+    else if(n<ld.pool.length) ld.openOk=openGeschikt }
   // een open vorm bij een vraag die er niet geschikt voor is → meerkeuze met hetzelfde zaadje
   const _maakItemVorm=maakItem;
   maakItem=function(id,opt={}){ let it=_maakItemVorm(id,opt); const ld=LD[id];
