@@ -23,6 +23,8 @@
   const ZIN_VRAAG=/^Welke? (zin|schrijfwijze|notatie)[^?]*\?$|^Welke zin is (goed|correct)/i;
   // de foute zin die het dichtst bij de goede ligt (1 tot 4 tekens anders), anders geen
   const bijnaZin=v=>{ const g=kaal(v.goed); let best=null, bd=5; v.fout.forEach(f=>{ const t=kaal(f[0]); const d=lev(t,g); if(d>0&&d<bd){ bd=d; best=t } }); return best };
+  const ALLEEN_MC=/^(Welke? (spelling|schrijfwijze|meervoud|notatie|vorm)\b|Hoe schrijf je (het|dit woord)\b)/i;
+  const openGeschikt=q=>!(ALLEEN_MC.test(kaal(q.vraag))&&!/\([^)]+\)/.test(kaal(q.vraag)));
   let open=0, kp=0, verb=0;
   for(const ld of LDS){
     const pool=ld.pool; if(!pool||!pool.length||ld.dom==='L'||ld.antw) continue;
@@ -64,6 +66,10 @@
       const lk=t.toLowerCase(), rk=g.toLowerCase(); if(links.has(lk)||rechts.has(rk)) return; links.add(lk); rechts.add(rk); paren.push([esc(t),esc(g)]) });
     if(paren.length>=5){ ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:r.shuffle(paren).slice(0,4)}); kp++ }
   }
+  // 4) leerdoelen die al zelf schrijven hadden (meerkeuze én typen): een vraag die alleen met de keuzes te beantwoorden is
+  //    ("Welke spelling is goed?", "Hoe schrijf je het?" zonder het woord of een hint erbij) blijft meerkeuze
+  for(const ld of LDS){ if(!ld.antw||ld.openOk||!ld.opties||!ld.pool||!ld.pool.length||!ld.pool[0].vraag) continue;
+    if(ld.pool.some(q=>!openGeschikt(q))) ld.openOk=openGeschikt }
   // een open vorm bij een vraag die er niet geschikt voor is → meerkeuze met hetzelfde zaadje
   const _maakItemVorm=maakItem;
   maakItem=function(id,opt={}){ let it=_maakItemVorm(id,opt); const ld=LD[id];
