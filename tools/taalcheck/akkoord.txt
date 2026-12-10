@@ -354,7 +354,13 @@ MORFOLOGIK_RULE_NL_NL | ogel | Hoe schrijf je het? "De ___ (?ogel) zingt."
 MORFOLOGIK_RULE_NL_NL | on-be-leefd | Welk woord staat er? on-be-leefd
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | oo | Bomen is het meervoud van boom (lange oo).
+MORFOLOGIK_RULE_NL_NL | oo | Eén hokje klopt niet. Zeg het woord langzaam: b - oo - m. Kijk dan naar elk hokje.
+MORFOLOGIK_RULE_NL_NL | oo | Eén hokje klopt niet. Zeg het woord langzaam: r - oo - s. Kijk dan naar elk hokje.
 MORFOLOGIK_RULE_NL_NL | oo | Hoor je oo of o?
+MORFOLOGIK_RULE_NL_NL | oo | In blok 1 lees je woorden met de letters m, aa, r, i, s, v, p, e. Elke klank heeft een eigen hokje. De klanken aa, oo en oe schrijf je met twee letters, dus ze 
+MORFOLOGIK_RULE_NL_NL | oo | In blok 2 lees je woorden met de letters k, n, t, oo en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. De klanken aa en oo schrijf je met t
+MORFOLOGIK_RULE_NL_NL | oo | In blok 2 lees je woorden met de letters k, n, t, oo en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. De klanken aa, oo en oe schrijf je m
+MORFOLOGIK_RULE_NL_NL | oo | In blok 3 lees je woorden met de letters b, d, a, oe en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. De klanken aa, oo en oe schrijf je m
 MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
 MORFOLOGIK_RULE_NL_NL | oo | Plak de klanken aan elkaar: b - oo - m. Welk woord is het?
 MORFOLOGIK_RULE_NL_NL | oo | Plak de klanken aan elkaar: r - oo - s. Welk woord is het?
@@ -567,6 +573,8 @@ T | t | Groep 5: de stam en de t erachter: ik loop, hij loopt, wij lopen.
 T | t | Hoe controleer je of een voltooid deelwoord op d of t eindigt?
 T | t | Hoe weet je of hond met een d of een t eindigt?
 T | t | Hoor je aan het eind een t, maar twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.
+T | t | In blok 2 lees je woorden met de letters k, n, t, oo en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. De klanken aa en oo schrijf je met t
+T | t | In blok 2 lees je woorden met de letters k, n, t, oo en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. De klanken aa, oo en oe schrijf je m
 T | t | In het t… van de ridders bestonden er nog geen auto's.
 T | t | In welk woord zie je de letter t?
 T | t | Je hoort een t aan het eind van de stam: -te.
