@@ -44,12 +44,26 @@ function opdrachtStap(){
     $('#eigen').disabled=true; $('#opdrCheck').hidden=false; $('#kCheck').textContent='Klaar met nakijken'; return;
   }
   const vink=$$('#opdrCheck input'); const aantal=vink.filter(x=>x.checked).length, alles=aantal===vink.length;
-  Q.klaar=true; vink.forEach(x=>x.disabled=true);
-  const res={goed:alles,zeker:null,gegeven:`checklist ${aantal}/${vink.length}`,juist:'',mis:''};
+  // tweede ronde: wie nog niet alles heeft, verbetert eerst één punt en kijkt dan opnieuw na
+  if(Q.ofase===2&&!alles){
+    Q.eerste=aantal; vink.forEach(x=>{ x.disabled=x.checked });
+    const mist=o.check.filter((c,i)=>!vink[i].checked);
+    $('#eigen').disabled=false; $('#eigen').focus();
+    $('#qfb').innerHTML=`<div class="fb hint"><b>Verbeter nu één punt.</b> Kies één van deze punten en pas je ${o.soort==='spreek'?'steekwoorden':'tekst'} aan. Vink het daarna aan.<ul>${mist.map(c=>`<li>${c}</li>`).join('')}</ul><button type="button" class="knop zacht klein" onclick="opdrachtAf()">Ik wil niets verbeteren</button></div>`;
+    $('#kCheck').textContent='Klaar met verbeteren'; return;
+  }
+  opdrachtAf();
+}
+function opdrachtAf(){
+  const it=Q.it, o=it.opdr; if(Q.klaar) return;
+  const vink=$$('#opdrCheck input'); const aantal=vink.filter(x=>x.checked).length, alles=aantal===vink.length;
+  const beter=Q.eerste!=null&&aantal>Q.eerste;
+  Q.klaar=true; vink.forEach(x=>x.disabled=true); if($('#eigen')) $('#eigen').disabled=true;
+  const res={goed:alles,zeker:null,gegeven:`checklist ${Q.eerste!=null?Q.eerste+'/'+vink.length+' → ':''}${aantal}/${vink.length}`,juist:'',mis:''};
   try{ itemEvent(it,res) }catch(e){}
   onthoudBegin(it); verwerk(it,res); SES.res.push(res.goed); SES.recent.push(it.ld);
   const mist=o.check.filter((c,i)=>!vink[i].checked);
-  $('#qfb').innerHTML=`<div class="fb ${alles?'goed':'hint'}"><b>${alles?'Goed gedaan! Je tekst voldoet aan de hele checklist.':'Bijna. Verbeter dit nog in je hoofd of op papier:'}</b>${mist.length?`<ul>${mist.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="klein">Tip: lees het voorbeeld nog een keer en vergelijk het met jouw ${o.soort==='spreek'?'verhaal':'tekst'}.</p></div>`;
+  $('#qfb').innerHTML=`<div class="fb ${alles?'goed':'hint'}"><b>${alles?(beter?'Goed verbeterd! Je tekst voldoet nu aan de hele checklist.':'Goed gedaan! Je tekst voldoet aan de hele checklist.'):(beter?'Goed dat je een punt hebt verbeterd. Dit kun je de volgende keer nog oefenen:':'Dit kun je de volgende keer nog oefenen:')}</b>${mist.length?`<ul>${mist.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="klein">Tip: lees het voorbeeld nog een keer en vergelijk het met jouw ${o.soort==='spreek'?'verhaal':'tekst'}.</p></div>`;
   $('#qknoppen').innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
 }
 

@@ -54,16 +54,30 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const vk=p.locator('#opdrCheck input'); for(let i=0;i<await vk.count()-1;i++) await vk.nth(i).check();
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/schrijfopdracht.png',fullPage:true});
   await p.locator('#kCheck').click(); await p.waitForTimeout(200);
-  ok(/Bijna/.test(await p.locator('#qfb').innerText())&&await p.locator('#qfb li').count()===1,'niet alles afgevinkt: je ziet wat je nog kunt verbeteren');
+  ok(/Verbeter nu één punt/.test(await p.locator('#qfb').innerText())&&await p.locator('#qfb li').count()===1&&!(await p.locator('#eigen').isDisabled()),'niet alles afgevinkt: eerst één punt verbeteren, tekst weer bewerkbaar');
+  ok(await p.evaluate(()=>!Q.klaar),'nog niet nagekeken na de eerste checklist');
+  await p.fill('#eigen',(await p.inputValue('#eigen'))+' Ik heb nog een zin toegevoegd.'); await vk.nth(await vk.count()-1).check();
+  await p.locator('#kCheck').click(); await p.waitForTimeout(200);
+  ok(/Goed verbeterd/.test(await p.locator('#qfb').innerText())&&await p.evaluate(()=>Q.klaar),'na het verbeteren: opnieuw nagekeken, goed verbeterd');
   ok(await p.evaluate(()=>maakItem('Z5.schrijfopdracht',{trede:3,vorm:'opdracht',bron:'toets'}).vorm)==='mc','in een toets wordt de opdracht een meerkeuzevraag');
   // letters groep 3 in de volgorde van school: eerst i k m s p, dan aa r e v n, ...
   ok(await p.evaluate(()=>LEESBLOKKEN[0].nieuw.join(' ')==='i k m s p'&&LEESBLOKKEN[1].nieuw.join(' ')==='aa r e v n'),'letterblokken in de schoolvolgorde');
   const lt=await p.evaluate(()=>{ S.niv=1; S.ld={}; S.lo={L0x:1}; startOefen({modus:'ld',niv:1,ld:'L0.letters1'}); let it=Q.it; if(it.vorm!=='mc'){ it=maakItem('L0.letters1',{trede:3,vorm:'mc',bron:'oefen'}); toonItem(it) } return {ok:it.opties.every(o=>['i','k','m','s','p'].includes(o.t.replace(/<[^>]+>/g,'').trim())),n:it.opties.length} });
   ok(lt.ok&&lt.n===3,'letteroefening blok 1 gebruikt alleen i, k, m, s, p');
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/letters-blok1.png',fullPage:true});
-  const kaart=await p.evaluate(()=>{ S.ld['L0.letters1']={b:90,n:5,tr:3,rij:0,frij:0,l:0,u:0}; return letterKaartHtml() });
-  ok(/Deze letters heb ik geleerd/.test(kaart)&&(kaart.match(/class="af"/g)||[]).length===5,'letterkaart: blok 1 geleerd, 5 letters');
-  ok(await p.evaluate(()=>{ for(let n=1;n<=7;n++) S.ld['L0.letters'+n]={b:90,n:5,tr:3,rij:0,frij:0,l:0,u:0}; return /Lettercertificaat/.test(letterKaartHtml())&&BADGES.find(b=>b.id==='letterfeest').test() }),'alle letters: lettercertificaat en letterfeest');
+  // per letter bijhouden: na 3 keer goed is een letter geleerd en kleurt hij op de kaart
+  const kaart=await p.evaluate(()=>{ S.lt={}; for(let i=0;i<3;i++) ['i','k'].forEach(l=>letterBij(l,true)); letterBij('m',true); return letterKaartHtml() });
+  ok(/2 van de 34/.test(kaart)&&(kaart.match(/class="af"/g)||[]).length===2,'letterkaart per letter: i en k geleerd, m nog niet');
+  ok(await p.evaluate(()=>{ letterBij('i',false); return !letterGeleerd('i') }),'een fout maakt de letter weer open');
+  ok(await p.evaluate(()=>{ const it=maakItem('L0.letters1',{trede:3,vorm:'mc',bron:'oefen'}); toonItem(it); const n=Object.keys(S.lt).length; verwerk(it,{goed:true,zeker:true}); return S.lt[it.v.l].g>=1 }),'een antwoord in de letteroefening telt voor die letter');
+  ok(await p.evaluate(()=>{ toonItem(maakItem('L0.letters1',{trede:3,vorm:'mc',bron:'oefen',seed:3})); return voorleesTekst().includes(Q.it.v.w) }),'Lees voor leest ook het woord bij het plaatje');
+  ok(await p.evaluate(()=>{ S.lt={}; FEESTBLOKKEN.flatMap(b=>b.nieuw).forEach(l=>{ for(let i=0;i<3;i++) letterBij(l,true) }); return /Lettercertificaat/.test(letterKaartHtml())&&BADGES.find(b=>b.id==='letterfeest').test() }),'alle letters: lettercertificaat en letterfeest');
+  await p.evaluate(()=>{ go('start') }); await p.waitForTimeout(300);
+  await p.locator('text=Print je lettercertificaat').click(); await p.waitForTimeout(200);
+  const pc=await p.locator('#printcert').innerText();
+  ok(/Lettercertificaat/.test(pc)&&/au\s+ui\s+f\s+ei/.test(pc)&&/Naam: \.\.\./.test(pc),'printbaar certificaat met alle letters en een lege naamregel');
+  if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/certificaat.png',fullPage:true});
+  await p.evaluate(()=>document.getElementById('printcert').remove());
   ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' | '):''));
   await b.close(); console.log(fouten?`${fouten} fout(en)`:'Alles goed'); process.exit(fouten?1:0);
 })();

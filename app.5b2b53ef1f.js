@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '59943e25ad';
+const BOUW = '5b2b53ef1f';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1536,8 +1536,10 @@ LEESBLOKKEN.filter(b=>b.woorden.length>=2).forEach(b=>{
   });
 });
 LDS.slice(NIEUW_BLOK_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,12) });
+
 // ---------- Letters en klanken per blok (zoals op school: eerst de klank, dan de letter) ----------
 // Bij elke letter hoort een woord met een plaatje waarin je die klank duidelijk hoort. Het kind luistert (🔊) en tikt de letter.
+// Blok 1 t/m 7 = de letters tot het letterfeest; blok 8 (ch, sch, ng, nk) komt daarna.
 const SLEUTEL={i:['vis','🐟',['v','i','s'],'midden'],k:['kip','🐔',['k','i','p'],'begin'],m:['maan','🌙',['m','aa','n'],'begin'],s:['sok','🧦',['s','o','k'],'begin'],p:['pen','🖊️',['p','e','n'],'begin'],
   aa:['kaas','🧀',['k','aa','s'],'midden'],r:['roos','🌹',['r','oo','s'],'begin'],e:['bed','🛏️',['b','e','d'],'midden'],v:['vos','🦊',['v','o','s'],'begin'],n:['neus','👃',['n','eu','s'],'begin'],
   t:['tent','⛺',['t','e','n','t'],'begin'],ee:['been','🦵',['b','ee','n'],'midden'],b:['bal','⚽',['b','a','l'],'begin'],oo:['boom','🌳',['b','oo','m'],'midden'],d:['deur','🚪',['d','eu','r'],'begin'],
@@ -1545,40 +1547,62 @@ const SLEUTEL={i:['vis','🐟',['v','i','s'],'midden'],k:['kip','🐔',['k','i',
   o:['sok','🧦',['s','o','k'],'midden'],a:['kat','🐈',['k','a','t'],'midden'],u:['bus','🚌',['b','u','s'],'midden'],j:['jas','🧥',['j','a','s'],'begin'],eu:['neus','👃',['n','eu','s'],'midden'],
   ie:['mier','🐜',['m','ie','r'],'midden'],l:['lamp','💡',['l','a','m','p'],'begin'],ou:['hout','🪵',['h','ou','t'],'midden'],uu:['vuur','🔥',['v','uu','r'],'midden'],g:['geit','🐐',['g','ei','t'],'begin'],
   au:['auto','🚗',['au','t','o'],'begin'],ui:['huis','🏠',['h','ui','s'],'midden'],f:['fiets','🚲',['f','ie','t','s'],'begin'],ei:['geit','🐐',['g','ei','t'],'midden']};
+Object.assign(SLEUTEL,{ch:['acht','8️⃣',['a','ch','t'],'midden'],sch:['schaap','🐑',['sch','aa','p'],'begin'],ng:['ring','💍',['r','i','ng'],'eind'],nk:['bank','🛋️',['b','a','nk'],'eind']});
 const KLINKER=new Set(['i','e','a','o','u','aa','ee','oo','uu','oe','ie','ij','ei','ui','eu','ou','au']);
 const PLEK={begin:'aan het begin',midden:'in het midden',eind:'aan het eind'};
-const LETTERBLOKKEN=LEESBLOKKEN.filter(b=>b.nr<=7);
+const LETTERBLOKKEN=LEESBLOKKEN.filter(b=>b.nieuw);          // blok 1 t/m 8
+const FEESTBLOKKEN=LETTERBLOKKEN.filter(b=>b.nr<=7);         // de letters van het letterfeest
+// stil voor het oog, wel voor de voorleesstem: zo leest "Lees voor" ook het woord bij het plaatje
+const ZEG=t=>`<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${t}</span>`;
 const NIEUW_LETTER_LDS=LDS.length;
 LETTERBLOKKEN.forEach(b=>{
   const bekend=LETTERBLOKKEN.filter(x=>x.nr<=b.nr).flatMap(x=>x.nieuw);
   const eerder=bekend.filter(l=>!b.nieuw.includes(l));
   const dub=b.nieuw.filter(l=>l.length>1);
-  L({id:'L0.letters'+b.nr,niv:1,begin:b.nr<=3,dom:'L',sub:'woordlezen',naam:`Letters ${b.nr}: ${b.nieuw.join(' ')}`,
-    uitleg:`Nieuwe letters: ${en(b.nieuw)}. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank hoort.${dub.length?` Twee letters die samen één klank maken, zoals ${en(dub)}, staan samen in één hokje.`:''}`,
-    gen:r=>{ const l=(eerder.length&&r.int(1,10)>7)?r.pick(eerder):r.pick(b.nieuw); const [w,e,k,plek]=SLEUTEL[l];
+  L({id:'L0.letters'+b.nr,niv:1,begin:b.nr<=3,dom:'L',sub:'woordlezen',naam:`Letters ${b.nr}: ${b.nieuw.join(' ')}`,letters:true,
+    uitleg:`Nieuwe letters: ${en(b.nieuw)}. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank hoort.${dub.length?` Letters die samen één klank maken, zoals ${en(dub)}, staan samen in één hokje.`:''}`,
+    gen:r=>{ // letters die nog niet geleerd zijn, komen vaker
+      const open=b.nieuw.filter(l=>!letterGeleerd(l)); const l=(eerder.length&&r.int(1,10)>7)?r.pick(eerder):r.pick(open.length&&r.int(1,10)>3?open:b.nieuw); const [w,e,k,plek]=SLEUTEL[l];
       const anders=r.shuffle(bekend.filter(x=>x!==l&&!k.includes(x))); const zelfde=anders.filter(x=>KLINKER.has(x)===KLINKER.has(l));
       const f=[...new Set([LIJKT[l]].filter(x=>x&&anders.includes(x)).concat(zelfde,anders))].slice(0,2);
       const beg=r.shuffle(bekend.filter(x=>SLEUTEL[x][3]==='begin')); const paren=[]; const gezien=new Set();
       for(const x of beg){ if(paren.length<3&&!gezien.has(SLEUTEL[x][0])){ gezien.add(SLEUTEL[x][0]); paren.push(x) } }
       return {l,w,e,k,plek,f,paren} },
-    vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span> <button type="button" class="knop zacht klein" onclick="spreek('${v.w}')">🔊 Luister</button><br>Welke klank hoor je ${PLEK[v.plek]}?`,
+    vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span>${ZEG(v.w+'.')} <button type="button" class="knop zacht klein luisterknop" onclick="spreek('${v.w}')">🔊 Luister</button><br>Welke klank hoor je ${PLEK[v.plek]}?`,
     opties:v=>[[HOKJES([v.l]),true]].concat(v.f.map(x=>[HOKJES([x]),false,`Zeg het woord langzaam: ${v.k.join(' - ')}. ${PLEK[v.plek][0].toUpperCase()+PLEK[v.plek].slice(1)} hoor je ${v.l}, niet ${x}.`,'klank'])),
-    koppel:v=>({vraag:'Zeg elk woord langzaam. Koppel het plaatje aan de klank waarmee het begint.',paren:v.paren.map(x=>[`<span style="font-size:1.8em;line-height:1">${SLEUTEL[x][1]}</span>`,HOKJES([x])])}),
+    koppel:v=>({vraag:'Zeg elk woord langzaam. Koppel het plaatje aan de klank waarmee het begint.',paren:v.paren.map(x=>[`<span style="font-size:1.8em;line-height:1">${SLEUTEL[x][1]}</span>${ZEG(SLEUTEL[x][0]+'.')}`,HOKJES([x])])}),
     goedUitleg:v=>`Goed: in ${v.w} ${v.e} hoor je ${PLEK[v.plek]} de ${v.l}.`
   });
 });
 LDS.slice(NIEUW_LETTER_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,20) });
 
-// ---------- Letterkaart en letterfeest ----------
-// "Deze letters heb ik geleerd": een blok telt als geleerd zodra de letteroefening van dat blok beheerst is.
-const letterBlokAf=b=>ldS('L0.letters'+b.nr).b>=DREMPEL;
-function letterKaartHtml(){
-  if(!(S&&(S.niv<=1||LETTERBLOKKEN.some(b=>ldS('L0.letters'+b.nr).n>0)))) return '';
-  const feest=LETTERBLOKKEN.every(letterBlokAf);
-  return `<div class="kaart lettercert"><h3 class="kaartkop">${feest?'🎉 Lettercertificaat':'Mijn letters'}</h3><p class="klein" style="margin:0 0 8px">${feest?'Je kent alle letters. Feest!':'Deze letters heb ik geleerd:'}</p>${LETTERBLOKKEN.map(b=>`<div class="letterrij">${b.nieuw.map(l=>`<span class="${letterBlokAf(b)?'af':''}">${l}</span>`).join('')}</div>`).join('')}</div>`;
-}
-BADGES.push({id:'letterfeest',e:'🎉',naam:'Letterfeest',uit:'Alle letters van groep 3 geleerd',test:()=>LETTERBLOKKEN.every(letterBlokAf)});
+// ---------- Per letter bijhouden ----------
+// S.lt[letter] = {g: aantal goed, f: aantal fout, r: laatste keer goed (1) of fout (0)}. Alleen op het apparaat, geen naam.
+// Een letter is geleerd na 3 keer goed, als de laatste keer ook goed was.
+const letterGeleerd=l=>{ const x=S&&S.lt&&S.lt[l]; return !!(x&&x.g>=3&&x.r===1) };
+function letterBij(l,goed){ if(!S||!SLEUTEL[l]) return; const x=Object.assign({g:0,f:0,r:0},(S.lt||{})[l]); if(goed){ x.g++; x.r=1 } else { x.f++; x.r=0 } S.lt=Object.assign({},S.lt,{[l]:x}) }
+const _verwerkLt=verwerk;
+verwerk=function(it,res){ const r=_verwerkLt(it,res); try{ const ld=LD[it.ld]; if(ld&&ld.letters&&it.v){ if(it.vorm==='koppel') it.v.paren.forEach(l=>letterBij(l,!!res.goed)); else letterBij(it.v.l,!!res.goed) } }catch(e){} return r };
 
+// ---------- Letterkaart, letterfeest en certificaat ----------
+const letterFeest=()=>FEESTBLOKKEN.every(b=>b.nieuw.every(letterGeleerd));
+function letterKaartHtml(){
+  if(!(S&&(S.niv<=1||(S.lt&&Object.keys(S.lt).length)))) return '';
+  const feest=letterFeest(), aantal=FEESTBLOKKEN.flatMap(b=>b.nieuw).filter(letterGeleerd).length, totaal=FEESTBLOKKEN.flatMap(b=>b.nieuw).length;
+  const rij=b=>`<div class="letterrij">${b.nieuw.map(l=>`<span class="${letterGeleerd(l)?'af':''}">${l}</span>`).join('')}</div>`;
+  return `<div class="kaart lettercert"><h3 class="kaartkop">${feest?'🎉 Lettercertificaat':'Mijn letters'}</h3><p class="klein" style="margin:0 0 8px">${feest?'Je kent alle letters. Feest!':`Deze letters heb ik geleerd: ${aantal} van de ${totaal}.`}</p>${FEESTBLOKKEN.map(rij).join('')}
+    ${feest?`<p class="klein" style="margin:10px 0 4px">Na het letterfeest:</p>${rij(LETTERBLOKKEN[7])}<button class="knop vol" style="margin-top:12px" onclick="printCertificaat()">🖨️ Print je lettercertificaat</button>`:''}</div>`;
+}
+// Printbaar certificaat zonder naam: het kind schrijft de eigen naam er zelf op. Er wordt niets bewaard of verstuurd.
+function printCertificaat(){
+  let el=document.getElementById('printcert'); if(el) el.remove();
+  el=document.createElement('div'); el.id='printcert';
+  el.innerHTML=`<div class="pc-rand"><h1>Lettercertificaat</h1><p class="pc-kop">Deze letters heb ik geleerd:</p>${FEESTBLOKKEN.map(b=>`<p class="pc-rij">${b.nieuw.join('&nbsp;&nbsp;&nbsp;')}</p>`).join('')}
+    <p class="pc-feest">🎉</p><p class="pc-lijn">Naam: ..............................................</p><p class="pc-lijn">Datum: ............................................</p><p class="pc-voet">Taal op Niveau</p></div>
+    <div class="pc-knoppen"><button class="knop" onclick="window.print()">Printen</button> <button class="knop zacht" onclick="document.getElementById('printcert').remove()">Sluiten</button></div>`;
+  document.body.appendChild(el);
+}
+BADGES.push({id:'letterfeest',e:'🎉',naam:'Letterfeest',uit:'Alle letters van groep 3 geleerd',test:letterFeest});
 
 // ===== Lezen: teksten met vragen per niveau (Niveau 1 t/m 12) =====
 // Didactiek: begrijpend lezen wordt geoefend met echte, samenhangende teksten (verhalend, informatief, betogend) en vragen
@@ -2282,12 +2306,26 @@ function opdrachtStap(){
     $('#eigen').disabled=true; $('#opdrCheck').hidden=false; $('#kCheck').textContent='Klaar met nakijken'; return;
   }
   const vink=$$('#opdrCheck input'); const aantal=vink.filter(x=>x.checked).length, alles=aantal===vink.length;
-  Q.klaar=true; vink.forEach(x=>x.disabled=true);
-  const res={goed:alles,zeker:null,gegeven:`checklist ${aantal}/${vink.length}`,juist:'',mis:''};
+  // tweede ronde: wie nog niet alles heeft, verbetert eerst één punt en kijkt dan opnieuw na
+  if(Q.ofase===2&&!alles){
+    Q.eerste=aantal; vink.forEach(x=>{ x.disabled=x.checked });
+    const mist=o.check.filter((c,i)=>!vink[i].checked);
+    $('#eigen').disabled=false; $('#eigen').focus();
+    $('#qfb').innerHTML=`<div class="fb hint"><b>Verbeter nu één punt.</b> Kies één van deze punten en pas je ${o.soort==='spreek'?'steekwoorden':'tekst'} aan. Vink het daarna aan.<ul>${mist.map(c=>`<li>${c}</li>`).join('')}</ul><button type="button" class="knop zacht klein" onclick="opdrachtAf()">Ik wil niets verbeteren</button></div>`;
+    $('#kCheck').textContent='Klaar met verbeteren'; return;
+  }
+  opdrachtAf();
+}
+function opdrachtAf(){
+  const it=Q.it, o=it.opdr; if(Q.klaar) return;
+  const vink=$$('#opdrCheck input'); const aantal=vink.filter(x=>x.checked).length, alles=aantal===vink.length;
+  const beter=Q.eerste!=null&&aantal>Q.eerste;
+  Q.klaar=true; vink.forEach(x=>x.disabled=true); if($('#eigen')) $('#eigen').disabled=true;
+  const res={goed:alles,zeker:null,gegeven:`checklist ${Q.eerste!=null?Q.eerste+'/'+vink.length+' → ':''}${aantal}/${vink.length}`,juist:'',mis:''};
   try{ itemEvent(it,res) }catch(e){}
   onthoudBegin(it); verwerk(it,res); SES.res.push(res.goed); SES.recent.push(it.ld);
   const mist=o.check.filter((c,i)=>!vink[i].checked);
-  $('#qfb').innerHTML=`<div class="fb ${alles?'goed':'hint'}"><b>${alles?'Goed gedaan! Je tekst voldoet aan de hele checklist.':'Bijna. Verbeter dit nog in je hoofd of op papier:'}</b>${mist.length?`<ul>${mist.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="klein">Tip: lees het voorbeeld nog een keer en vergelijk het met jouw ${o.soort==='spreek'?'verhaal':'tekst'}.</p></div>`;
+  $('#qfb').innerHTML=`<div class="fb ${alles?'goed':'hint'}"><b>${alles?(beter?'Goed verbeterd! Je tekst voldoet nu aan de hele checklist.':'Goed gedaan! Je tekst voldoet aan de hele checklist.'):(beter?'Goed dat je een punt hebt verbeterd. Dit kun je de volgende keer nog oefenen:':'Dit kun je de volgende keer nog oefenen:')}</b>${mist.length?`<ul>${mist.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="klein">Tip: lees het voorbeeld nog een keer en vergelijk het met jouw ${o.soort==='spreek'?'verhaal':'tekst'}.</p></div>`;
   $('#qknoppen').innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
 }
 

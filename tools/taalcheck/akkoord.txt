@@ -52,6 +52,7 @@ EE | ee | Na ee: -ën met trema.
 EE | ee | Nieuwe letters: t, ee, b, oo en d. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank ho
 EE | ee | Zeg het woord heel langzaam en hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe, ie, ui en ei zijn één klank.
 EE | ee | Zeg het woord langzaam: b - ee - n. In het midden hoor je ee, niet e.
+EE | ee | Zeg het woord langzaam: b - ee - n. In het midden hoor je ee, niet i.
 EE | ee | Zeg het woord langzaam: b - ee - n. In het midden hoor je ee, niet oo.
 EE | ee | Zeg het woord langzaam: b - ij. Aan het eind hoor je ij, niet ee.
 EE | ee | Zeg het woord langzaam: b - oo - m. In het midden hoor je oo, niet ee.
@@ -75,8 +76,11 @@ IE | ie | Sommige klanken schrijf je met twee letters samen: oe, ie, ui, eu, ei,
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 IE | ie | Zeg het woord heel langzaam en hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe, ie, ui en ei zijn één klank.
 IE | ie | Zeg het woord langzaam: f - ie - t - s. Aan het begin hoor je f, niet b.
+IE | ie | Zeg het woord langzaam: f - ie - t - s. Aan het begin hoor je f, niet p.
 IE | ie | Zeg het woord langzaam: f - ie - t - s. Aan het begin hoor je f, niet v.
 IE | ie | Zeg het woord langzaam: f - ie - t - s. Aan het begin hoor je f, niet w.
+IE | ie | Zeg het woord langzaam: m - ie - r. In het midden hoor je ie, niet eu.
+IE | ie | Zeg het woord langzaam: m - ie - r. In het midden hoor je ie, niet i.
 IE | ie | hobby is een leenwoord. y klinkt als ie. Onthoud het woordbeeld.
 IE | ie | oe, ie, ui, eu, ei en ou
 IRRITEERT_ZICH | irriteer me aan | Let op woorden die vaak verkeerd gebruikt worden. Irriteren = ergeren: dat geluid irriteert me, ik irriteer me aan dat geluid, ik erger me aan dat geluid. Het v
@@ -341,14 +345,19 @@ MORFOLOGIK_RULE_NL_NL | ch | Eindigt de stam op een letter uit 't kofschip (t, k
 MORFOLOGIK_RULE_NL_NL | ch | In blok 8 lees je woorden met de letters ch, sch, ng, nk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | ch | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ch | Leenwoorden komen uit een andere taal en houden vaak hun eigen spelling: cadeau (Frans), computer (Engels), taxi. Leer het woordbeeld en let op de letters die j
+MORFOLOGIK_RULE_NL_NL | ch | Letters 8: ch sch ng nk
 MORFOLOGIK_RULE_NL_NL | ch | Maak het woord langer: lichten. Daarin hoor je ch. Dus schrijf je licht.
 MORFOLOGIK_RULE_NL_NL | ch | Maak het woord langer: nachten. Daarin hoor je ch. Dus schrijf je nacht.
+MORFOLOGIK_RULE_NL_NL | ch | Nieuwe letters: ch, sch, ng en nk. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank ho
 MORFOLOGIK_RULE_NL_NL | ch | Veel leenwoorden behouden hun oorspronkelijke spelling: centrum, cadeau (c), chauffeur, chef (ch als sj), extra (x), quiz (qu). Twijfel je, denk dan aan verwant
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van een zwak werkwoord: neem de stam. Zit de laatste letter van de stam in 't kofschip (t, k, f, s, ch, p)? Dan stam + te. Anders stam + de. Meerv
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
 MORFOLOGIK_RULE_NL_NL | ch | Voltooid deelwoord: meestal ge + stam + t of d. Gebruik 't kofschip (t, k, f, s, ch, p → t, anders d) of verleng het woord: gefietst → de gefietste route (t), v
 MORFOLOGIK_RULE_NL_NL | ch | Wat is 't kofschip? Een ezelsbruggetje voor de verleden tijd. Eindigt de stam van een werkwoord op een t, k, f, s, ch of p, dan krijgt de verleden tijd -te of -
 MORFOLOGIK_RULE_NL_NL | ch | Woorden met c, k, s, ch, sj en x
+MORFOLOGIK_RULE_NL_NL | ch | Zeg het woord langzaam: a - ch - t. In het midden hoor je ch, niet k.
+MORFOLOGIK_RULE_NL_NL | ch | Zeg het woord langzaam: a - ch - t. In het midden hoor je ch, niet m.
+MORFOLOGIK_RULE_NL_NL | ch | Zeg het woord langzaam: a - ch - t. In het midden hoor je ch, niet sch.
 MORFOLOGIK_RULE_NL_NL | ch | chauffeur is een leenwoord. ch klinkt als sj, au als oo. Onthoud het woordbeeld.
 MORFOLOGIK_RULE_NL_NL | ch | g of ch aan het eind? Maak het woord langer
 MORFOLOGIK_RULE_NL_NL | ch | g of ch, en woorden met -cht
@@ -384,6 +393,7 @@ MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: b - u - s. In het midden ho
 MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: d - eu - r. Aan het begin hoor je d, niet b.
 MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: d - eu - r. Aan het begin hoor je d, niet m.
 MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: h - ui - s. In het midden hoor je ui, niet eu.
+MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: m - ie - r. In het midden hoor je ie, niet eu.
 MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: n - eu - s. Aan het begin hoor je n, niet m.
 MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: n - eu - s. Aan het begin hoor je n, niet r.
 MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: n - eu - s. In het midden hoor je eu, niet a.
@@ -443,8 +453,13 @@ MORFOLOGIK_RULE_NL_NL | ng | Eén hokje klopt niet. Zeg het woord langzaam: r - 
 MORFOLOGIK_RULE_NL_NL | ng | Eén hokje klopt niet. Zeg het woord langzaam: s - l - a - ng. Kijk dan naar elk hokje.
 MORFOLOGIK_RULE_NL_NL | ng | In blok 8 lees je woorden met de letters ch, sch, ng, nk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | ng | Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.
+MORFOLOGIK_RULE_NL_NL | ng | Letters 8: ch sch ng nk
 MORFOLOGIK_RULE_NL_NL | ng | Luister goed naar het eind van het woord. Bij ng hoor je geen k: ring. Bij nk hoor je aan het eind een k: bank.
 MORFOLOGIK_RULE_NL_NL | ng | Luister naar de klank: in ring schrijf je ng.
+MORFOLOGIK_RULE_NL_NL | ng | Nieuwe letters: ch, sch, ng en nk. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank ho
+MORFOLOGIK_RULE_NL_NL | ng | Zeg het woord langzaam: b - a - nk. Aan het eind hoor je nk, niet ng.
+MORFOLOGIK_RULE_NL_NL | ng | Zeg het woord langzaam: r - i - ng. Aan het eind hoor je ng, niet nk.
+MORFOLOGIK_RULE_NL_NL | ng | Zeg het woord langzaam: r - i - ng. Aan het eind hoor je ng, niet v.
 MORFOLOGIK_RULE_NL_NL | ng | Zeg ring langzaam. Aan het eind hoor je geen k. Dan schrijf je ng.
 MORFOLOGIK_RULE_NL_NL | ng | Zeg tang langzaam. Aan het eind hoor je geen k. Dan schrijf je ng.
 MORFOLOGIK_RULE_NL_NL | ng | Zeg tong langzaam. Aan het eind hoor je geen k. Dan schrijf je ng.
@@ -453,9 +468,14 @@ MORFOLOGIK_RULE_NL_NL | ng | sch, ng, nk en cht
 MORFOLOGIK_RULE_NL_NL | nk | Eén hokje klopt niet. Zeg het woord langzaam: b - a - nk. Kijk dan naar elk hokje.
 MORFOLOGIK_RULE_NL_NL | nk | In blok 8 lees je woorden met de letters ch, sch, ng, nk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | nk | Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.
+MORFOLOGIK_RULE_NL_NL | nk | Letters 8: ch sch ng nk
 MORFOLOGIK_RULE_NL_NL | nk | Luister goed naar het eind van het woord. Bij ng hoor je geen k: ring. Bij nk hoor je aan het eind een k: bank.
 MORFOLOGIK_RULE_NL_NL | nk | Luister naar de klank: in denken schrijf je nk.
+MORFOLOGIK_RULE_NL_NL | nk | Nieuwe letters: ch, sch, ng en nk. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank ho
 MORFOLOGIK_RULE_NL_NL | nk | Zeg bank langzaam. Aan het eind hoor je een k. Dan schrijf je nk.
+MORFOLOGIK_RULE_NL_NL | nk | Zeg het woord langzaam: b - a - nk. Aan het eind hoor je nk, niet ng.
+MORFOLOGIK_RULE_NL_NL | nk | Zeg het woord langzaam: b - a - nk. Aan het eind hoor je nk, niet z.
+MORFOLOGIK_RULE_NL_NL | nk | Zeg het woord langzaam: r - i - ng. Aan het eind hoor je ng, niet nk.
 MORFOLOGIK_RULE_NL_NL | nk | Zeg vink langzaam. Aan het eind hoor je een k. Dan schrijf je nk.
 MORFOLOGIK_RULE_NL_NL | nk | ng of nk? Luister naar het eind
 MORFOLOGIK_RULE_NL_NL | nk | sch, ng, nk en cht
@@ -491,13 +511,20 @@ MORFOLOGIK_RULE_NL_NL | oo | Plak de klanken aan elkaar: r - oo - s. Welk woord 
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord heel langzaam en hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe, ie, ui en ei zijn één klank.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: au - t - o. Aan het begin hoor je au, niet oo.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - ee - n. In het midden hoor je ee, niet oo.
+MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - oo - m. In het midden hoor je oo, niet aa.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - oo - m. In het midden hoor je oo, niet e.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - oo - m. In het midden hoor je oo, niet ee.
+MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - oo - m. In het midden hoor je oo, niet i.
+MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - oo - m. In het midden hoor je oo, niet ij.
+MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - oo - m. In het midden hoor je oo, niet oe.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - u - s. In het midden hoor je u, niet oo.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: k - a - t. In het midden hoor je a, niet oo.
+MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: k - oe. Aan het eind hoor je oe, niet oo.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: r - oo - s. Aan het begin hoor je r, niet d.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: r - oo - s. Aan het begin hoor je r, niet m.
+MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: r - oo - s. Aan het begin hoor je r, niet n.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: r - oo - s. Aan het begin hoor je r, niet v.
+MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: s - o - k. In het midden hoor je o, niet oo.
 MORFOLOGIK_RULE_NL_NL | oo | bureau is een leenwoord. eau klinkt als oo. Onthoud het woordbeeld.
 MORFOLOGIK_RULE_NL_NL | oo | cadeau is een leenwoord. Uit het Frans: eau klinkt als oo. Onthoud het woordbeeld.
 MORFOLOGIK_RULE_NL_NL | oo | chauffeur is een leenwoord. ch klinkt als sj, au als oo. Onthoud het woordbeeld.
@@ -523,6 +550,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eé
 MORFOLOGIK_RULE_NL_NL | ou | Zeg het woord langzaam: h - ou - t. In het midden hoor je ou, niet a.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg het woord langzaam: h - ou - t. In het midden hoor je ou, niet e.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg het woord langzaam: h - ou - t. In het midden hoor je ou, niet oe.
+MORFOLOGIK_RULE_NL_NL | ou | Zeg het woord langzaam: v - uu - r. In het midden hoor je uu, niet ou.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | au of ou? Dat moet je onthouden
 MORFOLOGIK_RULE_NL_NL | ou | ei en ij, au en ou, lange en korte klanken, vragen bij een tekst
@@ -551,7 +579,12 @@ MORFOLOGIK_RULE_NL_NL | sch | Eén hokje klopt niet. Zeg het woord langzaam: sch
 MORFOLOGIK_RULE_NL_NL | sch | Eén hokje klopt niet. Zeg het woord langzaam: sch - oe - n. Kijk dan naar elk hokje.
 MORFOLOGIK_RULE_NL_NL | sch | In blok 8 lees je woorden met de letters ch, sch, ng, nk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | sch | Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.
+MORFOLOGIK_RULE_NL_NL | sch | Letters 8: ch sch ng nk
 MORFOLOGIK_RULE_NL_NL | sch | Luister naar de klank: in schoen schrijf je sch.
+MORFOLOGIK_RULE_NL_NL | sch | Nieuwe letters: ch, sch, ng en nk. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank ho
+MORFOLOGIK_RULE_NL_NL | sch | Zeg het woord langzaam: a - ch - t. In het midden hoor je ch, niet sch.
+MORFOLOGIK_RULE_NL_NL | sch | Zeg het woord langzaam: sch - aa - p. Aan het begin hoor je sch, niet n.
+MORFOLOGIK_RULE_NL_NL | sch | Zeg het woord langzaam: sch - aa - p. Aan het begin hoor je sch, niet s.
 MORFOLOGIK_RULE_NL_NL | sch | sch, ng, nk en cht
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | sleutul | Hoe schrijf je het? "De ___ (sleutul) ligt op tafel."
@@ -585,6 +618,8 @@ MORFOLOGIK_RULE_NL_NL | uu | Korte klank: a e i o u (kat, pen, vis, bos, bus). L
 MORFOLOGIK_RULE_NL_NL | uu | Letters 6: ie l ou uu g
 MORFOLOGIK_RULE_NL_NL | uu | Nieuwe letters: ie, l, ou, uu en g. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank h
 MORFOLOGIK_RULE_NL_NL | uu | Zeg het woord langzaam: v - uu - r. In het midden hoor je uu, niet eu.
+MORFOLOGIK_RULE_NL_NL | uu | Zeg het woord langzaam: v - uu - r. In het midden hoor je uu, niet o.
+MORFOLOGIK_RULE_NL_NL | uu | Zeg het woord langzaam: v - uu - r. In het midden hoor je uu, niet ou.
 MORFOLOGIK_RULE_NL_NL | uu | Zeg het woord langzaam: v - uu - r. In het midden hoor je uu, niet u.
 MORFOLOGIK_RULE_NL_NL | v-i-s | Hak het woord: v-i-s. Tel elke klank één keer.
 MORFOLOGIK_RULE_NL_NL | v-i-s | Zeg de klanken snel achter elkaar: v-i-s. Dan hoor je vis.
@@ -608,6 +643,9 @@ MORFOLOGIK_RULE_NL_NL | zij-vertelling | Chronologisch vertellen: in de volgorde
 MORFOLOGIK_RULE_NL_NL | zij-vorm | personaal: zij-vorm, maar je kijkt mee met Emma
 MORFOLOGIK_RULE_NL_NL | zuid-Afrikaanse | een zuid-Afrikaanse schrijver
 MORFOLOGIK_RULE_NL_NL | zw | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
+MORFOLOGIK_RULE_NL_NL | ☀️zon | Kijk naar het plaatje: ☀️zon. 🔊 Luister
+MORFOLOGIK_RULE_NL_NL | ⚽bal | Kijk naar het plaatje: ⚽bal. 🔊 Luister
+MORFOLOGIK_RULE_NL_NL | ⛺tent | Kijk naar het plaatje: ⛺tent. 🔊 Luister
 NL_AFGEBROKEN_WOORD | Be- schrijf | Be- schrijf je met een e.
 NL_CHECKCASE_CHRISTENDOM | Christendom | De islam en het Christendom zijn wereldgodsdiensten.
 NL_CHECKCASE_KERSTMIS | kerstmis | Met kerstmis eten we bij oma.
@@ -636,8 +674,10 @@ NL_SIMPLE_REPLACE_IS_T | is t | De weg is t… afgesloten.
 NL_SIMPLE_REPLACE_JE_BETAALD_EEN | Je betaald een | 2 Je betaald een klein bedrag per jaar.
 NL_SIMPLE_REPLACE_JE_M | je m | Zeg het woord langzaam: m - aa - n. Aan het begin hoor je m, niet k.
 NL_SIMPLE_REPLACE_JE_M | je m | Zeg het woord langzaam: m - aa - n. Aan het begin hoor je m, niet p.
+NL_SIMPLE_REPLACE_JE_M | je m | Zeg het woord langzaam: m - aa - n. Aan het begin hoor je m, niet s.
 NL_SIMPLE_REPLACE_JE_T | je t | Aan het eind hoor je altijd een t. Maak het woord langer: hond wordt honden. Hoor je dan een d? Dan schrijf je d. Hoor je een t, zoals in voeten? Dan schrijf je
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet p.
+NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet s.
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet z.
 NL_SIMPLE_REPLACE_MIJNE | mijne | Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."
 NL_SIMPLE_REPLACE_MIJNE | mijne | Typ het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."
@@ -807,12 +847,15 @@ T | t | Werkwoordspelling oefenen: d, t of dt · Taal op Niveau
 T | t | Werkwoordspelling oefenend, t of dt: van groep 5 tot het eindexamen
 T | t | Werkwoordspelling: d, t of dt, 't kofschip en het voltooid deelwoord.
 T | t | Werkwoordspelling: nooit meer twijfelen over d, t of dt
+T | t | Zeg het woord langzaam: au - t - o. Aan het begin hoor je au, niet ei.
 T | t | Zeg het woord langzaam: au - t - o. Aan het begin hoor je au, niet oe.
 T | t | Zeg het woord langzaam: au - t - o. Aan het begin hoor je au, niet oo.
 T | t | Zeg het woord langzaam: f - ie - t - s. Aan het begin hoor je f, niet b.
+T | t | Zeg het woord langzaam: f - ie - t - s. Aan het begin hoor je f, niet p.
 T | t | Zeg het woord langzaam: f - ie - t - s. Aan het begin hoor je f, niet v.
 T | t | Zeg het woord langzaam: f - ie - t - s. Aan het begin hoor je f, niet w.
 T | t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet p.
+T | t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet s.
 T | t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet z.
 T | t | Zoek de stam: het werkwoord zonder -en (word). Bij hij, zij en het komt er een t bij: hij wordt. Bij ik niet: ik word.
 T | t | d of t aan het eind: verlengen
