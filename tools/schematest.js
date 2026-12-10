@@ -1,0 +1,41 @@
+// Taal op Niveau © 2026 Op Niveau. Browsertest: korte leeropdracht bij een nieuw leerdoel (alle niveaus) en het
+// beslisschema bij werkwoordspelling (eerst de stappen aantikken, dan zelf het woord schrijven).
+// Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/schematest.js
+const {chromium}=require('playwright');
+const URL='http://127.0.0.1:8765/index.html';
+let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
+(async()=>{
+  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1000,height:900}}); await c.addInitScript(()=>{ window.TON_ENDPOINT='' });
+  const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await c.route(/unsplash|script\.google\.com/,r=>r.abort());
+  await p.addInitScript(()=>{ if(!localStorage.getItem('taalniveau-v1')) localStorage.setItem('taalniveau-v1',JSON.stringify({id:'T-1',code:'123456',naam:'Test',klas:'groep 7',niv:5,max:5,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()})) });
+  await p.goto(URL); await p.waitForTimeout(800);
+  // nieuw leerdoel: leeropdracht + beslisschema
+  await p.evaluate(()=>{ startOefen({modus:'ld',niv:5,ld:'S5.ww-vt'}) }); await p.waitForTimeout(400);
+  const it=await p.evaluate(()=>({vorm:Q.it.vorm,lo:!!Q.it.leeropdracht,antw:Q.it.antw,n:Q.it.schema&&Q.it.schema.length}));
+  ok(it.lo&&await p.locator('.leeropdracht').count()===1,'nieuw leerdoel op niveau 5: eerst een korte leeropdracht');
+  ok(/Het antwoord is/.test(await p.locator('.leeropdracht').innerText()),'leeropdracht heeft een uitgewerkt voorbeeld');
+  ok(it.vorm==='schema','eerste opgave van een nieuw werkwoordleerdoel gaat met het beslisschema ('+it.vorm+')');
+  ok(await p.locator('.wwstap[data-s="1"]').isHidden(),'stap 2 is nog verborgen');
+  if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/leeropdracht-schema.png',fullPage:true});
+  // stap 1 fout tikken: rood, groen en uitleg, daarna gaat stap 2 open
+  const fout1=await p.evaluate(()=>Q.it.schema[0].opties.findIndex(o=>!o.goed));
+  await p.locator(`.wwstap[data-s="0"] .sopt[data-i="${fout1}"]`).click();
+  ok(await p.locator('.wwstap[data-s="0"] .sopt.fout').count()===1&&await p.locator('.wwstap[data-s="0"] .sopt.goed').count()===1,'fout getikt: fout rood, goed groen');
+  ok(await p.locator('.wwstap[data-s="0"] .wwfb').isVisible(),'uitleg bij de foute stap');
+  for(let s=1;s<it.n;s++){ const g=await p.evaluate(s=>Q.it.schema[s].opties.findIndex(o=>o.goed),s); await p.locator(`.wwstap[data-s="${s}"] .sopt[data-i="${g}"]`).click() }
+  ok(await p.locator('#wwslot').isVisible(),'na alle stappen: zelf het woord schrijven');
+  await p.fill('#antw',it.antw);
+  if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/schema-ingevuld.png',fullPage:true});
+  await p.locator('.zekerknop').click(); await p.waitForTimeout(300);
+  ok(await p.locator('.fb.goed').count()===1,'goed geschreven woord telt als goed');
+  // tweede keer hetzelfde leerdoel: geen leeropdracht meer
+  await p.evaluate(()=>{ volgendeItem() }); await p.waitForTimeout(300);
+  ok(await p.evaluate(()=>!Q.it.leeropdracht),'leeropdracht komt één keer per leerdoel');
+  // in een toets geen schema
+  ok(await p.evaluate(()=>maakItem('S5.ww-vt',{trede:3,vorm:'schema',bron:'toets'}).vorm)==='open','in een toets wordt het schema een open vraag');
+  // alle niveaus: ook op niveau 1 en 10 een leeropdracht, en die toont zonder fouten
+  for(const n of [1,10]) ok(await p.evaluate(n=>{ S.ld={}; S.lo={}; const a=itemVoor(LDS.find(l=>l.niv===n&&l.dom==='S').id); return a.leeropdracht&&!/undefined|NaN/.test(leeropdrachtHtml(a)) },n),'leeropdracht ook op niveau '+n);
+  ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' | '):''));
+  await b.close(); console.log(fouten?`${fouten} fout(en)`:'Alles goed'); process.exit(fouten?1:0);
+})();

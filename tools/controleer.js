@@ -11,6 +11,7 @@ vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThi
 const {LDS,maakItem,vormen,SUBDOMEINEN,LD,NIVEAUS,DOMEINEN,normTekst,TEKSTEN}=ctx; let fouten=0, waarsch=0; const meld=(ld,m)=>{ if(fouten<80) console.log('✗',ld.id,m); fouten++ };
 const tekst=s=>String(s).replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/g,'x');
 const N=+process.env.N||300;
+const metTc=x=>/t$/.test(x)?x:x+'t';
 for(const ld of LDS){
   // zoek-de-fout bij werkwoordspelling: de fout moet ook echt een werkwoordfout zijn
   if(ld.sub==='werkwoorden'&&ld.pool) ld.pool.forEach(v=>{ if(v.fw!==undefined&&!['dt','kofschip','stijl'].includes(v.tag)) meld(ld,'zoek-de-fout zonder werkwoordfout: '+v.fw+' → '+v.juist) });
@@ -36,6 +37,16 @@ for(const ld of LDS){
         if(t.some(x=>x.includes('§'))){ meld(ld,'§ in een optie (feedback op de verkeerde plek): '+t.join(' | ')); break }
         if(it.opties.filter(o=>o.goed).length!==1){ meld(ld,'mc niet precies 1 goed'); break }
         gezien.add(tekst(it.vraag)+'|'+t.sort().join('|')) }
+      if(vorm==='schema'&&it.vorm==='schema'){ let m='';
+        it.schema.forEach((x,i)=>{ const t=x.opties.map(o=>tekst(o.t).trim()); if(t.length<2) m=m||`stap ${i+1} heeft maar ${t.length} keuze`; if(new Set(t).size!==t.length) m=m||`stap ${i+1} dubbele keuzes: ${t.join(' | ')}`; if(x.opties.filter(o=>o.goed).length!==1) m=m||`stap ${i+1} niet precies 1 goed`;
+          const g=tekst(x.opties.find(o=>o.goed)?.t||''), a=String(it.antw);
+          const kof=g.match(/stam \+ (te|de)(n?)$/); if(kof&&a!==it.v.w.stam+kof[1]+kof[2]) m=m||`schema zegt stam + ${kof[1]+kof[2]}, maar het antwoord is ${a}`;
+          if(/^t: /.test(g)&&!/t$/.test(a)) m=m||`schema zegt t, antwoord ${a}`; if(/^d: /.test(g)&&!/d$/.test(a)) m=m||`schema zegt d, antwoord ${a}`;
+          if(/^Ja: er komt ge-/.test(g)&&!/^ge/.test(a)) m=m||`schema zegt ge-, antwoord ${a}`;
+          if(/alleen de stam$/.test(g)&&a!==it.v.w.stam) m=m||`schema zegt alleen de stam, antwoord ${a}`;
+          if(/stam \+ t$/.test(g)&&a!==metTc(it.v.w.stam)) m=m||`schema zegt stam + t, antwoord ${a}`;
+          if(/het hele werkwoord$/.test(g)&&a!==it.v.w.inf) m=m||`schema zegt hele werkwoord, antwoord ${a}`; });
+        if(m){ meld(ld,'schema: '+m+' ('+tekst(it.vraag).slice(0,80)+')'); break } }
       if(vorm==='faded1'||vorm==='faded2'){ if(it.stappen.some(x=>/undefined|NaN/.test(tekst(x[0])))){ meld(ld,'staptekst'); break }
         if(vorm==='faded2'&&it.leeg==null){ meld(ld,'geen lege stap'); break }
         if(vorm==='faded1'&&(!it.check||it.check.opties.length<2)){ meld(ld,'geen checkvraag'); break } }
