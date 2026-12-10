@@ -1,0 +1,1998 @@
+{
+ "versie": "2026",
+ "vak": "nederlands",
+ "bron": "https://slo.nl/publish/pages/22236/definitieve-conceptkerndoelen-nederlands-toelichtingsdocument.pdf",
+ "toelichting": "Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen.",
+ "leerdoelen": {
+  "L0.woordplaatje": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.letter": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S0.plakken": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S0.hakken": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S0.rijm": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z0.woorden": {
+   "kd": [
+    "PO-12",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W0.groep": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.blok1": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.blok2": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.blok3": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.blok4": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.blok5": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.blok6": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.blok7": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.blok8": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.blok9": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L0.blok10": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W1.betekenis": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W1.context": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W1.relaties": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W2.betekenis": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W2.context": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W2.relaties": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W3.betekenis": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W3.context": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W3.relaties": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W4.betekenis": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W4.context": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W4.relaties": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W5.betekenis": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "1F"
+  },
+  "W5.context": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "1F"
+  },
+  "W5.relaties": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "1F"
+  },
+  "W6.betekenis": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "2F"
+  },
+  "W6.context": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "2F"
+  },
+  "W6.relaties": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "2F"
+  },
+  "W7.betekenis": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W7.context": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W7.relaties": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W8.betekenis": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W8.context": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W8.relaties": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W9.betekenis": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "W9.context": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "W9.relaties": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "W10.betekenis": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W10.context": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W10.relaties": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W11.betekenis": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W11.context": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W11.relaties": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W12.betekenis": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "W12.context": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "W12.relaties": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "W1.vorming": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W2.vorming": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W3.vorming": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W4.vorming": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W5.vorming": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "1F"
+  },
+  "W6.vorming": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "2F"
+  },
+  "W7.vorming": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W8.vorming": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W9.vorming": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "W10.vorming": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W11.vorming": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W12.vorming": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "W3.figuurlijk": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W4.figuurlijk": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W5.figuurlijk": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "1F"
+  },
+  "W6.figuurlijk": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "2F"
+  },
+  "W7.figuurlijk": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W8.figuurlijk": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W9.figuurlijk": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "W10.figuurlijk": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W11.figuurlijk": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W12.figuurlijk": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "W4.schooltaal": {
+   "kd": [
+    "PO-12",
+    "PO-2"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W5.schooltaal": {
+   "kd": [
+    "PO-12",
+    "PO-2"
+   ],
+   "ref": "1F"
+  },
+  "W6.schooltaal": {
+   "kd": [
+    "PO-12",
+    "PO-2"
+   ],
+   "ref": "2F"
+  },
+  "W7.schooltaal": {
+   "kd": [
+    "VO-12",
+    "VO-2"
+   ],
+   "ref": "2F"
+  },
+  "W8.schooltaal": {
+   "kd": [
+    "VO-12",
+    "VO-2"
+   ],
+   "ref": "2F"
+  },
+  "W9.schooltaal": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "W10.schooltaal": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W11.schooltaal": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W12.schooltaal": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "S1.klanken": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S1.klankgroepen": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S1.leestekens": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S2.clusters": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S2.klankgroepen": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S2.hoofdletters": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S2.woordbeeld": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S3.verdubbelen": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S3.verlengen": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S3.ei-ij": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S3.ww-tt": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S3.leestekens": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S4.ig-lijk": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S4.g-ch": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S4.ww-tt": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S4.ww-d": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S4.leestekens": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S5.ww-vt": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "1F"
+  },
+  "S5.ww-vd": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "1F"
+  },
+  "S5.ww-jij": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "1F"
+  },
+  "S5.leenwoorden": {
+   "kd": [
+    "PO-13",
+    "PO-15"
+   ],
+   "ref": "1F"
+  },
+  "S5.leestekens": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "1F"
+  },
+  "S5.saboteur": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "1F"
+  },
+  "S6.ww-bn": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "S6.ww-mix": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "S6.tussen-n": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "S6.leenwoorden": {
+   "kd": [
+    "PO-13",
+    "PO-15"
+   ],
+   "ref": "2F"
+  },
+  "S6.apostrof": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "S6.saboteur": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "S7.engels": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S7.homofonen": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S7.trema": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S7.hoofdletters": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S7.saboteur": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S8.ww-bn": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S8.ww-zin": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S8.komma": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S8.tussen-n": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S8.saboteur": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S9.lastig": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "S9.aaneen": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "S9.ww-lastig": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "S9.saboteur": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "S10.lastig": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S10.ww-lastig": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S10.leestekens": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S10.saboteur": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S11.lastig": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S11.ww": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S11.hoofdletters": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S11.saboteur": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S12.lastig": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "S12.ww": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "S12.leestekens": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "S12.saboteur": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "S2.ngnk": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S2.eiij": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S2.auou": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S2.dteind": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S2.gcheind": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z1.zinsbouw": {
+   "kd": [
+    "PO-12",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z1.zin": {
+   "kd": [
+    "PO-12",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z1.woordsoort": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z2.zinsbouw": {
+   "kd": [
+    "PO-12",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z2.lidwoord": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z2.werkwoord": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z2.verbinden": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z3.verhaal": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z3.bijvnw": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z3.pv": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z3.leesbaar": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z4.pv": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z4.onderwerp": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z4.woordsoorten": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z4.brief": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z4.verbinden": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z5.onderwerp": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "1F"
+  },
+  "Z5.wg": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "1F"
+  },
+  "Z5.voornaamwoord": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "1F"
+  },
+  "Z5.dubbelop": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "1F"
+  },
+  "Z5.schrijven": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "1F"
+  },
+  "Z6.lv": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "2F"
+  },
+  "Z6.woordsoorten": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "2F"
+  },
+  "Z6.formuleren": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z6.alinea": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z6.schrijven": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z7.mv": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "Z7.bb": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "Z7.hunhen": {
+   "kd": [
+    "VO-5",
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z7.schrijven": {
+   "kd": [
+    "VO-5",
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z8.ng": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "Z8.vv": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "Z8.stijlfouten": {
+   "kd": [
+    "VO-5",
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z8.samenvatten": {
+   "kd": [
+    "VO-5",
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z9.zinsdelen": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "Z9.formuleren": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "Z9.betoog": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "Z9.betrekkelijk": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "Z10.zinsbouw": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z10.verwijzen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z10.schrijven": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z11.formuleren": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z11.zinsbouw": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z11.schrijven": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z12.formuleren": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "Z12.redactie": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "Z12.schrijven": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "L1.fictie": {
+   "kd": [
+    "PO-18",
+    "PO-19"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L2.fictie": {
+   "kd": [
+    "PO-18",
+    "PO-19"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.fictie": {
+   "kd": [
+    "PO-18",
+    "PO-19"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L4.fictie": {
+   "kd": [
+    "PO-18",
+    "PO-19"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L5.fictie": {
+   "kd": [
+    "PO-18",
+    "PO-19"
+   ],
+   "ref": "1F"
+  },
+  "L6.fictie": {
+   "kd": [
+    "PO-18",
+    "PO-19"
+   ],
+   "ref": "2F"
+  },
+  "L7.fictie": {
+   "kd": [
+    "VO-20",
+    "VO-21"
+   ],
+   "ref": "2F"
+  },
+  "L8.fictie": {
+   "kd": [
+    "VO-20",
+    "VO-21"
+   ],
+   "ref": "2F"
+  },
+  "L9.fictie": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "L10.fictie": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.fictie": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L12.fictie": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "L9.drogreden": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "L10.argumentatie": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.drogreden": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L12.argumentatie": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "W1.groep": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W2.groep": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W3.verwar": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W4.verwar": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W5.gevoel": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "1F"
+  },
+  "W6.verwar": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "2F"
+  },
+  "W7.verwar": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W8.register": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "W9.gevoelswaarde": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "W10.verwar": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W11.framing": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "W12.literair": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "S1.beginklank": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S2.v-f-z-s": {
+   "kd": [
+    "PO-13",
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S3.toonloos": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S4.tie": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "S5.meervoud": {
+   "kd": [
+    "PO-13",
+    "PO-15"
+   ],
+   "ref": "1F"
+  },
+  "S6.getallen": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "S7.bijvnw": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S8.afkort": {
+   "kd": [
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "S9.hoofdletters": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "S10.notatie": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S11.koppelteken": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S12.afleiding": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "Z1.vraagzin": {
+   "kd": [
+    "PO-12",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z2.meervoud": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z3.tijd": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z4.vergelijken": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z5.tijden": {
+   "kd": [
+    "PO-12"
+   ],
+   "ref": "1F"
+  },
+  "Z6.instructie": {
+   "kd": [
+    "PO-5",
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z7.bijzin": {
+   "kd": [
+    "VO-12",
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z8.verslag": {
+   "kd": [
+    "VO-5",
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z9.woordsoorten": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "Z10.samenhang": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z11.bronnen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z12.publiek": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "L1.luisteren": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L2.luisteren": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.luisteren": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L4.luisteren": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L5.luisteren": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "1F"
+  },
+  "L6.luisteren": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "2F"
+  },
+  "L7.luisteren": {
+   "kd": [
+    "VO-3"
+   ],
+   "ref": "2F"
+  },
+  "L8.luisteren": {
+   "kd": [
+    "VO-3"
+   ],
+   "ref": "2F"
+  },
+  "L9.luisteren": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "L10.luisteren": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.luisteren": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L12.luisteren": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "L2.schema": {
+   "kd": [
+    "PO-4",
+    "PO-7"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.schema": {
+   "kd": [
+    "PO-4",
+    "PO-7"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L4.schema": {
+   "kd": [
+    "PO-4",
+    "PO-7"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L5.schema": {
+   "kd": [
+    "PO-4",
+    "PO-7"
+   ],
+   "ref": "1F"
+  },
+  "L6.schema": {
+   "kd": [
+    "PO-4",
+    "PO-7"
+   ],
+   "ref": "2F"
+  },
+  "L7.schema": {
+   "kd": [
+    "VO-4",
+    "VO-7"
+   ],
+   "ref": "2F"
+  },
+  "L8.schema": {
+   "kd": [
+    "VO-4",
+    "VO-7"
+   ],
+   "ref": "2F"
+  },
+  "L9.schema": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "L10.schema": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.schema": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L12.schema": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "Z2.gesprek": {
+   "kd": [
+    "PO-9"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z4.spreekbeurt": {
+   "kd": [
+    "PO-9"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z6.presenteren": {
+   "kd": [
+    "PO-9"
+   ],
+   "ref": "2F"
+  },
+  "Z8.discussie": {
+   "kd": [
+    "VO-9"
+   ],
+   "ref": "2F"
+  },
+  "Z10.debat": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z12.mondeling": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "Z3.zinsbouw": {
+   "kd": [
+    "PO-12",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z5.zinsbouw": {
+   "kd": [
+    "PO-12",
+    "PO-13"
+   ],
+   "ref": "1F"
+  },
+  "Z8.zinsbouw": {
+   "kd": [
+    "VO-12",
+    "VO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z9.zinsbouw": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "Z12.zinsbouw": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "Z7.woordsoorten": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "Z8.woordsoorten": {
+   "kd": [
+    "VO-12"
+   ],
+   "ref": "2F"
+  },
+  "Z10.woordsoorten": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z10.zinsdelen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z11.zinsdelen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z12.zinsdelen": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "S5.regels": {
+   "kd": [
+    "PO-13"
+   ],
+   "ref": "1F"
+  },
+  "S10.regels": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z4.zinsbouw": {
+   "kd": [
+    "PO-12",
+    "PO-13"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z6.zinsbouw": {
+   "kd": [
+    "PO-12",
+    "PO-13"
+   ],
+   "ref": "2F"
+  },
+  "Z11.woordsoorten": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z12.woordsoorten": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "S7.leenwoorden": {
+   "kd": [
+    "VO-13",
+    "VO-15"
+   ],
+   "ref": "2F"
+  },
+  "S8.leenwoorden": {
+   "kd": [
+    "VO-13",
+    "VO-15"
+   ],
+   "ref": "2F"
+  },
+  "S11.regels": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "S12.regels": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "L1.woordlezen": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L1.letterlijk": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L1.afleiden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L2.woordlezen": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L2.letterlijk": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L2.afleiden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L2.hoofdzaak": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L2.verbanden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.woordlezen": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.letterlijk": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.afleiden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.hoofdzaak": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.verbanden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.kritisch": {
+   "kd": [
+    "PO-4",
+    "PO-8"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L4.letterlijk": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L4.afleiden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L4.hoofdzaak": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L4.verbanden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L4.kritisch": {
+   "kd": [
+    "PO-4",
+    "PO-8"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L5.letterlijk": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "1F"
+  },
+  "L5.afleiden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "1F"
+  },
+  "L5.hoofdzaak": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "1F"
+  },
+  "L5.verbanden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "1F"
+  },
+  "L5.kritisch": {
+   "kd": [
+    "PO-4",
+    "PO-8"
+   ],
+   "ref": "1F"
+  },
+  "L6.letterlijk": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "2F"
+  },
+  "L6.afleiden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "2F"
+  },
+  "L6.hoofdzaak": {
+   "kd": [
+    "PO-3"
+   ],
+   "ref": "2F"
+  },
+  "L6.verbanden": {
+   "kd": [
+    "PO-4"
+   ],
+   "ref": "2F"
+  },
+  "L6.kritisch": {
+   "kd": [
+    "PO-4",
+    "PO-8"
+   ],
+   "ref": "2F"
+  },
+  "L7.letterlijk": {
+   "kd": [
+    "VO-3"
+   ],
+   "ref": "2F"
+  },
+  "L7.afleiden": {
+   "kd": [
+    "VO-4"
+   ],
+   "ref": "2F"
+  },
+  "L7.hoofdzaak": {
+   "kd": [
+    "VO-3"
+   ],
+   "ref": "2F"
+  },
+  "L7.verbanden": {
+   "kd": [
+    "VO-4"
+   ],
+   "ref": "2F"
+  },
+  "L7.kritisch": {
+   "kd": [
+    "VO-4",
+    "VO-8"
+   ],
+   "ref": "2F"
+  },
+  "L8.letterlijk": {
+   "kd": [
+    "VO-3"
+   ],
+   "ref": "2F"
+  },
+  "L8.afleiden": {
+   "kd": [
+    "VO-4"
+   ],
+   "ref": "2F"
+  },
+  "L8.hoofdzaak": {
+   "kd": [
+    "VO-3"
+   ],
+   "ref": "2F"
+  },
+  "L8.verbanden": {
+   "kd": [
+    "VO-4"
+   ],
+   "ref": "2F"
+  },
+  "L8.kritisch": {
+   "kd": [
+    "VO-4",
+    "VO-8"
+   ],
+   "ref": "2F"
+  },
+  "L9.letterlijk": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "L9.afleiden": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "L9.hoofdzaak": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "L9.verbanden": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "L9.kritisch": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "L10.afleiden": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L10.hoofdzaak": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L10.verbanden": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L10.kritisch": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.afleiden": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.hoofdzaak": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.verbanden": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.kritisch": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L12.afleiden": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "L12.hoofdzaak": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "L12.verbanden": {
+   "kd": [],
+   "ref": "4F"
+  },
+  "L12.kritisch": {
+   "kd": [],
+   "ref": "4F"
+  }
+ },
+ "kerndoelen": {
+  "PO-1": "Rijke taal- en leesomgeving",
+  "PO-2": "Taal in de leergebieden",
+  "PO-3": "Luisteren en lezen met begrip",
+  "PO-4": "Luisteren en lezen met diep begrip",
+  "PO-5": "Doelgericht spreken en schrijven",
+  "PO-6": "Creatief taalgebruik",
+  "PO-7": "Schrijven om te leren",
+  "PO-8": "Betrouwbaarheid van bronnen verkennen",
+  "PO-9": "Doelgericht gesprekken voeren",
+  "PO-10": "Gesprekken voeren om te leren",
+  "PO-11": "Reflecteren op taalactiviteiten",
+  "PO-12": "Relatie tussen vorm en betekenis van taal",
+  "PO-13": "Spelling, formulering en interpunctie",
+  "PO-14": "Talige identiteit",
+  "PO-15": "Taalvariatie en taalverandering",
+  "PO-16": "Ontwikkelen van een eigen leesvoorkeur",
+  "PO-17": "Verkennen van de waarde van literatuur",
+  "PO-18": "Inzicht in verhalende teksten",
+  "PO-19": "Inzicht in genrekenmerken van literatuur",
+  "VO-1": "Rijke taal- en leesomgeving",
+  "VO-2": "Taal in de leergebieden",
+  "VO-3": "Luisteren en lezen met begrip",
+  "VO-4": "Luisteren en lezen met diep begrip",
+  "VO-5": "Doelgericht spreken en schrijven",
+  "VO-6": "Creatief taalgebruik",
+  "VO-7": "Schrijven om te leren",
+  "VO-8": "Betrouwbaarheid van bronnen verkennen",
+  "VO-9": "Doelgericht gesprekken voeren",
+  "VO-10": "Gesprekken voeren om te leren",
+  "VO-11": "Reflecteren op taalactiviteiten",
+  "VO-12": "Relatie tussen vorm en betekenis van taal",
+  "VO-13": "Spelling, formulering en interpunctie",
+  "VO-14": "Talige identiteit",
+  "VO-15": "Taalvariatie en taalverandering",
+  "VO-16": "Inzicht in zakelijke tekstgenres (3 havo/vwo)",
+  "VO-17": "Overtuigingskracht van argumentatie (3 havo/vwo)",
+  "VO-18": "Ontwikkelen van een eigen leesvoorkeur",
+  "VO-19": "Verkennen van de waarde van literatuur",
+  "VO-20": "Inzicht in verhalende teksten",
+  "VO-21": "Inzicht in genrekenmerken van literatuur",
+  "VO-22": "Verkennen van literatuur uit verschillende tijden",
+  "VO-23": "Literatuur in haar tijd en context (3 havo/vwo)"
+ }
+}
