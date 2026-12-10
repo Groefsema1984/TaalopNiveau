@@ -535,3 +535,17 @@ details.voorbeeld .leestekst{margin-top:8px}
 #opdrCheck{margin-top:14px}
 .checkrij{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--lijn);font-size:16px}
 .checkrij input{width:22px;height:22px;flex:none;margin-top:1px}
+.lettercert .letterrij{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.lettercert .letterrij span{min-width:2em;padding:4px 6px;border-radius:8px;text-align:center;font-size:1.25em;font-weight:700;color:var(--zacht,#999);border:2px dashed currentColor;opacity:.55}
+.lettercert .letterrij span.af{color:inherit;border-style:solid;opacity:1}
+.luisterknop{min-height:44px;min-width:44px}
+#printcert{position:fixed;inset:0;z-index:9999;background:#fff;overflow:auto;padding:24px;color:#1b2440}
+#printcert .pc-rand{max-width:640px;margin:0 auto;border:6px double #2a6fdb;border-radius:18px;padding:28px 24px;text-align:center}
+#printcert h1{font-size:2.4em;margin:0 0 10px}
+#printcert .pc-kop{font-weight:700;font-size:1.3em;margin:0 0 14px}
+#printcert .pc-rij{font-size:2em;font-weight:700;letter-spacing:.05em;margin:6px 0}
+#printcert .pc-feest{font-size:3em;margin:10px 0}
+#printcert .pc-lijn{font-size:1.2em;text-align:left;margin:18px 0}
+#printcert .pc-voet{font-size:.9em;opacity:.7;margin-top:18px}
+#printcert .pc-knoppen{text-align:center;margin:18px 0}
+@media print{body>*:not(#printcert){display:none!important}#printcert{position:static;padding:0}#printcert .pc-knoppen{display:none}}

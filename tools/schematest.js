@@ -35,7 +35,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // in een toets geen schema
   ok(await p.evaluate(()=>maakItem('S5.ww-vt',{trede:3,vorm:'schema',bron:'toets'}).vorm)==='open','in een toets wordt het schema een open vraag');
   // alle niveaus: ook op niveau 1 en 10 een leeropdracht, en die toont zonder fouten
-  for(const n of [1,10]) ok(await p.evaluate(n=>{ S.ld={}; S.lo={}; const a=itemVoor(LDS.find(l=>l.niv===n&&l.dom==='S').id); return a.leeropdracht&&!/undefined|NaN/.test(leeropdrachtHtml(a)) },n),'leeropdracht ook op niveau '+n);
+  for(const n of [1,10]){ const r=await p.evaluate(n=>{ S.ld={}; S.lo={}; const id=LDS.find(l=>l.niv===n&&l.dom==='S').id; const a=itemVoor(id); const h=leeropdrachtHtml(a); return {ok:!!a.leeropdracht&&!/undefined|NaN/.test(h),id,lo:!!a.leeropdracht,h:h.replace(/<[^>]+>/g,' ').slice(0,400)} },n); ok(r.ok,'leeropdracht ook op niveau '+n+(r.ok?'':' ('+r.id+', leeropdracht='+r.lo+': '+r.h+')')) }
   // woordenschat die blijft: elk woord krijgt een eigen herhaalplanning
   const wl=await p.evaluate(()=>{ S.wl={}; S.lo={W5x:1}; startOefen({modus:'ld',niv:5,ld:'W5.woordenlijn-schooltaal'}); let it=Q.it; if(it.vorm==='koppel'){ it=maakItem(it.ld,{trede:3,vorm:'mc',bron:'oefen'}); Q.it=it }
     const w=it.v.e.w; verwerk(it,{goed:true,zeker:true,gegeven:w,juist:w}); const a=Object.assign({},S.wl[w]);
@@ -54,8 +54,30 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const vk=p.locator('#opdrCheck input'); for(let i=0;i<await vk.count()-1;i++) await vk.nth(i).check();
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/schrijfopdracht.png',fullPage:true});
   await p.locator('#kCheck').click(); await p.waitForTimeout(200);
-  ok(/Bijna/.test(await p.locator('#qfb').innerText())&&await p.locator('#qfb li').count()===1,'niet alles afgevinkt: je ziet wat je nog kunt verbeteren');
+  ok(/Verbeter nu één punt/.test(await p.locator('#qfb').innerText())&&await p.locator('#qfb li').count()===1&&!(await p.locator('#eigen').isDisabled()),'niet alles afgevinkt: eerst één punt verbeteren, tekst weer bewerkbaar');
+  ok(await p.evaluate(()=>!Q.klaar),'nog niet nagekeken na de eerste checklist');
+  await p.fill('#eigen',(await p.inputValue('#eigen'))+' Ik heb nog een zin toegevoegd.'); await vk.nth(await vk.count()-1).check();
+  await p.locator('#kCheck').click(); await p.waitForTimeout(200);
+  ok(/Goed verbeterd/.test(await p.locator('#qfb').innerText())&&await p.evaluate(()=>Q.klaar),'na het verbeteren: opnieuw nagekeken, goed verbeterd');
   ok(await p.evaluate(()=>maakItem('Z5.schrijfopdracht',{trede:3,vorm:'opdracht',bron:'toets'}).vorm)==='mc','in een toets wordt de opdracht een meerkeuzevraag');
+  // letters groep 3 in de volgorde van school: eerst i k m s p, dan aa r e v n, ...
+  ok(await p.evaluate(()=>LEESBLOKKEN[0].nieuw.join(' ')==='i k m s p'&&LEESBLOKKEN[1].nieuw.join(' ')==='aa r e v n'),'letterblokken in de schoolvolgorde');
+  const lt=await p.evaluate(()=>{ S.niv=1; S.ld={}; S.lo={L0x:1}; startOefen({modus:'ld',niv:1,ld:'L0.letters1'}); let it=Q.it; if(it.vorm!=='mc'){ it=maakItem('L0.letters1',{trede:3,vorm:'mc',bron:'oefen'}); toonItem(it) } return {ok:it.opties.every(o=>['i','k','m','s','p'].includes(o.t.replace(/<[^>]+>/g,'').trim())),n:it.opties.length} });
+  ok(lt.ok&&lt.n===3,'letteroefening blok 1 gebruikt alleen i, k, m, s, p');
+  if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/letters-blok1.png',fullPage:true});
+  // per letter bijhouden: na 3 keer goed is een letter geleerd en kleurt hij op de kaart
+  const kaart=await p.evaluate(()=>{ S.lt={}; for(let i=0;i<3;i++) ['i','k'].forEach(l=>letterBij(l,true)); letterBij('m',true); return letterKaartHtml() });
+  ok(/2 van de 34/.test(kaart)&&(kaart.match(/class="af"/g)||[]).length===2,'letterkaart per letter: i en k geleerd, m nog niet');
+  ok(await p.evaluate(()=>{ letterBij('i',false); return !letterGeleerd('i') }),'een fout maakt de letter weer open');
+  ok(await p.evaluate(()=>{ const it=maakItem('L0.letters1',{trede:3,vorm:'mc',bron:'oefen'}); toonItem(it); const n=Object.keys(S.lt).length; verwerk(it,{goed:true,zeker:true}); return S.lt[it.v.l].g>=1 }),'een antwoord in de letteroefening telt voor die letter');
+  ok(await p.evaluate(()=>{ toonItem(maakItem('L0.letters1',{trede:3,vorm:'mc',bron:'oefen',seed:3})); return voorleesTekst().includes(Q.it.v.w) }),'Lees voor leest ook het woord bij het plaatje');
+  ok(await p.evaluate(()=>{ S.lt={}; FEESTBLOKKEN.flatMap(b=>b.nieuw).forEach(l=>{ for(let i=0;i<3;i++) letterBij(l,true) }); return /Lettercertificaat/.test(letterKaartHtml())&&BADGES.find(b=>b.id==='letterfeest').test() }),'alle letters: lettercertificaat en letterfeest');
+  await p.evaluate(()=>{ go('start') }); await p.waitForTimeout(300);
+  await p.locator('text=Print je lettercertificaat').click(); await p.waitForTimeout(200);
+  const pc=await p.locator('#printcert').innerText();
+  ok(/Lettercertificaat/.test(pc)&&/au\s+ui\s+f\s+ei/.test(pc)&&/Naam: \.\.\./.test(pc),'printbaar certificaat met alle letters en een lege naamregel');
+  if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/certificaat.png',fullPage:true});
+  await p.evaluate(()=>document.getElementById('printcert').remove());
   ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' | '):''));
   await b.close(); console.log(fouten?`${fouten} fout(en)`:'Alles goed'); process.exit(fouten?1:0);
 })();

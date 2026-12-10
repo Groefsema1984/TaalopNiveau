@@ -7,8 +7,8 @@ const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,RegExp,isFi
   window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{}};
 vm.createContext(ctx);
 const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'inhoud')).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,'inhoud',f)));
-vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=vormen;globalThis.SUBDOMEINEN=SUBDOMEINEN;globalThis.LD=LD;globalThis.NIVEAUS=NIVEAUS;globalThis.DOMEINEN=DOMEINEN;globalThis.normTekst=normTekst;globalThis.TEKSTEN=TEKSTEN;',ctx,{filename:'alles.js'});
-const {LDS,maakItem,vormen,SUBDOMEINEN,LD,NIVEAUS,DOMEINEN,normTekst,TEKSTEN}=ctx; let fouten=0, waarsch=0; const meld=(ld,m)=>{ if(fouten<80) console.log('✗',ld.id,m); fouten++ };
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=vormen;globalThis.SUBDOMEINEN=SUBDOMEINEN;globalThis.LD=LD;globalThis.NIVEAUS=NIVEAUS;globalThis.DOMEINEN=DOMEINEN;globalThis.normTekst=normTekst;globalThis.TEKSTEN=TEKSTEN;globalThis.LEESBLOKKEN=LEESBLOKKEN;globalThis.SLEUTEL=SLEUTEL;',ctx,{filename:'alles.js'});
+const {LDS,maakItem,vormen,SUBDOMEINEN,LD,NIVEAUS,DOMEINEN,normTekst,TEKSTEN,LEESBLOKKEN,SLEUTEL}=ctx; let fouten=0, waarsch=0; const meld=(ld,m)=>{ if(fouten<80) console.log('✗',ld.id,m); fouten++ };
 const tekst=s=>String(s).replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/g,'x');
 const N=+process.env.N||300;
 const metTc=x=>/t$/.test(x)?x:x+'t';
@@ -61,6 +61,16 @@ for(const ld of LDS){
   }
   if(ld.opties&&gezien.size<4&&!(ld.volg&&gezien.size===0)){ console.log('⚠',ld.id,'weinig verschillende meerkeuzevragen ('+gezien.size+')'); waarsch++ }
 }
+// leren lezen groep 3: een kind leest alleen woorden met klanken die het al kent; elk woord en elk sleutelwoord klopt met zijn klanken
+{ const bekend=new Set(); const L0=LD['L0.letters1']||{id:'leesblokken'};
+  for(const b of LEESBLOKKEN){ (b.nieuw||[]).forEach(x=>bekend.add(x));
+    for(const [w,k] of b.woorden){ if(k.join('')!==w) meld(L0,'leesblok '+b.nr+': klanken van '+w+' vormen samen niet het woord');
+      if(new Set(k).size!==k.length) meld(L0,'leesblok '+b.nr+': '+w+' heeft een dubbele klank (tikvolgorde niet eenduidig)');
+      if(b.nieuw) k.forEach(x=>{ if(!bekend.has(x)) meld(L0,'leesblok '+b.nr+': '+w+' gebruikt de klank '+x+' die nog niet aan bod is geweest') }) }
+    for(const l of (b.nieuw||[])){ const s=SLEUTEL[l]; if(!s){ meld(L0,'letter '+l+' heeft geen sleutelwoord'); continue }
+      const [w,,k,plek]=s; const i=k.indexOf(l);
+      if(k.join('')!==w) meld(L0,'sleutelwoord '+w+' klopt niet met zijn klanken');
+      if(i<0||(plek==='begin'&&i!==0)||(plek==='eind'&&i!==k.length-1)||(plek==='midden'&&(i===0||i===k.length-1))) meld(L0,'letter '+l+' staat niet '+plek+' in '+w) } } }
 // dekking: elk niveau elk domein minstens 3 leerdoelen (anders toets en instaptoets te eentonig)
 const tel={}; LDS.forEach(l=>{ const k=l.niv+'.'+l.dom; tel[k]=(tel[k]||0)+1 });
 for(let n=1;n<=NIVEAUS.length;n++) for(const d of DOMEINEN.map(x=>x.id)){ const k=tel[n+'.'+d]||0; if(k<1){ console.log('✗ Niveau '+n+' '+d+': geen leerdoelen'); fouten++ } else if(k<3){ console.log('⚠ Niveau '+n+' '+d+': '+k+' leerdoelen'); waarsch++ } }
