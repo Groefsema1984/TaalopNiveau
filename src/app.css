@@ -528,3 +528,10 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .wwstap .opties{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .wwfb{margin:8px 0 0}
 .leeropdracht .vraag{margin-top:6px}
+/* schrijf- en spreekopdrachten: voorbeeld, eigen tekst, checklist */
+details.voorbeeld{margin:12px 0}
+details.voorbeeld summary{cursor:pointer;font-weight:700;color:var(--knop)}
+details.voorbeeld .leestekst{margin-top:8px}
+#opdrCheck{margin-top:14px}
+.checkrij{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--lijn);font-size:16px}
+.checkrij input{width:22px;height:22px;flex:none;margin-top:1px}

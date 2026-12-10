@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '2b883048da';
+const BOUW = '36d933b848';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1838,6 +1838,649 @@ TEKST(12,{titel:'Essay: Moeten we dieren rechten geven?',tekst:['In 2017 kende e
  ['verbanden','Welke functie heeft de verwijzing naar India en Nieuw-Zeeland in alinea 1?','Ze laat zien dat het idee in de praktijk al wordt toegepast en maakt het onderwerp actueel.','Ze bewijst dat dieren rechten hebben.§Het gaat om rivieren, en het is een aanleiding.','Ze geeft een tegenargument.','Ze vat de conclusie samen.'],
  ['kritisch','Welk tekstdoel past het best bij dit essay?','beschouwen: verschillende posities afwegen en tot een eigen standpunt komen','informeren over rivieren§Dat is alleen de aanleiding.','instrueren hoe je dieren beschermt','amuseren']]});
 
+// ===== Woordenlijn: schooltaalwoorden en vaktaal per niveau, met gespreid herhalen per woord =====
+// Waarom: woordenschat is volgens de inspectie (Staat van het Onderwijs 2026) de grootste daler in de onderbouw.
+// Per niveau (groep 5 = niveau 3 t/m vwo 6 = niveau 12) twee leerdoelen: schooltaal (woorden die in elk vak terugkomen)
+// en vaktaal (woorden uit aardrijkskunde, geschiedenis, natuur, economie en rekenen/wiskunde).
+// Elk woord heeft een eigen herhaalplanning in S.wl: goed → het woord komt later terug (1, 3, 7, 14, 30 en 60 dagen),
+// fout → het woord komt dezelfde dag nog terug. Nieuwe en 'verlopen' woorden krijgen voorrang.
+// regel: 'woord|betekenis|zin met ~ op de plek van het woord|vak'
+const WL_DAGEN = [1,3,7,14,30,60];
+const NIEUW_WL_LDS = LDS.length;
+const WL_VAK = {aardrijkskunde:'aardrijkskunde',geschiedenis:'geschiedenis',natuur:'natuur en techniek',biologie:'biologie',scheikunde:'scheikunde',natuurkunde:'natuurkunde',economie:'economie',maatschappij:'maatschappijleer',rekenen:'rekenen',wiskunde:'wiskunde'};
+const zonderAccent = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+function wlStaat(){ return (typeof S!=='undefined'&&S)?(S.wl||(S.wl={})):null }
+// kies een woord: eerst woorden die aan de beurt zijn, dan nieuwe woorden, anders willekeurig
+function wlKies(lijst,r){
+  const wl=wlStaat(); const nu=Date.now();
+  if(wl){
+    const beurt=lijst.filter(e=>wl[e.w]&&wl[e.w].d<=nu).sort((a,b)=>wl[a.w].d-wl[b.w].d);
+    if(beurt.length&&r.f()<.7) return beurt[0];
+    const nieuw=lijst.filter(e=>!wl[e.w]);
+    if(nieuw.length&&r.f()<.8) return r.pick(nieuw);
+  }
+  return r.pick(lijst);
+}
+function wlBij(w,goed){
+  const wl=wlStaat(); if(!wl) return; const nu=Date.now(); const x=Object.assign({s:-1,n:0},wl[w]);
+  x.n++; if(goed){ x.s=Math.min(x.s+1,WL_DAGEN.length-1); x.d=nu+WL_DAGEN[x.s]*864e5 } else { x.s=-1; x.d=nu+20*60e3 }
+  wl[w]=x;
+}
+function wlWanneer(w){
+  const wl=wlStaat(); const x=wl&&wl[w]; if(!x||x.s<0) return '';
+  const d=WL_DAGEN[x.s]; return d===1?'Dit woord komt morgen terug.':`Dit woord komt over ${d} dagen terug.`;
+}
+function WOORDENLIJN(niv,soort,regels){
+  const lijst=regels.map(x=>{ const [w,bet,zin,vak]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,vak} });
+  const gat=e=>esc(e.zin).replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
+  const vakTekst=e=>e.vak&&WL_VAK[e.vak]?` <span class="zacht klein">(${WL_VAK[e.vak]})</span>`:'';
+  return L({id:`W${niv}.woordenlijn-${soort}`,niv,dom:'W',sub:'schooltaal',woordenlijn:true,lijst,
+    naam:soort==='schooltaal'?'Woordenschat die blijft: schooltaalwoorden':'Woordenschat die blijft: vaktaal uit de zaakvakken',
+    uitleg:soort==='schooltaal'
+      ?'Schooltaalwoorden kom je in elk vak tegen, in opdrachten en in teksten. Lees de zin en zoek het woord dat precies past. Elk woord komt later nog een paar keer terug, zodat je het blijft onthouden.'
+      :'Vaktaal zijn de woorden van een vak, zoals aardrijkskunde, geschiedenis of natuur. Lees de zin en de betekenis goed. Elk woord komt later nog een paar keer terug, zodat je het blijft onthouden.',
+    gen:r=>{ const e=wlKies(lijst,r); const modus=r.ja()?'zin':'bet'; const n=modus==='zin'?'w':'bet';
+      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e)).map(x=>x[n]))].slice(0,3); return {e,modus,f} },
+    vraag:v=>v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(v.e.zin.replace('~',v.e.w))}</i>`,
+    opties:v=>v.modus==='zin'
+      ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Het woord dat past, betekent: ${esc(v.e.bet)}.`,'woord']))
+      :[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(v.e.bet)}.`,'woord'])),
+    antw:v=>v.e.w,
+    alt:v=>zonderAccent(v.e.w)!==v.e.w?[zonderAccent(v.e.w)]:[],
+    fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${x.bet}. Hier past een woord dat betekent: ${v.e.bet}.`,'woord']),
+    koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:[v.e].concat(r.shuffle(lijst.filter(x=>x!==v.e)).slice(0,3)).map(x=>[esc(x.w),esc(x.bet)])}),
+    goedUitleg:v=>`<b>${esc(v.e.w)}</b>: ${esc(v.e.bet)}. ${wlWanneer(v.e.w)}`});
+}
+// open vraag: altijd de zin met de open plek (bij 'wat betekent' kun je niet typen)
+const _maakItemWl=maakItem;
+maakItem=function(id,opt={}){ const it=_maakItemWl(id,opt); const ld=LD[id];
+  if(ld&&ld.woordenlijn&&it.vorm==='open'&&it.v.modus!=='zin'){ it.v=Object.assign({},it.v,{modus:'zin'}); it.vraag=ld.vraag(it.v) }
+  return it };
+// na elk antwoord: de planning van dit woord bijwerken (niet bij koppelen: daar zitten vier woorden in)
+const _verwerkWl=verwerk;
+verwerk=function(it,res){ const r=_verwerkWl(it,res); try{ const ld=LD[it.ld]; if(ld&&ld.woordenlijn&&it.vorm!=='koppel'&&it.v&&it.v.e) wlBij(it.v.e.w,!!res.goed) }catch(e){} return r };
+
+// ---------- niveau 3 (groep 5) ----------
+WOORDENLIJN(3,'schooltaal',[
+ 'oorzaak|waardoor iets gebeurt|De ~ van de overstroming was de harde regen.',
+ 'gevolg|wat er gebeurt doordat iets anders gebeurde|Het ~ van de storm was dat er bomen omvielen.',
+ 'overeenkomst|iets wat twee dingen allebei hebben|Een ~ tussen een kat en een leeuw is dat ze allebei snorharen hebben.',
+ 'verschil|waarin twee dingen niet hetzelfde zijn|Het ~ tussen een fiets en een step is dat een fiets trappers heeft.',
+ 'onderwerp|waar een tekst over gaat|Het ~ van deze tekst is de walvis.',
+ 'voorbeeld|iets wat laat zien wat er bedoeld wordt|Een appel is een ~ van fruit.',
+ 'kenmerk|iets waaraan je iets herkent|Een ~ van een vogel is dat hij veren heeft.',
+ 'volgorde|wat eerst komt en wat daarna|Zet de plaatjes in de goede ~.',
+ 'samenvatting|een kort stukje met alleen het belangrijkste|In een ~ schrijf je alleen het belangrijkste op.',
+ 'mening|wat iemand ergens van vindt|Mijn ~ is dat honden leuker zijn dan katten.',
+ 'feit|iets wat echt waar is en wat je kunt nagaan|Dat Amsterdam de hoofdstad van Nederland is, is een ~.',
+ 'uitleggen|vertellen hoe iets werkt of waarom iets zo is|Kun jij ~ hoe een regenboog ontstaat?'
+]);
+WOORDENLIJN(3,'vaktaal',[
+ 'provincie|een deel van Nederland met een eigen bestuur|Utrecht is een ~ in het midden van Nederland.|aardrijkskunde',
+ 'dijk|een lange, hoge wal die het land beschermt tegen water|Achter de ~ ligt het land lager dan de zee.|aardrijkskunde',
+ 'rivier|stromend water dat naar zee gaat|De Rijn is een ~ die door Nederland stroomt.|aardrijkskunde',
+ 'kaart|een tekening van een gebied, van bovenaf gezien|Op de ~ zie je waar de stad ligt.|aardrijkskunde',
+ 'ridder|een soldaat te paard uit de middeleeuwen|De ~ droeg een harnas en een zwaard.|geschiedenis',
+ 'kasteel|een groot, stevig gebouw met muren en torens waar vroeger edelen woonden|De graaf woonde in een ~ met een gracht eromheen.|geschiedenis',
+ 'eeuw|een periode van honderd jaar|Mijn overgrootvader werd bijna een ~ oud.|geschiedenis',
+ 'museum|een gebouw waar je oude of bijzondere dingen kunt bekijken|In het ~ zagen we het skelet van een mammoet.|geschiedenis',
+ 'zoogdier|een dier waarvan de jongen melk drinken bij de moeder|Een walvis lijkt op een vis, maar is een ~.|natuur',
+ 'seizoen|een van de vier delen van het jaar|Welk ~ vind jij het mooist: de lente, de zomer, de herfst of de winter?|natuur',
+ 'wortel|het deel van een plant dat onder de grond water opneemt|Een plant neemt water op met zijn ~.|natuur',
+ 'omtrek|de lengte van de rand rondom een figuur|Je meet de ~ van het plein door er helemaal omheen te lopen.|rekenen'
+]);
+// ---------- niveau 4 (groep 6) ----------
+WOORDENLIJN(4,'schooltaal',[
+ 'toelichten|iets extra uitleggen, zodat het duidelijker wordt|Kun je je antwoord ~ met een voorbeeld?',
+ 'bewering|iets wat iemand zegt of schrijft en wat waar of niet waar kan zijn|De ~ "alle vogels kunnen vliegen" klopt niet.',
+ 'conclusie|wat je aan het eind besluit, na nadenken of onderzoeken|Na het proefje trokken we de ~ dat warm water sneller verdampt.',
+ 'informatie|gegevens of kennis over iets|Op internet zocht ik ~ over haaien.',
+ 'bron|de plek waar je informatie vandaan haalt|Schrijf onder je werkstuk welke ~ je hebt gebruikt.',
+ 'tabel|gegevens in rijen en kolommen|In de ~ zie je hoeveel regen er per maand viel.',
+ 'alinea|een stukje tekst over één deel van het onderwerp|Elke ~ begint op een nieuwe regel.',
+ 'kopje|een korte titel boven een stukje tekst|Het ~ "Voedsel" staat boven het stukje over wat de vos eet.',
+ 'eigenschap|iets wat bij iemand of iets hoort|Geduld is een goede ~ van een juf.',
+ 'ontstaan|beginnen te bestaan|Weet jij hoe de aarde is ~?',
+ 'ontwikkeling|hoe iets verandert en groeit|De ~ van rups tot vlinder duurt een paar weken.',
+ 'schatten|ongeveer bepalen, zonder precies te tellen of te meten|Kun je ~ hoeveel snoepjes er in de pot zitten?'
+]);
+WOORDENLIJN(4,'vaktaal',[
+ 'polder|een stuk land dat vroeger water was en nu droog wordt gehouden|De Beemster is een ~ die in 1612 is drooggelegd.|aardrijkskunde',
+ 'gemaal|een gebouw met pompen dat water uit een polder pompt|Het ~ pompt het water uit de polder naar de vaart.|aardrijkskunde',
+ 'grens|de lijn waar het ene land ophoudt en het andere begint|Bij Venlo kun je over de ~ naar Duitsland fietsen.|aardrijkskunde',
+ 'legenda|de uitleg bij de tekens op een kaart|In de ~ staat dat een blauwe lijn een rivier is.|aardrijkskunde',
+ 'hunebed|een graf van grote stenen uit de prehistorie|In Drenthe staat een ~ van meer dan 5000 jaar oud.|geschiedenis',
+ 'monnik|een man die in een klooster leeft voor zijn geloof|De ~ schreef het boek met de hand over.|geschiedenis',
+ 'tijdlijn|een lijn waarop je gebeurtenissen in de goede volgorde zet|Op de ~ zie je dat de Romeinen hier eerder waren dan de ridders.|geschiedenis',
+ 'archeoloog|iemand die oude spullen uit de grond opgraaft en onderzoekt|De ~ vond een Romeinse munt in de grond.|geschiedenis',
+ 'skelet|alle botten van een mens of dier samen|Je ~ zorgt ervoor dat je lichaam stevig is.|natuur',
+ 'verdampen|van vloeibaar water in waterdamp veranderen|In de zon gaat het water uit de plas langzaam ~.|natuur',
+ 'voedselketen|een rij die laat zien wie door wie wordt opgegeten|Gras, konijn, vos: dat is een ~.|natuur',
+ 'oppervlakte|hoe groot een vlak is|De ~ van het klaslokaal is 60 vierkante meter.|rekenen'
+]);
+// ---------- niveau 5 (groep 7) ----------
+WOORDENLIJN(5,'schooltaal',[
+ 'argument|een reden waarmee je je mening ondersteunt|Een goed ~ voor bomen op het schoolplein is dat het er dan koeler is.',
+ 'standpunt|de mening die je in een discussie verdedigt|Wat is jouw ~: moeten mobieltjes uit de klas?',
+ 'hoofdgedachte|het belangrijkste wat de schrijver over het onderwerp zegt|De ~ van een tekst staat vaak in de eerste of de laatste alinea.',
+ 'verband|hoe twee dingen met elkaar te maken hebben|Er is een ~ tussen veel suiker eten en gaatjes in je tanden.',
+ 'invloed|het effect dat iets of iemand op iets anders heeft|Het weer heeft ~ op mijn humeur.',
+ 'onderzoek|zoeken naar antwoorden door goed te kijken, te meten of te vragen|Voor ons ~ vroegen we twintig kinderen naar hun lievelingseten.',
+ 'vergelijking|het naast elkaar zetten van dingen om overeenkomsten en verschillen te zien|Maak een ~ tussen de zomer en de winter.',
+ 'gegevens|feiten en getallen die je verzamelt|We zetten alle ~ van de verkeerstelling in een tabel.',
+ 'opsomming|een rij dingen achter elkaar|"Appels, peren en bananen" is een ~.',
+ 'veronderstelling|iets waarvan je denkt dat het zo is, maar wat je nog niet zeker weet|Het is nog maar een ~: niemand weet zeker of het klopt.',
+ 'beschrijving|een tekst waarin je vertelt hoe iets of iemand is|In de ~ van het huis staat dat het een rode deur heeft.',
+ 'uitzondering|iets wat niet volgens de regel gaat|De meeste vogels kunnen vliegen, maar de pinguïn is een ~.'
+]);
+WOORDENLIJN(5,'vaktaal',[
+ 'klimaat|het weer zoals het gemiddeld is over veel jaren in een gebied|In Spanje is het ~ warmer en droger dan in Nederland.|aardrijkskunde',
+ 'bevolking|alle mensen die in een gebied wonen|De ~ van Nederland is ongeveer 18 miljoen mensen.|aardrijkskunde',
+ 'haven|een plek waar schepen aanleggen om te laden en te lossen|Rotterdam heeft de grootste ~ van Europa.|aardrijkskunde',
+ 'delta|een gebied waar een rivier zich in takken splitst voordat hij in zee stroomt|Zeeland ligt in de ~ van de Rijn, de Maas en de Schelde.|aardrijkskunde',
+ 'handel|het kopen en verkopen van spullen|In de Gouden Eeuw verdiende Amsterdam veel geld met ~.|geschiedenis',
+ 'kolonie|een gebied dat door een ander land wordt bestuurd|Suriname was tot 1975 een ~ van Nederland.|geschiedenis',
+ 'opstand|verzet van een groep mensen tegen de machthebber|Willem van Oranje leidde de ~ tegen de Spaanse koning.|geschiedenis',
+ 'republiek|een land zonder koning, met een bestuur dat niet erft|Na de opstand tegen Spanje werd Nederland een ~.|geschiedenis',
+ 'fotosynthese|het proces waarbij een plant met zonlicht suiker maakt uit water en koolstofdioxide|Door ~ maakt een blad voedsel voor de plant.|natuur',
+ 'kringloop|een proces dat steeds opnieuw rondgaat|Verdampen, regenen en naar zee stromen: dat is de ~ van het water.|natuur',
+ 'geleider|een stof waar stroom of warmte goed doorheen gaat|Koper is een goede ~, daarom zitten er koperdraden in kabels.|natuur',
+ 'breuk|een deel van een geheel, zoals een half of een kwart|Driekwart is een ~.|rekenen'
+]);
+// ---------- niveau 6 (groep 8) ----------
+WOORDENLIJN(6,'schooltaal',[
+ 'analyseren|iets in delen uit elkaar halen om het goed te begrijpen|Om de zin te ~, haal je hem eerst in stukjes uit elkaar.',
+ 'interpreteren|uitleggen wat iets betekent|Hoe moet je deze uitslag ~? Is een 6 nu goed of slecht?',
+ 'motiveren|redenen geven voor je keuze|Je moet je antwoord ~: waarom kies je dit?',
+ 'samenhang|hoe de delen van een tekst bij elkaar horen|Signaalwoorden zorgen voor ~ in een tekst.',
+ 'doelgroep|de mensen voor wie een tekst of product bedoeld is|De ~ van dit tijdschrift is kinderen van tien tot twaalf jaar.',
+ 'tekstdoel|de reden waarom een schrijver een tekst schrijft|Het ~ van een reclame is meestal overtuigen.',
+ 'objectief|zonder eigen mening, alleen met de feiten|Een journalist probeert ~ te schrijven.',
+ 'relevant|belangrijk voor het onderwerp|Haal alleen ~ informatie uit de bron.',
+ 'gebeurtenis|iets wat op een bepaald moment plaatsvindt|De opening van de nieuwe brug was een grote ~ in het dorp.',
+ 'hoofdzaak|het belangrijkste|Zet bij het samenvatten de ~ voorop en laat details weg.',
+ 'definitie|een precieze uitleg van wat een woord betekent|In de woordenlijst staat de ~ van elk moeilijk woord.',
+ 'criterium|een eis waaraan iets moet voldoen|Het belangrijkste ~ voor een goed verslag is dat alles klopt.'
+]);
+WOORDENLIJN(6,'vaktaal',[
+ 'continent|een heel groot stuk land, zoals Europa of Afrika|Afrika is na Azië het grootste ~.|aardrijkskunde',
+ 'evenaar|de denkbeeldige lijn precies halverwege de Noordpool en de Zuidpool|Bij de ~ is het het hele jaar warm.|aardrijkskunde',
+ 'export|het verkopen van producten aan het buitenland|Nederland verdient veel geld met de ~ van bloemen.|aardrijkskunde',
+ 'vluchteling|iemand die zijn land moet verlaten omdat het er gevaarlijk is|Een ~ moest zijn land uit omdat er oorlog was.|aardrijkskunde',
+ 'bezetting|de tijd dat een land wordt bestuurd door het leger van een ander land|Tijdens de Duitse ~ van 1940 tot 1945 was er in Nederland weinig eten.|geschiedenis',
+ 'verzet|mensen die in het geheim tegen de bezetter vochten|Het ~ hielp onderduikers aan een schuilplaats.|geschiedenis',
+ 'grondwet|de belangrijkste wet van een land, met de grondrechten|Thorbecke schreef in 1848 een nieuwe ~.|geschiedenis',
+ 'industrialisatie|de tijd waarin fabrieken en machines veel werk overnamen|Door de ~ gingen veel mensen in de stad in een fabriek werken.|geschiedenis',
+ 'organisme|een levend wezen, zoals een plant, een dier of een bacterie|Een bacterie is een heel klein ~.|natuur',
+ 'energie|wat nodig is om iets te laten bewegen, warm te maken of te laten werken|Zonnepanelen maken ~ uit zonlicht.|natuur',
+ 'zwaartekracht|de kracht die dingen naar de aarde toe trekt|Door de ~ valt een appel naar beneden.|natuur',
+ 'percentage|een deel van honderd|Een ~ van 50 betekent de helft.|rekenen'
+]);
+// ---------- niveau 7 (klas 1) ----------
+WOORDENLIJN(7,'schooltaal',[
+ 'aspect|een kant of onderdeel van een zaak|Het belangrijkste ~ van het plan is de veiligheid.',
+ 'consequentie|een gevolg dat ergens uit voortkomt|Te laat komen heeft als ~ dat je moet nablijven.',
+ 'relatie|een verband tussen twee dingen of mensen|Er is een ~ tussen slaap en concentratie.',
+ 'functie|waarvoor iets dient|De ~ van het hart is bloed rondpompen.',
+ 'structuur|de manier waarop iets is opgebouwd|De ~ van een betoog is: inleiding, kern en slot.',
+ 'variëren|steeds anders zijn|De temperatuur kan in april sterk ~.',
+ 'betrouwbaar|wat je kunt vertrouwen, omdat het klopt|Is deze bron ~? Kijk wie de tekst heeft geschreven.',
+ 'concreet|duidelijk en precies, met voorbeelden|Maak je plan ~: wat ga je wanneer doen?',
+ 'benadrukken|extra duidelijk maken dat iets belangrijk is|De schrijver wil ~ dat plastic schadelijk is voor de zee.',
+ 'context|de situatie of de tekst eromheen|Uit de ~ kun je raden wat een moeilijk woord betekent.',
+ 'deelvraag|een kleinere vraag die helpt om de hoofdvraag te beantwoorden|Een ~ helpt je om de hoofdvraag stap voor stap te beantwoorden.',
+ 'tegenargument|een reden die tegen een standpunt ingaat|Een ~ tegen een verbod op mobieltjes is dat je ze soms nodig hebt voor school.'
+]);
+WOORDENLIJN(7,'vaktaal',[
+ 'landschap|hoe een gebied eruitziet, met de natuur en wat mensen er hebben gebouwd|Het ~ van Zuid-Limburg is heuvelachtiger dan dat van Groningen.|aardrijkskunde',
+ 'verstedelijking|het groeien van steden doordat er steeds meer mensen gaan wonen|Door ~ worden de dorpen rond Amsterdam steeds groter.|aardrijkskunde',
+ 'erosie|het afslijten van grond of rots door water, wind of ijs|Door ~ is de Grand Canyon heel diep geworden.|aardrijkskunde',
+ 'breedtegraad|de afstand van een plaats tot de evenaar, in graden|De ~ van Amsterdam is ongeveer 52 graden noorderbreedte.|aardrijkskunde',
+ 'leenstelsel|het middeleeuwse stelsel waarin een heer land uitleende in ruil voor trouw en hulp|Volgens het ~ kreeg een ridder land van de graaf als hij voor hem vocht.|geschiedenis',
+ 'farao|de koning van het oude Egypte|De ~ liet een piramide bouwen als graf.|geschiedenis',
+ 'democratie|een bestuursvorm waarin het volk de baas is|In het oude Athene ontstond een vroege vorm van ~.|geschiedenis',
+ 'reformatie|de beweging in de zestiende eeuw die de katholieke kerk wilde hervormen|Maarten Luther speelde een grote rol in de ~.|geschiedenis',
+ 'cel|de kleinste levende bouwsteen van een organisme|Een bacterie bestaat uit maar één ~.|biologie',
+ 'ecosysteem|alle planten, dieren en hun omgeving in een gebied samen|Een vijver is een klein ~.|biologie',
+ 'massa|hoeveel stof er in een voorwerp zit, gemeten in kilogram|Op de maan weegt een astronaut minder, maar zijn ~ blijft gelijk.|natuurkunde',
+ 'verhouding|hoe twee hoeveelheden zich tot elkaar verhouden|Bij deze limonade is de ~ één deel siroop op vijf delen water.|rekenen'
+]);
+// ---------- niveau 8 (klas 2) ----------
+WOORDENLIJN(8,'schooltaal',[
+ 'hypothese|een voorspelling die je met onderzoek gaat testen|Mijn ~ is dat planten sneller groeien als je muziek draait.',
+ 'methode|de manier waarop je iets aanpakt|Welke ~ gebruik je voor je onderzoek: een enquête of een experiment?',
+ 'resultaat|wat er uit een onderzoek of een actie komt|Het ~ van de enquête was dat de meeste leerlingen fietsen.',
+ 'evalueren|beoordelen hoe iets is gegaan|Na het project gaan we ~: wat ging goed en wat kan beter?',
+ 'formuleren|iets onder woorden brengen|Probeer je vraag zo precies mogelijk te ~.',
+ 'illustreren|duidelijk maken met een voorbeeld of een afbeelding|De schrijver vertelt een kort verhaal om zijn punt te ~.',
+ 'impliciet|niet letterlijk gezegd, maar wel bedoeld|De kritiek staat er niet letterlijk; die is ~.',
+ 'expliciet|duidelijk en letterlijk gezegd|De regel staat ~ in het reglement: geen mobiel tijdens de toets.',
+ 'nuanceren|laten zien dat iets niet zo zwart-wit is|Hij wilde zijn uitspraak ~: niet álle games zijn slecht.',
+ 'subjectief|gekleurd door een persoonlijke mening|Een recensie is altijd een beetje ~.',
+ 'toepassen|iets wat je geleerd hebt gebruiken in een nieuwe situatie|In de toets moet je de regel ~ op nieuwe zinnen.',
+ 'prioriteit|iets wat het eerst of de meeste aandacht krijgt|Je huiswerk heeft vanavond ~ boven gamen.'
+]);
+WOORDENLIJN(8,'vaktaal',[
+ 'migratie|het verhuizen van mensen naar een ander gebied of land|Door ~ wonen er in Rotterdam mensen uit meer dan 170 landen.|aardrijkskunde',
+ 'globalisering|het proces waardoor landen en mensen wereldwijd steeds meer met elkaar verbonden raken|Door ~ draag jij kleren die in Azië zijn gemaakt.|aardrijkskunde',
+ 'infrastructuur|alle wegen, spoorlijnen, leidingen en kabels in een gebied|Een goede ~ is belangrijk voor de economie.|aardrijkskunde',
+ 'aardplaat|een groot stuk van de aardkorst dat langzaam beweegt|Een aardbeving ontstaat vaak waar de ene ~ langs de andere schuift.|aardrijkskunde',
+ 'Verlichting|de stroming uit de achttiende eeuw die het verstand en de rechten van de mens centraal zette|Denkers uit de ~ vonden dat alle mensen gelijke rechten hebben.|geschiedenis',
+ 'revolutie|een snelle, grote verandering, vaak met geweld tegen de machthebbers|In 1789 begon de Franse ~.|geschiedenis',
+ 'imperialisme|het streven van landen om andere gebieden te veroveren en te besturen|Door het ~ verdeelden Europese landen rond 1900 bijna heel Afrika.|geschiedenis',
+ 'propaganda|eenzijdige informatie om mensen te beïnvloeden|De nazi\'s gebruikten ~ in kranten, films en op affiches.|geschiedenis',
+ 'erfelijkheid|het doorgeven van eigenschappen van ouders aan kinderen|Door ~ heb je misschien dezelfde ogen als je moeder.|biologie',
+ 'molecuul|het kleinste deeltje van een stof dat nog de eigenschappen van die stof heeft|Een ~ water bestaat uit twee waterstofatomen en één zuurstofatoom.|scheikunde',
+ 'dichtheid|hoeveel massa er in een bepaald volume zit|IJs drijft op water omdat de ~ van ijs kleiner is.|natuurkunde',
+ 'variabele|een letter die voor een getal staat dat kan veranderen|In de formule prijs = 3 × aantal is aantal een ~.|wiskunde'
+]);
+// ---------- niveau 9 (klas 3) ----------
+WOORDENLIJN(9,'schooltaal',[
+ 'relativeren|iets in verhouding zien, zodat het minder groot of erg lijkt|Probeer die ene slechte toets te ~: het is maar één cijfer.',
+ 'legitiem|terecht, of volgens de wet|Is dit een ~ argument, of is het een drogreden?',
+ 'empirisch|gebaseerd op waarneming en meting|Het onderzoek is ~: de onderzoekers hebben echt gemeten.',
+ 'representatief|een goede afspiegeling van een grotere groep|Twintig leerlingen uit één klas zijn niet ~ voor de hele school.',
+ 'causaal|met een oorzaak-gevolgrelatie|Er is een ~ verband: roken veroorzaakt longkanker.',
+ 'correlatie|een samenhang tussen twee dingen, zonder dat het een het ander hoeft te veroorzaken|Er is een ~ tussen ijsverkoop en zonnebrand, maar ijs veroorzaakt geen zonnebrand.',
+ 'premisse|een uitgangspunt waarop een redenering is gebouwd|De ~ van zijn betoog is dat iedereen recht heeft op onderwijs.',
+ 'weerleggen|aantonen dat een bewering of argument niet klopt|In het debat probeerde zij het argument van haar tegenstander te ~.',
+ 'paradox|een uitspraak die tegenstrijdig lijkt, maar toch kan kloppen|"Hoe meer je leert, hoe minder je weet" is een ~.',
+ 'perspectief|de manier waarop iemand naar iets kijkt|Bekijk het conflict eens vanuit het ~ van de buren.',
+ 'implicatie|een gevolg dat niet direct wordt genoemd, maar er wel uit volgt|De ~ van het nieuwe plan is dat de bus minder vaak rijdt.',
+ 'generaliseren|een algemene uitspraak doen op basis van een paar gevallen|Je kunt niet ~ op basis van één slechte ervaring.'
+]);
+WOORDENLIJN(9,'vaktaal',[
+ 'duurzaamheid|zo leven en produceren dat de aarde niet uitgeput raakt|Bij ~ denk je ook aan de mensen die na ons komen.|aardrijkskunde',
+ 'demografie|de studie van de opbouw en de groei van een bevolking|In de ~ kijk je naar geboorte, sterfte en migratie.|aardrijkskunde',
+ 'vergrijzing|het groeien van het aandeel ouderen in de bevolking|Door de ~ zijn er meer zorgmedewerkers nodig.|aardrijkskunde',
+ 'broeikaseffect|het vasthouden van warmte in de dampkring door gassen zoals koolstofdioxide|Door het versterkte ~ wordt het op aarde warmer.|aardrijkskunde',
+ 'dekolonisatie|het proces waarin koloniën onafhankelijk werden|Na de Tweede Wereldoorlog begon de ~ van Indonesië.|geschiedenis',
+ 'ideologie|een samenhangend geheel van ideeën over hoe de samenleving moet zijn|Het communisme is een ~.|geschiedenis',
+ 'totalitair|waarbij de staat alles in het leven van burgers wil bepalen|Een ~ regime duldt geen kritiek.|geschiedenis',
+ 'emancipatie|het krijgen van gelijke rechten door een groep die achtergesteld was|Door de ~ kregen vrouwen in Nederland in 1919 kiesrecht.|geschiedenis',
+ 'homeostase|het constant houden van de omstandigheden binnen in het lichaam|Zweten helpt bij de ~: je lichaam blijft rond de 37 graden.|biologie',
+ 'enzym|een eiwit dat een reactie in het lichaam versnelt|Een ~ in je speeksel breekt zetmeel af.|biologie',
+ 'atoom|het kleinste deeltje van een element|Een ~ bestaat uit een kern met elektronen eromheen.|scheikunde',
+ 'evenredig|als de ene hoeveelheid twee keer zo groot wordt, wordt de andere ook twee keer zo groot|De prijs is ~ met het aantal kilo\'s.|wiskunde'
+]);
+// ---------- niveau 10 (klas 4, 3F) ----------
+WOORDENLIJN(10,'schooltaal',[
+ 'coherent|logisch samenhangend|Het betoog is ~: elke alinea sluit aan op de vorige.',
+ 'ambigu|voor meer dan één uitleg vatbaar|De zin "Ik zag de man met de verrekijker" is ~.',
+ 'marginaal|heel klein of onbelangrijk|Het verschil tussen de twee merken is ~: je proeft het nauwelijks.',
+ 'substantieel|aanzienlijk, van wezenlijk belang|Het verschil is ~: bijna de helft minder.',
+ 'consensus|overeenstemming binnen een groep|Over de oorzaak van de opwarming bestaat brede wetenschappelijke ~.',
+ 'pragmatisch|praktisch, gericht op wat werkt|Laten we ~ zijn: we hebben maar één middag.',
+ 'retorisch|gericht op overtuigen door de manier van spreken|Die vraag is ~: de spreker verwacht geen antwoord.',
+ 'reflecteren|terugkijken op wat je gedaan hebt en daarover nadenken|Na de stage moet je ~ op wat je hebt geleerd.',
+ 'legitimeren|rechtvaardigen, als terecht laten zien|Met dat onderzoek probeert de minister het besluit te ~.',
+ 'selectief|met alleen een deel, kieskeurig|Hij citeert ~: alleen de zinnen die hem goed uitkomen.',
+ 'abstract|niet tastbaar, alleen als idee|Vrijheid is een ~ begrip.',
+ 'anekdote|een kort, persoonlijk verhaal als voorbeeld|De spreker begon met een grappige ~ over zijn eerste werkdag.'
+]);
+WOORDENLIJN(10,'vaktaal',[
+ 'conjunctuur|de schommelingen in de economie, van groei naar krimp en terug|Bij een slechte ~ verliezen meer mensen hun baan.|economie',
+ 'inflatie|het stijgen van de prijzen, waardoor je met hetzelfde geld minder kunt kopen|Door de hoge ~ werden de boodschappen duurder.|economie',
+ 'subsidie|geld dat de overheid geeft om iets te stimuleren|Met ~ van de gemeente kon de club nieuwe doelen kopen.|economie',
+ 'soevereiniteit|het hoogste gezag van een staat over zijn eigen gebied|Een land met ~ beslist zelf over zijn wetten.|maatschappij',
+ 'trias politica|de verdeling van de macht over een wetgevende, een uitvoerende en een rechterlijke macht|Door de ~ heeft niemand alle macht in handen.|maatschappij',
+ 'annexatie|het inlijven van een gebied door een staat|De ~ van de Krim door Rusland in 2014 werd door veel landen veroordeeld.|geschiedenis',
+ 'Holocaust|de moord op zes miljoen Joden door nazi-Duitsland|Het Nationaal Holocaustmuseum in Amsterdam vertelt over de ~.|geschiedenis',
+ 'mitose|de celdeling waarbij twee cellen met dezelfde chromosomen ontstaan|Bij ~ ontstaan uit één cel twee gelijke cellen.|biologie',
+ 'evolutie|de geleidelijke verandering van soorten over heel veel generaties|Darwin schreef over ~ door natuurlijke selectie.|biologie',
+ 'oxidatie|een reactie van een stof met zuurstof|Roest ontstaat door ~ van ijzer.|scheikunde',
+ 'vermogen|de hoeveelheid energie per seconde, gemeten in watt|Een waterkoker met een groot ~ kookt het water snel.|natuurkunde',
+ 'exponentieel|steeds sneller groeiend, met telkens hetzelfde groeipercentage|Het aantal bacteriën groeit ~: elk uur verdubbelt het.|wiskunde'
+]);
+// ---------- niveau 11 (klas 5) ----------
+WOORDENLIJN(11,'schooltaal',[
+ 'paradigma|een algemeen aanvaard denkkader in een vakgebied|Darwin zorgde voor een nieuw ~ in de biologie.',
+ 'impliceren|als gevolg hebben, zonder het letterlijk te zeggen|Zijn stilte leek te ~ dat hij het er niet mee eens was.',
+ 'inherent|onlosmakelijk ermee verbonden|Risico is ~ aan ondernemen.',
+ 'arbitrair|willekeurig, zonder duidelijke reden|De grens van achttien jaar is enigszins ~.',
+ 'evident|duidelijk, zonneklaar|Het is ~ dat roken schadelijk is.',
+ 'fenomeen|een verschijnsel|Het noorderlicht is een prachtig ~.',
+ 'discrepantie|een verschil tussen dingen die gelijk zouden moeten zijn|Er is een ~ tussen wat de politicus zegt en wat hij doet.',
+ 'eloquent|welsprekend|Ze hield een ~ pleidooi voor meer groen in de stad.',
+ 'polariseren|tegenstellingen tussen groepen groter maken|Sociale media kunnen een discussie ~.',
+ 'preventie|het voorkomen van iets ongewensts|Sporten helpt bij de ~ van hart- en vaatziekten.',
+ 'verifiëren|controleren of iets klopt|Journalisten moeten hun bronnen ~.',
+ 'pluriform|veelvormig, met veel verschillende soorten|Nederland heeft een ~ medialandschap.'
+]);
+WOORDENLIJN(11,'vaktaal',[
+ 'begrotingstekort|het tekort als de overheid meer uitgeeft dan ze ontvangt|Door de crisis liep het ~ op.|economie',
+ 'protectionisme|het beschermen van de eigen economie, bijvoorbeeld met invoerheffingen|Door ~ worden buitenlandse producten duurder.|economie',
+ 'coalitie|een samenwerking van partijen die samen de regering vormen|Na de verkiezingen vormden drie partijen een ~.|maatschappij',
+ 'referendum|een volksstemming over één onderwerp|In 2005 stemden de Nederlanders in een ~ tegen de Europese grondwet.|geschiedenis',
+ 'nationalisme|het sterk benadrukken van de eigen natie|In de negentiende eeuw groeide het ~ in Europa.|geschiedenis',
+ 'verzuiling|de indeling van de samenleving in groepen met eigen scholen, kranten en partijen|Door de ~ las een katholiek gezin een katholieke krant.|geschiedenis',
+ 'genotype|de erfelijke aanleg van een organisme|Het ~ bepaalt samen met het milieu het fenotype.|biologie',
+ 'isotoop|een atoom van hetzelfde element met een ander aantal neutronen|Koolstof-14 is een ~ waarmee je de ouderdom van fossielen bepaalt.|scheikunde',
+ 'elektrolyse|het ontleden van een stof met elektrische stroom|Met ~ kun je water splitsen in waterstof en zuurstof.|scheikunde',
+ 'frequentie|het aantal trillingen per seconde, gemeten in hertz|Een hoge toon heeft een hoge ~.|natuurkunde',
+ 'afgeleide|een functie die op elk punt de helling van een andere functie geeft|Met de ~ bereken je hoe steil de grafiek in een punt is.|wiskunde',
+ 'logaritme|de exponent waarmee je het grondtal moet verheffen om een getal te krijgen|De ~ met grondtal 10 van 1000 is 3.|wiskunde'
+]);
+// ---------- niveau 12 (klas 6, 4F) ----------
+WOORDENLIJN(12,'schooltaal',[
+ 'dichotomie|een scherpe tweedeling|Het betoog rust op een valse ~ tussen economie en milieu.',
+ 'tautologie|het zeggen van hetzelfde met andere woorden|"Hij is oud en bejaard" is een ~.',
+ 'connotatie|de gevoelswaarde of bijbetekenis van een woord|"Dictator" heeft een negatieve ~.',
+ 'nuance|een klein verschil in betekenis of in kleur|In het debat ging elke ~ verloren: alles werd zwart-wit.',
+ 'antithese|een tegenstelling, vaak als stijlfiguur|"Klein van stuk, groot van geest" is een ~.',
+ 'empirie|kennis die gebaseerd is op waarneming en ervaring|Zijn theorie wordt niet gesteund door de ~.',
+ 'normatief|zeggend hoe iets zou moeten zijn|Die uitspraak is ~: ze zegt wat er zou moeten gebeuren.',
+ 'deductie|een redenering van het algemene naar het bijzondere|"Alle mensen zijn sterfelijk, Socrates is een mens, dus Socrates is sterfelijk" is een ~.',
+ 'inductie|een redenering van losse waarnemingen naar een algemene regel|Uit honderd witte zwanen afleiden dat alle zwanen wit zijn, is een ~.',
+ 'pejoratief|met een negatieve, kleinerende bijklank|"Kliek" is een ~ woord voor een groep.',
+ 'ambivalent|met tegenstrijdige gevoelens|Ze stond ~ tegenover de verhuizing: blij en verdrietig tegelijk.',
+ 'autonomie|zelfstandigheid, het recht om zelf te beslissen|Scholen hebben veel ~ bij het kiezen van hun lesmethode.'
+]);
+WOORDENLIJN(12,'vaktaal',[
+ 'deflatie|een daling van het algemene prijsniveau|Bij ~ stellen mensen aankopen uit, omdat het later goedkoper is.|economie',
+ 'marktfalen|een situatie waarin de vrije markt niet tot de beste uitkomst leidt|Luchtvervuiling door fabrieken is een voorbeeld van ~.|economie',
+ 'rechtsstaat|een staat waarin ook de overheid zich aan de wet moet houden|In een ~ kan een burger de overheid voor de rechter dagen.|maatschappij',
+ 'geopolitiek|de invloed van ligging en grondstoffen op de macht van staten|De strijd om de grondstoffen onder de Noordpool is een kwestie van ~.|aardrijkskunde',
+ 'historiografie|de geschiedschrijving en hoe die door de tijd verandert|In de ~ wordt de Gouden Eeuw tegenwoordig kritischer bekeken.|geschiedenis',
+ 'anachronisme|iets wat niet past in de tijd waarin het wordt geplaatst|Een ridder met een polshorloge in een film is een ~.|geschiedenis',
+ 'wapenwedloop|het steeds meer en betere wapens maken om de tegenstander voor te blijven|Tijdens de Koude Oorlog was er een ~ met kernwapens.|geschiedenis',
+ 'mutatie|een verandering in het DNA|Door een ~ kan een bacterie ongevoelig worden voor een antibioticum.|biologie',
+ 'entropie|een maat voor de wanorde in een systeem|In een geïsoleerd systeem neemt de ~ nooit af.|natuurkunde',
+ 'evenwichtsreactie|een reactie die beide kanten op verloopt|Bij een ~ ontstaan de beginstoffen ook weer uit de reactieproducten.|scheikunde',
+ 'integraal|een berekening van de oppervlakte onder een grafiek|Met een ~ bereken je de oppervlakte onder de grafiek.|wiskunde',
+ 'asymptoot|een lijn die een grafiek steeds dichter nadert zonder hem te raken|De grafiek van y = 1/x heeft de x-as als ~.|wiskunde'
+]);
+// uitbreiding: bij bestaande accounts tellen deze leerdoelen pas mee als ze geoefend zijn (voortgang zakt niet)
+LDS.slice(NIEUW_WL_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,19) });
+
+// ===== Korte schrijf- en spreekopdrachten: eerst een voorbeeld, dan zelf doen, dan zelf nakijken met een checklist =====
+// Waarom: schrijven en spreken staan in de nieuwe kerndoelen, en de app had vooral herkennen en kiezen (inspectiepunt 9).
+// Een opdracht heeft: taak, voorbeeld (een goed uitgewerkt antwoord), checklist (waar let je op) en een meerkeuzevraag
+// over de aanpak (die komt in toetsen, want een eigen tekst kan de app niet nakijken).
+// Bij spreken neemt de app niets op (anoniem door ontwerp): het kind zegt het hardop en mag steekwoorden typen.
+// Alleen voor oefenen (oefen:true): niet in de instaptoets of de niveautoets.
+const NIEUW_OPDR_LDS = LDS.length;
+function OPDRACHT(def,taken){
+  return L(Object.assign({dom:'Z',oefen:true,opdrachtLd:true,
+    gen:r=>{ const t=r.pick(taken); return {t,q:parseMC(t.mc)} },
+    vraag:v=>v.q.vraag,
+    opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'',def.tag||'formuleren'])),
+    goedUitleg:v=>v.q.uitleg||''
+  },def));
+}
+const _vormenOpdr=vormen;
+vormen=function(ld){ const v=_vormenOpdr(ld); if(ld.opdrachtLd) v.push('opdracht','opdracht','opdracht'); return v };
+const _maakItemOpdr=maakItem;
+maakItem=function(id,opt={}){
+  const ld=LD[id]; const oefenen=['oefen','nieuw','onderhoud'].includes(opt.bron||'oefen');
+  if(ld&&ld.opdrachtLd&&!oefenen&&opt.vorm==='opdracht') opt=Object.assign({},opt,{vorm:'mc'});
+  let it=_maakItemOpdr(id,opt);
+  // eerste keer en bij gewoon oefenen: de echte opdracht; in toetsen alleen de meerkeuzevraag
+  if(ld&&ld.opdrachtLd&&oefenen&&!opt.vorm&&it.vorm==='mc'&&opt.bron==='nieuw') it=_maakItemOpdr(id,Object.assign({},opt,{vorm:'opdracht'}));
+  if(it.vorm==='opdracht'){ if(!oefenen) it=_maakItemOpdr(id,Object.assign({},opt,{vorm:'mc'})); else it.opdr=it.v.t }
+  return it };
+TREDE_LABEL.opdracht='Zelf schrijven of spreken';
+const _itemHtmlOpdr=itemHtml;
+itemHtml=function(it){
+  if(it.vorm!=='opdracht') return _itemHtmlOpdr(it);
+  const o=it.opdr, spreek=o.soort==='spreek';
+  return `<div class="vraag">${o.taak}</div>
+    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld</summary><div class="leestekst">${o.voorbeeld}</div></details>
+    <label class="label">${spreek?'Oefen het hardop: zeg het tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Schrijf nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
+    <textarea id="eigen" rows="${spreek?3:6}" placeholder="${spreek?'Mijn steekwoorden…':'Mijn tekst…'}" autocapitalize="sentences"></textarea>
+    <div id="opdrCheck" hidden><label class="label">Kijk je eigen ${spreek?'verhaal':'tekst'} na. Vink aan wat je goed hebt gedaan.</label>${o.check.map((c,i)=>`<label class="checkrij"><input type="checkbox" data-i="${i}"> ${c}</label>`).join('')}</div>`;
+};
+// stap 1: zelf schrijven of hardop oefenen; stap 2: nakijken met de checklist
+function opdrachtStap(){
+  const it=Q.it, o=it.opdr; Q.ofase=(Q.ofase||0)+1;
+  if(Q.ofase===1){
+    const tekst=($('#eigen').value||'').trim(), n=tekst?tekst.split(/\s+/).length:0;
+    if(o.soort!=='spreek'&&n<(o.min||10)){ Q.ofase=0; melding(`Schrijf eerst je tekst: minstens ${o.min||10} woorden (nu ${n}).`); return }
+    $('#eigen').disabled=true; $('#opdrCheck').hidden=false; $('#kCheck').textContent='Klaar met nakijken'; return;
+  }
+  const vink=$$('#opdrCheck input'); const aantal=vink.filter(x=>x.checked).length, alles=aantal===vink.length;
+  Q.klaar=true; vink.forEach(x=>x.disabled=true);
+  const res={goed:alles,zeker:null,gegeven:`checklist ${aantal}/${vink.length}`,juist:'',mis:''};
+  try{ itemEvent(it,res) }catch(e){}
+  onthoudBegin(it); verwerk(it,res); SES.res.push(res.goed); SES.recent.push(it.ld);
+  const mist=o.check.filter((c,i)=>!vink[i].checked);
+  $('#qfb').innerHTML=`<div class="fb ${alles?'goed':'hint'}"><b>${alles?'Goed gedaan! Je tekst voldoet aan de hele checklist.':'Bijna. Verbeter dit nog in je hoofd of op papier:'}</b>${mist.length?`<ul>${mist.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="klein">Tip: lees het voorbeeld nog een keer en vergelijk het met jouw ${o.soort==='spreek'?'verhaal':'tekst'}.</p></div>`;
+  $('#qknoppen').innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
+}
+
+// ---------- schrijfopdrachten ----------
+const OPS=(taak,voorbeeld,check,min,mc)=>({soort:'schrijf',taak,voorbeeld,check,min,mc});
+const OPP=(taak,voorbeeld,check,mc)=>({soort:'spreek',taak,voorbeeld,check,min:0,mc});
+OPDRACHT({id:'Z3.schrijfopdracht',niv:3,sub:'schrijven',naam:'Zelf schrijven: een kort verslag of bericht',
+  uitleg:'Bedenk eerst wat je wilt vertellen. Schrijf dan in een paar zinnen: wie, wat, waar en wanneer. Begin elke zin met een hoofdletter en eindig met een punt.'},[
+ OPS('Schrijf aan je oma wat je vorige week op school hebt gedaan. Vertel over één ding.',
+  'Lieve oma,<br>Vorige week hebben we in de klas een vogelhuisje gemaakt. Ik heb het hout geschuurd en mijn vriend Ali heeft de spijkers erin getikt. Nu hangt het huisje in de tuin van school. Er woont al een koolmees in!<br>Groetjes, Sam',
+  ['Ik begin met een aanhef, zoals "Lieve oma,".','Ik vertel over één ding: wat, wie en waar.','Elke zin begint met een hoofdletter en eindigt met een punt.','Ik sluit af met een groet en mijn naam.'],20,
+  'Waarmee begin je een bericht aan je oma?|met een aanhef, zoals "Lieve oma,"|met je naam§Je naam zet je aan het eind, onder de groet.|met "Doei!"§Doei zeg je aan het eind, en het is een beetje kort voor een bericht.|met een vraag over het weer§Dat kan in het bericht, maar je begint met een aanhef.'),
+ OPS('Schrijf hoe je een boterham met kaas maakt. Gebruik woorden als eerst, dan en daarna.',
+  'Eerst pak je een boterham. Dan smeer je er een beetje boter op. Daarna leg je een plak kaas op de boterham. Tot slot doe je er nog een boterham bovenop. Klaar!',
+  ['Ik zet de stappen in de goede volgorde.','Ik gebruik woorden als eerst, dan, daarna en tot slot.','Iemand anders kan het nadoen met mijn uitleg.','Elke zin begint met een hoofdletter en eindigt met een punt.'],20,
+  'Welk woord gebruik je voor de laatste stap?|tot slot|eerst§Eerst gebruik je voor de eerste stap.|dan§Dan gebruik je voor een stap in het midden.|omdat§Omdat geeft een reden, geen volgorde.'),
+ OPS('Schrijf over je lievelingsdier. Vertel hoe het eruitziet en waarom je het leuk vindt.',
+  'Mijn lievelingsdier is de otter. Een otter heeft een bruine vacht en een lange staart. Hij kan heel goed zwemmen en vangt vissen. Ik vind de otter leuk, omdat hij altijd lijkt te spelen. Soms drijft hij op zijn rug in het water.',
+  ['Ik noem mijn lievelingsdier in de eerste zin.','Ik vertel hoe het dier eruitziet.','Ik geef een reden met "omdat".','Elke zin begint met een hoofdletter en eindigt met een punt.'],25,
+  'Hoe vertel je waarom je het dier leuk vindt?|met een zin met "omdat"|met een zin met "en"§Met "en" zet je dingen achter elkaar, maar je geeft geen reden.|met alleen de naam van het dier§Dan weet de lezer nog niet waarom.|met een vraag aan de lezer§Een vraag geeft geen reden.')
+]);
+OPDRACHT({id:'Z4.schrijfopdracht',niv:4,sub:'schrijven',naam:'Zelf schrijven: uitnodiging en uitleg',
+  uitleg:'Denk aan je lezer: wat moet die weten? Zet de belangrijkste informatie bovenaan. Lees je tekst daarna nog één keer na.'},[
+ OPS('Schrijf een uitnodiging voor je verjaardagsfeestje.',
+  'Hoi Noor,<br>Ik word negen jaar en dat wil ik vieren! Kom je ook naar mijn feestje?<br>Wanneer: zaterdag 14 maart, van 14.00 tot 17.00 uur<br>Waar: Lindelaan 12 in Heiloo<br>We gaan naar de klimhal, dus trek makkelijke kleren aan.<br>Laat je het voor woensdag weten?<br>Groetjes, Daan',
+  ['Ik schrijf wie ik uitnodig en waarvoor.','Ik schrijf wanneer het is: de datum en de tijd.','Ik schrijf waar het is.','Ik vraag of de ander laat weten of die komt.'],30,
+  'Wat moet zeker in een uitnodiging staan?|wanneer en waar het feest is|hoe oud de gasten zijn§Dat weet je zelf al; de gast moet weten wanneer en waar.|wat je cadeau wilt§Dat mag, maar het belangrijkste is wanneer en waar.|wie er níét komt§Dat hoeft de lezer niet te weten.'),
+ OPS('Je klasgenoot was ziek. Schrijf een kort berichtje over wat jullie vandaag in de klas hebben gedaan.',
+  'Hoi Lotte,<br>Beterschap! Vandaag hebben we bij rekenen breuken geoefend, blz. 34 en 35. Bij taal hebben we een gedicht over de herfst geschreven. Morgen moet je je leesboek meenemen, want dan is er een boekenkring. Tot snel!<br>Groetjes, Mila',
+  ['Ik begin vriendelijk, bijvoorbeeld met "Beterschap!".','Ik noem per vak kort wat we gedaan hebben.','Ik schrijf wat de ander morgen moet meenemen of doen.','Ik lees mijn bericht na op hoofdletters en punten.'],30,
+  'Wat is het belangrijkste in dit bericht?|wat de ander moet weten om morgen weer mee te kunnen doen|hoe leuk je eigen dag was§Het bericht is voor je zieke klasgenoot: die moet weten wat hij gemist heeft.|wie er naast je zat§Dat is niet belangrijk voor de lezer.|een grap over de juf§Dat mag, maar het belangrijkste is de informatie.'),
+ OPS('Schrijf in een paar zinnen waarom je school een moestuin zou moeten hebben.',
+  'Onze school moet een moestuin krijgen. Kinderen leren dan hoe groente groeit. Ook zijn we dan meer buiten, en dat is gezond. Bovendien kunnen we de groente opeten bij de kookles. Daarom vind ik dat er een moestuin moet komen.',
+  ['Ik zeg in de eerste zin wat ik vind.','Ik geef minstens twee redenen.','Ik gebruik woorden als ook, bovendien of daarom.','Ik eindig met een zin die mijn mening herhaalt.'],30,
+  'Hoe overtuig je de lezer het best?|door je mening te geven en die met redenen te ondersteunen|door je mening heel vaak te herhalen§Herhalen is geen reden. Een lezer wil weten waarom.|door alleen te zeggen dat iedereen het wil§Dat is geen echte reden, en het is misschien niet waar.|door het niet te zeggen§Dan weet de lezer niet wat je vindt.')
+]);
+OPDRACHT({id:'Z5.schrijfopdracht',niv:5,sub:'schrijven',naam:'Zelf schrijven: e-mail, uitleg en mening',
+  uitleg:'Schrijf voor een echte lezer. Begin met waar het om gaat, zet bij elk nieuw punt een nieuwe alinea en controleer daarna je spelling.'},[
+ OPS('Schrijf een e-mail aan de directeur met een idee voor het schoolplein.',
+  'Beste meneer De Vries,<br><br>Ik ben Yara uit groep 7. Ik heb een idee voor het schoolplein: een bankje in de schaduw van de grote boom.<br><br>In de pauze willen veel kinderen even rustig zitten, maar er is nu geen plek voor. Met een bankje kunnen ze daar praten of lezen.<br><br>Zou u erover willen nadenken? Ik help graag mee om geld in te zamelen.<br><br>Met vriendelijke groet,<br>Yara',
+  ['Ik gebruik een nette aanhef, zoals "Beste meneer De Vries,".','Ik zeg in het begin wie ik ben en wat mijn idee is.','Ik leg uit waarom het een goed idee is.','Ik sluit netjes af met "Met vriendelijke groet" en mijn naam.'],40,
+  'Welke afsluiting past bij een e-mail aan de directeur?|Met vriendelijke groet,|Doei!§Dat is te los voor een e-mail aan de directeur.|Xoxo§Dat schrijf je aan een vriend, niet aan de directeur.|Tot zo!§Dat past bij een berichtje aan een vriend.'),
+ OPS('Leg in een korte tekst uit hoe een fietsband plakken werkt, voor iemand die het nog nooit heeft gedaan.',
+  'Zo plak je een fietsband. Eerst haal je de binnenband uit de buitenband. Daarna pomp je hem op en houd je hem in een bak water. Waar luchtbelletjes komen, zit het gat. Maak die plek droog en schuur hem een beetje ruw. Doe er lijm op en wacht even. Dan druk je de pleister stevig op het gat. Tot slot stop je de band terug en pomp je hem op.',
+  ['Ik noem in de eerste zin wat ik ga uitleggen.','Ik zet de stappen in de goede volgorde.','Ik gebruik volgordewoorden, zoals eerst, daarna en tot slot.','Iemand die het niet kan, snapt het met mijn tekst.'],40,
+  'Waarom gebruik je in een uitleg woorden als eerst, daarna en tot slot?|zodat de lezer de volgorde van de stappen ziet|zodat de tekst langer wordt§Langer is niet het doel; de lezer moet de volgorde snappen.|omdat dat verplicht is in elke tekst§Niet in elke tekst. Bij een uitleg in stappen helpen ze wel.|zodat je geen punten hoeft te zetten§Je zet nog steeds punten aan het eind van elke zin.'),
+ OPS('Moeten kinderen elke dag huiswerk krijgen? Schrijf je mening in een korte alinea.',
+  'Ik vind dat kinderen niet elke dag huiswerk moeten krijgen. Na school hebben kinderen ook tijd nodig om te spelen en te sporten. Bovendien leer je in de klas al veel. Toch kan een beetje huiswerk soms helpen, bijvoorbeeld voor een toets. Daarom vind ik: af en toe huiswerk is goed, maar niet elke dag.',
+  ['Ik geef in de eerste zin mijn mening.','Ik geef minstens twee argumenten.','Ik noem ook een tegenargument, met "toch" of "maar".','Ik eindig met een conclusie, bijvoorbeeld met "daarom".'],40,
+  'Waarom noem je in je tekst ook een tegenargument?|zodat je laat zien dat je ook aan de andere kant hebt gedacht|zodat je mening verandert§Je mening blijft hetzelfde; je laat alleen zien dat je goed hebt nagedacht.|omdat een tekst anders te kort is§Het gaat niet om de lengte, maar om een eerlijke afweging.|zodat de lezer niet weet wat je vindt§Je mening moet juist duidelijk blijven.')
+]);
+OPDRACHT({id:'Z6.schrijfopdracht',niv:6,sub:'schrijven',naam:'Zelf schrijven: samenvatten en een brief',
+  uitleg:'Bepaal eerst je doel en je lezer. Maak een korte planning in steekwoorden. Schrijf daarna in alinea\'s, en lees je tekst na op spelling en op de volgorde.'},[
+ OPS('Vat deze tekst samen in twee of drie zinnen:<br><i>Bijen zijn erg belangrijk voor de natuur. Ze vliegen van bloem naar bloem en nemen daarbij stuifmeel mee. Zo zorgen ze ervoor dat planten vruchten en zaden kunnen maken. Zonder bijen zouden er veel minder appels, peren en aardbeien zijn. Helaas gaat het slecht met de bijen. Er zijn minder bloemen en er worden veel bestrijdingsmiddelen gebruikt. Daarom zaaien steeds meer mensen bloemen in hun tuin.</i>',
+  'Bijen zijn belangrijk, omdat ze stuifmeel van bloem naar bloem brengen. Daardoor kunnen planten vruchten maken. Het gaat slecht met de bijen door minder bloemen en door bestrijdingsmiddelen, daarom zaaien mensen meer bloemen.',
+  ['Mijn samenvatting is veel korter dan de tekst.','Ik heb alleen de belangrijkste informatie opgeschreven.','Ik heb het in mijn eigen woorden gezegd.','Ik heb geen eigen mening toegevoegd.'],20,
+  'Wat hoort níét in een samenvatting?|je eigen mening over het onderwerp|de hoofdgedachte van de tekst§Die hoort er juist in: het is het belangrijkste.|het onderwerp van de tekst§Het onderwerp hoort er juist in.|de belangrijkste oorzaak§Belangrijke informatie hoort er wel in.'),
+ OPS('Schrijf een brief aan de gemeente over een gevaarlijk kruispunt bij jouw school.',
+  'Geachte heer, mevrouw,<br><br>Ik ben leerling van groep 8 van basisschool De Regenboog. Ik schrijf u over het kruispunt van de Dorpsstraat en de Kerkweg.<br><br>Elke ochtend fietsen daar veel kinderen naar school. Auto\'s rijden er vaak te hard, en er is geen zebrapad. Vorige week werd een klasgenoot bijna aangereden.<br><br>Wilt u daar een zebrapad of een drempel aanleggen? Dan wordt het kruispunt veel veiliger.<br><br>Met vriendelijke groet,<br>Jesse van Dam',
+  ['Ik gebruik een formele aanhef, zoals "Geachte heer, mevrouw,".','In de inleiding staat wie ik ben en waarover ik schrijf.','In het middenstuk leg ik het probleem uit met een voorbeeld.','In het slot vraag ik duidelijk wat de gemeente moet doen.'],50,
+  'Waarom schrijf je in een formele brief "u" en niet "je"?|omdat je iemand schrijft die je niet kent, en dan ben je beleefd|omdat "je" fout gespeld is§"Je" is goed gespeld, maar in een formele brief is het te los.|omdat de brief dan korter wordt§Het gaat om beleefdheid, niet om de lengte.|omdat de gemeente een kind is§De gemeente is een organisatie met volwassenen.'),
+ OPS('Schrijf een recensie van een boek dat je gelezen hebt.',
+  'Het boek "Dummie de mummie" van Tosca Menten gaat over Goos, die een mummie in huis krijgt. Dummie is vierduizend jaar oud en moet wennen aan het moderne leven. Dat zorgt voor grappige momenten. Ik vond het boek spannend, omdat Dummie steeds gevaar loopt. Het is wel jammer dat het einde een beetje snel gaat. Ik geef het boek vier sterren en raad het aan aan kinderen van negen tot twaalf jaar.',
+  ['Ik noem de titel en de schrijver.','Ik vertel kort waar het boek over gaat, zonder het einde te verklappen.','Ik geef mijn mening met redenen: wat was goed en wat minder?','Ik zeg voor wie het boek geschikt is.'],50,
+  'Wat doe je níét in een recensie?|het hele einde verklappen|de titel noemen§De titel hoort er juist in.|je mening geven§Je mening is juist het belangrijkste deel van een recensie.|zeggen voor wie het boek is§Dat helpt de lezer juist.')
+]);
+OPDRACHT({id:'Z7.schrijfopdracht',niv:7,sub:'schrijven',naam:'Zelf schrijven: zakelijke e-mail en betogende alinea',
+  uitleg:'Kies het goede register: formeel voor een onbekende of een organisatie, informeel voor vrienden. Bouw elke alinea op met een kernzin en uitleg.'},[
+ OPS('Je hebt online schoenen besteld, maar je hebt de verkeerde maat gekregen. Schrijf een e-mail aan de webwinkel.',
+  'Geachte heer, mevrouw,<br><br>Op 2 maart heb ik bij u een paar sportschoenen besteld (bestelnummer 48213). Ik heb maat 39 besteld, maar ik heb maat 37 ontvangen.<br><br>Ik wil de schoenen graag ruilen voor maat 39. Kunt u mij laten weten hoe ik ze kan terugsturen?<br><br>Bij voorbaat dank.<br><br>Met vriendelijke groet,<br>Sara de Wit',
+  ['Ik gebruik een formele aanhef en afsluiting.','Ik noem de gegevens die de winkel nodig heeft (datum, bestelnummer).','Ik zeg precies wat het probleem is.','Ik vraag duidelijk wat ik wil (ruilen of geld terug).'],50,
+  'Waarom noem je het bestelnummer?|zodat de winkel snel kan zien om welke bestelling het gaat|omdat het een geheim nummer is§Het is geen geheim; het helpt de winkel juist om je bestelling te vinden.|zodat de e-mail langer wordt§Het gaat om nuttige informatie, niet om de lengte.|omdat de winkel anders boos wordt§Het is gewoon handig voor de winkel, niet om boosheid te voorkomen.'),
+ OPS('Schrijf een betogende alinea: moet de schoolkantine alleen gezond eten verkopen?',
+  'De schoolkantine moet alleen gezond eten verkopen. Jongeren eten nu vaak te veel suiker en vet, en op school brengen ze een groot deel van de dag door. Als de kantine alleen gezonde producten heeft, kiezen leerlingen vanzelf beter. Tegenstanders zeggen dat leerlingen dan buiten school ongezond eten gaan halen. Dat kan, maar de school geeft dan wel het goede voorbeeld.',
+  ['Mijn eerste zin is een duidelijk standpunt (kernzin).','Ik geef minstens één argument met uitleg.','Ik weerleg een tegenargument.','Ik gebruik signaalwoorden, zoals want, als, maar en dus.'],50,
+  'Wat is de kernzin van een betogende alinea?|de zin met je standpunt, meestal de eerste zin|de langste zin van de alinea§Lengte zegt niets; de kernzin bevat het standpunt.|de zin met een tegenargument§Het tegenargument komt later, de kernzin is je standpunt.|de zin met een vraag§Een kernzin is een duidelijke bewering, geen vraag.'),
+ OPS('Schrijf een kort verslag van een excursie of schoolreis (wie, wat, waar, wanneer en wat je hebt geleerd).',
+  'Op dinsdag 8 oktober ging klas 1B naar het Zuiderzeemuseum in Enkhuizen. In het buitenmuseum zagen we hoe vissers vroeger leefden. We mochten zelf touw slaan en vis roken. Het meest leerde ik over de afsluiting van de Zuiderzee in 1932: daardoor verdween het werk van veel vissers. Het was een leerzame dag.',
+  ['Ik noem wie, wat, waar en wanneer in de eerste zinnen.','Ik beschrijf de activiteiten in de goede volgorde.','Ik vertel wat ik heb geleerd.','Ik schrijf in de verleden tijd.'],50,
+  'In welke tijd schrijf je meestal een verslag van iets wat al gebeurd is?|in de verleden tijd|in de toekomende tijd§Het is al gebeurd, dus je gebruikt de verleden tijd.|alleen in de tegenwoordige tijd§Dat kan soms, maar meestal gebruik je de verleden tijd.|in de gebiedende wijs§De gebiedende wijs gebruik je voor opdrachten, niet voor een verslag.')
+]);
+OPDRACHT({id:'Z8.schrijfopdracht',niv:8,sub:'schrijven',naam:'Zelf schrijven: samenvatting, klacht en betoog',
+  uitleg:'Maak een bouwplan: inleiding, middenstuk en slot. Gebruik per alinea één hoofdgedachte en verbind de alinea\'s met signaalwoorden.'},[
+ OPS('Vat in maximaal 50 woorden samen waarom slapen belangrijk is voor tieners. Gebruik eigen woorden.<br><i>Tieners hebben acht tot tien uur slaap per nacht nodig. Tijdens de slaap verwerkt het brein wat je overdag hebt geleerd. Wie te weinig slaapt, kan zich slechter concentreren en wordt sneller prikkelbaar. Toch slapen veel jongeren te kort, onder andere doordat ze \'s avonds lang op hun telefoon zitten. Het blauwe licht van een scherm maakt het moeilijker om in slaap te vallen.</i>',
+  'Tieners hebben acht tot tien uur slaap nodig, omdat de hersenen dan verwerken wat ze geleerd hebben. Met te weinig slaap concentreer je je slechter en ben je sneller geïrriteerd. Veel jongeren slapen te kort, onder meer door schermgebruik in de avond.',
+  ['Mijn samenvatting heeft niet meer dan 50 woorden.','De belangrijkste oorzaak en gevolgen staan erin.','Ik gebruik mijn eigen woorden en geen hele zinnen uit de tekst.','Mijn samenvatting is ook te begrijpen zonder de tekst.'],25,
+  'Wat doe je als je in eigen woorden samenvat (parafraseren)?|je zegt hetzelfde, maar met andere woorden en korter|je kopieert de belangrijkste zinnen precies§Dat is citeren, geen samenvatten in eigen woorden.|je voegt je eigen mening toe§Een samenvatting is neutraal.|je verandert wat de schrijver bedoelt§De betekenis moet juist hetzelfde blijven.'),
+ OPS('Schrijf een klachtbrief aan een busmaatschappij: de bus naar school is al weken vaak te laat.',
+  'Geachte heer, mevrouw,<br><br>Ik reis elke ochtend met buslijn 5 naar school. Sinds begin februari komt de bus van 7.42 uur bijna elke dag tien tot vijftien minuten te laat. Daardoor kom ik regelmatig te laat op school en moet ik me melden bij de conciërge.<br><br>Ik begrijp dat er soms files zijn, maar dit gebeurt structureel. Ik verzoek u daarom de dienstregeling aan te passen of een extra bus in te zetten.<br><br>Ik zie uw reactie graag tegemoet.<br><br>Met vriendelijke groet,<br>Thomas Bakker',
+  ['Ik beschrijf het probleem precies (lijn, tijd, hoe lang al).','Ik leg uit welke gevolgen het heeft.','Ik blijf beleefd en zakelijk, ook al ben ik boos.','Ik vraag om een concrete oplossing.'],60,
+  'Waarom blijf je beleefd in een klachtbrief?|omdat je dan serieuzer genomen wordt en eerder een oplossing krijgt|omdat je eigenlijk niet boos mag zijn§Je mag best boos zijn, maar zakelijk blijven werkt beter.|omdat beleefde brieven korter zijn§Beleefdheid heeft niets met de lengte te maken.|omdat het bedrijf anders je brief niet mag lezen§Het bedrijf leest hem wel, maar een onbeleefde brief helpt je minder.'),
+ OPS('Schrijf een kort betoog (drie alinea\'s): moeten scholen een telefoonverbod hebben?',
+  'Steeds meer scholen verbieden mobiele telefoons in de klas. Ik vind dat een goede ontwikkeling.<br><br>Ten eerste kunnen leerlingen zich beter concentreren zonder meldingen. Uit onderzoek blijkt dat alleen al een telefoon op tafel de aandacht afleidt. Ten tweede praten leerlingen in de pauze meer met elkaar als de telefoon in het kluisje ligt. Tegenstanders zeggen dat je een telefoon soms nodig hebt voor school. Dat klopt, maar de docent kan dan toestemming geven.<br><br>Kortom: een telefoonverbod zorgt voor meer rust en aandacht. Scholen moeten het daarom invoeren.',
+  ['In de inleiding staat het onderwerp en mijn standpunt.','In het middenstuk staan minstens twee argumenten, met signaalwoorden.','Ik weerleg een tegenargument.','In het slot herhaal ik mijn standpunt, bijvoorbeeld met "kortom".'],70,
+  'Welk signaalwoord past bij het slot van een betoog?|kortom|ten eerste§Daarmee begin je juist met je eerste argument.|bijvoorbeeld§Daarmee geef je een voorbeeld, geen slot.|maar§Daarmee geef je een tegenstelling, geen conclusie.')
+]);
+OPDRACHT({id:'Z9.schrijfopdracht',niv:9,sub:'schrijven',naam:'Zelf schrijven: betoog, beschouwing en sollicitatie',
+  uitleg:'Formuleer een duidelijke hoofdgedachte. Ondersteun beweringen met argumenten en voorbeelden, en controleer of elke alinea bij je hoofdgedachte past.'},[
+ OPS('Schrijf een sollicitatiebrief voor een bijbaan bij een supermarkt.',
+  'Geachte heer Jansen,<br><br>Op de website van uw supermarkt las ik dat u een vakkenvuller zoekt voor de zaterdag. Graag solliciteer ik naar deze functie.<br><br>Ik ben vijftien jaar en zit in havo 3. Ik ben betrouwbaar en werk graag hard: thuis help ik vaak in de tuin van de buren, en bij de voetbalclub help ik mee met het opruimen na wedstrijden. Ik ben altijd op tijd en werk graag samen.<br><br>Graag vertel ik u in een gesprek meer over mezelf.<br><br>Met vriendelijke groet,<br>Emma Smit',
+  ['Ik noem de vacature en waar ik die heb gezien.','Ik vertel wie ik ben en waarom ik geschikt ben, met voorbeelden.','Mijn toon is formeel en positief.','Ik sluit af met de vraag om een gesprek.'],70,
+  'Waarom geef je voorbeelden van eigen ervaring in een sollicitatiebrief?|zodat de werkgever ziet dat je eigenschappen echt kloppen|zodat de brief over je hobby\'s gaat§Het gaat om eigenschappen die passen bij de baan.|omdat dat verplicht is§Het is niet verplicht, maar het maakt je brief overtuigender.|zodat je geen salaris hoeft te noemen§Voorbeelden hebben daar niets mee te maken.'),
+ OPS('Schrijf een beschouwing (twee alinea\'s): wat zijn de voor- en nadelen van online lessen?',
+  'Online lessen hebben een paar duidelijke voordelen. Leerlingen kunnen de les in hun eigen tempo terugkijken, en wie ziek is, mist minder. Ook hoeven leerlingen die ver weg wonen niet te reizen.<br><br>Daar staan nadelen tegenover. Veel leerlingen vinden het lastig om zich thuis te concentreren, en het contact met docenten en klasgenoten is minder. Uiteindelijk lijkt een mix het best: les op school, met online lessen als aanvulling.',
+  ['Ik noem zowel voordelen als nadelen.','Ik gebruik signaalwoorden voor tegenstelling, zoals daar staat tegenover of echter.','Ik blijf afgewogen en geef niet alleen mijn mening.','Ik sluit af met een afweging.'],70,
+  'Wat is het verschil tussen een betoog en een beschouwing?|een betoog wil overtuigen, een beschouwing zet verschillende kanten naast elkaar|een betoog is altijd korter§De lengte maakt het verschil niet.|een beschouwing heeft geen alinea\'s§Ook een beschouwing heeft alinea\'s.|een betoog heeft geen argumenten§Een betoog draait juist om argumenten.'),
+ OPS('Schrijf een opiniestuk van één alinea voor de schoolkrant: moet de school om 9.00 uur beginnen in plaats van om 8.30 uur?',
+  'Laat de school om 9.00 uur beginnen. Tieners krijgen in de puberteit een later slaapritme; ze worden later moe en hebben \'s ochtends meer moeite met wakker worden. Een halfuur later beginnen betekent dus meer slaap en een betere concentratie in het eerste uur. Natuurlijk eindigt de schooldag dan ook later, maar dat weegt niet op tegen uitgeruste leerlingen.',
+  ['Mijn standpunt staat in de eerste zin.','Ik onderbouw het met een argument en een uitleg.','Ik ga in op een tegenargument (natuurlijk …, maar …).','Mijn tekst past bij de lezers van de schoolkrant.'],50,
+  'Welke zin is een tegenargument dat je meteen weerlegt?|"Natuurlijk eindigt de dag dan later, maar dat weegt niet op tegen uitgeruste leerlingen."|"Laat de school om 9.00 uur beginnen."§Dat is het standpunt zelf.|"Tieners krijgen een later slaapritme."§Dat is een argument vóór, geen tegenargument.|"Een halfuur later betekent meer slaap."§Dat is een argument vóór het standpunt.')
+]);
+OPDRACHT({id:'Z10.schrijfopdracht',niv:10,sub:'schrijven',naam:'Zelf schrijven: betoog en zakelijk verslag (3F)',
+  uitleg:'Werk met een bouwplan en een heldere hoofdgedachte. Onderbouw met bronnen of voorbeelden, varieer in zinsbouw en controleer register en samenhang.'},[
+ OPS('Schrijf de inleiding van een betoog over de stelling: "Vliegen moet duurder worden."',
+  'Nog nooit vlogen er zoveel Nederlanders op vakantie als vorig jaar. Een retourtje Barcelona kost soms minder dan een treinkaartje naar Groningen. Dat is opvallend, want vliegen is een van de meest vervuilende manieren van reizen. Moet vliegen daarom duurder worden? In dit betoog laat ik zien dat dat inderdaad nodig is.',
+  ['Ik begin met een pakkende opening (feit, vraag of voorbeeld).','Ik leid het onderwerp in voor de lezer.','Mijn standpunt staat duidelijk aan het eind van de inleiding.','Ik schrijf zakelijk en zonder spreektaal.'],50,
+  'Wat is een goede opening van een inleiding?|een opvallend feit of voorbeeld dat de lezer nieuwsgierig maakt|"In deze tekst ga ik het hebben over vliegen."§Dat is een saaie opening die de lezer niet pakt.|alle argumenten tegelijk§De argumenten horen in het middenstuk.|een samenvatting van het slot§Het slot komt aan het eind.'),
+ OPS('Schrijf een zakelijk verslag (één alinea) van een enquête in je klas over schermtijd. Verzin de resultaten zelf.',
+  'In maart is in klas 4H een enquête gehouden over schermtijd (n = 28). Gemiddeld besteden de leerlingen 4,5 uur per dag aan hun telefoon. Jongens en meisjes verschillen daarin nauwelijks. Opvallend is dat 61 procent zegt \'s avonds na 23.00 uur nog op de telefoon te zitten. Een kanttekening is dat de groep klein is; de resultaten gelden dus niet voor alle leerlingen van de school.',
+  ['Ik noem wanneer, bij wie en hoeveel mensen het onderzoek is gedaan.','Ik geef de belangrijkste resultaten met getallen.','Ik schrijf neutraal, zonder eigen mening.','Ik noem een beperking van het onderzoek.'],50,
+  'Waarom noem je in een verslag hoeveel mensen hebben meegedaan?|zodat de lezer kan inschatten hoe betrouwbaar de uitkomsten zijn|zodat het verslag langer wordt§Het gaat om betrouwbaarheid, niet om lengte.|omdat de namen van de deelnemers erin moeten§Je noemt het aantal, juist geen namen.|omdat het anders geen enquête is§Ook zonder dat getal is het een enquête, maar de lezer weet dan minder.'),
+ OPS('Schrijf een reactie (ingezonden brief) op een krantenartikel waarin staat dat jongeren steeds minder lezen.',
+  'Geachte redactie,<br><br>In uw artikel van 12 november schrijft u dat jongeren steeds minder lezen. Als scholier herken ik dat, maar het beeld is te eenzijdig. Jongeren lezen wel, alleen vaker korte teksten op een scherm. Het probleem is dat lange teksten lezen dan minder geoefend wordt. Scholen zouden daarom vaker leestijd met echte boeken moeten inroosteren.<br><br>Met vriendelijke groet,<br>Lisa Verhoef, 16 jaar, Heiloo',
+  ['Ik noem het artikel waarop ik reageer.','Ik geef duidelijk mijn standpunt.','Ik onderbouw het met een argument of voorbeeld.','Ik doe een concreet voorstel.'],60,
+  'Waarom noem je in een ingezonden brief het artikel waarop je reageert?|zodat de lezer weet waar jouw reactie over gaat|omdat je anders plagiaat pleegt§Het gaat er niet om plagiaat te voorkomen, maar om duidelijkheid.|omdat de krant dat altijd betaalt§Daar heeft het niets mee te maken.|zodat je geen standpunt hoeft te geven§Je standpunt blijft het belangrijkste.')
+]);
+OPDRACHT({id:'Z11.schrijfopdracht',niv:11,sub:'schrijven',naam:'Zelf schrijven: beschouwing en betoog (3F/4F)',
+  uitleg:'Formuleer precies en afgewogen. Gebruik bronnen correct, maak verbanden expliciet en let op een consistente toon.'},[
+ OPS('Schrijf een slotalinea voor een betoog over de stelling: "De stemleeftijd moet naar zestien jaar."',
+  'Kortom: jongeren van zestien zijn oud genoeg om mee te beslissen over hun toekomst. Ze worden al geraakt door keuzes over klimaat, onderwijs en wonen, en de ervaring in Oostenrijk laat zien dat ze serieus stemmen. Het bezwaar dat zij makkelijk te beïnvloeden zijn, geldt evengoed voor volwassenen. Het is tijd om zestienjarigen een stem te geven.',
+  ['Ik begin met een signaalwoord voor een conclusie.','Ik vat de belangrijkste argumenten kort samen.','Ik herhaal mijn standpunt krachtig.','Ik voeg geen nieuwe argumenten toe.'],45,
+  'Wat hoort níét in een slotalinea?|een helemaal nieuw argument|een korte samenvatting van de argumenten§Die hoort juist in het slot.|het standpunt nog een keer§Dat herhaal je juist in het slot.|een signaalwoord zoals "kortom"§Dat past juist bij een slot.'),
+ OPS('Herschrijf deze informele tekst tot een zakelijke e-mail aan een docent:<br><i>hoi meneer, ik was gister ziek en heb de toets gemist. kan ik die nog inhalen?? en wanneer dan? thx</i>',
+  'Beste meneer Van Leeuwen,<br><br>Gisteren was ik ziek, waardoor ik de toets geschiedenis heb gemist. Zou ik deze toets nog kunnen inhalen? Ik hoor graag wanneer dat mogelijk is.<br><br>Met vriendelijke groet,<br>Nadia Amrani, 5V2',
+  ['Ik gebruik een correcte aanhef en afsluiting.','Ik schrijf in volledige zinnen met hoofdletters en leestekens.','Ik gebruik geen spreektaal of afkortingen zoals "thx".','Ik zeg duidelijk om welke toets het gaat en wat ik vraag.'],30,
+  'Waarom vervang je "thx" in een zakelijke e-mail?|omdat afkortingen uit spreektaal niet passen in een formele tekst|omdat "thx" fout gespeld is§Het gaat niet om de spelling, maar om het register.|omdat een docent geen Engels kent§Het gaat om de toon, niet om de taal.|omdat bedanken niet mag§Bedanken mag juist wel, maar netjes.'),
+ OPS('Schrijf een beschouwende alinea over de vraag of kunstmatige intelligentie op school verboden moet worden.',
+  'Of kunstmatige intelligentie op school verboden moet worden, is minder eenvoudig dan het lijkt. Enerzijds kunnen leerlingen hun werk laten schrijven door een taalmodel, waardoor ze zelf minder leren. Anderzijds is AI in veel beroepen al gewoon, en moeten leerlingen er juist kritisch mee leren werken. Een totaalverbod lijkt daarom niet de oplossing; duidelijke afspraken over wanneer het wel en niet mag, waarschijnlijk wel.',
+  ['Ik zet meerdere kanten van de kwestie naast elkaar.','Ik gebruik signaalwoorden zoals enerzijds en anderzijds.','Ik formuleer voorzichtig waar dat nodig is (lijkt, waarschijnlijk).','Ik eindig met een afgewogen conclusie.'],55,
+  'Waarom formuleer je in een beschouwing soms voorzichtig ("waarschijnlijk", "lijkt")?|omdat je laat zien dat iets niet zeker is en je eerlijk afweegt|omdat je geen mening mag hebben§Je mag een conclusie trekken, maar wel afgewogen.|omdat de tekst dan langer wordt§Lengte is niet het doel.|omdat stellige zinnen fout zijn§Stellige zinnen zijn niet fout, maar passen minder bij een afweging.')
+]);
+OPDRACHT({id:'Z12.schrijfopdracht',niv:12,sub:'schrijven',naam:'Zelf schrijven: essay en betoog (4F)',
+  uitleg:'Bouw een samenhangende redenering op met een heldere these. Gebruik precieze formuleringen, weerleg de sterkste tegenargumenten en vermeld bronnen correct.'},[
+ OPS('Schrijf de inleiding van een essay met de these: "Sociale media maken de democratie zwakker."',
+  'Nooit eerder kon iedereen zo makkelijk meepraten over politiek als nu. Toch maken veel onderzoekers zich zorgen: algoritmes tonen gebruikers vooral wat ze al vinden, en nepnieuws verspreidt zich sneller dan correcties. In dit essay betoog ik dat sociale media de democratie zwakker maken, omdat ze het gesprek tussen mensen met verschillende meningen eerder moeilijker dan makkelijker maken.',
+  ['Ik leid het onderwerp in met een tegenstelling of een opvallende observatie.','Mijn these is één heldere, betwistbare bewering.','Ik geef al kort aan langs welke lijn ik redeneer.','Mijn formulering is precies en zakelijk.'],55,
+  'Wat maakt een these geschikt voor een essay?|het is een duidelijke bewering waar je over kunt discussiëren|het is een vaststaand feit§Over een feit valt niets te betogen.|het is een vraag zonder standpunt§Een these is juist een standpunt.|het is zo vaag dat iedereen het ermee eens is§Dan valt er niets te bewijzen of te weerleggen.'),
+ OPS('Weerleg in één alinea het sterkste tegenargument tegen de stelling: "Studiefinanciering moet volledig een gift zijn."',
+  'Het sterkste bezwaar is dat een volledige gift de belastingbetaler veel geld kost, terwijl hoger opgeleiden later gemiddeld meer verdienen. Dat klopt, maar zij betalen via een progressief belastingstelsel ook meer belasting terug. Bovendien schrikt een studieschuld juist studenten uit gezinnen met weinig geld af. Een gift verkleint die drempel en is daarmee eerder een investering dan een kostenpost.',
+  ['Ik geef het tegenargument eerlijk en in zijn sterkste vorm weer.','Ik erken wat er klopt aan het tegenargument.','Ik weerleg het met een argument dat zwaarder weegt.','Ik maak de redenering expliciet met signaalwoorden.'],50,
+  'Waarom geef je een tegenargument in zijn sterkste vorm weer?|omdat je weerlegging dan overtuigender is|omdat je dan van standpunt wisselt§Je standpunt blijft hetzelfde.|zodat de lezer het tegenargument gelooft§Je wilt het juist weerleggen.|omdat zwakke tegenargumenten verboden zijn§Ze zijn niet verboden, maar een zwakke weerlegging overtuigt minder (stroman).'),
+ OPS('Schrijf een alinea waarin je een bron correct gebruikt: citeer of parafraseer een uitspraak en vermeld de bron.',
+  'Het leesplezier onder Nederlandse jongeren daalt al jaren. Volgens het PIRLS-onderzoek uit 2021 heeft 37 procent van de leerlingen in groep 6 weinig of geen plezier in lezen, tegen 27 procent in 2011 (Gubbels e.a., 2023). Dat is zorgelijk, want wie weinig leest, oefent ook minder met lange en complexe teksten.',
+  ['Ik maak duidelijk welke informatie uit de bron komt.','Ik vermeld de bron (auteur en jaar of titel).','Ik geef de informatie juist weer, zonder de betekenis te veranderen.','Ik koppel de bron aan mijn eigen redenering.'],45,
+  'Wat is het verschil tussen citeren en parafraseren?|citeren is letterlijk overnemen tussen aanhalingstekens, parafraseren is in eigen woorden weergeven|er is geen verschil§Er is wel een verschil: letterlijk of in eigen woorden.|bij parafraseren hoef je geen bron te noemen§Ook bij parafraseren noem je de bron.|citeren mag alleen bij boeken§Je kunt uit elke bron citeren.')
+]);
+
+// ---------- spreekopdrachten ----------
+OPDRACHT({id:'Z3.spreekopdracht',niv:3,sub:'mondeling',naam:'Zelf spreken: iets vertellen of uitleggen',
+  uitleg:'Bedenk eerst wat je wilt vertellen. Vertel het in de goede volgorde, praat rustig en kijk naar wie luistert.'},[
+ OPP('Vertel aan iemand thuis wat je vandaag op school het leukst vond. Neem één minuut.',
+  'Vandaag vond ik de gymles het leukst. We deden trefbal in twee teams. Eerst was ons team aan het verliezen, maar op het eind hebben we toch gewonnen, omdat ik de laatste speler raakte. Dat was echt spannend!',
+  ['Ik vertelde wat ik het leukst vond.','Ik vertelde het in de goede volgorde: eerst, toen, op het eind.','Ik zei waarom ik het leuk vond.','Ik praatte rustig en keek naar de ander.'],
+  'Wat doe je als je iets vertelt aan iemand?|je praat rustig en kijkt de ander aan|je praat zo snel mogelijk§Dan kan de ander je niet goed volgen.|je kijkt naar de grond§Kijk de ander aan, dan luistert die beter.|je vertelt alles door elkaar§Vertel het in de goede volgorde.'),
+ OPP('Leg aan iemand uit hoe je een spelletje speelt dat jij kent.',
+  'Ik leg uit hoe je memory speelt. Eerst leg je alle kaartjes omgekeerd op tafel. Dan draai je om de beurt twee kaartjes om. Zijn ze hetzelfde, dan mag je ze houden en nog een keer. Zijn ze niet hetzelfde, dan leg je ze terug. Wie aan het eind de meeste paren heeft, wint.',
+  ['Ik zei eerst welk spel ik ging uitleggen.','Ik legde de stappen in de goede volgorde uit.','Ik vertelde hoe je wint.','De ander snapte mijn uitleg (ik vroeg: is het duidelijk?).'],
+  'Wat zeg je het eerst als je een spel uitlegt?|welk spel het is|wie er gewonnen heeft§Dat weet je pas als je hebt gespeeld.|hoe je het opruimt§Dat komt pas op het eind.|dat het een saai spel is§Begin met welk spel het is.'),
+ OPP('Vertel over een dier dat je goed kent, alsof je een korte spreekbeurt houdt.',
+  'Ik vertel over de egel. Een egel heeft stekels op zijn rug, wel zesduizend! Hij eet slakken, wormen en kevers. In de winter houdt hij een winterslaap onder een hoop bladeren. Als hij bang is, rolt hij zich op tot een bal. Wie heeft er weleens een egel gezien?',
+  ['Ik begon met het dier waarover ik vertelde.','Ik vertelde minstens drie dingen over het dier.','Ik sloot af, bijvoorbeeld met een vraag aan de luisteraars.','Ik sprak hard genoeg en duidelijk.'],
+  'Hoe kun je een korte spreekbeurt goed afsluiten?|met een vraag aan de luisteraars of een korte samenvatting|door gewoon te stoppen midden in een zin§Dan weten de luisteraars niet dat je klaar bent.|met een heel nieuw onderwerp§Dan raken de luisteraars in de war.|door weg te lopen§Sluit eerst netjes af.')
+]);
+OPDRACHT({id:'Z5.spreekopdracht',niv:5,sub:'mondeling',naam:'Zelf spreken: presenteren en je mening geven',
+  uitleg:'Maak een korte planning met steekwoorden. Begin met een opening die de aandacht trekt, geef je informatie of mening met redenen en sluit duidelijk af.'},[
+ OPP('Bereid een presentatie van één minuut voor over je hobby. Oefen hem hardop.',
+  'Wie van jullie heeft weleens een vlieger gebouwd? Mijn hobby is vliegers bouwen. Ik maak ze van bamboestokjes, papier en touw. Het moeilijkste is dat de vlieger in balans moet zijn, anders draait hij rondjes. Op het strand van Castricum laat ik ze op als het waait. Als je wilt, mag je in de pauze mijn nieuwste vlieger bekijken.',
+  ['Ik begon met een opening die de aandacht trekt.','Ik vertelde wat mijn hobby is en wat ik ervoor doe.','Ik gaf een interessant detail of voorbeeld.','Ik sloot duidelijk af.'],
+  'Wat is een goede opening van een presentatie?|een vraag of een opvallend feit dat de luisteraars nieuwsgierig maakt|"Ik ga het over mijn hobby hebben, dat is het."§Dat is een saaie opening.|meteen het slot vertellen§Het slot komt aan het eind.|je steekwoordenkaart voorlezen§Je vertelt het, je leest niet voor.'),
+ OPP('Geef in een klassengesprek je mening: moet er een dag per week zonder huiswerk komen? Oefen wat je zou zeggen.',
+  'Ik vind dat er één dag per week zonder huiswerk moet komen. Dan heb je tijd voor sport of muziek. Bovendien ben je dan uitgerust voor de volgende dag. Ik snap wel dat sommige kinderen huiswerk fijn vinden, maar die kunnen dan zelf oefenen.',
+  ['Ik zei duidelijk wat mijn mening is.','Ik gaf minstens één reden.','Ik reageerde op een andere mening (ik snap wel dat …, maar …).','Ik bleef vriendelijk en liet anderen ook praten.'],
+  'Hoe reageer je netjes op iemand met een andere mening?|"Ik snap wat je bedoelt, maar ik denk dat …"|"Dat is onzin."§Dat is onbeleefd; je reageert beter op de inhoud.|je zegt niets en kijkt boos§Dan weet de ander niet wat je vindt.|"Jij hebt het altijd fout."§Dat gaat over de persoon, niet over de mening.'),
+ OPP('Leg aan een jonger kind uit hoe je veilig de straat oversteekt.',
+  'Als je wilt oversteken, zoek je eerst een veilige plek, zoals een zebrapad. Je stopt op de stoep. Dan kijk je naar links, naar rechts en weer naar links. Komt er niets aan, of stopt de auto? Dan steek je recht over. Je blijft lopen en gaat niet rennen.',
+  ['Ik gebruikte makkelijke woorden voor een jonger kind.','Ik zei de stappen in de goede volgorde.','Ik praatte rustig en niet te snel.','Ik vroeg of het kind het begreep.'],
+  'Waar let je op als je iets uitlegt aan een jonger kind?|je gebruikt makkelijke woorden en korte zinnen|je praat heel snel, dan is het sneller klaar§Dan kan het kind je niet volgen.|je gebruikt moeilijke woorden, dan leert het meer§Dan begrijpt het kind de uitleg niet.|je legt alles tegelijk uit§Leg het stap voor stap uit.')
+]);
+OPDRACHT({id:'Z7.spreekopdracht',niv:7,sub:'mondeling',naam:'Zelf spreken: presentatie en overleg',
+  uitleg:'Stem je verhaal af op je publiek. Gebruik een duidelijke opbouw (inleiding, kern, slot), spreek vrij met steekwoorden en houd oogcontact.'},[
+ OPP('Bereid een presentatie van twee minuten voor over een land dat je wilt bezoeken. Oefen hem hardop met alleen steekwoorden.',
+  'Steekwoorden:<br>1. Opening: foto van Japan, vraag "Wie eet weleens sushi?"<br>2. Ligging: eilanden in Azië, hoofdstad Tokio<br>3. Bijzonder: shinkansen (snelle trein), tempels, kersenbloesem<br>4. Waarom ik wil: cultuur, eten, manga<br>5. Slot: samenvatting + "Zijn er vragen?"',
+  ['Mijn presentatie had een inleiding, een kern en een slot.','Ik sprak vrij met steekwoorden en las geen hele zinnen voor.','Ik hield oogcontact met mijn publiek (of keek in de spiegel).','Ik bleef ongeveer binnen de tijd.'],
+  'Waarom gebruik je steekwoorden in plaats van een uitgeschreven tekst?|zodat je vrij spreekt en contact houdt met je publiek|zodat je minder hoeft voor te bereiden§Een goede voorbereiding blijft nodig.|omdat een tekst voorlezen verboden is§Het mag wel, maar vrij spreken is levendiger.|zodat je presentatie korter wordt§Het gaat om vrij spreken, niet om de lengte.'),
+ OPP('Je overlegt in een groepje over het thema van het klassenfeest. Oefen hoe je een voorstel doet en reageert.',
+  'Ik stel voor dat we een quizavond houden, want dan kan iedereen meedoen, ook wie niet van dansen houdt. Wat vinden jullie? … Ik hoor dat Bram liever een film wil. Misschien kunnen we het combineren: eerst een quiz en daarna een film?',
+  ['Ik deed een duidelijk voorstel met een reden.','Ik vroeg naar de mening van anderen.','Ik vatte samen wat een ander zei.','Ik zocht naar een oplossing waar iedereen mee kan leven.'],
+  'Waarom vat je in een overleg samen wat een ander zei?|zodat de ander merkt dat je luistert en jullie elkaar goed begrijpen|zodat je zelf meer spreektijd krijgt§Het gaat om luisteren, niet om spreektijd.|om de ander te verbeteren§Samenvatten is om te controleren of je het goed begrijpt.|omdat je zelf geen idee hebt§Ook met een eigen idee is samenvatten nuttig.'),
+ OPP('Bel (in gedachten) de sportschool om te vragen naar een proefles. Oefen het gesprek hardop.',
+  'Goedemiddag, u spreekt met Mila de Boer. Ik bel omdat ik graag een proefles kickboksen wil doen. Kunt u mij vertellen wanneer de les voor jongeren van twaalf tot vijftien is? … Dinsdag om half zeven, dank u wel. Moet ik iets meenemen? … Prima, dan kom ik dinsdag. Fijne middag nog!',
+  ['Ik noemde mijn naam en de reden van mijn telefoontje.','Ik stelde duidelijke vragen.','Ik herhaalde de afspraak ter controle.','Ik sloot beleefd af.'],
+  'Waarom herhaal je aan het eind van een telefoongesprek de afspraak?|zodat je zeker weet dat je het goed hebt begrepen|omdat de ander het anders vergeet§Het gaat er vooral om dat jíj het goed hebt begrepen.|om het gesprek langer te maken§Het is een controle, niet om tijd te rekken.|omdat dat bij de wet verplicht is§Het is niet verplicht, wel handig.')
+]);
+OPDRACHT({id:'Z9.spreekopdracht',niv:9,sub:'mondeling',naam:'Zelf spreken: betogen en discussiëren',
+  uitleg:'Bereid je standpunt voor met argumenten én tegenargumenten. Spreek overtuigend, luister actief en reageer inhoudelijk op wat anderen zeggen.'},[
+ OPP('Houd een betogende pitch van één minuut: waarom zou je school meer moeten doen aan duurzaamheid?',
+  'Wist u hoeveel energie onze school elke dag gebruikt voor licht, verwarming en computers? Dat kan veel zuiniger. Met zonnepanelen op het dak besparen we geld en CO2. Ook kunnen we afval scheiden in de aula. Natuurlijk kost dat in het begin geld, maar zonnepanelen verdienen zichzelf na een aantal jaren terug. Daarom: laten we nu beginnen.',
+  ['Ik begon met een opening die de aandacht pakt.','Ik noemde concrete argumenten.','Ik weerlegde een tegenargument.','Ik eindigde met een duidelijke oproep.'],
+  'Waarmee eindig je een betogende pitch het best?|met een duidelijke oproep aan je publiek|met een nieuw argument dat je nog niet had genoemd§Een slot vat samen en roept op; nieuwe argumenten horen in de kern.|met een excuus voor de lengte§Dat verzwakt je pitch.|zonder afsluiting§Dan weet je publiek niet wat je van ze vraagt.'),
+ OPP('Bereid voor wat je zegt in een discussie over de stelling: "Jongeren onder de zestien horen niet op sociale media."',
+  'Ik ben het niet eens met de stelling. Sociale media zijn voor veel jongeren de manier om contact te houden met vrienden. Een verbod is bovendien makkelijk te omzeilen. Je hebt wel een punt dat jongeren er veel tijd aan kwijt zijn, maar dan is leren omgaan met sociale media beter dan een verbod.',
+  ['Ik gaf direct mijn standpunt.','Ik onderbouwde het met argumenten.','Ik erkende een punt van de tegenpartij ("je hebt een punt dat …").','Ik bleef zakelijk, ook als ik het oneens was.'],
+  'Waarom erken je in een discussie soms een punt van de ander?|omdat je dan redelijk overkomt en sterker kunt laten zien waarom je toch anders denkt|omdat je dan van mening wisselt§Erkennen is niet hetzelfde als je mening veranderen.|omdat je zelf geen argumenten hebt§Je hebt eigen argumenten, maar je laat zien dat je luistert.|om de discussie snel te stoppen§Het doel is een goed gesprek, niet stoppen.'),
+ OPP('Oefen een kort sollicitatiegesprek voor een bijbaan. Beantwoord hardop de vraag: "Waarom wil je hier werken?"',
+  'Ik wil hier graag werken, omdat ik het leuk vind om met mensen in contact te zijn. Ik kom zelf vaak in deze winkel en ik vind de sfeer prettig. Ik ben betrouwbaar: bij mijn vorige klusje, krantenbezorging, was ik twee jaar lang nooit te laat. En ik leer snel, dus ik denk dat ik me hier snel thuis voel.',
+  ['Ik gaf een eerlijk en concreet antwoord.','Ik noemde eigenschappen die bij de baan passen.','Ik gaf een voorbeeld als bewijs.','Ik sprak rustig en in volledige zinnen.'],
+  'Waarom geef je in een sollicitatiegesprek een voorbeeld bij een eigenschap?|omdat een voorbeeld laat zien dat de eigenschap echt klopt|omdat je anders te kort praat§Het gaat om bewijs, niet om lengte.|omdat voorbeelden verplicht zijn§Ze zijn niet verplicht, maar ze maken je antwoord overtuigend.|om over iets anders te kunnen praten§Het voorbeeld moet juist bij de vraag passen.')
+]);
+OPDRACHT({id:'Z11.spreekopdracht',niv:11,sub:'mondeling',naam:'Zelf spreken: debat en presentatie op niveau',
+  uitleg:'Spreek doelgericht en afgestemd op je publiek. Bouw een sluitende redenering op, gebruik bronnen en reageer snel en inhoudelijk op tegenargumenten.'},[
+ OPP('Bereid een openingsspeech (één minuut) voor in een debat over de stelling: "Nederland moet kernenergie uitbreiden."',
+  'Voorzitter, Nederland moet kernenergie uitbreiden. Wind en zon zijn onmisbaar, maar ze leveren niet altijd stroom: op een windstille winteravond hebben we een betrouwbare bron nodig die geen CO2 uitstoot. Kernenergie is zo\'n bron. Tegenstanders wijzen op het kernafval. Dat is een serieus punt, maar de hoeveelheid is klein en wordt al tientallen jaren veilig opgeslagen. Daarom: kies voor een mix met kernenergie.',
+  ['Ik noemde mijn standpunt in de eerste zin.','Ik gaf mijn sterkste argument met uitleg.','Ik nam een tegenargument alvast weg.','Ik sloot af met een krachtige conclusie.'],
+  'Waarom neem je in een openingsspeech al een tegenargument weg?|zodat de tegenpartij minder sterk staat als die dat argument noemt|omdat je anders te weinig tijd vult§Het gaat om strategie, niet om tijd.|omdat je dan van standpunt verandert§Je blijft bij je standpunt.|omdat de jury dat verplicht stelt§Het is een strategie, geen regel.'),
+ OPP('Oefen een korte presentatie (twee minuten) over een onderzoek dat je gedaan hebt of zou willen doen: onderzoeksvraag, methode, resultaat.',
+  'Steekwoorden:<br>1. Vraag: heeft muziek tijdens het leren invloed op het onthouden van woordjes?<br>2. Methode: 40 leerlingen, twee groepen, 20 woordjes, toets na 30 minuten<br>3. Resultaat: zonder muziek gemiddeld 14 goed, met muziek 11<br>4. Conclusie: muziek lijkt het onthouden te verminderen<br>5. Beperking: kleine groep, één soort muziek',
+  ['Ik noemde de onderzoeksvraag duidelijk.','Ik legde de methode kort uit.','Ik gaf de resultaten met getallen.','Ik noemde een beperking van het onderzoek.'],
+  'Waarom noem je de beperkingen van je onderzoek?|zodat je publiek weet hoe zeker de conclusie is|omdat je onderzoek dan mislukt is§Elk onderzoek heeft beperkingen; dat betekent niet dat het mislukt is.|om je presentatie te verlengen§Het gaat om eerlijkheid, niet om lengte.|zodat niemand vragen stelt§Er komen misschien juist goede vragen door.'),
+ OPP('Bereid een korte toespraak voor (één minuut) bij het afscheid van een docent.',
+  'Beste meneer De Graaf, beste aanwezigen. Vijfendertig jaar lang stond u voor de klas. U leerde ons niet alleen wiskunde, maar ook dat fouten maken mag, zolang je er iets van leert. Veel oud-leerlingen noemen u nog steeds hun favoriete docent, en dat is niet zonder reden. Namens alle leerlingen: dank u wel, en geniet van uw pensioen!',
+  ['Ik sprak de juiste personen aan in de opening.','Ik noemde iets persoonlijks en concreets.','Mijn toon paste bij de gelegenheid.','Ik sloot af met een duidelijke wens of dank.'],
+  'Wat maakt een afscheidstoespraak persoonlijk?|een concreet voorbeeld van wat de docent voor leerlingen betekende|een lijst met alle lessen die hij gaf§Dat is saai en niet persoonlijk.|grappen over zijn leeftijd§Dat kan kwetsend zijn en past niet altijd.|zo algemeen mogelijk blijven§Dan wordt het juist onpersoonlijk.')
+]);
+// nieuwe leerdoelen tellen bij bestaande accounts pas mee als ze geoefend zijn
+LDS.slice(NIEUW_OPDR_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,19) });
+
 // ===== Lezen: extra teksten (uitbreiding), vooral voor de hogere niveaus =====
 // Zelfde opzet als l1-lezen.js. Extra aandacht voor leesprocessen die op een niveau nog weinig vragen hadden.
 
@@ -2220,356 +2863,356 @@ woordenschat(12,[
 // ---------- woordvorming ----------
 P({id:'W1.vorming',niv:1,dom:'W',sub:'vorming',naam:'Twee woorden worden één woord',flits:true,
   uitleg:'Je kunt twee woorden aan elkaar plakken tot één nieuw woord: voet + bal = voetbal. Het laatste stukje zegt wat het is (een bal), het eerste stukje zegt wat voor bal.'},[
- 'Welk woord maak je van <b>voet</b> + <b>bal</b>?|voetbal|balvoet§Het eerste stukje komt vooraan: voet + bal.|voetbel|voeten',
- 'Welk woord maak je van <b>zand</b> + <b>bak</b>?|zandbak|bakzand§Het eerste stukje komt vooraan: zand + bak.|zandbek|zanden',
- 'Welk woord maak je van <b>boom</b> + <b>hut</b>?|boomhut|hutboom§Het eerste stukje komt vooraan.|bomen|boomhot',
- 'Welk woord maak je van <b>regen</b> + <b>jas</b>?|regenjas|jasregen§Het eerste stukje komt vooraan.|regenjes|regen',
- 'Welk woord maak je van <b>school</b> + <b>tas</b>?|schooltas|tasschool§Het eerste stukje komt vooraan.|schooltos|scholen',
- 'Welk woord maak je van <b>bad</b> + <b>eend</b>?|badeend|eendbad§Het eerste stukje komt vooraan.|badeent§Eend schrijf je met een d: eenden.|baden',
- 'Wat is een <b>vuilnisbak</b>?|een bak voor vuilnis|vuilnis in een tas§Het laatste stukje zegt wat het is: een bak.|een vieze tas|een kast',
- 'Wat is een <b>fietsbel</b>?|een bel op een fiets|een fiets met een bel§Het laatste stukje zegt wat het is: een bel.|een bel van school|een fietspomp',
+ 'Welk woord maak je van <b>voet</b> + <b>bal</b>?|voetbal|balvoet§Het eerste stukje komt vooraan: voet + bal.|voetbel§Bel is een ander woord. Je hoort: voet + bal.|voeten§Voeten is meer dan één voet. Er hoort nog bal bij.',
+ 'Welk woord maak je van <b>zand</b> + <b>bak</b>?|zandbak|bakzand§Het eerste stukje komt vooraan: zand + bak.|zandbek§Bek is een ander woord. Je hoort: zand + bak.|zanden§Er hoort nog bak bij: zand + bak.',
+ 'Welk woord maak je van <b>boom</b> + <b>hut</b>?|boomhut|hutboom§Het eerste stukje komt vooraan.|bomen§Bomen is meer dan één boom. Er hoort nog hut bij.|boomhot§Hot is een ander woord. Je hoort: boom + hut.',
+ 'Welk woord maak je van <b>regen</b> + <b>jas</b>?|regenjas|jasregen§Het eerste stukje komt vooraan.|regenjes§Jes is een ander woord. Je hoort: regen + jas.|regen§Er hoort nog jas bij: regen + jas.',
+ 'Welk woord maak je van <b>school</b> + <b>tas</b>?|schooltas|tasschool§Het eerste stukje komt vooraan.|schooltos§Tos is een ander woord. Je hoort: school + tas.|scholen§Scholen is meer dan één school. Er hoort nog tas bij.',
+ 'Welk woord maak je van <b>bad</b> + <b>eend</b>?|badeend|eendbad§Het eerste stukje komt vooraan.|badeent§Eend schrijf je met een d: eenden.|baden§Baden is meer dan één bad. Er hoort nog eend bij.',
+ 'Wat is een <b>vuilnisbak</b>?|een bak voor vuilnis|vuilnis in een tas§Het laatste stukje zegt wat het is: een bak.|een vieze tas§Er staat geen tas in het woord. Het is een bak.|een kast§Er staat geen tas in het woord. Het is een bak.',
+ 'Wat is een <b>fietsbel</b>?|een bel op een fiets|een fiets met een bel§Het laatste stukje zegt wat het is: een bel.|een bel van school§Het woord gaat over een fiets, niet over school.|een fietspomp§Een fietspomp is iets anders: daar pomp je je band mee op.',
 ]);
 P({id:'W2.vorming',niv:2,dom:'W',sub:'vorming',naam:'Verkleinwoorden en meervoud',flits:true,
   uitleg:'Een verkleinwoord maak je met -je, -tje, -pje of -etje: huis → huisje, boom → boompje, bal → balletje. Meervoud is meer dan één: boek → boeken, auto → auto\'s.'},[
- 'Wat is het verkleinwoord van <b>huis</b>?|huisje|huistje§Na de s komt alleen -je.|huizen§Dat is het meervoud.|huisetje',
- 'Wat is het verkleinwoord van <b>boom</b>?|boompje|boomje§Na de m komt -pje.|bomen§Dat is het meervoud.|boomtje',
- 'Wat is het verkleinwoord van <b>bal</b>?|balletje|baltje§Na een korte klank en een l komt -etje: balletje.|ballen§Dat is het meervoud.|balje',
- 'Wat is het verkleinwoord van <b>stoel</b>?|stoeltje|stoelje§Na de l met een lange klank komt -tje.|stoelen§Dat is het meervoud.|stoelpje',
- 'Wat is het meervoud van <b>kat</b>?|katten|katen§Bij een korte klank verdubbel je de medeklinker: kat-ten.|kats|katje§Dat is een verkleinwoord.',
- 'Wat is het meervoud van <b>auto</b>?|auto\'s|autos§Na een a, o, u of i aan het eind komt \'s.|autoen|autootjes',
- 'Wat is het meervoud van <b>boek</b>?|boeken|boeks|boekken|boekjes§Dat is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>appel</b>?|appels|appelz§Een meervoud op -s schrijf je met een s, niet met een z.|appel\'s§Geen apostrof na een l.|appeltje',
- 'Wat is het verkleinwoord van <b>raam</b>?|raampje|raamtje§Na de m komt -pje.|ramen§Dat is het meervoud.|raamje',
- 'Wat is het verkleinwoord van <b>deur</b>?|deurtje|deurje§Na de r komt -tje.|deuren§Dat is het meervoud.|deurpje',
- 'Wat is het verkleinwoord van <b>tas</b>?|tasje|tastje§Na de s komt alleen -je.|tassen§Dat is het meervoud.|tasetje',
- 'Wat is het verkleinwoord van <b>muis</b>?|muisje|muistje§Na de s komt alleen -je.|muizen§Dat is het meervoud.|muizje',
- 'Wat is het meervoud van <b>bus</b>?|bussen|busen§Na een korte klank verdubbel je de s: bus-sen.|buss|busjes§Dat is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>oma</b>?|oma\'s|omas§Na een a aan het eind komt \'s.|omaen|omaas',
+ 'Wat is het verkleinwoord van <b>huis</b>?|huisje|huistje§Na de s komt alleen -je.|huizen§Dat is het meervoud.|huisetje§Na de s komt alleen -je: huisje.',
+ 'Wat is het verkleinwoord van <b>boom</b>?|boompje|boomje§Na de m komt -pje.|bomen§Dat is het meervoud.|boomtje§Na de m komt -pje, niet -tje.',
+ 'Wat is het verkleinwoord van <b>bal</b>?|balletje|baltje§Na een korte klank en een l komt -etje: balletje.|ballen§Dat is het meervoud.|balje§Na een korte klank en een l komt -etje: balletje.',
+ 'Wat is het verkleinwoord van <b>stoel</b>?|stoeltje|stoelje§Na de l met een lange klank komt -tje.|stoelen§Dat is het meervoud.|stoelpje§Na de l met een lange klank komt -tje, niet -pje.',
+ 'Wat is het meervoud van <b>kat</b>?|katten|katen§Bij een korte klank verdubbel je de medeklinker: kat-ten.|kats§Het meervoud van kat krijgt -en: katten.|katje§Dat is een verkleinwoord.',
+ 'Wat is het meervoud van <b>auto</b>?|auto\'s|autos§Na een a, o, u of i aan het eind komt \'s.|autoen§Na een o aan het eind komt \'s: auto\'s.|autootjes§Autootjes is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>boek</b>?|boeken|boeks§Een meervoud met -s past niet bij boek: je zegt boeken.|boekken§Boek heeft een lange klank: je verdubbelt de k niet.|boekjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>appel</b>?|appels|appelz§Een meervoud op -s schrijf je met een s, niet met een z.|appel\'s§Geen apostrof na een l.|appeltje§Appeltje is een verkleinwoord.',
+ 'Wat is het verkleinwoord van <b>raam</b>?|raampje|raamtje§Na de m komt -pje.|ramen§Dat is het meervoud.|raamje§Na de m komt -pje, niet -je.',
+ 'Wat is het verkleinwoord van <b>deur</b>?|deurtje|deurje§Na de r komt -tje.|deuren§Dat is het meervoud.|deurpje§Na de r komt -tje, niet -pje.',
+ 'Wat is het verkleinwoord van <b>tas</b>?|tasje|tastje§Na de s komt alleen -je.|tassen§Dat is het meervoud.|tasetje§Na de s komt alleen -je: tasje.',
+ 'Wat is het verkleinwoord van <b>muis</b>?|muisje|muistje§Na de s komt alleen -je.|muizen§Dat is het meervoud.|muizje§Het verkleinwoord komt van muis, met een s: muisje.',
+ 'Wat is het meervoud van <b>bus</b>?|bussen|busen§Na een korte klank verdubbel je de s: bus-sen.|buss§Het meervoud krijgt -en: bussen.|busjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>oma</b>?|oma\'s|omas§Na een a aan het eind komt \'s.|omaen§Na een a aan het eind komt \'s: oma\'s.|omaas§Na een a aan het eind komt \'s: oma\'s.',
  'Wat is het meervoud van <b>vogel</b>?|vogels|vogelz§Een meervoud op -s schrijf je met een s.|vogel\'s§Geen apostrof na een l.|vogeltjes§Dat is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>schoen</b>?|schoenen|schoens|schoennen§Schoen heeft een lange klank: je verdubbelt de n niet.|schoentjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>schoen</b>?|schoenen|schoens§Een meervoud met -s past niet bij schoen: je zegt schoenen.|schoennen§Schoen heeft een lange klank: je verdubbelt de n niet.|schoentjes§Dat is een verkleinwoord in het meervoud.',
 ]);
 P({id:'W3.vorming',niv:3,dom:'W',sub:'vorming',naam:'Voorvoegsels: on-, ver-, be-, her-',
   uitleg:'Een voorvoegsel verandert de betekenis van een woord. on- betekent "niet": eerlijk → oneerlijk. her- betekent "opnieuw": herhalen, herschrijven. ver- en be- maken van een woord vaak een werkwoord: verkopen, bedanken.'},[
- 'Wat betekent <b>onmogelijk</b>?|het kan niet|het kan heel goed§on- betekent "niet".|het is mooi|het mag niet',
- 'Wat betekent <b>herschrijven</b>?|opnieuw schrijven|snel schrijven§her- betekent "opnieuw".|niet schrijven|mooi schrijven',
- 'Welk woord betekent "niet gezond"?|ongezond|vergezond|begezond|herzond',
- 'Wat betekent <b>onzichtbaar</b>?|je kunt het niet zien|je kunt het goed zien§on- betekent "niet".|het is heel groot|het is ver weg',
- 'Welk woord betekent "opnieuw gebruiken"?|hergebruiken|ongebruiken|vergebruiken§Verbruiken bestaat wel, maar betekent: opmaken.|begebruiken',
- 'Wat betekent <b>ontevreden</b>?|niet tevreden|heel tevreden§on- betekent "niet".|weer tevreden|altijd tevreden',
- 'Welk woord past? "Ik wil je ~ voor het mooie cadeau."|bedanken|ondanken|herdanken|verdanken§Iets aan iemand verdanken betekent: dankzij hem iets hebben.',
- 'Wat betekent <b>herkennen</b>?|weten wie of wat het is, omdat je het al eerder zag|voor het eerst zien§her- betekent hier "opnieuw": je kent het weer.|niet kennen|vergeten',
+ 'Wat betekent <b>onmogelijk</b>?|het kan niet|het kan heel goed§on- betekent "niet".|het is mooi§Het woord gaat over kunnen, niet over mooi.|het mag niet§Het woord gaat over kunnen, niet over mogen.',
+ 'Wat betekent <b>herschrijven</b>?|opnieuw schrijven|snel schrijven§her- betekent "opnieuw".|niet schrijven§on- betekent "niet", her- betekent "opnieuw".|mooi schrijven§her- zegt niets over mooi. Het betekent "opnieuw".',
+ 'Welk woord betekent "niet gezond"?|ongezond|vergezond§ver- betekent niet "niet". Dat woord bestaat ook niet.|begezond§be- betekent niet "niet". Dat woord bestaat ook niet.|herzond§her- betekent "opnieuw", niet "niet".',
+ 'Wat betekent <b>onzichtbaar</b>?|je kunt het niet zien|je kunt het goed zien§on- betekent "niet".|het is heel groot§on- betekent "niet", het gaat niet over groot.|het is ver weg§on- betekent "niet", het gaat niet over ver.',
+ 'Welk woord betekent "opnieuw gebruiken"?|hergebruiken|ongebruiken§on- betekent "niet", niet "opnieuw".|vergebruiken§Verbruiken bestaat wel, maar betekent: opmaken.|begebruiken§be- betekent niet "opnieuw". Dat woord bestaat ook niet.',
+ 'Wat betekent <b>ontevreden</b>?|niet tevreden|heel tevreden§on- betekent "niet".|weer tevreden§on- betekent "niet", niet "weer".|altijd tevreden§on- betekent "niet", niet "altijd".',
+ 'Welk woord past? "Ik wil je ~ voor het mooie cadeau."|bedanken|ondanken§Ondanken bestaat niet.|herdanken§Herdanken bestaat niet.|verdanken§Iets aan iemand verdanken betekent: dankzij hem iets hebben.',
+ 'Wat betekent <b>herkennen</b>?|weten wie of wat het is, omdat je het al eerder zag|voor het eerst zien§her- betekent hier "opnieuw": je kent het weer.|niet kennen§Bij herkennen kende je het al: je ziet het weer.|vergeten§Bij herkennen ken je het juist wel.',
 ]);
 P({id:'W4.vorming',niv:4,dom:'W',sub:'vorming',naam:'Achtervoegsels: -heid, -baar, -loos, -ig, -lijk',
   uitleg:'Een achtervoegsel maakt van een woord een ander soort woord. -heid maakt een zelfstandig naamwoord (vrij → vrijheid). -baar betekent "het kan" (eetbaar = je kunt het eten). -loos betekent "zonder" (draadloos).'},[
- 'Wat betekent <b>eetbaar</b>?|je kunt het eten|je moet het eten§-baar betekent "het kan".|het is heel lekker|je hebt het al gegeten',
- 'Wat betekent <b>draadloos</b>?|zonder draad|met veel draden§-loos betekent "zonder".|met een lange draad|kapotte draad',
- 'Welk woord hoort bij <b>vrij</b> als zelfstandig naamwoord?|vrijheid|vrijbaar|vrijloos|vrijig',
- 'Wat betekent <b>werkloos</b>?|zonder werk|heel hard werkend§-loos betekent "zonder".|op het werk|werk zoekend',
- 'Welk woord betekent "je kunt het lezen"?|leesbaar|leesheid|leesloos|leeslijk',
- 'Wat betekent <b>zinloos</b>?|het heeft geen zin|het heeft heel veel zin§-loos betekent "zonder".|het is een zin|het is grappig',
- 'Welk woord past? "De ~ van de brug wordt elk jaar gecontroleerd."|veiligheid|veilig§Na "de" komt hier een zelfstandig naamwoord: veiligheid.|veiligbaar|veiligloos',
- 'Wat betekent <b>betaalbaar</b>?|je kunt het betalen, het is niet te duur|het is gratis|je moet het nu betalen|het is te duur',
+ 'Wat betekent <b>eetbaar</b>?|je kunt het eten|je moet het eten§-baar betekent "het kan".|het is heel lekker§-baar zegt niets over lekker. Het betekent "het kan".|je hebt het al gegeten§-baar betekent "het kan", niet dat het al op is.',
+ 'Wat betekent <b>draadloos</b>?|zonder draad|met veel draden§-loos betekent "zonder".|met een lange draad§-loos betekent "zonder", niet "lang".|kapotte draad§-loos betekent "zonder", niet "kapot".',
+ 'Welk woord hoort bij <b>vrij</b> als zelfstandig naamwoord?|vrijheid|vrijbaar§-baar betekent "het kan". Vrijbaar bestaat niet.|vrijloos§Vrijloos bestaat niet.|vrijig§Vrijig bestaat niet. -heid maakt een zelfstandig naamwoord.',
+ 'Wat betekent <b>werkloos</b>?|zonder werk|heel hard werkend§-loos betekent "zonder".|op het werk§-loos betekent "zonder", je bent dus niet op het werk.|werk zoekend§Wie werkloos is, zoekt misschien werk. Maar werkloos betekent: zonder werk.',
+ 'Welk woord betekent "je kunt het lezen"?|leesbaar|leesheid§-heid betekent niet "het kan". Leesheid bestaat niet.|leesloos§-loos betekent "zonder". Leesloos bestaat niet.|leeslijk§Leeslijk bestaat niet. -baar betekent "het kan".',
+ 'Wat betekent <b>zinloos</b>?|het heeft geen zin|het heeft heel veel zin§-loos betekent "zonder".|het is een zin§Het gaat over zin hebben, niet over een zin in een tekst.|het is grappig§-loos betekent "zonder", niet "grappig".',
+ 'Welk woord past? "De ~ van de brug wordt elk jaar gecontroleerd."|veiligheid|veilig§Na "de" komt hier een zelfstandig naamwoord: veiligheid.|veiligbaar§-baar betekent "het kan". Veiligbaar bestaat niet.|veiligloos§-loos betekent "zonder". Dan zou het juist niet veilig zijn.',
+ 'Wat betekent <b>betaalbaar</b>?|je kunt het betalen, het is niet te duur|het is gratis§Gratis betekent: je hoeft niet te betalen.|je moet het nu betalen§-baar betekent "het kan", niet "het moet nu".|het is te duur§Betaalbaar betekent juist: niet te duur.',
 ]);
 P({id:'W5.vorming',niv:5,dom:'W',sub:'vorming',naam:'Woordfamilies',
   uitleg:'Woorden uit dezelfde familie hebben hetzelfde kernstuk: lezen, lezer, leesbaar, voorlezen. Ken je één woord, dan kun je de betekenis van de andere vaak raden.'},[
- 'Welk woord hoort <b>niet</b> bij de familie van "lezen"?|lenen|lezer|voorlezen|leesbril',
- 'Welk woord hoort <b>niet</b> bij de familie van "spelen"?|spellen|speler|speelgoed|speeltuin',
- 'Een <b>bakker</b> bakt brood. Wat doet een <b>kapper</b>?|hij knipt haar|hij kapt bomen§Dat doet een houthakker.|hij bakt koekjes|hij verkoopt kapjes',
- 'Welk woord hoort bij de familie van "vliegen"?|vliegtuig|vlecht§Vlecht lijkt op vliegen, maar heeft er niets mee te maken.|vlijt|vliering',
- 'Wat is een <b>schrijver</b>?|iemand die schrijft|een ding om mee te schrijven|iets wat geschreven is|een schrijfboek',
- 'Welk woord betekent "de handeling van het uitvinden"?|uitvinding|uitvinder§Dat is de persoon.|uitvindbaar|uitgevonden',
- 'Welk woord hoort <b>niet</b> bij de familie van "rijden"?|rijk|rijbewijs|fietsrijder|rijles',
- 'Welk woord is de persoon die iets onderzoekt?|onderzoeker|onderzoek§Dat is de handeling.|onderzocht|onderzoekbaar',
+ 'Welk woord hoort <b>niet</b> bij de familie van "lezen"?|lenen|lezer§Een lezer is iemand die leest. Dat hoort wel bij de familie.|voorlezen§Voorlezen hoort wel bij de familie: het kernstuk is lezen.|leesbril§Een leesbril heb je om te lezen. Dat hoort wel bij de familie.',
+ 'Welk woord hoort <b>niet</b> bij de familie van "spelen"?|spellen|speler§Een speler speelt. Dat hoort wel bij de familie.|speelgoed§Met speelgoed speel je. Dat hoort wel bij de familie.|speeltuin§In een speeltuin speel je. Dat hoort wel bij de familie.',
+ 'Een <b>bakker</b> bakt brood. Wat doet een <b>kapper</b>?|hij knipt haar|hij kapt bomen§Dat doet een houthakker.|hij bakt koekjes§Koekjes bakken doet de bakker.|hij verkoopt kapjes§Kapjes verkopen heeft niets met kappen te maken.',
+ 'Welk woord hoort bij de familie van "vliegen"?|vliegtuig|vlecht§Vlecht lijkt op vliegen, maar heeft er niets mee te maken.|vlijt§Vlijt betekent: hard werken. Het heeft niets met vliegen te maken.|vliering§Een vliering is een zolder. Het heeft niets met vliegen te maken.',
+ 'Wat is een <b>schrijver</b>?|iemand die schrijft|een ding om mee te schrijven§Een ding om mee te schrijven is een pen. -er wijst hier op een persoon.|iets wat geschreven is§Iets wat geschreven is, is een tekst.|een schrijfboek§Een schrijfboek is een schrift. -er wijst hier op een persoon.',
+ 'Welk woord betekent "de handeling van het uitvinden"?|uitvinding|uitvinder§Dat is de persoon.|uitvindbaar§Uitvindbaar betekent: het kan uitgevonden worden.|uitgevonden§Uitgevonden is een vorm van het werkwoord.',
+ 'Welk woord hoort <b>niet</b> bij de familie van "rijden"?|rijk|rijbewijs§Met een rijbewijs mag je rijden. Dat hoort wel bij de familie.|fietsrijder§Een fietsrijder rijdt op een fiets. Dat hoort wel bij de familie.|rijles§Bij rijles leer je rijden. Dat hoort wel bij de familie.',
+ 'Welk woord is de persoon die iets onderzoekt?|onderzoeker|onderzoek§Dat is de handeling.|onderzocht§Onderzocht is een vorm van het werkwoord.|onderzoekbaar§Onderzoekbaar betekent: het kan onderzocht worden.',
 ]);
 P({id:'W6.vorming',niv:6,dom:'W',sub:'vorming',naam:'Van werkwoord naar zelfstandig naamwoord',
   uitleg:'Van een werkwoord maak je vaak een zelfstandig naamwoord: beslissen → de beslissing, ontdekken → de ontdekking, groeien → de groei. In zakelijke teksten komt dat veel voor.'},[
- 'Welk zelfstandig naamwoord hoort bij <b>beslissen</b>?|beslissing|beslisser§Dat is de persoon die beslist.|beslist|beslissend',
- 'Welk zelfstandig naamwoord hoort bij <b>groeien</b>?|groei|groeiing§Dat woord bestaat niet.|gegroeid|groeier',
- 'Welk zelfstandig naamwoord hoort bij <b>verbeteren</b>?|verbetering|verbeterd|verbeter|verbeteraar',
- 'Welk zelfstandig naamwoord hoort bij <b>kiezen</b>?|keuze|kiezing§Dat woord bestaat niet.|gekozen|kiezer§Dat is de persoon die kiest.',
- 'Welk zelfstandig naamwoord hoort bij <b>vergelijken</b>?|vergelijking|vergelijker|vergeleken|vergelijkend',
- 'Welk zelfstandig naamwoord hoort bij <b>vertrekken</b>?|vertrek|vertrekking§Dat woord bestaat niet.|vertrokken|vertrekker',
- 'Welk zelfstandig naamwoord hoort bij <b>ontwikkelen</b>?|ontwikkeling|ontwikkeld|ontwikkelaar§Dat is de persoon of het bedrijf.|ontwikkelend',
- 'Welk zelfstandig naamwoord hoort bij <b>bewijzen</b>?|bewijs|bewijzing§Dat woord bestaat niet.|bewezen|bewijzer',
+ 'Welk zelfstandig naamwoord hoort bij <b>beslissen</b>?|beslissing|beslisser§Dat is de persoon die beslist.|beslist§Beslist is een vorm van het werkwoord.|beslissend§Beslissend is een bijvoeglijk naamwoord.',
+ 'Welk zelfstandig naamwoord hoort bij <b>groeien</b>?|groei|groeiing§Dat woord bestaat niet.|gegroeid§Gegroeid is een vorm van het werkwoord.|groeier§Groeier bestaat niet als gewoon woord.',
+ 'Welk zelfstandig naamwoord hoort bij <b>verbeteren</b>?|verbetering|verbeterd§Verbeterd is een vorm van het werkwoord.|verbeter§Verbeter is de stam van het werkwoord.|verbeteraar§Verbeteraar is geen gewoon woord. Het gaat om de handeling.',
+ 'Welk zelfstandig naamwoord hoort bij <b>kiezen</b>?|keuze|kiezing§Dat woord bestaat niet.|gekozen§Gekozen is een vorm van het werkwoord.|kiezer§Dat is de persoon die kiest.',
+ 'Welk zelfstandig naamwoord hoort bij <b>vergelijken</b>?|vergelijking|vergelijker§Vergelijker is geen gewoon woord. Het gaat om de handeling.|vergeleken§Vergeleken is een vorm van het werkwoord.|vergelijkend§Vergelijkend is een bijvoeglijk naamwoord.',
+ 'Welk zelfstandig naamwoord hoort bij <b>vertrekken</b>?|vertrek|vertrekking§Dat woord bestaat niet.|vertrokken§Vertrokken is een vorm van het werkwoord.|vertrekker§Vertrekker is geen gewoon woord. Het gaat om de handeling.',
+ 'Welk zelfstandig naamwoord hoort bij <b>ontwikkelen</b>?|ontwikkeling|ontwikkeld§Ontwikkeld is een vorm van het werkwoord.|ontwikkelaar§Dat is de persoon of het bedrijf.|ontwikkelend§Ontwikkelend is een vorm van het werkwoord.',
+ 'Welk zelfstandig naamwoord hoort bij <b>bewijzen</b>?|bewijs|bewijzing§Dat woord bestaat niet.|bewezen§Bewezen is een vorm van het werkwoord.|bewijzer§Bewijzer is geen gewoon woord. Het gaat om wat je laat zien.',
 ]);
 P({id:'W7.vorming',niv:7,dom:'W',sub:'vorming',naam:'Voorvoegsels uit het Latijn en Grieks (1)',
   uitleg:'Veel schoolwoorden hebben een voorvoegsel uit het Latijn of Grieks: anti- (tegen), inter- (tussen), pre- (voor), post- (na), tele- (ver), auto- (zelf), bio- (leven), micro- (klein).'},[
- 'Wat betekent <b>anti</b> in "antivirus"?|tegen|voor|samen|klein',
- 'Wat betekent <b>inter</b> in "internationaal"?|tussen|binnen§Dat is intra-.|zonder|na',
- 'Wat betekent <b>tele</b> in "telescoop"?|ver|klein§Dat is micro-.|groot|zelf',
- 'Wat betekent <b>auto</b> in "autobiografie"?|zelf|auto|leven§Dat is bio-.|schrijven§Dat is grafie.',
- 'Wat betekent <b>bio</b> in "biologie"?|leven|aarde§Dat is geo-.|tijd|lichaam',
- 'Wat betekent <b>micro</b> in "microscoop"?|klein|groot§Dat is macro-.|ver|licht',
- 'Wat betekent <b>post</b> in "postnataal" (na de geboorte)?|na|voor§Dat is pre-.|tijdens|tegen',
- 'Wat betekent <b>pre</b> in "prehistorie"?|voor|na§Dat is post-.|tegen|tijdens',
+ 'Wat betekent <b>anti</b> in "antivirus"?|tegen|voor§Een antivirusprogramma werkt juist tegen virussen.|samen§Samen is co-.|klein§Klein is micro-.',
+ 'Wat betekent <b>inter</b> in "internationaal"?|tussen|binnen§Dat is intra-.|zonder§Zonder is a- of -loos.|na§Na is post-.',
+ 'Wat betekent <b>tele</b> in "telescoop"?|ver|klein§Dat is micro-.|groot§Groot is macro- of mega-.|zelf§Zelf is auto-.',
+ 'Wat betekent <b>auto</b> in "autobiografie"?|zelf|auto§Een autobiografie gaat niet over een auto, maar over je eigen leven.|leven§Dat is bio-.|schrijven§Dat is grafie.',
+ 'Wat betekent <b>bio</b> in "biologie"?|leven|aarde§Dat is geo-.|tijd§Tijd is chrono-.|lichaam§Het gaat over al het leven, niet alleen het lichaam.',
+ 'Wat betekent <b>micro</b> in "microscoop"?|klein|groot§Dat is macro-.|ver§Ver is tele-.|licht§Licht is foto-.',
+ 'Wat betekent <b>post</b> in "postnataal" (na de geboorte)?|na|voor§Dat is pre-.|tijdens§Tijdens is iets anders: post- betekent "na".|tegen§Tegen is anti-.',
+ 'Wat betekent <b>pre</b> in "prehistorie"?|voor|na§Dat is post-.|tegen§Tegen is anti-.|tijdens§pre- betekent "voor": de tijd voor er geschreven werd.',
 ]);
 P({id:'W8.vorming',niv:8,dom:'W',sub:'vorming',naam:'Voorvoegsels uit het Latijn en Grieks (2)',
   uitleg:'Meer voorvoegsels: de- (weg, ont-), re- (opnieuw, terug), co-/con- (samen), sub- (onder), super- (boven), trans- (over, door), multi- (veel), mono- (één), poly- (veel).'},[
- 'Wat betekent <b>re</b> in "recycling"?|opnieuw|tegen|zonder|veel',
- 'Wat betekent <b>co</b> in "coproductie"?|samen|tegen|één|onder',
- 'Wat betekent <b>sub</b> in "subtitel"?|onder|boven§Dat is super-.|na|samen',
- 'Wat betekent <b>trans</b> in "transport"?|over, naar de andere kant|terug|klein|binnen',
- 'Wat betekent <b>multi</b> in "multicultureel"?|veel|één§Dat is mono-.|zonder|tussen',
- 'Wat betekent <b>mono</b> in "monoloog"?|één, alleen|twee|veel|samen',
- 'Wat betekent <b>de</b> in "demotiveren"?|weg, ontnemen|extra|opnieuw|samen',
- 'Wat betekent <b>super</b> in "supermacht"?|boven, groter dan andere|onder|half|zonder',
+ 'Wat betekent <b>re</b> in "recycling"?|opnieuw|tegen§Tegen is anti-.|zonder§Zonder is a-.|veel§Veel is multi- of poly-.',
+ 'Wat betekent <b>co</b> in "coproductie"?|samen|tegen§Tegen is anti- of contra-.|één§Eén is mono-.|onder§Onder is sub-.',
+ 'Wat betekent <b>sub</b> in "subtitel"?|onder|boven§Dat is super-.|na§Na is post-.|samen§Samen is co-.',
+ 'Wat betekent <b>trans</b> in "transport"?|over, naar de andere kant|terug§Terug is re-.|klein§Klein is micro-.|binnen§Binnen is intra-.',
+ 'Wat betekent <b>multi</b> in "multicultureel"?|veel|één§Dat is mono-.|zonder§Zonder is a-.|tussen§Tussen is inter-.',
+ 'Wat betekent <b>mono</b> in "monoloog"?|één, alleen|twee§Twee is di- of bi-.|veel§Veel is poly- of multi-.|samen§Samen is co-. Bij een monoloog praat één persoon.',
+ 'Wat betekent <b>de</b> in "demotiveren"?|weg, ontnemen|extra§de- neemt iets weg, het geeft niets extra.|opnieuw§Opnieuw is re-.|samen§Samen is co-.',
+ 'Wat betekent <b>super</b> in "supermacht"?|boven, groter dan andere|onder§Onder is sub-.|half§Half is semi-.|zonder§Zonder is a-.',
 ]);
 P({id:'W9.vorming',niv:9,dom:'W',sub:'vorming',naam:'Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf',
   uitleg:'Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken), -meter (meten), -cide (doden).'},[
- 'Wat betekent <b>democratie</b> letterlijk?|bestuur door het volk|angst voor het volk|leer van het volk|het volk schrijft',
- 'Wat is <b>arachnofobie</b>?|angst voor spinnen|de leer van spinnen§Dat is arachnologie.|liefde voor spinnen|een spinnenweb',
- 'Wat bestudeert een <b>psycholoog</b>?|de geest en het gedrag van mensen|het lichaam|de aarde|oude teksten',
- 'Wat doet een <b>fotograaf</b>?|beelden vastleggen met licht|licht meten|licht bestuderen|licht maken',
- 'Wat is een <b>pesticide</b>?|een middel dat ongedierte doodt|een plantenvoeding|een ziekte van planten|angst voor insecten',
- 'Wat is <b>chronologisch</b>?|in de volgorde van de tijd|op alfabet|op belangrijkheid|op grootte',
- 'Wat meet een <b>thermometer</b>?|temperatuur|afstand|tijd|druk',
- 'Wat is <b>geografie</b>?|aardrijkskunde, de beschrijving van de aarde|de leer van gesteenten|geschiedenis|kaarten tekenen met de hand',
+ 'Wat betekent <b>democratie</b> letterlijk?|bestuur door het volk|angst voor het volk§Angst is -fobie, niet -cratie.|leer van het volk§Leer is -logie, niet -cratie.|het volk schrijft§Schrijven is -grafie, niet -cratie.',
+ 'Wat is <b>arachnofobie</b>?|angst voor spinnen|de leer van spinnen§Dat is arachnologie.|liefde voor spinnen§-fobie betekent angst, geen liefde.|een spinnenweb§-fobie betekent angst. Het is geen ding.',
+ 'Wat bestudeert een <b>psycholoog</b>?|de geest en het gedrag van mensen|het lichaam§Psyche betekent geest, niet lichaam.|de aarde§De aarde is geo-.|oude teksten§Oude teksten bestudeert een filoloog.',
+ 'Wat doet een <b>fotograaf</b>?|beelden vastleggen met licht|licht meten§Licht meten doet een lichtmeter.|licht bestuderen§Licht bestuderen is optica.|licht maken§-graaf betekent schrijven of vastleggen, niet maken.',
+ 'Wat is een <b>pesticide</b>?|een middel dat ongedierte doodt|een plantenvoeding§-cide betekent doden, niet voeden.|een ziekte van planten§-cide betekent doden. Het is geen ziekte.|angst voor insecten§Angst is -fobie, niet -cide.',
+ 'Wat is <b>chronologisch</b>?|in de volgorde van de tijd|op alfabet§Chronos betekent tijd, niet alfabet.|op belangrijkheid§Chronos betekent tijd, niet belangrijkheid.|op grootte§Chronos betekent tijd, niet grootte.',
+ 'Wat meet een <b>thermometer</b>?|temperatuur|afstand§Thermo betekent warmte, niet afstand.|tijd§Thermo betekent warmte. Tijd meet je met een klok.|druk§Thermo betekent warmte. Druk meet je met een barometer.',
+ 'Wat is <b>geografie</b>?|aardrijkskunde, de beschrijving van de aarde|de leer van gesteenten§De leer van gesteenten is geologie.|geschiedenis§Geschiedenis is historie.|kaarten tekenen met de hand§Geografie is meer dan kaarten tekenen: het beschrijft de hele aarde.',
 ]);
 P({id:'W10.vorming',niv:10,dom:'W',sub:'vorming',naam:'Betekenis afleiden uit woorddelen',
   uitleg:'Hak een onbekend woord in delen: voorvoegsel, stam, achtervoegsel. Ken je de delen, dan kun je de betekenis vaak afleiden. Controleer daarna of die betekenis past in de zin.'},[
- 'Wat betekent <b>onomkeerbaar</b>?|het kan niet meer worden teruggedraaid|het kan makkelijk worden omgekeerd|het is ondersteboven|het is niet te begrijpen',
- 'Wat betekent <b>ondoorgrondelijk</b>?|niet te doorgronden, niet te begrijpen|zonder grond|heel diep|onder de grond',
- 'Wat betekent <b>contraproductief</b>?|het werkt juist tegen het doel in|het levert veel op|samen produceren|zonder productie',
- 'Wat betekent <b>transatlantisch</b>?|over de Atlantische Oceaan heen|in de Atlantische Oceaan|onder de zee|van één land',
- 'Wat betekent <b>onherroepelijk</b>?|niet meer terug te draaien, definitief|nog niet besloten|hardop geroepen|niet te horen',
- 'Wat betekent <b>overgevoelig</b>?|te gevoelig|helemaal niet gevoelig|een beetje gevoelig|gevoelig voor kou',
- 'Wat betekent <b>wanbeleid</b>?|slecht beleid|nieuw beleid|geen beleid|streng beleid',
- 'Wat betekent <b>polyglot</b>?|iemand die veel talen spreekt|iemand die veel reist|een veelhoek|een politicus',
+ 'Wat betekent <b>onomkeerbaar</b>?|het kan niet meer worden teruggedraaid|het kan makkelijk worden omgekeerd§on- betekent "niet": het kan juist niet worden omgekeerd.|het is ondersteboven§Omkeren gaat hier over terugdraaien, niet over ondersteboven.|het is niet te begrijpen§Het woord gaat over terugdraaien, niet over begrijpen.',
+ 'Wat betekent <b>ondoorgrondelijk</b>?|niet te doorgronden, niet te begrijpen|zonder grond§Doorgronden betekent: helemaal begrijpen. Het gaat niet over grond.|heel diep§Diep is maar een deel: het gaat om niet te begrijpen.|onder de grond§Het gaat niet over grond, maar over begrijpen.',
+ 'Wat betekent <b>contraproductief</b>?|het werkt juist tegen het doel in|het levert veel op§contra- betekent "tegen": het levert juist niets op.|samen produceren§Samen is co-, niet contra-.|zonder productie§contra- betekent "tegen", niet "zonder".',
+ 'Wat betekent <b>transatlantisch</b>?|over de Atlantische Oceaan heen|in de Atlantische Oceaan§trans- betekent "over, naar de andere kant", niet "in".|onder de zee§Het gaat over de zee heen, niet eronder.|van één land§trans- betekent over iets heen, dus tussen landen.',
+ 'Wat betekent <b>onherroepelijk</b>?|niet meer terug te draaien, definitief|nog niet besloten§Het is juist al definitief besloten.|hardop geroepen§Het heeft niets met roepen te maken.|niet te horen§Het heeft niets met horen te maken.',
+ 'Wat betekent <b>overgevoelig</b>?|te gevoelig|helemaal niet gevoelig§over- betekent "te veel", niet "niet".|een beetje gevoelig§over- betekent "te veel", niet "een beetje".|gevoelig voor kou§Het gaat om te gevoelig, niet alleen voor kou.',
+ 'Wat betekent <b>wanbeleid</b>?|slecht beleid|nieuw beleid§wan- betekent "slecht", niet "nieuw".|geen beleid§Er is wel beleid, maar het is slecht.|streng beleid§wan- betekent "slecht", niet "streng".',
+ 'Wat betekent <b>polyglot</b>?|iemand die veel talen spreekt|iemand die veel reist§Poly betekent veel, glot betekent taal. Het gaat niet over reizen.|een veelhoek§Een veelhoek is een polygoon.|een politicus§Een politicus heeft niets met poly- te maken.',
 ]);
 P({id:'W11.vorming',niv:11,dom:'W',sub:'vorming',naam:'Latijnse en Griekse stammen in zakelijke teksten',
   uitleg:'Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (goed), dys (slecht, moeilijk).'},[
- 'Wat betekent <b>pseudowetenschap</b>?|onechte wetenschap die zich voordoet als echte|nieuwe wetenschap|oude wetenschap|goede wetenschap',
- 'Wat betekent <b>homogeen</b>?|gelijksoortig, overal hetzelfde|verschillend|mannelijk|tijdelijk',
- 'Wat betekent <b>heterogeen</b>?|ongelijksoortig, gemengd|gelijk§Dat is homogeen.|geheel|tegelijk',
- 'Wat betekent <b>retrospectief</b>?|terugblikkend|vooruitkijkend|schuin bekeken|nieuw',
- 'Wat betekent <b>quasi-intellectueel</b>?|schijnbaar intellectueel, maar niet echt|heel intellectueel|bijna klaar met studeren|een nieuwe intellectueel',
- 'Wat betekent <b>dyslexie</b> letterlijk?|moeite met woorden en lezen|goed kunnen lezen|zonder woorden|snel lezen',
- 'Wat betekent <b>benefiet</b>?|een voorstelling waarvan de opbrengst naar een goed doel gaat|een fout|een uitkering|een wedstrijd',
- 'Wat betekent <b>neoliberaal</b>?|een nieuwe vorm van liberaal denken|anti-liberaal|oud-liberaal|niet politiek',
+ 'Wat betekent <b>pseudowetenschap</b>?|onechte wetenschap die zich voordoet als echte|nieuwe wetenschap§Nieuw is neo-.|oude wetenschap§pseudo- betekent onecht, niet oud.|goede wetenschap§Goed is bene- of eu-.',
+ 'Wat betekent <b>homogeen</b>?|gelijksoortig, overal hetzelfde|verschillend§Verschillend is heterogeen.|mannelijk§homo- betekent gelijk, niet mannelijk.|tijdelijk§homo- betekent gelijk, niet tijdelijk.',
+ 'Wat betekent <b>heterogeen</b>?|ongelijksoortig, gemengd|gelijk§Dat is homogeen.|geheel§Geheel betekent compleet, niet gemengd.|tegelijk§Tegelijk gaat over tijd, niet over soort.',
+ 'Wat betekent <b>retrospectief</b>?|terugblikkend|vooruitkijkend§retro- betekent terug, niet vooruit.|schuin bekeken§retro- betekent terug, niet schuin.|nieuw§Nieuw is neo-.',
+ 'Wat betekent <b>quasi-intellectueel</b>?|schijnbaar intellectueel, maar niet echt|heel intellectueel§quasi- betekent schijnbaar: het lijkt zo, maar is niet echt.|bijna klaar met studeren§quasi- betekent schijnbaar, niet bijna klaar.|een nieuwe intellectueel§Nieuw is neo-.',
+ 'Wat betekent <b>dyslexie</b> letterlijk?|moeite met woorden en lezen|goed kunnen lezen§dys- betekent slecht of moeilijk, niet goed.|zonder woorden§dys- betekent moeilijk, niet zonder.|snel lezen§dys- betekent moeilijk, niet snel.',
+ 'Wat betekent <b>benefiet</b>?|een voorstelling waarvan de opbrengst naar een goed doel gaat|een fout§bene- betekent goed, niet fout.|een uitkering§Een uitkering is geld van de overheid.|een wedstrijd§Een benefiet is geen wedstrijd, maar een voorstelling voor een goed doel.',
+ 'Wat betekent <b>neoliberaal</b>?|een nieuwe vorm van liberaal denken|anti-liberaal§Tegen is anti-, niet neo-.|oud-liberaal§neo- betekent nieuw, niet oud.|niet politiek§Liberaal is juist een politieke stroming.',
 ]);
 P({id:'W12.vorming',niv:12,dom:'W',sub:'vorming',naam:'Precieze betekenisverschillen tussen verwante woorden',
   uitleg:'Verwante woorden lijken op elkaar, maar betekenen iets anders. Let op het achtervoegsel en de context: effectief (het werkt) is iets anders dan efficiënt (zonder verspilling). Let op de spelling: principieel schrijf je zonder trema.'},[
- 'Welk woord past? "Het medicijn is ~: het doet wat het moet doen."|effectief|efficiënt§Efficiënt betekent zonder verspilling van tijd of middelen.|affectief|effectvol',
- 'Welk woord past? "Hij weigerde ~ om mee te werken aan de dierproef."|principieel|principiëel§Die spelling bestaat niet.|primair|prinselijk',
- 'Wat is het verschil? <b>Historisch</b> betekent…|uit of over de geschiedenis|grappig§Dat is humoristisch.|ziekelijk overdreven§Dat is hysterisch.|ouderwets',
- 'Welk woord past? "De oorlog had ~ gevolgen voor de economie."|desastreuze|desastre|disastrous§Dat is Engels.|deserteerde',
- 'Welk woord past? "Zijn reactie was ~: hij kon er niets aan doen."|onwillekeurig|onwillig§Onwillig betekent: niet bereid.|willekeurig|onvermijdelijk',
- 'Welk woord past? "Ze gaf een ~ antwoord: kort en krachtig."|bondig|bondgenoot|gebonden|ingebonden',
- 'Wat betekent <b>respectievelijk</b> in: "Anna en Tom zijn respectievelijk 14 en 16."?|in die volgorde: Anna 14, Tom 16|met respect|allebei 14 en 16|ongeveer',
- 'Welk woord past? "De regering nam een ~ besluit: alleen voor deze ene keer."|incidenteel|structureel§Structureel betekent juist: blijvend, vast.|accidenteel§Dat betekent: per ongeluk.|individueel',
+ 'Welk woord past? "Het medicijn is ~: het doet wat het moet doen."|effectief|efficiënt§Efficiënt betekent zonder verspilling van tijd of middelen.|affectief§Affectief gaat over gevoelens.|effectvol§Effectvol is geen gewoon woord voor "het werkt".',
+ 'Welk woord past? "Hij weigerde ~ om mee te werken aan de dierproef."|principieel|principiëel§Die spelling bestaat niet.|primair§Primair betekent: eerst of belangrijkst.|prinselijk§Prinselijk betekent: als een prins.',
+ 'Wat is het verschil? <b>Historisch</b> betekent…|uit of over de geschiedenis|grappig§Dat is humoristisch.|ziekelijk overdreven§Dat is hysterisch.|ouderwets§Ouderwets is iets anders: niet meer van deze tijd.',
+ 'Welk woord past? "De oorlog had ~ gevolgen voor de economie."|desastreuze|desastre§Desastre is geen Nederlands woord.|disastrous§Dat is Engels.|deserteerde§Deserteerde is een vorm van deserteren: weglopen uit het leger.',
+ 'Welk woord past? "Zijn reactie was ~: hij kon er niets aan doen."|onwillekeurig|onwillig§Onwillig betekent: niet bereid.|willekeurig§Willekeurig betekent: zomaar, zonder plan.|onvermijdelijk§Onvermijdelijk betekent: het moest gebeuren. Het gaat hier om zonder het te willen.',
+ 'Welk woord past? "Ze gaf een ~ antwoord: kort en krachtig."|bondig|bondgenoot§Een bondgenoot is iemand die aan jouw kant staat.|gebonden§Gebonden betekent: vastgemaakt.|ingebonden§Ingebonden gaat over een boek met een kaft.',
+ 'Wat betekent <b>respectievelijk</b> in: "Anna en Tom zijn respectievelijk 14 en 16."?|in die volgorde: Anna 14, Tom 16|met respect§Respectievelijk heeft niets met respect te maken.|allebei 14 en 16§Respectievelijk koppelt in volgorde: Anna 14, Tom 16.|ongeveer§Respectievelijk is precies, niet ongeveer.',
+ 'Welk woord past? "De regering nam een ~ besluit: alleen voor deze ene keer."|incidenteel|structureel§Structureel betekent juist: blijvend, vast.|accidenteel§Dat betekent: per ongeluk.|individueel§Individueel betekent: per persoon.',
 ]);
 
 // ---------- uitdrukkingen en spreekwoorden ----------
 P({id:'W3.figuurlijk',niv:3,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen (1)',
   uitleg:'Een uitdrukking bedoel je niet letterlijk. "Hij heeft het hoog in zijn bol" gaat niet over een bol. Denk aan de situatie waarin je de uitdrukking hoort.'},[
- 'Wat betekent: "Ik zit met de handen in het haar"?|ik weet niet wat ik moet doen|ik was mijn haar|ik heb een nieuw kapsel|ik heb het koud',
- 'Wat betekent: "Hij is zo trots als een pauw"?|hij is heel trots|hij heeft mooie veren|hij is een vogel|hij is heel bang',
- 'Wat betekent: "Ze heeft groene vingers"?|ze kan goed met planten omgaan|ze heeft vieze handen|ze heeft verf op haar handen|ze is jaloers',
- 'Wat betekent: "Dat is een eitje"?|dat is heel makkelijk|dat is lekker|dat is breekbaar|dat is klein',
- 'Wat betekent: "Hij praat je de oren van het hoofd"?|hij praat heel veel|hij is doof|hij luistert goed|hij doet pijn',
- 'Wat betekent: "Hij loopt als een kip zonder kop"?|hij loopt zenuwachtig rond en weet niet wat hij doet|hij heeft geen hoed op|hij loopt heel langzaam|hij is een boer met kippen',
- 'Wat betekent: "Ze gaan met de noorderzon vertrekken"?|ze vertrekken stiekem, zonder iets te zeggen|ze gaan naar het noorden|ze gaan op vakantie in de zon|ze vertrekken \'s ochtends vroeg',
- 'Wat betekent: "Hij heeft boter op zijn hoofd"?|hij doet zelf wat hij anderen verwijt|hij heeft vet haar|hij heeft honger|hij heeft een ongeluk gehad',
+ 'Wat betekent: "Ik zit met de handen in het haar"?|ik weet niet wat ik moet doen|ik was mijn haar§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ik heb een nieuw kapsel§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ik heb het koud§Dat heeft niets met de uitdrukking te maken: het gaat erom dat je niet weet wat je moet doen.',
+ 'Wat betekent: "Hij is zo trots als een pauw"?|hij is heel trots|hij heeft mooie veren§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij is een vogel§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij is heel bang§Dat is juist het omgekeerde: een pauw laat trots zijn veren zien.',
+ 'Wat betekent: "Ze heeft groene vingers"?|ze kan goed met planten omgaan|ze heeft vieze handen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze heeft verf op haar handen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze is jaloers§Jaloers is groen van jaloezie. Groene vingers gaat over planten.',
+ 'Wat betekent: "Dat is een eitje"?|dat is heel makkelijk|dat is lekker§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|dat is breekbaar§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|dat is klein§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Hij praat je de oren van het hoofd"?|hij praat heel veel|hij is doof§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij luistert goed§Dat is het omgekeerde: hij praat juist heel veel.|hij doet pijn§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Hij loopt als een kip zonder kop"?|hij loopt zenuwachtig rond en weet niet wat hij doet|hij heeft geen hoed op§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij loopt heel langzaam§Een kip zonder kop rent juist wild en zenuwachtig rond, niet langzaam.|hij is een boer met kippen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Ze gaan met de noorderzon vertrekken"?|ze vertrekken stiekem, zonder iets te zeggen|ze gaan naar het noorden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze gaan op vakantie in de zon§Het gaat niet over de vakantie, maar over stiekem weggaan.|ze vertrekken \'s ochtends vroeg§Het gaat niet om het tijdstip, maar om stiekem vertrekken zonder iets te zeggen.',
+ 'Wat betekent: "Hij heeft boter op zijn hoofd"?|hij doet zelf wat hij anderen verwijt|hij heeft vet haar§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij heeft honger§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij heeft een ongeluk gehad§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
 ]);
 P({id:'W4.figuurlijk',niv:4,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen (2)',
   uitleg:'Een uitdrukking bedoel je niet letterlijk. Denk aan de situatie waarin je de uitdrukking hoort, en kies de betekenis die dan past.'},[
- 'Wat betekent: "Iemand een hart onder de riem steken"?|iemand moed inspreken|iemand een riem geven|iemand opereren|iemand straffen',
- 'Wat betekent: "Door de mand vallen"?|ontmaskerd worden|van een fiets vallen|boodschappen laten vallen|struikelen',
- 'Wat betekent: "Twee vliegen in één klap slaan"?|met één actie twee dingen bereiken|insecten vangen|heel hard slaan|twee keer proberen',
- 'Wat betekent: "De kat uit de boom kijken"?|eerst afwachten hoe iets loopt|een kat redden|naar boven kijken|bang zijn voor katten',
- 'Wat betekent: "Iets onder de knie hebben"?|iets goed kunnen|een blessure hebben|iets verstoppen|knielen',
- 'Wat betekent: "Op je tenen lopen"?|je uiterste best doen, het is net te zwaar|dansen|stil lopen|pijn aan je voeten hebben',
- 'Wat betekent: "Er een punt achter zetten"?|ermee stoppen|een zin afmaken|iets beginnen|een goed cijfer geven',
- 'Wat betekent: "Uit je slof schieten"?|ineens boos worden|je schoen verliezen|hard rennen|een doelpunt maken',
+ 'Wat betekent: "Iemand een hart onder de riem steken"?|iemand moed inspreken|iemand een riem geven§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iemand opereren§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iemand straffen§Dat is het omgekeerde: je spreekt iemand juist moed in.',
+ 'Wat betekent: "Door de mand vallen"?|ontmaskerd worden|van een fiets vallen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|boodschappen laten vallen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|struikelen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Twee vliegen in één klap slaan"?|met één actie twee dingen bereiken|insecten vangen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|heel hard slaan§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|twee keer proberen§Het gaat niet om twee keer proberen, maar om twee dingen tegelijk bereiken.',
+ 'Wat betekent: "De kat uit de boom kijken"?|eerst afwachten hoe iets loopt|een kat redden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|naar boven kijken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|bang zijn voor katten§Het gaat niet over bang zijn, maar over eerst afwachten.',
+ 'Wat betekent: "Iets onder de knie hebben"?|iets goed kunnen|een blessure hebben§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iets verstoppen§Het gaat niet over verstoppen, maar over iets goed kunnen.|knielen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Op je tenen lopen"?|je uiterste best doen, het is net te zwaar|dansen§Het gaat niet over dansen, maar over je uiterste best doen.|stil lopen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|pijn aan je voeten hebben§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Er een punt achter zetten"?|ermee stoppen|een zin afmaken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iets beginnen§Dat is het omgekeerde: je stopt er juist mee.|een goed cijfer geven§Het gaat niet over een cijfer, maar over stoppen.',
+ 'Wat betekent: "Uit je slof schieten"?|ineens boos worden|je schoen verliezen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hard rennen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een doelpunt maken§Het gaat niet over sport, maar over ineens boos worden.',
 ]);
 P({id:'W5.figuurlijk',niv:5,dom:'W',sub:'figuurlijk',naam:'Spreekwoorden',
   uitleg:'Een spreekwoord is een vaste zin met een les erin. "Oefening baart kunst" betekent: als je veel oefent, word je er goed in.'},[
- 'Wat betekent: "Oefening baart kunst"?|als je veel oefent, word je er goed in|kunst maken is moeilijk|kunstenaars oefenen nooit|wie oefent, wordt moe',
- 'Wat betekent: "Wie het laatst lacht, lacht het best"?|wie aan het eind wint, heeft het meeste plezier|lachen is gezond|je moet niet lachen|de laatste in de rij wint',
- 'Wat betekent: "Beter één vogel in de hand dan tien in de lucht"?|wees blij met wat je zeker hebt|vogels vangen is moeilijk|tien is meer dan één|vogels horen in de lucht',
- 'Wat betekent: "Hoge bomen vangen veel wind"?|wie belangrijk is of opvalt, krijgt veel kritiek|het waait altijd bovenin|grote mensen hebben het koud|bomen moet je snoeien',
- 'Wat betekent: "Al doende leert men"?|door het te doen, leer je het|je leert alleen uit boeken|wie niets doet, leert veel|doen is beter dan denken',
- 'Wat betekent: "Haastige spoed is zelden goed"?|als je te snel werkt, gaat het vaak mis|snel is altijd beter|je moet nooit opschieten|spoed is een ziekte',
- 'Wat betekent: "De appel valt niet ver van de boom"?|kinderen lijken vaak op hun ouders|appels vallen recht naar beneden|fruit is gezond|je moet niet ver weggaan',
- 'Wat betekent: "Geen nieuws, goed nieuws"?|als je niets hoort, is er waarschijnlijk niets ergs gebeurd|het nieuws is altijd slecht|je moet het nieuws niet kijken|er gebeurt nooit iets',
+ 'Wat betekent: "Oefening baart kunst"?|als je veel oefent, word je er goed in|kunst maken is moeilijk§Het spreekwoord zegt juist dat oefenen helpt om iets goed te kunnen.|kunstenaars oefenen nooit§Dat is het omgekeerde van wat het spreekwoord bedoelt.|wie oefent, wordt moe§Het gaat niet over moe worden, maar over beter worden door te oefenen.',
+ 'Wat betekent: "Wie het laatst lacht, lacht het best"?|wie aan het eind wint, heeft het meeste plezier|lachen is gezond§Dat klopt misschien, maar het spreekwoord gaat over wie aan het eind wint.|je moet niet lachen§Het spreekwoord verbiedt lachen niet.|de laatste in de rij wint§Het gaat niet over een rij, maar over wie uiteindelijk wint.',
+ 'Wat betekent: "Beter één vogel in de hand dan tien in de lucht"?|wees blij met wat je zeker hebt|vogels vangen is moeilijk§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|tien is meer dan één§Dat is waar, maar het spreekwoord zegt juist: wees blij met wat je zeker hebt.|vogels horen in de lucht§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Hoge bomen vangen veel wind"?|wie belangrijk is of opvalt, krijgt veel kritiek|het waait altijd bovenin§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|grote mensen hebben het koud§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|bomen moet je snoeien§Het gaat niet over bomen, maar over mensen die opvallen en daardoor kritiek krijgen.',
+ 'Wat betekent: "Al doende leert men"?|door het te doen, leer je het|je leert alleen uit boeken§Het spreekwoord zegt juist dat je leert door iets te doen.|wie niets doet, leert veel§Dat is het omgekeerde: door niets te doen, leer je niets.|doen is beter dan denken§Bijna, maar het spreekwoord zegt vooral dat je leert door het te doen.',
+ 'Wat betekent: "Haastige spoed is zelden goed"?|als je te snel werkt, gaat het vaak mis|snel is altijd beter§Het spreekwoord zegt het omgekeerde: te snel gaat vaak mis.|je moet nooit opschieten§Het spreekwoord zegt niet nooit opschieten, maar niet te snel werken.|spoed is een ziekte§Spoed betekent haast, het is geen ziekte.',
+ 'Wat betekent: "De appel valt niet ver van de boom"?|kinderen lijken vaak op hun ouders|appels vallen recht naar beneden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|fruit is gezond§Het gaat niet over fruit, maar over kinderen die op hun ouders lijken.|je moet niet ver weggaan§Het gaat niet over weggaan, maar over op je ouders lijken.',
+ 'Wat betekent: "Geen nieuws, goed nieuws"?|als je niets hoort, is er waarschijnlijk niets ergs gebeurd|het nieuws is altijd slecht§Het spreekwoord zegt juist dat niets horen meestal goed is.|je moet het nieuws niet kijken§Het gaat niet over het journaal, maar over niets horen van iemand.|er gebeurt nooit iets§Het gaat er niet om dat er nooit iets gebeurt, maar dat niets horen meestal betekent dat het goed gaat.',
 ]);
 P({id:'W6.figuurlijk',niv:6,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen in de krant',
   uitleg:'In kranten en nieuws staan veel uitdrukkingen. Kijk naar het onderwerp van het bericht: welke betekenis past daarbij?'},[
- 'Een minister "gooit de handdoek in de ring". Wat doet hij?|hij geeft het op|hij gaat boksen|hij wint|hij gaat douchen',
- 'De club "zit in zwaar weer". Wat betekent dat?|het gaat slecht met de club|het regent bij de wedstrijd|ze spelen buiten|ze winnen alles',
- 'De politie "tast in het duister". Wat betekent dat?|ze weten nog niet wat er gebeurd is|ze werken \'s nachts|de lampen zijn kapot|ze zoeken in een donkere kelder',
- 'De partij "neemt het heft in handen". Wat betekent dat?|ze neemt de leiding|ze pakt een mes|ze stopt ermee|ze wacht af',
- 'De voorzitter "legt de vinger op de zere plek". Wat betekent dat?|hij noemt precies het echte probleem|hij doet iemand pijn|hij wijst iemand aan|hij is gewond',
- 'Het plan "valt in het water". Wat betekent dat?|het plan gaat niet door|het plan is over water|het plan wordt nat|het plan is een succes',
- 'De trainer "staat op de tocht". Wat betekent dat?|hij kan binnenkort ontslagen worden|hij staat in de wind|hij is verkouden|hij is populair',
- 'Iemand "heeft een kort lontje". Wat betekent dat?|hij wordt snel boos|hij is klein|hij werkt met vuurwerk|hij is snel klaar',
+ 'Een minister "gooit de handdoek in de ring". Wat doet hij?|hij geeft het op|hij gaat boksen§Het is figuurlijk: hij bokst niet echt. Een bokser gooit de handdoek als hij opgeeft.|hij wint§Dat is het omgekeerde: wie de handdoek in de ring gooit, geeft op.|hij gaat douchen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'De club "zit in zwaar weer". Wat betekent dat?|het gaat slecht met de club|het regent bij de wedstrijd§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze spelen buiten§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze winnen alles§Dat is het omgekeerde: zwaar weer betekent dat het slecht gaat.',
+ 'De politie "tast in het duister". Wat betekent dat?|ze weten nog niet wat er gebeurd is|ze werken \'s nachts§Het gaat niet om de tijd, maar om niet weten wat er gebeurd is.|de lampen zijn kapot§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze zoeken in een donkere kelder§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'De partij "neemt het heft in handen". Wat betekent dat?|ze neemt de leiding|ze pakt een mes§Een heft is het handvat van een mes, maar hier bedoel je: de leiding nemen.|ze stopt ermee§Dat is het omgekeerde: ze neemt juist de leiding.|ze wacht af§Dat is het omgekeerde: wie het heft in handen neemt, wacht niet af.',
+ 'De voorzitter "legt de vinger op de zere plek". Wat betekent dat?|hij noemt precies het echte probleem|hij doet iemand pijn§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij wijst iemand aan§Het gaat niet over aanwijzen, maar over het echte probleem noemen.|hij is gewond§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Het plan "valt in het water". Wat betekent dat?|het plan gaat niet door|het plan is over water§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|het plan wordt nat§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|het plan is een succes§Dat is het omgekeerde: het plan gaat juist niet door.',
+ 'De trainer "staat op de tocht". Wat betekent dat?|hij kan binnenkort ontslagen worden|hij staat in de wind§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij is verkouden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij is populair§Dat is het omgekeerde: hij kan juist ontslagen worden.',
+ 'Iemand "heeft een kort lontje". Wat betekent dat?|hij wordt snel boos|hij is klein§Het gaat niet over hoe lang iemand is, maar over snel boos worden.|hij werkt met vuurwerk§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij is snel klaar§Het gaat niet over snel klaar zijn, maar over snel ontploffen: boos worden.',
 ]);
 P({id:'W7.figuurlijk',niv:7,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen en beeldspraak',
   uitleg:'Beeldspraak vergelijkt iets met iets anders: "Zijn hoofd was een vulkaan" betekent dat hij heel boos was. Zoek wat het beeld en de echte situatie gemeen hebben.'},[
- 'Wat bedoelt de schrijver met: "De klas was een kippenhok"?|de klas was erg rumoerig|er zaten kippen in de klas|de klas was vies|de klas was klein',
- 'Wat betekent: "Iemand de wind uit de zeilen nemen"?|iemand voor zijn met een argument of actie, zodat de ander geen kans meer heeft|iemand helpen zeilen|het weer voorspellen|iemand afkoelen',
- 'Wat betekent: "Ergens geen kaas van gegeten hebben"?|er niets van weten|honger hebben|geen kaas lusten|op dieet zijn',
- 'Wat betekent: "De boot afhouden"?|iets uitstellen of tegenhouden, bijvoorbeeld een beslissing|niet willen varen|een boot repareren|zeeziek zijn',
- 'Wat bedoelt iemand met: "Mijn geduld is op"?|ik wil niet langer wachten|ik heb geen geld meer|ik ben moe|ik heb honger',
- 'Wat betekent: "Iets door de vingers zien"?|iets toelaten, hoewel het niet mag|iets niet goed kunnen zien|iets aanraken|iets verstoppen',
- 'Wat betekent: "Het ijs breken"?|een gespannen sfeer doorbreken, bijvoorbeeld bij een eerste kennismaking|schaatsen|iets kapotmaken|het koud hebben',
- 'Wat betekent: "Met de mond vol tanden staan"?|niet weten wat je moet zeggen|naar de tandarts moeten|veel eten|lachen',
+ 'Wat bedoelt de schrijver met: "De klas was een kippenhok"?|de klas was erg rumoerig|er zaten kippen in de klas§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|de klas was vies§Een kippenhok maakt veel lawaai: het gaat om rumoer, niet om vies.|de klas was klein§Het gaat niet om de grootte, maar om het lawaai.',
+ 'Wat betekent: "Iemand de wind uit de zeilen nemen"?|iemand voor zijn met een argument of actie, zodat de ander geen kans meer heeft|iemand helpen zeilen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|het weer voorspellen§Het gaat niet over het weer, maar over iemand voor zijn.|iemand afkoelen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Ergens geen kaas van gegeten hebben"?|er niets van weten|honger hebben§Het gaat niet over eten, maar over er niets van weten.|geen kaas lusten§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|op dieet zijn§Het gaat niet over eten, maar over er niets van weten.',
+ 'Wat betekent: "De boot afhouden"?|iets uitstellen of tegenhouden, bijvoorbeeld een beslissing|niet willen varen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een boot repareren§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|zeeziek zijn§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat bedoelt iemand met: "Mijn geduld is op"?|ik wil niet langer wachten|ik heb geen geld meer§Het gaat niet over geld, maar over niet langer willen wachten.|ik ben moe§Moe zijn is iets anders: je geduld is op als je niet langer wilt wachten.|ik heb honger§Het gaat niet over eten, maar over niet langer willen wachten.',
+ 'Wat betekent: "Iets door de vingers zien"?|iets toelaten, hoewel het niet mag|iets niet goed kunnen zien§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iets aanraken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iets verstoppen§Het gaat niet om verstoppen, maar om iets toelaten wat eigenlijk niet mag.',
+ 'Wat betekent: "Het ijs breken"?|een gespannen sfeer doorbreken, bijvoorbeeld bij een eerste kennismaking|schaatsen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iets kapotmaken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|het koud hebben§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Met de mond vol tanden staan"?|niet weten wat je moet zeggen|naar de tandarts moeten§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|veel eten§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|lachen§Het gaat niet over lachen, maar over niet weten wat je moet zeggen.',
 ]);
 P({id:'W8.figuurlijk',niv:8,dom:'W',sub:'figuurlijk',naam:'Vaste combinaties en uitdrukkingen',
   uitleg:'Sommige woorden horen vast bij elkaar: je "neemt" een besluit, je "levert" kritiek, je "stelt" een vraag. Een ander werkwoord klinkt fout, ook al is de betekenis duidelijk.'},[
- 'Welk werkwoord hoort erbij? "Een besluit ~."|nemen|maken§In het Nederlands neem je een besluit.|doen|geven',
- 'Welk werkwoord hoort erbij? "Kritiek ~."|leveren|maken|doen|zeggen',
- 'Welk werkwoord hoort erbij? "Een vraag ~."|stellen|maken|doen§Je doet een voorstel, maar je stelt een vraag.|leggen',
- 'Welk werkwoord hoort erbij? "Een beroep ~ op iemand."|doen|maken|stellen|leggen',
- 'Welk werkwoord hoort erbij? "Rekening ~ met iets."|houden|nemen|maken|geven',
- 'Welk werkwoord hoort erbij? "Aandacht ~ aan iets."|besteden|geven aan§Je geeft aandacht, maar je besteedt aandacht aan iets.|maken|nemen',
- 'Welk werkwoord hoort erbij? "Een rol ~."|spelen|doen|maken|houden',
- 'Wat betekent: "Ergens een stokje voor steken"?|ervoor zorgen dat iets niet (meer) gebeurt|iets stevig vastmaken|een wandeling maken|iemand helpen',
+ 'Welk werkwoord hoort erbij? "Een besluit ~."|nemen|maken§In het Nederlands neem je een besluit.|doen§Je neemt een besluit. "Een besluit doen" bestaat niet.|geven§Je neemt een besluit. "Een besluit geven" bestaat niet.',
+ 'Welk werkwoord hoort erbij? "Kritiek ~."|leveren|maken§Je levert kritiek, niet maken. Dat is een vaste combinatie.|doen§Je levert kritiek, niet doen. Dat is een vaste combinatie.|zeggen§Je kunt wel zeggen dat je kritiek hebt, maar de vaste combinatie is kritiek leveren.',
+ 'Welk werkwoord hoort erbij? "Een vraag ~."|stellen|maken§Je stelt een vraag. "Een vraag maken" kan bij een toets, maar hier hoort stellen.|doen§Je doet een voorstel, maar je stelt een vraag.|leggen§Je stelt een vraag. "Een vraag leggen" bestaat niet.',
+ 'Welk werkwoord hoort erbij? "Een beroep ~ op iemand."|doen|maken§Je doet een beroep op iemand. Dat is een vaste combinatie.|stellen§Je doet een beroep op iemand, niet stellen.|leggen§Je doet een beroep op iemand, niet leggen.',
+ 'Welk werkwoord hoort erbij? "Rekening ~ met iets."|houden|nemen§Je houdt rekening met iets. "Rekening nemen" bestaat niet.|maken§Je houdt rekening met iets, niet maken.|geven§Je houdt rekening met iets, niet geven.',
+ 'Welk werkwoord hoort erbij? "Aandacht ~ aan iets."|besteden|geven aan§Je geeft aandacht, maar je besteedt aandacht aan iets.|maken§Je besteedt aandacht aan iets. "Aandacht maken" bestaat niet.|nemen§Je besteedt aandacht aan iets. "Aandacht nemen" bestaat niet.',
+ 'Welk werkwoord hoort erbij? "Een rol ~."|spelen|doen§Je speelt een rol. Dat is een vaste combinatie.|maken§Je speelt een rol, niet maken.|houden§Je speelt een rol. "Een rol houden" bestaat niet.',
+ 'Wat betekent: "Ergens een stokje voor steken"?|ervoor zorgen dat iets niet (meer) gebeurt|iets stevig vastmaken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een wandeling maken§Het gaat niet over wandelen, maar over zorgen dat iets stopt.|iemand helpen§Het gaat niet over helpen, maar over iets tegenhouden.',
 ]);
 P({id:'W9.figuurlijk',niv:9,dom:'W',sub:'figuurlijk',naam:'Beeldspraak en stijlfiguren',
   uitleg:'Stijlfiguren: een vergelijking (zo sterk als een beer), een metafoor (hij is een beer), een personificatie (de wind fluit), een overdrijving (ik heb het al duizend keer gezegd) en een understatement (dat was niet heel slim, voor iets heel doms).'},[
- 'Welke stijlfiguur is: "De zon lachte ons toe"?|personificatie|vergelijking§Bij een vergelijking staat er "als" of "zoals".|overdrijving|understatement',
- 'Welke stijlfiguur is: "Ik heb je al duizend keer gezegd…"?|overdrijving|metafoor|personificatie|understatement',
- 'Welke stijlfiguur is: "Hij is zo sterk als een beer"?|vergelijking|metafoor§Bij een metafoor ontbreekt "als".|personificatie|eufemisme',
- 'Welke stijlfiguur is: "Zij is een wandelende encyclopedie"?|metafoor|vergelijking§Er staat geen "als" of "zoals".|overdrijving|personificatie',
- 'Welke stijlfiguur is: "Dat was niet geheel ongevaarlijk" (over een heel riskante stunt)?|understatement|overdrijving|vergelijking|metafoor',
- 'Welke stijlfiguur is: "De stad slaapt nog"?|personificatie|understatement|vergelijking|eufemisme',
- 'Wat is een <b>eufemisme</b>?|een verzachtende omschrijving, zoals "ontslapen" voor "doodgaan"|een overdrijving|een vergelijking met "als"|een herhaling',
- 'Welke stijlfiguur is: "Het regende pijpenstelen"?|overdrijving (en vaste uitdrukking)|understatement|personificatie|vergelijking',
+ 'Welke stijlfiguur is: "De zon lachte ons toe"?|personificatie|vergelijking§Bij een vergelijking staat er "als" of "zoals".|overdrijving§Een overdrijving maakt iets groter dan het is. Hier doet de zon iets wat mensen doen.|understatement§Een understatement maakt iets kleiner. Hier krijgt de zon een menselijke eigenschap.',
+ 'Welke stijlfiguur is: "Ik heb je al duizend keer gezegd…"?|overdrijving|metafoor§Een metafoor noemt iets met een ander woord. Hier wordt het aantal veel groter gemaakt.|personificatie§Bij personificatie doet een ding iets menselijks. Hier wordt overdreven.|understatement§Een understatement maakt iets kleiner. Duizend keer maakt het juist groter.',
+ 'Welke stijlfiguur is: "Hij is zo sterk als een beer"?|vergelijking|metafoor§Bij een metafoor ontbreekt "als".|personificatie§Bij personificatie doet een ding iets menselijks. Hier wordt vergeleken met "als".|eufemisme§Een eufemisme verzacht iets. Hier wordt vergeleken met "als".',
+ 'Welke stijlfiguur is: "Zij is een wandelende encyclopedie"?|metafoor|vergelijking§Er staat geen "als" of "zoals".|overdrijving§Het is wel overdreven, maar het is vooral een metafoor: ze ís een encyclopedie, zonder "als".|personificatie§Bij personificatie krijgt een ding menselijke eigenschappen. Hier wordt een mens een ding genoemd.',
+ 'Welke stijlfiguur is: "Dat was niet geheel ongevaarlijk" (over een heel riskante stunt)?|understatement|overdrijving§Een overdrijving maakt iets groter. Hier wordt het juist kleiner gemaakt.|vergelijking§Er staat geen "als" of "zoals".|metafoor§Er wordt niets met een ander woord genoemd: het wordt kleiner gemaakt dan het is.',
+ 'Welke stijlfiguur is: "De stad slaapt nog"?|personificatie|understatement§Een understatement maakt iets kleiner. Hier doet de stad iets wat mensen doen.|vergelijking§Er staat geen "als" of "zoals".|eufemisme§Een eufemisme verzacht iets naars. Hier krijgt de stad een menselijke eigenschap.',
+ 'Wat is een <b>eufemisme</b>?|een verzachtende omschrijving, zoals "ontslapen" voor "doodgaan"|een overdrijving§Een overdrijving maakt iets groter, een eufemisme maakt iets zachter.|een vergelijking met "als"§Een vergelijking met "als" is iets anders: een eufemisme verzacht.|een herhaling§Een herhaling is iets anders: een eufemisme verzacht iets naars.',
+ 'Welke stijlfiguur is: "Het regende pijpenstelen"?|overdrijving (en vaste uitdrukking)|understatement§Een understatement maakt iets kleiner. Hier wordt het juist groter gemaakt.|personificatie§Bij personificatie doet een ding iets menselijks. Dat gebeurt hier niet.|vergelijking§Er staat geen "als" of "zoals".',
 ]);
 P({id:'W10.figuurlijk',niv:10,dom:'W',sub:'figuurlijk',naam:'Ironie, sarcasme en toon',
   uitleg:'Bij ironie zeg je het omgekeerde van wat je bedoelt; de context laat zien wat je echt bedoelt. Sarcasme is scherpe, kwetsende ironie. Let op de situatie en de toon.'},[
- 'Na een 3 voor de toets zegt Tim: "Nou, daar kan ik trots op zijn." Wat bedoelt hij?|hij is helemaal niet trots, het is ironie|hij is echt trots|hij is blij met zijn cijfer|hij vindt de toets makkelijk',
- 'Wat is het verschil tussen ironie en sarcasme?|sarcasme is scherpe, kwetsende ironie|ironie is altijd gemeen|sarcasme is een vorm van overdrijving|er is geen verschil',
- 'Een column over een file begint met: "Wat een heerlijke start van de dag." Welke toon is dit?|ironisch|zakelijk|enthousiast|neutraal',
- 'In een recensie staat: "De film duurt drie uur, maar het voelt als zes." Wat vindt de recensent?|de film is te lang en saai|de film is spannend|de film duurt zes uur|de film is kort',
- 'Wat betekent "met een korreltje zout nemen"?|iets niet helemaal letterlijk of serieus nemen|iets lekkerder maken|iets precies volgen|iets weggooien',
- 'Een politicus noemt een bezuiniging "een herschikking van middelen". Wat doet hij?|hij gebruikt een verzachtende omschrijving (eufemisme)|hij overdrijft|hij is ironisch|hij geeft een definitie',
- 'Wat is een <b>retorische vraag</b>?|een vraag waarop je geen antwoord verwacht, om iets te benadrukken|een moeilijke vraag|een vraag in een toets|een vraag aan een politicus',
- '"Gelukkig hebben we nog geen gebrek aan regels", schrijft de columnist over alle nieuwe regels. Welke toon?|ironisch, hij vindt het te veel regels|blij met de regels|neutraal|verdrietig',
+ 'Na een 3 voor de toets zegt Tim: "Nou, daar kan ik trots op zijn." Wat bedoelt hij?|hij is helemaal niet trots, het is ironie|hij is echt trots§Bij een 3 is hij niet echt trots: hij zegt het omgekeerde van wat hij bedoelt.|hij is blij met zijn cijfer§Een 3 is geen cijfer om blij mee te zijn. Hij meent het niet.|hij vindt de toets makkelijk§Het gaat niet over de toets, maar over zijn slechte cijfer.',
+ 'Wat is het verschil tussen ironie en sarcasme?|sarcasme is scherpe, kwetsende ironie|ironie is altijd gemeen§Ironie is niet altijd gemeen; sarcasme is de scherpe, kwetsende vorm.|sarcasme is een vorm van overdrijving§Sarcasme is geen overdrijving, maar scherpe ironie.|er is geen verschil§Er is wel een verschil: sarcasme is kwetsender.',
+ 'Een column over een file begint met: "Wat een heerlijke start van de dag." Welke toon is dit?|ironisch|zakelijk§Een zakelijke toon is neutraal. Hier zegt de schrijver het omgekeerde van wat hij bedoelt.|enthousiast§In een file is niemand echt enthousiast: hij meent het niet.|neutraal§De schrijver is niet neutraal: hij zegt het omgekeerde van wat hij bedoelt.',
+ 'In een recensie staat: "De film duurt drie uur, maar het voelt als zes." Wat vindt de recensent?|de film is te lang en saai|de film is spannend§Dat het als zes uur voelt, betekent dat het saai is.|de film duurt zes uur§De film duurt drie uur; het voelt maar als zes.|de film is kort§De film duurt drie uur, dat is lang.',
+ 'Wat betekent "met een korreltje zout nemen"?|iets niet helemaal letterlijk of serieus nemen|iets lekkerder maken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iets precies volgen§Dat is het omgekeerde: je neemt het juist niet helemaal serieus.|iets weggooien§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Een politicus noemt een bezuiniging "een herschikking van middelen". Wat doet hij?|hij gebruikt een verzachtende omschrijving (eufemisme)|hij overdrijft§Hij maakt het niet groter, maar juist zachter.|hij is ironisch§Hij zegt niet het omgekeerde, hij verpakt het netjes.|hij geeft een definitie§Het is geen uitleg van een woord, maar een verzachtende omschrijving.',
+ 'Wat is een <b>retorische vraag</b>?|een vraag waarop je geen antwoord verwacht, om iets te benadrukken|een moeilijke vraag§Moeilijk of makkelijk maakt niet uit: je verwacht geen antwoord.|een vraag in een toets§In een toets verwacht je juist wel een antwoord.|een vraag aan een politicus§Het gaat niet om wie de vraag krijgt, maar dat je geen antwoord verwacht.',
+ '"Gelukkig hebben we nog geen gebrek aan regels", schrijft de columnist over alle nieuwe regels. Welke toon?|ironisch, hij vindt het te veel regels|blij met de regels§Hij is niet blij: hij zegt het omgekeerde van wat hij bedoelt.|neutraal§De columnist is niet neutraal: hij spot met de vele regels.|verdrietig§Hij is niet verdrietig, maar spottend.',
 ]);
 P({id:'W11.figuurlijk',niv:11,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen in betogen en columns',
   uitleg:'Schrijvers van betogen en columns gebruiken uitdrukkingen om hun mening kracht bij te zetten. Begrijp je de uitdrukking, dan begrijp je vaak het standpunt.'},[
- 'Wat betekent: "Dat is water naar de zee dragen"?|iets doen wat geen zin heeft, omdat er al genoeg van is|de zee schoonmaken|een zware klus|heel nuttig werk',
- 'Wat betekent: "Het kind met het badwater weggooien"?|met het slechte ook het goede weggooien|een kind in bad doen|opruimen|een fout herstellen',
- 'Wat betekent: "Iets op de lange baan schuiven"?|iets uitstellen|iets snel doen|iets op een rij zetten|iets ver weg brengen',
- 'Wat betekent: "Spijkers op laag water zoeken"?|kritiek hebben op kleinigheden|iets onmogelijks zoeken|vissen|zuinig zijn',
- 'Wat betekent: "De bal ligt bij de regering"?|de regering moet nu actie ondernemen|de regering speelt voetbal|de regering heeft gewonnen|de regering heeft niets te doen',
- 'Wat betekent: "Iets met de mantel der liefde bedekken"?|een fout vergeven en er niet meer over praten|iets warm houden|iets verstoppen voor een geliefde|iets mooi inpakken',
- 'Wat betekent: "Een storm in een glas water"?|veel ophef over iets kleins|een groot probleem|slecht weer|een ongeluk',
- 'Wat betekent: "Roomser dan de paus zijn"?|strenger in de leer zijn dan nodig|heel gelovig zijn|de baas spelen|naar Rome gaan',
+ 'Wat betekent: "Dat is water naar de zee dragen"?|iets doen wat geen zin heeft, omdat er al genoeg van is|de zee schoonmaken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een zware klus§Het gaat niet om zwaar werk, maar om werk dat geen zin heeft.|heel nuttig werk§Dat is het omgekeerde: het werk heeft juist geen zin.',
+ 'Wat betekent: "Het kind met het badwater weggooien"?|met het slechte ook het goede weggooien|een kind in bad doen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|opruimen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een fout herstellen§Dat is het omgekeerde: je maakt het juist erger.',
+ 'Wat betekent: "Iets op de lange baan schuiven"?|iets uitstellen|iets snel doen§Dat is het omgekeerde: je stelt het juist uit.|iets op een rij zetten§Het gaat niet over ordenen, maar over uitstellen.|iets ver weg brengen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Spijkers op laag water zoeken"?|kritiek hebben op kleinigheden|iets onmogelijks zoeken§Het gaat niet om iets onmogelijks, maar om zeuren over kleinigheden.|vissen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|zuinig zijn§Het gaat niet over geld, maar over kritiek op kleinigheden.',
+ 'Wat betekent: "De bal ligt bij de regering"?|de regering moet nu actie ondernemen|de regering speelt voetbal§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|de regering heeft gewonnen§Het gaat niet om winnen, maar om wie nu aan zet is.|de regering heeft niets te doen§Dat is het omgekeerde: de regering moet juist iets doen.',
+ 'Wat betekent: "Iets met de mantel der liefde bedekken"?|een fout vergeven en er niet meer over praten|iets warm houden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iets verstoppen voor een geliefde§Het gaat niet om verstoppen voor iemand, maar om een fout vergeven.|iets mooi inpakken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
+ 'Wat betekent: "Een storm in een glas water"?|veel ophef over iets kleins|een groot probleem§Dat is het omgekeerde: het probleem is juist klein.|slecht weer§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een ongeluk§Het gaat niet om een ongeluk, maar om veel ophef over iets kleins.',
+ 'Wat betekent: "Roomser dan de paus zijn"?|strenger in de leer zijn dan nodig|heel gelovig zijn§Het gaat niet over echt geloven, maar over strenger zijn dan nodig.|de baas spelen§Het gaat niet over de baas spelen, maar over overdreven streng zijn.|naar Rome gaan§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
 ]);
 P({id:'W12.figuurlijk',niv:12,dom:'W',sub:'figuurlijk',naam:'Toespelingen en klassieke beelden',
   uitleg:'Schrijvers verwijzen vaak naar bekende verhalen uit de Bijbel, de oudheid of de geschiedenis. Ken je het verhaal, dan begrijp je de verwijzing: een "pyrrusoverwinning" is een overwinning die zoveel kost dat het bijna een nederlaag is.'},[
- 'Wat is een <b>pyrrusoverwinning</b>?|een overwinning die zoveel kost dat het bijna een verlies is|een grote, makkelijke overwinning|een overwinning met vuur|een overwinning in de oudheid',
- 'Wat betekent: "Een paard van Troje"?|iets wat onschuldig lijkt, maar schade aanricht van binnenuit|een groot cadeau|een oorlogspaard|een sterke verdediging',
- 'Wat betekent: "Zijn Waterloo vinden"?|definitief verslagen worden|een stad ontdekken|een overwinning behalen|verhuizen',
- 'Wat betekent: "Een sisyfusarbeid"?|zwaar werk dat nooit af komt|een heel snelle klus|werk voor de goden|vrijwilligerswerk',
- 'Wat betekent: "Zijn handen in onschuld wassen"?|zeggen dat je nergens verantwoordelijk voor bent|je handen schoonmaken|een eed afleggen|iets bekennen',
- 'Wat betekent: "Een achilleshiel"?|een zwakke plek|een blessure aan de voet|een sterke kant|een held',
- 'Wat betekent: "Tussen Scylla en Charybdis"?|moeten kiezen tussen twee kwaden|op zee varen|tussen twee vrienden staan|een makkelijke keuze hebben',
- 'Wat betekent: "De doos van Pandora openen"?|een reeks problemen veroorzaken die je niet meer kunt stoppen|een cadeau uitpakken|een geheim ontdekken|iets moois vinden',
+ 'Wat is een <b>pyrrusoverwinning</b>?|een overwinning die zoveel kost dat het bijna een verlies is|een grote, makkelijke overwinning§Dat is het omgekeerde: de overwinning kostte juist heel veel.|een overwinning met vuur§Het heeft niets met vuur te maken; het komt van koning Pyrrhus.|een overwinning in de oudheid§Het woord komt uit de oudheid, maar het betekent een overwinning die te veel kost.',
+ 'Wat betekent: "Een paard van Troje"?|iets wat onschuldig lijkt, maar schade aanricht van binnenuit|een groot cadeau§Het lijkt een cadeau, maar het richt juist schade aan.|een oorlogspaard§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een sterke verdediging§Dat is het omgekeerde: het paard bracht de vijand juist binnen.',
+ 'Wat betekent: "Zijn Waterloo vinden"?|definitief verslagen worden|een stad ontdekken§Waterloo is een plaats, maar de uitdrukking gaat over Napoleons nederlaag daar.|een overwinning behalen§Dat is het omgekeerde: Napoleon werd bij Waterloo verslagen.|verhuizen§Het gaat niet over verhuizen, maar over definitief verslagen worden.',
+ 'Wat betekent: "Een sisyfusarbeid"?|zwaar werk dat nooit af komt|een heel snelle klus§Dat is het omgekeerde: het werk komt nooit af.|werk voor de goden§Sisyphus werd door de goden gestraft; het is geen werk voor goden.|vrijwilligerswerk§Het gaat niet over vrijwillig werk, maar over werk dat nooit af komt.',
+ 'Wat betekent: "Zijn handen in onschuld wassen"?|zeggen dat je nergens verantwoordelijk voor bent|je handen schoonmaken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een eed afleggen§Het gaat niet om een eed, maar om zeggen dat je niet verantwoordelijk bent.|iets bekennen§Dat is het omgekeerde: je zegt juist dat je onschuldig bent.',
+ 'Wat betekent: "Een achilleshiel"?|een zwakke plek|een blessure aan de voet§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een sterke kant§Dat is het omgekeerde: het is juist een zwakke plek.|een held§Achilles was een held, maar de uitdrukking gaat over zijn zwakke plek.',
+ 'Wat betekent: "Tussen Scylla en Charybdis"?|moeten kiezen tussen twee kwaden|op zee varen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|tussen twee vrienden staan§Het gaat niet over vrienden, maar over twee kwaden.|een makkelijke keuze hebben§Dat is het omgekeerde: de keuze is juist moeilijk.',
+ 'Wat betekent: "De doos van Pandora openen"?|een reeks problemen veroorzaken die je niet meer kunt stoppen|een cadeau uitpakken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een geheim ontdekken§Het gaat niet om een geheim, maar om problemen die je niet meer kunt stoppen.|iets moois vinden§Dat is het omgekeerde: uit de doos kwamen juist rampen.',
 ]);
 
 // ---------- schooltaal en vaktaal ----------
 P({id:'W4.schooltaal',niv:4,dom:'W',sub:'schooltaal',naam:'Woorden in opdrachten (1)',
   uitleg:'In opdrachten staan woorden die precies zeggen wat je moet doen: noem (alleen opschrijven), beschrijf (vertellen hoe iets is), vergelijk (overeenkomsten en verschillen), leg uit (waarom of hoe).'},[
- 'De opdracht is: "<b>Noem</b> drie dieren uit de tekst." Wat doe je?|je schrijft drie dieren op, zonder uitleg|je legt uit waarom het dieren zijn|je tekent drie dieren|je vergelijkt de dieren',
- 'De opdracht is: "<b>Vergelijk</b> een kat en een hond." Wat doe je?|je zegt wat hetzelfde en wat anders is|je zegt welke het leukst is|je beschrijft alleen de kat|je telt de poten',
- 'De opdracht is: "<b>Leg uit</b> waarom het ijs smelt." Wat doe je?|je vertelt de reden, met "omdat" of "doordat"|je schrijft alleen "het smelt"|je tekent ijs|je noemt drie soorten ijs',
- 'De opdracht is: "<b>Beschrijf</b> de hoofdpersoon." Wat doe je?|je vertelt hoe de hoofdpersoon is en eruitziet|je noemt alleen de naam|je zegt of je hem aardig vindt|je vergelijkt hem met jezelf',
- 'De opdracht is: "<b>Onderstreep</b> de werkwoorden." Wat doe je?|je zet een streep onder de werkwoorden|je schrijft de werkwoorden over|je streept de werkwoorden door|je omcirkelt de zelfstandige naamwoorden',
- 'De opdracht is: "<b>Orden</b> de zinnen." Wat doe je?|je zet de zinnen in de goede volgorde|je schrijft de zinnen netjes over|je streept foute zinnen door|je telt de zinnen',
- 'De opdracht is: "<b>Vat samen</b>." Wat doe je?|je schrijft kort het belangrijkste op|je schrijft alles over|je geeft je mening|je bedenkt een titel',
- 'De opdracht is: "<b>Voorspel</b> wat er gebeurt." Wat doe je?|je bedenkt wat er waarschijnlijk hierna komt|je vertelt wat er al gebeurd is|je zoekt het op in de tekst|je schrijft een einde dat je leuk vindt',
+ 'De opdracht is: "<b>Noem</b> drie dieren uit de tekst." Wat doe je?|je schrijft drie dieren op, zonder uitleg|je legt uit waarom het dieren zijn§Bij noem hoef je niets uit te leggen; dat is leg uit.|je tekent drie dieren§Je hoeft niet te tekenen: noemen is opschrijven.|je vergelijkt de dieren§Vergelijken is iets anders: dan zeg je wat hetzelfde en wat anders is.',
+ 'De opdracht is: "<b>Vergelijk</b> een kat en een hond." Wat doe je?|je zegt wat hetzelfde en wat anders is|je zegt welke het leukst is§Welke je het leukst vindt, is je mening. Vergelijken is: wat is hetzelfde en wat is anders?|je beschrijft alleen de kat§Bij vergelijken kijk je naar allebei, niet alleen naar de kat.|je telt de poten§Poten tellen is geen vergelijking: je zoekt overeenkomsten en verschillen.',
+ 'De opdracht is: "<b>Leg uit</b> waarom het ijs smelt." Wat doe je?|je vertelt de reden, met "omdat" of "doordat"|je schrijft alleen "het smelt"§Dat is te kort: bij leg uit geef je de reden.|je tekent ijs§Je hoeft niet te tekenen: je legt het uit in woorden.|je noemt drie soorten ijs§Soorten noemen is noemen, geen uitleggen.',
+ 'De opdracht is: "<b>Beschrijf</b> de hoofdpersoon." Wat doe je?|je vertelt hoe de hoofdpersoon is en eruitziet|je noemt alleen de naam§Alleen de naam is te weinig: bij ‘beschrijf’ vertel je hoe iemand is.|je zegt of je hem aardig vindt§Of je iemand aardig vindt, is je mening, geen beschrijving.|je vergelijkt hem met jezelf§Vergelijken is iets anders: dan zet je twee dingen naast elkaar.',
+ 'De opdracht is: "<b>Onderstreep</b> de werkwoorden." Wat doe je?|je zet een streep onder de werkwoorden|je schrijft de werkwoorden over§Overschrijven is iets anders: je zet er een streep onder.|je streept de werkwoorden door§Doorstrepen is een streep dóór het woord. Onderstrepen is eronder.|je omcirkelt de zelfstandige naamwoorden§Je onderstreept de werkwoorden, niet de zelfstandige naamwoorden.',
+ 'De opdracht is: "<b>Orden</b> de zinnen." Wat doe je?|je zet de zinnen in de goede volgorde|je schrijft de zinnen netjes over§Netjes overschrijven is iets anders: ordenen is in de goede volgorde zetten.|je streept foute zinnen door§Je streept niets door: je zet de zinnen in volgorde.|je telt de zinnen§Tellen is iets anders: ordenen is in de goede volgorde zetten.',
+ 'De opdracht is: "<b>Vat samen</b>." Wat doe je?|je schrijft kort het belangrijkste op|je schrijft alles over§Alles overschrijven is het omgekeerde: je schrijft alleen het belangrijkste op.|je geeft je mening§Een samenvatting is zonder je mening.|je bedenkt een titel§Een titel is te kort: een samenvatting vertelt kort het belangrijkste.',
+ 'De opdracht is: "<b>Voorspel</b> wat er gebeurt." Wat doe je?|je bedenkt wat er waarschijnlijk hierna komt|je vertelt wat er al gebeurd is§Voorspellen gaat over wat er hierna komt, niet over wat al gebeurd is.|je zoekt het op in de tekst§Bij voorspellen staat het antwoord nog niet in de tekst: je bedenkt het zelf.|je schrijft een einde dat je leuk vindt§Je bedenkt wat waarschijnlijk gebeurt, niet wat je zelf leuk vindt.',
 ]);
 P({id:'W5.schooltaal',niv:5,dom:'W',sub:'schooltaal',naam:'Woorden in opdrachten (2)',
   uitleg:'Let op de opdrachtwoorden: verklaar (geef de oorzaak), toon aan (bewijs het), licht toe (geef extra uitleg of een voorbeeld), beargumenteer (geef redenen voor je mening).'},[
- 'De opdracht is: "<b>Verklaar</b> waarom het water stijgt." Wat doe je?|je geeft de oorzaak|je beschrijft hoe hoog het water staat|je geeft je mening|je noemt een voorbeeld',
- 'De opdracht is: "<b>Licht toe</b>." Wat doe je?|je geeft extra uitleg, bijvoorbeeld met een voorbeeld|je doet het licht aan|je vat kort samen|je antwoordt met ja of nee',
- 'De opdracht is: "<b>Beargumenteer</b> je antwoord." Wat doe je?|je geeft redenen waarom je dat vindt|je schrijft alleen je antwoord op|je herhaalt de vraag|je zoekt de betekenis op',
- 'De opdracht is: "<b>Toon aan</b> dat de schrijver overdrijft." Wat doe je?|je laat met een voorbeeld uit de tekst zien dat het zo is|je zegt dat je het eens bent|je schrijft een nieuwe tekst|je noemt de titel',
- 'De opdracht is: "<b>Citeer</b> de zin waaruit dat blijkt." Wat doe je?|je schrijft de zin letterlijk over, tussen aanhalingstekens|je zegt het in je eigen woorden|je noemt het nummer van de alinea|je vat de tekst samen',
- 'De opdracht is: "<b>Formuleer</b> een onderzoeksvraag." Wat doe je?|je schrijft een duidelijke vraag op die je wilt onderzoeken|je zoekt het antwoord op|je schrijft een conclusie|je maakt een tabel',
- 'De opdracht is: "<b>Geef aan</b> in welke alinea dat staat." Wat doe je?|je noemt het nummer van de alinea|je schrijft de alinea over|je legt uit waarom|je geeft je mening',
- 'De opdracht is: "<b>Concludeer</b>." Wat doe je?|je trekt een eindoordeel uit de gegevens|je stelt een nieuwe vraag|je herhaalt de inleiding|je somt alle gegevens op',
+ 'De opdracht is: "<b>Verklaar</b> waarom het water stijgt." Wat doe je?|je geeft de oorzaak|je beschrijft hoe hoog het water staat§Hoe hoog het water staat, is een beschrijving. Bij ‘verklaar’ geef je de oorzaak.|je geeft je mening§Je mening is iets anders: bij ‘verklaar’ geef je de oorzaak.|je noemt een voorbeeld§Een voorbeeld noemen is geen verklaring: je geeft de oorzaak.',
+ 'De opdracht is: "<b>Licht toe</b>." Wat doe je?|je geeft extra uitleg, bijvoorbeeld met een voorbeeld|je doet het licht aan§Het is geen echt licht: toelichten is extra uitleg geven.|je vat kort samen§Samenvatten maakt het korter; toelichten maakt het juist duidelijker met extra uitleg.|je antwoordt met ja of nee§Met ja of nee geef je geen toelichting.',
+ 'De opdracht is: "<b>Beargumenteer</b> je antwoord." Wat doe je?|je geeft redenen waarom je dat vindt|je schrijft alleen je antwoord op§Alleen het antwoord is te weinig: je geeft redenen.|je herhaalt de vraag§De vraag herhalen is geen reden.|je zoekt de betekenis op§De betekenis opzoeken is geen argument.',
+ 'De opdracht is: "<b>Toon aan</b> dat de schrijver overdrijft." Wat doe je?|je laat met een voorbeeld uit de tekst zien dat het zo is|je zegt dat je het eens bent§Of je het eens bent, is je mening. Aantonen is bewijzen met een voorbeeld uit de tekst.|je schrijft een nieuwe tekst§Je schrijft geen nieuwe tekst: je bewijst het met de tekst die er is.|je noemt de titel§De titel noemen is geen bewijs.',
+ 'De opdracht is: "<b>Citeer</b> de zin waaruit dat blijkt." Wat doe je?|je schrijft de zin letterlijk over, tussen aanhalingstekens|je zegt het in je eigen woorden§In je eigen woorden is parafraseren, niet citeren.|je noemt het nummer van de alinea§Het nummer van de alinea is geen citaat: je schrijft de zin letterlijk over.|je vat de tekst samen§Samenvatten is iets anders: citeren is letterlijk overnemen.',
+ 'De opdracht is: "<b>Formuleer</b> een onderzoeksvraag." Wat doe je?|je schrijft een duidelijke vraag op die je wilt onderzoeken|je zoekt het antwoord op§Het antwoord zoeken komt later: eerst formuleer je de vraag.|je schrijft een conclusie§De conclusie komt aan het eind van het onderzoek.|je maakt een tabel§Een tabel maak je later, met je gegevens.',
+ 'De opdracht is: "<b>Geef aan</b> in welke alinea dat staat." Wat doe je?|je noemt het nummer van de alinea|je schrijft de alinea over§Je hoeft de alinea niet over te schrijven: alleen het nummer noemen.|je legt uit waarom§Uitleggen waarom wordt hier niet gevraagd.|je geeft je mening§Je mening wordt hier niet gevraagd.',
+ 'De opdracht is: "<b>Concludeer</b>." Wat doe je?|je trekt een eindoordeel uit de gegevens|je stelt een nieuwe vraag§Een nieuwe vraag stellen is geen conclusie: je trekt een eindoordeel.|je herhaalt de inleiding§De inleiding herhalen is geen conclusie.|je somt alle gegevens op§Alles opsommen is geen conclusie: je zegt wat eruit volgt.',
 ]);
 P({id:'W6.schooltaal',niv:6,dom:'W',sub:'schooltaal',naam:'Vaktaal bij teksten',
   uitleg:'Bij lezen en schrijven horen vaste begrippen: alinea, kernzin, inleiding, kern, slot, tussenkopje, bron, tekstsoort.'},[
- 'Wat is een <b>tussenkopje</b>?|een korte titel boven een deel van de tekst|de eerste zin van de tekst|de naam van de schrijver|de laatste zin',
- 'Wat is een <b>kernzin</b>?|de zin met de belangrijkste informatie van een alinea|de eerste zin van de tekst|de langste zin|een zin met een vraag',
- 'Wat is de <b>inleiding</b> van een tekst?|het begin, waarin staat waar de tekst over gaat|het belangrijkste deel|het einde|de titel',
- 'Wat is een <b>bron</b>?|de plek waar informatie vandaan komt|een plaatje bij de tekst|een moeilijk woord|de conclusie',
- 'Wat is een <b>alinea</b>?|een stukje tekst over één deelonderwerp|een hoofdstuk|een zin|de titel',
- 'Wat is het <b>slot</b> van een tekst?|het einde, vaak met een conclusie of samenvatting|het middendeel|de inleiding|de bronnenlijst',
- 'Wat is een <b>bijschrift</b>?|een korte tekst bij een foto of afbeelding|een tekst in de kantlijn|een voetnoot|een handtekening',
- 'Wat is de <b>hoofdgedachte</b>?|het belangrijkste wat de schrijver wil zeggen|het onderwerp in één woord|de eerste zin|de titel',
+ 'Wat is een <b>tussenkopje</b>?|een korte titel boven een deel van de tekst|de eerste zin van de tekst§De eerste zin van de tekst is geen kopje: een kopje staat boven een deel van de tekst.|de naam van de schrijver§De naam van de schrijver is geen kopje.|de laatste zin§De laatste zin is geen kopje: een kopje staat boven een deel van de tekst.',
+ 'Wat is een <b>kernzin</b>?|de zin met de belangrijkste informatie van een alinea|de eerste zin van de tekst§De kernzin hoort bij een alinea en staat vaak, maar niet altijd, vooraan.|de langste zin§Een lange zin is niet vanzelf de belangrijkste.|een zin met een vraag§Een kernzin is een bewering met de belangrijkste informatie, geen vraag.',
+ 'Wat is de <b>inleiding</b> van een tekst?|het begin, waarin staat waar de tekst over gaat|het belangrijkste deel§Het belangrijkste deel is meestal het middenstuk. De inleiding is het begin.|het einde§Het einde heet het slot.|de titel§De titel staat boven de tekst; de inleiding is het eerste stuk tekst.',
+ 'Wat is een <b>bron</b>?|de plek waar informatie vandaan komt|een plaatje bij de tekst§Een plaatje is een illustratie, geen bron.|een moeilijk woord§Een moeilijk woord is geen bron.|de conclusie§De conclusie is het einde van een tekst, geen bron.',
+ 'Wat is een <b>alinea</b>?|een stukje tekst over één deelonderwerp|een hoofdstuk§Een hoofdstuk is groter: daarin staan meerdere alinea\'s.|een zin§Een alinea bestaat meestal uit meerdere zinnen.|de titel§De titel is geen alinea.',
+ 'Wat is het <b>slot</b> van een tekst?|het einde, vaak met een conclusie of samenvatting|het middendeel§Het middendeel heet de kern.|de inleiding§De inleiding is het begin, niet het slot.|de bronnenlijst§De bronnenlijst staat soms na de tekst, maar het slot is het laatste stuk tekst.',
+ 'Wat is een <b>bijschrift</b>?|een korte tekst bij een foto of afbeelding|een tekst in de kantlijn§De kantlijn is de rand naast de tekst, niet bij een foto.|een voetnoot§Een voetnoot staat onderaan de bladzijde.|een handtekening§Een handtekening is geen bijschrift.',
+ 'Wat is de <b>hoofdgedachte</b>?|het belangrijkste wat de schrijver wil zeggen|het onderwerp in één woord§Het onderwerp in één woord is het onderwerp, niet de hoofdgedachte.|de eerste zin§De eerste zin is niet altijd de hoofdgedachte.|de titel§De titel geeft vaak het onderwerp, niet de hoofdgedachte.',
 ]);
 P({id:'W7.schooltaal',niv:7,dom:'W',sub:'schooltaal',naam:'Woorden uit zaakvakken',
   uitleg:'In aardrijkskunde, geschiedenis en biologie staan woorden die je ook in gewone teksten tegenkomt: bron, periode, kenmerk, ontwikkeling, factor.'},[
- 'Wat is een <b>kenmerk</b>?|een eigenschap waaraan je iets herkent|een merk van kleding|een teken op een kaart|een cijfer',
- 'Wat is een <b>periode</b>?|een tijdvak|een plek|een gebeurtenis|een persoon',
- 'Wat betekent <b>factor</b> in: "Het weer is een belangrijke factor"?|iets wat meetelt of invloed heeft|een fabriek|een getal|een persoon',
- 'Wat is een <b>legenda</b> bij een kaart?|de uitleg van de tekens en kleuren|een sage|de titel van de kaart|de schaal',
- 'Wat betekent <b>gemiddeld</b>?|in het midden, als je alles samen deelt|het hoogste|het meest voorkomend|het laagste',
- 'Wat is een <b>conclusie</b>?|wat je uit de gegevens afleidt|een vraag|een bron|een begin',
- 'Wat is een <b>tijdlijn</b>?|een lijn waarop gebeurtenissen in volgorde van tijd staan|een klok|een rooster|een kaart',
- 'Wat betekent <b>ontwikkeling</b>?|hoe iets in de loop van de tijd verandert|een foto afdrukken|een uitvinding|een probleem',
+ 'Wat is een <b>kenmerk</b>?|een eigenschap waaraan je iets herkent|een merk van kleding§Een kledingmerk is iets anders: een kenmerk is een eigenschap.|een teken op een kaart§Een teken op een kaart is een symbool.|een cijfer§Een cijfer is geen kenmerk.',
+ 'Wat is een <b>periode</b>?|een tijdvak|een plek§Een plek is een plaats, geen tijdvak.|een gebeurtenis§Een gebeurtenis is één moment; een periode duurt langer.|een persoon§Een persoon is geen periode.',
+ 'Wat betekent <b>factor</b> in: "Het weer is een belangrijke factor"?|iets wat meetelt of invloed heeft|een fabriek§Een fabriek heet een fabriek, niet een factor.|een getal§In de wiskunde is een factor wel een getal, maar hier betekent het: iets wat meetelt.|een persoon§Een factor is hier geen persoon, maar iets wat invloed heeft.',
+ 'Wat is een <b>legenda</b> bij een kaart?|de uitleg van de tekens en kleuren|een sage§Een sage is een andere betekenis van legende. Bij een kaart is de legenda de uitleg van de tekens.|de titel van de kaart§De titel van de kaart staat boven de kaart.|de schaal§De schaal geeft de afstand aan, niet de betekenis van de tekens.',
+ 'Wat betekent <b>gemiddeld</b>?|in het midden, als je alles samen deelt|het hoogste§Het hoogste is het maximum, niet het gemiddelde.|het meest voorkomend§Wat het meest voorkomt, heet de modus.|het laagste§Het laagste is het minimum.',
+ 'Wat is een <b>conclusie</b>?|wat je uit de gegevens afleidt|een vraag§Een vraag stel je aan het begin; de conclusie komt aan het eind.|een bron§Een bron is waar informatie vandaan komt.|een begin§Een conclusie staat aan het eind, niet aan het begin.',
+ 'Wat is een <b>tijdlijn</b>?|een lijn waarop gebeurtenissen in volgorde van tijd staan|een klok§Een klok geeft de tijd aan, maar zet geen gebeurtenissen in volgorde.|een rooster§Een rooster is een planning, geen overzicht van de geschiedenis.|een kaart§Een kaart laat plaatsen zien, geen volgorde in de tijd.',
+ 'Wat betekent <b>ontwikkeling</b>?|hoe iets in de loop van de tijd verandert|een foto afdrukken§Een foto ontwikkelen is een andere betekenis.|een uitvinding§Een uitvinding is één nieuw ding; een ontwikkeling is een verandering over tijd.|een probleem§Een probleem is iets anders.',
 ]);
 P({id:'W8.schooltaal',niv:8,dom:'W',sub:'schooltaal',naam:'Woorden voor tekstanalyse',
   uitleg:'Bij tekstanalyse gebruik je vaste begrippen: tekstdoel, doelgroep, tekstsoort, standpunt, argument, tekstverband.'},[
- 'Wat is de <b>doelgroep</b> van een tekst?|de lezers voor wie de tekst bedoeld is|de schrijver|het onderwerp|het doel',
- 'Wat is het <b>tekstdoel</b>?|waarom de schrijver de tekst schreef|het onderwerp|de titel|de lengte',
- 'Wat is een <b>standpunt</b>?|een mening die de schrijver verdedigt|een feit|een bron|een samenvatting',
- 'Wat is een <b>betoog</b>?|een tekst waarin de schrijver de lezer wil overtuigen|een verhaal|een uitleg zonder mening|een gedicht',
- 'Wat is een <b>uiteenzetting</b>?|een tekst die iets uitlegt|een tekst die wil overtuigen|een tekst die wil vermaken|een instructie',
- 'Wat is een <b>tekstverband</b>?|de manier waarop zinnen of alinea\'s met elkaar samenhangen|een lijst bronnen|een titel|de lengte van een tekst',
- 'Wat is <b>objectief</b> schrijven?|zonder je eigen mening, alleen feiten|met veel emotie|kort schrijven|voor kinderen schrijven',
- 'Wat is een <b>recensie</b>?|een beoordeling van een boek, film of voorstelling|een samenvatting|een nieuwsbericht|een advertentie',
+ 'Wat is de <b>doelgroep</b> van een tekst?|de lezers voor wie de tekst bedoeld is|de schrijver§De schrijver maakt de tekst; de doelgroep leest hem.|het onderwerp§Het onderwerp is waar de tekst over gaat.|het doel§Het doel is waarom de tekst geschreven is, de doelgroep is voor wie.',
+ 'Wat is het <b>tekstdoel</b>?|waarom de schrijver de tekst schreef|het onderwerp§Het onderwerp is waar de tekst over gaat, niet waarom hij geschreven is.|de titel§De titel is de naam van de tekst.|de lengte§De lengte zegt niets over het doel.',
+ 'Wat is een <b>standpunt</b>?|een mening die de schrijver verdedigt|een feit§Een feit kun je controleren; een standpunt is een mening.|een bron§Een bron is waar informatie vandaan komt.|een samenvatting§Een samenvatting geeft het belangrijkste, geen mening.',
+ 'Wat is een <b>betoog</b>?|een tekst waarin de schrijver de lezer wil overtuigen|een verhaal§Een verhaal vertelt iets; een betoog wil overtuigen.|een uitleg zonder mening§Een uitleg zonder mening is een uiteenzetting.|een gedicht§Een gedicht is geen betoog.',
+ 'Wat is een <b>uiteenzetting</b>?|een tekst die iets uitlegt|een tekst die wil overtuigen§Een tekst die wil overtuigen is een betoog.|een tekst die wil vermaken§Een tekst die wil vermaken is bijvoorbeeld een verhaal.|een instructie§Een instructie zegt wat je moet doen; een uiteenzetting legt iets uit.',
+ 'Wat is een <b>tekstverband</b>?|de manier waarop zinnen of alinea\'s met elkaar samenhangen|een lijst bronnen§Een lijst bronnen is een bronnenlijst.|een titel§Een titel is geen verband.|de lengte van een tekst§De lengte heeft niets met samenhang te maken.',
+ 'Wat is <b>objectief</b> schrijven?|zonder je eigen mening, alleen feiten|met veel emotie§Veel emotie is juist subjectief.|kort schrijven§Kort schrijven is beknopt, niet objectief.|voor kinderen schrijven§Voor wie je schrijft, gaat over de doelgroep.',
+ 'Wat is een <b>recensie</b>?|een beoordeling van een boek, film of voorstelling|een samenvatting§Een samenvatting geeft geen oordeel; een recensie wel.|een nieuwsbericht§Een nieuwsbericht informeert over iets wat gebeurd is.|een advertentie§Een advertentie wil iets verkopen.',
 ]);
 P({id:'W9.schooltaal',niv:9,dom:'W',sub:'schooltaal',naam:'Begrippen bij argumentatie',
   uitleg:'Bij argumentatie: standpunt (wat vind je), argument (waarom), tegenargument (wat zeggen anderen), weerlegging (waarom klopt dat tegenargument niet), onderbouwing (bewijs of voorbeeld).'},[
- 'Wat is een <b>weerlegging</b>?|een reactie die laat zien dat een tegenargument niet klopt|een herhaling van je standpunt|een tegenargument|een bron',
- 'Wat is een <b>tegenargument</b>?|een argument tegen het standpunt|een argument vóór het standpunt|een voorbeeld|een conclusie',
- 'Wat is <b>onderbouwing</b>?|bewijs, voorbeelden of cijfers die een argument steunen|de titel|een mening|een tegenargument',
- 'Wat is een <b>stelling</b>?|een bewering waarover je kunt discussiëren|een feit|een vraag|een samenvatting',
- 'Wat is een <b>drogreden</b>?|een argument dat overtuigend lijkt, maar niet deugt|een sterk argument|een tegenargument|een conclusie',
- 'Wat is een <b>hoofdargument</b>?|een argument dat het standpunt direct ondersteunt|een argument voor een argument|een voorbeeld|een tegenargument',
- 'Wat is een <b>subargument</b>?|een argument dat een ander argument ondersteunt|het belangrijkste argument|het standpunt|de conclusie',
- 'Wat is een <b>betoog</b> volgens de vaste opbouw?|inleiding met standpunt, argumenten en weerlegging, slot met conclusie|alleen argumenten|een verhaal met een les|een rij feiten',
+ 'Wat is een <b>weerlegging</b>?|een reactie die laat zien dat een tegenargument niet klopt|een herhaling van je standpunt§Je standpunt herhalen is geen weerlegging.|een tegenargument§Het tegenargument zelf is wat je weerlegt.|een bron§Een bron is waar informatie vandaan komt.',
+ 'Wat is een <b>tegenargument</b>?|een argument tegen het standpunt|een argument vóór het standpunt§Dat is een argument, geen tegenargument.|een voorbeeld§Een voorbeeld ondersteunt een argument.|een conclusie§Een conclusie staat aan het eind.',
+ 'Wat is <b>onderbouwing</b>?|bewijs, voorbeelden of cijfers die een argument steunen|de titel§De titel is geen bewijs.|een mening§Een mening is geen bewijs.|een tegenargument§Een tegenargument gaat er juist tegenin.',
+ 'Wat is een <b>stelling</b>?|een bewering waarover je kunt discussiëren|een feit§Over een feit valt niet te discussiëren.|een vraag§Een stelling is een bewering, geen vraag.|een samenvatting§Een samenvatting is geen bewering om over te discussiëren.',
+ 'Wat is een <b>drogreden</b>?|een argument dat overtuigend lijkt, maar niet deugt|een sterk argument§Een sterk argument deugt juist wel.|een tegenargument§Een tegenargument kan best kloppen; een drogreden deugt niet.|een conclusie§Een conclusie is iets anders.',
+ 'Wat is een <b>hoofdargument</b>?|een argument dat het standpunt direct ondersteunt|een argument voor een argument§Dat is een subargument.|een voorbeeld§Een voorbeeld ondersteunt, maar is geen hoofdargument.|een tegenargument§Een tegenargument gaat tegen het standpunt in.',
+ 'Wat is een <b>subargument</b>?|een argument dat een ander argument ondersteunt|het belangrijkste argument§Het belangrijkste argument is het hoofdargument.|het standpunt§Het standpunt is de mening zelf.|de conclusie§De conclusie staat aan het eind.',
+ 'Wat is een <b>betoog</b> volgens de vaste opbouw?|inleiding met standpunt, argumenten en weerlegging, slot met conclusie|alleen argumenten§Alleen argumenten is te weinig: er horen ook een standpunt en een slot bij.|een verhaal met een les§Een verhaal met een les is een fabel of een verhaal.|een rij feiten§Een rij feiten is geen betoog.',
 ]);
 P({id:'W10.schooltaal',niv:10,dom:'W',sub:'schooltaal',naam:'Abstracte begrippen in zakelijke teksten',
   uitleg:'Zakelijke en wetenschappelijke teksten gebruiken abstracte woorden: aspect, criterium, factor, implicatie, premisse, conclusie. Vervang het woord in gedachten door een eenvoudiger woord en kijk of de zin dan klopt.'},[
- 'Welk woord past? "Een belangrijk ~ bij de beoordeling is de originaliteit."|criterium|crisis|criticus|critica',
- 'Welk woord past? "Een ~ van het nieuwe beleid is dat scholen meer zelf beslissen."|implicatie|applicatie|complicatie§Een complicatie is een probleem dat erbij komt.|replicatie',
- 'Welk woord past? "De onderzoekers stellen een ~ op die ze daarna testen."|hypothese|synthese|prothese|antithese',
- 'Welk woord past? "Het onderzoek is ~: er zijn veel mensen ondervraagd en de cijfers zijn geteld."|kwantitatief|kwalitatief§Kwalitatief onderzoek gaat juist om meningen en ervaringen, niet om aantallen.|kwalijk|kwadratisch',
- 'Welk woord past? "Een ~ is een samenvattende eindconclusie van verschillende standpunten."|synthese|analyse§Bij een analyse haal je iets juist uit elkaar.|hypothese|parafrase',
- 'Wat is een <b>parafrase</b>?|een weergave van een tekst in je eigen woorden|een letterlijk citaat|een tegenargument|een samenvatting van één zin',
- 'Welk woord past? "Hij nam een ~ standpunt in: hij koos voor geen van beide partijen."|neutraal|natuurlijk|nationaal|negatief',
- 'Wat betekent <b>relevant</b>?|van belang voor de vraag of het onderwerp|nieuw|moeilijk|waar',
+ 'Welk woord past? "Een belangrijk ~ bij de beoordeling is de originaliteit."|criterium|crisis§Een crisis is een ernstige situatie, geen eis.|criticus§Een criticus is iemand die kritiek geeft.|critica§Critica is een vrouwelijke criticus.',
+ 'Welk woord past? "Een ~ van het nieuwe beleid is dat scholen meer zelf beslissen."|implicatie|applicatie§Een applicatie is een programma (app).|complicatie§Een complicatie is een probleem dat erbij komt.|replicatie§Een replicatie is het herhalen van een onderzoek.',
+ 'Welk woord past? "De onderzoekers stellen een ~ op die ze daarna testen."|hypothese|synthese§Een synthese is een samenvoeging.|prothese§Een prothese is een kunstlichaamsdeel.|antithese§Een antithese is een tegenstelling.',
+ 'Welk woord past? "Het onderzoek is ~: er zijn veel mensen ondervraagd en de cijfers zijn geteld."|kwantitatief|kwalitatief§Kwalitatief onderzoek gaat juist om meningen en ervaringen, niet om aantallen.|kwalijk§Kwalijk betekent slecht of verkeerd.|kwadratisch§Kwadratisch heeft met kwadraten in de wiskunde te maken.',
+ 'Welk woord past? "Een ~ is een samenvattende eindconclusie van verschillende standpunten."|synthese|analyse§Bij een analyse haal je iets juist uit elkaar.|hypothese§Een hypothese is een voorspelling die je nog moet testen.|parafrase§Een parafrase is iets in je eigen woorden zeggen.',
+ 'Wat is een <b>parafrase</b>?|een weergave van een tekst in je eigen woorden|een letterlijk citaat§Letterlijk overnemen is citeren.|een tegenargument§Een tegenargument is iets anders.|een samenvatting van één zin§Een parafrase kan langer zijn dan één zin: je geeft het weer in eigen woorden.',
+ 'Welk woord past? "Hij nam een ~ standpunt in: hij koos voor geen van beide partijen."|neutraal|natuurlijk§Natuurlijk betekent vanzelfsprekend.|nationaal§Nationaal betekent van het land.|negatief§Negatief betekent tegen; hij koos juist geen kant.',
+ 'Wat betekent <b>relevant</b>?|van belang voor de vraag of het onderwerp|nieuw§Nieuw is iets anders: iets kan oud en toch relevant zijn.|moeilijk§Moeilijk is iets anders.|waar§Iets kan waar zijn en toch niet relevant.',
 ]);
 P({id:'W11.schooltaal',niv:11,dom:'W',sub:'schooltaal',naam:'Begrippen bij onderzoek en bronnen',
   uitleg:'Bij bronnenonderzoek: betrouwbaar (klopt het?), representatief (geldt het voor de hele groep?), valide (meet je wat je wilt meten?), primair (eigen onderzoek) en secundair (bewerkt door een ander).'},[
- 'Wat betekent <b>representatief</b> bij een onderzoek?|de groep die is onderzocht lijkt op de hele groep waarover je iets wilt zeggen|het onderzoek is mooi gepresenteerd|het onderzoek is duur|het onderzoek is nieuw',
- 'Wat is een <b>primaire bron</b>?|een bron uit de tijd of van de persoon zelf, zoals een dagboek of eigen meting|een schoolboek|een samenvatting op internet|een krantenartikel over een onderzoek',
- 'Wat is een <b>secundaire bron</b>?|een bron die informatie van anderen beschrijft of bewerkt|een ooggetuigenverslag|een foto|eigen metingen',
- 'Wat betekent <b>valide</b>?|je meet echt wat je wilt meten|de meting is duur|de meting is snel|de meting is nieuw',
- 'Wat betekent <b>steekproef</b>?|een deel van de groep dat je onderzoekt om iets over de hele groep te zeggen|een proef met een mes|de hele groep|een experiment in een lab',
- 'Wat is <b>bronvermelding</b>?|aangeven waar je informatie vandaan hebt|een lijst moeilijke woorden|de inhoudsopgave|de samenvatting',
- 'Wat is <b>plagiaat</b>?|tekst van een ander gebruiken zonder te zeggen van wie hij is|een citaat met bron|een samenvatting|een eigen tekst',
- 'Wat betekent <b>significant</b> in een onderzoek?|het verschil is zo groot dat het waarschijnlijk geen toeval is|het verschil is klein|het onderzoek is belangrijk|het resultaat is fout',
+ 'Wat betekent <b>representatief</b> bij een onderzoek?|de groep die is onderzocht lijkt op de hele groep waarover je iets wilt zeggen|het onderzoek is mooi gepresenteerd§Het gaat niet om de presentatie, maar om of de groep een goede afspiegeling is.|het onderzoek is duur§De prijs zegt niets over representativiteit.|het onderzoek is nieuw§Nieuw of oud zegt niets over representativiteit.',
+ 'Wat is een <b>primaire bron</b>?|een bron uit de tijd of van de persoon zelf, zoals een dagboek of eigen meting|een schoolboek§Een schoolboek beschrijft wat anderen ontdekten: secundair.|een samenvatting op internet§Een samenvatting op internet is secundair.|een krantenartikel over een onderzoek§Een krantenartikel over een onderzoek beschrijft het onderzoek: secundair.',
+ 'Wat is een <b>secundaire bron</b>?|een bron die informatie van anderen beschrijft of bewerkt|een ooggetuigenverslag§Een ooggetuige was er zelf bij: primair.|een foto§Een foto uit die tijd is een primaire bron.|eigen metingen§Eigen metingen zijn een primaire bron.',
+ 'Wat betekent <b>valide</b>?|je meet echt wat je wilt meten|de meting is duur§De prijs zegt niets over validiteit.|de meting is snel§Snelheid zegt niets over validiteit.|de meting is nieuw§Nieuw of oud zegt niets over validiteit.',
+ 'Wat betekent <b>steekproef</b>?|een deel van de groep dat je onderzoekt om iets over de hele groep te zeggen|een proef met een mes§Het heeft niets met steken te maken.|de hele groep§De hele groep onderzoeken is geen steekproef.|een experiment in een lab§Een steekproef is een deel van een groep, geen proef in een laboratorium.',
+ 'Wat is <b>bronvermelding</b>?|aangeven waar je informatie vandaan hebt|een lijst moeilijke woorden§Een lijst moeilijke woorden is een woordenlijst.|de inhoudsopgave§De inhoudsopgave toont de hoofdstukken.|de samenvatting§Een samenvatting is iets anders.',
+ 'Wat is <b>plagiaat</b>?|tekst van een ander gebruiken zonder te zeggen van wie hij is|een citaat met bron§Met bron is juist géén plagiaat.|een samenvatting§Een samenvatting met bronvermelding is geen plagiaat.|een eigen tekst§Een eigen tekst is geen plagiaat.',
+ 'Wat betekent <b>significant</b> in een onderzoek?|het verschil is zo groot dat het waarschijnlijk geen toeval is|het verschil is klein§Een klein verschil is meestal juist niet significant.|het onderzoek is belangrijk§Significant betekent hier niet belangrijk, maar: geen toeval.|het resultaat is fout§Significant zegt niets over fout of goed.',
 ]);
 P({id:'W12.schooltaal',niv:12,dom:'W',sub:'schooltaal',naam:'Academisch taalgebruik',
   uitleg:'In wetenschappelijke teksten staan woorden die een precieze functie hebben: derhalve (daarom), evenwel (toch), daarentegen (juist tegenovergesteld), mitsdien (dus), ofschoon (hoewel), teneinde (om te).'},[
- 'Wat betekent <b>derhalve</b>?|daarom|toch|hoewel|bovendien',
- 'Wat betekent <b>evenwel</b>?|toch, echter|daarom|ook|bijvoorbeeld',
- 'Wat betekent <b>daarentegen</b>?|juist tegenovergesteld|daarom|bovendien|daarna',
- 'Wat betekent <b>ofschoon</b>?|hoewel|omdat|zodat|daarom',
- 'Wat betekent <b>teneinde</b>?|om te, met als doel|uiteindelijk|tot het einde|bovendien',
- 'Wat betekent <b>enerzijds… anderzijds</b>?|aan de ene kant… aan de andere kant|eerst… daarna|omdat… daarom|ook… ook',
- 'Wat betekent <b>mitsdien</b>?|dus, daarom|mits, op voorwaarde dat|evenwel|daarentegen',
- 'Wat betekent <b>niettemin</b>?|toch, ondanks dat|daarom|niet meer|evenmin',
+ 'Wat betekent <b>derhalve</b>?|daarom|toch§Toch geeft een tegenstelling; derhalve een gevolg.|hoewel§Hoewel geeft een tegenstelling.|bovendien§Bovendien voegt iets toe.',
+ 'Wat betekent <b>evenwel</b>?|toch, echter|daarom§Daarom geeft een gevolg; evenwel een tegenstelling.|ook§Ook voegt iets toe.|bijvoorbeeld§Bijvoorbeeld leidt een voorbeeld in.',
+ 'Wat betekent <b>daarentegen</b>?|juist tegenovergesteld|daarom§Daarom geeft een gevolg.|bovendien§Bovendien voegt iets toe.|daarna§Daarna gaat over tijd.',
+ 'Wat betekent <b>ofschoon</b>?|hoewel|omdat§Omdat geeft een reden.|zodat§Zodat geeft een gevolg of doel.|daarom§Daarom geeft een gevolg.',
+ 'Wat betekent <b>teneinde</b>?|om te, met als doel|uiteindelijk§Uiteindelijk gaat over het eind van iets, niet over een doel.|tot het einde§Tot het einde is een tijdsaanduiding.|bovendien§Bovendien voegt iets toe.',
+ 'Wat betekent <b>enerzijds… anderzijds</b>?|aan de ene kant… aan de andere kant|eerst… daarna§Eerst… daarna is een volgorde in tijd.|omdat… daarom§Omdat… daarom geeft oorzaak en gevolg.|ook… ook§Ook… ook is een opsomming, geen twee kanten.',
+ 'Wat betekent <b>mitsdien</b>?|dus, daarom|mits, op voorwaarde dat§Mits betekent op voorwaarde dat; mitsdien betekent dus.|evenwel§Evenwel betekent toch.|daarentegen§Daarentegen geeft een tegenstelling.',
+ 'Wat betekent <b>niettemin</b>?|toch, ondanks dat|daarom§Daarom geeft een gevolg.|niet meer§Niet meer gaat over stoppen.|evenmin§Evenmin betekent ook niet.',
 ]);
 
 // ===== Spelling: klanken, spellingregels, werkwoordspelling, leestekens en leenwoorden, Niveau 1 t/m 12 =====
@@ -5201,7 +5844,7 @@ function quizHtml(){
   const label = it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const tk = regelkaartKnop(it);
-  const knoppen = (it.vorm==='faded1'||it.vorm==='v3') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
+  const knoppen = (it.vorm==='faded1'||it.vorm==='v3'||it.vorm==='opdracht') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
      : `<button class="knop zekerknop" onclick="indienen(true)" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" onclick="indienen(false)" title="Ik gok"><b>?</b> Gok</button>`;
   return `<div class="wrap" id="qz"><div class="top"><button class="terug" onclick="stopSessie()">← Stoppen</button><h1>${esc(SES.titel)}</h1>${SES.soort==='instap'?`<span class="chip">Niveau ${it.niv}</span>`:''}${SES.soort==='toets'?`<span class="chip">Vraag ${SES.i+1} van ${SES.n}</span>`:''}</div>${dots}
    <div class="kaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(subVan(it.dom,it.sub).naam)}</span><span class="zacht klein">${esc(label)}${fase?' · '+fase:''}</span><button class="rmknop" onclick="voorlezen()" title="Lees de opgave voor">🔊 Lees voor</button>${tk}</div>
@@ -5248,7 +5891,7 @@ function opgaveOverslaan(){
 }
 // Enter is geen keuze: de leerling kiest zelf Zeker of Gok (anders klopt "Zeker én fout" niet)
 function enterGedrukt(){
-  if(!Q||Q.klaar) return; if(Q.it.vorm==='faded1'||Q.it.vorm==='v3') return indienen(null);
+  if(!Q||Q.klaar) return; if(Q.it.vorm==='faded1'||Q.it.vorm==='v3'||Q.it.vorm==='opdracht') return;
   const k=$$('.zekerknop,.gokknop'); k.forEach(b=>{ b.classList.toggle('pols',false); void b.offsetWidth; b.classList.add('pols') }); if(k[0]) k[0].focus();
   melding('Kies <b>! Zeker</b> of <b>? Gok</b>.',2500);
 }
@@ -5263,6 +5906,7 @@ function indienen(zeker){
   if(!Q||Q.klaar) return;
   const it=Q.it;
   if(it.vorm==='v3') return v3Stap();
+  if(it.vorm==='opdracht') return opdrachtStap();
   if(!heeftAntwoord()){ melding('Vul eerst je antwoord in.'); return }
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
