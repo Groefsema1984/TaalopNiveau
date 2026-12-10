@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b8d6fbfb2c';
+const BOUW = '94366920ee';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1437,18 +1437,26 @@ const NIEUW_BLOK_LDS=LDS.length;
 const LEESBLOKKEN=[
   {nr:1,letters:'m, aa, r, i, s, v, p, e',woorden:[['raam',['r','aa','m'],'🪟'],['vis',['v','i','s'],'🐟'],['vaas',['v','aa','s'],'🏺'],['mes',['m','e','s'],'🔪']]},
   {nr:2,letters:'k, n, t, oo',woorden:[['kip',['k','i','p'],'🐔'],['pen',['p','e','n'],'🖊️'],['pet',['p','e','t'],'🧢'],['roos',['r','oo','s'],'🌹'],['kaas',['k','aa','s'],'🧀']]},
-  {nr:3,letters:'b, d, a, oe',woorden:[['boom',['b','oo','m'],'🌳'],['boot',['b','oo','t'],'⛵'],['bed',['b','e','d'],'🛏️'],['kat',['k','a','t'],'🐈'],['boek',['b','oe','k'],'📖'],['voet',['v','oe','t'],'🦶'],['bad',['b','a','d'],'🛁']]}
+  {nr:3,letters:'b, d, a, oe',woorden:[['boom',['b','oo','m'],'🌳'],['boot',['b','oo','t'],'⛵'],['bed',['b','e','d'],'🛏️'],['kat',['k','a','t'],'🐈'],['boek',['b','oe','k'],'📖'],['voet',['v','oe','t'],'🦶'],['bad',['b','a','d'],'🛁']]},
+  {nr:4,letters:'h, w, ie, ui',woorden:[['huis',['h','ui','s'],'🏠'],['muis',['m','ui','s'],'🐭'],['hoed',['h','oe','d'],'🎩'],['duim',['d','ui','m'],'👍'],['web',['w','e','b'],'🕸️'],['mier',['m','ie','r'],'🐜']]},
+  {nr:5,letters:'j, l, ei, uu',woorden:[['bal',['b','a','l'],'⚽'],['lamp',['l','a','m','p'],'💡'],['muur',['m','uu','r'],'🧱'],['vuur',['v','uu','r'],'🔥'],['jas',['j','a','s'],'🧥'],['wiel',['w','ie','l'],'🛞'],['trein',['t','r','ei','n'],'🚆']]},
+  {nr:6,letters:'g, f, o, ou, eu',woorden:[['geit',['g','ei','t'],'🐐'],['hout',['h','ou','t'],'🪵'],['neus',['n','eu','s'],'👃'],['deur',['d','eu','r'],'🚪'],['fiets',['f','ie','t','s'],'🚲'],['vos',['v','o','s'],'🦊'],['sok',['s','o','k'],'🧦'],['fles',['f','l','e','s'],'🍾']]},
+  {nr:7,letters:'z, u, ee, ij, au',woorden:[['zeep',['z','ee','p'],'🧼'],['been',['b','ee','n'],'🦵'],['pijl',['p','ij','l'],'🏹'],['auto',['au','t','o'],'🚗'],['bus',['b','u','s'],'🚌'],['zon',['z','o','n'],'☀️']]},
+  {nr:8,letters:'ch, sch, ng, nk',woorden:[['ring',['r','i','ng'],'💍'],['bank',['b','a','nk'],'🛋️'],['slang',['s','l','a','ng'],'🐍'],['schaap',['sch','aa','p'],'🐑'],['schoen',['sch','oe','n'],'👟'],['licht',['l','i','ch','t'],'🚦']]},
+  {nr:9,letters:'twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw',woorden:[['stoel',['s','t','oe','l'],'🪑'],['brief',['b','r','ie','f'],'✉️'],['slak',['s','l','a','k'],'🐌'],['kroon',['k','r','oo','n'],'👑'],['draak',['d','r','aa','k'],'🐉'],['spin',['s','p','i','n'],'🕷️'],['zwaan',['z','w','aa','n'],'🦢']]},
+  {nr:10,letters:'twee medeklinkers achteraan: nd, lk, rd, rt, rk',woorden:[['hond',['h','o','n','d'],'🐕'],['melk',['m','e','l','k'],'🥛'],['wolk',['w','o','l','k'],'☁️'],['paard',['p','aa','r','d'],'🐴'],['hart',['h','a','r','t'],'❤️'],['vork',['v','o','r','k'],'🍴']]}
 ];
 const HOKJES=k=>`<span style="display:inline-flex;gap:4px;vertical-align:middle">${k.map(x=>`<span style="display:inline-block;min-width:1.7em;padding:2px 6px;border:2px solid currentColor;border-radius:6px;text-align:center;font-weight:700">${x}</span>`).join('')}</span>`;
 // klanken die op elkaar lijken: daarmee maken we een woord dat bijna goed is (één hokje klopt niet)
-const LIJKT={m:'n',n:'m',r:'v',v:'r',s:'z',z:'s',p:'b',b:'p',d:'b',t:'p',k:'t',i:'e',e:'i',aa:'a',a:'aa',oo:'oe',oe:'oo',ee:'e'};
+const LIJKT={m:'n',n:'m',r:'v',v:'r',s:'z',z:'s',p:'b',b:'p',d:'b',t:'p',k:'t',i:'e',e:'i',aa:'a',a:'aa',oo:'oe',oe:'oo',ee:'e',h:'g',w:'v',ie:'i',ui:'eu',j:'g',l:'r',ei:'ui',ij:'ui',uu:'u',u:'uu',g:'h',f:'v',o:'oo',ou:'oe',au:'oe',eu:'ui',ch:'k',sch:'s',ng:'nk',nk:'ng'};
+const en=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' en '+l[l.length-1];
 function bijnaWoord(k,r){ const i=r.int(0,k.length-1); const n=k.slice(); n[i]=LIJKT[k[i]]||'m'; return n }
 
 LEESBLOKKEN.forEach(b=>{
   const alle=LEESBLOKKEN.filter(x=>x.nr<=b.nr).flatMap(x=>x.woorden);
   const dub=[...new Set(alle.flatMap(x=>x[1]).filter(k=>k.length>1))];   // klanken met twee letters die het kind al kent
-  L({id:'L0.blok'+b.nr,niv:1,begin:true,dom:'L',sub:'woordlezen',naam:`Leesblok ${b.nr}: lees en maak het woord`,
-    uitleg:`In blok ${b.nr} lees je woorden met de letters ${b.letters}${b.nr>1?' en de letters van de blokken ervoor':''}. Elke klank heeft een eigen hokje. ${dub.length===1?`De klank ${dub[0]} schrijf je met twee letters, dus die staat in één hokje.`:`De klanken ${dub.slice(0,-1).join(', ')} en ${dub[dub.length-1]} schrijf je met twee letters, dus ze staan elk in één hokje.`}`,
+  L({id:'L0.blok'+b.nr,niv:1,begin:b.nr<=3,dom:'L',sub:'woordlezen',naam:`Leesblok ${b.nr}: lees en maak het woord`,
+    uitleg:`In blok ${b.nr} lees je woorden met ${/^twee/.test(b.letters)?b.letters:'de letters '+b.letters}${b.nr>1?' en de letters van de blokken ervoor':''}. Elke klank heeft een eigen hokje. ${b.nr>=9?`Twee medeklinkers naast elkaar zijn twee klanken, dus twee hokjes: ${b.nr===9?"s | t | oe | l":"h | o | n | d"}.`:`Een klank met meer letters, zoals ${en(dub.slice(-3))}, staat samen in één hokje.`}`,
     gen:r=>{ const [w,k,e]=r.pick(b.woorden); const fout=bijnaWoord(k,r); const ander=r.pick(alle.filter(x=>x[0]!==w&&x[1].length===k.length)||alle.filter(x=>x[0]!==w))||r.pick(alle.filter(x=>x[0]!==w)); return {w,k,e,fout,ander} },
     vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span><br>Welk woord is het?`,
     opties:v=>[[HOKJES(v.k),true],[HOKJES(v.fout),false,`Eén hokje klopt niet. Zeg het woord langzaam: ${v.k.join(' - ')}. Kijk dan naar elk hokje.`,'klank'],[HOKJES(v.ander[1]),false,`Hier staat ${v.ander[0]}. Lees de hokjes één voor één en plak de klanken aan elkaar.`,'woord']],
@@ -2940,6 +2948,51 @@ SB(S_('S12.saboteur',12,'werkwoorden','Eindredactie op 4F-niveau','Lees als eind
  'Lees het fragment.|In zijn laatste roman {verkend→verkent} de auteur de grenzen van het geheugen. # De verteller weet niet meer wat echt gebeurd is. # Daardoor ontstaat een onbetrouwbaar perspectief. # Het effect is vervreemdend.|De auteur + stam + t: verkent.|dt',
  'Lees het fragment.|Het onderzoek, dat in 2019 {startte→startte}, is inmiddels afgerond. # De onderzoekers {concludeerden→concludeerden} dat het effect klein is. # Toch {word→wordt} het programma voortgezet. # Dat roept vragen op.|Het programma is het onderwerp: wordt.|dt',
  'Lees het fragment.|De connaisseur {proefte→proefde} de wijn met gesloten ogen. # Hij noemde het aroma complex maar evenwichtig. # Zijn oordeel was voor de wijnboer van groot belang. # Een positieve recensie kan de verkoop verdubbelen.|Proeven heeft in het hele werkwoord een v, en de v zit niet in \'t kofschip: proefde.|kofschip'].map(x=>x.replace(/\{([^}→]*)→\1\}/g,'$1')));
+
+// ===== Groep 4: spellen met plaatjes en klankhokjes =====
+// Het kind ziet een plaatje en het woord in klankhokjes. Eén hokje is leeg: daar zit de lastige klank.
+// Per categorie een eigen leerdoel, zodat de app kan zien waar het misgaat: ng/nk (luisteren), ei/ij en au/ou
+// (onthouden), d/t en g/ch aan het eind (het woord langer maken). Eerst kiezen (tikken), later het hele woord typen.
+const NIEUW_HOKJES4_LDS=LDS.length;
+const HOOFD4=w=>w.startsWith('ij')?'IJ'+w.slice(2):w[0].toUpperCase()+w.slice(1);
+// foute keuzes die toevallig een echt woord zijn, laten we weg (vlak, zaak, ook, vin ...)
+const ECHT4=['vlak','zaak','berk','ook','ban','vin','tan','slank','bang','drang','ving','tank','hard','voed','ligt','reist','zijl','peil','sous','guit','huit','bik'];
+const HOKJE4=(k,leeg)=>`<span style="display:inline-flex;gap:4px;vertical-align:middle">${k.map((x,i)=>`<span style="display:inline-block;min-width:1.7em;padding:2px 6px;border:2px solid currentColor;border-radius:6px;text-align:center;font-weight:700">${i===leeg?'?':x}</span>`).join('')}</span>`;
+// [woord, klanken, plaatje, index van de lastige klank, langer woord (bij verlengen)]
+const HOKJES4=[
+  {id:'S2.ngnk',naam:'ng of nk? Luister naar het eind',keuze:['ng','nk','ngk','n','nkg'],
+    uitleg:'Luister goed naar het eind van het woord. Bij ng hoor je geen k: ring. Bij nk hoor je aan het eind een k: bank.',
+    fb:(w,k,goed)=>goed==='nk'?`Zeg ${w} langzaam. Aan het eind hoor je een k. Dan schrijf je nk.`:`Zeg ${w} langzaam. Aan het eind hoor je geen k. Dan schrijf je ng.`,
+    woorden:[['ring',['r','i','ng'],'💍',2],['slang',['s','l','a','ng'],'🐍',3],['bank',['b','a','nk'],'🛋️',2],['tang',['t','a','ng'],'🔧',2],['vink',['v','i','nk'],'🐦',2],['koning',['k','o','n','i','ng'],'🤴',4],['tong',['t','o','ng'],'👅',2],['drank',['d','r','a','nk'],'🥤',3]]},
+  {id:'S2.eiij',naam:'ei of ij? Dat moet je onthouden',keuze:['ei','ij','ui','y'],
+    uitleg:'Ei en ij klinken hetzelfde. Welke je schrijft, moet je onthouden. Kijk goed naar het woord en prent het in: ei in geit, ij in pijl.',
+    fb:(w,k,goed)=>`${HOOFD4(w)} schrijf je met ${goed}. Ei en ij klinken hetzelfde, dus dit woord moet je onthouden.`,
+    woorden:[['geit',['g','ei','t'],'🐐',1],['trein',['t','r','ei','n'],'🚆',2],['pijl',['p','ij','l'],'🏹',1],['rijst',['r','ij','s','t'],'🍚',1],['prijs',['p','r','ij','s'],'🏆',2],['zeil',['z','ei','l'],'⛵',1],['ijs',['ij','s'],'🍦',0],['brein',['b','r','ei','n'],'🧠',2]]},
+  {id:'S2.auou',naam:'au of ou? Dat moet je onthouden',keuze:['au','ou','oe','ui'],
+    uitleg:'Au en ou klinken hetzelfde. Welke je schrijft, moet je onthouden: au in auto, ou in hout.',
+    fb:(w,k,goed)=>`${HOOFD4(w)} schrijf je met ${goed}. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.`,
+    woorden:[['auto',['au','t','o'],'🚗',0],['hout',['h','ou','t'],'🪵',1],['pauw',['p','au','w'],'🦚',1],['touw',['t','ou','w'],'🪢',1],['saus',['s','au','s'],'🥫',1],['goud',['g','ou','d'],'🥇',1],['kous',['k','ou','s'],'🧦',1]]},
+  {id:'S2.dteind',naam:'d of t aan het eind? Maak het woord langer',keuze:['d','t','dt','tt'],verleng:true,
+    uitleg:'Aan het eind hoor je altijd een t. Maak het woord langer: hond wordt honden. Hoor je dan een d? Dan schrijf je d. Hoor je een t, zoals in voeten? Dan schrijf je t.',
+    fb:(w,k,goed,lang)=>`Maak het woord langer: ${lang}. Daarin hoor je een ${goed}. Dus schrijf je ${w}.`,
+    woorden:[['hond',['h','o','n','d'],'🐕',3,'honden'],['paard',['p','aa','r','d'],'🐴',3,'paarden'],['brood',['b','r','oo','d'],'🍞',3,'broden'],['hoed',['h','oe','d'],'🎩',2,'hoeden'],['bed',['b','e','d'],'🛏️',2,'bedden'],['voet',['v','oe','t'],'🦶',2,'voeten'],['hart',['h','a','r','t'],'❤️',3,'harten'],['kat',['k','a','t'],'🐈',2,'katten'],['bord',['b','o','r','d'],'🍽️',3,'borden']]},
+  {id:'S2.gcheind',naam:'g of ch aan het eind? Maak het woord langer',keuze:['g','ch','k','gg'],verleng:true,
+    uitleg:'Aan het eind klinken g en ch hetzelfde. Maak het woord langer: vlag wordt vlaggen. Hoor je dan een g? Dan schrijf je g. Blijft het ch, zoals in lichten? Dan schrijf je ch.',
+    fb:(w,k,goed,lang)=>`Maak het woord langer: ${lang}. Daarin hoor je ${goed==='g'?'een g':'ch'}. Dus schrijf je ${w}.`,
+    woorden:[['vlag',['v','l','a','g'],'🚩',3,'vlaggen'],['zaag',['z','aa','g'],'🪚',2,'zagen'],['berg',['b','e','r','g'],'⛰️',3,'bergen'],['licht',['l','i','ch','t'],'💡',2,'lichten'],['nacht',['n','a','ch','t'],'🌃',2,'nachten'],['oog',['oo','g'],'👁️',1,'ogen'],['weg',['w','e','g'],'🛣️',2,'wegen'],['big',['b','i','g'],'🐖',2,'biggen']]}
+];
+HOKJES4.forEach(c=>{
+  L({id:c.id,niv:2,dom:'S',sub:'klanken',naam:c.naam,
+    uitleg:c.uitleg,
+    gen:r=>{ const [w,k,e,i,lang]=r.pick(c.woorden); return {w,k,e,i,lang:lang||''} },
+    vraag:v=>`Kijk naar het plaatje: <span style="font-size:2em;line-height:1">${v.e}</span> ${HOKJE4(v.k,v.i)}<br>Hoe schrijf je het woord?`,
+    opties:v=>[[v.w,true]].concat(LD[c.id].fouten(v).map(f=>[f[0],false,f[1],f[2]])),
+    antw:v=>v.w,
+    fouten:v=>{ const goed=v.k[v.i]; return c.keuze.filter(x=>x!==goed).map(x=>{ const k=v.k.slice(); k[v.i]=x; return [k.join(''),c.fb(v.w,v.k,goed,v.lang),c.id.slice(3)] }).filter(f=>!ECHT4.includes(f[0])).slice(0,2) },
+    goedUitleg:v=>c.verleng?`Goed: ${v.w}. Langer: ${v.lang}.`:`Goed: ${v.w} ${v.e}`
+  });
+});
+LDS.slice(NIEUW_HOKJES4_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,17) });
 
 // ===== Grammatica en schrijven: zinsbouw, woordsoorten, zinsdelen, formuleren en tekst schrijven, Niveau 1 t/m 12 =====
 // Didactiek: grammatica is hier een hulpmiddel voor spelling (persoonsvorm en onderwerp voor de werkwoordspelling) en voor
