@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1cc19ce987';
+const BOUW = '59943e25ad';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -2022,7 +2022,7 @@ WOORDENLIJN(5,'vaktaal',[
  'haven|een plek waar schepen aanleggen om te laden en te lossen|Rotterdam heeft de grootste ~ van Europa.|aardrijkskunde',
  'delta|een gebied waar een rivier zich in takken splitst voordat hij in zee stroomt|Zeeland ligt in de ~ van de Rijn, de Maas en de Schelde.|aardrijkskunde',
  'handel|het kopen en verkopen van spullen|In de Gouden Eeuw verdiende Amsterdam veel geld met ~.|geschiedenis',
- 'kolonie|een gebied dat door een ander land wordt bestuurd|Suriname was tot 1975 een ~ van Nederland.|geschiedenis',
+ 'kolonie|een gebied dat door een ander land wordt bestuurd|Suriname was tot 1954 een ~ van Nederland.|geschiedenis',
  'opstand|verzet van een groep mensen tegen de machthebber|Willem van Oranje leidde de ~ tegen de Spaanse koning.|geschiedenis',
  'republiek|een land zonder koning, met een bestuur dat niet erft|Na de opstand tegen Spanje werd Nederland een ~.|geschiedenis',
  'fotosynthese|het proces waarbij een plant met zonlicht suiker maakt uit water en koolstofdioxide|Door ~ maakt een blad voedsel voor de plant.|natuur',
@@ -2082,7 +2082,7 @@ WOORDENLIJN(7,'vaktaal',[
  'leenstelsel|het middeleeuwse stelsel waarin een heer land uitleende in ruil voor trouw en hulp|Volgens het ~ kreeg een ridder land van de graaf als hij voor hem vocht.|geschiedenis',
  'farao|de koning van het oude Egypte|De ~ liet een piramide bouwen als graf.|geschiedenis',
  'democratie|een bestuursvorm waarin het volk de baas is|In het oude Athene ontstond een vroege vorm van ~.|geschiedenis',
- 'reformatie|de beweging in de zestiende eeuw die de katholieke kerk wilde hervormen|Maarten Luther speelde een grote rol in de ~.|geschiedenis',
+ 'Reformatie|de beweging in de zestiende eeuw die de katholieke kerk wilde hervormen|Maarten Luther speelde een grote rol in de ~.|geschiedenis',
  'cel|de kleinste levende bouwsteen van een organisme|Een bacterie bestaat uit maar één ~.|biologie',
  'ecosysteem|alle planten, dieren en hun omgeving in een gebied samen|Een vijver is een klein ~.|biologie',
  'massa|hoeveel stof er in een voorwerp zit, gemeten in kilogram|Op de maan weegt een astronaut minder, maar zijn ~ blijft gelijk.|natuurkunde',
@@ -2348,7 +2348,7 @@ OPDRACHT({id:'Z6.schrijfopdracht',niv:6,sub:'schrijven',naam:'Zelf schrijven: sa
  OPS('Schrijf een brief aan de gemeente over een gevaarlijk kruispunt bij jouw school.',
   'Geachte heer, mevrouw,<br><br>Ik ben leerling van groep 8 van basisschool De Regenboog. Ik schrijf u over het kruispunt van de Dorpsstraat en de Kerkweg.<br><br>Elke ochtend fietsen daar veel kinderen naar school. Auto\'s rijden er vaak te hard, en er is geen zebrapad. Vorige week werd een klasgenoot bijna aangereden.<br><br>Wilt u daar een zebrapad of een drempel aanleggen? Dan wordt het kruispunt veel veiliger.<br><br>Met vriendelijke groet,<br>Jesse van Dam',
   ['Ik gebruik een formele aanhef, zoals "Geachte heer, mevrouw,".','In de inleiding staat wie ik ben en waarover ik schrijf.','In het middenstuk leg ik het probleem uit met een voorbeeld.','In het slot vraag ik duidelijk wat de gemeente moet doen.'],50,
-  'Waarom schrijf je in een formele brief "u" en niet "je"?|omdat je iemand schrijft die je niet kent, en dan ben je beleefd|omdat "je" fout gespeld is§"Je" is goed gespeld, maar in een formele brief is het te los.|omdat de brief dan korter wordt§Het gaat om beleefdheid, niet om de lengte.|omdat de gemeente een kind is§De gemeente is een organisatie met volwassenen.'),
+  'Waarom schrijf je in een formele brief "u" en niet "je"?|omdat je schrijft aan iemand die je niet kent, en dan ben je beleefd|omdat "je" fout gespeld is§"Je" is goed gespeld, maar in een formele brief is het te los.|omdat de brief dan korter wordt§Het gaat om beleefdheid, niet om de lengte.|omdat de gemeente een kind is§De gemeente is een organisatie met volwassenen.'),
  OPS('Schrijf een recensie van een boek dat je gelezen hebt.',
   'Het boek "Dummie de mummie" van Tosca Menten gaat over Goos, die een mummie in huis krijgt. Dummie is vierduizend jaar oud en moet wennen aan het moderne leven. Dat zorgt voor grappige momenten. Ik vond het boek spannend, omdat Dummie steeds gevaar loopt. Het is wel jammer dat het einde een beetje snel gaat. Ik geef het boek vier sterren en raad het aan aan kinderen van negen tot twaalf jaar.',
   ['Ik noem de titel en de schrijver.','Ik vertel kort waar het boek over gaat, zonder het einde te verklappen.','Ik geef mijn mening met redenen: wat was goed en wat minder?','Ik zeg voor wie het boek geschikt is.'],50,
