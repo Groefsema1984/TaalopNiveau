@@ -31,10 +31,10 @@ P({id:'W3.verwar',niv:3,dom:'W',sub:'context',naam:'Verwarwoorden: leren of lene
  'Kies het goede woord: "Mag ik jouw gum even ___?"|lenen|leren§Leren is kennis opdoen; een gum krijg je tijdelijk: lenen.|lennen',
  'Kies het goede woord: "De juf gaat ons vandaag breuken ___."|leren|lenen§Je krijgt geen breuk te leen; de juf geeft uitleg: leren.|lezen',
  'Kies het goede woord: "Ik ___ het boek op tafel."|leg|lig§Je doet het boek neer: leggen. Het boek ligt daarna.|lag',
- 'Kies het goede woord: "De kat ___ in de zon."|ligt|legt§De kat doet niets neer; hij is plat: liggen.|lag',
+ 'Kies het goede woord: "De kat ___ in de zon."|ligt|legt§De kat doet niets neer; hij is plat: liggen.|ligd',
  'Kies het goede woord: "Wil jij de borden op tafel ___?"|zetten|zitten§Borden kunnen niet zitten; je plaatst ze: zetten.|zitte',
  'Kies het goede woord: "Ik ga op de bank ___."|zitten|zetten§Jij zelf gaat zitten. Iets anders neerplaatsen is zetten.|zet',
- 'Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."|lenen|leren|leren',
+ 'Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."|lenen|leren§Leren is kennis opdoen; een pen krijg je tijdelijk: lenen.|leenen',
  'Kies het goede woord: "Mijn sleutels ___ op het kastje."|liggen|leggen§Ze worden niet neergelegd; ze zijn daar al: liggen.|liggen gaan',
 ]);
 P({id:'W4.verwar',niv:4,dom:'W',sub:'context',naam:'Verwarwoorden: kennen of kunnen, als of dan',
@@ -50,7 +50,7 @@ P({id:'W4.verwar',niv:4,dom:'W',sub:'context',naam:'Verwarwoorden: kennen of kun
 ]);
 P({id:'W5.gevoel',niv:5,dom:'W',sub:'betekenis',naam:'Woorden voor gevoel en karakter',
   uitleg:'Hoe preciezer je een gevoel of karakter beschrijft, hoe beter je tekst. Niet alleen "boos", maar ook: geïrriteerd (een beetje), woedend (heel erg). Kijk naar wat iemand doet of zegt.'},[
- 'Iemand die nooit opgeeft, ook als het moeilijk is, is …|volhardend|koppig§Koppig is: niet willen luisteren. Volhardend is: doorzetten.|lui|verlegen',
+ 'Iemand die nooit opgeeft, ook als het moeilijk is, is …|volhardend|vergeetachtig§Vergeetachtig is: dingen snel vergeten. Volhardend is: doorzetten.|lui|verlegen',
  'Iemand die een beetje boos is omdat iets steeds misgaat, is …|geïrriteerd|woedend§Woedend is heel erg boos.|tevreden|opgelucht',
  'Na een spannende toets hoor je dat je geslaagd bent. Je bent …|opgelucht|teleurgesteld§Teleurgesteld ben je als iets tegenvalt.|jaloers|beschaamd',
  'Iemand die graag opschept over zichzelf, is …|opschepperig|bescheiden§Bescheiden is juist het tegenovergestelde.|behulpzaam|nieuwsgierig',

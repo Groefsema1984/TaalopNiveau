@@ -15,7 +15,7 @@ WL(2,['Welke zin hoort bij 🐶⚽?|De hond speelt met een bal.|De hond eet een 
  'Welke zin hoort bij 🐦🌳?|De vogel zit in de boom.|De vogel zit onder de boom.§Lees het kleine woord goed: in.|De boom zit in de vogel.|De vis zit in de boom.',
  'Welk woord hoort bij 🍓?|aardbei|aardbij|aardig|arbeid','Welk woord hoort bij 🦁?|leeuw|leuw|lauw|leeuwerik','Welk woord hoort bij 🚂?|trein|tuin|trap|trui',
  'Welke zin hoort bij 🧒📖?|Het kind leest een boek.|Het kind leent een boek.§Lees: leest, met een s.|Het kind lijmt een boek.|Het boek leest een kind.',
- 'Welk woord hoort bij 🐸?|kikker|kikvors|kakker|kieken']);
+ 'Welk woord hoort bij 🐸?|kikker|kokker|kakker|kieken']);
 WL(3,['Welk woord staat er? <b>on-be-leefd</b>|onbeleefd|onbekend|beleefd§Lees het hele woord, ook het eerste stukje on-.|onbelangrijk',
  'Welk woord staat er? <b>ver-jaar-dag</b>|verjaardag|verjaard|verdag|jaardag','Welk woord staat er? <b>sneeuw-pop-pen</b>|sneeuwpoppen|sneeuwpop§Er staat een meervoud.|sneeuwballen|poppenhuis',
  'Welke zin hoort bij 🧑‍🍳🥞?|De kok bakt pannenkoeken in de keuken.|De kok bakt koekjes in de oven.|De kok eet pannenkoeken in de tuin.§Lees het werkwoord goed: bakt.|De kok koopt pannenkoeken in de winkel.',
