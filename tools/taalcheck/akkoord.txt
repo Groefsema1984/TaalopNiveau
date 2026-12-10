@@ -2,6 +2,7 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
 ANTI_DINGES | anti in | Wat betekent anti in "antivirus"?
+BETEKENT_HEEFT | had hoort | Openbaar is geen werkwoord, en de persoonsvorm had hoort er wel bij.
 BETEKENT_HEEFT | is heeft | Wat voor werkwoord is heeft? Zij heeft een taart gebakken.
 BETEKENT_HEEFT | is wordt | Wat voor werkwoord is wordt? Het huis wordt verbouwd.
 BETEKENT_HEEFT | werd verdaagt | 1 Het debat over de klimaatwet werd verdaagt.
@@ -20,6 +21,7 @@ DE_LEESTEKEN | de . | Mijn kleren liggen in de .
 DE_LEESTEKEN | de . | Pas op voor de .
 DE_LEESTEKEN | de . | We spelen in de .
 DE_LEESTEKEN | de, | Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.
+DE_LEESTEKEN | de, | Lidwoorden zijn de, het en een. Mooi is geen lidwoord.
 DE_LEESTEKEN | de, | Lidwoorden: de, het, een. Een zelfstandig naamwoord is een mens, dier, ding of begrip (je kunt er de/het voor zetten). Een bijvoeglijk naamwoord zegt hoe iets i
 DE_LEESTEKEN | de, | Lidwoorden: de, het, een. Voornaamwoorden: ik, jij, mijn, die, dat, deze.
 DE_LEESTEKEN | de, | Voor een zelfstandig naamwoord staat de, het of een. Een verkleinwoord is altijd een het-woord: het huisje. Meervoud is altijd de: de huizen.
@@ -70,6 +72,7 @@ IE | ie | Eén hokje klopt niet. Zeg het woord langzaam: w - ie - l. Kijk dan na
 IE | ie | In blok 4 lees je woorden met de letters h, w, ie, ui en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoals o
 IE | ie | In blok 5 lees je woorden met de letters j, l, ei, uu en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoals i
 IE | ie | In blok 6 lees je woorden met de letters ie, l, ou, uu, g en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoa
+IE | ie | Je hoort ie, maar je schrijft i: machine.
 IE | ie | Letters 6: ie l ou uu g
 IE | ie | Nieuwe letters: ie, l, ou, uu en g. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank h
 IE | ie | Sommige klanken schrijf je met twee letters samen: oe, ie, ui, eu, ei, ij, ou, au. Die letters horen bij elkaar. Zeg het woord en luister welke klank je hoort.
@@ -167,7 +170,9 @@ MORFOLOGIK_RULE_NL_NL | -ich | Het einde klinkt anders dan je het schrijft. -ig,
 MORFOLOGIK_RULE_NL_NL | -ich | Het einde klinkt anders dan je het schrijft. Je schrijft -ig, nooit -ich.
 MORFOLOGIK_RULE_NL_NL | -ief | Bastaardwoorden: -isch, -ief, -iek en c of k
 MORFOLOGIK_RULE_NL_NL | -iek | Bastaardwoorden: -isch, -ief, -iek en c of k
+MORFOLOGIK_RULE_NL_NL | -iek | Het woord eindigt op -iek, met een k.
 MORFOLOGIK_RULE_NL_NL | -ies | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig kri
+MORFOLOGIK_RULE_NL_NL | -iesch | Je schrijft -isch, niet -iesch: praktisch.
 MORFOLOGIK_RULE_NL_NL | -ig | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -ig | -ig, -lijk en -isch
 MORFOLOGIK_RULE_NL_NL | -ig | Achtervoegsels: -heid, -baar, -loos, -ig, -lijk
@@ -182,8 +187,15 @@ MORFOLOGIK_RULE_NL_NL | -isch | -ig, -lijk en -isch
 MORFOLOGIK_RULE_NL_NL | -isch | Bastaardwoorden: -isch, -ief, -iek en c of k
 MORFOLOGIK_RULE_NL_NL | -isch | Het einde klinkt anders dan je het schrijft. -isch.
 MORFOLOGIK_RULE_NL_NL | -isch | Het einde klinkt anders dan je het schrijft. Je schrijft -isch.
+MORFOLOGIK_RULE_NL_NL | -isch | Het woord eindigt op -isch, met ch aan het eind.
+MORFOLOGIK_RULE_NL_NL | -isch | Het woord eindigt op -isch: praktisch.
 MORFOLOGIK_RULE_NL_NL | -isch | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig kri
+MORFOLOGIK_RULE_NL_NL | -isch | Je schrijft -isch, niet -iesch: praktisch.
+MORFOLOGIK_RULE_NL_NL | -isch | Je schrijft -isch: elektrische.
+MORFOLOGIK_RULE_NL_NL | -isch | Na -isch komt sch, niet ss: elektrische.
+MORFOLOGIK_RULE_NL_NL | -isch | Na -isch komt sch, niet ss: logische.
 MORFOLOGIK_RULE_NL_NL | -isch | Woorden met -ig, -lijk en -isch, woorden met -tie, -sie en -cie, en de eerste werkwoordspelling.
+MORFOLOGIK_RULE_NL_NL | -isch | Woorden op -isch schrijf je met sch: logisch, logische.
 MORFOLOGIK_RULE_NL_NL | -je | Een verkleinwoord maak je met -je (huisje), -tje (stoeltje), -pje (boompje) of -etje (balletje). Na een m komt -pje: boom → boompje, raam → raampje.
 MORFOLOGIK_RULE_NL_NL | -je | Een verkleinwoord maak je met -je, -tje, -pje of -etje: huis → huisje, boom → boompje, bal → balletje. Meervoud is meer dan één: boek → boeken, auto → auto's.
 MORFOLOGIK_RULE_NL_NL | -je | Klanken en letters, korte en lange klanken, en woorden met -je, -tje en -pje.
@@ -224,6 +236,7 @@ MORFOLOGIK_RULE_NL_NL | -s | Een meervoud met -s past niet bij boek: je zegt boe
 MORFOLOGIK_RULE_NL_NL | -s | Engelse leenwoorden schrijf je meestal zoals in het Engels: computer, meeting, deadline. Het meervoud krijgt meestal -s (computers, meetings). Woorden op -y kri
 MORFOLOGIK_RULE_NL_NL | -s | Eén ding is enkelvoud: één boom. Meer dingen is meervoud: twee bomen. Het meervoud krijgt vaak -en of -s.
 MORFOLOGIK_RULE_NL_NL | -s | Gedachte heeft ook een meervoud op -s (gedachtes): dan geen tussen-n, alleen -e-. Dus gedachtegang.
+MORFOLOGIK_RULE_NL_NL | -s | Het meervoud is deadlines, met -s.
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud met -en (boeken, katten) of -s (tafels, jongens). Eindigt het woord op a, i, o, u of y, dan apostrof + s, zodat de klank lang blijft: auto's, menu's, b
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: auto's, pyjama's (met apostrof). Na een stomme e geen apostrof: tafels.
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud: -s, -'s of -en
@@ -267,6 +280,8 @@ MORFOLOGIK_RULE_NL_NL | -uhg | Je hoort -uh, maar schrijft het anders. Aan het e
 MORFOLOGIK_RULE_NL_NL | -ul | In veel woorden hoor je een zwakke /u/ die je met een e schrijft: lep-el, bak-ker, be-zoek, ge-zin, ver-haal. Op het eind: -el, -er of -en, niet -ul of -ur.
 MORFOLOGIK_RULE_NL_NL | -ur | In veel woorden hoor je een zwakke /u/ die je met een e schrijft: lep-el, bak-ker, be-zoek, ge-zin, ver-haal. Op het eind: -el, -er of -en, niet -ul of -ur.
 MORFOLOGIK_RULE_NL_NL | -y | Engelse leenwoorden schrijf je meestal zoals in het Engels: computer, meeting, deadline. Het meervoud krijgt meestal -s (computers, meetings). Woorden op -y kri
+MORFOLOGIK_RULE_NL_NL | -yes | Het meervoud is baby's, niet -yes zoals in het Engels.
+MORFOLOGIK_RULE_NL_NL | -ën | Idee heeft twee e's, en daarna komt -ën: ideeën.
 MORFOLOGIK_RULE_NL_NL | -ën | Meervoud met -en (boeken, katten) of -s (tafels, jongens). Eindigt het woord op a, i, o, u of y, dan apostrof + s, zodat de klank lang blijft: auto's, menu's, b
 MORFOLOGIK_RULE_NL_NL | -ën | Na ee: -ën met trema.
 MORFOLOGIK_RULE_NL_NL | -’s | Engelse leenwoorden schrijf je meestal zoals in het Engels: computer, meeting, deadline. Het meervoud krijgt meestal -s (computers, meetings). Woorden op -y kri
@@ -314,6 +329,7 @@ MORFOLOGIK_RULE_NL_NL | Whanganui | In 2017 kende een rechtbank in India de rivi
 MORFOLOGIK_RULE_NL_NL | Yamuna | 1In 2017 kende een rechtbank in India de rivieren Ganges en Yamuna rechtspersoonlijkheid toe. Nieuw-Zeeland deed hetzelfde met de rivier de Whanganui. Het idee 
 MORFOLOGIK_RULE_NL_NL | Yamuna | In 2017 kende een rechtbank in India de rivieren Ganges en Yamuna rechtspersoonlijkheid toe. Nieuw-Zeeland deed hetzelfde met de rivier de Whanganui. Het idee d
 MORFOLOGIK_RULE_NL_NL | a- | Zonder is a-.
+MORFOLOGIK_RULE_NL_NL | acc | Accommodatie begint met acc.
 MORFOLOGIK_RULE_NL_NL | amsterdammer | Mijn oom is een echte amsterdammer.
 MORFOLOGIK_RULE_NL_NL | ap | Hoe schrijf je het? "Ik drink een glas ___ (?ap)."
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
@@ -340,15 +356,21 @@ MORFOLOGIK_RULE_NL_NL | ch | Aan het eind klinken g en ch hetzelfde. Maak het wo
 MORFOLOGIK_RULE_NL_NL | ch | Als de laatste letter van de stam in 't kofschip zit (t, k, f, s, ch, p).
 MORFOLOGIK_RULE_NL_NL | ch | Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld: schrijf het woord, bedek het, schrijf het opnieuw e
 MORFOLOGIK_RULE_NL_NL | ch | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
+MORFOLOGIK_RULE_NL_NL | ch | Chauffeur komt uit het Frans. De sj-klank schrijf je met ch.
 MORFOLOGIK_RULE_NL_NL | ch | De goede spelling is synchroon. Met y en ch.
+MORFOLOGIK_RULE_NL_NL | ch | De sj-klank is ch en je schrijft i: machine.
+MORFOLOGIK_RULE_NL_NL | ch | De sj-klank schrijf je hier als ch: douche.
 MORFOLOGIK_RULE_NL_NL | ch | Eindigt de stam op een letter uit 't kofschip (t, k, f, s, ch, p), dan schrijf je -te of -ten: ik fietste. Anders -de of -den: ik speelde.
+MORFOLOGIK_RULE_NL_NL | ch | Het woord eindigt op -isch, met ch aan het eind.
 MORFOLOGIK_RULE_NL_NL | ch | In blok 8 lees je woorden met de letters ch, sch, ng, nk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | ch | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ch | Leenwoorden komen uit een andere taal en houden vaak hun eigen spelling: cadeau (Frans), computer (Engels), taxi. Leer het woordbeeld en let op de letters die j
 MORFOLOGIK_RULE_NL_NL | ch | Letters 8: ch sch ng nk
 MORFOLOGIK_RULE_NL_NL | ch | Maak het woord langer: lichten. Daarin hoor je ch. Dus schrijf je licht.
 MORFOLOGIK_RULE_NL_NL | ch | Maak het woord langer: nachten. Daarin hoor je ch. Dus schrijf je nacht.
+MORFOLOGIK_RULE_NL_NL | ch | Machine komt uit het Frans. De sj-klank schrijf je met ch.
 MORFOLOGIK_RULE_NL_NL | ch | Nieuwe letters: ch, sch, ng en nk. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank ho
+MORFOLOGIK_RULE_NL_NL | ch | Psychologie schrijf je met ch, niet met g.
 MORFOLOGIK_RULE_NL_NL | ch | Veel leenwoorden behouden hun oorspronkelijke spelling: centrum, cadeau (c), chauffeur, chef (ch als sj), extra (x), quiz (qu). Twijfel je, denk dan aan verwant
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van een zwak werkwoord: neem de stam. Zit de laatste letter van de stam in 't kofschip (t, k, f, s, ch, p)? Dan stam + te. Anders stam + de. Meerv
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
@@ -362,12 +384,16 @@ MORFOLOGIK_RULE_NL_NL | ch | chauffeur is een leenwoord. ch klinkt als sj, au al
 MORFOLOGIK_RULE_NL_NL | ch | g of ch aan het eind? Maak het woord langer
 MORFOLOGIK_RULE_NL_NL | ch | g of ch, en woorden met -cht
 MORFOLOGIK_RULE_NL_NL | chatten§Meervoud | chatten§Meervoud tegenwoordige tijd: hele werkwoord. Of verleden tijd: chatten (stam chat + te + n = chatten).
+MORFOLOGIK_RULE_NL_NL | che | Douche komt uit het Frans: je schrijft ou en che.
 MORFOLOGIK_RULE_NL_NL | chrono- | Tijd is chrono-.
 MORFOLOGIK_RULE_NL_NL | cht | Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.
 MORFOLOGIK_RULE_NL_NL | cht | Luister naar de klank: in licht schrijf je cht.
 MORFOLOGIK_RULE_NL_NL | cht | Luister naar de klank: in lucht schrijf je cht.
 MORFOLOGIK_RULE_NL_NL | cht | sch, ng, nk en cht
+MORFOLOGIK_RULE_NL_NL | co-ö-pe-ra-tie | Zonder trema lees je coo als één klank. Het trema laat zien: co-ö-pe-ra-tie.
 MORFOLOGIK_RULE_NL_NL | con- | Meer voorvoegsels: de- (weg, ont-), re- (opnieuw, terug), co-/con- (samen), sub- (onder), super- (boven), trans- (over, door), multi- (veel), mono- (één), poly-
+MORFOLOGIK_RULE_NL_NL | con-cre-ter | Aan het eind van een klankgroep schrijf je één e: con-cre-ter.
+MORFOLOGIK_RULE_NL_NL | coo | Zonder trema lees je coo als één klank. Het trema laat zien: co-ö-pe-ra-tie.
 MORFOLOGIK_RULE_NL_NL | dangling | Zinsconstructie: foute samentrekking en dangling modifier
 MORFOLOGIK_RULE_NL_NL | dansden | 2 De kinderen dansden op muziek.
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
@@ -385,6 +411,7 @@ MORFOLOGIK_RULE_NL_NL | eu | In blok 5 lees je woorden met de letters o, a, u, j
 MORFOLOGIK_RULE_NL_NL | eu | In blok 6 lees je woorden met de letters g, f, o, ou, eu en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | eu | In deur hoor je de klank eu. Die schrijf je als eu.
 MORFOLOGIK_RULE_NL_NL | eu | Letters 5: o a u j eu
+MORFOLOGIK_RULE_NL_NL | eu | Na ff komt eu, niet ue: chauffeur.
 MORFOLOGIK_RULE_NL_NL | eu | Nieuwe letters: o, a, u, j en eu. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank hoo
 MORFOLOGIK_RULE_NL_NL | eu | Sommige klanken schrijf je met twee letters samen: oe, ie, ui, eu, ei, ij, ou, au. Die letters horen bij elkaar. Zeg het woord en luister welke klank je hoort.
 MORFOLOGIK_RULE_NL_NL | eu | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
@@ -407,6 +434,7 @@ MORFOLOGIK_RULE_NL_NL | fietsde | 2 We fietsde naar het bos.
 MORFOLOGIK_RULE_NL_NL | filterbubbelargument | Hij introduceert een nuancering van het filterbubbelargument.
 MORFOLOGIK_RULE_NL_NL | frankrijk | We gaan op vakantie naar frankrijk.
 MORFOLOGIK_RULE_NL_NL | ge-heim-zin-nig | Welk woord staat er? ge-heim-zin-nig
+MORFOLOGIK_RULE_NL_NL | gee-maild | Zonder streepjes lees je gee-maild. De streepjes laten zien: ge-e-maild.
 MORFOLOGIK_RULE_NL_NL | gepunctueerd | Welke zin is het best gepunctueerd?
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | grafiektruc | Welke grafiektruc zie je hier?
@@ -414,6 +442,8 @@ MORFOLOGIK_RULE_NL_NL | gu-zin | Hoe schrijf je het? "Ons ___ (gu-zin) heeft vie
 MORFOLOGIK_RULE_NL_NL | halver wege | Hij vertrok halver wege de film.
 MORFOLOGIK_RULE_NL_NL | hon | Kijk naar het plaatje: 🐕 hon?
 MORFOLOGIK_RULE_NL_NL | hont | Groep 5 Schrijf je hond of hont?
+MORFOLOGIK_RULE_NL_NL | idee-ën | Zonder trema lees je ideeen als één klank. Het trema laat zien: idee-ën.
+MORFOLOGIK_RULE_NL_NL | ideeen | Zonder trema lees je ideeen als één klank. Het trema laat zien: idee-ën.
 MORFOLOGIK_RULE_NL_NL | idio-syn-cra-sie | De goede spelling is idiosyncrasie. Met s: idio-syn-cra-sie.
 MORFOLOGIK_RULE_NL_NL | ieuw | Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.
 MORFOLOGIK_RULE_NL_NL | ieuw | Luister naar de klank: in nieuw schrijf je ieuw.
@@ -434,12 +464,15 @@ MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d 
 MORFOLOGIK_RULE_NL_NL | koninginnedag | Tussen-n: schrijf -en- als het eerste deel een meervoud op alleen -en heeft (pannen → pannenkoek, boeken → boekenkast). Heeft het eerste deel ook of alleen een 
 MORFOLOGIK_RULE_NL_NL | koninginnedag | Uitzondering: koninginnedag.
 MORFOLOGIK_RULE_NL_NL | kr | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
+MORFOLOGIK_RULE_NL_NL | kr | Na kr schrijf je één i: kritiek.
 MORFOLOGIK_RULE_NL_NL | le-gi-tiem | De goede spelling is legitiem. le-gi-tiem.
 MORFOLOGIK_RULE_NL_NL | lepul | Hoe schrijf je het? "Ik eet met een ___ (lepul?)."
 MORFOLOGIK_RULE_NL_NL | lk | In blok 10 lees je woorden met twee medeklinkers achteraan: nd, lk, rd, rt, rk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee medek
 MORFOLOGIK_RULE_NL_NL | ll | Na een korte klank: ll.
+MORFOLOGIK_RULE_NL_NL | ma-nen | Aan het eind van een klankgroep schrijf je één a: ma-nen.
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één kli
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.
+MORFOLOGIK_RULE_NL_NL | ma-nen | Maan heeft een lange klank: geen dubbele n, en één a: ma-nen.
 MORFOLOGIK_RULE_NL_NL | male | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
 MORFOLOGIK_RULE_NL_NL | man-nen | Klap het woord in klankgroepen: man-nen.
 MORFOLOGIK_RULE_NL_NL | man-nen | Klap het woord: man-nen. De eerste klankgroep heeft een korte klank, dus een dubbele medeklinker.
@@ -535,6 +568,7 @@ MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvor
 MORFOLOGIK_RULE_NL_NL | ou | Au en ou klinken hetzelfde. Welke je schrijft, moet je onthouden: au in auto, ou in hout.
 MORFOLOGIK_RULE_NL_NL | ou | Auto schrijf je met au. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.
 MORFOLOGIK_RULE_NL_NL | ou | Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld: schrijf het woord, bedek het, schrijf het opnieuw e
+MORFOLOGIK_RULE_NL_NL | ou | Douche komt uit het Frans: je schrijft ou en che.
 MORFOLOGIK_RULE_NL_NL | ou | Goud schrijf je met ou. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.
 MORFOLOGIK_RULE_NL_NL | ou | In blok 6 lees je woorden met de letters g, f, o, ou, eu en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | ou | In blok 6 lees je woorden met de letters ie, l, ou, uu, g en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoa
@@ -562,8 +596,12 @@ MORFOLOGIK_RULE_NL_NL | pasen | We vieren pasen in april.
 MORFOLOGIK_RULE_NL_NL | per-ren | Met rr wordt de klank kort: per-ren.
 MORFOLOGIK_RULE_NL_NL | personaal | personaal: zij-vorm, maar je kijkt mee met Emma
 MORFOLOGIK_RULE_NL_NL | ps | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
+MORFOLOGIK_RULE_NL_NL | ps | Psychologie begint met ps.
 MORFOLOGIK_RULE_NL_NL | pseudo | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
 MORFOLOGIK_RULE_NL_NL | pseudo- | pseudo- betekent onecht, niet oud.
+MORFOLOGIK_RULE_NL_NL | psy-cho-lo-gie | Na psych komt een o: psy-cho-lo-gie.
+MORFOLOGIK_RULE_NL_NL | qu | Quiz begint met qu en eindigt op z.
+MORFOLOGIK_RULE_NL_NL | qu | Quiz komt uit het Engels: je schrijft qu.
 MORFOLOGIK_RULE_NL_NL | qu | Veel leenwoorden behouden hun oorspronkelijke spelling: centrum, cadeau (c), chauffeur, chef (ch als sj), extra (x), quiz (qu). Twijfel je, denk dan aan verwant
 MORFOLOGIK_RULE_NL_NL | quasi- | quasi- betekent schijnbaar, niet bijna klaar.
 MORFOLOGIK_RULE_NL_NL | quasi- | quasi- betekent schijnbaar: het lijkt zo, maar is niet echt.
@@ -572,6 +610,7 @@ MORFOLOGIK_RULE_NL_NL | reviewed | Wat betekent ‘peer reviewed’?
 MORFOLOGIK_RULE_NL_NL | reviewed | wetenschappelijk artikel (peer reviewed)
 MORFOLOGIK_RULE_NL_NL | rhythme | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | rk | In blok 10 lees je woorden met twee medeklinkers achteraan: nd, lk, rd, rt, rk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee medek
+MORFOLOGIK_RULE_NL_NL | rr | Met rr wordt de klank kort. Muur heeft een lange klank: mu-ren.
 MORFOLOGIK_RULE_NL_NL | rr | Met rr wordt de klank kort: per-ren.
 MORFOLOGIK_RULE_NL_NL | rt | In blok 10 lees je woorden met twee medeklinkers achteraan: nd, lk, rd, rt, rk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee medek
 MORFOLOGIK_RULE_NL_NL | s-o-k | Hak het woord: s-o-k. Tel elke klank één keer.
@@ -581,14 +620,23 @@ MORFOLOGIK_RULE_NL_NL | sch | In blok 8 lees je woorden met de letters ch, sch, 
 MORFOLOGIK_RULE_NL_NL | sch | Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.
 MORFOLOGIK_RULE_NL_NL | sch | Letters 8: ch sch ng nk
 MORFOLOGIK_RULE_NL_NL | sch | Luister naar de klank: in schoen schrijf je sch.
+MORFOLOGIK_RULE_NL_NL | sch | Na -isch komt sch, niet ss: elektrische.
+MORFOLOGIK_RULE_NL_NL | sch | Na -isch komt sch, niet ss: logische.
 MORFOLOGIK_RULE_NL_NL | sch | Nieuwe letters: ch, sch, ng en nk. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank ho
+MORFOLOGIK_RULE_NL_NL | sch | Woorden op -isch schrijf je met sch: logisch, logische.
 MORFOLOGIK_RULE_NL_NL | sch | Zeg het woord langzaam: a - ch - t. In het midden hoor je ch, niet sch.
 MORFOLOGIK_RULE_NL_NL | sch | Zeg het woord langzaam: sch - aa - p. Aan het begin hoor je sch, niet n.
 MORFOLOGIK_RULE_NL_NL | sch | Zeg het woord langzaam: sch - aa - p. Aan het begin hoor je sch, niet s.
 MORFOLOGIK_RULE_NL_NL | sch | sch, ng, nk en cht
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
+MORFOLOGIK_RULE_NL_NL | sj-klank | Chauffeur komt uit het Frans. De sj-klank schrijf je met ch.
+MORFOLOGIK_RULE_NL_NL | sj-klank | De sj-klank is ch en je schrijft i: machine.
+MORFOLOGIK_RULE_NL_NL | sj-klank | De sj-klank schrijf je hier als ch: douche.
+MORFOLOGIK_RULE_NL_NL | sj-klank | Machine komt uit het Frans. De sj-klank schrijf je met ch.
 MORFOLOGIK_RULE_NL_NL | sleutul | Hoe schrijf je het? "De ___ (sleutul) ligt op tafel."
 MORFOLOGIK_RULE_NL_NL | sp | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
+MORFOLOGIK_RULE_NL_NL | ss | Na -isch komt sch, niet ss: elektrische.
+MORFOLOGIK_RULE_NL_NL | ss | Na -isch komt sch, niet ss: logische.
 MORFOLOGIK_RULE_NL_NL | st | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
 MORFOLOGIK_RULE_NL_NL | staa | Deze zin is goed. Staan: stam staa → staat. Je schrijft geen d.
 MORFOLOGIK_RULE_NL_NL | staa | Deze zin is goed. Tip voor de foute zin: Staan: stam staa → staat. Je schrijft geen d.
@@ -601,11 +649,14 @@ MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spe
 MORFOLOGIK_RULE_NL_NL | tele | Wat betekent tele in "telescoop"?
 MORFOLOGIK_RULE_NL_NL | th | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | th | De goede spelling is bibliotheek. Met th: bi-bli-o-theek.
+MORFOLOGIK_RULE_NL_NL | th | Hypothese schrijf je met th.
+MORFOLOGIK_RULE_NL_NL | th | Synthese schrijf je met th.
 MORFOLOGIK_RULE_NL_NL | thx | Dit antwoord voldoet niet. Noem welk boek het is en wat je wilt. Gebruik een nette aanhef en groet. Schrijf correct, zonder afkortingen als mn of thx.
 MORFOLOGIK_RULE_NL_NL | thx | Waarom vervang je "thx" in een zakelijke e-mail?
 MORFOLOGIK_RULE_NL_NL | tik-tik | Al weken hoorde Mees 's nachts gekras boven zijn kamer. "Dat is de wind", zei zijn moeder. Maar Mees geloofde het niet. Wind kraste niet in een ritme: tik-tik, 
 MORFOLOGIK_RULE_NL_NL | toond | 4 Onderzoek toond aan dat de concentratie dan daalt.
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieëntwintig | Getallen tot en met duizend schrijf je aan elkaar: honderdvijftig, tweehonderddrieëntwintig. Komen twee klinkers tegen elkaar die apart klinken, dan krijgt de t
+MORFOLOGIK_RULE_NL_NL | ue | Na ff komt eu, niet ue: chauffeur.
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | uitgestelt | 1 Het concert dat gepland stond voor zaterdag, is uitgestelt.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
@@ -664,9 +715,12 @@ NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling oefenen: d, t of dt · Taal op Niv
 NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling oefenend, t of dt: van groep 5 tot het eindexamen
 NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling: d, t of dt, 't kofschip en het voltooid deelwoord.
 NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling: nooit meer twijfelen over d, t of dt
+NL_SIMPLE_REPLACE_EEN_DE | een de | Elkaar wijst niets aan. Het betekent: de een de ander, en andersom.
+NL_SIMPLE_REPLACE_EEN_DE | een de | Wederkerend is zich of mezelf. Elkaar betekent: de een de ander, en andersom.
 NL_SIMPLE_REPLACE_EEN_KLEIN_E | een klein e | Een vijver is een klein e….
 NL_SIMPLE_REPLACE_ENDE | ende | Middeleeuwen: ridders, heiligen, moraal (Karel ende Elegast). Renaissance: klassieke oudheid, de mens centraal (Hooft, Vondel). Verlichting: rede en opvoeding. 
 NL_SIMPLE_REPLACE_EN_T | en t | Hoor je aan het eind een t, maar twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.
+NL_SIMPLE_REPLACE_FF | ff | Na ff komt eu, niet ue: chauffeur.
 NL_SIMPLE_REPLACE_HIJ_VIND | Hij vind | 1F Welke zin is goed? A. Hij vind het leuk. B. Hij vindt het leuk.
 NL_SIMPLE_REPLACE_IS_MAKEN | is maken | Het werkwoord is maken. De zin staat in de tegenwoordige tijd.
 NL_SIMPLE_REPLACE_IS_T | is t | De laatste klank van de stam is t: -te(n).
@@ -783,6 +837,7 @@ T | t | Aan het eind hoor je altijd een t. Maak het woord langer: hond wordt hon
 T | t | Bekijk het antwoord B. De stam is vind, en bij hij komt er een t bij: vindt.
 T | t | Bekijk het antwoord wordt. De stam is word. Bij hij komt er een t bij: wordt.
 T | t | Bij jij achter de persoonsvorm valt de t weg: heb jij.
+T | t | Concreet heeft een lange e: je verdubbelt de t niet.
 T | t | Congruentie: de persoonsvorm past bij het onderwerp. Let op: bij "het aantal leerlingen" is aantal het hoofdwoord, dus enkelvoud (bij "een groot aantal leerling
 T | t | De berichten over de wedstrijd waren t….
 T | t | De stam van beantwoorden is beantwoord, met een d. Die d blijft staan, en daar komt een t achter: beantwoordt.
