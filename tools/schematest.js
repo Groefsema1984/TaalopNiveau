@@ -36,6 +36,13 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>maakItem('S5.ww-vt',{trede:3,vorm:'schema',bron:'toets'}).vorm)==='open','in een toets wordt het schema een open vraag');
   // alle niveaus: ook op niveau 1 en 10 een leeropdracht, en die toont zonder fouten
   for(const n of [1,10]) ok(await p.evaluate(n=>{ S.ld={}; S.lo={}; const a=itemVoor(LDS.find(l=>l.niv===n&&l.dom==='S').id); return a.leeropdracht&&!/undefined|NaN/.test(leeropdrachtHtml(a)) },n),'leeropdracht ook op niveau '+n);
+  // woordenschat die blijft: elk woord krijgt een eigen herhaalplanning
+  const wl=await p.evaluate(()=>{ S.wl={}; S.lo={W5x:1}; startOefen({modus:'ld',niv:5,ld:'W5.woordenlijn-schooltaal'}); let it=Q.it; if(it.vorm==='koppel'){ it=maakItem(it.ld,{trede:3,vorm:'mc',bron:'oefen'}); Q.it=it }
+    const w=it.v.e.w; verwerk(it,{goed:true,zeker:true,gegeven:w,juist:w}); const a=Object.assign({},S.wl[w]);
+    verwerk(it,{goed:false,zeker:true,gegeven:'x',juist:w}); const b=Object.assign({},S.wl[w]); return {a,b,tekst:LD[it.ld].goedUitleg(it.v)} });
+  ok(wl.a.s===0&&wl.a.d>Date.now()+20*3600e3,'goed: het woord komt morgen terug');
+  ok(wl.b.s===-1&&wl.b.d<Date.now()+3600e3,'fout: het woord komt dezelfde dag terug');
+  ok(await p.evaluate(()=>{ const w=LD['W5.woordenlijn-schooltaal'].lijst[0].w; S.wl={[w]:{s:1,d:0,n:2}}; let n=0; for(let i=0;i<20;i++){ const it=maakItem('W5.woordenlijn-schooltaal',{trede:3,vorm:'mc'}); if(it.v.e.w===w) n++ } return n>=8 }),'een woord dat aan de beurt is, komt vaker terug');
   ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' | '):''));
   await b.close(); console.log(fouten?`${fouten} fout(en)`:'Alles goed'); process.exit(fouten?1:0);
 })();

@@ -523,6 +523,7 @@ NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling oefenen: d, t of dt · Taal op Niv
 NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling oefenend, t of dt: van groep 5 tot het eindexamen
 NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling: d, t of dt, 't kofschip en het voltooid deelwoord.
 NL_SIMPLE_REPLACE_DT | dt | Werkwoordspelling: nooit meer twijfelen over d, t of dt
+NL_SIMPLE_REPLACE_EEN_KLEIN_E | een klein e | Een vijver is een klein e….
 NL_SIMPLE_REPLACE_ENDE | ende | Middeleeuwen: ridders, heiligen, moraal (Karel ende Elegast). Renaissance: klassieke oudheid, de mens centraal (Hooft, Vondel). Verlichting: rede en opvoeding. 
 NL_SIMPLE_REPLACE_EN_T | en t | Hoor je aan het eind een t, maar twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.
 NL_SIMPLE_REPLACE_HIJ_VIND | Hij vind | 1F Welke zin is goed? A. Hij vind het leuk. B. Hij vindt het leuk.
@@ -584,20 +585,34 @@ NL_SIMPLE_REPLACE__ | ~ | Welk woord past? "Het onderzoek is ~: er zijn veel men
 NL_SIMPLE_REPLACE__ | ~ | Welk woord past? "Hij nam een ~ standpunt in: hij koos voor geen van beide partijen."
 NL_SIMPLE_REPLACE__ | ~ | Welk woord past? "Ik wil je ~ voor het mooie cadeau."
 NL_SIMPLE_REPLACE__ | ~ | Welk woord past? "Zijn reactie was ~: hij kon er niets aan doen."
+NL_SIMPLE_REPLACE___ | …. | "Klein van stuk, groot van geest" is een a….
+NL_SIMPLE_REPLACE___ | …. | Afrika is na Azië het grootste c….
 NL_SIMPLE_REPLACE___ | …. | Bij de kassa staat een lange r….
 NL_SIMPLE_REPLACE___ | …. | De berichten over de wedstrijd waren t….
+NL_SIMPLE_REPLACE___ | …. | De grens van achttien jaar is enigszins a….
 NL_SIMPLE_REPLACE___ | …. | De handleiding van de printer is erg i….
 NL_SIMPLE_REPLACE___ | …. | De juf is altijd v….
+NL_SIMPLE_REPLACE___ | …. | De strijd om de grondstoffen onder de Noordpool is een kwestie van g….
 NL_SIMPLE_REPLACE___ | …. | Die laatste zin in je tekst is o….
+NL_SIMPLE_REPLACE___ | …. | Een hoge toon heeft een hoge f….
+NL_SIMPLE_REPLACE___ | …. | Een recensie is altijd een beetje s….
+NL_SIMPLE_REPLACE___ | …. | Een vijver is een klein e….
+NL_SIMPLE_REPLACE___ | …. | Het Nationaal Holocaustmuseum in Amsterdam vertelt over de H….
 NL_SIMPLE_REPLACE___ | …. | Het verschil is m….
 NL_SIMPLE_REPLACE___ | …. | Hij gebruikt de cijfers erg s….
+NL_SIMPLE_REPLACE___ | …. | In de Gouden Eeuw verdiende Amsterdam veel geld met h….
+NL_SIMPLE_REPLACE___ | …. | In de zon gaat het water uit de plas langzaam v….
 NL_SIMPLE_REPLACE___ | …. | In het leger is een strenge h….
+NL_SIMPLE_REPLACE___ | …. | In het oude Athene ontstond een vroege vorm van d….
 NL_SIMPLE_REPLACE___ | …. | Mijn broer is altijd b….
 NL_SIMPLE_REPLACE___ | …. | Mijn glas is v….
 NL_SIMPLE_REPLACE___ | …. | Na het zwemmen ben ik erg m….
 NL_SIMPLE_REPLACE___ | …. | Om die grap moet ik l….
 NL_SIMPLE_REPLACE___ | …. | Op het strand vind ik een mooie s….
+NL_SIMPLE_REPLACE___ | …. | Over de oorzaak van de opwarming bestaat brede wetenschappelijke c….
+NL_SIMPLE_REPLACE___ | …. | Probeer je vraag zo precies mogelijk te f….
 NL_SIMPLE_REPLACE___ | …. | Tanden poetsen voor het slapen is een goede g….
+NL_SIMPLE_REPLACE___ | …. | Thorbecke schreef in 1848 een nieuwe g….
 NL_SIMPLE_REPLACE___ | …. | We gaan het gedicht samen a….
 NL_SIMPLE_REPLACE___ | …. | We gaan twee tekeningen met elkaar v….
 NL_SIMPLE_REPLACE___ | …. | Zijn keuze was nogal o….
@@ -629,6 +644,8 @@ T | t | De stam van rijden is rijd, met een d. Die d blijft staan, en daar komt 
 T | t | De stam van snijden is snijd, met een d. Die d blijft staan, en daar komt een t achter: snijdt.
 T | t | De stam van verbranden is verbrand, met een d. Die d blijft staan, en daar komt een t achter: verbrandt.
 T | t | De stam van worden is word, met een d. Die d blijft staan, en daar komt een t achter: wordt.
+T | t | Door de t… heeft niemand alle macht in handen.
+T | t | Een t… regime duldt geen kritiek.
 T | t | Er is een t… dat jongeren minder boeken lezen.
 T | t | Eén d of t te veel: het voltooid deelwoord (beloofd) + e.
 T | t | Eén d of t te veel: het voltooid deelwoord (gebouwd) + e.
@@ -654,9 +671,11 @@ T | t | In welk woord zie je de letter t?
 T | t | Je hoort een t aan het eind van de stam: -te.
 T | t | Je hoort een t aan het eind. Is het een d of een t?
 T | t | Kijk naar het plaatje: 🪢 t?w
+T | t | Kun je je antwoord t… met een voorbeeld?
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Let op: bij een vraag met je achter de persoonsvorm valt de t weg, maar alleen als je het onderwerp is ("Word je moe?"). Bij "Wordt je broer moe?" is je broer h
 T | t | Maak de verleden tijd. Hoor je -te, dan eindigt het deelwoord op een t: gefietst. Hoor je -de, dan op een d: gespeeld.
+T | t | Op de t… zie je dat de Romeinen hier eerder waren dan de ridders.
 T | t | Staat het woord jij vóór het werkwoord, dan komt er een t bij: jij wordt. Staat het erachter, dan niet: word jij?
 T | t | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam.
 T | t | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam. Het onderwerp is enkelvoud: dus niet het hele werkwoord.
