@@ -107,12 +107,12 @@ function heeftInvulstap(ld,v){ try{ return !!ld.stappen&&ld.stappen(v).some(s=>t
 const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].antw?'open':(LD[it.ld].opties?'mc':null),bron});
 
 // ---------- tonen ----------
-// Korte leeropdracht (niveau 3-8): bij een nieuw leerdoel eerst de uitleg met een uitgewerkt voorbeeld, daarna zelf proberen.
+// Korte leeropdracht (alle niveaus): bij een nieuw leerdoel eerst de uitleg met een uitgewerkt voorbeeld, daarna zelf proberen.
 // Bij lezen geen voorbeeld (dan zou er een tweede tekst boven de vraag staan): alleen de uitleg.
 function leeropdrachtHtml(it){
   if(!it.leeropdracht) return ''; const ld=LD[it.ld]; let vb='';
   if(ld.dom!=='L') try{
-    let ex=null; for(let k=0;k<6;k++){ const n=maakItem(it.ld,{seed:it.seed+101+k*37,trede:3,vorm:(ld.dictee||!ld.antw)?'mc':'open',bron:'voorbeeld'}); if(zonderHtml(n.vraag)!==zonderHtml(it.vraag)){ ex=n; break } }
+    let ex=null; for(let k=0;k<6;k++){ const n=maakItem(it.ld,{seed:it.seed+101+k*37,trede:3,vorm:(ld.dictee||!ld.antw)?'mc':'open',bron:'voorbeeld'}); if(!zonderHtml(n.vraag).trim()&&!n.fig) continue; if(zonderHtml(n.vraag)!==zonderHtml(it.vraag)){ ex=n; break } }
     if(ex){ const goed=ld.antw?ex.antw:((ex.opties||[]).find(o=>o.goed)||{}).t||'';
       const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`:'';
       vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is: ${ld.antw?esc(goed):goed}</b></p>`:''}` }

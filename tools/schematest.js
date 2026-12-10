@@ -1,4 +1,4 @@
-// Taal op Niveau © 2026 Op Niveau. Browsertest: korte leeropdracht bij een nieuw leerdoel (niveau 3-8) en het
+// Taal op Niveau © 2026 Op Niveau. Browsertest: korte leeropdracht bij een nieuw leerdoel (alle niveaus) en het
 // beslisschema bij werkwoordspelling (eerst de stappen aantikken, dan zelf het woord schrijven).
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/schematest.js
 const {chromium}=require('playwright');
@@ -34,8 +34,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>!Q.it.leeropdracht),'leeropdracht komt één keer per leerdoel');
   // in een toets geen schema
   ok(await p.evaluate(()=>maakItem('S5.ww-vt',{trede:3,vorm:'schema',bron:'toets'}).vorm)==='open','in een toets wordt het schema een open vraag');
-  // niveau 1-2 en 9-12: geen leeropdracht
-  ok(await p.evaluate(()=>{ S.ld={}; S.lo={}; const a=itemVoor(LDS.find(l=>l.niv===10&&l.dom==='S').id); return !a.leeropdracht }),'geen leeropdracht op niveau 10');
+  // alle niveaus: ook op niveau 1 en 10 een leeropdracht, en die toont zonder fouten
+  for(const n of [1,10]) ok(await p.evaluate(n=>{ S.ld={}; S.lo={}; const a=itemVoor(LDS.find(l=>l.niv===n&&l.dom==='S').id); return a.leeropdracht&&!/undefined|NaN/.test(leeropdrachtHtml(a)) },n),'leeropdracht ook op niveau '+n);
   ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' | '):''));
   await b.close(); console.log(fouten?`${fouten} fout(en)`:'Alles goed'); process.exit(fouten?1:0);
 })();
