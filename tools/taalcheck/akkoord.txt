@@ -49,6 +49,7 @@ EIGENNAMEN_HOOFDLETTER | Tweede wereldoorlog | Mijn opa werd geboren na de Tweed
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 FRIES | fries | een fries paard
+HEBT_ZONDER_U_JE | hebt | Het gaat er vooral om dat jíj het goed hebt begrepen.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
@@ -472,6 +473,7 @@ MORFOLOGIK_RULE_NL_NL | tele | Wat betekent tele in "telescoop"?
 MORFOLOGIK_RULE_NL_NL | th | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | th | De goede spelling is bibliotheek. Met th: bi-bli-o-theek.
 MORFOLOGIK_RULE_NL_NL | thx | Dit antwoord voldoet niet. Noem welk boek het is en wat je wilt. Gebruik een nette aanhef en groet. Schrijf correct, zonder afkortingen als mn of thx.
+MORFOLOGIK_RULE_NL_NL | thx | Waarom vervang je "thx" in een zakelijke e-mail?
 MORFOLOGIK_RULE_NL_NL | tik-tik | Al weken hoorde Mees 's nachts gekras boven zijn kamer. "Dat is de wind", zei zijn moeder. Maar Mees geloofde het niet. Wind kraste niet in een ritme: tik-tik, 
 MORFOLOGIK_RULE_NL_NL | toond | 4 Onderzoek toond aan dat de concentratie dan daalt.
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieëntwintig | Getallen tot en met duizend schrijf je aan elkaar: honderdvijftig, tweehonderddrieëntwintig. Komen twee klinkers tegen elkaar die apart klinken, dan krijgt de t

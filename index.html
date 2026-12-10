@@ -831,6 +831,13 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .wwstap .opties{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .wwfb{margin:8px 0 0}
 .leeropdracht .vraag{margin-top:6px}
+/* schrijf- en spreekopdrachten: voorbeeld, eigen tekst, checklist */
+details.voorbeeld{margin:12px 0}
+details.voorbeeld summary{cursor:pointer;font-weight:700;color:var(--knop)}
+details.voorbeeld .leestekst{margin-top:8px}
+#opdrCheck{margin-top:14px}
+.checkrij{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--lijn);font-size:16px}
+.checkrij input{width:22px;height:22px;flex:none;margin-top:1px}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand in Rekenen op Niveau en Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -917,7 +924,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.2d8b1dcd21.js"></script>
+<script src="app.bd52ec00b2.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
