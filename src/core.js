@@ -12,6 +12,11 @@ const SCHOOLTYPEN = [{id:'vmbo',jaren:4,start:4,doel:8},{id:'havo',jaren:5,start
 const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
 const VER = 2;                            // versie van de opgeslagen staat (zelfde nummering als de rekenapp)
 // Ontwikkelaarsmodus (ontgrendeld met de docentcode): eigen opslag, niets naar de server, telt niet mee in statistieken.
+// Testlink voor Sander: alleen op raw.githack.com of lokaal, nooit op de echte site. ?proef=3 (of 4, 5 ...): de ontwikkelaarsmodus
+// gaat aan met een nieuw profiel in die groep, en het ontwikkelaarsscherm opent (instaptoets starten, alle vragen per niveau).
+// In de ontwikkelaarsmodus gaat er niets naar de server.
+(()=>{ try{ const m=location.search.match(/[?&]proef=(\d+)/); if(!m||!/^(raw\.githack\.com|127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
+  localStorage.setItem('taalniveau-dev','1'); sessionStorage.setItem('proef-groep',m[1]) }catch(e){} })();
 const DEV_VLAG='taalniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'taalniveau-dev-staat' : 'taalniveau-v1';
 const OUTBOX = 'taalniveau-outbox';

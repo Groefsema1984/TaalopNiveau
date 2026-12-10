@@ -21,12 +21,12 @@ VG(Z_('Z1.zinsbouw',1,'zinsbouw','Woorden in de goede volgorde','Een zin begint 
  'Zet de woorden in de goede volgorde.|Wij # gaan # naar # school.','Zet de woorden in de goede volgorde.|Mama # leest # een # boek.','Zet de woorden in de goede volgorde.|De # zon # is # heet.',
  'Zet de woorden in de goede volgorde.|Het # paard # rent # snel.','Zet de woorden in de goede volgorde.|Ik # zie # een # vis.','Zet de woorden in de goede volgorde.|Lisa # zit # op # de # bank.']);
 P(Z_('Z1.zin',1,'zinsbouw','Is het een zin?','Een zin vertelt iets helemaal. Hij begint met een hoofdletter en eindigt met een punt, vraagteken of uitroepteken. "De hond" is geen zin: je weet niet wat de hond doet.',{flits:true,tag:'zinsdeel'}),[
- 'Welke is een hele zin?|De hond blaft.|De hond.§Wat doet de hond? Er ontbreekt iets.|blaft hard§Wie blaft er?|De hond en',
- 'Welke is een hele zin?|Ik speel buiten.|Ik buiten.§Wat doe je buiten?|speel buiten§Wie speelt er?|Ik speel en',
- 'Welke is een hele zin?|Papa kookt soep.|Papa soep.§Wat doet papa?|kookt soep§Wie kookt er?|Papa en soep',
- 'Welke is een hele zin?|Wij lezen een boek.|Wij een boek.§Wat doen wij?|lezen boek§Wie leest er?|een boek lezen',
- 'Welke is een hele zin?|De vogel vliegt weg.|De vogel weg.|vliegt weg|De vogel en de',
- 'Welke is een hele zin?|Ik heb dorst.|Ik dorst.|heb dorst|dorst heb',
+ 'Welke zin is helemaal af?|De hond blaft.|De hond.§Wat doet de hond? Er ontbreekt iets.|blaft hard§Wie blaft er?|De hond en',
+ 'Welke zin is helemaal af?|Ik speel buiten.|Ik buiten.§Wat doe je buiten?|speel buiten§Wie speelt er?|Ik speel en',
+ 'Welke zin is helemaal af?|Papa kookt soep.|Papa soep.§Wat doet papa?|kookt soep§Wie kookt er?|Papa en soep',
+ 'Welke zin is helemaal af?|Wij lezen een boek.|Wij een boek.§Wat doen wij?|lezen boek§Wie leest er?|een boek lezen',
+ 'Welke zin is helemaal af?|De vogel vliegt weg.|De vogel weg.|vliegt weg|De vogel en de',
+ 'Welke zin is helemaal af?|Ik heb dorst.|Ik dorst.|heb dorst|dorst heb',
  'uitleg:Een hele zin zegt wie iets doet en wat hij doet.']);
 T(Z_('Z1.woordsoort',1,'woordsoorten','Tik het ding of dier aan','Een woord voor een mens, dier of ding kun je tellen en je kunt er "de" of "het" voor zetten: de kat, het huis.',{tag:'woordsoort'}),[
  'Tik het dier aan.|De *kat* is zwart.|Een kat is een dier.','Tik het dier aan.|Ik zie een *koe*.|Een koe is een dier.','Tik het ding aan.|De *bal* is rood.|Een bal is een ding.',
@@ -73,7 +73,7 @@ VG(Z_('Z3.verhaal',3,'schrijven','Een verhaal in de goede volgorde','Een verhaal
  'Zet de zinnen in de goede volgorde.|Je hebt een glas, water en een rietje nodig. # Vul het glas met water. # Zet het rietje in het glas. # Blaas zachtjes: je ziet belletjes.']);
 T(Z_('Z3.bijvnw',3,'woordsoorten','Tik het bijvoeglijk naamwoord aan','Een bijvoeglijk naamwoord zegt hoe iets of iemand is: een <b>rode</b> fiets, de hond is <b>lief</b>. Je vindt het met de vraag: hoe is het?',{tag:'woordsoort'}),[
  'Tik het woord aan dat zegt hoe iets is.|Ik heb een *rode* fiets.|Rood zegt hoe de fiets is.','Tik het woord aan dat zegt hoe iets is.|De soep is *heet*.|Heet zegt hoe de soep is.',
- 'Tik het woord aan dat zegt hoe iets is.|Wat een *grote* hond!|Groot zegt hoe de hond is.','Tik het woord aan dat zegt hoe iets is.|Mijn oma is heel *lief*.|Lief zegt hoe oma is.',
+ 'Tik het woord aan dat zegt hoe iets is.|Wat een *grote* hond!|Groot zegt hoe de hond is.','Tik het woord aan dat zegt hoe iets is.|Mijn oma is *lief*.|Lief zegt hoe oma is.',
  'Tik het woord aan dat zegt hoe iets is.|We wonen in een *oud* huis.|Oud zegt hoe het huis is.','Tik het woord aan dat zegt hoe iets is.|De *kleine* muis piept.|Klein zegt hoe de muis is.',
  'Tik het woord aan dat zegt hoe iets is.|Het water is *koud*.|Koud zegt hoe het water is.','Tik het woord aan dat zegt hoe iets is.|Ze draagt een *gele* jas.|Geel zegt hoe de jas is.']);
 ZD(Z_('Z3.pv',3,'zinsdelen','De persoonsvorm vinden',ZINSDEEL_UITLEG.pv,{flits:true}),'pv',[
@@ -95,7 +95,7 @@ ZD(Z_('Z4.onderwerp',4,'zinsdelen','Het onderwerp vinden',ZINSDEEL_UITLEG.o,{fli
  '[o:De hond] [pv:blaft] [bb:naar de postbode].','[bb:Morgen] [pv:komt] [o:mijn tante] [bb:op bezoek].','[o:Mijn broer en ik] [pv:spelen] [lv:een spel].','[pv:Heb] [o:jij] [lv:mijn pen] [wg:gezien]?',
  '[bb:Op zaterdag] [pv:gaan] [o:wij] [bb:naar de markt].','[o:Het meisje met de rode jas] [pv:zwaait] [bb:naar ons].','[o:De kinderen van groep zes] [pv:maken] [lv:een musical].','[bb:Gisteren] [pv:won] [o:ons team] [lv:de wedstrijd].']);
 T(Z_('Z4.woordsoorten',4,'woordsoorten','Lidwoord, zelfstandig naamwoord of bijvoeglijk naamwoord','Lidwoorden: de, het, een. Een zelfstandig naamwoord is een mens, dier, ding of begrip (je kunt er de/het voor zetten). Een bijvoeglijk naamwoord zegt hoe iets is.',{tag:'woordsoort'}),[
- 'Tik het lidwoord aan.|*Het* konijn eet een wortel.|Het is een lidwoord.','Tik het zelfstandig naamwoord aan.|Mijn *vriendin* is lief.|Je kunt zeggen: de vriendin.','Tik het bijvoeglijk naamwoord aan.|We hebben een *gezellig* feest.|Gezellig zegt hoe het feest is.',
+ 'Tik het lidwoord aan.|*Het* konijn eet wortels.|Het is een lidwoord.','Tik het zelfstandig naamwoord aan.|Mijn *vriendin* is lief.|Je kunt zeggen: de vriendin.','Tik het bijvoeglijk naamwoord aan.|We hebben een *gezellig* feest.|Gezellig zegt hoe het feest is.',
  'Tik het zelfstandig naamwoord aan.|De *vrijheid* is belangrijk.|Ook een begrip is een zelfstandig naamwoord: de vrijheid.','Tik het lidwoord aan.|Ik zie *een* vogel.|Een is een lidwoord.','Tik het bijvoeglijk naamwoord aan.|De taart is *lekker*.|Lekker zegt hoe de taart is.',
  'Tik het zelfstandig naamwoord aan.|Ze heeft veel *verdriet*.|Ook een gevoel is een zelfstandig naamwoord: het verdriet.','Tik het bijvoeglijk naamwoord aan.|Dat is een *moeilijke* som.|Moeilijk zegt hoe de som is.']);
 VG(Z_('Z4.brief',4,'schrijven','Een brief of e-mail opbouwen','Een brief heeft een vaste opbouw: aanhef (Beste …), inleiding (waarom schrijf je), kern (wat wil je vertellen of vragen), slot (bedanken of afsluiten) en een groet met je naam.'),[
@@ -122,7 +122,7 @@ ZD(Z_('Z5.wg',5,'zinsdelen','Het werkwoordelijk gezegde',ZINSDEEL_UITLEG.wg,{ver
  '[o:Wij] [pv:hebben] [lv:een taart] [wg:gebakken].','[o:Ik] [pv:ga] [bb:morgen] [wg:zwemmen].','[o:De film] [pv:wordt] [bb:vanavond] [wg:uitgezonden].','[o:Mijn moeder] [pv:moet] [bb:vandaag] [bb:lang] [wg:werken].',
  '[o:Sem] [pv:heeft] [lv:zijn fiets] [wg:laten] [wg:repareren].','[o:Jullie] [pv:zijn] [bb:te laat] [wg:gekomen].','[o:Zij] [pv:probeert] [lv:het raadsel] [wg:op te lossen].','[bb:Morgen] [pv:zal] [o:de juf] [lv:de toetsen] [wg:nakijken].']);
 T(Z_('Z5.voornaamwoord',5,'woordsoorten','Persoonlijke en bezittelijke voornaamwoorden','Een persoonlijk voornaamwoord staat in plaats van een naam: ik, jij, hij, zij, wij, jullie, mij, hem, haar, ons. Een bezittelijk voornaamwoord zegt van wie iets is: mijn, jouw, zijn, haar, ons, hun.',{tag:'woordsoort'}),[
- 'Tik het bezittelijk voornaamwoord aan.|Dit is *mijn* fiets.|Mijn zegt van wie de fiets is.','Tik het persoonlijk voornaamwoord aan.|Gisteren zag ik *hem* in de winkel.|Hem staat in plaats van een naam.',
+ 'Tik het bezittelijk voornaamwoord aan.|Dit is *mijn* fiets.|Mijn zegt van wie de fiets is.','Tik het persoonlijk voornaamwoord aan.|Gisteren zag Lisa *hem* in de winkel.|Hem staat in plaats van een naam.',
  'Tik het bezittelijk voornaamwoord aan.|De kinderen pakken *hun* tassen.|Hun zegt van wie de tassen zijn.','Tik het persoonlijk voornaamwoord aan.|Lisa belt *ons* morgen.|Ons staat hier in plaats van namen.',
  'Tik het bezittelijk voornaamwoord aan.|Is dat *jouw* jas?|Jouw zegt van wie de jas is.','Tik het persoonlijk voornaamwoord aan.|Mag *ik* even?|Ik staat in plaats van je naam.',
  'Tik het bezittelijk voornaamwoord aan.|Mila zoekt *haar* sleutels.|Haar zegt hier van wie de sleutels zijn.','Tik het persoonlijk voornaamwoord aan.|Opa gaf *haar* een cadeau.|Haar staat hier in plaats van een naam.']);
@@ -174,10 +174,10 @@ V3(Z_('Z6.schrijven',6,'schrijven','Schrijven voor een lezer','Denk bij schrijve
 // ---------- Niveau 7 (vwo 1 / 2F) ----------
 ZD(Z_('Z7.mv',7,'zinsdelen','Het meewerkend voorwerp',ZINSDEEL_UITLEG.mv,{verwar:['Z6.lv']}),'mv',[
  '[o:Ik] [pv:geef] [mv:mijn moeder] [lv:een bos bloemen].','[o:De juf] [pv:leest] [mv:de klas] [lv:een verhaal] [wg:voor].','[o:Opa] [pv:stuurde] [lv:een kaart] [mv:aan mijn zus].','[o:Wij] [pv:hebben] [mv:de buren] [lv:een taart] [wg:gebracht].',
- '[pv:Wil] [o:jij] [mv:mij] [lv:het zout] [wg:geven]?','[o:Sem] [pv:vertelde] [mv:zijn vrienden] [lv:een geheim].','[o:De burgemeester] [pv:overhandigde] [lv:de prijs] [mv:aan de winnaar].','[o:Ik] [pv:koop] [mv:voor mijn vader] [lv:een das].']);
+ '[pv:Wil] [o:jij] [mv:mij] [lv:het zout] [wg:geven]?','[o:Sem] [pv:vertelde] [mv:zijn vrienden] [lv:een geheim].','[o:De burgemeester] [pv:overhandigde] [lv:de prijs] [mv:aan de winnaar].','[o:Ik] [pv:bied] [mv:de nieuwe leerling] [lv:een snoepje] [wg:aan].']);
 ZD(Z_('Z7.bb',7,'zinsdelen','Bijwoordelijke bepalingen',ZINSDEEL_UITLEG.bb,{verwar:['Z7.mv']}),'bb',[
- '[o:Wij] [pv:gaan] [bb:morgen] [bb:naar het museum].','[bb:Na school] [pv:speelt] [o:Sem] [lv:voetbal].','[o:De trein] [pv:vertrok] [bb:te laat].','[bb:Vanwege de regen] [pv:werd] [o:de wedstrijd] [wg:afgelast].',
- '[o:Mijn zus] [pv:zingt] [bb:prachtig].','[bb:In Spanje] [pv:is] [o:het] [ng:warm].','[o:Ik] [pv:heb] [bb:hard] [wg:gewerkt].','[bb:Waarschijnlijk] [pv:komt] [o:opa] [bb:vanavond].']);
+ '[o:Wij] [pv:gaan] [bb:morgen] [wg:zwemmen].','[bb:Na school] [pv:speelt] [o:Sem] [lv:voetbal].','[o:De trein] [pv:vertrok] [bb:te laat].','[bb:Vanwege de regen] [pv:werd] [o:de wedstrijd] [wg:afgelast].',
+ '[o:Mijn zus] [pv:zingt] [bb:prachtig].','[bb:In Spanje] [pv:is] [o:het] [ng:warm].','[o:Ik] [pv:heb] [bb:hard] [wg:gewerkt].','[o:Opa] [pv:komt] [bb:vanavond].']);
 P(Z_('Z7.hunhen',7,'formuleren','Hun, hen of zij; die of dat','Hun en hen gaan over personen. Onderwerp: zij (Zij lopen). Na een voorzetsel: hen (met hen, voor hen). Meewerkend voorwerp zonder voorzetsel: hun (Ik geef hun een boek). Bezit: hun (hun fiets). Die/dat: de-woord → die (de man die), het-woord → dat (het huis dat).',{tag:'stijl'}),[
  'Welk woord past? <i>___ hebben de wedstrijd gewonnen.</i>|Zij|Hun§Hun kan geen onderwerp zijn.|Hen§Hen kan geen onderwerp zijn.',
  'Welk woord past? <i>Ik ga met ___ naar de film.</i>|hen|hun§Na een voorzetsel (met) gebruik je hen.|zij',

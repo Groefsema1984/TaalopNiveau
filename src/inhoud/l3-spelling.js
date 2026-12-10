@@ -36,36 +36,36 @@ const KAT={
 
 // ---------- Niveau 1 (groep 3) ----------
 sp('S1.klanken',1,'klanken','Korte en lange klanken',KAT.KLANK,[
- 'kat|De ~ slaapt op de bank.|kaat,kad','vis|De ~ zwemt in de kom.|vies,fis','boom|In de tuin staat een ~.|bom,boon','maan|De ~ schijnt in de nacht.|man,maam',
- 'roos|Mama krijgt een rode ~.|ros,roz','pen|Ik schrijf met een ~.|peen,pin','bus|We gaan met de ~ naar opa.|buus,bos','zon|De ~ schijnt.|zoon,son',
- 'vuur|Het ~ is heel heet.|vur,fuur','been|Ik heb pijn aan mijn ~.|ben,beem','bel|De ~ gaat: de school begint.|beel,bal','kaas|Ik eet een broodje ~.|kas,kaaz',
- 'mes|Snijd het brood met een ~.|mees,mis','peer|Ik eet een ~.|per,pier'],{flits:true});
+ 'kat|De ~ slaapt op de bank.|kaat,kad','vis|De ~ zwemt in de kom.|viis,fiss','boom|In de tuin staat een hoge ~.|bomm,boum','maan|De ~ schijnt in de nacht.|mann,maam',
+ 'roos|Mama krijgt een rode ~.|ross,roz','pen|Ik schrijf met een ~.|penn,pem','bus|We gaan met de ~ naar opa.|buus,buss','zon|De ~ schijnt.|zonn,zom',
+ 'vuur|Het ~ is heel heet.|vur,fuur','been|Ik heb pijn aan mijn ~.|benn,beem','bel|De ~ gaat: de school begint.|beel,beil','kaas|Ik eet een broodje ~.|kass,kaaz',
+ 'mes|Snijd het brood met een ~.|mehs,mez','peer|Ik eet een ~.|pehr,peir'],{flits:true});
 sp('S1.klankgroepen',1,'klanken','oe, ie, ui, eu, ei en ou',KAT.GROEP,[
- 'boek|Ik lees een ~.|buk,boak|oe','vies|Mijn handen zijn ~.|vis,vees|ie','huis|Ons ~ is groot.|hijs,hus|ui','neus|Ik snuit mijn ~.|nus,nees|eu',
- 'koe|De ~ staat in de wei.|ku,koo|oe','muis|De kat vangt een ~.|mus,mies|ui','vier|Ik ben ~ jaar.|vir,veer|ie','deur|Doe de ~ dicht.|dur,deer|eu',
- 'goud|De ring is van ~.|gaud,god|ou','geit|De ~ eet gras.|git,geet|ei','tuin|We spelen in de ~.|tun,toin|ui','soep|Ik eet ~ met een lepel.|sup,sop|oe',
- 'brief|Ik schrijf een ~ aan oma.|brif,breef|ie','fout|Dat is een ~.|faut,fot|ou']);
+ 'boek|Ik lees een ~.|buuk,boak|oe','vies|Mijn handen zijn ~.|viez,viess|ie','huis|Ons ~ is groot.|hois,huiz|ui','neus|Ik snuit mijn ~.|nus,nees|eu',
+ 'koe|De ~ staat in de wei.|koeh,koo|oe','muis|De kat vangt een ~.|mois,muus|ui','vier|Ik ben ~ jaar.|vir,viir|ie','deur|Doe de ~ dicht.|dur,duer|eu',
+ 'goud|De ring is van ~.|gaud,gowd|ou','geit|De ~ eet gras.|geid,geet|ei','tuin|We spelen in de ~.|tun,toin|ui','soep|Ik eet ~ met een lepel.|suep,soop|oe',
+ 'brief|Ik schrijf een ~ aan oma.|brif,breef|ie','fout|Dat is een ~.|fauwt,fowt|ou']);
 P(S_('S1.leestekens',1,'leestekens','Hoofdletter en punt','Een zin begint met een hoofdletter en eindigt met een punt. Een naam begint ook altijd met een hoofdletter: Sam, Lisa, Utrecht.',{flits:true,tag:'hoofdletter'}),[
- 'Welke zin is goed geschreven?|Ik ga naar school.|ik ga naar school.§Een zin begint met een hoofdletter.|Ik ga naar school§Aan het eind van een zin staat een punt.|ik ga naar school§Hoofdletter vooraan en een punt achteraan.',
- 'Welke zin is goed geschreven?|De kat is zwart.|de kat is zwart.§Een zin begint met een hoofdletter.|De kat is zwart§Vergeet de punt niet.|De Kat is zwart.§Kat is geen naam: geen hoofdletter.',
- 'Welke zin is goed geschreven?|Sam heeft een hond.|sam heeft een hond.§Sam is een naam en staat vooraan: hoofdletter.|Sam heeft een Hond.§Hond is geen naam.|Sam heeft een hond§Vergeet de punt niet.',
+ 'Welke zin is goed geschreven?|Ik ga naar school.|ik ga naar school.§Een zin begint met een hoofdletter.|Ik ga naar school§Aan het eind van een zin staat een punt.',
+ 'Welke zin is goed geschreven?|De kat is zwart.|de kat is zwart.§Een zin begint met een hoofdletter.|De kat is zwart§Vergeet de punt niet.',
+ 'Welke zin is goed geschreven?|Sam heeft een hond.|sam heeft een hond.§Sam is een naam en staat vooraan: hoofdletter.|Sam heeft een Hond.§Hond is geen naam.',
  'Welk woord krijgt een hoofdletter?|Lisa|fiets§Fiets is geen naam.|boom§Boom is geen naam.|blij',
- 'Welke zin is goed geschreven?|Mijn oma woont in Gouda.|Mijn oma woont in gouda.§Gouda is de naam van een stad: hoofdletter.|mijn oma woont in Gouda.§Een zin begint met een hoofdletter.|Mijn Oma woont in Gouda.§Oma is hier geen naam.',
+ 'Welke zin is goed geschreven?|Ik zie Noor.|Ik zie noor.§Noor is een naam: hoofdletter.|ik zie Noor.§Een zin begint met een hoofdletter.',
  'Welk woord krijgt een hoofdletter?|Amsterdam|stad§Stad is geen naam.|huis|straat',
- 'Welke zin is goed geschreven?|We spelen buiten.|We spelen buiten§Vergeet de punt niet.|we spelen buiten.§Hoofdletter vooraan.|We Spelen buiten.§Alleen het eerste woord.',
+ 'Welke zin is goed geschreven?|We spelen buiten.|We spelen buiten§Vergeet de punt niet.|we spelen buiten.§Hoofdletter vooraan.',
  'Welk woord krijgt een hoofdletter?|Noor|meisje§Meisje is geen naam.|juf§Juf is geen naam.|school',
  'uitleg:Een zin: hoofdletter vooraan, punt achteraan. Namen van mensen, dieren en plaatsen krijgen een hoofdletter.']);
 
 // ---------- Niveau 2 (groep 4) ----------
 sp('S2.clusters',2,'klanken','sch, ng, nk en cht',KAT.CLUSTER,[
- 'schoen|Ik strik mijn ~.|sgoen,shoen|sch','school|We gaan naar ~.|sgool,skool|sch','bank|Ik zit op de ~.|bang,banq|nk','zingen|We ~ een lied.|zinken,ziengen|ng',
- 'lucht|De ~ is blauw.|lugt,luch|cht','ring|Ze draagt een ~.|rink,rieng|ng','drinken|Ik wil iets ~.|dringen,drienken|nk','licht|Doe het ~ aan.|ligt,lich|cht',
- 'schaap|Het ~ zegt mèèh.|sgaap,schap|sch','koning|De ~ woont in een paleis.|konink,konieng|ng','denken|Ik moet even ~.|dengen,dinken|nk','nacht|In de ~ slaap ik.|nagt,nach|cht',
- 'slang|De ~ kruipt door het gras.|slank§Slank is een ander woord: dun.,slangk|ng','schrijven|Ik kan al ~.|sgrijven,schreiven|sch']);
+ 'schoen|Ik strik mijn ~.|sgoen,shoen|sch','school|We gaan naar ~.|sgool,skool|sch','bank|Ik zit op de ~.|bangk,banq|nk','zingen|We ~ een lied.|zinggen,ziengen|ng',
+ 'lucht|De ~ is blauw.|lugt,luch|cht','ring|Ze draagt een ~.|ringg,rieng|ng','drinken|Ik wil iets ~.|drinkken,drienken|nk','licht|Doe het ~ aan.|ligd,lich|cht',
+ 'schaap|Het ~ zegt mèèh.|sgaap,schaab|sch','koning|De ~ woont in een paleis.|konink,konieng|ng','denken|Ik moet even ~.|dengen,dinken|nk','nacht|In de ~ slaap ik.|nagt,nach|cht',
+ 'slang|De ~ kruipt door het gras.|slangg,slangk|ng','schrijven|Ik kan al ~.|sgrijven,schreiven|sch']);
 sp('S2.klankgroepen',2,'klanken','aai, ooi, oei, eeuw, ieuw en uw',KAT.CLUSTER,[
- 'haai|Een ~ heeft scherpe tanden.|hai,haaj|aai','mooi|Wat een ~ tekening!|moi,mooj|ooi','groei|Die plant ~t snel.|groi,groej|oei','sneeuw|In de winter valt er ~.|sneuw,sneew|eeuw',
- 'nieuw|Ik heb een ~e fiets.|niew,nuw|ieuw','duw|Geef me geen ~.|duuw,du|uw','draai|Ik maak een ~ op de wip.|drai,dray|aai','kooi|De vogel zit in een ~.|koi,kooj|ooi',
- 'leeuw|De ~ is de koning van de dieren.|leuw,leew|eeuw','koei|Ik heb een ~ op mijn arm.|kooi§Kooi is een ander woord.,koej|oei','zaaien|We gaan zaadjes ~.|zaien,zajen|aai','ruw|Het hout is ~.|ruuw,ru|uw']);
+ 'haai|Een ~ heeft scherpe tanden.|haay,haaj|aai','mooi|Wat een ~ tekening!|moi,mooj|ooi','groei|Die plant ~t snel.|groi,groej|oei','sneeuw|In de winter valt er ~.|sneuw,sneew|eeuw',
+ 'nieuw|Ik heb een ~e fiets.|niew,nuw|ieuw','duw|Geef me geen ~.|duuw,du|uw','draai|Ik maak een ~ op de wip.|drai,dray|aai','kooi|De vogel zit in een ~.|koy,kooj|ooi',
+ 'leeuw|De ~ is de koning van de dieren.|leuw,leew|eeuw','koei|Ik heb een ~ op mijn arm.|koeij,koej|oei','zaaien|We gaan zaadjes ~.|zaien,zajen|aai','ruw|Het hout is ~.|ruuw,ru|uw']);
 P(S_('S2.hoofdletters',2,'leestekens','Vraagteken, uitroepteken en namen','Een vraag eindigt met een vraagteken: Kom je spelen? Een zin die je hard roept, bijvoorbeeld als je schrikt, eindigt met een uitroepteken: Pas op! Namen van mensen, dieren, plaatsen en straten krijgen een hoofdletter.',{flits:true,tag:'hoofdletter'}),[
  'Welk teken hoort aan het eind? <i>Kom je bij mij spelen</i>|?|.§Het is een vraag: vraagteken.|!|,',
  'Welk teken hoort aan het eind? <i>Pas op, de pan is heet</i>|!|?§Het is geen vraag.|,|:',
@@ -89,20 +89,20 @@ P(S_('S2.woordbeeld',2,'regels','Woorden met -je, -tje en -pje','Een verkleinwoo
 
 // ---------- Niveau 3 (groep 5) ----------
 sp('S3.verdubbelen',3,'regels','Eén of twee medeklinkers (klankgroepen)',KAT.VERDUBBEL,[
- 'bomen|In het bos staan veel ~.|bommen,boomen|bo-men','bommen|In de oorlog vielen ~.|bomen,boommen|bom-men','ramen|We lappen de ~.|rammen,raamen|ra-men','katten|Wij hebben twee ~.|katen,kaaten|kat-ten',
- 'manen|Een leeuw heeft lange ~.|mannen,maanen|ma-nen','mannen|Drie ~ dragen de kast.|manen,maanen|man-nen','zeker|Weet je het ~?|zekker,zeeker|ze-ker','bakker|De ~ bakt brood.|baker,baaker|bak-ker',
+ 'zomer|Het is ~, dus we gaan zwemmen.|zommer,zoomer|zo-mer','jassen|Aan de kapstok hangen veel ~.|jasen,jaassen|jas-sen','water|Ik drink een glas ~.|watter,waater|wa-ter','katten|Wij hebben twee ~.|katen,kaaten|kat-ten',
+ 'koning|De ~ draagt een kroon.|konning,kooning|ko-ning','kussen|Ik slaap op een zacht ~.|kusen,kuussen|kus-sen','zeker|Weet je het ~?|zekker,zeeker|ze-ker','zitten|Wij ~ op de bank.|ziten,zieten|zit-ten',
  'lopen|We ~ naar het park.|loppen,loopen|lo-pen','pakken|Ik moet mijn tas ~.|paken,paaken|pak-ken','tafel|Het bord staat op ~.|taffel,taafel|ta-fel','sokken|Ik trek mijn ~ aan.|soken,sookken|sok-ken',
- 'beker|Ik drink uit een ~.|bekker,beeker|be-ker','ballen|We spelen met drie ~.|balen,baallen|bal-len','straten|In de stad zijn veel ~.|stratten,straaten|stra-ten','pennen|In mijn etui zitten vier ~.|penen,peenen|pen-nen']);
+ 'beker|Ik drink uit een ~.|bekker,beeker|be-ker','tassen|Wij dragen zware ~.|tasen,taassen|tas-sen','straten|In de stad zijn veel ~.|stratten,straaten|stra-ten','bussen|Er rijden twee ~ door de straat.|busen,buusen|bus-sen']);
 sp('S3.verlengen',3,'regels','d of t aan het eind: verlengen',KAT.VERLENG,[
- 'hond|De ~ blaft.|hont,hondt|honden','paard|Ik rijd op een ~.|paart,paardt|paarden','kind|Er speelt een ~ in de tuin.|kint,kindt|kinderen','bed|Ik lig in mijn ~.|bet,bedt|bedden',
- 'hand|Geef me je ~.|hant,handt|handen','kast|Mijn kleren liggen in de ~.|kasd,kastt|kasten','land|Nederland is een klein ~.|lant,landt|landen','brood|Ik eet ~ met kaas.|broot,broodt|broden',
- 'rond|Een bal is ~.|ront,rondt|ronde','koud|Het water is ~.|kout,koudt|koude','web|De spin maakt een ~.|wep,webb|webben','goed|Dat heb je ~ gedaan.|goet,goedt|goede',
- 'wit|De sneeuw is ~.|wid,witt|witte','held|Jij bent mijn ~!|helt,heldt|helden','tand|Mijn ~ is los.|tant,tandt|tanden','krab|Op het strand loopt een ~.|krap§Krap betekent iets anders: net genoeg.,krabb|krabben']);
+ 'hond|De ~ blaft.|hont,hondt|honden','woord|Dat ~ is moeilijk.|woort,woordt|woorden','kind|Er speelt een ~ in de tuin.|kint,kindt|kinderen','bed|Ik lig in mijn ~.|bett,bedt|bedden',
+ 'hand|Geef me je ~.|hant,handd|handen','kast|Mijn kleren liggen in de ~.|kasd,kastt|kasten','land|Nederland is een klein ~.|lant,landd|landen','brood|Ik eet ~ met kaas.|broot,broodt|broden',
+ 'rond|Een bal is ~.|ront,rondd|ronde','koud|Het water is ~.|koutt,koudt|koude','web|De spin maakt een ~.|wepp,webb|webben','goed|Dat heb je ~ gedaan.|goet,goedt|goede',
+ 'wit|De sneeuw is ~.|wid,witt|witte','vriend|Sam is mijn beste ~.|vrient,vriendt|vrienden','tand|Mijn ~ is los.|tant,tandd|tanden','krab|Op het strand loopt een ~.|krapp,krabb|krabben']);
 sp('S3.ei-ij',3,'klanken','ei of ij, au of ou',KAT.WEET,[
- 'ijs|Ik eet een ~je.|eis§Eis is een ander woord.,eiz|','trein|We gaan met de ~.|trijn,train|','klein|De muis is ~.|klijn,klain|','tijd|Hoe laat is het? Ik heb geen ~.|teid,tijt|Verleng: tijden.',
+ 'ijs|Ik eet een ~je.|eiss,eiz|','trein|We gaan met de ~.|trijn,treyn|','klein|De muis is ~.|klijn,klain|','tijd|Hoe laat is het? Ik heb geen ~.|teid,tijt|Verleng: tijden.',
  'pijn|Ik heb ~ in mijn buik.|pein,peijn|','geit|De ~ eet gras.|gijt,geid|','fijn|Wat ~ dat je er bent!|fein,fain|','dijk|Achter de ~ ligt de zee.|deik,dijg|',
- 'blauw|De lucht is ~.|blouw,blau|','oud|Mijn opa is heel ~.|aud,out|Verleng: oude.','touw|We springen over het ~.|tauw,tou|','pauw|Een ~ heeft prachtige veren.|pouw,pau|',
- 'zout|Er zit veel ~ in chips.|zaut,zoud|','saus|Ik wil ~ op mijn friet.|sous,saaus|','koud|Het ijs is ~.|kaud,kout|Verleng: koude.','vrouw|Die ~ is mijn tante.|vrauw,vrou|']);
+ 'blauw|De lucht is ~.|blouw,blau|','oud|Mijn opa is heel ~.|aud,oudt|Verleng: oude.','touw|We springen over het ~.|tauw,tou|','pauw|Een ~ heeft prachtige veren.|pouw,pau|',
+ 'zout|Er zit veel ~ in chips.|zaut,zoud|','saus|Ik wil ~ op mijn friet.|sous,saaus|','koud|Het ijs is ~.|kaud,kouwd|Verleng: koude.','vrouw|Die ~ is mijn tante.|vrauw,vrou|']);
 WWT(S_('S3.ww-tt',3,'werkwoorden','Werkwoord: ik loop, hij loopt, wij lopen'),[
  'lopen|loop|liep|gelopen|h|naar huis|','werken|werk|werkte|gewerkt|h|in de tuin|','spelen|speel|speelde|gespeeld|h|op het plein|','fietsen|fiets|fietste|gefietst|z|naar school|',
  'maken|maak|maakte|gemaakt|h|een tekening|','lezen|lees|las|gelezen|h|een boek|','zwemmen|zwem|zwom|gezwommen|h|in het meer|','slapen|slaap|sliep|geslapen|h|in een tent|',
@@ -122,13 +122,13 @@ P(S_('S3.leestekens',3,'leestekens','Punt, vraagteken, uitroepteken en hoofdlett
 // ---------- Niveau 4 (groep 6) ----------
 sp('S4.ig-lijk',4,'regels','-ig, -lijk en -isch',KAT.IG,[
  'gezellig|Het is ~ op het feest.|gezelluk,gezellich|Je hoort -uhg, je schrijft -ig.','vrolijk|Ze heeft een ~ lied.|vroluk,vrolijg|Je hoort -luhk, je schrijft -lijk.','prettig|Ik vind het ~ hier.|prettuch,prettich|Je hoort -uhg, je schrijft -ig.','eerlijk|Wees altijd ~.|eerluk,eerlek|Je hoort -luhk, je schrijft -lijk.',
- 'handig|Een zakmes is ~.|handuch,handich|-ig, nooit -ich.','duidelijk|Je uitleg is heel ~.|duideluk,duidelijkt|-lijk.','logisch|Dat is toch ~?|logies,logis|-isch klinkt als -ies.','gelukkig|Ik ben ~.|gelukkuch,gelukkich|-ig.',
+ 'handig|Een zakmes is ~.|handuch,handich|-ig, nooit -ich.','duidelijk|Je uitleg is heel ~.|duideluk,duidelijkt|-lijk.','logisch|Dat is toch ~?|logiesch,logis|-isch klinkt als -ies.','gelukkig|Ik ben ~.|gelukkuch,gelukkich|-ig.',
  'moeilijk|De som is ~.|moeiluk,moeilek|-lijk.','zonnig|Het is ~ weer.|zonnuch,zonnich|-ig.','praktisch|Die tas is erg ~.|praktis,praktiesch|-isch.','vriendelijk|De buurman is ~.|vriendeluk,vriendelijck|-lijk.',
  'nieuwsgierig|Ik ben ~ naar het einde.|nieuwsgieruch,nieuwsgierich|-ig.','eigenlijk|Wat wil je ~?|eigenluk,eigelijk|-lijk.']);
 sp('S4.g-ch',4,'klanken','g of ch, en woorden met -cht',KAT.WEET,[
- 'lachen|We moeten erg ~.|lagen§Lagen is een ander woord.,lacgen|','liegen|Je mag niet ~.|liechen,lieggen|','dag|Fijne ~!|dach,dagg|Verleng: dagen.','zacht|Het kussen is ~.|zagt,zach|',
+ 'lachen|We moeten erg ~.|lagchen,lacgen|','liegen|Je mag niet ~.|liechen,lieggen|','dag|Fijne ~!|dach,dagg|Verleng: dagen.','zacht|Het kussen is ~.|zagt,zach|',
  'lucht|In de ~ vliegt een vogel.|lugt,luchd|','vlag|De ~ wappert.|vlach,flag|Verleng: vlaggen.','kachel|De ~ brandt.|kagel,kaggel|','vliegtuig|Het ~ stijgt op.|vliechtuig,vliegtuich|tuig met een g.',
- 'echt|Is dat ~ waar?|egt,ech|','zeggen|Wat wil je ~?|zechen,zegen|','gracht|In Amsterdam vaar je door de ~.|gragt,grach|','berg|We klimmen op een ~.|berch,berrg|Verleng: bergen.']);
+ 'echt|Is dat ~ waar?|egt,ech|','zeggen|Wat wil je ~?|zechen,zegchen|','gracht|In Amsterdam vaar je door de ~.|gragt,grach|','berg|We klimmen op een ~.|berch,berrg|Verleng: bergen.']);
 WWT(S_('S4.ww-tt',4,'werkwoorden','Werkwoord tegenwoordige tijd: alle personen'),[
  'werken|werk|werkte|gewerkt|h|in de tuin|','spelen|speel|speelde|gespeeld|h|op het plein|','fietsen|fiets|fietste|gefietst|z|naar school|','lopen|loop|liep|gelopen|h|naar huis|',
  'zwemmen|zwem|zwom|gezwommen|h|in het meer|','schrijven|schrijf|schreef|geschreven|h|een brief|','lezen|lees|las|gelezen|h|een boek|','kijken|kijk|keek|gekeken|h|naar de film|',
@@ -311,7 +311,7 @@ SB(S_('S8.saboteur',8,'werkwoorden','Zoek de fout: werkwoorden in langere zinnen
 // ---------- Niveau 9 (vwo 3 / 2F→3F) ----------
 sp('S9.lastig',9,'leenwoorden','Woorden die vaak fout gaan',KAT.LASTIG,[
  'onmiddellijk|Kom ~ hier!|onmiddelijk,onmidellijk|on + middel + lijk: twee keer dubbel.','interessant|Wat een ~ boek!|intressant,interresant|in-te-res-sant.','definitief|De uitslag is ~.|difinitief,definitiev|de-fi-ni-tief.','enthousiast|De klas reageerde ~.|entousiast,enthoesiast|Met th, en -ou- klinkt als oe.',
- 'trouwens|Ik ga ~ ook.|trouwes,trouwen|Met -ens.','eventueel|We kunnen ~ morgen afspreken.|eventuëel,evenueel|e-ven-tu-eel.','parallel|De lijnen lopen ~.|paralel,parralel|Eén r, twee keer l: pa-ral-lel.','bibliotheek|Ik leen een boek in de ~.|biebliotheek,bibliotheck|Met th: bi-bli-o-theek.',
+ 'trouwens|Ik ga ~ ook.|trouwes,trauwens|Met -ens.','eventueel|We kunnen ~ morgen afspreken.|eventuëel,evenueel|e-ven-tu-eel.','parallel|De lijnen lopen ~.|paralel,parralel|Eén r, twee keer l: pa-ral-lel.','bibliotheek|Ik leen een boek in de ~.|biebliotheek,bibliotheck|Met th: bi-bli-o-theek.',
  'accommodatie|De ~ was erg luxe.|accomodatie,acommodatie|Dubbel c en dubbel m.','commissie|De ~ neemt een besluit.|comissie,commisie|Dubbel m, dubbel s.','tegenwoordig|~ heeft iedereen een telefoon.|tegewoordig,tegenwoordich|tegen + woordig.','categorie|In welke ~ val jij?|catagorie,kategorie|ca-te-go-rie.',
  'vanzelfsprekend|Het is niet ~ dat je wint.|vanzelf sprekend,vanzelfsprekent|Aaneen, verleng: vanzelfsprekende.','sowieso|Ik kom ~.|zowiezo,sowiezo|Met s en w.']);
 P(S_('S9.aaneen',9,'regels','Aaneen of los: samenstellingen en vaste combinaties','Een samenstelling schrijf je aan elkaar: voetbalveld, schoolreisje, zonnebrandcrème. Vaste woordgroepen schrijf je los: ten slotte, op dit moment, in plaats van. Let op het verschil in betekenis: tenminste (in elk geval) en ten minste (minimaal).',{tag:'tussenn'}),[

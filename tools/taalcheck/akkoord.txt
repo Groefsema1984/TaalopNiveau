@@ -36,6 +36,7 @@ ECHTER | Echter betekent hetzelfde | Echter betekent hetzelfde als maar.
 EE | ee | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
 EE | ee | Meervoud met -en (boeken, katten) of -s (tafels, jongens). Eindigt het woord op a, i, o, u of y, dan apostrof + s, zodat de klank lang blijft: auto's, menu's, b
 EE | ee | Na ee: -ën met trema.
+EE | ee | Zeg het woord heel langzaam en hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe, ie, ui en ei zijn één klank.
 EIGENNAMEN_HOOFDLETTER | Tweede wereldoorlog | Mijn opa werd geboren na de Tweede wereldoorlog.
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
@@ -45,6 +46,7 @@ HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 IE | ie | Sommige klanken schrijf je met twee letters samen: oe, ie, ui, eu, ei, ij, ou, au. Die letters horen bij elkaar. Zeg het woord en luister welke klank je hoort.
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+IE | ie | Zeg het woord heel langzaam en hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe, ie, ui en ei zijn één klank.
 IE | ie | hobby is een leenwoord. y klinkt als ie. Onthoud het woordbeeld.
 IE | ie | oe, ie, ui, eu, ei en ou
 IRRITEERT_ZICH | irriteer me aan | Let op woorden die vaak verkeerd gebruikt worden. Irriteren = ergeren: dat geluid irriteert me, ik irriteer me aan dat geluid, ik erger me aan dat geluid. Het v
@@ -314,7 +316,10 @@ MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | jamexperiment | 4Critici plaatsen kanttekeningen. Latere pogingen om het jamexperiment te herhalen, leverden wisselende resultaten op. Bovendien hangt het effect af van de situ
 MORFOLOGIK_RULE_NL_NL | jamexperiment | In een gemiddelde supermarkt staan meer dan twintig soorten tandpasta. Op streamingdiensten kunnen we kiezen uit duizenden films. Meer keuze lijkt vanzelfspreke
 MORFOLOGIK_RULE_NL_NL | jamexperiment | Welke functie heeft het jamexperiment in de redenering van Schwartz?
+MORFOLOGIK_RULE_NL_NL | k-a-s-t | Hak het woord: k-a-s-t. Tel elke klank één keer.
 MORFOLOGIK_RULE_NL_NL | k-a-t | Lees letter voor letter: k-a-t.
+MORFOLOGIK_RULE_NL_NL | k-oe | Hak het woord: k-oe. Twee letters die samen één klank maken, tel je één keer.
+MORFOLOGIK_RULE_NL_NL | k-oe | Zeg de klanken snel achter elkaar: k-oe. Dan hoor je koe.
 MORFOLOGIK_RULE_NL_NL | kamerlid | Instellingen, wetten en documenten met een eigen naam krijgen een hoofdletter (de Eerste Kamer, de Grondwet). Een algemene verwijzing niet (een kamerlid, de min
 MORFOLOGIK_RULE_NL_NL | koei | Luister naar de klank: in koei schrijf je oei.
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
@@ -351,6 +356,9 @@ MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarspr
 MORFOLOGIK_RULE_NL_NL | oo | Bomen is het meervoud van boom (lange oo).
 MORFOLOGIK_RULE_NL_NL | oo | Hoor je oo of o?
 MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+MORFOLOGIK_RULE_NL_NL | oo | Plak de klanken aan elkaar: b - oo - m. Welk woord is het?
+MORFOLOGIK_RULE_NL_NL | oo | Plak de klanken aan elkaar: r - oo - s. Welk woord is het?
+MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord heel langzaam en hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe, ie, ui en ei zijn één klank.
 MORFOLOGIK_RULE_NL_NL | oo | bureau is een leenwoord. eau klinkt als oo. Onthoud het woordbeeld.
 MORFOLOGIK_RULE_NL_NL | oo | cadeau is een leenwoord. Uit het Frans: eau klinkt als oo. Onthoud het woordbeeld.
 MORFOLOGIK_RULE_NL_NL | oo | chauffeur is een leenwoord. ch klinkt als sj, au als oo. Onthoud het woordbeeld.
@@ -380,6 +388,7 @@ MORFOLOGIK_RULE_NL_NL | reviewed | Wat betekent ‘peer reviewed’?
 MORFOLOGIK_RULE_NL_NL | reviewed | wetenschappelijk artikel (peer reviewed)
 MORFOLOGIK_RULE_NL_NL | rhythme | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | rr | Met rr wordt de klank kort: per-ren.
+MORFOLOGIK_RULE_NL_NL | s-o-k | Hak het woord: s-o-k. Tel elke klank één keer.
 MORFOLOGIK_RULE_NL_NL | sch | Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.
 MORFOLOGIK_RULE_NL_NL | sch | Luister naar de klank: in schoen schrijf je sch.
 MORFOLOGIK_RULE_NL_NL | sch | sch, ng, nk en cht
@@ -404,6 +413,9 @@ MORFOLOGIK_RULE_NL_NL | uitgestelt | 1 Het concert dat gepland stond voor zaterd
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
 MORFOLOGIK_RULE_NL_NL | url | Citeren: letterlijk overnemen, tussen aanhalingstekens, met bron. Parafraseren: in eigen woorden weergeven, ook met bron. Zonder bronvermelding is het plagiaat.
 MORFOLOGIK_RULE_NL_NL | uu | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+MORFOLOGIK_RULE_NL_NL | v-i-s | Hak het woord: v-i-s. Tel elke klank één keer.
+MORFOLOGIK_RULE_NL_NL | v-i-s | Zeg de klanken snel achter elkaar: v-i-s. Dan hoor je vis.
+MORFOLOGIK_RULE_NL_NL | v-i-s | Zeg het woord heel langzaam en hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe, ie, ui en ei zijn één klank.
 MORFOLOGIK_RULE_NL_NL | verdanken | Iets aan iemand verdanken betekent: dankzij hem iets hebben.
 MORFOLOGIK_RULE_NL_NL | vertelzin | Een vraag eindigt met een vraagteken (?). Een vertelzin eindigt met een punt (.). Bij een vraag staat het werkwoord vaak vooraan: "Ga jij mee?"
 MORFOLOGIK_RULE_NL_NL | vertelzin | Vraag of vertelzin?
@@ -556,6 +568,7 @@ T | t | Hoe controleer je of een voltooid deelwoord op d of t eindigt?
 T | t | Hoe weet je of hond met een d of een t eindigt?
 T | t | Hoor je aan het eind een t, maar twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.
 T | t | In het t… van de ridders bestonden er nog geen auto's.
+T | t | In welk woord zie je de letter t?
 T | t | Je hoort een t aan het eind van de stam: -te.
 T | t | Je hoort een t aan het eind. Is het een d of een t?
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
@@ -647,3 +660,4 @@ XXXYJE | , -tje | Spelling oefenen op het eigen niveau: van klanken en -je, -tje
 XXXYJE | , -tje | Woorden met -je, -tje en -pje
 XXXYJE | hier -tje | Na de l komt hier -tje.
 XXXYJE | komt -tje | Na de l met een lange klank komt -tje.
+ZON_ZO_N | zon | In het woord zon staat geen k. Kijk naar elke letter.

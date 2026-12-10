@@ -90,6 +90,15 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
       uit.push([n,doms.size,S.plaatsing.niv,STARTNIVEAU_KLAS['groep 7']]) }
     S=kopie; bewaar(false); go('home'); return uit });
   ok(Array.isArray(instap)&&instap[0][0]===20&&instap[0][1]===4&&instap[0][2]>instap[0][3]&&instap[1][2]===1,'instaptoets taal: '+JSON.stringify(instap)+' alles goed '+(instap[0]&&instap[0][2])+' (start '+(instap[0]&&instap[0][3])+'), alles fout '+(instap[1]&&instap[1][2]));
+  // vaste regel: nooit meer dan twee meerkeuzevragen achter elkaar (instaptoets groep 3 en groep 7, niveautoets)
+  const reeks=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit={};
+    for(const klas of ['groep 3','groep 4','groep 7']) for(let ronde=0;ronde<5;ronde++){ S.klas=klas; S.ld={}; startInstap(); const v=[]; let n=0;
+      while(n<INSTAP_N){ if(!(itemHtml(Q.it)||'').length) return 'lege vraag '+Q.it.ld; v.push(Q.it.vorm); SES.dbg=(SES.dbg||[]).concat(Q.it.ld+':'+Q.it.vorm); instapAntwoord({goed:n%2===0,zeker:true}); n++ }
+      if(new Set(SES.vragen).size!==SES.vragen.length) return klas+': dubbele vraag in de instaptoets: '+SES.vragen.filter((x,i,a)=>a.indexOf(x)!==i).join(' # ');
+      const s=v.join(','); if(/mc,mc,mc/.test(s)) return klas+': '+(SES.dbg||[]).join(' '); uit[klas]=s }
+    for(let n=1;n<=12;n++){ startToets(n); const s=SES.items.map(x=>x.vorm).join(','); if(/mc,mc,mc/.test(s)) return 'toets '+n+': '+s }
+    S=kopie; bewaar(false); go('home'); return uit });
+  ok(reeks&&typeof reeks==='object','nooit drie meerkeuzevragen achter elkaar: '+JSON.stringify(reeks).slice(0,300));
   ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' / '):''));
   await b.close();
   console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle apptests geslaagd'); process.exit(fouten?1:0);
