@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'e36b69f80e';
+const BOUW = 'a633588031';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -920,7 +920,8 @@ function volgende(ctx){
   const prof=S.plaatsing&&S.plaatsing.profiel&&S.plaatsing.profiel[doms[0]]; const zwakDom=ctx.modus==='slim'&&prof&&prof<niv&&domB(prof,doms[0])<DREMPEL;
   if(ctx.modus==='slim'&&Math.random()<(zwakDom?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
   if(!kand.length) kand=LDS.filter(l=>l.niv===niv);
-  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
+  // beginstof groep 3 eerst: zolang die nog niet goed gaat, krijgt hij voorrang
+  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (l.begin&&x.b<80?35:0) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
   kand.sort((a,b)=>score(b)-score(a));
   return itemVoor(kand[0].id);
 }
@@ -1349,6 +1350,78 @@ function leesLeerdoelen(){
    });
   }
 }
+
+// ===== Begin groep 3: de eerste stap onder niveau 1 =====
+// Wat een kind aan het begin van groep 3 leert (SLO-tussendoelen beginnende geletterdheid; Protocol Leesproblemen en Dyslexie):
+// letters herkennen, klanken hakken en plakken (auditieve analyse en synthese), klanken tellen, een kort woord lezen
+// en het plaatje kiezen, rijmen, woorden in een zin tellen, en woordenschat met plaatjes (welke hoort erbij, welke niet).
+// Leerdoelen met `begin: true` horen bij niveau 1, maar komen eerst: de instaptoets van groep 3 begint hier,
+// en bij het oefenen krijgen ze voorrang zolang ze nog niet goed gaan.
+const NIEUW_BEGIN_LDS=LDS.length;
+const EMO=e=>`<span style="font-size:1.9em;line-height:1">${e}</span>`;
+// korte woorden die een kind aan het begin van groep 3 kan lezen, met een plaatje dat maar één ding kan zijn
+const BEGIN_WOORDEN=[['maan','🌙'],['vis','🐟'],['zon','☀️'],['roos','🌹'],['boom','🌳'],['sok','🧦'],['bal','⚽'],['koe','🐄'],['bij','🐝'],['hoed','🎩'],['neus','👃'],['oor','👂'],['peer','🍐'],['beer','🐻'],['voet','🦶'],['huis','🏠'],['geit','🐐'],['muis','🐭'],['bus','🚌'],['boot','⛵'],['ei','🥚'],['bed','🛏️']];
+const KLANKEN=[['koe','k-oe',2],['bij','b-ij',2],['zee','z-ee',2],['ei','ei',1],['vis','v-i-s',3],['maan','m-aa-n',3],['roos','r-oo-s',3],['sok','s-o-k',3],['boom','b-oo-m',3],['muis','m-ui-s',3],['kast','k-a-s-t',4],['slak','s-l-a-k',4],['tent','t-e-n-t',4],['fiets','f-ie-t-s',4]];
+const plaatjeVan=w=>(BEGIN_WOORDEN.find(x=>x[0]===w)||[])[1];
+
+L({id:'L0.woordplaatje',niv:1,begin:true,dom:'L',sub:'woordlezen',naam:'Lees het woord en kies het plaatje',
+  uitleg:'Lees de letters één voor één en plak ze aan elkaar: m-aa-n, maan. Zoek dan het plaatje dat erbij hoort.',
+  gen:r=>{ const [w,e]=r.pick(BEGIN_WOORDEN); const anders=r.shuffle(BEGIN_WOORDEN.filter(x=>x[0]!==w)); const zelfde=anders.filter(x=>x[0][0]===w[0]||x[0].slice(-1)===w.slice(-1)); const f=[...new Set(zelfde.concat(anders))].slice(0,2); return {w,e,f} },
+  vraag:v=>`Lees het woord: <b style="font-size:1.4em">${v.w}</b><br>Welk plaatje hoort erbij?`,
+  opties:v=>[[EMO(v.e),true]].concat(v.f.map(x=>[EMO(x[1]),false,`Dit plaatje hoort bij het woord ${x[0]}. Lees het woord nog eens langzaam, klank voor klank.`,'woord'])),
+  koppel:(v,r)=>({vraag:'Lees de woorden. Koppel elk woord aan het goede plaatje.',paren:r.shuffle(BEGIN_WOORDEN).slice(0,3).map(x=>[`<b>${x[0]}</b>`,EMO(x[1])])}),
+  goedUitleg:v=>`Goed gelezen: ${v.w} ${v.e}`
+});
+L({id:'L0.letter',niv:1,begin:true,dom:'L',sub:'woordlezen',naam:'Zie je de letter?',
+  uitleg:'Kijk goed naar de vorm van de letter. Zoek hem dan in de woorden. Let op letters die op elkaar lijken, zoals b en d, of m en n.',
+  gen:r=>{ for(let p=0;p<50;p++){ const l=r.pick(['m','r','s','p','v','b','k','d','n','t','z','h','e','i','o','a']); const met=BEGIN_WOORDEN.filter(x=>x[0].includes(l)), zonder=BEGIN_WOORDEN.filter(x=>!x[0].includes(l)); if(met.length&&zonder.length>=2){ return {l,w:r.pick(met)[0],f:r.shuffle(zonder).slice(0,2).map(x=>x[0])} } } return {l:'m',w:'maan',f:['vis','sok']} },
+  vraag:v=>`In welk woord zie je de letter <b style="font-size:1.4em">${v.l}</b>?`,
+  opties:v=>[[v.w,true]].concat(v.f.map(x=>[x,false,`In het woord ${x} staat geen ${v.l}. Kijk naar elke letter.`,'letter'])),
+  goedUitleg:v=>`Goed: in ${v.w} zie je de ${v.l}.`
+});
+L({id:'S0.plakken',niv:1,begin:true,dom:'S',sub:'klanken',naam:'Klanken plakken: welk woord is het?',
+  uitleg:'Zeg de klanken snel achter elkaar: m... aa... n wordt maan. Zo plak je klanken aan elkaar tot een woord.',
+  gen:r=>{ const k=r.pick(KLANKEN.filter(x=>plaatjeVan(x[0]))); const f=r.shuffle(KLANKEN.filter(x=>x[0]!==k[0]&&plaatjeVan(x[0]))).slice(0,2); return {w:k[0],h:k[1],f:f.map(x=>x[0])} },
+  vraag:v=>`Plak de klanken aan elkaar: <b>${v.h.replace(/-/g,' - ')}</b>. Welk woord is het?`,
+  opties:v=>[[EMO(plaatjeVan(v.w))+' '+v.w,true]].concat(v.f.map(x=>[EMO(plaatjeVan(x))+' '+x,false,`Zeg de klanken snel achter elkaar: ${v.h}. Dan hoor je ${v.w}.`,'klank'])),
+  goedUitleg:v=>`Goed: ${v.h} is ${v.w}.`
+});
+L({id:'S0.hakken',niv:1,begin:true,dom:'S',sub:'klanken',naam:'Woorden hakken: hoeveel klanken hoor je?',
+  uitleg:'Zeg het woord heel langzaam en hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe, ie, ui en ei zijn één klank.',
+  gen:r=>{ const k=r.pick(KLANKEN); return {w:k[0],h:k[1],n:k[2]} },
+  vraag:v=>`Hak het woord in klanken: <b>${v.w}</b>${plaatjeVan(v.w)?' '+EMO(plaatjeVan(v.w)):''}<br>Hoeveel klanken hoor je?`,
+  opties:v=>[[String(v.n),true]].concat([v.n-1,v.n+1,v.n+2].filter(x=>x>=1).slice(0,2).map(x=>[String(x),false,`Hak het woord: ${v.h}. ${/aa|oo|ee|oe|ie|ui|ei|ij/.test(v.w)?'Twee letters die samen één klank maken, tel je één keer.':'Tel elke klank één keer.'}`,'klank'])),
+  goedUitleg:v=>`Goed: ${v.h}. Dat zijn ${v.n} klank${v.n===1?'':'en'}.`
+});
+const RIJM=[['muis','huis','🐭','🏠'],['beer','peer','🐻','🍐'],['roos','doos','🌹','📦'],['hoed','voet','🎩','🦶'],['sok','klok','🧦','⏰'],['maan','kraan','🌙','🚰'],['bal','sjaal','⚽','🧣']];
+L({id:'S0.rijm',niv:1,begin:true,dom:'S',sub:'klanken',naam:'Rijmen: wat klinkt hetzelfde aan het eind?',
+  uitleg:'Woorden rijmen als ze aan het eind hetzelfde klinken: muis en huis. Zeg de woorden hardop en luister naar het eind.',
+  gen:r=>{ const p=r.pick(RIJM.filter(x=>x[0]!=='bal'&&x[0]!=='maan')); const f=r.shuffle(BEGIN_WOORDEN.filter(x=>!RIJM.some(y=>y.includes(x[0]))&&x[0]!==p[0])).slice(0,2); return {a:p[0],b:p[1],ea:p[2],eb:p[3],f} },
+  vraag:v=>`Wat rijmt op <b>${v.a}</b> ${EMO(v.ea)}?`,
+  opties:v=>[[EMO(v.eb)+' '+v.b,true]].concat(v.f.map(x=>[EMO(x[1])+' '+x[0],false,`${x[0][0].toUpperCase()+x[0].slice(1)} klinkt aan het eind anders dan ${v.a}. Zeg ze hardop na elkaar.`,'rijm'])),
+  koppel:(v,r)=>({vraag:'Koppel de woorden die rijmen.',paren:r.shuffle(RIJM.filter(x=>x[0]!=='bal'&&x[0]!=='maan')).slice(0,3).map(x=>[EMO(x[2])+' '+x[0],EMO(x[3])+' '+x[1]])}),
+  goedUitleg:v=>`Goed: ${v.a} en ${v.b} rijmen.`
+});
+const BEGIN_ZINNEN=[['Ik zie een kat.',4],['Mama leest.',2],['De zon schijnt.',3],['Sem heeft een rode bal.',5],['Kom je spelen?',3],['Ik eet een appel.',4],['Wij gaan naar school.',4],['Het regent.',2],['De hond rent hard weg.',5],['Noor pakt haar tas.',4]];
+L({id:'Z0.woorden',niv:1,begin:true,dom:'Z',sub:'zinsbouw',naam:'Hoeveel woorden zijn het?',
+  uitleg:'Een zin bestaat uit woorden. Zeg de zin langzaam en klap bij elk woord één keer in je handen.',
+  gen:r=>{ const [z,n]=r.pick(BEGIN_ZINNEN); return {z,n} },
+  vraag:v=>`Hoeveel woorden heeft deze zin?<br><b>${v.z}</b>`,
+  opties:v=>[[String(v.n),true]].concat([v.n+1,v.n-1,v.n+2].filter(x=>x>=1).slice(0,2).map(x=>[String(x),false,`Klap bij elk woord: ${v.z.replace(/[.?!]/,'').split(' ').join(' · ')}.`,'zin'])),
+  goedUitleg:v=>`Goed: ${v.z.replace(/[.?!]/,'').split(' ').join(' · ')}. Dat zijn ${v.n} woorden.`
+});
+const GROEPEN_PLAATJE=[['een dier','dieren',[['🐄','koe'],['🐑','schaap'],['🐐','geit'],['🐻','beer'],['🐟','vis']]],['fruit','fruit',[['🍎','appel'],['🍌','banaan'],['🍐','peer'],['🍓','aardbei'],['🍇','druiven']]],['iets om mee te rijden','dingen om mee te rijden',[['🚗','auto'],['🚲','fiets'],['🚌','bus'],['🚂','trein']]],['kleding','kleding',[['🧦','sok'],['🎩','hoed'],['👕','shirt'],['🧣','sjaal']]]];
+L({id:'W0.groep',niv:1,begin:true,dom:'W',sub:'betekenis',naam:'Welk plaatje hoort erbij? En welk niet?',
+  uitleg:'Kijk naar alle plaatjes. Wat hoort bij elkaar? Zijn het dieren, fruit, kleding of dingen om in te rijden?',
+  gen:r=>{ const [g,mv,lijst]=r.pick(GROEPEN_PLAATJE); const [ander,ander2]=r.shuffle(GROEPEN_PLAATJE.filter(x=>x[0]!==g)); const t=r.ja()?'is':'niet';
+    return t==='is'?{t,g,mv,goed:r.pick(lijst),f:[r.pick(ander[2]),r.pick(ander2[2])]}:{t,g,mv,goed:r.pick(ander[2]),f:r.shuffle(lijst).slice(0,3)} },
+  vraag:v=>v.t==='is'?`Welk plaatje is ${v.g}?`:`Welk plaatje hoort er niet bij?`,
+  opties:v=>[[EMO(v.goed[0])+' '+v.goed[1],true]].concat(v.f.map(x=>[EMO(x[0])+' '+x[1],false,v.t==='is'?`${x[1][0].toUpperCase()+x[1].slice(1)} hoort niet bij ${v.mv}.`:`De andere plaatjes zijn allemaal ${v.mv}, net als ${x[1]}.`,'betekenis'])),
+  goedUitleg:v=>v.t==='is'?`Goed: ${v.goed[1]} hoort bij ${v.mv}.`:`Goed: de andere zijn ${v.mv}. ${v.goed[1][0].toUpperCase()+v.goed[1].slice(1)} hoort daar niet bij.`
+});
+// Welke klank hoor je vooraan? hoort ook bij het begin van groep 3
+if(LD['S1.beginklank']) LD['S1.beginklank'].begin=true;
+LDS.slice(NIEUW_BEGIN_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10) });
 
 // ===== Lezen: teksten met vragen per niveau (Niveau 1 t/m 12) =====
 // Didactiek: begrijpend lezen wordt geoefend met echte, samenhangende teksten (verhalend, informatief, betogend) en vragen
@@ -5527,8 +5600,13 @@ function instapBlok(k){
 const INSTAP_N = 20;
 // open vraag waar het kan (geen gokkans); jonge leerlingen (tikken) en leerdoelen zonder open vorm: meerkeuze
 function instapVorm(ld){ if(!ld.antw) return 'mc'; if(ld.opties&&typeof invoerStap==='function'&&invoerStap(ld)==='tik') return 'mc'; return 'open' }
+// Begin groep 3: trede 0 onder niveau 1 (leerdoelen met `begin`). De instaptoets van groep 3 begint daar; bij fouten blijft
+// de leerling daar, met twee keer goed gaat hij door naar niveau 1. Op niveau 1 zelf komen de beginleerdoelen niet terug.
+const heeftBegin = () => LDS.some(l=>l.begin);
+const instapMin = () => heeftBegin() ? 0 : nivMin();
+function instapLds(k,d){ if(k<1){ const b=LDS.filter(l=>l.begin&&!l.oefen&&l.dom===d); return b.length?b:LDS.filter(l=>l.begin&&!l.oefen) } const l=toetsLds(k,d); const z=l.filter(x=>!x.begin); return z.length?z:l }
 function instapVraag(){
-  const d=DOMEINEN[SES.log.length%4].id; let l=toetsLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=toetsLds(SES.k,d);
+  const d=DOMEINEN[SES.log.length%4].id; let l=instapLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=instapLds(SES.k,d);
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
   const vorm=instapVorm(ld); let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!TOETS_VORMEN.includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'});
   // twee meerkeuzevragen gehad? dan nu typen, tikken, een zin maken of koppelen
@@ -5536,16 +5614,16 @@ function instapVraag(){
   if(it.vorm==='mc'&&vormen.slice(-2).length===2&&vormen.slice(-2).every(v=>v==='mc')){
     let n=maakNietMc(ld,'instap'); if(!n) for(const x of shuffle(l)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } }
     // dit domein heeft op dit niveau alleen meerkeuze (bijvoorbeeld lezen): neem dan een vraag uit een ander domein
-    if(!n){ const alle=shuffle(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id))); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
+    if(!n){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>instapLds(SES.k,dd.id)))]); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
     if(n) it=n }
   // nooit twee keer dezelfde vraag in één instaptoets
   const sleutel=x=>[vraagTekstVan(x),x.tekst,x.antw,(x.opties||[]).filter(o=>o.goed).map(o=>o.t).join(),JSON.stringify([x.paren||x.koppel||null,x.stappen||null,x.tik?x.tik.woorden:null])].map(y=>String(y||'').replace(/<[^>]+>/g,'').trim()).join('|'), gehad=SES.vragen=SES.vragen||[];
   for(let poging=0;gehad.includes(sleutel(it))&&poging<25;poging++){ const x=poging<15?LD[it.ld]:l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
-  gehad.push(sleutel(it)); vormen.push(it.vorm);
+  gehad.push(sleutel(it)); vormen.push(it.vorm); it.instapK=SES.k;
   SES.blok=[it]; SES.bi=0;
 }
 function startInstap(){
-  const k=Math.max(nivMin(),Math.min(STARTNIVEAU_KLAS[S.klas]||5,nivMax()));
+  let k=Math.max(nivMin(),Math.min(STARTNIVEAU_KLAS[S.klas]||5,nivMax())); if(k===nivMin()&&heeftBegin()) k=0;   // groep 3: begin bij de beginstof
   SES={soort:'instap',titel:'Instaptoets',k,startK:k,reeks:0,gebruikt:[],log:[],res:[],i:0,n:INSTAP_N,start:Date.now()};
   instapVraag(); volgendeItem();
 }
@@ -5555,7 +5633,7 @@ function instapNiveau(log){
   const ok=Object.keys(st).map(Number).filter(n=>st[n][1]>=3&&st[n][0]/st[n][1]>=.6);
   if(ok.length) return Math.max(...ok);
   // geen niveau met genoeg bewijs: het laagste niveau van de laatste 6 vragen (daar kwam de trap op uit)
-  return Math.max(nivMin(),Math.min(...log.slice(-6).map(x=>x.niv)));
+  return Math.max(instapMin(),Math.min(...log.slice(-6).map(x=>x.niv)));
 }
 // Profiel per domein: op welk niveau zit de leerling in dit domein ongeveer? Hoogste niveau waarop dit domein
 // een (zeker) goed antwoord had, maar nooit hoger dan het plaatsingsniveau; een fout op of onder het plaatsingsniveau
@@ -5569,9 +5647,9 @@ function instapProfiel(log,niv){
   return p;
 }
 function instapAntwoord(res){
-  const it=Q.it; SES.log.push({niv:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker,it,res}); SES.res.push(res.goed); SES.i++;
+  const it=Q.it; SES.log.push({niv:it.instapK!=null?it.instapK:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker,it,res}); SES.res.push(res.goed); SES.i++;
   if(res.goed){ SES.reeks++; if(SES.reeks>=2&&SES.k<nivMax()){ SES.k++; SES.reeks=0 } }
-  else { SES.reeks=0; if(SES.k>nivMin()) SES.k--; }
+  else { SES.reeks=0; if(SES.k>instapMin()) SES.k--; }
   if(SES.log.length>=INSTAP_N) return instapKlaar(instapNiveau(SES.log));
   instapVraag(); volgendeItem();
 }
@@ -5585,12 +5663,13 @@ function foutenLijstHtml(fout){
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Zo zit het</span>${uitwerkingHtml(it)||andersHtml(it)}</div></details>` }).join('')}</div>`;
 }
 function instapKlaar(niv){
+  const begin=niv<nivMin(); niv=Math.max(nivMin(),niv);
   oefenActief=false;
   // goed beantwoorde leerdoelen hoeven niet met het uitgewerkte voorbeeld te beginnen
   SES.log.forEach(x=>{ const s=ldS(x.ld); if(x.goed&&s.tr===0) S.ld[x.ld]=Object.assign({},s,{b:Math.max(s.b,x.zeker===false?20:35),n:1,tr:x.zeker===false?2:3,l:Date.now(),u:Date.now()}) });
   const vorige=S.niv;
   S.niv=niv; S.max=Math.max(S.max||0,niv); S.rec=[]; S.recNiv=niv;
-  S.plaatsing={niv,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
+  S.plaatsing={niv,begin,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
   DOMEINEN.forEach(d=>werkDomBij(niv,d.id));
   const perNiv={}; SES.log.forEach(x=>{ perNiv[x.niv]=perNiv[x.niv]||[0,0]; perNiv[x.niv][1]++; if(x.goed) perNiv[x.niv][0]++ });
   const perDom={}; DOMEINEN.forEach(d=>{ const l=SES.log.filter(x=>x.dom===d.id); perDom[d.id]=l.length?Math.round(100*l.filter(x=>x.goed).length/l.length):'' });
@@ -5599,8 +5678,8 @@ function instapKlaar(niv){
   const N=NIVEAUS[niv-1];
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Uitslag instaptoets</span><div class="nivbadge">${niv}</div>
    <h2 style="margin:6px 0">Je start op Niveau ${niv}</h2><p class="zacht">${esc(N.titel)} · ${esc(N.ref)}</p>
-   <p>Je maakte ${S.plaatsing.vragen} opgaven en had er ${S.plaatsing.goed} goed. ${vorige&&vorige!==niv?`Je stond eerst op Niveau ${vorige}.`:''}</p>
-   <div style="text-align:left;margin:16px auto;max-width:380px">${Object.keys(perNiv).sort().map(n=>`<div class="minirij"><span>Niveau ${n}</span>${balk(100*perNiv[n][0]/perNiv[n][1])}<b>${perNiv[n][0]}/${perNiv[n][1]}</b></div>`).join('')}</div>
+   ${begin?'<p>Je begint bij de eerste stappen van groep 3: letters, klanken en korte woorden lezen. Gaat dat goed, dan komt de rest van Niveau 1 vanzelf.</p>':''}<p>Je maakte ${S.plaatsing.vragen} opgaven en had er ${S.plaatsing.goed} goed. ${vorige&&vorige!==niv?`Je stond eerst op Niveau ${vorige}.`:''}</p>
+   <div style="text-align:left;margin:16px auto;max-width:380px">${Object.keys(perNiv).sort().map(n=>`<div class="minirij"><span>${+n<1?'Beginstof groep 3':'Niveau '+n}</span>${balk(100*perNiv[n][0]/perNiv[n][1])}<b>${perNiv[n][0]}/${perNiv[n][1]}</b></div>`).join('')}</div>
    ${DOMEINEN.some(d=>S.plaatsing.profiel[d.id]<niv)?`<div class="kaart melden" style="text-align:left"><b>Extra aandacht:</b> in ${DOMEINEN.filter(d=>S.plaatsing.profiel[d.id]<niv).map(d=>`${d.naam} (rond Niveau ${S.plaatsing.profiel[d.id]})`).join(', ')} ging het nog wat lastiger. Daar krijg je in het begin vaker opgaven van een lager niveau om de basis stevig te maken.</div>`:''}
    ${foutenLijstHtml(SES.log.filter(x=>!x.goed&&x.it))}
    <p>Vanaf nu oefen je op jouw niveau. Elk onderdeel begint met een uitgelegd voorbeeld, daarna doe je het steeds meer zelf. Staan alle vier de domeinen op 80%, dan maak je de taaltoets en ga je naar het volgende niveau.</p>
@@ -6534,7 +6613,7 @@ function devInstap(){ go('instapIntro'); startInstap() }
 SCHERMEN.dev=function(){
   if(!DEV) return SCHERMEN.home();
   const n=S.niv, N=NIVEAUS[n-1];
-  const lds=d=>LDS.filter(l=>l.niv===n&&l.dom===d.id);
+  const lds=d=>LDS.filter(l=>l.niv===n&&l.dom===d.id).sort((a,b)=>(b.begin?1:0)-(a.begin?1:0));
   return `<div class="wrap"><div class="top"><h1>🛠 Ontwikkelaar</h1><span class="chip">Niets gaat naar de server</span></div>
    <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Niveau kiezen</span>
     <div class="devniv">${NIVEAUS.map((x,i)=>`<button class="${i+1===n?'aan':''}" onclick="devNiveau(${i+1})">${i+1}</button>`).join('')}</div>
@@ -6548,7 +6627,7 @@ SCHERMEN.dev=function(){
     <label class="label">Groep of klas (bepaalt waar de instaptoets begint)</label>${klasSelect('devKlasSel',S.klas)}
     <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="devKlas($('#devKlasSel').value)">Klas opslaan</button><button class="knop zacht klein" onclick="devReset()">Voortgang wissen</button><button class="knop zacht klein" onclick="devUit()">Ontwikkelaarsmodus verlaten</button>${gsMaster()?'<button class="knop zacht klein" onclick="devVergrendel()">Master-inlog uitzetten op dit apparaat</button>':''}</div></div>
    ${DOMEINEN.map(d=>`<div class="kaart" style="--k:${d.k};margin-top:14px"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · niveau ${n} · ${lds(d).length} leerdoelen</span>
-    <table class="devtab">${lds(d).map(l=>`<tr><td><b>${esc(l.naam)}</b><br><small class="zacht">${esc(l.id)} · ${esc(subVan(l.dom,l.sub).naam)}</small></td><td>${devVormen(l).map(v=>`<button class="knop zacht klein" onclick="devItem('${l.id}','${v}')">${esc(TREDE_LABEL[v]||v)}</button>`).join(' ')}</td></tr>`).join('')}</table></div>`).join('')}
+    <table class="devtab">${lds(d).map(l=>`<tr><td><b>${esc(l.naam)}</b><br><small class="zacht">${esc(l.id)} · ${esc(subVan(l.dom,l.sub).naam)}${l.begin?' · <b>beginstof groep 3</b>':''}</small></td><td>${devVormen(l).map(v=>`<button class="knop zacht klein" onclick="devItem('${l.id}','${v}')">${esc(TREDE_LABEL[v]||v)}</button>`).join(' ')}</td></tr>`).join('')}</table></div>`).join('')}
   </div>`;
 };
 // zichtbaar label en waarschuwing bij het vangnet
