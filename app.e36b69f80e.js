@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '7a3ff98be7';
+const BOUW = 'e36b69f80e';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -635,7 +635,7 @@ function itemHtml(it){
         `<div id="sabverb" hidden><label class="label">${esc(it.sab.vraag||'Hoe moet het wel?')}</label>${invoerVak('antw')}</div>`;
       break;
     case 'volgorde':
-      h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div><p class="zacht">Tik de delen aan in de goede volgorde.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
+      h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div>${/^Maak een zin/.test(it.vvraag||'')?'':'<p class="zacht">Tik de delen aan in de goede volgorde.</p>'}<div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
       break;
     case 'tik':
       h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Nog een keer tikken = weghalen.':'Tik het woord aan. Nog een keer tikken = weghalen.'}</p>`;
@@ -1052,11 +1052,20 @@ function tikParse(zin){
   zin.trim().split(/\s+/).forEach(w=>{ const m=w.match(/^\*(.+?)\*([.,!?:;"]*)$/); if(m){ goed.push(woorden.length); woorden.push(m[1]+m[2]) } else woorden.push(w) });
   return {woorden,goed};
 }
+// in de meerkeuzevorm is er niets om aan te tikken: maak van de tikopdracht een gewone vraag
+function tikVraag(o){
+  o=String(o||'').trim(); let m;
+  if((m=o.match(/^Tik het (dier|ding) aan\.$/))) return `Welk woord is een ${m[1]}?`;
+  if((m=o.match(/^Tik het woord aan dat (.+)\.$/))) return `Welk woord ${m[1]}?`;
+  if(o==='Tik alle werkwoorden van het gezegde aan.') return 'Welke woorden zijn samen de werkwoorden van het gezegde?';
+  if((m=o.match(/^Tik (het|de) (.+?) aan\.$/))) return `Wat is ${m[1]} ${m[2]} in deze zin?`;
+  return o;
+}
 function T(def,regels){
   const pool=regels.map(x=>{ const [opdracht,zin,uitleg,tag]=x.split('|').map(y=>(y||'').trim()); const t=tikParse(zin); return {opdracht,zin:t.woorden.join(' '),woorden:t.woorden,goed:t.goed,uitleg,tag} });
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
-    vraag:v=>`${v.opdracht}<br><i>${esc(v.zin)}</i>`,
+    vraag:v=>`${tikVraag(v.opdracht)}<br><i>${esc(v.zin)}</i>`,
     tik:v=>({vraag:v.opdracht,woorden:v.woorden,goed:v.goed,uitleg:v.uitleg,tag:v.tag||def.tag||''}),
     opties:v=>{ const g=v.goed.map(i=>v.woorden[i]).join(' ').replace(/[.,!?:;"]+$/,''); const rest=[...new Set(v.woorden.filter((w,i)=>!v.goed.includes(i)).map(w=>w.replace(/[.,!?:;"]+$/,'')))].filter(w=>w&&w.toLowerCase()!==g.toLowerCase());
       const kies=RNG(v.woorden.length*7+v.goed[0]).shuffle(rest).slice(0,3); return [[g,true]].concat(kies.map(w=>[w,false,v.uitleg,v.tag||def.tag||''])) },
@@ -1081,7 +1090,7 @@ function ZD(def,rol,zinnen){
   const naam=def.rolnaam||ROLNAAM[rol];
   return L(Object.assign({
     gen:r=>({t:r.pick(pool)}),
-    vraag:v=>`Tik ${naam} aan.<br><i>${esc(v.t.map(x=>x.w).join(' '))}</i>`,
+    vraag:v=>`${tikVraag(`Tik ${naam} aan.`)}<br><i>${esc(v.t.map(x=>x.w).join(' '))}</i>`,
     tik:v=>({vraag:`Tik ${naam} aan.`,woorden:v.t.map(x=>x.w),goed:v.t.map((x,i)=>doel.includes(x.rol)?i:-1).filter(i=>i>=0),uitleg:def.uitleg,tag:'zinsdeel'}),
     opties:v=>{ const groepen={}; v.t.forEach(x=>{ (groepen[x.g]=groepen[x.g]||{rol:x.rol,w:[]}).w.push(x.w.replace(/[.,!?:;"]+$/,'')) });
       const g=v.t.filter(x=>doel.includes(x.rol)).map(x=>x.w.replace(/[.,!?:;"]+$/,'')).join(' ');
@@ -1117,13 +1126,31 @@ function SB(def,regels){
   },def,{pool}));
 }
 // ---------- volgorde ----------
+const vgWoorden=v=>v.delen.length>=3&&v.delen.every(d=>!/\s/.test(d));
+// drie foute zinnen: andere volgorde, met een ander eerste woord (dan staat de hoofdletter niet vooraan, dus zeker fout)
+function vgZinnen(v){
+  const punt=(v.delen[v.delen.length-1].match(/[.!?]+$/)||[''])[0], kaal=v.delen.map((d,i)=>i===v.delen.length-1?d.slice(0,d.length-punt.length):d);
+  const zin=idx=>idx.map(i=>kaal[i]).join(' ')+punt, n=kaal.length, goed=zin([...Array(n).keys()]);
+  const r=RNG(n*31+kaal.join('').length), fout=new Set(); let poging=0;
+  while(fout.size<3&&poging++<200){ const idx=r.shuffle([...Array(n).keys()]); if(idx[0]===0) continue; const z=zin(idx); if(z!==goed) fout.add(z) }
+  return [[esc(goed),true]].concat([...fout].map(z=>[esc(z),false,'Een zin begint met het woord met de hoofdletter en eindigt met de punt of het vraagteken. Lees de zin hardop: klinkt hij goed?','verband']));
+}
+// 'Zet de stappen van X in volgorde.' wordt in de meerkeuzevorm 'Welke stap van X komt eerst?'
+function vgEerst(o){
+  const m=String(o||'').match(/^Zet (?:de|het) (zinnen|stappen|delen|onderdelen|verhaal)(.*?) in (?:de goede )?volgorde\.$/);
+  if(!m) return `${o} Wat komt eerst?`;
+  const enk={zinnen:'Welke zin',stappen:'Welke stap',delen:'Welk deel',onderdelen:'Welk onderdeel',verhaal:'Welke zin van het verhaal'}[m[1]];
+  if(m[1]==='stappen'&&m[2]) return `Welke stap komt eerst bij ${m[2].replace(/^ (van|voor) /,'')}?`;
+  return `${enk}${m[2]} komt eerst?`;
+}
 function VG(def,regels){
   const pool=regels.map(x=>{ const [vraag,delen,ook]=x.split('|').map(y=>(y||'').trim()); return {vraag,delen:delen.split('#').map(y=>y.trim()),ook:ook?ook.replace(/^ook=/,'').split(';').map(o=>o.split(',').map(Number)):[]} });
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
-    vraag:v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(d)}`).join('<br>')}<br><b>Wat komt eerst?</b>`,
-    opties:v=>v.delen.slice(0,4).map((d,i)=>[esc(d),i===0,i===0?'':'Dit deel komt later. Zoek het deel dat het begin vormt: het noemt het onderwerp of het eerste wat er gebeurt.','verband']),
-    volg:v=>({vraag:v.vraag,delen:v.delen.map(esc),ook:v.ook}),
+    // losse woorden: kies uit hele zinnen (duidelijk voor groep 3-4); grotere delen: welk deel komt eerst?
+    vraag:v=>vgWoorden(v)?`Welke zin is goed?<br><i>${RNG(v.delen.join('').length).shuffle(v.delen).map(esc).join(' &nbsp;·&nbsp; ')}</i>`:`${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(d)}`).join('<br>')}<br><b>${vgEerst(v.vraag)}</b>`,
+    opties:v=>vgWoorden(v)?vgZinnen(v):[[esc(v.delen[0]),true]].concat(v.delen.map((d,i)=>i).filter(i=>i>0&&!v.ook.some(o=>o[0]===i)).slice(0,3).map(i=>[esc(v.delen[i]),false,'Dit deel komt later. Zoek het deel dat het begin vormt: het noemt het onderwerp of het eerste wat er gebeurt.','verband'])),   // een deel dat in een andere goede volgorde vooraan mag staan, is geen afleider
+    volg:v=>({vraag:vgWoorden(v)?'Maak een zin van deze woorden. Tik de woorden aan in de goede volgorde.':v.vraag,delen:v.delen.map(esc),ook:v.ook}),
   },def,{pool}));
 }
 // ---------- drie antwoorden vergelijken (schrijven) ----------
@@ -1140,10 +1167,11 @@ function V3(def,regels){
 }
 // ---------- woordenschat: één lijst per niveau, drie leerdoelen ----------
 // regel: 'woord|betekenis|voorbeeldzin met ~ op de plek van het woord|synoniem|tegenstelling'
-function parseWoord(x){ const [w,bet,zin,syn,teg]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,syn,teg} }
+// optioneel zesde veld: woorden (met komma's) die hier ook goed zouden zijn en dus nooit afleider mogen zijn (snel: hard)
+function parseWoord(x){ const [w,bet,zin,syn,teg,niet]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,syn,teg,niet:niet?niet.split(',').map(y=>y.trim()):[]} }
 function woordenschat(niv,regels){
   const lijst=regels.map(parseWoord);
-  const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e[veld]&&x[veld]!==e.syn&&x[veld]!==e.teg)).slice(0,n).map(x=>x[veld]);
+  const anderen=(r,e,veld,n=3)=>[...new Set(r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e[veld]&&x[veld]!==e.syn&&x[veld]!==e.teg&&!e.niet.includes(x[veld]))).map(x=>x[veld]))].slice(0,n);
   const gat=e=>e.zin.replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
   L({id:`W${niv}.betekenis`,niv,dom:'W',sub:'betekenis',naam:'Wat betekent het woord?',flits:true,
     uitleg:'Lees het woord en denk aan een zin waarin je het gebruikt. Kies dan de betekenis die in die zin past. Twijfel je? Streep eerst weg wat zeker niet kan.',
@@ -1162,7 +1190,7 @@ function woordenschat(niv,regels){
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(rel.length>=4) L({id:`W${niv}.relaties`,niv,dom:'W',sub:'relaties',naam:'Hetzelfde of juist het tegenovergestelde',flits:true,
     uitleg:'Een synoniem betekent (bijna) hetzelfde. Een tegenstelling betekent het omgekeerde. Vervang het woord in een zin: klopt de zin dan nog (synoniem) of zegt hij het omgekeerde (tegenstelling)?',
-    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; return {e,soort,f:anderen(r,e,soort).concat(anderen(r,e,soort==='syn'?'teg':'syn')).filter(x=>x!==e[soort]).slice(0,3)} },
+    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; return {e,soort,f:anderen(r,e,soort).concat(anderen(r,e,soort==='syn'?'teg':'syn')).filter((x,i,a)=>x!==e[soort]&&a.indexOf(x)===i).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als <b>${esc(v.e.w)}</b>?`:`Wat is het tegenovergestelde van <b>${esc(v.e.w)}</b>?`,
     opties:v=>[[esc(v.e[v.soort]),true]].concat(v.f.map(w=>[esc(w),false,v.soort==='syn'?`"${w}" betekent iets anders. "${v.e.w}" betekent: ${v.e.bet}.`:`"${w}" is niet het omgekeerde van "${v.e.w}".`,'woord'])),
     goedUitleg:v=>`${esc(v.e.w)}: ${esc(v.e.bet)}.`});
@@ -1187,9 +1215,15 @@ function SP(def,cat,regels){
     goedUitleg:v=>cat.goed?cat.goed(v):''
   },def,{lijst}));
 }
-// in de flits en bij meerkeuze is de vraag: welk woord is goed geschreven? (dictee alleen bij open)
+// in de flits en bij meerkeuze is de vraag: welk woord past in de zin en is goed geschreven? (dictee alleen bij open)
+// Afleiders zijn bij voorkeur geen bestaande woorden; is een afleider wel een woord (bomen/bommen), dan mag het niet in de zin passen.
 const _maakItemSp=maakItem;
-maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
+maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord past in de zin en is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
+// losse woorden in de goede volgorde: geen meerkeuze maar zelf de zin maken door de woorden aan te tikken (ook in de toetsen; niet in de flits)
+const _maakItemVg=maakItem;
+maakItem=function(id,opt={}){ let it=_maakItemVg(id,opt); const ld=LD[id];
+  if(ld&&ld.volg&&it.vorm==='mc'&&opt.bron!=='flits'&&it.v&&it.v.delen&&vgWoorden(it.v)){ try{ const n=_maakItemVg(id,Object.assign({},opt,{vorm:'volgorde'})); if(n.vorm==='volgorde') it=n }catch(e){} }
+  return it };
 
 // ---------- werkwoordspelling: werkwoorden met hun vormen, zinnen worden gebouwd ----------
 // regel: 'hele werkwoord|stam|verleden tijd (enkelvoud)|voltooid deelwoord|hulpwerkwoord h/z|aanvulling|bijvoeglijk: zelfst. naamwoord'
@@ -1333,7 +1367,7 @@ WL(2,['Welke zin hoort bij 🐶⚽?|De hond speelt met een bal.|De hond eet een 
  'Welke zin hoort bij 🐦🌳?|De vogel zit in de boom.|De vogel zit onder de boom.§Lees het kleine woord goed: in.|De boom zit in de vogel.|De vis zit in de boom.',
  'Welk woord hoort bij 🍓?|aardbei|aardbij|aardig|arbeid','Welk woord hoort bij 🦁?|leeuw|leuw|lauw|leeuwerik','Welk woord hoort bij 🚂?|trein|tuin|trap|trui',
  'Welke zin hoort bij 🧒📖?|Het kind leest een boek.|Het kind leent een boek.§Lees: leest, met een s.|Het kind lijmt een boek.|Het boek leest een kind.',
- 'Welk woord hoort bij 🐸?|kikker|kikvors|kakker|kieken']);
+ 'Welk woord hoort bij 🐸?|kikker|kokker|kakker|kieken']);
 WL(3,['Welk woord staat er? <b>on-be-leefd</b>|onbeleefd|onbekend|beleefd§Lees het hele woord, ook het eerste stukje on-.|onbelangrijk',
  'Welk woord staat er? <b>ver-jaar-dag</b>|verjaardag|verjaard|verdag|jaardag','Welk woord staat er? <b>sneeuw-pop-pen</b>|sneeuwpoppen|sneeuwpop§Er staat een meervoud.|sneeuwballen|poppenhuis',
  'Welke zin hoort bij 🧑‍🍳🥞?|De kok bakt pannenkoeken in de keuken.|De kok bakt koekjes in de oven.|De kok eet pannenkoeken in de tuin.§Lees het werkwoord goed: bakt.|De kok koopt pannenkoeken in de winkel.',
@@ -1735,7 +1769,7 @@ woordenschat(1,[
  'blij|je voelt je fijn en vrolijk|Ik ben ~ met mijn nieuwe fiets.|vrolijk|verdrietig',
  'boos|kwaad|Mama is ~ omdat ik de vaas brak.|kwaad|',
  'bang|je vindt iets eng|Mijn zusje is ~ in het donker.||dapper',
- 'snel|met grote vaart|De haas rent heel ~.|vlug|langzaam',
+ 'snel|met grote vaart|De haas rent heel ~.|vlug|langzaam|hard',
  'zacht|fijn om aan te voelen, niet hard|De kat heeft een ~ vacht.||hard',
  'nat|vol water|Na de regen is het gras ~.||droog',
  'vol|er kan niets meer bij|Mijn glas is ~.||leeg',
@@ -2004,7 +2038,7 @@ P({id:'W1.vorming',niv:1,dom:'W',sub:'vorming',naam:'Twee woorden worden één w
  'Welk woord maak je van <b>boom</b> + <b>hut</b>?|boomhut|hutboom§Het eerste stukje komt vooraan.|bomen|boomhot',
  'Welk woord maak je van <b>regen</b> + <b>jas</b>?|regenjas|jasregen§Het eerste stukje komt vooraan.|regenjes|regen',
  'Welk woord maak je van <b>school</b> + <b>tas</b>?|schooltas|tasschool§Het eerste stukje komt vooraan.|schooltos|scholen',
- 'Welk woord maak je van <b>tand</b> + <b>borstel</b>?|tandenborstel|borsteltand§Het eerste stukje komt vooraan.|tandborstel§Bijna: het is tandenborstel, met -en- in het midden.|tanden',
+ 'Welk woord maak je van <b>bad</b> + <b>eend</b>?|badeend|eendbad§Het eerste stukje komt vooraan.|badeent§Eend schrijf je met een d: eenden.|baden',
  'Wat is een <b>vuilnisbak</b>?|een bak voor vuilnis|vuilnis in een tas§Het laatste stukje zegt wat het is: een bak.|een vieze tas|een kast',
  'Wat is een <b>fietsbel</b>?|een bel op een fiets|een fiets met een bel§Het laatste stukje zegt wat het is: een bel.|een bel van school|een fietspomp',
 ]);
@@ -2017,7 +2051,7 @@ P({id:'W2.vorming',niv:2,dom:'W',sub:'vorming',naam:'Verkleinwoorden en meervoud
  'Wat is het meervoud van <b>kat</b>?|katten|katen§Bij een korte klank verdubbel je de medeklinker: kat-ten.|kats|katje§Dat is een verkleinwoord.',
  'Wat is het meervoud van <b>auto</b>?|auto\'s|autos§Na een a, o, u of i aan het eind komt \'s.|autoen|autootjes',
  'Wat is het meervoud van <b>boek</b>?|boeken|boeks|boekken|boekjes§Dat is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>appel</b>?|appels|appelen§Woorden op -el krijgen meestal -s.|appel\'s§Geen apostrof na een l.|appeltje',
+ 'Wat is het meervoud van <b>appel</b>?|appels|appelz§Een meervoud op -s schrijf je met een s, niet met een z.|appel\'s§Geen apostrof na een l.|appeltje',
 ]);
 P({id:'W3.vorming',niv:3,dom:'W',sub:'vorming',naam:'Voorvoegsels: on-, ver-, be-, her-',
   uitleg:'Een voorvoegsel verandert de betekenis van een woord. on- betekent "niet": eerlijk → oneerlijk. her- betekent "opnieuw": herhalen, herschrijven. ver- en be- maken van een woord vaak een werkwoord: verkopen, bedanken.'},[
@@ -2046,7 +2080,7 @@ P({id:'W5.vorming',niv:5,dom:'W',sub:'vorming',naam:'Woordfamilies',
  'Welk woord hoort <b>niet</b> bij de familie van "lezen"?|lenen|lezer|voorlezen|leesbril',
  'Welk woord hoort <b>niet</b> bij de familie van "spelen"?|spellen|speler|speelgoed|speeltuin',
  'Een <b>bakker</b> bakt brood. Wat doet een <b>kapper</b>?|hij knipt haar|hij kapt bomen§Dat doet een houthakker.|hij bakt koekjes|hij verkoopt kapjes',
- 'Welk woord hoort bij de familie van "vliegen"?|vliegtuig|vlieg§Dat is een insect; het woord lijkt erop, maar dat is toeval.|vlijt|vliering',
+ 'Welk woord hoort bij de familie van "vliegen"?|vliegtuig|vlecht§Vlecht lijkt op vliegen, maar heeft er niets mee te maken.|vlijt|vliering',
  'Wat is een <b>schrijver</b>?|iemand die schrijft|een ding om mee te schrijven|iets wat geschreven is|een schrijfboek',
  'Welk woord betekent "de handeling van het uitvinden"?|uitvinding|uitvinder§Dat is de persoon.|uitvindbaar|uitgevonden',
  'Welk woord hoort <b>niet</b> bij de familie van "rijden"?|rijk|rijbewijs|fietsrijder|rijles',
@@ -2138,7 +2172,7 @@ P({id:'W3.figuurlijk',niv:3,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen (1)',
  'Wat betekent: "Ze heeft groene vingers"?|ze kan goed met planten omgaan|ze heeft vieze handen|ze heeft verf op haar handen|ze is jaloers',
  'Wat betekent: "Dat is een eitje"?|dat is heel makkelijk|dat is lekker|dat is breekbaar|dat is klein',
  'Wat betekent: "Hij praat je de oren van het hoofd"?|hij praat heel veel|hij is doof|hij luistert goed|hij doet pijn',
- 'Wat betekent: "Ik heb een kater"?|ik voel me slecht na te veel drinken of feesten|ik heb een mannetjeskat|ik ben verdrietig|ik ben ziek van een kat',
+ 'Wat betekent: "Hij loopt als een kip zonder kop"?|hij loopt zenuwachtig rond en weet niet wat hij doet|hij heeft geen hoed op|hij loopt heel langzaam|hij is een boer met kippen',
  'Wat betekent: "Ze gaan met de noorderzon vertrekken"?|ze vertrekken stiekem, zonder iets te zeggen|ze gaan naar het noorden|ze gaan op vakantie in de zon|ze vertrekken \'s ochtends vroeg',
  'Wat betekent: "Hij heeft boter op zijn hoofd"?|hij doet zelf wat hij anderen verwijt|hij heeft vet haar|hij heeft honger|hij heeft een ongeluk gehad',
 ]);
@@ -2381,36 +2415,36 @@ const KAT={
 
 // ---------- Niveau 1 (groep 3) ----------
 sp('S1.klanken',1,'klanken','Korte en lange klanken',KAT.KLANK,[
- 'kat|De ~ slaapt op de bank.|kaat,kad','vis|De ~ zwemt in de kom.|vies,fis','boom|In de tuin staat een ~.|bom,boon','maan|De ~ schijnt in de nacht.|man,maam',
- 'roos|Mama krijgt een rode ~.|ros,roz','pen|Ik schrijf met een ~.|peen,pin','bus|We gaan met de ~ naar opa.|buus,bos','zon|De ~ schijnt.|zoon,son',
- 'vuur|Het ~ is heel heet.|vur,fuur','been|Ik heb pijn aan mijn ~.|ben,beem','bel|De ~ gaat: de school begint.|beel,bal','kaas|Ik eet een broodje ~.|kas,kaaz',
- 'mes|Snijd het brood met een ~.|mees,mis','peer|Ik eet een ~.|per,pier'],{flits:true});
+ 'kat|De ~ slaapt op de bank.|kaat,kad','vis|De ~ zwemt in de kom.|viis,fiss','boom|In de tuin staat een hoge ~.|bomm,boum','maan|De ~ schijnt in de nacht.|mann,maam',
+ 'roos|Mama krijgt een rode ~.|ross,roz','pen|Ik schrijf met een ~.|penn,pem','bus|We gaan met de ~ naar opa.|buus,buss','zon|De ~ schijnt.|zonn,zom',
+ 'vuur|Het ~ is heel heet.|vur,fuur','been|Ik heb pijn aan mijn ~.|benn,beem','bel|De ~ gaat: de school begint.|beel,beil','kaas|Ik eet een broodje ~.|kass,kaaz',
+ 'mes|Snijd het brood met een ~.|mehs,mez','peer|Ik eet een ~.|pehr,peir'],{flits:true});
 sp('S1.klankgroepen',1,'klanken','oe, ie, ui, eu, ei en ou',KAT.GROEP,[
- 'boek|Ik lees een ~.|buk,boak|oe','vies|Mijn handen zijn ~.|vis,vees|ie','huis|Ons ~ is groot.|hijs,hus|ui','neus|Ik snuit mijn ~.|nus,nees|eu',
- 'koe|De ~ staat in de wei.|ku,koo|oe','muis|De kat vangt een ~.|mus,mies|ui','vier|Ik ben ~ jaar.|vir,veer|ie','deur|Doe de ~ dicht.|dur,deer|eu',
- 'goud|De ring is van ~.|gaud,god|ou','geit|De ~ eet gras.|git,geet|ei','tuin|We spelen in de ~.|tun,toin|ui','soep|Ik eet ~ met een lepel.|sup,sop|oe',
- 'brief|Ik schrijf een ~ aan oma.|brif,breef|ie','fout|Dat is een ~.|faut,fot|ou']);
+ 'boek|Ik lees een ~.|buuk,boak|oe','vies|Mijn handen zijn ~.|viez,viess|ie','huis|Ons ~ is groot.|hois,huiz|ui','neus|Ik snuit mijn ~.|nus,nees|eu',
+ 'koe|De ~ staat in de wei.|koeh,koo|oe','muis|De kat vangt een ~.|mois,muus|ui','vier|Ik ben ~ jaar.|vir,viir|ie','deur|Doe de ~ dicht.|dur,duer|eu',
+ 'goud|De ring is van ~.|gaud,gowd|ou','geit|De ~ eet gras.|geid,geet|ei','tuin|We spelen in de ~.|tun,toin|ui','soep|Ik eet ~ met een lepel.|suep,soop|oe',
+ 'brief|Ik schrijf een ~ aan oma.|brif,breef|ie','fout|Dat is een ~.|fauwt,fowt|ou']);
 P(S_('S1.leestekens',1,'leestekens','Hoofdletter en punt','Een zin begint met een hoofdletter en eindigt met een punt. Een naam begint ook altijd met een hoofdletter: Sam, Lisa, Utrecht.',{flits:true,tag:'hoofdletter'}),[
- 'Welke zin is goed geschreven?|Ik ga naar school.|ik ga naar school.§Een zin begint met een hoofdletter.|Ik ga naar school§Aan het eind van een zin staat een punt.|ik ga naar school§Hoofdletter vooraan en een punt achteraan.',
- 'Welke zin is goed geschreven?|De kat is zwart.|de kat is zwart.§Een zin begint met een hoofdletter.|De kat is zwart§Vergeet de punt niet.|De Kat is zwart.§Kat is geen naam: geen hoofdletter.',
- 'Welke zin is goed geschreven?|Sam heeft een hond.|sam heeft een hond.§Sam is een naam en staat vooraan: hoofdletter.|Sam heeft een Hond.§Hond is geen naam.|Sam heeft een hond§Vergeet de punt niet.',
+ 'Welke zin is goed geschreven?|Ik ga naar school.|ik ga naar school.§Een zin begint met een hoofdletter.|Ik ga naar school§Aan het eind van een zin staat een punt.',
+ 'Welke zin is goed geschreven?|De kat is zwart.|de kat is zwart.§Een zin begint met een hoofdletter.|De kat is zwart§Vergeet de punt niet.',
+ 'Welke zin is goed geschreven?|Sam heeft een hond.|sam heeft een hond.§Sam is een naam en staat vooraan: hoofdletter.|Sam heeft een Hond.§Hond is geen naam.',
  'Welk woord krijgt een hoofdletter?|Lisa|fiets§Fiets is geen naam.|boom§Boom is geen naam.|blij',
- 'Welke zin is goed geschreven?|Mijn oma woont in Gouda.|Mijn oma woont in gouda.§Gouda is de naam van een stad: hoofdletter.|mijn oma woont in Gouda.§Een zin begint met een hoofdletter.|Mijn Oma woont in Gouda.§Oma is hier geen naam.',
+ 'Welke zin is goed geschreven?|Ik zie Noor.|Ik zie noor.§Noor is een naam: hoofdletter.|ik zie Noor.§Een zin begint met een hoofdletter.',
  'Welk woord krijgt een hoofdletter?|Amsterdam|stad§Stad is geen naam.|huis|straat',
- 'Welke zin is goed geschreven?|We spelen buiten.|We spelen buiten§Vergeet de punt niet.|we spelen buiten.§Hoofdletter vooraan.|We Spelen buiten.§Alleen het eerste woord.',
+ 'Welke zin is goed geschreven?|We spelen buiten.|We spelen buiten§Vergeet de punt niet.|we spelen buiten.§Hoofdletter vooraan.',
  'Welk woord krijgt een hoofdletter?|Noor|meisje§Meisje is geen naam.|juf§Juf is geen naam.|school',
  'uitleg:Een zin: hoofdletter vooraan, punt achteraan. Namen van mensen, dieren en plaatsen krijgen een hoofdletter.']);
 
 // ---------- Niveau 2 (groep 4) ----------
 sp('S2.clusters',2,'klanken','sch, ng, nk en cht',KAT.CLUSTER,[
- 'schoen|Ik strik mijn ~.|sgoen,shoen|sch','school|We gaan naar ~.|sgool,skool|sch','bank|Ik zit op de ~.|bang,banq|nk','zingen|We ~ een lied.|zinken,ziengen|ng',
- 'lucht|De ~ is blauw.|lugt,luch|cht','ring|Ze draagt een ~.|rink,rieng|ng','drinken|Ik wil iets ~.|dringen,drienken|nk','licht|Doe het ~ aan.|ligt,lich|cht',
- 'schaap|Het ~ zegt mèèh.|sgaap,schap|sch','koning|De ~ woont in een paleis.|konink,konieng|ng','denken|Ik moet even ~.|dengen,dinken|nk','nacht|In de ~ slaap ik.|nagt,nach|cht',
- 'slang|De ~ kruipt door het gras.|slank§Slank is een ander woord: dun.,slangk|ng','schrijven|Ik kan al ~.|sgrijven,schreiven|sch']);
+ 'schoen|Ik strik mijn ~.|sgoen,shoen|sch','school|We gaan naar ~.|sgool,skool|sch','bank|Ik zit op de ~.|bangk,banq|nk','zingen|We ~ een lied.|zinggen,ziengen|ng',
+ 'lucht|De ~ is blauw.|lugt,luch|cht','ring|Ze draagt een ~.|ringg,rieng|ng','drinken|Ik wil iets ~.|drinkken,drienken|nk','licht|Doe het ~ aan.|ligd,lich|cht',
+ 'schaap|Het ~ zegt mèèh.|sgaap,schaab|sch','koning|De ~ woont in een paleis.|konink,konieng|ng','denken|Ik moet even ~.|dengen,dinken|nk','nacht|In de ~ slaap ik.|nagt,nach|cht',
+ 'slang|De ~ kruipt door het gras.|slangg,slangk|ng','schrijven|Ik kan al ~.|sgrijven,schreiven|sch']);
 sp('S2.klankgroepen',2,'klanken','aai, ooi, oei, eeuw, ieuw en uw',KAT.CLUSTER,[
- 'haai|Een ~ heeft scherpe tanden.|hai,haaj|aai','mooi|Wat een ~ tekening!|moi,mooj|ooi','groei|Die plant ~t snel.|groi,groej|oei','sneeuw|In de winter valt er ~.|sneuw,sneew|eeuw',
- 'nieuw|Ik heb een ~e fiets.|niew,nuw|ieuw','duw|Geef me geen ~.|duuw,du|uw','draai|Ik maak een ~ op de wip.|drai,dray|aai','kooi|De vogel zit in een ~.|koi,kooj|ooi',
- 'leeuw|De ~ is de koning van de dieren.|leuw,leew|eeuw','koei|Ik heb een ~ op mijn arm.|kooi§Kooi is een ander woord.,koej|oei','zaaien|We gaan zaadjes ~.|zaien,zajen|aai','ruw|Het hout is ~.|ruuw,ru|uw']);
+ 'haai|Een ~ heeft scherpe tanden.|haay,haaj|aai','mooi|Wat een ~ tekening!|moi,mooj|ooi','groei|Die plant ~t snel.|groi,groej|oei','sneeuw|In de winter valt er ~.|sneuw,sneew|eeuw',
+ 'nieuw|Ik heb een ~e fiets.|niew,nuw|ieuw','duw|Geef me geen ~.|duuw,du|uw','draai|Ik maak een ~ op de wip.|drai,dray|aai','kooi|De vogel zit in een ~.|koy,kooj|ooi',
+ 'leeuw|De ~ is de koning van de dieren.|leuw,leew|eeuw','koei|Ik heb een ~ op mijn arm.|koeij,koej|oei','zaaien|We gaan zaadjes ~.|zaien,zajen|aai','ruw|Het hout is ~.|ruuw,ru|uw']);
 P(S_('S2.hoofdletters',2,'leestekens','Vraagteken, uitroepteken en namen','Een vraag eindigt met een vraagteken: Kom je spelen? Een zin die je hard roept, bijvoorbeeld als je schrikt, eindigt met een uitroepteken: Pas op! Namen van mensen, dieren, plaatsen en straten krijgen een hoofdletter.',{flits:true,tag:'hoofdletter'}),[
  'Welk teken hoort aan het eind? <i>Kom je bij mij spelen</i>|?|.§Het is een vraag: vraagteken.|!|,',
  'Welk teken hoort aan het eind? <i>Pas op, de pan is heet</i>|!|?§Het is geen vraag.|,|:',
@@ -2434,20 +2468,20 @@ P(S_('S2.woordbeeld',2,'regels','Woorden met -je, -tje en -pje','Een verkleinwoo
 
 // ---------- Niveau 3 (groep 5) ----------
 sp('S3.verdubbelen',3,'regels','Eén of twee medeklinkers (klankgroepen)',KAT.VERDUBBEL,[
- 'bomen|In het bos staan veel ~.|bommen,boomen|bo-men','bommen|In de oorlog vielen ~.|bomen,boommen|bom-men','ramen|We lappen de ~.|rammen,raamen|ra-men','katten|Wij hebben twee ~.|katen,kaaten|kat-ten',
- 'manen|Een leeuw heeft lange ~.|mannen,maanen|ma-nen','mannen|Drie ~ dragen de kast.|manen,maanen|man-nen','zeker|Weet je het ~?|zekker,zeeker|ze-ker','bakker|De ~ bakt brood.|baker,baaker|bak-ker',
+ 'zomer|Het is ~, dus we gaan zwemmen.|zommer,zoomer|zo-mer','jassen|Aan de kapstok hangen veel ~.|jasen,jaassen|jas-sen','water|Ik drink een glas ~.|watter,waater|wa-ter','katten|Wij hebben twee ~.|katen,kaaten|kat-ten',
+ 'koning|De ~ draagt een kroon.|konning,kooning|ko-ning','kussen|Ik slaap op een zacht ~.|kusen,kuussen|kus-sen','zeker|Weet je het ~?|zekker,zeeker|ze-ker','zitten|Wij ~ op de bank.|ziten,zieten|zit-ten',
  'lopen|We ~ naar het park.|loppen,loopen|lo-pen','pakken|Ik moet mijn tas ~.|paken,paaken|pak-ken','tafel|Het bord staat op ~.|taffel,taafel|ta-fel','sokken|Ik trek mijn ~ aan.|soken,sookken|sok-ken',
- 'beker|Ik drink uit een ~.|bekker,beeker|be-ker','ballen|We spelen met drie ~.|balen,baallen|bal-len','straten|In de stad zijn veel ~.|stratten,straaten|stra-ten','pennen|In mijn etui zitten vier ~.|penen,peenen|pen-nen']);
+ 'beker|Ik drink uit een ~.|bekker,beeker|be-ker','tassen|Wij dragen zware ~.|tasen,taassen|tas-sen','straten|In de stad zijn veel ~.|stratten,straaten|stra-ten','bussen|Er rijden twee ~ door de straat.|busen,buusen|bus-sen']);
 sp('S3.verlengen',3,'regels','d of t aan het eind: verlengen',KAT.VERLENG,[
- 'hond|De ~ blaft.|hont,hondt|honden','paard|Ik rijd op een ~.|paart,paardt|paarden','kind|Er speelt een ~ in de tuin.|kint,kindt|kinderen','bed|Ik lig in mijn ~.|bet,bedt|bedden',
- 'hand|Geef me je ~.|hant,handt|handen','kast|Mijn kleren liggen in de ~.|kasd,kastt|kasten','land|Nederland is een klein ~.|lant,landt|landen','brood|Ik eet ~ met kaas.|broot,broodt|broden',
- 'rond|Een bal is ~.|ront,rondt|ronde','koud|Het water is ~.|kout,koudt|koude','web|De spin maakt een ~.|wep,webb|webben','goed|Dat heb je ~ gedaan.|goet,goedt|goede',
- 'wit|De sneeuw is ~.|wid,witt|witte','held|Jij bent mijn ~!|helt,heldt|helden','tand|Mijn ~ is los.|tant,tandt|tanden','krab|Op het strand loopt een ~.|krap§Krap betekent iets anders: net genoeg.,krabb|krabben']);
+ 'hond|De ~ blaft.|hont,hondt|honden','woord|Dat ~ is moeilijk.|woort,woordt|woorden','kind|Er speelt een ~ in de tuin.|kint,kindt|kinderen','bed|Ik lig in mijn ~.|bett,bedt|bedden',
+ 'hand|Geef me je ~.|hant,handd|handen','kast|Mijn kleren liggen in de ~.|kasd,kastt|kasten','land|Nederland is een klein ~.|lant,landd|landen','brood|Ik eet ~ met kaas.|broot,broodt|broden',
+ 'rond|Een bal is ~.|ront,rondd|ronde','koud|Het water is ~.|koutt,koudt|koude','web|De spin maakt een ~.|wepp,webb|webben','goed|Dat heb je ~ gedaan.|goet,goedt|goede',
+ 'wit|De sneeuw is ~.|wid,witt|witte','vriend|Sam is mijn beste ~.|vrient,vriendt|vrienden','tand|Mijn ~ is los.|tant,tandd|tanden','krab|Op het strand loopt een ~.|krapp,krabb|krabben']);
 sp('S3.ei-ij',3,'klanken','ei of ij, au of ou',KAT.WEET,[
- 'ijs|Ik eet een ~je.|eis§Eis is een ander woord.,eiz|','trein|We gaan met de ~.|trijn,train|','klein|De muis is ~.|klijn,klain|','tijd|Hoe laat is het? Ik heb geen ~.|teid,tijt|Verleng: tijden.',
+ 'ijs|Ik eet een ~je.|eiss,eiz|','trein|We gaan met de ~.|trijn,treyn|','klein|De muis is ~.|klijn,klain|','tijd|Hoe laat is het? Ik heb geen ~.|teid,tijt|Verleng: tijden.',
  'pijn|Ik heb ~ in mijn buik.|pein,peijn|','geit|De ~ eet gras.|gijt,geid|','fijn|Wat ~ dat je er bent!|fein,fain|','dijk|Achter de ~ ligt de zee.|deik,dijg|',
- 'blauw|De lucht is ~.|blouw,blau|','oud|Mijn opa is heel ~.|aud,out|Verleng: oude.','touw|We springen over het ~.|tauw,tou|','pauw|Een ~ heeft prachtige veren.|pouw,pau|',
- 'zout|Er zit veel ~ in chips.|zaut,zoud|','saus|Ik wil ~ op mijn friet.|sous,saaus|','koud|Het ijs is ~.|kaud,kout|Verleng: koude.','vrouw|Die ~ is mijn tante.|vrauw,vrou|']);
+ 'blauw|De lucht is ~.|blouw,blau|','oud|Mijn opa is heel ~.|aud,oudt|Verleng: oude.','touw|We springen over het ~.|tauw,tou|','pauw|Een ~ heeft prachtige veren.|pouw,pau|',
+ 'zout|Er zit veel ~ in chips.|zaut,zoud|','saus|Ik wil ~ op mijn friet.|sous,saaus|','koud|Het ijs is ~.|kaud,kouwd|Verleng: koude.','vrouw|Die ~ is mijn tante.|vrauw,vrou|']);
 WWT(S_('S3.ww-tt',3,'werkwoorden','Werkwoord: ik loop, hij loopt, wij lopen'),[
  'lopen|loop|liep|gelopen|h|naar huis|','werken|werk|werkte|gewerkt|h|in de tuin|','spelen|speel|speelde|gespeeld|h|op het plein|','fietsen|fiets|fietste|gefietst|z|naar school|',
  'maken|maak|maakte|gemaakt|h|een tekening|','lezen|lees|las|gelezen|h|een boek|','zwemmen|zwem|zwom|gezwommen|h|in het meer|','slapen|slaap|sliep|geslapen|h|in een tent|',
@@ -2467,13 +2501,13 @@ P(S_('S3.leestekens',3,'leestekens','Punt, vraagteken, uitroepteken en hoofdlett
 // ---------- Niveau 4 (groep 6) ----------
 sp('S4.ig-lijk',4,'regels','-ig, -lijk en -isch',KAT.IG,[
  'gezellig|Het is ~ op het feest.|gezelluk,gezellich|Je hoort -uhg, je schrijft -ig.','vrolijk|Ze heeft een ~ lied.|vroluk,vrolijg|Je hoort -luhk, je schrijft -lijk.','prettig|Ik vind het ~ hier.|prettuch,prettich|Je hoort -uhg, je schrijft -ig.','eerlijk|Wees altijd ~.|eerluk,eerlek|Je hoort -luhk, je schrijft -lijk.',
- 'handig|Een zakmes is ~.|handuch,handich|-ig, nooit -ich.','duidelijk|Je uitleg is heel ~.|duideluk,duidelijkt|-lijk.','logisch|Dat is toch ~?|logies,logis|-isch klinkt als -ies.','gelukkig|Ik ben ~.|gelukkuch,gelukkich|-ig.',
+ 'handig|Een zakmes is ~.|handuch,handich|-ig, nooit -ich.','duidelijk|Je uitleg is heel ~.|duideluk,duidelijkt|-lijk.','logisch|Dat is toch ~?|logiesch,logis|-isch klinkt als -ies.','gelukkig|Ik ben ~.|gelukkuch,gelukkich|-ig.',
  'moeilijk|De som is ~.|moeiluk,moeilek|-lijk.','zonnig|Het is ~ weer.|zonnuch,zonnich|-ig.','praktisch|Die tas is erg ~.|praktis,praktiesch|-isch.','vriendelijk|De buurman is ~.|vriendeluk,vriendelijck|-lijk.',
  'nieuwsgierig|Ik ben ~ naar het einde.|nieuwsgieruch,nieuwsgierich|-ig.','eigenlijk|Wat wil je ~?|eigenluk,eigelijk|-lijk.']);
 sp('S4.g-ch',4,'klanken','g of ch, en woorden met -cht',KAT.WEET,[
- 'lachen|We moeten erg ~.|lagen§Lagen is een ander woord.,lacgen|','liegen|Je mag niet ~.|liechen,lieggen|','dag|Fijne ~!|dach,dagg|Verleng: dagen.','zacht|Het kussen is ~.|zagt,zach|',
+ 'lachen|We moeten erg ~.|lagchen,lacgen|','liegen|Je mag niet ~.|liechen,lieggen|','dag|Fijne ~!|dach,dagg|Verleng: dagen.','zacht|Het kussen is ~.|zagt,zach|',
  'lucht|In de ~ vliegt een vogel.|lugt,luchd|','vlag|De ~ wappert.|vlach,flag|Verleng: vlaggen.','kachel|De ~ brandt.|kagel,kaggel|','vliegtuig|Het ~ stijgt op.|vliechtuig,vliegtuich|tuig met een g.',
- 'echt|Is dat ~ waar?|egt,ech|','zeggen|Wat wil je ~?|zechen,zegen|','gracht|In Amsterdam vaar je door de ~.|gragt,grach|','berg|We klimmen op een ~.|berch,berrg|Verleng: bergen.']);
+ 'echt|Is dat ~ waar?|egt,ech|','zeggen|Wat wil je ~?|zechen,zegchen|','gracht|In Amsterdam vaar je door de ~.|gragt,grach|','berg|We klimmen op een ~.|berch,berrg|Verleng: bergen.']);
 WWT(S_('S4.ww-tt',4,'werkwoorden','Werkwoord tegenwoordige tijd: alle personen'),[
  'werken|werk|werkte|gewerkt|h|in de tuin|','spelen|speel|speelde|gespeeld|h|op het plein|','fietsen|fiets|fietste|gefietst|z|naar school|','lopen|loop|liep|gelopen|h|naar huis|',
  'zwemmen|zwem|zwom|gezwommen|h|in het meer|','schrijven|schrijf|schreef|geschreven|h|een brief|','lezen|lees|las|gelezen|h|een boek|','kijken|kijk|keek|gekeken|h|naar de film|',
@@ -2656,7 +2690,7 @@ SB(S_('S8.saboteur',8,'werkwoorden','Zoek de fout: werkwoorden in langere zinnen
 // ---------- Niveau 9 (vwo 3 / 2F→3F) ----------
 sp('S9.lastig',9,'leenwoorden','Woorden die vaak fout gaan',KAT.LASTIG,[
  'onmiddellijk|Kom ~ hier!|onmiddelijk,onmidellijk|on + middel + lijk: twee keer dubbel.','interessant|Wat een ~ boek!|intressant,interresant|in-te-res-sant.','definitief|De uitslag is ~.|difinitief,definitiev|de-fi-ni-tief.','enthousiast|De klas reageerde ~.|entousiast,enthoesiast|Met th, en -ou- klinkt als oe.',
- 'trouwens|Ik ga ~ ook.|trouwes,trouwen|Met -ens.','eventueel|We kunnen ~ morgen afspreken.|eventuëel,evenueel|e-ven-tu-eel.','parallel|De lijnen lopen ~.|paralel,parralel|Eén r, twee keer l: pa-ral-lel.','bibliotheek|Ik leen een boek in de ~.|biebliotheek,bibliotheck|Met th: bi-bli-o-theek.',
+ 'trouwens|Ik ga ~ ook.|trouwes,trauwens|Met -ens.','eventueel|We kunnen ~ morgen afspreken.|eventuëel,evenueel|e-ven-tu-eel.','parallel|De lijnen lopen ~.|paralel,parralel|Eén r, twee keer l: pa-ral-lel.','bibliotheek|Ik leen een boek in de ~.|biebliotheek,bibliotheck|Met th: bi-bli-o-theek.',
  'accommodatie|De ~ was erg luxe.|accomodatie,acommodatie|Dubbel c en dubbel m.','commissie|De ~ neemt een besluit.|comissie,commisie|Dubbel m, dubbel s.','tegenwoordig|~ heeft iedereen een telefoon.|tegewoordig,tegenwoordich|tegen + woordig.','categorie|In welke ~ val jij?|catagorie,kategorie|ca-te-go-rie.',
  'vanzelfsprekend|Het is niet ~ dat je wint.|vanzelf sprekend,vanzelfsprekent|Aaneen, verleng: vanzelfsprekende.','sowieso|Ik kom ~.|zowiezo,sowiezo|Met s en w.']);
 P(S_('S9.aaneen',9,'regels','Aaneen of los: samenstellingen en vaste combinaties','Een samenstelling schrijf je aan elkaar: voetbalveld, schoolreisje, zonnebrandcrème. Vaste woordgroepen schrijf je los: ten slotte, op dit moment, in plaats van. Let op het verschil in betekenis: tenminste (in elk geval) en ten minste (minimaal).',{tag:'tussenn'}),[
@@ -2804,12 +2838,12 @@ VG(Z_('Z1.zinsbouw',1,'zinsbouw','Woorden in de goede volgorde','Een zin begint 
  'Zet de woorden in de goede volgorde.|Wij # gaan # naar # school.','Zet de woorden in de goede volgorde.|Mama # leest # een # boek.','Zet de woorden in de goede volgorde.|De # zon # is # heet.',
  'Zet de woorden in de goede volgorde.|Het # paard # rent # snel.','Zet de woorden in de goede volgorde.|Ik # zie # een # vis.','Zet de woorden in de goede volgorde.|Lisa # zit # op # de # bank.']);
 P(Z_('Z1.zin',1,'zinsbouw','Is het een zin?','Een zin vertelt iets helemaal. Hij begint met een hoofdletter en eindigt met een punt, vraagteken of uitroepteken. "De hond" is geen zin: je weet niet wat de hond doet.',{flits:true,tag:'zinsdeel'}),[
- 'Welke is een hele zin?|De hond blaft.|De hond.§Wat doet de hond? Er ontbreekt iets.|blaft hard§Wie blaft er?|De hond en',
- 'Welke is een hele zin?|Ik speel buiten.|Ik buiten.§Wat doe je buiten?|speel buiten§Wie speelt er?|Ik speel en',
- 'Welke is een hele zin?|Papa kookt soep.|Papa soep.§Wat doet papa?|kookt soep§Wie kookt er?|Papa en soep',
- 'Welke is een hele zin?|Wij lezen een boek.|Wij een boek.§Wat doen wij?|lezen boek§Wie leest er?|een boek lezen',
- 'Welke is een hele zin?|De vogel vliegt weg.|De vogel weg.|vliegt weg|De vogel en de',
- 'Welke is een hele zin?|Ik heb dorst.|Ik dorst.|heb dorst|dorst heb',
+ 'Welke zin is helemaal af?|De hond blaft.|De hond.§Wat doet de hond? Er ontbreekt iets.|blaft hard§Wie blaft er?|De hond en',
+ 'Welke zin is helemaal af?|Ik speel buiten.|Ik buiten.§Wat doe je buiten?|speel buiten§Wie speelt er?|Ik speel en',
+ 'Welke zin is helemaal af?|Papa kookt soep.|Papa soep.§Wat doet papa?|kookt soep§Wie kookt er?|Papa en soep',
+ 'Welke zin is helemaal af?|Wij lezen een boek.|Wij een boek.§Wat doen wij?|lezen boek§Wie leest er?|een boek lezen',
+ 'Welke zin is helemaal af?|De vogel vliegt weg.|De vogel weg.|vliegt weg|De vogel en de',
+ 'Welke zin is helemaal af?|Ik heb dorst.|Ik dorst.|heb dorst|dorst heb',
  'uitleg:Een hele zin zegt wie iets doet en wat hij doet.']);
 T(Z_('Z1.woordsoort',1,'woordsoorten','Tik het ding of dier aan','Een woord voor een mens, dier of ding kun je tellen en je kunt er "de" of "het" voor zetten: de kat, het huis.',{tag:'woordsoort'}),[
  'Tik het dier aan.|De *kat* is zwart.|Een kat is een dier.','Tik het dier aan.|Ik zie een *koe*.|Een koe is een dier.','Tik het ding aan.|De *bal* is rood.|Een bal is een ding.',
@@ -2856,7 +2890,7 @@ VG(Z_('Z3.verhaal',3,'schrijven','Een verhaal in de goede volgorde','Een verhaal
  'Zet de zinnen in de goede volgorde.|Je hebt een glas, water en een rietje nodig. # Vul het glas met water. # Zet het rietje in het glas. # Blaas zachtjes: je ziet belletjes.']);
 T(Z_('Z3.bijvnw',3,'woordsoorten','Tik het bijvoeglijk naamwoord aan','Een bijvoeglijk naamwoord zegt hoe iets of iemand is: een <b>rode</b> fiets, de hond is <b>lief</b>. Je vindt het met de vraag: hoe is het?',{tag:'woordsoort'}),[
  'Tik het woord aan dat zegt hoe iets is.|Ik heb een *rode* fiets.|Rood zegt hoe de fiets is.','Tik het woord aan dat zegt hoe iets is.|De soep is *heet*.|Heet zegt hoe de soep is.',
- 'Tik het woord aan dat zegt hoe iets is.|Wat een *grote* hond!|Groot zegt hoe de hond is.','Tik het woord aan dat zegt hoe iets is.|Mijn oma is heel *lief*.|Lief zegt hoe oma is.',
+ 'Tik het woord aan dat zegt hoe iets is.|Wat een *grote* hond!|Groot zegt hoe de hond is.','Tik het woord aan dat zegt hoe iets is.|Mijn oma is *lief*.|Lief zegt hoe oma is.',
  'Tik het woord aan dat zegt hoe iets is.|We wonen in een *oud* huis.|Oud zegt hoe het huis is.','Tik het woord aan dat zegt hoe iets is.|De *kleine* muis piept.|Klein zegt hoe de muis is.',
  'Tik het woord aan dat zegt hoe iets is.|Het water is *koud*.|Koud zegt hoe het water is.','Tik het woord aan dat zegt hoe iets is.|Ze draagt een *gele* jas.|Geel zegt hoe de jas is.']);
 ZD(Z_('Z3.pv',3,'zinsdelen','De persoonsvorm vinden',ZINSDEEL_UITLEG.pv,{flits:true}),'pv',[
@@ -2878,7 +2912,7 @@ ZD(Z_('Z4.onderwerp',4,'zinsdelen','Het onderwerp vinden',ZINSDEEL_UITLEG.o,{fli
  '[o:De hond] [pv:blaft] [bb:naar de postbode].','[bb:Morgen] [pv:komt] [o:mijn tante] [bb:op bezoek].','[o:Mijn broer en ik] [pv:spelen] [lv:een spel].','[pv:Heb] [o:jij] [lv:mijn pen] [wg:gezien]?',
  '[bb:Op zaterdag] [pv:gaan] [o:wij] [bb:naar de markt].','[o:Het meisje met de rode jas] [pv:zwaait] [bb:naar ons].','[o:De kinderen van groep zes] [pv:maken] [lv:een musical].','[bb:Gisteren] [pv:won] [o:ons team] [lv:de wedstrijd].']);
 T(Z_('Z4.woordsoorten',4,'woordsoorten','Lidwoord, zelfstandig naamwoord of bijvoeglijk naamwoord','Lidwoorden: de, het, een. Een zelfstandig naamwoord is een mens, dier, ding of begrip (je kunt er de/het voor zetten). Een bijvoeglijk naamwoord zegt hoe iets is.',{tag:'woordsoort'}),[
- 'Tik het lidwoord aan.|*Het* konijn eet een wortel.|Het is een lidwoord.','Tik het zelfstandig naamwoord aan.|Mijn *vriendin* is lief.|Je kunt zeggen: de vriendin.','Tik het bijvoeglijk naamwoord aan.|We hebben een *gezellig* feest.|Gezellig zegt hoe het feest is.',
+ 'Tik het lidwoord aan.|*Het* konijn eet wortels.|Het is een lidwoord.','Tik het zelfstandig naamwoord aan.|Mijn *vriendin* is lief.|Je kunt zeggen: de vriendin.','Tik het bijvoeglijk naamwoord aan.|We hebben een *gezellig* feest.|Gezellig zegt hoe het feest is.',
  'Tik het zelfstandig naamwoord aan.|De *vrijheid* is belangrijk.|Ook een begrip is een zelfstandig naamwoord: de vrijheid.','Tik het lidwoord aan.|Ik zie *een* vogel.|Een is een lidwoord.','Tik het bijvoeglijk naamwoord aan.|De taart is *lekker*.|Lekker zegt hoe de taart is.',
  'Tik het zelfstandig naamwoord aan.|Ze heeft veel *verdriet*.|Ook een gevoel is een zelfstandig naamwoord: het verdriet.','Tik het bijvoeglijk naamwoord aan.|Dat is een *moeilijke* som.|Moeilijk zegt hoe de som is.']);
 VG(Z_('Z4.brief',4,'schrijven','Een brief of e-mail opbouwen','Een brief heeft een vaste opbouw: aanhef (Beste …), inleiding (waarom schrijf je), kern (wat wil je vertellen of vragen), slot (bedanken of afsluiten) en een groet met je naam.'),[
@@ -2905,7 +2939,7 @@ ZD(Z_('Z5.wg',5,'zinsdelen','Het werkwoordelijk gezegde',ZINSDEEL_UITLEG.wg,{ver
  '[o:Wij] [pv:hebben] [lv:een taart] [wg:gebakken].','[o:Ik] [pv:ga] [bb:morgen] [wg:zwemmen].','[o:De film] [pv:wordt] [bb:vanavond] [wg:uitgezonden].','[o:Mijn moeder] [pv:moet] [bb:vandaag] [bb:lang] [wg:werken].',
  '[o:Sem] [pv:heeft] [lv:zijn fiets] [wg:laten] [wg:repareren].','[o:Jullie] [pv:zijn] [bb:te laat] [wg:gekomen].','[o:Zij] [pv:probeert] [lv:het raadsel] [wg:op te lossen].','[bb:Morgen] [pv:zal] [o:de juf] [lv:de toetsen] [wg:nakijken].']);
 T(Z_('Z5.voornaamwoord',5,'woordsoorten','Persoonlijke en bezittelijke voornaamwoorden','Een persoonlijk voornaamwoord staat in plaats van een naam: ik, jij, hij, zij, wij, jullie, mij, hem, haar, ons. Een bezittelijk voornaamwoord zegt van wie iets is: mijn, jouw, zijn, haar, ons, hun.',{tag:'woordsoort'}),[
- 'Tik het bezittelijk voornaamwoord aan.|Dit is *mijn* fiets.|Mijn zegt van wie de fiets is.','Tik het persoonlijk voornaamwoord aan.|Gisteren zag ik *hem* in de winkel.|Hem staat in plaats van een naam.',
+ 'Tik het bezittelijk voornaamwoord aan.|Dit is *mijn* fiets.|Mijn zegt van wie de fiets is.','Tik het persoonlijk voornaamwoord aan.|Gisteren zag Lisa *hem* in de winkel.|Hem staat in plaats van een naam.',
  'Tik het bezittelijk voornaamwoord aan.|De kinderen pakken *hun* tassen.|Hun zegt van wie de tassen zijn.','Tik het persoonlijk voornaamwoord aan.|Lisa belt *ons* morgen.|Ons staat hier in plaats van namen.',
  'Tik het bezittelijk voornaamwoord aan.|Is dat *jouw* jas?|Jouw zegt van wie de jas is.','Tik het persoonlijk voornaamwoord aan.|Mag *ik* even?|Ik staat in plaats van je naam.',
  'Tik het bezittelijk voornaamwoord aan.|Mila zoekt *haar* sleutels.|Haar zegt hier van wie de sleutels zijn.','Tik het persoonlijk voornaamwoord aan.|Opa gaf *haar* een cadeau.|Haar staat hier in plaats van een naam.']);
@@ -2957,10 +2991,10 @@ V3(Z_('Z6.schrijven',6,'schrijven','Schrijven voor een lezer','Denk bij schrijve
 // ---------- Niveau 7 (vwo 1 / 2F) ----------
 ZD(Z_('Z7.mv',7,'zinsdelen','Het meewerkend voorwerp',ZINSDEEL_UITLEG.mv,{verwar:['Z6.lv']}),'mv',[
  '[o:Ik] [pv:geef] [mv:mijn moeder] [lv:een bos bloemen].','[o:De juf] [pv:leest] [mv:de klas] [lv:een verhaal] [wg:voor].','[o:Opa] [pv:stuurde] [lv:een kaart] [mv:aan mijn zus].','[o:Wij] [pv:hebben] [mv:de buren] [lv:een taart] [wg:gebracht].',
- '[pv:Wil] [o:jij] [mv:mij] [lv:het zout] [wg:geven]?','[o:Sem] [pv:vertelde] [mv:zijn vrienden] [lv:een geheim].','[o:De burgemeester] [pv:overhandigde] [lv:de prijs] [mv:aan de winnaar].','[o:Ik] [pv:koop] [mv:voor mijn vader] [lv:een das].']);
+ '[pv:Wil] [o:jij] [mv:mij] [lv:het zout] [wg:geven]?','[o:Sem] [pv:vertelde] [mv:zijn vrienden] [lv:een geheim].','[o:De burgemeester] [pv:overhandigde] [lv:de prijs] [mv:aan de winnaar].','[o:Ik] [pv:bied] [mv:de nieuwe leerling] [lv:een snoepje] [wg:aan].']);
 ZD(Z_('Z7.bb',7,'zinsdelen','Bijwoordelijke bepalingen',ZINSDEEL_UITLEG.bb,{verwar:['Z7.mv']}),'bb',[
- '[o:Wij] [pv:gaan] [bb:morgen] [bb:naar het museum].','[bb:Na school] [pv:speelt] [o:Sem] [lv:voetbal].','[o:De trein] [pv:vertrok] [bb:te laat].','[bb:Vanwege de regen] [pv:werd] [o:de wedstrijd] [wg:afgelast].',
- '[o:Mijn zus] [pv:zingt] [bb:prachtig].','[bb:In Spanje] [pv:is] [o:het] [ng:warm].','[o:Ik] [pv:heb] [bb:hard] [wg:gewerkt].','[bb:Waarschijnlijk] [pv:komt] [o:opa] [bb:vanavond].']);
+ '[o:Wij] [pv:gaan] [bb:morgen] [wg:zwemmen].','[bb:Na school] [pv:speelt] [o:Sem] [lv:voetbal].','[o:De trein] [pv:vertrok] [bb:te laat].','[bb:Vanwege de regen] [pv:werd] [o:de wedstrijd] [wg:afgelast].',
+ '[o:Mijn zus] [pv:zingt] [bb:prachtig].','[bb:In Spanje] [pv:is] [o:het] [ng:warm].','[o:Ik] [pv:heb] [bb:hard] [wg:gewerkt].','[o:Opa] [pv:komt] [bb:vanavond].']);
 P(Z_('Z7.hunhen',7,'formuleren','Hun, hen of zij; die of dat','Hun en hen gaan over personen. Onderwerp: zij (Zij lopen). Na een voorzetsel: hen (met hen, voor hen). Meewerkend voorwerp zonder voorzetsel: hun (Ik geef hun een boek). Bezit: hun (hun fiets). Die/dat: de-woord → die (de man die), het-woord → dat (het huis dat).',{tag:'stijl'}),[
  'Welk woord past? <i>___ hebben de wedstrijd gewonnen.</i>|Zij|Hun§Hun kan geen onderwerp zijn.|Hen§Hen kan geen onderwerp zijn.',
  'Welk woord past? <i>Ik ga met ___ naar de film.</i>|hen|hun§Na een voorzetsel (met) gebruik je hen.|zij',
@@ -3331,10 +3365,10 @@ P({id:'W3.verwar',niv:3,dom:'W',sub:'context',naam:'Verwarwoorden: leren of lene
  'Kies het goede woord: "Mag ik jouw gum even ___?"|lenen|leren§Leren is kennis opdoen; een gum krijg je tijdelijk: lenen.|lennen',
  'Kies het goede woord: "De juf gaat ons vandaag breuken ___."|leren|lenen§Je krijgt geen breuk te leen; de juf geeft uitleg: leren.|lezen',
  'Kies het goede woord: "Ik ___ het boek op tafel."|leg|lig§Je doet het boek neer: leggen. Het boek ligt daarna.|lag',
- 'Kies het goede woord: "De kat ___ in de zon."|ligt|legt§De kat doet niets neer; hij is plat: liggen.|lag',
+ 'Kies het goede woord: "De kat ___ in de zon."|ligt|legt§De kat doet niets neer; hij is plat: liggen.|ligd',
  'Kies het goede woord: "Wil jij de borden op tafel ___?"|zetten|zitten§Borden kunnen niet zitten; je plaatst ze: zetten.|zitte',
  'Kies het goede woord: "Ik ga op de bank ___."|zitten|zetten§Jij zelf gaat zitten. Iets anders neerplaatsen is zetten.|zet',
- 'Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."|lenen|leren|leren',
+ 'Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."|lenen|leren§Leren is kennis opdoen; een pen krijg je tijdelijk: lenen.|leenen',
  'Kies het goede woord: "Mijn sleutels ___ op het kastje."|liggen|leggen§Ze worden niet neergelegd; ze zijn daar al: liggen.|liggen gaan',
 ]);
 P({id:'W4.verwar',niv:4,dom:'W',sub:'context',naam:'Verwarwoorden: kennen of kunnen, als of dan',
@@ -3350,7 +3384,7 @@ P({id:'W4.verwar',niv:4,dom:'W',sub:'context',naam:'Verwarwoorden: kennen of kun
 ]);
 P({id:'W5.gevoel',niv:5,dom:'W',sub:'betekenis',naam:'Woorden voor gevoel en karakter',
   uitleg:'Hoe preciezer je een gevoel of karakter beschrijft, hoe beter je tekst. Niet alleen "boos", maar ook: geïrriteerd (een beetje), woedend (heel erg). Kijk naar wat iemand doet of zegt.'},[
- 'Iemand die nooit opgeeft, ook als het moeilijk is, is …|volhardend|koppig§Koppig is: niet willen luisteren. Volhardend is: doorzetten.|lui|verlegen',
+ 'Iemand die nooit opgeeft, ook als het moeilijk is, is …|volhardend|vergeetachtig§Vergeetachtig is: dingen snel vergeten. Volhardend is: doorzetten.|lui|verlegen',
  'Iemand die een beetje boos is omdat iets steeds misgaat, is …|geïrriteerd|woedend§Woedend is heel erg boos.|tevreden|opgelucht',
  'Na een spannende toets hoor je dat je geslaagd bent. Je bent …|opgelucht|teleurgesteld§Teleurgesteld ben je als iets tegenvalt.|jaloers|beschaamd',
  'Iemand die graag opschept over zichzelf, is …|opschepperig|bescheiden§Bescheiden is juist het tegenovergestelde.|behulpzaam|nieuwsgierig',
@@ -5465,6 +5499,19 @@ function ditKunJeNuHtml(){
 
 // ===== Instaptoets (plaatsing) en formatieve taaltoets per niveau =====
 const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.opties||Math.random()<.65?'open':'mc' };
+// Vaste regel: nooit meer dan twee meerkeuzevragen achter elkaar, ook niet in een toets.
+const TOETS_VORMEN = ['open','mc','tik','volgorde','koppel','sab','tabel'];
+function nietMcVormen(ld){ const v=[]; if(ld.tik) v.push('tik'); if(ld.volg) v.push('volgorde'); if(ld.koppel) v.push('koppel'); if(ld.antw) v.push('open'); return v }
+function maakNietMc(ld,bron){ for(const vorm of shuffle(nietMcVormen(ld))){ try{ const it=maakItem(ld.id,{trede:3,vorm,bron}); if(it.vorm!=='mc') return it }catch(e){} } return null }
+// in een lijst: na twee meerkeuzevragen wordt de derde een andere vorm (zelfde leerdoel, of een ander leerdoel uit hetzelfde domein)
+function geenDrieMc(items,bron){
+  for(let i=2;i<items.length;i++){ if(!(items[i].vorm==='mc'&&items[i-1].vorm==='mc'&&items[i-2].vorm==='mc')) continue;
+    let n=maakNietMc(LD[items[i].ld],bron);
+    if(!n){ for(const ld of shuffle(LDS.filter(l=>l.dom===items[i].dom&&l.niv===items[i].niv&&!l.oefen))){ n=maakNietMc(ld,bron); if(n) break } }
+    if(!n&&!items.some((x,k)=>k>i&&x.vorm!=='mc')){ for(const ld of shuffle(LDS.filter(l=>l.niv===items[i].niv&&!l.oefen))){ n=maakNietMc(ld,bron); if(n) break } }
+    if(n) items[i]=n; else { const j=items.findIndex((x,k)=>k>i&&x.vorm!=='mc'); if(j>0){ const t=items[i]; items[i]=items[j]; items[j]=t } } }
+  return items;
+}
 
 const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
@@ -5483,7 +5530,18 @@ function instapVorm(ld){ if(!ld.antw) return 'mc'; if(ld.opties&&typeof invoerSt
 function instapVraag(){
   const d=DOMEINEN[SES.log.length%4].id; let l=toetsLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=toetsLds(SES.k,d);
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
-  const vorm=instapVorm(ld); let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'});
+  const vorm=instapVorm(ld); let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!TOETS_VORMEN.includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'});
+  // twee meerkeuzevragen gehad? dan nu typen, tikken, een zin maken of koppelen
+  const vormen=SES.vormen=SES.vormen||[];
+  if(it.vorm==='mc'&&vormen.slice(-2).length===2&&vormen.slice(-2).every(v=>v==='mc')){
+    let n=maakNietMc(ld,'instap'); if(!n) for(const x of shuffle(l)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } }
+    // dit domein heeft op dit niveau alleen meerkeuze (bijvoorbeeld lezen): neem dan een vraag uit een ander domein
+    if(!n){ const alle=shuffle(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id))); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
+    if(n) it=n }
+  // nooit twee keer dezelfde vraag in één instaptoets
+  const sleutel=x=>[vraagTekstVan(x),x.tekst,x.antw,(x.opties||[]).filter(o=>o.goed).map(o=>o.t).join(),JSON.stringify([x.paren||x.koppel||null,x.stappen||null,x.tik?x.tik.woorden:null])].map(y=>String(y||'').replace(/<[^>]+>/g,'').trim()).join('|'), gehad=SES.vragen=SES.vragen||[];
+  for(let poging=0;gehad.includes(sleutel(it))&&poging<25;poging++){ const x=poging<15?LD[it.ld]:l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
+  gehad.push(sleutel(it)); vormen.push(it.vorm);
   SES.blok=[it]; SES.bi=0;
 }
 function startInstap(){
@@ -5569,7 +5627,7 @@ function startToets(n){
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
   for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items[j]=it } }
   if(!items.some(x=>x.vorm==='sab')){ const kan=items.map((x,i)=>i).filter(i=>LD[items[i].ld].sab); if(kan.length){ const i=kan[Math.floor(Math.random()*kan.length)]; items[i]=maakItem(items[i].ld,{trede:3,vorm:'sab',bron:'toets'}) } }
-  SES={soort:'toets',titel:'Taaltoets Niveau '+n,niv:n,herk,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now()};
+  SES={soort:'toets',titel:'Taaltoets Niveau '+n,niv:n,herk,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now()};
   volgendeItem();
 }
 // Slaagregel met doortoetsen. Met 6 vragen per domein en 80% in álle domeinen zakte een leerling die 85% echt
@@ -5587,7 +5645,7 @@ function toetsVerlengen(){
   const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
   const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(toetsLds(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
     for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); extra.push(it) } });
-  SES.items=SES.items.concat(shuffle(extra)); SES.n=SES.items.length;
+  SES.items=SES.items.slice(0,SES.i).concat(geenDrieMc(SES.items.slice(SES.i).concat(shuffle(extra)),'toets')); SES.n=SES.items.length;
   melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
   return true;
 }
@@ -6343,7 +6401,7 @@ function maakToetsVolgensWijzer(e,bron){
   slots.forEach(x=>{ const lds=shuffle(LDS.filter(l=>l.niv===x.niv&&l.dom===x.dom&&!l.oefen)).sort((a,b)=>(b.ctx?1:0)-(a.ctx?1:0)); let gekozen=null;
     const vrij=lds.filter(l=>!items.some(y=>y.ld===l.id)); for(const ld of (vrij.length?vrij:lds)){ try{ gekozen=maak(ld.id); break }catch(err){} }
     if(gekozen) items.push(gekozen) });
-  return shuffle(items);
+  return geenDrieMc(shuffle(items),bron);
 }
 const maakToetsItems=(niveaus,n,bron)=>maakToetsVolgensWijzer({n,niveaus,verdeling:{L:.4,W:.2,S:.2,Z:.2}},bron);
 function startOefentoets(id){
@@ -6401,7 +6459,7 @@ function startMeting(soort){
   if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&!x.oefen&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
-  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 function metingKlaar(t){

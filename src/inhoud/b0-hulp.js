@@ -34,11 +34,20 @@ function tikParse(zin){
   zin.trim().split(/\s+/).forEach(w=>{ const m=w.match(/^\*(.+?)\*([.,!?:;"]*)$/); if(m){ goed.push(woorden.length); woorden.push(m[1]+m[2]) } else woorden.push(w) });
   return {woorden,goed};
 }
+// in de meerkeuzevorm is er niets om aan te tikken: maak van de tikopdracht een gewone vraag
+function tikVraag(o){
+  o=String(o||'').trim(); let m;
+  if((m=o.match(/^Tik het (dier|ding) aan\.$/))) return `Welk woord is een ${m[1]}?`;
+  if((m=o.match(/^Tik het woord aan dat (.+)\.$/))) return `Welk woord ${m[1]}?`;
+  if(o==='Tik alle werkwoorden van het gezegde aan.') return 'Welke woorden zijn samen de werkwoorden van het gezegde?';
+  if((m=o.match(/^Tik (het|de) (.+?) aan\.$/))) return `Wat is ${m[1]} ${m[2]} in deze zin?`;
+  return o;
+}
 function T(def,regels){
   const pool=regels.map(x=>{ const [opdracht,zin,uitleg,tag]=x.split('|').map(y=>(y||'').trim()); const t=tikParse(zin); return {opdracht,zin:t.woorden.join(' '),woorden:t.woorden,goed:t.goed,uitleg,tag} });
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
-    vraag:v=>`${v.opdracht}<br><i>${esc(v.zin)}</i>`,
+    vraag:v=>`${tikVraag(v.opdracht)}<br><i>${esc(v.zin)}</i>`,
     tik:v=>({vraag:v.opdracht,woorden:v.woorden,goed:v.goed,uitleg:v.uitleg,tag:v.tag||def.tag||''}),
     opties:v=>{ const g=v.goed.map(i=>v.woorden[i]).join(' ').replace(/[.,!?:;"]+$/,''); const rest=[...new Set(v.woorden.filter((w,i)=>!v.goed.includes(i)).map(w=>w.replace(/[.,!?:;"]+$/,'')))].filter(w=>w&&w.toLowerCase()!==g.toLowerCase());
       const kies=RNG(v.woorden.length*7+v.goed[0]).shuffle(rest).slice(0,3); return [[g,true]].concat(kies.map(w=>[w,false,v.uitleg,v.tag||def.tag||''])) },
@@ -63,7 +72,7 @@ function ZD(def,rol,zinnen){
   const naam=def.rolnaam||ROLNAAM[rol];
   return L(Object.assign({
     gen:r=>({t:r.pick(pool)}),
-    vraag:v=>`Tik ${naam} aan.<br><i>${esc(v.t.map(x=>x.w).join(' '))}</i>`,
+    vraag:v=>`${tikVraag(`Tik ${naam} aan.`)}<br><i>${esc(v.t.map(x=>x.w).join(' '))}</i>`,
     tik:v=>({vraag:`Tik ${naam} aan.`,woorden:v.t.map(x=>x.w),goed:v.t.map((x,i)=>doel.includes(x.rol)?i:-1).filter(i=>i>=0),uitleg:def.uitleg,tag:'zinsdeel'}),
     opties:v=>{ const groepen={}; v.t.forEach(x=>{ (groepen[x.g]=groepen[x.g]||{rol:x.rol,w:[]}).w.push(x.w.replace(/[.,!?:;"]+$/,'')) });
       const g=v.t.filter(x=>doel.includes(x.rol)).map(x=>x.w.replace(/[.,!?:;"]+$/,'')).join(' ');
@@ -99,13 +108,31 @@ function SB(def,regels){
   },def,{pool}));
 }
 // ---------- volgorde ----------
+const vgWoorden=v=>v.delen.length>=3&&v.delen.every(d=>!/\s/.test(d));
+// drie foute zinnen: andere volgorde, met een ander eerste woord (dan staat de hoofdletter niet vooraan, dus zeker fout)
+function vgZinnen(v){
+  const punt=(v.delen[v.delen.length-1].match(/[.!?]+$/)||[''])[0], kaal=v.delen.map((d,i)=>i===v.delen.length-1?d.slice(0,d.length-punt.length):d);
+  const zin=idx=>idx.map(i=>kaal[i]).join(' ')+punt, n=kaal.length, goed=zin([...Array(n).keys()]);
+  const r=RNG(n*31+kaal.join('').length), fout=new Set(); let poging=0;
+  while(fout.size<3&&poging++<200){ const idx=r.shuffle([...Array(n).keys()]); if(idx[0]===0) continue; const z=zin(idx); if(z!==goed) fout.add(z) }
+  return [[esc(goed),true]].concat([...fout].map(z=>[esc(z),false,'Een zin begint met het woord met de hoofdletter en eindigt met de punt of het vraagteken. Lees de zin hardop: klinkt hij goed?','verband']));
+}
+// 'Zet de stappen van X in volgorde.' wordt in de meerkeuzevorm 'Welke stap van X komt eerst?'
+function vgEerst(o){
+  const m=String(o||'').match(/^Zet (?:de|het) (zinnen|stappen|delen|onderdelen|verhaal)(.*?) in (?:de goede )?volgorde\.$/);
+  if(!m) return `${o} Wat komt eerst?`;
+  const enk={zinnen:'Welke zin',stappen:'Welke stap',delen:'Welk deel',onderdelen:'Welk onderdeel',verhaal:'Welke zin van het verhaal'}[m[1]];
+  if(m[1]==='stappen'&&m[2]) return `Welke stap komt eerst bij ${m[2].replace(/^ (van|voor) /,'')}?`;
+  return `${enk}${m[2]} komt eerst?`;
+}
 function VG(def,regels){
   const pool=regels.map(x=>{ const [vraag,delen,ook]=x.split('|').map(y=>(y||'').trim()); return {vraag,delen:delen.split('#').map(y=>y.trim()),ook:ook?ook.replace(/^ook=/,'').split(';').map(o=>o.split(',').map(Number)):[]} });
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
-    vraag:v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(d)}`).join('<br>')}<br><b>Wat komt eerst?</b>`,
-    opties:v=>v.delen.slice(0,4).map((d,i)=>[esc(d),i===0,i===0?'':'Dit deel komt later. Zoek het deel dat het begin vormt: het noemt het onderwerp of het eerste wat er gebeurt.','verband']),
-    volg:v=>({vraag:v.vraag,delen:v.delen.map(esc),ook:v.ook}),
+    // losse woorden: kies uit hele zinnen (duidelijk voor groep 3-4); grotere delen: welk deel komt eerst?
+    vraag:v=>vgWoorden(v)?`Welke zin is goed?<br><i>${RNG(v.delen.join('').length).shuffle(v.delen).map(esc).join(' &nbsp;·&nbsp; ')}</i>`:`${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(d)}`).join('<br>')}<br><b>${vgEerst(v.vraag)}</b>`,
+    opties:v=>vgWoorden(v)?vgZinnen(v):[[esc(v.delen[0]),true]].concat(v.delen.map((d,i)=>i).filter(i=>i>0&&!v.ook.some(o=>o[0]===i)).slice(0,3).map(i=>[esc(v.delen[i]),false,'Dit deel komt later. Zoek het deel dat het begin vormt: het noemt het onderwerp of het eerste wat er gebeurt.','verband'])),   // een deel dat in een andere goede volgorde vooraan mag staan, is geen afleider
+    volg:v=>({vraag:vgWoorden(v)?'Maak een zin van deze woorden. Tik de woorden aan in de goede volgorde.':v.vraag,delen:v.delen.map(esc),ook:v.ook}),
   },def,{pool}));
 }
 // ---------- drie antwoorden vergelijken (schrijven) ----------
@@ -122,10 +149,11 @@ function V3(def,regels){
 }
 // ---------- woordenschat: één lijst per niveau, drie leerdoelen ----------
 // regel: 'woord|betekenis|voorbeeldzin met ~ op de plek van het woord|synoniem|tegenstelling'
-function parseWoord(x){ const [w,bet,zin,syn,teg]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,syn,teg} }
+// optioneel zesde veld: woorden (met komma's) die hier ook goed zouden zijn en dus nooit afleider mogen zijn (snel: hard)
+function parseWoord(x){ const [w,bet,zin,syn,teg,niet]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,syn,teg,niet:niet?niet.split(',').map(y=>y.trim()):[]} }
 function woordenschat(niv,regels){
   const lijst=regels.map(parseWoord);
-  const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e[veld]&&x[veld]!==e.syn&&x[veld]!==e.teg)).slice(0,n).map(x=>x[veld]);
+  const anderen=(r,e,veld,n=3)=>[...new Set(r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e[veld]&&x[veld]!==e.syn&&x[veld]!==e.teg&&!e.niet.includes(x[veld]))).map(x=>x[veld]))].slice(0,n);
   const gat=e=>e.zin.replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
   L({id:`W${niv}.betekenis`,niv,dom:'W',sub:'betekenis',naam:'Wat betekent het woord?',flits:true,
     uitleg:'Lees het woord en denk aan een zin waarin je het gebruikt. Kies dan de betekenis die in die zin past. Twijfel je? Streep eerst weg wat zeker niet kan.',
@@ -144,7 +172,7 @@ function woordenschat(niv,regels){
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(rel.length>=4) L({id:`W${niv}.relaties`,niv,dom:'W',sub:'relaties',naam:'Hetzelfde of juist het tegenovergestelde',flits:true,
     uitleg:'Een synoniem betekent (bijna) hetzelfde. Een tegenstelling betekent het omgekeerde. Vervang het woord in een zin: klopt de zin dan nog (synoniem) of zegt hij het omgekeerde (tegenstelling)?',
-    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; return {e,soort,f:anderen(r,e,soort).concat(anderen(r,e,soort==='syn'?'teg':'syn')).filter(x=>x!==e[soort]).slice(0,3)} },
+    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; return {e,soort,f:anderen(r,e,soort).concat(anderen(r,e,soort==='syn'?'teg':'syn')).filter((x,i,a)=>x!==e[soort]&&a.indexOf(x)===i).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als <b>${esc(v.e.w)}</b>?`:`Wat is het tegenovergestelde van <b>${esc(v.e.w)}</b>?`,
     opties:v=>[[esc(v.e[v.soort]),true]].concat(v.f.map(w=>[esc(w),false,v.soort==='syn'?`"${w}" betekent iets anders. "${v.e.w}" betekent: ${v.e.bet}.`:`"${w}" is niet het omgekeerde van "${v.e.w}".`,'woord'])),
     goedUitleg:v=>`${esc(v.e.w)}: ${esc(v.e.bet)}.`});
@@ -169,9 +197,15 @@ function SP(def,cat,regels){
     goedUitleg:v=>cat.goed?cat.goed(v):''
   },def,{lijst}));
 }
-// in de flits en bij meerkeuze is de vraag: welk woord is goed geschreven? (dictee alleen bij open)
+// in de flits en bij meerkeuze is de vraag: welk woord past in de zin en is goed geschreven? (dictee alleen bij open)
+// Afleiders zijn bij voorkeur geen bestaande woorden; is een afleider wel een woord (bomen/bommen), dan mag het niet in de zin passen.
 const _maakItemSp=maakItem;
-maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
+maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord past in de zin en is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
+// losse woorden in de goede volgorde: geen meerkeuze maar zelf de zin maken door de woorden aan te tikken (ook in de toetsen; niet in de flits)
+const _maakItemVg=maakItem;
+maakItem=function(id,opt={}){ let it=_maakItemVg(id,opt); const ld=LD[id];
+  if(ld&&ld.volg&&it.vorm==='mc'&&opt.bron!=='flits'&&it.v&&it.v.delen&&vgWoorden(it.v)){ try{ const n=_maakItemVg(id,Object.assign({},opt,{vorm:'volgorde'})); if(n.vorm==='volgorde') it=n }catch(e){} }
+  return it };
 
 // ---------- werkwoordspelling: werkwoorden met hun vormen, zinnen worden gebouwd ----------
 // regel: 'hele werkwoord|stam|verleden tijd (enkelvoud)|voltooid deelwoord|hulpwerkwoord h/z|aanvulling|bijvoeglijk: zelfst. naamwoord'
