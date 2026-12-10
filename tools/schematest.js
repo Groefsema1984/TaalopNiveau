@@ -56,6 +56,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.locator('#kCheck').click(); await p.waitForTimeout(200);
   ok(/Bijna/.test(await p.locator('#qfb').innerText())&&await p.locator('#qfb li').count()===1,'niet alles afgevinkt: je ziet wat je nog kunt verbeteren');
   ok(await p.evaluate(()=>maakItem('Z5.schrijfopdracht',{trede:3,vorm:'opdracht',bron:'toets'}).vorm)==='mc','in een toets wordt de opdracht een meerkeuzevraag');
+  // letters groep 3 in de volgorde van school: eerst i k m s p, dan aa r e v n, ...
+  ok(await p.evaluate(()=>LEESBLOKKEN[0].nieuw.join(' ')==='i k m s p'&&LEESBLOKKEN[1].nieuw.join(' ')==='aa r e v n'),'letterblokken in de schoolvolgorde');
+  const lt=await p.evaluate(()=>{ S.niv=1; S.ld={}; S.lo={L0x:1}; startOefen({modus:'ld',niv:1,ld:'L0.letters1'}); let it=Q.it; if(it.vorm!=='mc'){ it=maakItem('L0.letters1',{trede:3,vorm:'mc',bron:'oefen'}); toonItem(it) } return {ok:it.opties.every(o=>['i','k','m','s','p'].includes(o.t.replace(/<[^>]+>/g,'').trim())),n:it.opties.length} });
+  ok(lt.ok&&lt.n===3,'letteroefening blok 1 gebruikt alleen i, k, m, s, p');
+  if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/letters-blok1.png',fullPage:true});
+  const kaart=await p.evaluate(()=>{ S.ld['L0.letters1']={b:90,n:5,tr:3,rij:0,frij:0,l:0,u:0}; return letterKaartHtml() });
+  ok(/Deze letters heb ik geleerd/.test(kaart)&&(kaart.match(/class="af"/g)||[]).length===5,'letterkaart: blok 1 geleerd, 5 letters');
+  ok(await p.evaluate(()=>{ for(let n=1;n<=7;n++) S.ld['L0.letters'+n]={b:90,n:5,tr:3,rij:0,frij:0,l:0,u:0}; return /Lettercertificaat/.test(letterKaartHtml())&&BADGES.find(b=>b.id==='letterfeest').test() }),'alle letters: lettercertificaat en letterfeest');
   ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' | '):''));
   await b.close(); console.log(fouten?`${fouten} fout(en)`:'Alles goed'); process.exit(fouten?1:0);
 })();

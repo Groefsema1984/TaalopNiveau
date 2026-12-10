@@ -535,3 +535,6 @@ details.voorbeeld .leestekst{margin-top:8px}
 #opdrCheck{margin-top:14px}
 .checkrij{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--lijn);font-size:16px}
 .checkrij input{width:22px;height:22px;flex:none;margin-top:1px}
+.lettercert .letterrij{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}
+.lettercert .letterrij span{min-width:2em;padding:4px 6px;border-radius:8px;text-align:center;font-size:1.25em;font-weight:700;color:var(--zacht,#999);border:2px dashed currentColor;opacity:.55}
+.lettercert .letterrij span.af{color:inherit;border-style:solid;opacity:1}
