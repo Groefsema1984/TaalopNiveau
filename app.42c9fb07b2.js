@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'a633588031';
+const BOUW = '42c9fb07b2';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -196,6 +196,11 @@ const SCHOOLTYPEN = [{id:'vmbo',jaren:4,start:4,doel:8},{id:'havo',jaren:5,start
 const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
 const VER = 2;                            // versie van de opgeslagen staat (zelfde nummering als de rekenapp)
 // Ontwikkelaarsmodus (ontgrendeld met de docentcode): eigen opslag, niets naar de server, telt niet mee in statistieken.
+// Testlink voor Sander: alleen op raw.githack.com of lokaal, nooit op de echte site. ?proef=3 (of 4, 5 ...): de ontwikkelaarsmodus
+// gaat aan met een nieuw profiel in die groep, en het ontwikkelaarsscherm opent (instaptoets starten, alle vragen per niveau).
+// In de ontwikkelaarsmodus gaat er niets naar de server.
+(()=>{ try{ const m=location.search.match(/[?&]proef=(\d+)/); if(!m||!/^(raw\.githack\.com|127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
+  localStorage.setItem('taalniveau-dev','1'); sessionStorage.setItem('proef-groep',m[1]) }catch(e){} })();
 const DEV_VLAG='taalniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'taalniveau-dev-staat' : 'taalniveau-v1';
 const OUTBOX = 'taalniveau-outbox';
@@ -5140,6 +5145,7 @@ function kiesV3(j,x){ Q.v3k=Q.v3k||{}; Q.v3k[j]=x; $$(`.segment[data-j="${j}"] b
 // ---------- opstart ----------
 function start(){
   laad();
+  try{ const g=sessionStorage.getItem('proef-groep'); if(DEV&&g&&!sessionStorage.getItem('proef-klaar')){ sessionStorage.setItem('proef-klaar','1'); S=devStaat(1); S.klas='groep '+g; bewaar(false); return go('dev') } }catch(e){}
   if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
   hulpstandToepassen();
   if(location.hash==='#docent') return go('docentLogin');
@@ -6609,7 +6615,8 @@ function devItem(id,vorm){
   try{ toonItem(maakItem(id,{vorm,trede:vorm==='faded1'?1:vorm==='faded2'?2:3,bron:'oefen'})) }catch(e){ melding('Fout bij maken van '+id+'|'+vorm+': '+esc(e.message)) }
 }
 function devToets(){ startToets(S.niv) }
-function devInstap(){ go('instapIntro'); startInstap() }
+// de gekozen groep in het keuzemenu telt meteen, ook zonder eerst op Klas opslaan te tikken
+function devInstap(){ const k=$('#devKlasSel'); if(k&&k.value&&k.value!==S.klas){ S.klas=k.value; bewaar(false) } go('instapIntro'); startInstap() }
 SCHERMEN.dev=function(){
   if(!DEV) return SCHERMEN.home();
   const n=S.niv, N=NIVEAUS[n-1];
