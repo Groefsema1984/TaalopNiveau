@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '94366920ee';
+const BOUW = '92b75a7fde';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -523,6 +523,8 @@ function winkelKnoppen() {
 //   v3(v)      → {vraag, goed, bijna, fout, kijkwijzer:[...]}   drie antwoorden vergelijken (schrijven)
 //   tekst(v)   → leestekst (html) die boven de vraag staat
 //   dictee(v)  → woord of zin die de app voorleest (dictee); de leerling schrijft het op
+//   schema(v)  → [{vraag, opties:[[tekst, goed, uitleg bij fout]], vast}]  (vast: opties niet husselen)   beslisschema: eerst de stappen aantikken, dan zelf het
+//                antwoord schrijven (werkwoordspelling: tijd, onderwerp, stam, regel). Alleen bij oefenen, niet in toetsen.
 const LD = {}; const LDS = [];
 function L(def){
   def.rm = false;
@@ -546,6 +548,7 @@ function vormen(ld){
   if(ld.antw) v.push('open','open');
   if(ld.sab) v.push('sab'); if(ld.volg) v.push('volgorde'); if(ld.tik) v.push('tik','tik');
   if(ld.koppel) v.push('koppel'); if(ld.v3) v.push('v3');
+  if(ld.schema&&ld.antw) v.push('schema','schema');
   return v;
 }
 
@@ -570,10 +573,13 @@ function maakItem(ldId,opt={}){
     const blok=k=>typeof sjGeblokkeerd==='function'&&sjGeblokkeerd(ldId+'|'+k);
     if(trede===1&&ld.stappen&&!blok('faded1')) vorm='faded1';
     else if(trede<=2&&ld.stappen&&heeftInvulstap(ld,v)&&!blok('faded2')) vorm='faded2';
+    else if(ld.schema&&ld.antw&&opt.bron==='nieuw'&&!blok('schema')) vorm='schema';   // nieuw leerdoel: eerst met het beslisschema
     else if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&ld.opties&&!blok('mc')) vorm='mc';   // jonge leerlingen: eerst tikken, later typen
     else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs); vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
   }
   if(vorm==='faded2'&&!heeftInvulstap(ld,v)) vorm=ld.antw?'open':'mc';
+  // het beslisschema hoort bij oefenen; in een toets of instaptoets wordt het een open vraag
+  if(vorm==='schema'&&(!ld.schema||!ld.antw||!['oefen','nieuw','onderhoud','herhaal'].includes(opt.bron||'oefen'))) vorm=ld.antw?'open':'mc';
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
   it.vraag = ld.vraag?ld.vraag(v):'';
   it.tekst = ld.tekst?ld.tekst(v):'';
@@ -601,13 +607,26 @@ function maakItem(ldId,opt={}){
   if(vorm==='tik') it.tik=ld.tik(v);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
+  if(vorm==='schema') it.schema=ld.schema(v).map(x=>{ const o=x.opties.map(o=>({t:o[0],goed:!!o[1],fb:o[2]||''})); return {vraag:x.vraag,opties:x.vast?o:it.r.shuffle(o)} });
   return it;
 }
 function heeftInvulstap(ld,v){ try{ return !!ld.stappen&&ld.stappen(v).some(s=>typeof s[1]==='string'&&s[1]!=='') }catch(e){ return false } }
 const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].antw?'open':(LD[it.ld].opties?'mc':null),bron});
 
 // ---------- tonen ----------
-const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan'};
+// Korte leeropdracht (niveau 3-8): bij een nieuw leerdoel eerst de uitleg met een uitgewerkt voorbeeld, daarna zelf proberen.
+// Bij lezen geen voorbeeld (dan zou er een tweede tekst boven de vraag staan): alleen de uitleg.
+function leeropdrachtHtml(it){
+  if(!it.leeropdracht) return ''; const ld=LD[it.ld]; let vb='';
+  if(ld.dom!=='L') try{
+    let ex=null; for(let k=0;k<6;k++){ const n=maakItem(it.ld,{seed:it.seed+101+k*37,trede:3,vorm:(ld.dictee||!ld.antw)?'mc':'open',bron:'voorbeeld'}); if(zonderHtml(n.vraag)!==zonderHtml(it.vraag)){ ex=n; break } }
+    if(ex){ const goed=ld.antw?ex.antw:((ex.opties||[]).find(o=>o.goed)||{}).t||'';
+      const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`:'';
+      vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is: ${ld.antw?esc(goed):goed}</b></p>`:''}` }
+  }catch(e){ vb='' }
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}</div><p class="eyebrow">Nu jij!</p>`;
+}
+const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan',schema:'Stap voor stap met het schema'};
 // Contrast bij het uitgewerkte voorbeeld: naast de goede vorm ook de meest gemaakte fout laten zien.
 function contrastHtml(it){
   try{ const ld=LD[it.ld]; if(!ld.fouten||it.antw==null) return ''; const f=ld.fouten(it.v).find(x=>x&&x[1]&&!tekstGelijk(x[0],it.antw,ld)); if(!f) return '';
@@ -648,6 +667,9 @@ function itemHtml(it){
     case 'koppel':
       h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik links, dan rechts om een paar te maken.</p><div class="koppelgrid"><div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
       break;
+    case 'schema':
+      h=vraag+`<div class="wwschema"><p class="zacht klein">Werk het schema stap voor stap af. Tik bij elke stap het goede antwoord aan.</p>${it.schema.map((x,s)=>`<div class="wwstap" data-s="${s}" ${s?'hidden':''}><p class="label"><span class="nr">${s+1}</span> ${x.vraag}</p><div class="opties">${x.opties.map((o,i)=>`<button type="button" class="optie sopt" data-i="${i}" onclick="tikSchema(${s},${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div><p class="wwfb klein" hidden></p></div>`).join('')}<div class="wwstap" id="wwslot" hidden><p class="label"><span class="nr">${it.schema.length+1}</span> Schrijf nu het woord op.</p>${invoerVak('antw')}</div></div>`;
+      break;
     case 'v3':
       h=`${tekstBlok(it)}<div class="vraag">${it.v3.vraag}</div><label class="label">Stap 1 · Schrijf eerst zelf je antwoord</label><textarea id="eigen" rows="3" placeholder="Mijn antwoord…" autocapitalize="sentences"></textarea><div id="v3deel2" hidden></div>`;
       break;
@@ -662,6 +684,13 @@ function kiesOptie(i){ if(Q.klaar) return; Q.keuze=i; $$('.optie').forEach(b=>b.
 function kiesSab(i){ if(Q.klaar) return; Q.sabStap=i; $$('.sabstap').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)); const v=$('#sabverb'); v.hidden=false; setTimeout(()=>$('#antw').focus(),50) }
 function tikVolg(i){ if(Q.klaar) return; Q.volg=Q.volg||[]; if(Q.volg.includes(i)) return; Q.volg.push(i); $(`.vstap[data-i="${i}"]`).disabled=true; $('#volgDoel').insertAdjacentHTML('beforeend',`<li>${Q.it.stappen[i][0]}</li>`) }
 function wisVolg(){ if(Q.klaar) return; Q.volg=[]; $$('.vstap').forEach(b=>b.disabled=false); $('#volgDoel').innerHTML='' }
+// beslisschema: per stap één keer tikken. Fout? Dan zie je meteen wat goed is en ga je verder.
+function tikSchema(s,i){ if(Q.klaar) return; Q.sch=Q.sch||[]; if(Q.sch[s]!=null||Q.sch.length!==s) return; Q.sch[s]=i;
+  const x=Q.it.schema[s], stap=$(`.wwstap[data-s="${s}"]`), o=x.opties[i];
+  stap.querySelectorAll('.sopt').forEach(b=>{ const k=+b.dataset.i; if(x.opties[k].goed) b.classList.add('goed'); else if(k===i) b.classList.add('fout'); b.disabled=true });
+  const fb=stap.querySelector('.wwfb'); if(!o.goed){ fb.innerHTML=`<b>Kijk goed:</b> ${o.fb||'het goede antwoord is groen.'}`; fb.hidden=false }
+  const volgende=s+1<Q.it.schema.length?$(`.wwstap[data-s="${s+1}"]`):$('#wwslot'); if(volgende){ volgende.hidden=false; if(volgende.id==='wwslot'){ const a=$('#antw'); if(a) setTimeout(()=>a.focus(),50) } }
+}
 function tikWoord(i){ if(Q.klaar) return; Q.tik=Q.tik||[]; const j=Q.tik.indexOf(i);
   if(j>=0) Q.tik.splice(j,1); else { if(Q.it.tik.goed.length===1) Q.tik=[]; Q.tik.push(i) }
   $$('.tikwoord').forEach(b=>b.classList.toggle('kies',Q.tik.includes(+b.dataset.i))) }
@@ -689,6 +718,7 @@ function heeftAntwoord(){
     case 'tik': return (Q.tik||[]).length>0;
     case 'koppel': return Object.keys(Q.paar||{}).length===it.paren.length;
     case 'v3': return true;
+    case 'schema': return (Q.sch||[]).length===it.schema.length&&$('#antw').value.trim()!=='';
   }
   return true;
 }
@@ -698,7 +728,7 @@ const zelfde = (a,b) => a===b;
 function nakijk(){
   const it=Q.it, ld=LD[it.ld]; let goed=false, gegeven='', fb='', mis='', juist='';
   switch(it.vorm){
-    case 'open': {
+    case 'open': case 'schema': {
       gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
       goed=tekstGelijk(gegeven,alle,ld); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
@@ -933,11 +963,13 @@ function volgende(ctx){
 // Afwisselregel (standaardroutine vraagvormen): nooit meer dan twee keer achter elkaar meerkeuze als het leerdoel ook een andere vorm heeft.
 function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0?'nieuw':'oefen'};
   let it=maakItem(id,opt);
+  // groep 5 t/m 8 en de brugklas (niveau 3-8): bij een nieuw leerdoel eerst een korte leeropdracht (uitleg met een voorbeeld), één keer per leerdoel
+  if(x.tr===0&&LD[id].niv>=3&&LD[id].niv<=8&&!(S.lo&&S.lo[id])){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
   const h=(typeof SES!=='undefined'&&SES&&SES.soort==='oefen')?(SES.vormen=SES.vormen||[]):null;
   if(h&&it.vorm==='mc'&&h.length>=2&&h.slice(-2).every(v=>v==='mc')){
     const ld=LD[id]; let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
     if(typeof sjabloonFilter==='function'&&vs.length) vs=[...new Set(sjabloonFilter(ld,vs))];
-    if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>['koppel','volgorde','tik','twee'].includes(v));
+    if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>['koppel','volgorde','tik','twee','schema'].includes(v));
     zoek: for(const vorm of shuffle(vs)) for(let k=0;k<30;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen (5 was soms te weinig: W1.vorming, Z5)
       try{ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break zoek } }catch(e){} } }
   if(h){ h.push(it.vorm); if(h.length>10) h.shift() }
@@ -1258,9 +1290,46 @@ function ttFouten(w,ps,inv,goed){
   if(/d$/.test(w.stam)){ const fout=w.stam.slice(0,-1)+'t'; if(fout!==goed) f.push([fout,`De stam van ${w.inf} is ${w.stam}, met een d. Die d blijft staan${goed===t?', en daar komt een t achter: '+goed:''}.`,'dt']) }
   return f;
 }
+// ---------- beslisschema werkwoordspelling (groep 5-8 en verder) ----------
+// Het kind tikt eerst de stappen aan (welke vorm, onderwerp, stam, regel) en schrijft daarna zelf het woord.
+// Elke stap heeft een vaste plek in het schema, zodat het kind steeds dezelfde route leert.
+const WW_TIJD = ['Tegenwoordige tijd: nu of vaak','Verleden tijd: vroeger','Voltooid deelwoord: na hebben of zijn, of als bijvoeglijk naamwoord'];
+function wwTijdStap(goed,fb){ return {vraag:'Welke vorm zoek je?',vast:true,opties:WW_TIJD.map((t,i)=>[t,i===goed,fb])} }
+function wwStamStap(w){
+  const f=[w.inf.replace(/n$/,''),w.inf.replace(/en$/,''),metT(w.stam),w.stam.replace(/d$/,'t'),w.stam+'e'].filter((x,i,a)=>x&&x!==w.stam&&x!==w.inf&&a.indexOf(x)===i).slice(0,2);
+  return {vraag:`Wat is de stam van <b>${esc(w.inf)}</b>?`,opties:[[esc(w.stam),true]].concat(f.map(x=>[esc(x),false,`De stam is het hele werkwoord min -en: ${esc(w.inf)} → <b>${esc(w.stam)}</b>.`]))};
+}
+function wwKofStap(w,n){ const l=kofLetter(w), k=inKofschip(l);
+  return {vraag:`Kijk naar de laatste letter van <b>${esc(w.inf)}</b> zonder -en: <b>${esc(l)}</b>. Zit die in 't kofschip (t, k, f, s, ch, p)?`,vast:true,
+    opties:[[`Ja: stam + te${n}`,k,`${esc(l)} zit niet in 't kofschip, dus stam + de${n}.`],[`Nee: stam + de${n}`,!k,`${esc(l)} zit wél in 't kofschip, dus stam + te${n}.`]]} }
+const WW_REGELS = ['ik: alleen de stam','jij of je áchter de persoonsvorm: alleen de stam','hij, zij, het, u, een naam, of jij/je vóór de persoonsvorm: stam + t','meervoud (wij, jullie, zij, twee mensen): het hele werkwoord'];
+function wwSchemaTT(v){
+  const regel=v.ps.p==='ik'?0:v.ps.p==='jij'&&v.z.inv?1:v.ps.p==='mv'?3:2;
+  const zin=v.z.tekst.toLowerCase(), k=v.w.inf.length;
+  const anders=PERS.filter(x=>x.s!==v.ps.s&&!zin.includes(x.s.toLowerCase())&&!x.s.toLowerCase().includes(v.ps.s.toLowerCase()));
+  const af=[anders[k%anders.length],anders[(k*3+1)%anders.length]].filter((x,i,a)=>a.indexOf(x)===i).map(x=>[esc(x.s),false,`Kijk in de zin: wie of wat doet het? Dat is <b>${esc(v.ps.s)}</b>.`]);
+  return [wwTijdStap(0,'Er staat geen hebben of zijn bij, en de zin gaat over nu (of later): tegenwoordige tijd.'),
+    {vraag:'Wie of wat doet het? Dat is het onderwerp.',opties:[[esc(v.ps.s),true]].concat(af)},
+    wwStamStap(v.w),
+    {vraag:`Het onderwerp is <b>${esc(v.ps.s)}</b>${v.ps.p==='jij'?(v.z.inv?', en het staat áchter de persoonsvorm':', en het staat vóór de persoonsvorm'):''}. Welke regel hoort erbij?`,vast:true,
+     opties:WW_REGELS.map((t,i)=>[t,i===regel,`Bij <b>${esc(v.ps.s)}</b> hoort: ${WW_REGELS[regel]}.`])}];
+}
+function wwSchemaVT(v){ return [wwTijdStap(1,'De zin gaat over vroeger: verleden tijd.'),wwStamStap(v.w),wwKofStap(v.w,v.mv?'n':'')] }
+function wwSchemaVD(v){ const extra=/^ge/.test(v.goed)&&!/^ge/.test(v.w.inf), t=/t$/.test(v.goed), l=kofLetter(v.w);
+  return [wwTijdStap(2,'Er staat een vorm van hebben of zijn bij: dan zoek je het voltooid deelwoord.'),wwStamStap(v.w),
+    {vraag:'Komt er ge- voor?',vast:true,opties:[['Ja: er komt ge- voor',extra,'Het werkwoord begint al met be-, ge-, ver-, her-, ont- of er-: dan komt er geen ge- voor.'],['Nee: het werkwoord begint al met be-, ge-, ver-, her-, ont- of er-',!extra,'Het werkwoord begint niet met be-, ge-, ver-, her-, ont- of er-, dus er komt ge- voor.']]},
+    {vraag:`Eindigt het op een t of een d? De laatste letter van <b>${esc(v.w.inf)}</b> zonder -en is <b>${esc(l)}</b>.`,vast:true,opties:[["t: de letter zit in 't kofschip",t,`${esc(l)} zit niet in 't kofschip: een d. Controleer door te verlengen: de ${esc(v.goed)}e …`],["d: de letter zit niet in 't kofschip",!t,`${esc(l)} zit wél in 't kofschip: een t. Controleer door te verlengen: de ${esc(v.goed)}e …`]]}];
+}
+function wwSchemaBN(v){
+  if(!v.bn) return [wwTijdStap(1,'Er staat "gisteren" en het woord is de persoonsvorm: verleden tijd.'),wwStamStap(v.w),wwKofStap(v.w,'')];
+  const f=[v.w.vt,metT(v.w.stam)].filter((x,i,a)=>x!==v.w.vd&&a.indexOf(x)===i);
+  return [wwTijdStap(2,'Het woord staat vóór een zelfstandig naamwoord en is geen persoonsvorm: een voltooid deelwoord, gebruikt als bijvoeglijk naamwoord.'),
+    {vraag:`Wat is het voltooid deelwoord van <b>${esc(v.w.inf)}</b>?`,opties:[[esc(v.w.vd),true]].concat(f.map(x=>[esc(x),false,`Het voltooid deelwoord is de vorm na hebben of zijn: ik heb ${esc(v.w.vd)}.`]))},
+    {vraag:'Het woord staat vóór een zelfstandig naamwoord. Wat komt erachter?',vast:true,opties:[[v.goed===v.w.vd+'e'?'Er komt een -e achter':'Er komt een -e achter, en de laatste letter wordt dubbel (korte klank)',true],['Er komt niets achter',false,'Vóór een zelfstandig naamwoord komt er meestal een -e achter: de geverfde deur.']]}];
+}
 function WWT(def,regels,personen=PERS){
   const lijst=regels.map(parseWW);
-  return L(Object.assign({sub:'werkwoorden',flits:true,
+  return L(Object.assign({sub:'werkwoorden',schema:wwSchemaTT,flits:true,
     uitleg:'Tegenwoordige tijd: zoek het onderwerp. Bij <b>ik</b> schrijf je de stam. Bij <b>jij/je</b> (vóór de persoonsvorm), <b>hij, zij, het, u</b> en een naam: stam + t. Staat <b>jij/je</b> áchter de persoonsvorm: alleen de stam. Meervoud: het hele werkwoord.',
     gen:r=>{ const w=r.pick(lijst), ps=r.pick(personen), z=zinTT(w,ps,r); return {w,ps,z,goed:vormTT(w,ps.p,z.inv)} },
     vraag:v=>`Schrijf de goede vorm van het werkwoord.<br><i>${esc(v.z.tekst)}</i>`,
@@ -1274,7 +1343,7 @@ function WWT(def,regels,personen=PERS){
 }
 function WWV(def,regels){ // verleden tijd van zwakke werkwoorden: 't kofschip
   const lijst=regels.map(parseWW);
-  return L(Object.assign({sub:'werkwoorden',flits:true,
+  return L(Object.assign({sub:'werkwoorden',schema:wwSchemaVT,flits:true,
     uitleg:'Verleden tijd van een zwak werkwoord: neem de stam. Zit de laatste letter van de stam in <b>\'t kofschip</b> (t, k, f, s, ch, p)? Dan stam + <b>te</b>. Anders stam + <b>de</b>. Meervoud: -ten of -den. Let op v en z: kijk naar het hele werkwoord (leven → leefde, verhuizen → verhuisde).',
     gen:r=>{ const w=r.pick(lijst), ps=r.pick(PERS.filter(x=>x.p!=='u')), mv=ps.p==='mv', inv=r.ja(); return {w,ps,mv,inv,goed:mv?w.vt+'n':w.vt,tw:r.pick(VERLEDEN)} },
     vraag:v=>`Schrijf de verleden tijd.<br><i>${v.inv?`${v.tw} ___ (${esc(v.w.inf)}) ${esc(v.ps.s)} ${esc(v.w.aanv)}.`:`${esc(Cap(v.ps.s))} ___ (${esc(v.w.inf)}) ${esc(v.w.aanv)}.`}</i>`,
@@ -1288,7 +1357,7 @@ function WWV(def,regels){ // verleden tijd van zwakke werkwoorden: 't kofschip
 }
 function WWD(def,regels){ // voltooid deelwoord
   const lijst=regels.map(parseWW);
-  return L(Object.assign({sub:'werkwoorden',flits:true,
+  return L(Object.assign({sub:'werkwoorden',schema:wwSchemaVD,flits:true,
     uitleg:'Voltooid deelwoord: meestal ge + stam + t of d. Gebruik \'t kofschip (t, k, f, s, ch, p → t, anders d) of verleng het woord: gefietst → de gefietste route (t), verhuisd → de verhuisde kast (d). Begint het werkwoord met be-, ge-, ver-, her-, ont- of er-? Dan komt er geen ge- voor.',
     gen:r=>{ const w=r.pick(lijst); const ps=r.pick(PERS.filter(x=>['ik','hij','mv'].includes(x.p))); return {w,ps,goed:w.vd} },
     vraag:v=>{ const h=v.w.hulp==='z'?{ik:'ben',hij:'is',mv:'zijn'}[v.ps.p]:{ik:'heb',hij:'heeft',mv:'hebben'}[v.ps.p]; return `Schrijf het voltooid deelwoord.<br><i>${esc(Cap(v.ps.s))} ${h} ${esc(v.w.aanv)} ___ (${esc(v.w.inf)}).</i>` },
@@ -1304,7 +1373,7 @@ function WWD(def,regels){ // voltooid deelwoord
 }
 function WWB(def,regels){ // voltooid deelwoord als bijvoeglijk naamwoord, of verleden tijd: beantwoorde of beantwoordde?
   const lijst=regels.map(parseWW).filter(w=>w.bn);
-  return L(Object.assign({sub:'werkwoorden',
+  return L(Object.assign({sub:'werkwoorden',schema:wwSchemaBN,
     uitleg:'Staat de vorm vóór een zelfstandig naamwoord (de <b>verhuisde</b> kast)? Dan is het een voltooid deelwoord als bijvoeglijk naamwoord: voltooid deelwoord + e. Is het de persoonsvorm in de verleden tijd (hij <b>verhuisde</b>)? Dan stam + te/de. Let op: het beantwoorde formulier (beantwoord + e), maar hij beantwoordde (beantwoord + de).',
     gen:r=>{ const w=r.pick(lijst); const bn=r.ja(.6); return {w,bn,goed:bn?w.vd.replace(/([^aeiou][aeiou])([bdfgklmnprstz])$/,'$1$2$2')+'e':w.vt,naam:r.naam()} },
     vraag:v=>v.bn?`Schrijf de goede vorm.<br><i>Dit is ${v.w.bn.replace(/^(de|het|een) /,'$1 ___ ('+v.w.inf+') ')}.</i>`:`Schrijf de goede vorm (verleden tijd).<br><i>Gisteren ___ (${esc(v.w.inf)}) ${v.naam} ${esc(v.w.aanv)}.</i>`,
@@ -5136,7 +5205,7 @@ function quizHtml(){
      : `<button class="knop zekerknop" onclick="indienen(true)" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" onclick="indienen(false)" title="Ik gok"><b>?</b> Gok</button>`;
   return `<div class="wrap" id="qz"><div class="top"><button class="terug" onclick="stopSessie()">← Stoppen</button><h1>${esc(SES.titel)}</h1>${SES.soort==='instap'?`<span class="chip">Niveau ${it.niv}</span>`:''}${SES.soort==='toets'?`<span class="chip">Vraag ${SES.i+1} van ${SES.n}</span>`:''}</div>${dots}
    <div class="kaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(subVan(it.dom,it.sub).naam)}</span><span class="zacht klein">${esc(label)}${fase?' · '+fase:''}</span><button class="rmknop" onclick="voorlezen()" title="Lees de opgave voor">🔊 Lees voor</button>${tk}</div>
-   <div id="qbody">${modelSteun(it)}${itemHtml(it)}</div>
+   <div id="qbody">${leeropdrachtHtml(it)}${modelSteun(it)}${itemHtml(it)}</div>
    <div id="modelpaneel" class="modelpaneel" hidden></div>
    <div id="qfb"></div>
    <div class="voet" id="qknoppen">${knoppen}</div></div></div><div id="rekenmachine" hidden></div>`;
@@ -5213,7 +5282,7 @@ function indienen(zeker){
 // Stap 1: een hint (de denkfout die bij het antwoord past, of de eerste stap van de uitwerking zonder uitkomst) en nog één
 // poging. Stap 2 (weer fout): de gewone feedback met model en uitwerking. Goed na een hint telt als invulsom en de
 // opgave komt terug in de foutenbank. De itemanalyse gebruikt alleen de eerste poging.
-function hintMogelijk(it){ const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
+function hintMogelijk(it){ const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&(it.vorm==='open'||it.vorm==='schema')&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
 function hintTekst(it,res){
   const ld=LD[it.ld];
   if(res.fb&&res.mis&&res.mis!=='eenheid') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;

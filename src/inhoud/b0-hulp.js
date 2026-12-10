@@ -234,9 +234,46 @@ function ttFouten(w,ps,inv,goed){
   if(/d$/.test(w.stam)){ const fout=w.stam.slice(0,-1)+'t'; if(fout!==goed) f.push([fout,`De stam van ${w.inf} is ${w.stam}, met een d. Die d blijft staan${goed===t?', en daar komt een t achter: '+goed:''}.`,'dt']) }
   return f;
 }
+// ---------- beslisschema werkwoordspelling (groep 5-8 en verder) ----------
+// Het kind tikt eerst de stappen aan (welke vorm, onderwerp, stam, regel) en schrijft daarna zelf het woord.
+// Elke stap heeft een vaste plek in het schema, zodat het kind steeds dezelfde route leert.
+const WW_TIJD = ['Tegenwoordige tijd: nu of vaak','Verleden tijd: vroeger','Voltooid deelwoord: na hebben of zijn, of als bijvoeglijk naamwoord'];
+function wwTijdStap(goed,fb){ return {vraag:'Welke vorm zoek je?',vast:true,opties:WW_TIJD.map((t,i)=>[t,i===goed,fb])} }
+function wwStamStap(w){
+  const f=[w.inf.replace(/n$/,''),w.inf.replace(/en$/,''),metT(w.stam),w.stam.replace(/d$/,'t'),w.stam+'e'].filter((x,i,a)=>x&&x!==w.stam&&x!==w.inf&&a.indexOf(x)===i).slice(0,2);
+  return {vraag:`Wat is de stam van <b>${esc(w.inf)}</b>?`,opties:[[esc(w.stam),true]].concat(f.map(x=>[esc(x),false,`De stam is het hele werkwoord min -en: ${esc(w.inf)} → <b>${esc(w.stam)}</b>.`]))};
+}
+function wwKofStap(w,n){ const l=kofLetter(w), k=inKofschip(l);
+  return {vraag:`Kijk naar de laatste letter van <b>${esc(w.inf)}</b> zonder -en: <b>${esc(l)}</b>. Zit die in 't kofschip (t, k, f, s, ch, p)?`,vast:true,
+    opties:[[`Ja: stam + te${n}`,k,`${esc(l)} zit niet in 't kofschip, dus stam + de${n}.`],[`Nee: stam + de${n}`,!k,`${esc(l)} zit wél in 't kofschip, dus stam + te${n}.`]]} }
+const WW_REGELS = ['ik: alleen de stam','jij of je áchter de persoonsvorm: alleen de stam','hij, zij, het, u, een naam, of jij/je vóór de persoonsvorm: stam + t','meervoud (wij, jullie, zij, twee mensen): het hele werkwoord'];
+function wwSchemaTT(v){
+  const regel=v.ps.p==='ik'?0:v.ps.p==='jij'&&v.z.inv?1:v.ps.p==='mv'?3:2;
+  const zin=v.z.tekst.toLowerCase(), k=v.w.inf.length;
+  const anders=PERS.filter(x=>x.s!==v.ps.s&&!zin.includes(x.s.toLowerCase())&&!x.s.toLowerCase().includes(v.ps.s.toLowerCase()));
+  const af=[anders[k%anders.length],anders[(k*3+1)%anders.length]].filter((x,i,a)=>a.indexOf(x)===i).map(x=>[esc(x.s),false,`Kijk in de zin: wie of wat doet het? Dat is <b>${esc(v.ps.s)}</b>.`]);
+  return [wwTijdStap(0,'Er staat geen hebben of zijn bij, en de zin gaat over nu (of later): tegenwoordige tijd.'),
+    {vraag:'Wie of wat doet het? Dat is het onderwerp.',opties:[[esc(v.ps.s),true]].concat(af)},
+    wwStamStap(v.w),
+    {vraag:`Het onderwerp is <b>${esc(v.ps.s)}</b>${v.ps.p==='jij'?(v.z.inv?', en het staat áchter de persoonsvorm':', en het staat vóór de persoonsvorm'):''}. Welke regel hoort erbij?`,vast:true,
+     opties:WW_REGELS.map((t,i)=>[t,i===regel,`Bij <b>${esc(v.ps.s)}</b> hoort: ${WW_REGELS[regel]}.`])}];
+}
+function wwSchemaVT(v){ return [wwTijdStap(1,'De zin gaat over vroeger: verleden tijd.'),wwStamStap(v.w),wwKofStap(v.w,v.mv?'n':'')] }
+function wwSchemaVD(v){ const extra=/^ge/.test(v.goed)&&!/^ge/.test(v.w.inf), t=/t$/.test(v.goed), l=kofLetter(v.w);
+  return [wwTijdStap(2,'Er staat een vorm van hebben of zijn bij: dan zoek je het voltooid deelwoord.'),wwStamStap(v.w),
+    {vraag:'Komt er ge- voor?',vast:true,opties:[['Ja: er komt ge- voor',extra,'Het werkwoord begint al met be-, ge-, ver-, her-, ont- of er-: dan komt er geen ge- voor.'],['Nee: het werkwoord begint al met be-, ge-, ver-, her-, ont- of er-',!extra,'Het werkwoord begint niet met be-, ge-, ver-, her-, ont- of er-, dus er komt ge- voor.']]},
+    {vraag:`Eindigt het op een t of een d? De laatste letter van <b>${esc(v.w.inf)}</b> zonder -en is <b>${esc(l)}</b>.`,vast:true,opties:[["t: de letter zit in 't kofschip",t,`${esc(l)} zit niet in 't kofschip: een d. Controleer door te verlengen: de ${esc(v.goed)}e …`],["d: de letter zit niet in 't kofschip",!t,`${esc(l)} zit wél in 't kofschip: een t. Controleer door te verlengen: de ${esc(v.goed)}e …`]]}];
+}
+function wwSchemaBN(v){
+  if(!v.bn) return [wwTijdStap(1,'Er staat "gisteren" en het woord is de persoonsvorm: verleden tijd.'),wwStamStap(v.w),wwKofStap(v.w,'')];
+  const f=[v.w.vt,metT(v.w.stam)].filter((x,i,a)=>x!==v.w.vd&&a.indexOf(x)===i);
+  return [wwTijdStap(2,'Het woord staat vóór een zelfstandig naamwoord en is geen persoonsvorm: een voltooid deelwoord, gebruikt als bijvoeglijk naamwoord.'),
+    {vraag:`Wat is het voltooid deelwoord van <b>${esc(v.w.inf)}</b>?`,opties:[[esc(v.w.vd),true]].concat(f.map(x=>[esc(x),false,`Het voltooid deelwoord is de vorm na hebben of zijn: ik heb ${esc(v.w.vd)}.`]))},
+    {vraag:'Het woord staat vóór een zelfstandig naamwoord. Wat komt erachter?',vast:true,opties:[[v.goed===v.w.vd+'e'?'Er komt een -e achter':'Er komt een -e achter, en de laatste letter wordt dubbel (korte klank)',true],['Er komt niets achter',false,'Vóór een zelfstandig naamwoord komt er meestal een -e achter: de geverfde deur.']]}];
+}
 function WWT(def,regels,personen=PERS){
   const lijst=regels.map(parseWW);
-  return L(Object.assign({sub:'werkwoorden',flits:true,
+  return L(Object.assign({sub:'werkwoorden',schema:wwSchemaTT,flits:true,
     uitleg:'Tegenwoordige tijd: zoek het onderwerp. Bij <b>ik</b> schrijf je de stam. Bij <b>jij/je</b> (vóór de persoonsvorm), <b>hij, zij, het, u</b> en een naam: stam + t. Staat <b>jij/je</b> áchter de persoonsvorm: alleen de stam. Meervoud: het hele werkwoord.',
     gen:r=>{ const w=r.pick(lijst), ps=r.pick(personen), z=zinTT(w,ps,r); return {w,ps,z,goed:vormTT(w,ps.p,z.inv)} },
     vraag:v=>`Schrijf de goede vorm van het werkwoord.<br><i>${esc(v.z.tekst)}</i>`,
@@ -250,7 +287,7 @@ function WWT(def,regels,personen=PERS){
 }
 function WWV(def,regels){ // verleden tijd van zwakke werkwoorden: 't kofschip
   const lijst=regels.map(parseWW);
-  return L(Object.assign({sub:'werkwoorden',flits:true,
+  return L(Object.assign({sub:'werkwoorden',schema:wwSchemaVT,flits:true,
     uitleg:'Verleden tijd van een zwak werkwoord: neem de stam. Zit de laatste letter van de stam in <b>\'t kofschip</b> (t, k, f, s, ch, p)? Dan stam + <b>te</b>. Anders stam + <b>de</b>. Meervoud: -ten of -den. Let op v en z: kijk naar het hele werkwoord (leven → leefde, verhuizen → verhuisde).',
     gen:r=>{ const w=r.pick(lijst), ps=r.pick(PERS.filter(x=>x.p!=='u')), mv=ps.p==='mv', inv=r.ja(); return {w,ps,mv,inv,goed:mv?w.vt+'n':w.vt,tw:r.pick(VERLEDEN)} },
     vraag:v=>`Schrijf de verleden tijd.<br><i>${v.inv?`${v.tw} ___ (${esc(v.w.inf)}) ${esc(v.ps.s)} ${esc(v.w.aanv)}.`:`${esc(Cap(v.ps.s))} ___ (${esc(v.w.inf)}) ${esc(v.w.aanv)}.`}</i>`,
@@ -264,7 +301,7 @@ function WWV(def,regels){ // verleden tijd van zwakke werkwoorden: 't kofschip
 }
 function WWD(def,regels){ // voltooid deelwoord
   const lijst=regels.map(parseWW);
-  return L(Object.assign({sub:'werkwoorden',flits:true,
+  return L(Object.assign({sub:'werkwoorden',schema:wwSchemaVD,flits:true,
     uitleg:'Voltooid deelwoord: meestal ge + stam + t of d. Gebruik \'t kofschip (t, k, f, s, ch, p → t, anders d) of verleng het woord: gefietst → de gefietste route (t), verhuisd → de verhuisde kast (d). Begint het werkwoord met be-, ge-, ver-, her-, ont- of er-? Dan komt er geen ge- voor.',
     gen:r=>{ const w=r.pick(lijst); const ps=r.pick(PERS.filter(x=>['ik','hij','mv'].includes(x.p))); return {w,ps,goed:w.vd} },
     vraag:v=>{ const h=v.w.hulp==='z'?{ik:'ben',hij:'is',mv:'zijn'}[v.ps.p]:{ik:'heb',hij:'heeft',mv:'hebben'}[v.ps.p]; return `Schrijf het voltooid deelwoord.<br><i>${esc(Cap(v.ps.s))} ${h} ${esc(v.w.aanv)} ___ (${esc(v.w.inf)}).</i>` },
@@ -280,7 +317,7 @@ function WWD(def,regels){ // voltooid deelwoord
 }
 function WWB(def,regels){ // voltooid deelwoord als bijvoeglijk naamwoord, of verleden tijd: beantwoorde of beantwoordde?
   const lijst=regels.map(parseWW).filter(w=>w.bn);
-  return L(Object.assign({sub:'werkwoorden',
+  return L(Object.assign({sub:'werkwoorden',schema:wwSchemaBN,
     uitleg:'Staat de vorm vóór een zelfstandig naamwoord (de <b>verhuisde</b> kast)? Dan is het een voltooid deelwoord als bijvoeglijk naamwoord: voltooid deelwoord + e. Is het de persoonsvorm in de verleden tijd (hij <b>verhuisde</b>)? Dan stam + te/de. Let op: het beantwoorde formulier (beantwoord + e), maar hij beantwoordde (beantwoord + de).',
     gen:r=>{ const w=r.pick(lijst); const bn=r.ja(.6); return {w,bn,goed:bn?w.vd.replace(/([^aeiou][aeiou])([bdfgklmnprstz])$/,'$1$2$2')+'e':w.vt,naam:r.naam()} },
     vraag:v=>v.bn?`Schrijf de goede vorm.<br><i>Dit is ${v.w.bn.replace(/^(de|het|een) /,'$1 ___ ('+v.w.inf+') ')}.</i>`:`Schrijf de goede vorm (verleden tijd).<br><i>Gisteren ___ (${esc(v.w.inf)}) ${v.naam} ${esc(v.w.aanv)}.</i>`,
