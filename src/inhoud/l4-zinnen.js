@@ -40,7 +40,11 @@ VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees alle zinnen
  'Zet de zinnen in de goede volgorde.|Tom trekt zijn jas aan. # Hij loopt naar buiten. # Hij stapt op zijn fiets. # Hij fietst naar school.',
  'Zet de zinnen in de goede volgorde.|Opa koopt meel en eieren. # Hij maakt het beslag. # Hij bakt de pannenkoeken. # We eten ze lekker op.',
  'Zet de woorden in de goede volgorde.|Morgen # gaan # wij # naar # het # strand.','Zet de woorden in de goede volgorde.|Waar # woon # jij?',
- 'Zet de woorden in de goede volgorde.|Na # school # speel # ik # buiten.']);
+ 'Zet de woorden in de goede volgorde.|Na # school # speel # ik # buiten.',
+ 'Zet de zinnen in de goede volgorde.|Sam pakt zijn tas in. # Hij loopt naar de bus. # De bus rijdt naar de dierentuin. # Daar ziet Sam een olifant.',
+ 'Zet de zinnen in de goede volgorde.|Mila wordt wakker. # Ze kleedt zich aan. # Ze eet een boterham. # Ze fietst naar school.',
+ 'Zet de woorden in de goede volgorde.|De # kat # slaapt # op # mijn # bed.',
+ 'Zet de woorden in de goede volgorde.|Mag # ik # een # koekje?']);
 P(Z_('Z2.lidwoord',2,'woordsoorten','De of het?','Voor een zelfstandig naamwoord staat de, het of een. Een verkleinwoord is altijd een het-woord: het huisje. Meervoud is altijd de: de huizen.',{flits:true,tag:'woordsoort'}),[
  'Welk woord past? ___ huis is groot.|Het|De§Huis is een het-woord.|Een§Een begint hier met een hoofdletter maar zegt niet welk huis.',
  'Welk woord past? ___ tafel is rond.|De|Het§Tafel is een de-woord.|Dat§Tafel is een de-woord: die tafel, niet dat tafel.',
@@ -50,12 +54,22 @@ P(Z_('Z2.lidwoord',2,'woordsoorten','De of het?','Voor een zelfstandig naamwoord
  'Welk woord past? ___ appel is rood.|De|Het§Appel is een de-woord.|Des',
  'Welk woord past? ___ meisje lacht.|Het|De§Meisje is een verkleinwoord: het.|Die§Meisje is een het-woord: dat meisje, niet die meisje.',
  'Welk woord past? ___ boeken liggen op tafel.|De|Het§Meervoud is altijd de.|Een',
+ 'Welk woord past? ___ fiets staat buiten.|De|Het§Fiets is een de-woord.|Dat§Fiets is een de-woord: die fiets, niet dat fiets.',
+ 'Welk woord past? ___ konijntje slaapt.|Het|De§Een verkleinwoord is altijd een het-woord.|Die§Konijntje is een het-woord: dat konijntje.',
+ 'Welk woord past? ___ boek ligt op tafel.|Het|De§Boek is een het-woord.|Die§Boek is een het-woord: dat boek, niet die boek.',
+ 'Welk woord past? ___ schoenen zijn nat.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
+ 'Welk woord past? ___ water is koud.|Het|De§Water is een het-woord.|Die§Water is een het-woord: dat water.',
  'uitleg:Verkleinwoord: het. Meervoud: de. De rest moet je leren door het vaak te horen en te lezen.']);
 T(Z_('Z2.werkwoord',2,'woordsoorten','Tik het werkwoord aan','Een werkwoord zegt wat iemand doet (lopen, eten) of is. Je kunt er "ik" voor zetten: ik loop, ik eet.',{tag:'woordsoort'}),[
  'Tik het werkwoord aan.|De hond *rent* in de tuin.|Rennen is iets wat je doet.','Tik het werkwoord aan.|Ik *drink* melk.|Drinken is iets wat je doet.',
  'Tik het werkwoord aan.|Mijn zus *zingt* een liedje.|Zingen is iets wat je doet.','Tik het werkwoord aan.|De vogel *vliegt* hoog.|Vliegen is iets wat je doet.',
  'Tik het werkwoord aan.|Wij *lezen* een boek.|Lezen is iets wat je doet.','Tik het werkwoord aan.|Opa *slaapt* op de bank.|Slapen is iets wat je doet.',
- 'Tik het werkwoord aan.|De kinderen *springen* in het water.|Springen is iets wat je doet.','Tik het werkwoord aan.|Papa *bakt* een taart.|Bakken is iets wat je doet.']);
+ 'Tik het werkwoord aan.|De kinderen *springen* in het water.|Springen is iets wat je doet.','Tik het werkwoord aan.|Papa *bakt* een taart.|Bakken is iets wat je doet.',
+ 'Tik het werkwoord aan.|De juf *schrijft* op het bord.|Schrijven is iets wat je doet.',
+ 'Tik het werkwoord aan.|De baby *huilt* hard.|Huilen is iets wat je doet.',
+ 'Tik het werkwoord aan.|Wij *fietsen* naar school.|Fietsen is iets wat je doet.',
+ 'Tik het werkwoord aan.|De kikker *springt* in de sloot.|Springen is iets wat je doet.',
+ 'Tik het werkwoord aan.|Ik *eet* een appel.|Eten is iets wat je doet.']);
 P(Z_('Z2.verbinden',2,'schrijven','Zinnen verbinden: en, maar, want','Met <b>en</b> plak je twee dingen aan elkaar. Met <b>maar</b> zeg je dat iets anders is dan je denkt. Met <b>want</b> geef je een reden.',{tag:'verband'}),[
  'Welk woord past? <i>Ik wil buiten spelen, ___ het regent.</i>|maar|want§Het regent is geen reden om buiten te spelen.|en',
  'Welk woord past? <i>Ik neem een jas mee, ___ het is koud.</i>|want|maar§Het koud zijn is de reden.|en',
@@ -63,6 +77,11 @@ P(Z_('Z2.verbinden',2,'schrijven','Zinnen verbinden: en, maar, want','Met <b>en<
  'Welk woord past? <i>Ik ben moe, ___ ik ga nog niet slapen.</i>|maar|want|en§Er is een tegenstelling: moe, toch niet slapen.',
  'Welk woord past? <i>Lisa lacht, ___ de clown is grappig.</i>|want|maar|en§Het is de reden waarom Lisa lacht.',
  'Welk woord past? <i>We eten soep ___ brood.</i>|en|want|maar',
+ 'Welk woord past? <i>Ik ga vroeg naar bed, ___ ik ben moe.</i>|want|maar§Moe zijn is de reden.|of',
+ 'Welk woord past? <i>Ik trek mijn laarzen aan, ___ het regent.</i>|want|maar§De regen is de reden.|of',
+ 'Welk woord past? <i>Ik wil een ijsje, ___ ik heb geen geld.</i>|maar|want§Geen geld hebben is geen reden om een ijsje te willen.|of',
+ 'Welk woord past? <i>Op mijn brood wil ik kaas ___ tomaat.</i>|en|want§Er wordt geen reden gegeven.|maar',
+ 'Welk woord past? <i>Ik heb een broer ___ een zus.</i>|en|want|maar',
  'uitleg:en = erbij, maar = tegenstelling, want = reden.']);
 
 // ---------- Niveau 3 (groep 5) ----------

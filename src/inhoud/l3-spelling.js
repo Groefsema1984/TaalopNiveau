@@ -75,6 +75,10 @@ P(S_('S2.hoofdletters',2,'leestekens','Vraagteken, uitroepteken en namen','Een v
  'Welke zin is goed geschreven?|Waar woon jij?|Waar woon jij.§Het is een vraag.|waar woon jij?§Hoofdletter vooraan.|Waar woon jij!',
  'Welke zin is goed geschreven?|Ik woon in de Dorpsstraat.|Ik woon in de dorpsstraat.§De naam van een straat krijgt een hoofdletter.|ik woon in de Dorpsstraat.§Hoofdletter vooraan.|Ik woon in De Dorpsstraat.',
  'Welke zin is goed geschreven?|Help, de kat zit in de boom!|Help, de kat zit in de boom?§Het is geen vraag.|help, de kat zit in de boom!§Hoofdletter vooraan.|Help, de Kat zit in de boom!',
+ 'Welk teken hoort aan het eind? <i>Heb jij een huisdier</i>|?|.§Het is een vraag: vraagteken.|!|,',
+ 'Welk teken hoort aan het eind? <i>Ik heb een rode fiets</i>|.|?§Het is geen vraag.|,|:',
+ 'Welke zin is goed geschreven?|Mijn juf heet Sanne.|Mijn juf heet sanne.§Sanne is een naam: hoofdletter.|mijn juf heet Sanne.§Een zin begint met een hoofdletter.|Mijn Juf heet Sanne.§Juf is hier geen naam.',
+ 'Welke zin is goed geschreven?|Wij gaan naar Utrecht.|Wij gaan naar utrecht.§Utrecht is de naam van een stad: hoofdletter.|wij gaan naar Utrecht.§Hoofdletter vooraan.|Wij Gaan naar Utrecht.§Gaan is geen naam.',
  'uitleg:Vraag → vraagteken. Roepen of schrikken → uitroepteken. Gewone zin → punt. Namen krijgen een hoofdletter.']);
 P(S_('S2.woordbeeld',2,'regels','Woorden met -je, -tje en -pje','Een verkleinwoord maak je met -je (huisje), -tje (stoeltje), -pje (boompje) of -etje (balletje). Na een m komt -pje: boom → boompje, raam → raampje.',{flits:true,tag:'klank'}),[
  'Welk woord is goed geschreven?|boompje|boomje§Na een m komt -pje.|boomtje|bompje§Boom heeft een lange o.',
@@ -85,6 +89,10 @@ P(S_('S2.woordbeeld',2,'regels','Woorden met -je, -tje en -pje','Een verkleinwoo
  'Welk woord is goed geschreven?|deurtje|deurje§Na de r komt -tje.|deurpje|durtje',
  'Welk woord is goed geschreven?|bloempje|bloemje§Na een m komt -pje.|bloemtje|blumpje',
  'Welk woord is goed geschreven?|ringetje|ringje§Na -ng komt -etje.|ringtje|rinkje',
+ 'Welk woord is goed geschreven?|kopje|koptje§Na een p komt -je.|kopetje|kobje',
+ 'Welk woord is goed geschreven?|boekje|boektje§Na een k komt -je.|boekpje|bukje',
+ 'Welk woord is goed geschreven?|zonnetje|zonje§Na een korte klank komt -etje.|zontje|zonetje§Na een korte klank verdubbel je de n.',
+ 'Welk woord is goed geschreven?|kammetje|kamje§Na een korte klank komt -etje.|kamtje|kametje§Na een korte klank verdubbel je de m.',
  'uitleg:Na een m komt -pje, na een korte klank -etje, na een s, k, p of t meestal -je.']);
 
 // ---------- Niveau 3 (groep 5) ----------
