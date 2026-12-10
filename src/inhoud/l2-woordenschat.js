@@ -290,6 +290,14 @@ P({id:'W2.vorming',niv:2,dom:'W',sub:'vorming',naam:'Verkleinwoorden en meervoud
  'Wat is het meervoud van <b>auto</b>?|auto\'s|autos§Na een a, o, u of i aan het eind komt \'s.|autoen|autootjes',
  'Wat is het meervoud van <b>boek</b>?|boeken|boeks|boekken|boekjes§Dat is een verkleinwoord in het meervoud.',
  'Wat is het meervoud van <b>appel</b>?|appels|appelz§Een meervoud op -s schrijf je met een s, niet met een z.|appel\'s§Geen apostrof na een l.|appeltje',
+ 'Wat is het verkleinwoord van <b>raam</b>?|raampje|raamtje§Na de m komt -pje.|ramen§Dat is het meervoud.|raamje',
+ 'Wat is het verkleinwoord van <b>deur</b>?|deurtje|deurje§Na de r komt -tje.|deuren§Dat is het meervoud.|deurpje',
+ 'Wat is het verkleinwoord van <b>tas</b>?|tasje|tastje§Na de s komt alleen -je.|tassen§Dat is het meervoud.|tasetje',
+ 'Wat is het verkleinwoord van <b>muis</b>?|muisje|muistje§Na de s komt alleen -je.|muizen§Dat is het meervoud.|muizje',
+ 'Wat is het meervoud van <b>bus</b>?|bussen|busen§Na een korte klank verdubbel je de s: bus-sen.|buss|busjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>oma</b>?|oma\'s|omas§Na een a aan het eind komt \'s.|omaen|omaas',
+ 'Wat is het meervoud van <b>vogel</b>?|vogels|vogelz§Een meervoud op -s schrijf je met een s.|vogel\'s§Geen apostrof na een l.|vogeltjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>schoen</b>?|schoenen|schoens|schoennen§Schoen heeft een lange klank: je verdubbelt de n niet.|schoentjes§Dat is een verkleinwoord in het meervoud.',
 ]);
 P({id:'W3.vorming',niv:3,dom:'W',sub:'vorming',naam:'Voorvoegsels: on-, ver-, be-, her-',
   uitleg:'Een voorvoegsel verandert de betekenis van een woord. on- betekent "niet": eerlijk → oneerlijk. her- betekent "opnieuw": herhalen, herschrijven. ver- en be- maken van een woord vaak een werkwoord: verkopen, bedanken.'},[

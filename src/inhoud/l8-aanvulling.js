@@ -146,10 +146,10 @@ PO({id:'S10.regels',niv:10,dom:'S',sub:'regels',naam:'Bastaardwoorden: -isch, -i
 ]);
 
 // ---------------- Extra leesteksten ----------------
-TEKST(2,{titel:'Het vogelhuisje',tekst:['Opa en Jesse maken een vogelhuisje. Eerst zagen ze de planken. Daarna timmeren ze alles vast. Jesse verft het huisje groen.','Ze hangen het huisje in de boom. Na een week komt er een mees. Hij brengt takjes mee. Want hij gaat een nest bouwen!'],vragen:[
+TEKST(2,{titel:'Het vogelhuisje',tekst:['Opa en Jesse maken een vogelhuisje. Eerst zagen ze de planken. Daarna timmeren ze alles vast. Jesse verft het huisje groen.','Ze zetten het huisje vast in de boom. Na een week komt er een mees. Hij brengt takjes en veertjes mee naar binnen.'],vragen:[
  ['hoofdzaak','Waar gaat dit verhaal vooral over?','Opa en Jesse maken een vogelhuisje en er komt een mees.','Jesse verft iets groen.§Dat is maar een klein stukje.','Opa zaagt planken.','Een mees eet zaadjes.'],
- ['verbanden','Wat doen ze ná het zagen?','Ze timmeren alles vast.','Ze verven het huisje.§Dat komt nog later.','Ze hangen het op.','Ze kopen planken.'],
- ['verbanden','"Hij brengt takjes mee." Wie is hij?','de mees','opa§Kijk naar de zin ervoor.','Jesse','de boom'],
+ ['verbanden','Wat doen ze ná het zagen?','Ze timmeren alles vast.','Ze verven het huisje.§Dat komt nog later.','Ze zetten het in de boom.','Ze kopen planken.'],
+ ['verbanden','"Hij brengt takjes en veertjes mee naar binnen." Wie is hij?','de mees','opa§Kijk naar de zin ervoor.','Jesse','de boom'],
  ['letterlijk','Welke kleur krijgt het huisje?','groen','rood','blauw','geel'],
  ['afleiden','Waarom brengt de mees takjes mee?','Hij gaat een nest bouwen.','Hij wil spelen.','Hij heeft honger.','Hij is bang.']]});
 TEKST(2,{titel:'Een dag op de boerderij',tekst:['De klas van juf Ans gaat naar de boerderij. Daar wonen koeien, varkens en kippen. De boer laat zien hoe hij de koeien melkt. Dat doet hij met een machine.','Daarna mogen de kinderen de kalfjes eten geven. De kalfjes zijn nog klein. Ze drinken melk uit een grote fles. Aan het eind krijgt iedereen een beker verse melk.'],vragen:[
@@ -158,6 +158,25 @@ TEKST(2,{titel:'Een dag op de boerderij',tekst:['De klas van juf Ans gaat naar d
  ['verbanden','"Dat doet hij met een machine." Wat doet hij met een machine?','de koeien melken','de kippen voeren','de kalfjes eten geven','de klas ophalen'],
  ['verbanden','Wat gebeurt er aan het eind?','Iedereen krijgt een beker verse melk.','De kalfjes drinken uit een fles.','De boer melkt de koeien.','De kinderen gaan zwemmen.'],
  ['afleiden','Waarom drinken de kalfjes uit een fles?','Ze zijn nog te klein om zelf te eten.','Ze hebben dorst van het spelen.§Daar staat niets over in de tekst.','De boer heeft geen emmer.','Ze houden niet van gras.']]});
+TEKST(2,{titel:'De verloren knuffel',tekst:['Noor heeft een knuffel. Het is een bruine beer. Hij heet Bram. Noor neemt Bram overal mee naartoe.','Op een dag gaan ze naar het park. Noor speelt op de schommel. Bram zit op het bankje. Als Noor naar huis gaat, is ze hem vergeten.','Thuis zoekt Noor overal. Ze begint te huilen. Dan gaat de bel. De buurvrouw staat voor de deur. Ze heeft Bram in haar hand!'],vragen:[
+ ['hoofdzaak','Waar gaat dit verhaal vooral over?','Noor is haar knuffel kwijt en krijgt hem terug.','Noor speelt op de schommel.§Dat is maar een klein stukje.','De buurvrouw gaat naar het park.','Noor krijgt een nieuwe beer.'],
+ ['letterlijk','Hoe heet de knuffel?','Bram','Noor','Beer','Bruin'],
+ ['verbanden','"Ze heeft Bram in haar hand!" Wie is ze?','de buurvrouw','Noor§Kijk naar de zin ervoor.','de juf','mama'],
+ ['verbanden','Wat gebeurt er nadat Noor begint te huilen?','De bel gaat.','Noor gaat naar het park.§Dat gebeurde eerder.','Noor speelt op de schommel.','Bram zit op het bankje.'],
+ ['afleiden','Waarom huilt Noor?','Ze is Bram kwijt.','Ze is gevallen.§Daar staat niets over in de tekst.','Ze wil naar het park.','Ze is moe.'],
+ ['afleiden','Waar heeft de buurvrouw Bram waarschijnlijk gevonden?','in het park, op het bankje','in de tuin van Noor','in de winkel','op school']]});
+TEKST(2,{titel:'Een taart voor papa',tekst:['Papa is vandaag jarig. Lotte en Sem willen een taart voor hem bakken. Mama helpt mee.','Eerst doen ze meel, suiker en eieren in een kom. Sem roert alles goed door elkaar. Daarna doet mama het beslag in een vorm. De vorm gaat in de oven. Na een half uur is de taart klaar.','Lotte versiert de taart met aardbeien. Als papa thuiskomt, zingen ze een liedje. Papa lacht en geeft iedereen een dikke knuffel.'],vragen:[
+ ['hoofdzaak','Waar gaat de tekst vooral over?','Lotte en Sem bakken een taart voor papa.','Sem roert in een kom.§Dat is maar een klein stukje.','Papa koopt aardbeien.','Mama is jarig.'],
+ ['letterlijk','Waarmee versiert Lotte de taart?','met aardbeien','met kaarsjes','met slagroom','met chocolade'],
+ ['verbanden','Wat doen ze eerst?','Ze doen meel, suiker en eieren in een kom.','Ze zetten de vorm in de oven.§Dat gebeurt daarna.','Ze zingen een liedje.','Lotte versiert de taart.'],
+ ['verbanden','Hoe lang staat de taart in de oven?','een half uur','een uur','een dag','vijf minuten'],
+ ['afleiden','Hoe voelt papa zich als hij thuiskomt?','blij','boos§Papa lacht.','verdrietig','bang']]});
+TEKST(2,{titel:'De huisjesslak',tekst:['Een huisjesslak heeft een huisje op zijn rug. Als hij bang is, kruipt hij erin. Zo is hij veilig.','Een slak heeft geen poten. Hij glijdt op zijn buik over de grond. Daarbij maakt hij slijm. Daardoor gaat het glijden makkelijker.','Slakken houden van nat weer. Na een regenbui zie je er vaak veel. Als het warm en droog is, blijven ze in hun huisje.'],vragen:[
+ ['hoofdzaak','Waar gaat deze tekst over?','hoe een huisjesslak leeft','hoe je een slak vangt','wat een slak eet§Daar staat niets over in de tekst.','waarom het regent'],
+ ['letterlijk','Waar zit het huisje van een slak?','op zijn rug','op zijn buik','onder de grond','in een boom'],
+ ['verbanden','"Zo is hij veilig." Hoe is hij veilig?','Hij kruipt in zijn huisje.','Hij maakt slijm.§Dat staat in het tweede stukje.','Hij glijdt snel weg.','Hij verstopt zich in het gras.'],
+ ['verbanden','Waarom maakt een slak slijm?','Dan gaat het glijden makkelijker.','Dan is hij niet meer bang.','Dan gaat het regenen.','Dan groeit zijn huisje.'],
+ ['afleiden','Wanneer zie je de meeste slakken buiten?','op een natte dag','op een warme, droge dag§Dan blijven ze in hun huisje.','als het hard vriest','midden op een zonnige middag']]});
 TEKST(3,{titel:'Waarom hebben zebra’s strepen?',tekst:['Zebra’s lijken op paarden, maar ze hebben strepen. Al heel lang vragen wetenschappers zich af waarom.','Eerst dachten ze dat de strepen zebra’s helpen om zich te verstoppen voor leeuwen. Maar leeuwen zien zebra’s ook gewoon met strepen.','Nu weten we meer. Vliegen landen bijna nooit op zebra’s. De strepen maken de vliegen in de war. Zo worden zebra’s minder vaak gestoken. Dat is belangrijk, want vliegen kunnen ziektes overbrengen.'],vragen:[
  ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','De strepen beschermen zebra’s waarschijnlijk tegen vliegen.','Zebra’s lijken op paarden.§Dat is een detail.','Leeuwen eten zebra’s.','Wetenschappers weten niets.'],
  ['verbanden','Welk woord laat een tegenstelling zien in de tweede alinea?','Maar','Eerst','Al','gewoon'],

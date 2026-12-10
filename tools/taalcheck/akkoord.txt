@@ -135,6 +135,7 @@ MORFOLOGIK_RULE_NL_NL | -je | Een verkleinwoord maak je met -je (huisje), -tje (
 MORFOLOGIK_RULE_NL_NL | -je | Een verkleinwoord maak je met -je, -tje, -pje of -etje: huis → huisje, boom → boompje, bal → balletje. Meervoud is meer dan één: boek → boeken, auto → auto's.
 MORFOLOGIK_RULE_NL_NL | -je | Klanken en letters, korte en lange klanken, en woorden met -je, -tje en -pje.
 MORFOLOGIK_RULE_NL_NL | -je | Na de s komt alleen -je.
+MORFOLOGIK_RULE_NL_NL | -je | Na een k komt -je.
 MORFOLOGIK_RULE_NL_NL | -je | Na een s komt -je.
 MORFOLOGIK_RULE_NL_NL | -je | Spelling oefenen op het eigen niveau: van klanken en -je, -tje en -pje tot de tussen-n. Met dictee om naar te luisteren en de regel bij elke fout. Probeer het g
 MORFOLOGIK_RULE_NL_NL | -je | Woorden met -je, -tje en -pje
@@ -252,6 +253,7 @@ MORFOLOGIK_RULE_NL_NL | bee | Noem letters niet bij hun naam ("bee") maar bij hu
 MORFOLOGIK_RULE_NL_NL | beweegd | 2 Wie veel beweegd, slaapt beter.
 MORFOLOGIK_RULE_NL_NL | bi-bli-o-theek | De goede spelling is bibliotheek. Met th: bi-bli-o-theek.
 MORFOLOGIK_RULE_NL_NL | bo- | De klankgroep bo- eindigt op een lange klank: dan schrijf je één letter.
+MORFOLOGIK_RULE_NL_NL | bra-e | Hoe schrijf je het? "Twee ___ (bra-e) honden."
 MORFOLOGIK_RULE_NL_NL | bu-zoek | Hoe schrijf je het? "We gaan op ___ (bu-zoek) bij oma."
 MORFOLOGIK_RULE_NL_NL | busroosters | 4Een later beginnende school is in Nederland echter niet eenvoudig te regelen, onder meer vanwege busroosters en sporttrainingen. Tieners kunnen zelf wel iets d
 MORFOLOGIK_RULE_NL_NL | busroosters | Andere zaken, zoals busroosters, zijn afgestemd op de huidige tijden.
@@ -668,4 +670,5 @@ XXXYJE | , -tje | Spelling oefenen op het eigen niveau: van klanken en -je, -tje
 XXXYJE | , -tje | Woorden met -je, -tje en -pje
 XXXYJE | hier -tje | Na de l komt hier -tje.
 XXXYJE | komt -tje | Na de l met een lange klank komt -tje.
+XXXYJE | komt -tje | Na de r komt -tje.
 ZON_ZO_N | zon | In het woord zon staat geen k. Kijk naar elke letter.
