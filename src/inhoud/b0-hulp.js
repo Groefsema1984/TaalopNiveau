@@ -50,7 +50,7 @@ function T(def,regels){
     vraag:v=>`${tikVraag(v.opdracht)}<br><i>${esc(v.zin)}</i>`,
     tik:v=>({vraag:v.opdracht,woorden:v.woorden,goed:v.goed,uitleg:v.uitleg,tag:v.tag||def.tag||''}),
     opties:v=>{ const g=v.goed.map(i=>v.woorden[i]).join(' ').replace(/[.,!?:;"]+$/,''); const rest=[...new Set(v.woorden.filter((w,i)=>!v.goed.includes(i)).map(w=>w.replace(/[.,!?:;"]+$/,'')))].filter(w=>w&&w.toLowerCase()!==g.toLowerCase());
-      const kies=RNG(v.woorden.length*7+v.goed[0]).shuffle(rest).slice(0,3); return [[g,true]].concat(kies.map(w=>[w,false,v.uitleg,v.tag||def.tag||''])) },
+      const kies=RNG(v.woorden.length*7+v.goed[0]).shuffle(rest).map((w,i)=>[w,i]).sort((x,y)=>(g.length-x[0].length>=4)-(g.length-y[0].length>=4)||x[1]-y[1]).map(x=>x[0]).slice(0,3); return [[g,true]].concat(kies.map(w=>[w,false,v.uitleg,v.tag||def.tag||''])) },
     goedUitleg:v=>v.uitleg
   },def,{pool}));
 }
@@ -77,7 +77,15 @@ function ZD(def,rol,zinnen){
     opties:v=>{ const groepen={}; v.t.forEach(x=>{ (groepen[x.g]=groepen[x.g]||{rol:x.rol,w:[]}).w.push(x.w.replace(/[.,!?:;"]+$/,'')) });
       const g=v.t.filter(x=>doel.includes(x.rol)).map(x=>x.w.replace(/[.,!?:;"]+$/,'')).join(' ');
       const rest=Object.values(groepen).filter(x=>!doel.includes(x.rol)).map(x=>x.w.join(' ')).filter(x=>x&&x.toLowerCase()!==g.toLowerCase());
-      return [[g,true]].concat([...new Set(rest)].slice(0,3).map(x=>[x,false,def.uitleg,'zinsdeel'])) },
+      let fout=[...new Set(rest)].slice(0,3).map(x=>[x,false,def.uitleg,'zinsdeel']);
+      // lengte-cue: is het goede antwoord duidelijk het langst, voeg dan een keuze toe met één zinsdeel te veel
+      const langst=Math.max(0,...fout.map(x=>x[0].length));
+      if(g.length>=1.25*langst){ const idx=v.t.map((x,i)=>doel.includes(x.rol)?i:-1).filter(i=>i>=0);
+        if(idx.length&&idx[idx.length-1]-idx[0]===idx.length-1){ const na=idx[idx.length-1]+1, voor=idx[0]-1;
+          const kant=na<v.t.length?na:voor; if(kant>=0&&kant<v.t.length){ const gr=v.t[kant].g;
+            const ext=v.t.map((x,i)=>i).filter(i=>idx.includes(i)||v.t[i].g===gr).map(i=>v.t[i].w.replace(/[.,!?:;"]+$/,'')).join(' ');
+            if(ext.toLowerCase()!==g.toLowerCase()){ if(fout.length>=3) fout.pop(); fout.push([ext,false,'Je neemt te veel woorden mee. '+def.uitleg,'zinsdeel']) } } } }
+      return [[g,true]].concat(fout) },
     goedUitleg:()=>def.uitleg
   },def));
 }
