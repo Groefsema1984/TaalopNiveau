@@ -56,6 +56,7 @@ jobs:
           node tools/apptest.js
           node tools/afwisseltest.js
           node tools/noodremtest.js
+          node tools/filmtest.js
           node tools/schoolkaartjetest.js
           node tools/itemtest.js
           node tools/schematest.js
