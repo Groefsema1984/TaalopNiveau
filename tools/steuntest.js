@@ -38,6 +38,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     const verborgen=[...q.querySelectorAll('[hidden]')].map(x=>x.textContent.replace(/\s+/g,' ').trim()).filter(t=>t.length>8); const t=voorleesTekst(); q.remove();
     return {n:verborgen.length, lek:verborgen.filter(v=>t.includes(v)).length} });
   ok(r.n>0&&r.lek===0,'voorlezen: verborgen stappen van het werkwoordschema worden niet voorgelezen ('+r.lek+' van '+r.n+')');
+  r=await p.evaluate(()=>{ const uit={}; for(const [id,vorm] of [['L0.woordplaatje','mc'],['L0.blok3','mc'],['L3.woordlezen','mc']]){ const it=maakItem(id,{vorm,seed:5}); let d=document.getElementById('qbody'); if(d) d.remove();
+    document.body.insertAdjacentHTML('beforeend','<div id="qbody">'+itemHtml(it)+'</div>'); Q={it}; const woord=String(it.v.w||it.v.q&&it.v.q.goed||''); uit[id]={t:voorleesTekst(),woord}; document.getElementById('qbody').remove() } return uit });
+  ok(Object.values(r).every(x=>x.woord&&!x.t.toLowerCase().includes(x.woord.toLowerCase())),'voorlezen: bij zelf lezen (woorden lezen) leest de stem het te lezen woord niet voor ('+Object.entries(r).map(([k,x])=>k+': '+x.woord).join(', ')+')');
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
   console.log(fouten?`\n${fouten} fout`:'\nDyslexiemodus Taal: alles goed'); process.exit(fouten?1:0);

@@ -53,6 +53,12 @@ function voorleesTekst(){
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]').forEach(x=>x.remove());   // verborgen stappen (schema, nakijklijst) niet voorlezen: dat verklapt het antwoord
   if(el.querySelector('.flitswoord')) kloon.querySelectorAll('.opties').forEach(x=>x.remove());   // vloeiend lezen: zelf lezen is de oefening
   if(Q&&Q.it&&Q.it.dom==='L'&&Q.it.niv<=2) kloon.querySelectorAll('.leestekst').forEach(x=>x.remove());   // zelf lezen is hier de oefening
+  // zelf lezen is de oefening (woorden lezen tot en met niveau 3): de stem leest de opdracht, niet de woorden die het kind moet lezen.
+  // Van de keuzes blijft alleen het verborgen woord bij een plaatje over (bv. "kip" bij de letterkoppeling); letters en woorden niet.
+  if(Q&&Q.it&&Q.it.sub==='woordlezen'&&Q.it.niv<=3){
+    kloon.querySelectorAll('.zelflezen').forEach(x=>x.remove());
+    kloon.querySelectorAll('.optie,.kp,.vstap').forEach(o=>{ const z=[...o.querySelectorAll('span[style*="clip"]')].map(s=>s.textContent.trim()).join(' '); if(z) o.textContent=z; else o.remove() });
+  }
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
   kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/[.?!]?$/,'. ') });

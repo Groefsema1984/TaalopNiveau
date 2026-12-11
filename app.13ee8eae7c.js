@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '38ca9bff8f';
+const BOUW = '13ee8eae7c';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1493,7 +1493,7 @@ const plaatjeVan=w=>(BEGIN_WOORDEN.find(x=>x[0]===w)||[])[1];
 L({id:'L0.woordplaatje',niv:1,begin:true,dom:'L',sub:'woordlezen',naam:'Lees het woord en kies het plaatje',
   uitleg:'Lees de letters één voor één en plak ze aan elkaar: m-aa-n, maan. Zoek dan het plaatje dat erbij hoort.',
   gen:r=>{ const [w,e]=r.pick(BEGIN_WOORDEN); const anders=r.shuffle(BEGIN_WOORDEN.filter(x=>x[0]!==w)); const zelfde=anders.filter(x=>x[0][0]===w[0]||x[0].slice(-1)===w.slice(-1)); const f=[...new Set(zelfde.concat(anders))].slice(0,2); return {w,e,f} },
-  vraag:v=>`Lees het woord: <b style="font-size:1.4em">${v.w}</b><br>Welk plaatje hoort erbij?`,
+  vraag:v=>`Lees het woord: <b class="zelflezen" style="font-size:1.4em">${v.w}</b><br>Welk plaatje hoort erbij?`,
   opties:v=>[[EMO(v.e),true]].concat(v.f.map(x=>[EMO(x[1]),false,`Dit plaatje hoort bij het woord ${x[0]}. Lees het woord nog eens langzaam, klank voor klank.`,'woord'])),
   koppel:(v,r)=>({vraag:'Lees de woorden. Koppel elk woord aan het goede plaatje.',paren:r.shuffle(BEGIN_WOORDEN).slice(0,3).map(x=>[`<b>${x[0]}</b>`,EMO(x[1])])}),
   goedUitleg:v=>`Goed gelezen: ${v.w} ${v.e}`
@@ -1662,7 +1662,8 @@ BADGES.push({id:'letterfeest',e:'🎉',naam:'Letterfeest',uit:'Alle letters van 
 // hoofdgedachte, structuur), verbanden (verwijs- en signaalwoorden) en kritisch lezen (tekstdoel, feit/mening, argumentatie).
 // Elke foute keuze heeft feedback die een strategie aanreikt (terugzoeken, aanwijzing zoeken, hoofd- of bijzaak).
 // Woorden lezen (Niveau 1–3): korte woorden en zinnen bij een plaatje, voor het automatiseren van de klank-tekenkoppeling.
-const WL=(niv,vragen)=>TEKST(niv,{titel:'Woorden lezen',tekst:[],vragen:vragen.map(v=>['woordlezen'].concat(v.split('|')))});
+// <b> in de vraag = het woord dat het kind zelf moet lezen: klasse zelflezen, dan leest de stem het niet voor (steun.js)
+const WL=(niv,vragen)=>TEKST(niv,{titel:'Woorden lezen',tekst:[],vragen:vragen.map(v=>['woordlezen'].concat(v.replace(/<b>/g,'<b class="zelflezen">').split('|')))});
 WL(1,['Welk woord hoort bij 🐱?|kat|kam§Lees letter voor letter: k-a-t.|tak|kar',
  'Welk woord hoort bij 🌙?|maan|man§Hoor je aa of a? De maan heeft een lange aa.|mam|naam','Welk woord hoort bij 🐟?|vis|vos§Lees de middelste letter goed: i.|mis|ves',
  'Welk woord hoort bij 🌳?|boom|bom§Hoor je oo of o?|boon|room','Welk woord hoort bij 🚌?|bus|bos§Lees de middelste letter goed.|bas|sub',
@@ -8562,6 +8563,12 @@ function voorleesTekst(){
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]').forEach(x=>x.remove());   // verborgen stappen (schema, nakijklijst) niet voorlezen: dat verklapt het antwoord
   if(el.querySelector('.flitswoord')) kloon.querySelectorAll('.opties').forEach(x=>x.remove());   // vloeiend lezen: zelf lezen is de oefening
   if(Q&&Q.it&&Q.it.dom==='L'&&Q.it.niv<=2) kloon.querySelectorAll('.leestekst').forEach(x=>x.remove());   // zelf lezen is hier de oefening
+  // zelf lezen is de oefening (woorden lezen tot en met niveau 3): de stem leest de opdracht, niet de woorden die het kind moet lezen.
+  // Van de keuzes blijft alleen het verborgen woord bij een plaatje over (bv. "kip" bij de letterkoppeling); letters en woorden niet.
+  if(Q&&Q.it&&Q.it.sub==='woordlezen'&&Q.it.niv<=3){
+    kloon.querySelectorAll('.zelflezen').forEach(x=>x.remove());
+    kloon.querySelectorAll('.optie,.kp,.vstap').forEach(o=>{ const z=[...o.querySelectorAll('span[style*="clip"]')].map(s=>s.textContent.trim()).join(' '); if(z) o.textContent=z; else o.remove() });
+  }
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
   kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/[.?!]?$/,'. ') });
