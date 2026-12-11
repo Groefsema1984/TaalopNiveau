@@ -4,7 +4,8 @@
 // hoofdgedachte, structuur), verbanden (verwijs- en signaalwoorden) en kritisch lezen (tekstdoel, feit/mening, argumentatie).
 // Elke foute keuze heeft feedback die een strategie aanreikt (terugzoeken, aanwijzing zoeken, hoofd- of bijzaak).
 // Woorden lezen (Niveau 1–3): korte woorden en zinnen bij een plaatje, voor het automatiseren van de klank-tekenkoppeling.
-const WL=(niv,vragen)=>TEKST(niv,{titel:'Woorden lezen',tekst:[],vragen:vragen.map(v=>['woordlezen'].concat(v.split('|')))});
+// <b> in de vraag = het woord dat het kind zelf moet lezen: klasse zelflezen, dan leest de stem het niet voor (steun.js)
+const WL=(niv,vragen)=>TEKST(niv,{titel:'Woorden lezen',tekst:[],vragen:vragen.map(v=>['woordlezen'].concat(v.replace(/<b>/g,'<b class="zelflezen">').split('|')))});
 WL(1,['Welk woord hoort bij 🐱?|kat|kam§Lees letter voor letter: k-a-t.|tak|kar',
  'Welk woord hoort bij 🌙?|maan|man§Hoor je aa of a? De maan heeft een lange aa.|mam|naam','Welk woord hoort bij 🐟?|vis|vos§Lees de middelste letter goed: i.|mis|ves',
  'Welk woord hoort bij 🌳?|boom|bom§Hoor je oo of o?|boon|room','Welk woord hoort bij 🚌?|bus|bos§Lees de middelste letter goed.|bas|sub',
