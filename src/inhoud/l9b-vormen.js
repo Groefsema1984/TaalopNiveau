@@ -27,7 +27,7 @@
   const openGeschikt=q=>!(ALLEEN_MC.test(kaal(q.vraag))&&!/\([^)]+\)/.test(kaal(q.vraag)));
   let open=0, kp=0, verb=0;
   for(const ld of LDS){
-    const pool=ld.pool; if(!pool||!pool.length||ld.dom==='L'||ld.antw) continue;
+    const pool=ld.pool; if(!pool||!pool.length||ld.dom==='L'||ld.antw||ld.v3) continue; // V3 heeft een eigen vorm (bijna goed / fout)
     // 1) zelf typen: alleen de vragen die er geschikt voor zijn (de rest blijft meerkeuze)
     const ok=pool.filter(q=>openOk(ld,q));
     if(ok.length>=4&&ok.length>=pool.length/2){
