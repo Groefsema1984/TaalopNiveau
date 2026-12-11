@@ -30,6 +30,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r.S&&!r.S.goed,'dyslexiemodus: bij Spelling telt een spelfout wel'+(r.S?'':' (geen open vraag gevonden)'));
   r=await p.evaluate(()=>{ S.gezin=true; zetSteun('leessteun',false); steunVanServer({lezen:true,rekenen:false}); return S.leessteun });
   ok(r,'stand uit het ouderportaal wordt overgenomen');
+  r=await p.evaluate(()=>{ const it=maakItem('L0.letters1',{vorm:'koppel',seed:7}); let d=document.getElementById('qbody'); if(d) d.remove();
+    document.body.insertAdjacentHTML('beforeend','<div id="qbody">'+itemHtml(it)+'</div>'); Q={it}; const t=voorleesTekst(); document.getElementById('qbody').remove(); return t });
+  ok(!/\p{Extended_Pictographic}/u.test(r)&&/\b(\w+)\. /.test(r),'voorlezen: plaatjes (emoji) worden niet voorgelezen, alleen het woord ('+r.slice(-60)+')');
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
   console.log(fouten?`\n${fouten} fout`:'\nDyslexiemodus Taal: alles goed'); process.exit(fouten?1:0);
