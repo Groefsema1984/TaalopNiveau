@@ -110,10 +110,13 @@ LICHT_AMANDELGEUR | fout zit | Lees als een redacteur: controleer elke persoonsv
 LICHT_AMANDELGEUR | fout zit | Lees als een redacteur: controleer elke persoonsvorm, elk voltooid deelwoord en lastige woorden. Een fout zit vaak in een lange zin met een bijzin.
 LOOPT_IK | stuurt ik | 2 Hierbij stuurt ik u mijn verslag.
 MORFOLOGIK_RULE_NL_NL | -'s | Meervoud: -s, -'s of -en
+MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent "het kan", niet "het moet".
 MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent "het kan", niet dat het al op is.
 MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent "het kan".
 MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent "het kan". Veiligbaar bestaat niet.
 MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent "het kan". Vrijbaar bestaat niet.
+MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent juist dat het wél kan.
+MORFOLOGIK_RULE_NL_NL | -baar | -baar maakt geen zelfstandig naamwoord. Bij schoon hoort -heid: de schoonheid.
 MORFOLOGIK_RULE_NL_NL | -baar | -baar zegt niets over lekker. Het betekent "het kan".
 MORFOLOGIK_RULE_NL_NL | -baar | Achtervoegsels: -heid, -baar, -loos, -ig, -lijk
 MORFOLOGIK_RULE_NL_NL | -baar | Een achtervoegsel maakt van een woord een ander soort woord. -heid maakt een zelfstandig naamwoord (vrij → vrijheid). -baar betekent "het kan" (eetbaar = je kun
@@ -181,8 +184,10 @@ MORFOLOGIK_RULE_NL_NL | -graaf | Achtervoegsels uit het Grieks: -logie (leer, we
 MORFOLOGIK_RULE_NL_NL | -graaf | Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf
 MORFOLOGIK_RULE_NL_NL | -grafie | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -grafie | Schrijven is -grafie, niet -cratie.
+MORFOLOGIK_RULE_NL_NL | -heid | -baar maakt geen zelfstandig naamwoord. Bij schoon hoort -heid: de schoonheid.
 MORFOLOGIK_RULE_NL_NL | -heid | -heid betekent niet "het kan". Leesheid bestaat niet.
 MORFOLOGIK_RULE_NL_NL | -heid | Achtervoegsels: -heid, -baar, -loos, -ig, -lijk
+MORFOLOGIK_RULE_NL_NL | -heid | Bij schoon hoort -heid: de schoonheid.
 MORFOLOGIK_RULE_NL_NL | -heid | Een achtervoegsel maakt van een woord een ander soort woord. -heid maakt een zelfstandig naamwoord (vrij → vrijheid). -baar betekent "het kan" (eetbaar = je kun
 MORFOLOGIK_RULE_NL_NL | -heid | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -heid | Vrijig bestaat niet. -heid maakt een zelfstandig naamwoord.
@@ -239,7 +244,10 @@ MORFOLOGIK_RULE_NL_NL | -lijk | Woorden met -ig, -lijk en -isch, woorden met -ti
 MORFOLOGIK_RULE_NL_NL | -logie | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -logie | Leer is -logie, niet -cratie.
 MORFOLOGIK_RULE_NL_NL | -logie | Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf
+MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder", dus ook niet een beetje.
 MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder", je bent dus niet op het werk.
+MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder", niet "kapot".
+MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder", niet "lang".
 MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder".
 MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder". Dan zou het juist niet veilig zijn.
 MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder". Leesloos bestaat niet.
@@ -1043,6 +1051,7 @@ VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, h
 VINDT_IK | Staat | Tegenwoordige tijd: zoek het onderwerp. Bij ik schrijf je de stam. Bij jij/je (vóór de persoonsvorm), hij, zij, het, u en een naam: stam + t. Staat jij/je áchte
 VTD_GEWORDEN | Aangepast geworden | Aangepast geworden klopt niet.
 WEEKDAGEN_MAANDEN | Maandag | Op Maandag ga ik zwemmen.
+WEEKDAGEN_MAANDEN | Mei | Mijn verjaardag is in Mei.
 WERD_VERWAARLOOST | is gisteren bezorgt | 1 Het pakketje is gisteren bezorgt.
 WIJ_LOOP | We is | Deze zin is goed. We is meervoud: bezichtigden.
 WIJ_LOOP | We is | Deze zin is goed. We is meervoud: moeten.
