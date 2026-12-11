@@ -44,7 +44,6 @@ Z6.lv 53
 L9.luisteren 53
 L11.luisteren 53
 Z1.zin 52
-L12.verbanden 52
 Z4.onderwerp 48
 L9.schema 48
 Z12.woordsoorten 48
