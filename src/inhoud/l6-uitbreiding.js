@@ -213,7 +213,7 @@ PO({id:'S6.getallen',niv:6,dom:'S',sub:'regels',naam:'Getallen in woorden schrij
  'Schrijf in letters: 13|dertien|drietien§Dertien is een uitzondering.|derdien§Dertien schrijf je met een t: der-tien.',
  'Schrijf in letters: 1000|duizend|duizent§Duizend eindigt op een d (duizenden).|duisend§Duizend schrijf je met een z.',
 ]);
-PO({id:'S7.bijvnw',niv:7,dom:'S',sub:'regels',naam:'Bijvoeglijk naamwoord: -e of niet, stoffelijk -en',tag:'klankgroep',
+PO({id:'S7.bijvnw',niv:7,dom:'S',sub:'regels',vormkeuze:true,naam:'Bijvoeglijk naamwoord: -e of niet, stoffelijk -en',tag:'klankgroep',
   uitleg:'Voor een de-woord krijgt het bijvoeglijk naamwoord een -e (de grote boom). Voor een het-woord met "een" of zonder lidwoord niet (een groot huis), met "het" wel (het grote huis). Stoffelijke bijvoeglijke naamwoorden eindigen op -en: een houten tafel, een gouden ring.'},[
  'Vul in: "een ___ huis" (groot)|groot|grote§Huis is een het-woord; met "een" geen -e.|groote§Na een bij het-woorden blijft het woord zonder e: een groot huis.',
  'Vul in: "het ___ huis" (groot)|grote|groot§Met "het" krijgt het bijvoeglijk naamwoord wel een -e.|grooten§Na het komt -e, maar geen n: het grote huis.',

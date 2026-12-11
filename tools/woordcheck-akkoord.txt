@@ -1,0 +1,8 @@
+# Nagekeken woorden die in de OpenTaal-lijst staan, maar die een kind niet als woord kent.
+# Formaat: <leerdoel> <woord> # reden
+S3.ei-ij klijn # alleen als achternaam/dialect, geen woord dat een kind kent
+S3.ei-ij sous # alleen in sous-chef
+S3.ei-ij blouw # dialect, geen standaardwoord
+S4.g-ch egt # afkorting/dialect, geen woord dat een kind kent
+S6.leenwoorden teem # dialectwoord, geen woord dat een kind kent
+S5.regels boomen # werkwoord voor varen met een boom (vaarboom), kent een kind niet als woord

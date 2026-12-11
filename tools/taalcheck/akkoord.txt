@@ -423,6 +423,7 @@ MORFOLOGIK_RULE_NL_NL | ch | g of ch aan het eind? Maak het woord langer
 MORFOLOGIK_RULE_NL_NL | ch | g of ch, en woorden met -cht
 MORFOLOGIK_RULE_NL_NL | chatten§Meervoud | chatten§Meervoud tegenwoordige tijd: hele werkwoord. Of verleden tijd: chatten (stam chat + te + n = chatten).
 MORFOLOGIK_RULE_NL_NL | che | Douche komt uit het Frans: je schrijft ou en che.
+MORFOLOGIK_RULE_NL_NL | che | Douche schrijf je met ou en che.
 MORFOLOGIK_RULE_NL_NL | chrono- | Tijd is chrono-.
 MORFOLOGIK_RULE_NL_NL | cht | Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.
 MORFOLOGIK_RULE_NL_NL | cht | Luister naar de klank: in licht schrijf je cht.
@@ -608,6 +609,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Au en ou klinken hetzelfde. Welke je schrijft, moet
 MORFOLOGIK_RULE_NL_NL | ou | Auto schrijf je met au. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.
 MORFOLOGIK_RULE_NL_NL | ou | Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld: schrijf het woord, bedek het, schrijf het opnieuw e
 MORFOLOGIK_RULE_NL_NL | ou | Douche komt uit het Frans: je schrijft ou en che.
+MORFOLOGIK_RULE_NL_NL | ou | Douche schrijf je met ou en che.
 MORFOLOGIK_RULE_NL_NL | ou | Goud schrijf je met ou. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.
 MORFOLOGIK_RULE_NL_NL | ou | In blok 6 lees je woorden met de letters g, f, o, ou, eu en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | ou | In blok 6 lees je woorden met de letters ie, l, ou, uu, g en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoa

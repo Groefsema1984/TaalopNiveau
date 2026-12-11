@@ -122,16 +122,16 @@ P(Z_('Z12.zinsdelen',12,'zinsdelen','Volledige redekundige ontleding','Ontleed i
 // ---------------- Spellingregels ----------------
 PO({id:'S5.regels',niv:5,dom:'S',sub:'regels',naam:'Meervoud: één of twee medeklinkers?',tag:'regel',
   uitleg:'Hoor je in het meervoud een korte klank (bom → bommen), dan verdubbel je de medeklinker, zodat de klank kort blijft. Hoor je een lange klank (boom → bomen), dan schrijf je in het meervoud maar één klinker, want de klank staat aan het eind van een klankgroep: bo-men.'},[
- 'Eén bom, twee …|bommen|boomen§Bom heeft een korte o. Dan verdubbel je de m: bom-men.|bomme§Bom heeft een korte o: verdubbel de m en schrijf -en: bom-men.|bommmen§Drie m\'s schrijf je nooit. Het is bom-men.',
- 'Eén boom, twee …|bomen|boomen§Aan het eind van een klankgroep schrijf je één o: bo-men.|boommen§Boom heeft een lange klank: je verdubbelt de m niet. Bo-men.|boomer§Het meervoud krijgt -en, niet -er: bomen.',
- 'Eén pet, twee …|petten|peten§Met één t lees je een lange ee: pe-ten.|pets§Pet krijgt in het meervoud -en: petten.|pettten§Drie t\'s schrijf je nooit. Het is pet-ten.',
+ 'Eén bom, twee …|bommen|bomm§Het meervoud krijgt -en: bom-men.|bomme§Bom heeft een korte o: verdubbel de m en schrijf -en: bom-men.|bommmen§Drie m\'s schrijf je nooit. Het is bom-men.',
+ 'Eén boom, twee …|bomen|boomen§Aan het eind van een klankgroep schrijf je één o: bo-men.|boommen§Boom heeft een lange klank: je verdubbelt de m niet. Bo-men.|boomes§Het meervoud krijgt -en, niet -es: bomen.',
+ 'Eén pet, twee …|petten|pette§Het meervoud krijgt -en: pet-ten.|petts§Pet krijgt in het meervoud -en: petten.|pettten§Drie t\'s schrijf je nooit. Het is pet-ten.',
  'Eén peer, twee …|peren|peeren§Aan het eind van een klankgroep schrijf je één e: pe-ren.|perren§Met rr wordt de klank kort: per-ren.|peers§Peer krijgt in het meervoud -en: peren.',
  'Eén vis, twee …|vissen|visen§Vis heeft een korte i: verdubbel de s. Vis-sen.|viss§Het meervoud krijgt -en: vissen.|vise§Het meervoud eindigt op -en: vis-sen.',
  'Eén maan, twee …|manen|maanen§Aan het eind van een klankgroep schrijf je één a: ma-nen.|maannen§Maan heeft een lange klank: geen dubbele n, en één a: ma-nen.|maans§Maan krijgt in het meervoud -en: manen.',
  'Eén kat, twee …|katten|katen§Met één t lees je een lange a: ka-ten. Kat heeft een korte a: kat-ten.|kats§Kat krijgt in het meervoud -en: katten.|kaaten§Kat heeft een korte a: je schrijft één a en twee t\'s.',
  'Eén muur, twee …|muren|muuren§Aan het eind van een klankgroep schrijf je één u: mu-ren.|murren§Met rr wordt de klank kort. Muur heeft een lange klank: mu-ren.|muurs§Muur krijgt in het meervoud -en: muren.',
  'Eén bus, twee …|bussen|busen§Bus heeft een korte u: verdubbel de s. Bus-sen.|busses§Het meervoud is bussen, met -en.|bussen’s§Een apostrof hoort hier niet. Het is bussen.',
- 'Eén boot, twee …|boten|booten§Aan het eind van een klankgroep schrijf je één o: bo-ten.|bootten§Boot heeft een lange klank: je verdubbelt de t niet, en schrijft één o: bo-ten.|boots§Boot krijgt in het meervoud -en: boten.'
+ 'Eén boot, twee …|boten|boote§Het meervoud krijgt -en, met één o: bo-ten.|booden§Boot eindigt op een t, dus het meervoud is bo-ten.|bootes§Boot krijgt in het meervoud -en: boten.'
 ]);
 PO({id:'S10.regels',niv:10,dom:'S',sub:'regels',naam:'Bastaardwoorden: -isch, -ief, -iek en c of k',tag:'regel',
   uitleg:'Bijvoeglijke naamwoorden op -isch krijgen een sch (logisch, praktisch); met een -e erachter wordt het -ische (logische). Woorden op -ief krijgen met -e een v (actief → actieve). De c die als k klinkt, blijft in veel bastaardwoorden (medicijn, concreet), maar vernederlandste woorden hebben een k (kritiek, praktijk).'},[
@@ -268,10 +268,10 @@ PO({id:'S7.leenwoorden',niv:7,dom:'S',sub:'leenwoorden',naam:'Woorden met c, k, 
  'Welke spelling is goed?|cadeau|kado§Kado is niet goed. Cadeau komt uit het Frans en schrijf je met c en eau.|cadou§De o-klank aan het eind schrijf je als eau.|kadeau§Cadeau begint met een c.',
  'Welke spelling is goed?|centrum|sentrum§Centrum begint met een c, ook al hoor je een s.|centrom§Het woord eindigt op -um: centrum.|zentrum§Zentrum is Duits. In het Nederlands schrijf je centrum.',
  'Welke spelling is goed?|machine|masjine§Machine komt uit het Frans. De sj-klank schrijf je met ch.|machiene§Je hoort ie, maar je schrijft i: machine.|masjiene§De sj-klank is ch en je schrijft i: machine.',
- 'Welke spelling is goed?|excuus|exkuus§Excuus schrijf je met xc: ex-cuus.|ekscuus§Excuus begint met ex-, niet met eks-.|excuses§Excuses is het meervoud.',
- 'Welke spelling is goed?|quiz|kwiz§Quiz komt uit het Engels: je schrijft qu.|quis§Quiz eindigt op een z.|kwis§Quiz begint met qu en eindigt op z.',
+ 'Welke spelling is goed?|excuus|exkuus§Excuus schrijf je met xc: ex-cuus.|ekscuus§Excuus begint met ex-, niet met eks-.|excuuss§Excuus eindigt op één s.',
+ 'Welke spelling is goed?|quiz|kwiz§Quiz komt uit het Engels: je schrijft qu.|quis§Quiz eindigt op een z.|quizz§Quiz eindigt op één z.',
  'Welke spelling is goed?|recept|resept§Recept schrijf je met een c in het midden.|reccept§Recept heeft één c.|recepd§Recept eindigt op een t.',
- 'Welke spelling is goed?|douche|doesje§Douche komt uit het Frans: je schrijft ou en che.|douch§Douche eindigt op een e.|douce§De sj-klank schrijf je hier als ch: douche.',
+ 'Welke spelling is goed?|douche|doesje§Douche komt uit het Frans: je schrijft ou en che.|doesch§Douche schrijf je met ou en che.|douce§De sj-klank schrijf je hier als ch: douche.',
  'Welke spelling is goed?|bureau|buro§Buro is niet goed. De o-klank aan het eind schrijf je als eau.|burau§De o-klank schrijf je als eau: bureau.|bureaux§Bureaux is Frans. In het Nederlands is één bureau zonder x.',
  'Welke spelling is goed?|camping|kamping§Camping komt uit het Engels: je schrijft een c.|campink§Het woord eindigt op -ing, met een g.|camppin§Camping heeft één p en eindigt op -ing.'
 ]);
@@ -283,7 +283,7 @@ PO({id:'S8.leenwoorden',niv:8,dom:'S',sub:'leenwoorden',naam:'Engelse leenwoorde
  'Welk meervoud is goed?|deadlines|deadline’s§Na een stomme e komt een s zonder apostrof: deadlines.|deadlinen§Het meervoud is deadlines, met -s.|deadlins§De e hoort bij het woord: deadline, deadlines.',
  'Welke spelling is goed?|ge-e-maild|geëmaild§In het Groene Boekje staat ge-e-maild, met koppeltekens.|geemaild§Zonder streepjes lees je gee-maild. De streepjes laten zien: ge-e-maild.|gee-maild§Het streepje hoort ook tussen ge en e: ge-e-maild.',
  'Welke spelling is goed?|computerscherm|computer scherm§Een samenstelling schrijf je aan elkaar: computerscherm.|computer-scherm§Er hoort geen streepje in. Het is één woord: computerscherm.|komputerscherm§Computer schrijf je met een c.',
- 'Welk meervoud is goed?|party’s|parties§Parties is Engels. In het Nederlands schrijf je party\'s.|partys§Na een y aan het eind komt \'s: party\'s.|partyen§Het meervoud is party\'s, met een apostrof.',
+ 'Welk meervoud is goed?|party’s|parties§Parties is Engels. In het Nederlands schrijf je party\'s.|partys§Na een y aan het eind komt \'s: party\'s.|party-s§Na een y aan het eind komt een apostrof, geen streepje: party\'s.',
  'Welke spelling is goed?|online|on line§Online schrijf je als één woord.|on-line§Er hoort geen streepje in: online.|onlijn§Online is Engels en houdt de Engelse spelling.'
 ]);
 PO({id:'S11.regels',niv:11,dom:'S',sub:'regels',naam:'Lastige spellingregels: trema, koppelteken en aaneenschrijven',tag:'regel',
