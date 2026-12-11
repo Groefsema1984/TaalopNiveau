@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '8a9126ba77';
+const BOUW = 'bd605fc2e4';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1147,8 +1147,8 @@ function ZD(def,rol,zinnen){
       // lengte-cue: is het goede antwoord duidelijk het langst, voeg dan een keuze toe met één zinsdeel te veel
       const langst=Math.max(0,...fout.map(x=>x[0].length));
       if(g.length>=1.25*langst){ const idx=v.t.map((x,i)=>doel.includes(x.rol)?i:-1).filter(i=>i>=0);
-        if(idx.length&&idx[idx.length-1]-idx[0]===idx.length-1){ const na=idx[idx.length-1]+1, voor=idx[0]-1;
-          const kant=na<v.t.length?na:voor; if(kant>=0&&kant<v.t.length){ const gr=v.t[kant].g;
+        if(idx.length){ const laatst=idx[idx.length-1], na=laatst+1; let voor=laatst-1; while(voor>=0&&doel.includes(v.t[voor].rol)) voor--;
+          const kant=na<v.t.length&&!doel.includes(v.t[na].rol)?na:voor; if(kant>=0){ const gr=v.t[kant].g;
             const ext=v.t.map((x,i)=>i).filter(i=>idx.includes(i)||v.t[i].g===gr).map(i=>v.t[i].w.replace(/[.,!?:;"]+$/,'')).join(' ');
             if(ext.toLowerCase()!==g.toLowerCase()){ if(fout.length>=3) fout.pop(); fout.push([ext,false,'Je neemt te veel woorden mee. '+def.uitleg,'zinsdeel']) } } } }
       return [[g,true]].concat(fout) },
@@ -3891,18 +3891,18 @@ VG(Z_('Z1.zinsbouw',1,'zinsbouw','Woorden in de goede volgorde','Een zin begint 
  'Zet de woorden in de goede volgorde.|Wij # gaan # naar # school.','Zet de woorden in de goede volgorde.|Mama # leest # een # boek.','Zet de woorden in de goede volgorde.|De # zon # is # heet.',
  'Zet de woorden in de goede volgorde.|Het # paard # rent # snel.','Zet de woorden in de goede volgorde.|Ik # zie # een # vis.','Zet de woorden in de goede volgorde.|Lisa # zit # op # de # bank.']);
 P(Z_('Z1.zin',1,'zinsbouw','Is het een zin?','Een zin vertelt iets helemaal. Hij begint met een hoofdletter en eindigt met een punt, vraagteken of uitroepteken. "De hond" is geen zin: je weet niet wat de hond doet.',{flits:true,tag:'zinsdeel'}),[
- 'Welke zin is helemaal af?|De hond blaft.|De hond.§Wat doet de hond? Er ontbreekt iets.|blaft hard§Wie blaft er?|De hond en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|Ik speel buiten.|Ik buiten.§Wat doe je buiten?|speel buiten§Wie speelt er?|Ik speel en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|Papa kookt soep.|Papa soep.§Wat doet papa?|kookt soep§Wie kookt er?|Papa en soep§Hier staat geen werkwoord. Wat doet papa?',
- 'Welke zin is helemaal af?|Wij lezen een boek.|Wij een boek.§Wat doen wij?|lezen boek§Wie leest er?|een boek lezen§Hier staat niet wie het doet, en er is geen hoofdletter en punt.',
- 'Welke zin is helemaal af?|De vogel vliegt weg.|De vogel weg.§Hier mist het werkwoord: wat doet de vogel?|vliegt weg§Hier staat niet wie er vliegt.|De vogel en de§Deze zin is niet af. Na het woord de moet nog iets komen.',
- 'Welke zin is helemaal af?|Ik heb dorst.|Ik dorst.§Hier mist het werkwoord heb.|heb dorst§Hier staat niet wie dorst heeft.|dorst heb§De woorden staan in de verkeerde volgorde en de zin is niet af.',
- 'Welke zin is helemaal af?|De kat slaapt.|De kat.§Wat doet de kat? Er ontbreekt iets.|slaapt op bed§Wie slaapt er?|De kat en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|Ik eet een appel.|Ik een appel.§Hier mist het werkwoord eet.|ik eet een appel§Een zin begint met een hoofdletter en eindigt met een punt.|Ik eet en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|Mama leest een boek.|Mama een boek.§Wat doet mama?|mama leest een boek§Een zin begint met een hoofdletter en eindigt met een punt.|Mama leest en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|Het paard rent.|Het paard.§Wat doet het paard?|rent hard weg§Wie rent er?|Het paard en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|Sem heeft een bal.|Sem een bal.§Hier mist het werkwoord heeft.|sem heeft een bal§Een zin begint met een hoofdletter en eindigt met een punt.|Sem heeft en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|De zon is warm.|De zon warm.§Hier mist het werkwoord is.|de zon is warm§Een zin begint met een hoofdletter en eindigt met een punt.|De zon is en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|De hond blaft.|De hond.§Wat doet de hond? Er ontbreekt iets.|blaft hard§Wie blaft er?|De hond blaft en dan§Deze zin is niet af. Na dan moet nog iets komen.',
+ 'Welke zin is helemaal af?|Ik speel buiten.|Ik buiten.§Wat doe je buiten?|speel buiten§Wie speelt er?|Ik speel buiten en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|Papa kookt soep.|Papa soep.§Wat doet papa?|kookt soep§Wie kookt er?|Papa kookt soep en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|Wij lezen een boek.|Wij een boek.§Wat doen wij?|lezen boek§Wie leest er?|Wij lezen een boek en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|De vogel vliegt weg.|De vogel weg.§Hier mist het werkwoord: wat doet de vogel?|vliegt weg§Hier staat niet wie er vliegt.|De vogel vliegt weg en de§Deze zin is niet af. Na het woord de moet nog iets komen.',
+ 'Welke zin is helemaal af?|Ik heb dorst.|Ik dorst.§Hier mist het werkwoord heb.|heb dorst§Hier staat niet wie dorst heeft.|Ik heb dorst, want§Deze zin is niet af. Na want moet nog iets komen.',
+ 'Welke zin is helemaal af?|De kat slaapt.|De kat.§Wat doet de kat? Er ontbreekt iets.|slaapt op bed§Wie slaapt er?|De kat slaapt en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|Ik eet een appel.|Ik een appel.§Hier mist het werkwoord eet.|ik eet een appel§Een zin begint met een hoofdletter en eindigt met een punt.|Ik eet een appel en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|Mama leest een boek.|Mama een boek.§Wat doet mama?|mama leest een boek§Een zin begint met een hoofdletter en eindigt met een punt.|Mama leest een boek en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|Het paard rent.|Het paard.§Wat doet het paard?|rent hard weg§Wie rent er?|Het paard rent en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|Sem heeft een bal.|Sem een bal.§Hier mist het werkwoord heeft.|sem heeft een bal§Een zin begint met een hoofdletter en eindigt met een punt.|Sem heeft een bal en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|De zon is warm.|De zon warm.§Hier mist het werkwoord is.|de zon is warm§Een zin begint met een hoofdletter en eindigt met een punt.|De zon is warm en§Deze zin is niet af. Na en moet nog iets komen.',
  'uitleg:Een hele zin zegt wie iets doet en wat hij doet.']);
 T(Z_('Z1.woordsoort',1,'woordsoorten','Tik het ding of dier aan','Een woord voor een mens, dier of ding kun je tellen en je kunt er "de" of "het" voor zetten: de kat, het huis.',{tag:'woordsoort'}),[
  'Tik het dier aan.|De *kat* is zwart.|Een kat is een dier.','Tik het dier aan.|Ik zie een *koe*.|Een koe is een dier.','Tik het ding aan.|De *bal* is rood.|Een bal is een ding.',
@@ -5378,9 +5378,9 @@ TEKST(4,{titel:'Moeten huisdieren in de klas?',tekst:['In sommige klassen woont 
  ['hoofdzaak','Hoe is de tekst opgebouwd?','vraag, voorstanders, tegenstanders, mening','verhaal met een probleem en een oplossing','alleen argumenten voor','uitleg over cavia’s'],
  ['verbanden','Wat laat het woord "bovendien" zien?','Er komt nog een argument bij.','Er komt een tegenstelling.','Er komt een voorbeeld.','Er komt een conclusie.']]});
 TEKST(5,{titel:'De opmars van de wolf',tekst:['Meer dan honderd jaar was de wolf verdwenen uit Nederland. Sinds 2015 is hij terug. Inmiddels leven er meerdere roedels, vooral op de Veluwe.','Natuurbeschermers zijn blij. De wolf jaagt op herten en wilde zwijnen en houdt zo de natuur in evenwicht. Bovendien laten wolven zieke en zwakke dieren niet lang leven, waardoor ziektes zich minder verspreiden.','Schapenhouders zijn minder enthousiast. Wolven doden ook schapen. De overheid betaalt de schade terug en geeft subsidie voor hogere hekken. Toch vinden veel boeren dat niet genoeg.','De komende jaren zal blijken of mens en wolf samen kunnen leven in een dichtbevolkt land als het onze.'],vragen:[
- ['hoofdzaak','Wat is de hoofdgedachte?','De terugkeer van de wolf heeft voor- en nadelen; het is de vraag of mens en wolf samen kunnen leven.','De wolf is terug op de Veluwe.§Dat is een feit uit de eerste alinea, niet de hoofdgedachte.','Wolven doden schapen.','De overheid geeft subsidie voor hekken.'],
- ['hoofdzaak','Welke functie heeft de laatste alinea?','een afsluitende vooruitblik','een nieuw argument','een voorbeeld','een tegenargument'],
- ['hoofdzaak','Welke kopjes passen bij alinea 2 en 3?','Voordelen voor de natuur – Problemen voor boeren','Geschiedenis – Toekomst','Herten – Zwijnen','Subsidie – Hekken'],
+ ['hoofdzaak','Wat is de hoofdgedachte?','De terugkeer van de wolf heeft voor- en nadelen; het is de vraag of mens en wolf samen kunnen leven.','De wolf is na lange tijd weer terug op de Veluwe.§Dat is een feit uit de eerste alinea, niet de hoofdgedachte.','Wolven doden schapen, en daarom moeten ze weer weg uit Nederland.','De overheid geeft boeren subsidie voor stevige hekken.'],
+ ['hoofdzaak','Welke functie heeft de laatste alinea?','een afsluitende vooruitblik','een nieuw argument voor de wolf','een voorbeeld uit de praktijk','een tegenargument van boeren'],
+ ['hoofdzaak','Welke kopjes passen bij alinea 2 en 3?','Voordelen voor de natuur – Problemen voor boeren','Geschiedenis van de wolf – Toekomst','Herten en zwijnen – Wolven','Subsidie – Hekken voor boeren'],
  ['verbanden','Wat drukt "Toch" in de derde alinea uit?','een tegenstelling met de vorige zin','een oorzaak','een opsomming','een tijd'],
  ['afleiden','Waarom noemt de schrijver Nederland "dichtbevolkt"?','Omdat er weinig ruimte is voor mens en wolf naast elkaar.','Omdat er veel wolven zijn.','Omdat de Veluwe groot is.','Omdat boeren veel schapen hebben.']]});
 TEKST(10,{titel:'De mythe van de multitasker',tekst:['Wie tegelijk appt, muziek luistert en een samenvatting maakt, noemt zichzelf graag een multitasker. Neurowetenschappers zijn daar sceptisch over. Het brein kan, op een paar geautomatiseerde handelingen na, niet twee taken die aandacht vragen tegelijk uitvoeren. Wat we multitasken noemen, is in werkelijkheid razendsnel schakelen.','Dat schakelen heeft een prijs. Bij elke wissel moet het brein de ene taak "parkeren" en de andere opnieuw "laden". Onderzoek laat zien dat dit tot veertig procent productiviteitsverlies kan leiden. Opvallend is bovendien dat juist mensen die veel multitasken, slechter scoren op tests die meten hoe goed je afleiding kunt negeren.','Toch zou het te kort door de bocht zijn om alle gelijktijdigheid af te wijzen. Wie strijkt en ondertussen een podcast luistert, combineert een automatische handeling met een aandachtstaak, en dat gaat prima. Het probleem ontstaat pas wanneer twee taken om dezelfde mentale bronnen concurreren.'],vragen:[

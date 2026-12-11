@@ -81,8 +81,8 @@ function ZD(def,rol,zinnen){
       // lengte-cue: is het goede antwoord duidelijk het langst, voeg dan een keuze toe met één zinsdeel te veel
       const langst=Math.max(0,...fout.map(x=>x[0].length));
       if(g.length>=1.25*langst){ const idx=v.t.map((x,i)=>doel.includes(x.rol)?i:-1).filter(i=>i>=0);
-        if(idx.length&&idx[idx.length-1]-idx[0]===idx.length-1){ const na=idx[idx.length-1]+1, voor=idx[0]-1;
-          const kant=na<v.t.length?na:voor; if(kant>=0&&kant<v.t.length){ const gr=v.t[kant].g;
+        if(idx.length){ const laatst=idx[idx.length-1], na=laatst+1; let voor=laatst-1; while(voor>=0&&doel.includes(v.t[voor].rol)) voor--;
+          const kant=na<v.t.length&&!doel.includes(v.t[na].rol)?na:voor; if(kant>=0){ const gr=v.t[kant].g;
             const ext=v.t.map((x,i)=>i).filter(i=>idx.includes(i)||v.t[i].g===gr).map(i=>v.t[i].w.replace(/[.,!?:;"]+$/,'')).join(' ');
             if(ext.toLowerCase()!==g.toLowerCase()){ if(fout.length>=3) fout.pop(); fout.push([ext,false,'Je neemt te veel woorden mee. '+def.uitleg,'zinsdeel']) } } } }
       return [[g,true]].concat(fout) },
