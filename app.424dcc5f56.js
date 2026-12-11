@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '53b7a1c7aa';
+const BOUW = '424dcc5f56';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -6583,6 +6583,38 @@ BEWIJS(9,'De verhuizing van oma',[['Klik op de zin waaruit blijkt hoe lang oma i
 
 bewijsLeerdoelen();
 
+// ===== Ronde 7 V3: meer soorten hoofdzaakvragen op niveau 6 (11-12-2026) =====
+// L6.hoofdzaak had vooral "Wat is de hoofdgedachte?". Nu ook: welke titel past, en wat doet een alinea.
+// Moet vóór l9-slot laden (daar maakt leesLeerdoelen de leerdoelen uit TEKSTEN).
+(function(){
+  const HZ={
+    'Nepnieuws herkennen':[
+      ['Welke titel past ook goed bij deze tekst?','Zo ontmasker je een nepbericht','Waarom sociale media verboden moeten worden§Dat staat niet in de tekst. De tekst geeft tips, geen verbod.','De geschiedenis van de krant§Over vroeger gaat de tekst niet.','Hoe je zelf een nieuwsbericht schrijft§De tekst gaat over berichten controleren, niet over schrijven.'],
+      ['Wat doet alinea 2?','Ze geeft tips om nepnieuws te herkennen.','Ze legt uit wat nepnieuws precies is.§Dat doet alinea 1.','Ze waarschuwt voor koppen die je laten klikken.§Dat staat in alinea 3.','Ze noemt de gevolgen van nepnieuws.§Daar gaat de tekst niet over.']],
+    'Reclame van influencers':[
+      ['Welke titel past ook goed bij deze tekst?','Filmpje of reclame?','Zo word je zelf een bekende influencer§De tekst geeft geen tips om influencer te worden.','De beste spullen om online te kopen§De tekst raadt geen spullen aan.','Waarom TikTok slecht is voor kinderen§Dat staat niet in de tekst.'],
+      ['Wat doet alinea 3?','Ze legt uit waarom verborgen reclame lastig is.','Ze noemt de regels voor influencers.§Dat doet alinea 2.','Ze vertelt hoe influencers geld verdienen.§Dat staat in alinea 1.','Ze geeft een oplossing voor het probleem.§Alinea 3 geeft geen oplossing. Ze legt uit waarom het lastig is.']],
+    'Schermen en slaap':[
+      ['Welke titel past ook goed bij deze tekst?','Waarom je beter geen scherm in bed gebruikt','De beste apps om voor het slapen te gebruiken§De tekst raadt juist aan om geen scherm te gebruiken.','Hoe een tablet in de fabriek wordt gemaakt§Daar gaat de tekst niet over.','Waarom kinderen meer moeten sporten§Sport komt niet voor in de tekst.'],
+      ['Wat doet alinea 2?','Ze legt uit hoe een scherm je slaap verstoort.','Ze geeft een advies voor het slapengaan.§Dat doet alinea 3.','Ze vertelt hoeveel kinderen in bed op een scherm kijken.§Alinea 1 zegt dat veel kinderen dat doen, maar noemt geen aantal.','Ze noemt de voordelen van blauw licht.§Blauw licht wordt juist als probleem genoemd.']],
+    'Wilde bijen':[
+      ['Welke titel past ook goed bij deze tekst?','Bijen zonder imker hebben hulp nodig','Zo maak je zelf honing in je tuin§De tekst gaat niet over honing maken.','Waarom bijen gevaarlijk zijn voor kinderen§De tekst noemt geen gevaren van bijen.','Alles wat je moet weten over de honingbij§De tekst gaat juist over wilde bijen.'],
+      ['Wat doet alinea 2?','Ze legt uit waarom wilde bijen belangrijk zijn.','Ze vertelt waar wilde bijen wonen.§Dat staat in alinea 1.','Ze noemt wat jij kunt doen om bijen te helpen.§Dat staat in alinea 3.','Ze legt uit hoe een imker honing oogst.§Daar gaat de tekst niet over.']],
+    'De wolf is terug':[
+      ['Welke titel past ook goed bij deze tekst?','De wolf: welkom of niet?','Zo jaag je op wilde zwijnen§Daar gaat de tekst niet over.','Waarom de wolf is uitgestorven§De wolf is juist terug in Nederland.','De Veluwe als vakantieplek§De Veluwe wordt alleen genoemd als plek waar de wolf leeft.'],
+      ['Wat doet alinea 3?','Ze noemt bezwaren tegen de wolf.','Ze noemt voordelen van de wolf.§Dat doet alinea 2.','Ze vertelt sinds wanneer de wolf terug is.§Dat staat in alinea 1.','Ze legt uit hoe je een wolf herkent.§Daar gaat de tekst niet over.']],
+    'Zeehonden in de opvang':[
+      ['Wat is de hoofdgedachte?','Zwakke zeehonden kunnen in een opvang weer sterk worden.','Zeehonden zijn gevaarlijke dieren die je moet vermijden.§Dat een zeehond kan bijten, is maar een detail in alinea 3.','Er leven steeds minder zeehonden langs de kust.§Dat staat niet in de tekst.','Het Zeehondencentrum ligt in de provincie Groningen.§Dat klopt, maar het is een detail en niet de hoofdgedachte.'],
+      ['Wat doet alinea 3?','Ze vertelt wat je doet als je een zeehond vindt.','Ze legt uit waarom zeehonden ziek worden.§Dat staat niet in de tekst.','Ze vertelt wat er in de opvang gebeurt.§Dat staat in alinea 2.','Ze noemt waar zeehonden worden gevonden.§Dat staat in alinea 1.']],
+    'Zo werkt een sluis':[
+      ['Welke titel past ook goed bij deze tekst?','Een lift voor schepen','De langste rivier van Nederland§De tekst gaat niet over rivieren zelf, maar over sluizen.','Zo bestuur je een groot schip§De tekst legt niet uit hoe je een schip bestuurt.','Waarom schepen soms zinken§Daar gaat de tekst niet over.']]
+  };
+  for(const [titel,vragen] of Object.entries(HZ)){
+    const t=TEKSTEN.find(x=>x.niv===6&&x.titel===titel); if(!t) throw new Error('Hoofdzaak: tekst niet gevonden: '+titel);
+    vragen.forEach(q=>t.vragen.push(['hoofdzaak'].concat(q)));
+  }
+})();
+
 // ===== Slot van de vragenbank: leesleerdoelen maken uit alle teksten (dit bestand wordt als laatste geladen) =====
 leesLeerdoelen();
 
@@ -6874,6 +6906,30 @@ leesLeerdoelen();
   ]);
 })();
 
+// ===== Ronde 7 V2: groep 3 ruimer (11-12-2026) =====
+// Z1.zin had 12 zinnen en W0.groep vier groepen plaatjes. Bij gespreid herhalen leert een kind dan de antwoorden,
+// niet de vaardigheid. Nu 24 zinnen en zes groepen. Moet vóór l9b/l9e laden (die gebruiken de pool).
+(function(){
+  const Z=LD['Z1.zin']; if(Z&&Z.pool) [
+    'Welke zin is helemaal af?|De bus stopt.|De bus.§Wat doet de bus? Er ontbreekt iets.|stopt hier§Wie stopt er?|De bus stopt en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Oma bakt een taart.|Oma een taart.§Hier mist het werkwoord bakt.|bakt een taart§Wie bakt er?|Oma bakt een taart en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Wij gaan naar huis.|Wij naar huis.§Hier mist het werkwoord gaan.|gaan naar huis§Wie gaan er naar huis?|Wij gaan naar huis en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|De vis zwemt.|De vis.§Wat doet de vis? Er ontbreekt iets.|zwemt snel§Wie zwemt er?|De vis zwemt en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Ik pak mijn tas.|Ik mijn tas.§Hier mist het werkwoord pak.|pak mijn tas§Wie pakt de tas?|Ik pak mijn tas en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Het regent hard.|Het hard.§Hier mist het werkwoord regent.|regent hard§Een zin begint met een hoofdletter en zegt wie of wat iets doet.|Het regent hard, want§Deze zin is niet af. Na want moet nog iets komen.',
+    'Welke zin is helemaal af?|De juf leest voor.|De juf voor.§Hier mist het werkwoord leest.|leest voor§Wie leest er voor?|De juf leest voor en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Opa drinkt koffie.|Opa koffie.§Hier mist het werkwoord drinkt.|drinkt koffie§Wie drinkt er koffie?|Opa drinkt koffie en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|De baby huilt.|De baby.§Wat doet de baby? Er ontbreekt iets.|huilt hard§Wie huilt er?|De baby huilt, want§Deze zin is niet af. Na want moet nog iets komen.',
+    'Welke zin is helemaal af?|Wij spelen een spel.|Wij een spel.§Hier mist het werkwoord spelen.|spelen een spel§Wie spelen er?|Wij spelen een spel en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|De bloem is geel.|De bloem geel.§Hier mist het werkwoord is.|is geel§Wat is geel?|De bloem is geel en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Ik zie de maan.|Ik de maan.§Hier mist het werkwoord zie.|zie de maan§Wie ziet de maan?|Ik zie de maan en§Deze zin is niet af. Na en moet nog iets komen.'
+  ].forEach(x=>{ const q=parseMC(x); if(Z.pool[0]&&Z.pool[0].uitleg&&!q.uitleg) q.uitleg=Z.pool[0].uitleg; Z.pool.push(q) });
+  if(typeof GROEPEN_PLAATJE!=='undefined') GROEPEN_PLAATJE.push(
+    ['groente','groente',[['🥕','wortel'],['🥦','broccoli'],['🥒','komkommer'],['🧅','ui']]],
+    ['speelgoed','speelgoed',[['⚽','bal'],['🧸','knuffel'],['🪁','vlieger'],['🧩','puzzel']]]
+  );
+})();
+
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
 // (werkwoordsvormen, meervoud, verkleinwoorden) oefent het ook door het zelf te typen.
@@ -7149,6 +7205,36 @@ leesLeerdoelen();
       else it.dictee='';
     }
     if(ld.tweedeVorm==='teken'&&it.vorm==='open') it.vraag=String(it.vraag).replace('Welk teken hoort aan het eind?','Typ het teken dat aan het eind hoort.');
+    return it };
+})();
+
+// ===== Ronde 7 V1: bij letterlijke leesvragen het antwoord terugzoeken en aantikken in de tekst (11-12-2026) =====
+// Terugzoeken ("waar staat het?") is een eigen leesstrategie. Bij meerkeuze herkent een kind het antwoord;
+// hier moet het zelf de plek in de tekst vinden. Zelfde vorm als de bewijszin en Begrijpend Lezen (klik, doel zin).
+// Alleen als het goede antwoord letterlijk in precies één zin van de tekst staat; anders blijft het meerkeuze.
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+  const norm=s=>kaal(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,'').trim();
+  const cache={};
+  const opbouw=(v)=>{ if(cache[v.tid]) return cache[v.tid];
+    const t=TEKSTEN.find(x=>x.id===v.tid); if(!t||!t.tekst||!t.tekst.length) return cache[v.tid]=null;
+    const woorden=[], alineas=[]; t.tekst.forEach(a=>{ const p=[]; bewijsZinnen(a).forEach(z=>{ p.push(woorden.length); woorden.push(z) }); alineas.push(p) });
+    return cache[v.tid]={titel:t.titel,woorden,alineas} };
+  const maak=v=>{ if(!v||!v.q) return null; const g=norm(v.q.goed); if(g.length<4) return null;
+    const o=opbouw(v); if(!o||o.woorden.length<3) return null;
+    const goed=o.woorden.map((z,i)=>norm(z).includes(g)?i:-1).filter(i=>i>=0);
+    if(goed.length!==1) return null;
+    // een foute keuze die ook in die zin staat, maakt aanwijzen dubbelzinnig
+    if(v.q.fout.some(f=>{ const n=norm(f[0]); return n.length>=4&&norm(o.woorden[goed[0]]).includes(n) })) return null;
+    return {vraag:`${esc(kaal(v.q.vraag))} <b>Tik in de tekst op de zin waarin het antwoord staat.</b>`,titel:o.titel,woorden:o.woorden,alineas:o.alineas,goed,tag:'letterlijk',
+      uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}. De zin waarin dat staat, is nu groen.`} };
+  const LEEG={vraag:'',woorden:['-'],goed:[0]};
+  const ok={};
+  for(const ld of LDS){ if(ld.sub!=='letterlijk'||ld.dom!=='L'||ld.tik||ld.niv<2) continue;
+    ld.tik=v=>maak(v)||LEEG; ok[ld.id]=v=>!!maak(v); }
+  const _maakItemTekstTik=maakItem;
+  maakItem=function(id,opt={}){ let it=_maakItemTekstTik(id,opt);
+    if(it.vorm==='tik'&&ok[id]&&!ok[id](it.v)) it=_maakItemTekstTik(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
     return it };
 })();
 

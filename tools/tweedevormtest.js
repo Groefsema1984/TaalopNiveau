@@ -57,6 +57,16 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const w=await p.evaluate(()=>{ const it=maakItem('Z1.zinsbouw',{seed:7,vorm:'volgorde'}); const n=it.stappen.length;
     return [volgWaarom(it,[...Array(n).keys()].reverse()), volgWaarom(it,[0].concat([...Array(n).keys()].slice(1).reverse()))] });
   ok(w.every(x=>x&&x.length>20),'volgorde: uitleg bij fout begin en fout eind ('+w.join(' / ')+')');
+  // 6) ronde 7: bij letterlijke leesvragen het antwoord aantikken in de tekst
+  for(const [id,niv] of [['L2.letterlijk',2],['L5.letterlijk',5]]){
+    ok(await zoek(id,niv,'tik'),id+': komt als tikvraag in de tekst');
+    const t=await p.evaluate(()=>({g:Q.it.tik.goed,n:document.querySelectorAll('.bewijszin').length,v:Q.it.tik.vraag.replace(/<[^>]+>/g,'')}));
+    ok(t.n>=3&&t.g.length===1&&/Tik in de tekst/.test(t.v),id+': tekst met aantikbare zinnen ('+t.n+' zinnen)');
+    await p.locator(`.bewijszin[data-i="${t.g[0]}"]`).click(); await indienen();
+    ok(await laatste()===true,id+': de goede zin aantikken telt als goed');
+  }
+  const hz=await p.evaluate(()=>{ const s=new Set(); for(let i=1;i<300;i++){ const it=maakItem('L6.hoofdzaak',{seed:i,vorm:'mc'}); s.add(it.vraag.replace(/<[^>]+>/g,'').split('?')[0]) } return s.size });
+  ok(hz>=7,'L6.hoofdzaak: '+hz+' soorten vraagzinnen');
   ok(!errs.length,'geen JavaScript-fouten '+errs.join(' | '));
   await b.close(); console.log(fouten?`\n${fouten} fout(en)`:'\nTweede vraagvorm werkt'); process.exit(fouten?1:0);
 })();
