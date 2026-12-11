@@ -14,7 +14,7 @@ const plaatjeVan=w=>(BEGIN_WOORDEN.find(x=>x[0]===w)||[])[1];
 L({id:'L0.woordplaatje',niv:1,begin:true,dom:'L',sub:'woordlezen',naam:'Lees het woord en kies het plaatje',
   uitleg:'Lees de letters één voor één en plak ze aan elkaar: m-aa-n, maan. Zoek dan het plaatje dat erbij hoort.',
   gen:r=>{ const [w,e]=r.pick(BEGIN_WOORDEN); const anders=r.shuffle(BEGIN_WOORDEN.filter(x=>x[0]!==w)); const zelfde=anders.filter(x=>x[0][0]===w[0]||x[0].slice(-1)===w.slice(-1)); const f=[...new Set(zelfde.concat(anders))].slice(0,2); return {w,e,f} },
-  vraag:v=>`Lees het woord: <b style="font-size:1.4em">${v.w}</b><br>Welk plaatje hoort erbij?`,
+  vraag:v=>`Lees het woord: <b class="zelflezen" style="font-size:1.4em">${v.w}</b><br>Welk plaatje hoort erbij?`,
   opties:v=>[[EMO(v.e),true]].concat(v.f.map(x=>[EMO(x[1]),false,`Dit plaatje hoort bij het woord ${x[0]}. Lees het woord nog eens langzaam, klank voor klank.`,'woord'])),
   koppel:(v,r)=>({vraag:'Lees de woorden. Koppel elk woord aan het goede plaatje.',paren:r.shuffle(BEGIN_WOORDEN).slice(0,3).map(x=>[`<b>${x[0]}</b>`,EMO(x[1])])}),
   goedUitleg:v=>`Goed gelezen: ${v.w} ${v.e}`
