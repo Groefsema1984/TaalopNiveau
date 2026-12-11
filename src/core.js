@@ -42,13 +42,13 @@ const NIVEAUS = [
 ];
 // subdomeinen (onderdelen): het wiel op de domeinpagina heeft per onderdeel een ring per niveau
 const SUBDOMEINEN = {
-  L:[{id:'woordlezen',naam:'Woorden en zinnen lezen'},{id:'letterlijk',naam:'Letterlijk begrijpen'},{id:'afleiden',naam:'Tussen de regels'},{id:'hoofdzaak',naam:'Hoofdzaak en structuur'},{id:'verbanden',naam:'Verwijs- en signaalwoorden'},{id:'kritisch',naam:'Doel, mening en argumenten'},{id:'schema',naam:'Schema\'s, tabellen en grafieken'},{id:'luisteren',naam:'Luisteren'},{id:'fictie',naam:'Fictie en literatuur'}],
+  L:[{id:'woordlezen',naam:'Woorden en zinnen lezen'},{id:'letterlijk',naam:'Letterlijk begrijpen'},{id:'afleiden',naam:'Tussen de regels'},{id:'bewijs',naam:'Bewijs zoeken in de tekst'},{id:'hoofdzaak',naam:'Hoofdzaak en structuur'},{id:'verbanden',naam:'Verwijs- en signaalwoorden'},{id:'kritisch',naam:'Doel, mening en argumenten'},{id:'schema',naam:'Schema\'s, tabellen en grafieken'},{id:'luisteren',naam:'Luisteren'},{id:'fictie',naam:'Fictie en literatuur'}],
   W:[{id:'betekenis',naam:'Woordbetekenis'},{id:'context',naam:'Woord in de zin'},{id:'relaties',naam:'Synoniemen en tegenstellingen'},{id:'vorming',naam:'Woordvorming'},{id:'figuurlijk',naam:'Uitdrukkingen'},{id:'schooltaal',naam:'Schooltaal en vaktaal'}],
   S:[{id:'klanken',naam:'Klanken en letters'},{id:'regels',naam:'Spellingregels'},{id:'werkwoorden',naam:'Werkwoordspelling'},{id:'leestekens',naam:'Hoofdletters en leestekens'},{id:'leenwoorden',naam:'Leenwoorden en lastige woorden'}],
   Z:[{id:'zinsbouw',naam:'Zinsbouw'},{id:'woordsoorten',naam:'Woordsoorten'},{id:'zinsdelen',naam:'Zinsdelen'},{id:'formuleren',naam:'Formuleren en stijl'},{id:'schrijven',naam:'Tekst schrijven'},{id:'mondeling',naam:'Spreken en gesprekken'}]
 };
 // Startniveau van de instaptoets: groep 3 = Niveau 1 … groep 8 = Niveau 6; vwo klas 1 = Niveau 7 … klas 6 = Niveau 12.
-// havo start één niveau lager, vmbo twee. Het doelniveau (eindniveau) hangt af van het schooltype.
+// havo start één niveau lager, vmbo twee. Het doelniveau (eindniveau) is afhankelijk van het schooltype.
 function startNiveau(klas){ const k=String(klas||''); const g=k.match(/^groep (\d)/); if(g) return +g[1]-2;
   const m=k.match(/^klas (\d) (\w+)/); if(m){ const t=SCHOOLTYPEN.find(x=>x.id===m[2])||SCHOOLTYPEN[2]; return Math.min(t.doel,t.start+ +m[1]) } return 5 }
 function doelNiveau(klas){ const m=String(klas||'').match(/^klas \d (\w+)/); return m?(SCHOOLTYPEN.find(x=>x.id===m[1])||{doel:12}).doel:12 }

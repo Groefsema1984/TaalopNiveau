@@ -1,23 +1,23 @@
 # Dekking van het Referentiekader taal
 
-Automatisch gemaakt met `node tools/dekking.js`. **327 leerdoelen**, 60 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
+Automatisch gemaakt met `node tools/dekking.js`. **405 leerdoelen**, 127 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
 
 ## Leerdoelen per niveau en domein
 
 | Niveau | Referentie | Lezen | Woordenschat | Spelling | Grammatica en schrijven | Totaal |
 |---|---|---|---|---|---|---|
-| 1 | Groep 3 | 5 | 5 | 4 | 4 | 18 |
-| 2 | Groep 4 | 8 | 5 | 5 | 6 | 24 |
-| 3 | Groep 5 | 9 | 6 | 6 | 6 | 27 |
-| 4 | Groep 6 | 8 | 7 | 6 | 8 | 29 |
-| 5 | 1F | 8 | 7 | 8 | 7 | 30 |
-| 6 | 2F | 8 | 7 | 7 | 8 | 30 |
-| 7 | 2F | 8 | 7 | 7 | 6 | 28 |
-| 8 | 2F | 8 | 7 | 7 | 8 | 30 |
-| 9 | 2F → 3F | 9 | 7 | 5 | 6 | 27 |
-| 10 | 3F | 8 | 7 | 6 | 7 | 28 |
-| 11 | 3F | 8 | 7 | 6 | 6 | 27 |
-| 12 | 4F | 8 | 7 | 6 | 8 | 29 |
+| 1 | Groep 3 | 24 | 6 | 7 | 5 | 42 |
+| 2 | Groep 4 | 10 | 5 | 10 | 6 | 31 |
+| 3 | Groep 5 | 11 | 8 | 6 | 8 | 33 |
+| 4 | Groep 6 | 10 | 9 | 6 | 9 | 34 |
+| 5 | 1F | 9 | 9 | 8 | 9 | 35 |
+| 6 | 2F | 9 | 9 | 7 | 9 | 34 |
+| 7 | 2F | 9 | 9 | 7 | 8 | 33 |
+| 8 | 2F | 9 | 9 | 7 | 9 | 34 |
+| 9 | 2F → 3F | 10 | 9 | 5 | 8 | 32 |
+| 10 | 3F | 9 | 9 | 6 | 8 | 32 |
+| 11 | 3F | 9 | 9 | 6 | 8 | 32 |
+| 12 | 4F | 9 | 9 | 6 | 9 | 33 |
 
 ## Onderdelen per niveau
 
@@ -25,32 +25,33 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 
 | Onderdeel | Referentiekader | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Lezen: Woorden en zinnen lezen | 2.1 Lezen: technisch lezen (kerndoelen groep 3–5) | 1 | 1 | 1 |  |  |  |  |  |  |  |  |  |
+| Lezen: Woorden en zinnen lezen | 2.1 Lezen: technisch lezen (kerndoelen groep 3–5) | 20 | 2 | 2 | 1 |  |  |  |  |  |  |  |  |
 | Lezen: Letterlijk begrijpen | 2.1 Lezen van zakelijke teksten (vanaf N10 in afleiden en hoofdzaak) | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |  |  |  |
 | Lezen: Tussen de regels | 2.1 Lezen van zakelijke teksten | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Lezen: Bewijs zoeken in de tekst | 2.1 Lezen: informatie terugvinden en onderbouwen met de tekst |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Hoofdzaak en structuur | 2.1 Lezen van zakelijke teksten |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Verwijs- en signaalwoorden | 2.1 Lezen van zakelijke teksten |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Doel, mening en argumenten | 2.1 Lezen van zakelijke teksten |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 |
 | Lezen: Schema's, tabellen en grafieken | 2.1 Lezen van zakelijke teksten (schematische teksten) |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Luisteren | 1.2 Mondelinge taalvaardigheid: luisteren | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Fictie en literatuur | 2.2 Lezen van fictionele, narratieve en literaire teksten | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| Woorden: Woordbetekenis | Woordenschat (kerndoelen, 4 Begrippenlijst) | 1 | 1 | 1 | 1 | 2 | 1 | 1 | 2 | 1 | 1 | 1 | 1 |
+| Woorden: Woordbetekenis | Woordenschat (kerndoelen, 4 Begrippenlijst) | 2 | 1 | 1 | 1 | 2 | 1 | 1 | 2 | 1 | 1 | 1 | 1 |
 | Woorden: Woord in de zin | Woordenschat | 1 | 1 | 2 | 2 | 1 | 2 | 2 | 1 | 1 | 2 | 1 | 1 |
 | Woorden: Synoniemen en tegenstellingen | Woordenschat | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 1 | 1 | 1 |
 | Woorden: Woordvorming | Woordenschat: woordvorming | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Woorden: Uitdrukkingen | Woordenschat: figuurlijk taalgebruik |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 1 |
-| Woorden: Schooltaal en vaktaal | Woordenschat: schooltaal en vaktaal (4 Begrippenlijst) |  |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 2 |
-| Spelling: Klanken en letters | 4 Taalverzorging: spelling (klank-tekenkoppeling) | 3 | 3 | 1 | 1 |  |  |  |  |  |  |  |  |
+| Woorden: Schooltaal en vaktaal | Woordenschat: schooltaal en vaktaal (4 Begrippenlijst) |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 4 |
+| Spelling: Klanken en letters | 4 Taalverzorging: spelling (klank-tekenkoppeling) | 6 | 8 | 1 | 1 |  |  |  |  |  |  |  |  |
 | Spelling: Spellingregels | 4 Taalverzorging: spellingregels |  | 1 | 3 | 2 | 1 | 2 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Spelling: Werkwoordspelling | 4 Taalverzorging: werkwoordspelling |  |  | 1 | 2 | 4 | 3 | 3 | 3 | 2 | 2 | 2 | 2 |
 | Spelling: Hoofdletters en leestekens | 4 Taalverzorging: interpunctie en hoofdletters | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 1 | 2 | 1 | 2 |
 | Spelling: Leenwoorden en lastige woorden | 4 Taalverzorging: leenwoorden en lastige woorden |  |  |  |  | 2 | 1 | 1 | 1 | 1 | 1 | 2 | 1 |
-| Zinnen: Zinsbouw | 4 Taalverzorging: zinsbouw | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Zinnen: Zinsbouw | 4 Taalverzorging: zinsbouw | 4 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Zinnen: Woordsoorten | 4 Begrippenlijst: woordsoorten | 1 | 3 | 2 | 2 | 2 | 1 | 1 | 1 | 2 | 1 | 1 | 1 |
 | Zinnen: Zinsdelen | 4 Begrippenlijst: zinsdelen |  |  | 1 | 2 | 2 | 1 | 2 | 2 | 1 | 1 | 1 | 1 |
 | Zinnen: Formuleren en stijl | 3 Schrijven: formuleren en stijl |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 3 |
-| Zinnen: Tekst schrijven | 3 Schrijfvaardigheid |  | 1 | 1 | 1 | 1 | 3 | 1 | 2 | 1 | 2 | 2 | 1 |
-| Zinnen: Spreken en gesprekken | 1.1/1.3 Mondelinge taalvaardigheid: gesprekken en spreken (om de twee niveaus) |  | 1 |  | 1 |  | 1 |  | 1 |  | 1 |  | 1 |
+| Zinnen: Tekst schrijven | 3 Schrijfvaardigheid |  | 1 | 2 | 2 | 2 | 4 | 2 | 3 | 2 | 3 | 3 | 2 |
+| Zinnen: Spreken en gesprekken | 1.1/1.3 Mondelinge taalvaardigheid: gesprekken en spreken (om de twee niveaus) |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
 Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op een hoger niveau terug in een breder leerdoel (bijvoorbeeld zinsdelen in "Zinsdelen benoemen" of klanken in de spellingleerdoelen).
 
@@ -58,6 +59,25 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Lezen**
 
+- Lees het woord en kies het plaatje _(Woorden en zinnen lezen)_
+- Zie je de letter? _(Woorden en zinnen lezen)_
+- Leesblok 2: lees en maak het woord _(Woorden en zinnen lezen)_
+- Leesblok 3: lees en maak het woord _(Woorden en zinnen lezen)_
+- Leesblok 4: lees en maak het woord _(Woorden en zinnen lezen)_
+- Leesblok 5: lees en maak het woord _(Woorden en zinnen lezen)_
+- Leesblok 6: lees en maak het woord _(Woorden en zinnen lezen)_
+- Leesblok 7: lees en maak het woord _(Woorden en zinnen lezen)_
+- Leesblok 8: lees en maak het woord _(Woorden en zinnen lezen)_
+- Leesblok 9: lees en maak het woord _(Woorden en zinnen lezen)_
+- Leesblok 10: lees en maak het woord _(Woorden en zinnen lezen)_
+- Letters 1: i k m s p _(Woorden en zinnen lezen)_
+- Letters 2: aa r e v n _(Woorden en zinnen lezen)_
+- Letters 3: t ee b oo d _(Woorden en zinnen lezen)_
+- Letters 4: oe z ij h w _(Woorden en zinnen lezen)_
+- Letters 5: o a u j eu _(Woorden en zinnen lezen)_
+- Letters 6: ie l ou uu g _(Woorden en zinnen lezen)_
+- Letters 7: au ui f ei _(Woorden en zinnen lezen)_
+- Letters 8: ch sch ng nk _(Woorden en zinnen lezen)_
 - Wie is er in het verhaal? _(Fictie en literatuur)_
 - 🎧 Luisteren naar een kort verhaal _(Luisteren)_
 - Woorden en zinnen lezen _(Woorden en zinnen lezen)_
@@ -66,6 +86,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Welk plaatje hoort erbij? En welk niet? _(Woordbetekenis)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -74,6 +95,9 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Spelling**
 
+- Klanken plakken: welk woord is het? _(Klanken en letters)_
+- Woorden hakken: hoeveel klanken hoor je? _(Klanken en letters)_
+- Rijmen: wat klinkt hetzelfde aan het eind? _(Klanken en letters)_
 - Korte en lange klanken _(Klanken en letters)_
 - oe, ie, ui, eu, ei en ou _(Klanken en letters)_
 - Hoofdletter en punt _(Hoofdletters en leestekens)_
@@ -81,6 +105,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Grammatica en schrijven**
 
+- Hoeveel woorden zijn het? _(Zinsbouw)_
 - Woorden in de goede volgorde _(Zinsbouw)_
 - Is het een zin? _(Zinsbouw)_
 - Tik het ding of dier aan _(Woordsoorten)_
@@ -90,9 +115,11 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Lezen**
 
+- 🎧 Vlot lezen: korte woorden flitsen _(Woorden en zinnen lezen)_
 - Waar en wanneer speelt het verhaal? _(Fictie en literatuur)_
 - 🎧 Luisteren naar uitleg en een verhaal _(Luisteren)_
 - Een lijstje en een rooster lezen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Woorden en zinnen lezen _(Woorden en zinnen lezen)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
@@ -113,6 +140,11 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - aai, ooi, oei, eeuw, ieuw en uw _(Klanken en letters)_
 - Vraagteken, uitroepteken en namen _(Hoofdletters en leestekens)_
 - Woorden met -je, -tje en -pje _(Spellingregels)_
+- ng of nk? Luister naar het eind _(Klanken en letters)_
+- ei of ij? Dat moet je onthouden _(Klanken en letters)_
+- au of ou? Dat moet je onthouden _(Klanken en letters)_
+- d of t aan het eind? Maak het woord langer _(Klanken en letters)_
+- g of ch aan het eind? Maak het woord langer _(Klanken en letters)_
 - v of f, z of s _(Klanken en letters)_
 
 **Grammatica en schrijven**
@@ -128,9 +160,11 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Lezen**
 
+- 🎧 Vlot lezen: langere woorden flitsen _(Woorden en zinnen lezen)_
 - Hoe voelt de hoofdpersoon zich? _(Fictie en literatuur)_
 - 🎧 Luisteren naar een mededeling en een verhaal _(Luisteren)_
 - Roosters en tabellen lezen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Woorden en zinnen lezen _(Woorden en zinnen lezen)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
@@ -140,6 +174,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Woordenschat die blijft: schooltaalwoorden _(Schooltaal en vaktaal)_
+- Woordenschat die blijft: vaktaal uit de zaakvakken _(Schooltaal en vaktaal)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -158,6 +194,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Grammatica en schrijven**
 
+- 🎧 Zelf schrijven: een kort verslag of bericht _(Tekst schrijven)_
+- 🎧 Zelf spreken: iets vertellen of uitleggen _(Spreken en gesprekken)_
 - Een verhaal in de goede volgorde _(Tekst schrijven)_
 - Tik het bijvoeglijk naamwoord aan _(Woordsoorten)_
 - De persoonsvorm vinden _(Zinsdelen)_
@@ -169,9 +207,11 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Lezen**
 
+- 🎧 Vlot lezen: lange woorden en zinnen flitsen _(Woorden en zinnen lezen)_
 - Soorten verhalen: sprookje, fabel, gedicht _(Fictie en literatuur)_
 - 🎧 Luisteren naar een uitleg en een interview _(Luisteren)_
 - Dienstregelingen en tabellen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -180,6 +220,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Woordenschat die blijft: schooltaalwoorden _(Schooltaal en vaktaal)_
+- Woordenschat die blijft: vaktaal uit de zaakvakken _(Schooltaal en vaktaal)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -199,6 +241,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Grammatica en schrijven**
 
+- 🎧 Zelf schrijven: uitnodiging en uitleg _(Tekst schrijven)_
 - Persoonsvorm in langere zinnen _(Zinsdelen)_
 - Het onderwerp vinden _(Zinsdelen)_
 - Lidwoord, zelfstandig naamwoord of bijvoeglijk naamwoord _(Woordsoorten)_
@@ -215,6 +258,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Opbouw van een verhaal: begin, probleem, oplossing _(Fictie en literatuur)_
 - 🎧 Luisteren naar nieuws en een spreekbeurt _(Luisteren)_
 - Grafieken en tabellen vergelijken _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -223,6 +267,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Woordenschat die blijft: schooltaalwoorden _(Schooltaal en vaktaal)_
+- Woordenschat die blijft: vaktaal uit de zaakvakken _(Schooltaal en vaktaal)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -244,6 +290,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Grammatica en schrijven**
 
+- 🎧 Zelf schrijven: e-mail, uitleg en mening _(Tekst schrijven)_
+- 🎧 Zelf spreken: presenteren en je mening geven _(Spreken en gesprekken)_
 - Onderwerp in lastige zinnen _(Zinsdelen)_
 - Het werkwoordelijk gezegde _(Zinsdelen)_
 - Persoonlijke en bezittelijke voornaamwoorden _(Woordsoorten)_
@@ -259,6 +307,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Wie vertelt het verhaal? _(Fictie en literatuur)_
 - 🎧 Luisteren naar een podcast en instructie _(Luisteren)_
 - Informatie halen uit tabellen en grafieken _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -267,6 +316,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Woordenschat die blijft: schooltaalwoorden _(Schooltaal en vaktaal)_
+- Woordenschat die blijft: vaktaal uit de zaakvakken _(Schooltaal en vaktaal)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -287,6 +338,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Grammatica en schrijven**
 
+- 🎧 Zelf schrijven: samenvatten en een brief _(Tekst schrijven)_
 - Het lijdend voorwerp _(Zinsdelen)_
 - Voorzetsels, voegwoorden en telwoorden _(Woordsoorten)_
 - Zoek de zin die niet goed loopt _(Formuleren en stijl)_
@@ -303,6 +355,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Genres: thriller, fantasy, historische roman en meer _(Fictie en literatuur)_
 - 🎧 Luisteren naar een betoog en een discussie _(Luisteren)_
 - Schema’s, grafieken en infographics _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -311,6 +364,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Woordenschat die blijft: schooltaalwoorden _(Schooltaal en vaktaal)_
+- Woordenschat die blijft: vaktaal uit de zaakvakken _(Schooltaal en vaktaal)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -331,6 +386,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Grammatica en schrijven**
 
+- 🎧 Zelf schrijven: zakelijke e-mail en betogende alinea _(Tekst schrijven)_
+- 🎧 Zelf spreken: presentatie en overleg _(Spreken en gesprekken)_
 - Het meewerkend voorwerp _(Zinsdelen)_
 - Bijwoordelijke bepalingen _(Zinsdelen)_
 - Hun, hen of zij; die of dat _(Formuleren en stijl)_
@@ -345,6 +402,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Personages: karakter en motieven _(Fictie en literatuur)_
 - 🎧 Luisteren naar een radioreportage en een college _(Luisteren)_
 - Gegevens interpreteren en kritisch lezen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -353,6 +411,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Woordenschat die blijft: schooltaalwoorden _(Schooltaal en vaktaal)_
+- Woordenschat die blijft: vaktaal uit de zaakvakken _(Schooltaal en vaktaal)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -367,12 +427,13 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Werkwoordspelling in lange zinnen _(Werkwoordspelling)_
 - Komma's in samengestelde zinnen _(Hoofdletters en leestekens)_
 - Tussen-n en tussen-s: lastige gevallen _(Spellingregels)_
-- Zoek de fout: werkwoorden en lastige woorden _(Werkwoordspelling)_
+- Zoek de fout: werkwoorden in langere zinnen _(Werkwoordspelling)_
 - Afkortingen en symbolen _(Hoofdletters en leestekens)_
 - Engelse leenwoorden en hun meervoud _(Leenwoorden en lastige woorden)_
 
 **Grammatica en schrijven**
 
+- 🎧 Zelf schrijven: samenvatting, klacht en betoog _(Tekst schrijven)_
 - Naamwoordelijk gezegde _(Zinsdelen)_
 - Voorzetselvoorwerp _(Zinsdelen)_
 - Stijlfouten: contaminatie, pleonasme en verkeerde verwijzing _(Formuleren en stijl)_
@@ -390,6 +451,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Drogredenen herkennen (1) _(Doel, mening en argumenten)_
 - 🎧 Luisteren naar een debat en een column _(Luisteren)_
 - Complexe tabellen en grafieken analyseren _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -398,6 +460,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Woordenschat die blijft: schooltaalwoorden _(Schooltaal en vaktaal)_
+- Woordenschat die blijft: vaktaal uit de zaakvakken _(Schooltaal en vaktaal)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -416,6 +480,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Grammatica en schrijven**
 
+- 🎧 Zelf schrijven: betoog, beschouwing en sollicitatie _(Tekst schrijven)_
+- 🎧 Zelf spreken: betogen en discussiëren _(Spreken en gesprekken)_
 - Zinsdelen benoemen _(Zinsdelen)_
 - Formuleringsfouten in een tekst _(Formuleren en stijl)_
 - Een betoog opbouwen: standpunt en argumenten _(Tekst schrijven)_
@@ -431,6 +497,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Soorten argumenten en hun zwakke plek _(Doel, mening en argumenten)_
 - 🎧 Luisteren naar een lezing en een interview _(Luisteren)_
 - Statistiek en bronnen kritisch lezen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
@@ -438,6 +505,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Woordenschat die blijft: schooltaalwoorden _(Schooltaal en vaktaal)_
+- Woordenschat die blijft: vaktaal uit de zaakvakken _(Schooltaal en vaktaal)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -457,6 +526,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Grammatica en schrijven**
 
+- 🎧 Zelf schrijven: betoog en zakelijk verslag (3F) _(Tekst schrijven)_
 - Zinsconstructie: foute samentrekking en dangling modifier _(Zinsbouw)_
 - Verwijzingen en verbanden in zakelijke tekst _(Formuleren en stijl)_
 - Argumenteren en register _(Tekst schrijven)_
@@ -465,7 +535,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Woorden met meer functies: er, het, dat, als _(Woordsoorten)_
 - Bijvoeglijke bepaling of bijwoordelijke bepaling? _(Zinsdelen)_
 
-## Niveau 11 · 3F · 3F eindniveau havo
+## Niveau 11 · 3F · 3F-eindniveau havo
 
 **Lezen**
 
@@ -473,6 +543,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Drogredenen herkennen (2) _(Doel, mening en argumenten)_
 - 🎧 Luisteren naar een betoog op 3F-niveau _(Luisteren)_
 - Data in betogen en rapporten beoordelen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
@@ -480,6 +551,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Woordenschat die blijft: schooltaalwoorden _(Schooltaal en vaktaal)_
+- Woordenschat die blijft: vaktaal uit de zaakvakken _(Schooltaal en vaktaal)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -499,6 +572,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Grammatica en schrijven**
 
+- 🎧 Zelf schrijven: beschouwing en betoog (3F/4F) _(Tekst schrijven)_
+- 🎧 Zelf spreken: debat en presentatie op niveau _(Spreken en gesprekken)_
 - Redigeren: stijl in een beschouwing _(Formuleren en stijl)_
 - Bedrijvend en lijdend, nominalisaties _(Zinsbouw)_
 - Beschouwen en concluderen op 3F-niveau _(Tekst schrijven)_
@@ -506,7 +581,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Bijzinnen als zinsdeel _(Zinsdelen)_
 - Woordsoorten in taalbeschouwing: naamwoorden en werkwoordsvormen _(Woordsoorten)_
 
-## Niveau 12 · 4F · 4F eindniveau vwo
+## Niveau 12 · 4F · 4F-eindniveau vwo
 
 **Lezen**
 
@@ -514,6 +589,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Argumentatiestructuur en weerlegging analyseren _(Doel, mening en argumenten)_
 - 🎧 Luisteren naar een beschouwing op 4F-niveau _(Luisteren)_
 - Tabellen en grafieken in wetenschappelijke teksten _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
@@ -521,6 +597,8 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Woordenschat**
 
+- Woordenschat die blijft: schooltaalwoorden _(Schooltaal en vaktaal)_
+- Woordenschat die blijft: vaktaal uit de zaakvakken _(Schooltaal en vaktaal)_
 - Wat betekent het woord? _(Woordbetekenis)_
 - Het goede woord in de zin _(Woord in de zin)_
 - Hetzelfde of juist het tegenovergestelde _(Synoniemen en tegenstellingen)_
@@ -540,6 +618,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Grammatica en schrijven**
 
+- 🎧 Zelf schrijven: essay en betoog (4F) _(Tekst schrijven)_
 - Precies formuleren op 4F-niveau _(Formuleren en stijl)_
 - Eindredactie: stijl en logica _(Formuleren en stijl)_
 - Essay en betoog op 4F-niveau _(Tekst schrijven)_

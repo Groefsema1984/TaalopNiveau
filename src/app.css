@@ -325,6 +325,12 @@ body[data-fase="midden"] .leestekst{font-size:20px}
 .tikwoord{border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:10px 12px;font-size:19px;min-height:48px;font-family:var(--tekst)}
 .tikwoord.kies{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--kaart))}
 .tikwoord.goed{border-color:var(--goed);background:color-mix(in srgb,var(--goed) 12%,var(--kaart))}
+.bewijstekst p{line-height:1.7;margin:0 0 10px}
+.tikwoord.bewijszin{display:inline;border:0;border-bottom:2px dotted var(--lijn);border-radius:4px;padding:2px 3px;min-height:0;font-size:inherit;line-height:1.7;text-align:left;background:none;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tikwoord.bewijszin.kies,.tikwoord.bewijszin.goed,.tikwoord.bewijszin.fout{border-bottom-width:3px;border-bottom-style:solid}
+.tikwoord.bewijszin.kies{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.tikwoord.bewijszin.goed{border-color:var(--goed);background:color-mix(in srgb,var(--goed) 16%,transparent)}
+.tikwoord.bewijszin.fout{border-color:var(--fout);background:color-mix(in srgb,var(--fout) 12%,transparent)}
 .tikwoord.fout{border-color:var(--fout);background:color-mix(in srgb,var(--fout) 10%,var(--kaart))}
 .taalin input{font-size:22px;letter-spacing:.3px;width:min(520px,100%)}
 .dicteeknop{margin:4px 0 12px}
@@ -550,3 +556,9 @@ details.voorbeeld .leestekst{margin-top:8px}
 #printcert .pc-voet{font-size:.9em;opacity:.7;margin-top:18px}
 #printcert .pc-knoppen{text-align:center;margin:18px 0}
 @media print{body>*:not(#printcert){display:none!important}#printcert{position:static;padding:0}#printcert .pc-knoppen{display:none}}
+/* vloeiend lezen: het woord of de zin flitst even, daarna verschijnen de keuzes */
+.flitswoord{display:flex;align-items:center;justify-content:center;min-height:84px;margin:8px 0 16px;padding:12px 16px;border:2px dashed var(--lijn);border-radius:12px;font-family:var(--tekst);font-size:34px;font-weight:600;letter-spacing:.5px;text-align:center}
+.flitswoord.zin{font-size:24px;font-weight:500}
+.flitswoord.weg{color:var(--zacht);font-size:22px;font-weight:400}
+.opties.flitswacht{visibility:hidden}
+.flitsopnieuw{margin:-6px 0 12px}

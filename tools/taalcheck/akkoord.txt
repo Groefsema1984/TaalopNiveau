@@ -16,6 +16,7 @@ CODERINGSFOUT | p?l | Kijk naar het plaatje: 🏹 p?l
 CODERINGSFOUT | r?st | Kijk naar het plaatje: 🍚 r?st
 DEZE_WASMIDDEL | die | Meisje is een het-woord: dat meisje, niet die meisje.
 DEZE_WASMIDDEL | die | Paard is een het-woord: dat paard, niet die paard.
+DEZE_WASMIDDEL | die | mensen aan de rand van de stad, minder mobiele mensen en vakmensen die gereedschap vervoeren
 DE_IPV_HET | de | Het lidwoord de midden in de zin krijgt geen hoofdletter.
 DE_IPV_HET | de | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 DE_IPV_HET | de | Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).
@@ -44,6 +45,7 @@ DIT_VERANDERD | gerechtvaardigd | het gerechtvaardigd of wettig zijn
 DR | dr | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
+DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Daans fiets was ook blauw.
 ECHTER | Echter betekent hetzelfde | Echter betekent hetzelfde als maar.
 EE | ee | Eén hokje klopt niet. Zeg het woord langzaam: b - ee - n. Kijk dan naar elk hokje.
 EE | ee | Eén hokje klopt niet. Zeg het woord langzaam: b - ee - r. Kijk dan naar elk hokje.
@@ -71,6 +73,8 @@ HEBT_ZONDER_U_JE | hebt | Het gaat er vooral om dat jíj het goed hebt begrepen.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
+HUN_HEBBEN | Hun hebben | "Hun hebben gelijk." Veel mensen ergeren zich aan "hun" als onderwerp. In de standaardtaal hoort daar "zij". Toch hoor je de vorm al tientallen jaren, en steeds
+HUN_HEBBEN | Hun hebben | "Hun hebben" en de taalnorm
 IE | ie | Eén hokje klopt niet. Zeg het woord langzaam: f - ie - t - s. Kijk dan naar elk hokje.
 IE | ie | Eén hokje klopt niet. Zeg het woord langzaam: m - ie - r. Kijk dan naar elk hokje.
 IE | ie | Eén hokje klopt niet. Zeg het woord langzaam: w - ie - l. Kijk dan naar elk hokje.
@@ -100,15 +104,19 @@ KOMMA_MAAR | klemt maar | 3Hij haalde adem, scheurde de envelop open en las de e
 KOMMA_MAAR | klemt maar | De klok in de gymzaal tikte luider dan Ilias zich herinnerde. Tweehonderd tafeltjes in rijen, en op elk tafeltje een envelop. Hij had zich maandenlang voorberei
 KOMMA_MAAR | lacht maar | Ze lacht maar ze is verdrietig.
 KOMMA_MAAR | tegenargument maar | Enkelvoudige argumentatie: één argument. Meervoudige (nevenschikkende) argumentatie: meerdere argumenten die elk los het standpunt steunen. Onderschikkende argu
+LEIDT_TWIJFEL | leiden | Er is een wezenlijk verschil tussen twijfel die zich laat leiden door argumenten en bewijs, en twijfel die als strategie wordt ingezet om onwelgevallige conclus
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout zit | Lees als een redacteur: controleer elke persoonsvorm en elk voltooid deelwoord. Een fout zit vaak in een lange zin met een bijzin.
 LICHT_AMANDELGEUR | fout zit | Lees als een redacteur: controleer elke persoonsvorm, elk voltooid deelwoord en lastige woorden. Een fout zit vaak in een lange zin met een bijzin.
 LOOPT_IK | stuurt ik | 2 Hierbij stuurt ik u mijn verslag.
 MORFOLOGIK_RULE_NL_NL | -'s | Meervoud: -s, -'s of -en
+MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent "het kan", niet "het moet".
 MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent "het kan", niet dat het al op is.
 MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent "het kan".
 MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent "het kan". Veiligbaar bestaat niet.
 MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent "het kan". Vrijbaar bestaat niet.
+MORFOLOGIK_RULE_NL_NL | -baar | -baar betekent juist dat het wél kan.
+MORFOLOGIK_RULE_NL_NL | -baar | -baar maakt geen zelfstandig naamwoord. Bij schoon hoort -heid: de schoonheid.
 MORFOLOGIK_RULE_NL_NL | -baar | -baar zegt niets over lekker. Het betekent "het kan".
 MORFOLOGIK_RULE_NL_NL | -baar | Achtervoegsels: -heid, -baar, -loos, -ig, -lijk
 MORFOLOGIK_RULE_NL_NL | -baar | Een achtervoegsel maakt van een woord een ander soort woord. -heid maakt een zelfstandig naamwoord (vrij → vrijheid). -baar betekent "het kan" (eetbaar = je kun
@@ -176,8 +184,10 @@ MORFOLOGIK_RULE_NL_NL | -graaf | Achtervoegsels uit het Grieks: -logie (leer, we
 MORFOLOGIK_RULE_NL_NL | -graaf | Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf
 MORFOLOGIK_RULE_NL_NL | -grafie | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -grafie | Schrijven is -grafie, niet -cratie.
+MORFOLOGIK_RULE_NL_NL | -heid | -baar maakt geen zelfstandig naamwoord. Bij schoon hoort -heid: de schoonheid.
 MORFOLOGIK_RULE_NL_NL | -heid | -heid betekent niet "het kan". Leesheid bestaat niet.
 MORFOLOGIK_RULE_NL_NL | -heid | Achtervoegsels: -heid, -baar, -loos, -ig, -lijk
+MORFOLOGIK_RULE_NL_NL | -heid | Bij schoon hoort -heid: de schoonheid.
 MORFOLOGIK_RULE_NL_NL | -heid | Een achtervoegsel maakt van een woord een ander soort woord. -heid maakt een zelfstandig naamwoord (vrij → vrijheid). -baar betekent "het kan" (eetbaar = je kun
 MORFOLOGIK_RULE_NL_NL | -heid | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -heid | Vrijig bestaat niet. -heid maakt een zelfstandig naamwoord.
@@ -234,7 +244,10 @@ MORFOLOGIK_RULE_NL_NL | -lijk | Woorden met -ig, -lijk en -isch, woorden met -ti
 MORFOLOGIK_RULE_NL_NL | -logie | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -logie | Leer is -logie, niet -cratie.
 MORFOLOGIK_RULE_NL_NL | -logie | Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf
+MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder", dus ook niet een beetje.
 MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder", je bent dus niet op het werk.
+MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder", niet "kapot".
+MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder", niet "lang".
 MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder".
 MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder". Dan zou het juist niet veilig zijn.
 MORFOLOGIK_RULE_NL_NL | -loos | -loos betekent "zonder". Leesloos bestaat niet.
@@ -318,13 +331,16 @@ MORFOLOGIK_RULE_NL_NL | Dangling | Foute samentrekking: je laat een woord weg da
 MORFOLOGIK_RULE_NL_NL | Desastre | Desastre is geen Nederlands woord.
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Flexner | 1In 1939 publiceerde de Amerikaanse onderwijsvernieuwer Abraham Flexner een essay met de paradoxale titel "The Usefulness of Useless Knowledge". Zijn stelling: 
+MORFOLOGIK_RULE_NL_NL | Flexner | Flexner wees op Maxwell en Hertz, wier theoretische werk over elektromagnetische golven decennia later de radio mogelijk maakte, iets wat geen van beiden had vo
 MORFOLOGIK_RULE_NL_NL | Flexner | In 1939 publiceerde de Amerikaanse onderwijsvernieuwer Abraham Flexner een essay met de paradoxale titel "The Usefulness of Useless Knowledge". Zijn stelling: d
+MORFOLOGIK_RULE_NL_NL | Flexner | Zoek de zin met het historische voorbeeld waarop Flexner zich beroept. Welke zin is het?
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Friesch | Friesch is oude spelling. Nu schrijf je Fries.
 MORFOLOGIK_RULE_NL_NL | Grafiekbeschrijving | Grafiekbeschrijving in een artikel
 MORFOLOGIK_RULE_NL_NL | Gruffalo | Beste medewerker, ik heb het boek "De Gruffalo" geleend. Kan ik de uitleentermijn met twee weken verlengen? Met vriendelijke groet, Sem de Vries
 MORFOLOGIK_RULE_NL_NL | Herdanken | Herdanken bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
+MORFOLOGIK_RULE_NL_NL | Hullie | Hullie is spreektaal en hoort niet in een examen.
 MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | Leesheid | -heid betekent niet "het kan". Leesheid bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Leeslijk | Leeslijk bestaat niet. -baar betekent "het kan".
@@ -341,7 +357,11 @@ MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Op-ge-ge-ten | Op-ge-ge-ten: de e staat aan het eind van de klankgroep, dus één e.
 MORFOLOGIK_RULE_NL_NL | Op-ge-ge-ten | Op-ge-ge-ten: één e en één t.
+MORFOLOGIK_RULE_NL_NL | Ostrom | Ostrom liet juist zien dat het ook anders kan.
+MORFOLOGIK_RULE_NL_NL | Ostrom | Wat zou Ostrom zeggen over een dorp dat samen een visvijver beheert?
 MORFOLOGIK_RULE_NL_NL | Personaal | Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. 
+MORFOLOGIK_RULE_NL_NL | Ruimtekat | De Ruimtekat
+MORFOLOGIK_RULE_NL_NL | Ruimtekat | Hoe laat is De Ruimtekat afgelopen?
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Spanjereis | Afleidingen van aardrijkskundige namen houden de hoofdletter: Amsterdams, Fries, Nederlandse. Bij een voorvoegsel voor een naam komt er een koppelteken en houdt
@@ -366,6 +386,7 @@ MORFOLOGIK_RULE_NL_NL | Yamuna | In 2017 kende een rechtbank in India de riviere
 MORFOLOGIK_RULE_NL_NL | Zitte | Zitte bestaat niet. Iets neerzetten is zetten.
 MORFOLOGIK_RULE_NL_NL | a- | Zonder is a-.
 MORFOLOGIK_RULE_NL_NL | acc | Accommodatie begint met acc.
+MORFOLOGIK_RULE_NL_NL | afkoel-verklaring | Zoek de zin met het bewijs dat past bij de afkoel-verklaring. Welke zin is het?
 MORFOLOGIK_RULE_NL_NL | amsterdammer | Mijn oom is een echte amsterdammer.
 MORFOLOGIK_RULE_NL_NL | ap | Hoe schrijf je het? "Ik drink een glas ___ (?ap)."
 MORFOLOGIK_RULE_NL_NL | apdeet | Update spreek je uit als ‘apdeet’, maar je schrijft het Engels: updatete.
@@ -386,6 +407,7 @@ MORFOLOGIK_RULE_NL_NL | bra-e | Hoe schrijf je het? "Twee ___ (bra-e) honden."
 MORFOLOGIK_RULE_NL_NL | broo | Kijk naar het plaatje: 🍞 broo?
 MORFOLOGIK_RULE_NL_NL | bu-zoek | Hoe schrijf je het? "We gaan op ___ (bu-zoek) bij oma."
 MORFOLOGIK_RULE_NL_NL | busroosters | 4Een later beginnende school is in Nederland echter niet eenvoudig te regelen, onder meer vanwege busroosters en sporttrainingen. Tieners kunnen zelf wel iets d
+MORFOLOGIK_RULE_NL_NL | busroosters | Andere dingen, zoals busroosters, passen erbij.
 MORFOLOGIK_RULE_NL_NL | busroosters | Andere zaken, zoals busroosters, zijn afgestemd op de huidige tijden.
 MORFOLOGIK_RULE_NL_NL | busroosters | Ouders klagen er al generaties over: tieners komen 's ochtends hun bed niet uit en liggen 's avonds tot laat wakker. Vaak wordt dat gezien als luiheid. Slaapond
 MORFOLOGIK_RULE_NL_NL | ce-suur | De goede spelling is cesuur. ce-suur.
@@ -423,6 +445,7 @@ MORFOLOGIK_RULE_NL_NL | ch | g of ch aan het eind? Maak het woord langer
 MORFOLOGIK_RULE_NL_NL | ch | g of ch, en woorden met -cht
 MORFOLOGIK_RULE_NL_NL | chatten§Meervoud | chatten§Meervoud tegenwoordige tijd: hele werkwoord. Of verleden tijd: chatten (stam chat + te + n = chatten).
 MORFOLOGIK_RULE_NL_NL | che | Douche komt uit het Frans: je schrijft ou en che.
+MORFOLOGIK_RULE_NL_NL | che | Douche schrijf je met ou en che.
 MORFOLOGIK_RULE_NL_NL | chrono- | Tijd is chrono-.
 MORFOLOGIK_RULE_NL_NL | cht | Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.
 MORFOLOGIK_RULE_NL_NL | cht | Luister naar de klank: in licht schrijf je cht.
@@ -472,9 +495,11 @@ MORFOLOGIK_RULE_NL_NL | fietsde | 2 We fietsde naar het bos.
 MORFOLOGIK_RULE_NL_NL | filterbubbelargument | Hij introduceert een nuancering van het filterbubbelargument.
 MORFOLOGIK_RULE_NL_NL | frankrijk | We gaan op vakantie naar frankrijk.
 MORFOLOGIK_RULE_NL_NL | ge-heim-zin-nig | Welk woord staat er? ge-heim-zin-nig
+MORFOLOGIK_RULE_NL_NL | gedownloadt | 1 Ik heb gisteren een nieuwe app gedownloadt.
 MORFOLOGIK_RULE_NL_NL | gee-maild | Zonder streepjes lees je gee-maild. De streepjes laten zien: ge-e-maild.
 MORFOLOGIK_RULE_NL_NL | gepunctueerd | Welke zin is het best gepunctueerd?
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
+MORFOLOGIK_RULE_NL_NL | geüpdated | 1 Het programma is gisteren geüpdated.
 MORFOLOGIK_RULE_NL_NL | grafiektruc | Welke grafiektruc zie je hier?
 MORFOLOGIK_RULE_NL_NL | gu-zin | Hoe schrijf je het? "Ons ___ (gu-zin) heeft vier kinderen."
 MORFOLOGIK_RULE_NL_NL | halver wege | Hij vertrok halver wege de film.
@@ -490,6 +515,7 @@ MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het in
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | jamexperiment | 4Critici plaatsen kanttekeningen. Latere pogingen om het jamexperiment te herhalen, leverden wisselende resultaten op. Bovendien hangt het effect af van de situ
+MORFOLOGIK_RULE_NL_NL | jamexperiment | 4Critici plaatsen kanttekeningen. Latere pogingen om het jamexperiment te herhalen, leverden wisselende resultaten op. Bovendien is het effect afhankelijk van d
 MORFOLOGIK_RULE_NL_NL | jamexperiment | In een gemiddelde supermarkt staan meer dan twintig soorten tandpasta. Op streamingdiensten kunnen we kiezen uit duizenden films. Meer keuze lijkt vanzelfspreke
 MORFOLOGIK_RULE_NL_NL | jamexperiment | Welke functie heeft het jamexperiment in de redenering van Schwartz?
 MORFOLOGIK_RULE_NL_NL | k-a-s-t | Hak het woord: k-a-s-t. Tel elke klank één keer.
@@ -501,6 +527,7 @@ MORFOLOGIK_RULE_NL_NL | koei | Luister naar de klank: in koei schrijf je oei.
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
 MORFOLOGIK_RULE_NL_NL | koninginnedag | Tussen-n: schrijf -en- als het eerste deel een meervoud op alleen -en heeft (pannen → pannenkoek, boeken → boekenkast). Heeft het eerste deel ook of alleen een 
 MORFOLOGIK_RULE_NL_NL | koninginnedag | Uitzondering: koninginnedag.
+MORFOLOGIK_RULE_NL_NL | koopd | 2 Mijn vader koopd daar altijd vis.
 MORFOLOGIK_RULE_NL_NL | kr | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
 MORFOLOGIK_RULE_NL_NL | kr | Na kr schrijf je één i: kritiek.
 MORFOLOGIK_RULE_NL_NL | le-gi-tiem | De goede spelling is legitiem. le-gi-tiem.
@@ -557,6 +584,9 @@ MORFOLOGIK_RULE_NL_NL | noodtas | 🎧 Instructie: een noodtas inpakken (instruc
 MORFOLOGIK_RULE_NL_NL | nu-an-ce | De goede spelling is nuance. nu-an-ce.
 MORFOLOGIK_RULE_NL_NL | o-o | Klinkerbotsing (o-o): koppelteken.
 MORFOLOGIK_RULE_NL_NL | o-pas | Zonder apostrof lees je de a kort: o-pas.
+MORFOLOGIK_RULE_NL_NL | oan | 3Door het warmere klimaat wordt de kans op een nieuwe tocht steeds kleiner. Toch blijven veel Friezen hopen. Zodra het een paar dagen vriest, gaat het in Friesl
+MORFOLOGIK_RULE_NL_NL | oan | De Elfstedentocht is een schaatstocht van bijna tweehonderd kilometer langs elf Friese steden. De eerste officiële tocht werd in 1909 gereden. De laatste was in
+MORFOLOGIK_RULE_NL_NL | oan | Wat betekent "It giet oan?" ongeveer?
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ogel | Hoe schrijf je het? "De ___ (?ogel) zingt."
 MORFOLOGIK_RULE_NL_NL | on-be-leefd | Welk woord staat er? on-be-leefd
@@ -608,6 +638,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Au en ou klinken hetzelfde. Welke je schrijft, moet
 MORFOLOGIK_RULE_NL_NL | ou | Auto schrijf je met au. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.
 MORFOLOGIK_RULE_NL_NL | ou | Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld: schrijf het woord, bedek het, schrijf het opnieuw e
 MORFOLOGIK_RULE_NL_NL | ou | Douche komt uit het Frans: je schrijft ou en che.
+MORFOLOGIK_RULE_NL_NL | ou | Douche schrijf je met ou en che.
 MORFOLOGIK_RULE_NL_NL | ou | Goud schrijf je met ou. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.
 MORFOLOGIK_RULE_NL_NL | ou | In blok 6 lees je woorden met de letters g, f, o, ou, eu en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | ou | In blok 6 lees je woorden met de letters ie, l, ou, uu, g en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoa
@@ -634,6 +665,7 @@ MORFOLOGIK_RULE_NL_NL | pannekoek | Groep 7 Schrijf je pannenkoek of pannekoek?
 MORFOLOGIK_RULE_NL_NL | pasen | We vieren pasen in april.
 MORFOLOGIK_RULE_NL_NL | per-ren | Met rr wordt de klank kort: per-ren.
 MORFOLOGIK_RULE_NL_NL | personaal | personaal: zij-vorm, maar je kijkt mee met Emma
+MORFOLOGIK_RULE_NL_NL | proefte | 1 De connaisseur proefte de wijn met gesloten ogen.
 MORFOLOGIK_RULE_NL_NL | ps | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | ps | Psychologie begint met ps.
 MORFOLOGIK_RULE_NL_NL | pseudo | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
@@ -698,6 +730,7 @@ MORFOLOGIK_RULE_NL_NL | tik-tik | Al weken hoorde Mees 's nachts gekras boven zi
 MORFOLOGIK_RULE_NL_NL | toond | 4 Onderzoek toond aan dat de concentratie dan daalt.
 MORFOLOGIK_RULE_NL_NL | tsie | De klank tsie aan het eind schrijf je als -tie: informatie.
 MORFOLOGIK_RULE_NL_NL | tsie | De klank tsie aan het eind schrijf je als -tie: vakantie.
+MORFOLOGIK_RULE_NL_NL | tt | Deze zin is goed. Tip voor de foute zin: Verwachten: stam verwacht, die eindigt op t. Verleden tijd: verwacht + te = verwachtte, met tt.
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieëntwintig | Getallen tot en met duizend schrijf je aan elkaar: honderdvijftig, tweehonderddrieëntwintig. Komen twee klinkers tegen elkaar die apart klinken, dan krijgt de t
 MORFOLOGIK_RULE_NL_NL | ue | Na ff komt eu, niet ue: chauffeur.
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
@@ -745,11 +778,17 @@ NL_AFGEBROKEN_WOORD | Be- schrijf | Be- schrijf je met een e.
 NL_AFGEBROKEN_WOORD | ver- schrijf | Het begin ver- schrijf je met een v: verhaal.
 NL_CHECKCASE_CHRISTENDOM | Christendom | De islam en het Christendom zijn wereldgodsdiensten.
 NL_CHECKCASE_KERSTMIS | kerstmis | Met kerstmis eten we bij oma.
+NL_CHECKCASE_MAMA | Mama | Er stond: Mama bakt een taart.. Kijk nog eens goed: Mama at een taart. is net anders.
+NL_CHECKCASE_MAMA | Mama | Er stond: Mama bakt een taart.. Kijk nog eens goed: Mama bakt een koek. is net anders.
+NL_CHECKCASE_MAMA | Mama | Er stond: Mama bakt een taart.. Kijk nog eens goed: Papa bakt een taart. is net anders.
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | In de Middeleeuwen was goed en kwaad juist heel duidelijk.
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Ridders, engelen en een religieuze opdracht passen bij de Middeleeuwen.
 NL_CHECKCASE_OPA | Opa | Elke zaterdag fietste ik met opa naar zijn volkstuin aan de rand van de stad. Ik vond het vreselijk. Terwijl mijn vrienden gameden, stond ik met mijn handen in 
+NL_CHECKCASE_PAPA | Papa | Er stond: Mama bakt een taart.. Kijk nog eens goed: Papa bakt een taart. is net anders.
+NL_CHECKCASE_SOCIALE_MEDIA | Sociale media | Nuanceer de bewering: "Sociale media maken jongeren ongelukkig." Welk antwoord is het best?
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | 4Het internet zoals de meeste mensen het kennen, met websites en links, kwam pas in 1991. Toen maakte de Britse onderzoeker Tim Berners-Lee het World Wide Web o
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | Op de vraag wie het internet heeft uitgevonden, bestaat geen kort antwoord. Het internet is niet het werk van één uitvinder, maar het resultaat van tientallen j
+NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | Wanneer werd het World Wide Web openbaar?
 NL_SIMPLE_REPLACE_BESTUDEERD_HET | bestudeerd het | 2 Hij bestudeerd het de komende weken.
 NL_SIMPLE_REPLACE_DE_BRANDT | De brandt | De brandt.
 NL_SIMPLE_REPLACE_DE_IS_EEN | de is een | Het woord de is een gewoon woord. Alleen de naam van de straat krijgt een hoofdletter.
@@ -772,6 +811,7 @@ NL_SIMPLE_REPLACE_FF | ff | Aan het eind van een woord staat nooit ff. Je schrij
 NL_SIMPLE_REPLACE_FF | ff | Aan het eind van een woord staat nooit ff. Je schrijft neef met één f.
 NL_SIMPLE_REPLACE_FF | ff | Na ff komt eu, niet ue: chauffeur.
 NL_SIMPLE_REPLACE_HIJ_VIND | Hij vind | 1F Welke zin is goed? A. Hij vind het leuk. B. Hij vindt het leuk.
+NL_SIMPLE_REPLACE_IS_GEBEURT | is gebeurt | 1 Wat er gisteren in de klas is gebeurt, weet niemand precies.
 NL_SIMPLE_REPLACE_IS_MAKEN | is maken | Het werkwoord is maken. De zin staat in de tegenwoordige tijd.
 NL_SIMPLE_REPLACE_IS_T | is t | De laatste klank van de stam is t: -te(n).
 NL_SIMPLE_REPLACE_IS_T | is t | De weg is t… afgesloten.
@@ -783,6 +823,9 @@ NL_SIMPLE_REPLACE_JE_T | je t | Aan het eind hoor je altijd een t. Maak het woor
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet p.
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet s.
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet z.
+NL_SIMPLE_REPLACE_MIJNE | mijne | "Wat had je?" Het is de eerste vraag die ik hoor als ik een toets terugkrijg. Niet: wat heb je geleerd? Niet: wat vond je moeilijk? Nee, het cijfer. Een 6,8. Mi
+NL_SIMPLE_REPLACE_MIJNE | mijne | 2Toen zag hij Daan. Daan fietste rustig het plein op, op een blauwe fiets. "Hé!" riep Jesse. Daan remde, keek naar de fiets en werd rood. "Sorry", zei hij. "Ik 
+NL_SIMPLE_REPLACE_MIJNE | mijne | Jesse stond al tien minuten bij de fietsenstalling. Zijn fiets was weg. Hij liep de rijen voor de derde keer langs, maar zijn blauwe fiets met de kapotte bel st
 NL_SIMPLE_REPLACE_MIJNE | mijne | Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."
 NL_SIMPLE_REPLACE_MIJNE | mijne | Typ het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."
 NL_SIMPLE_REPLACE_MN | mn | Dit antwoord voldoet niet. Noem welk boek het is en wat je wilt. Gebruik een nette aanhef en groet. Schrijf correct, zonder afkortingen als mn of thx.
@@ -791,6 +834,7 @@ NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het b
 NL_SIMPLE_REPLACE_NÍET | níet | Wat kun je níet uit de grafiek halen?
 NL_SIMPLE_REPLACE_NÍET | níet | Welke conclusie kun je níet trekken uit de tabel?
 NL_SIMPLE_REPLACE_OP_T | op t | Achter een stam op t komt geen extra t.
+NL_SIMPLE_REPLACE_OP_T | op t | Deze zin is goed. Tip voor de foute zin: Verwachten: stam verwacht, die eindigt op t. Verleden tijd: verwacht + te = verwachtte, met tt.
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_OTT | ott | Werkwoordstijden: ott, ovt, vtt, vvt
 NL_SIMPLE_REPLACE_OTT | ott | ott (onvoltooid tegenwoordig): ik werk. ovt (onvoltooid verleden): ik werkte. vtt (voltooid tegenwoordig): ik heb gewerkt. vvt (voltooid verleden): ik had gewer
@@ -871,6 +915,7 @@ NL_SIMPLE_REPLACE___ | …. | We gaan twee tekeningen met elkaar v….
 NL_SIMPLE_REPLACE___ | …. | Zijn keuze was nogal o….
 NL_SIMPLE_REPLACE___ | …. | Zijn stelling verdient enige n….
 NL_SIMPLE_REPLACE___ | …. | Zonder vrienden voelt Tim zich e….
+NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Tip voor de foute zin: Beantwoorden: stam beantwoord. De d zit niet in 't kofschip: beantwoord + de = beantwoordde.
 NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Tip voor de foute zin: Verleden tijd: stam beantwoord + de: beantwoordde.
 NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Verleden tijd: stam beantwoord + de: beantwoordde.
 NL_SIMPLE_REPLACE___DE | + de | Staat de vorm vóór een zelfstandig naamwoord (de verhuisde kast)? Dan is het een voltooid deelwoord als bijvoeglijk naamwoord: voltooid deelwoord + e. Is het de
@@ -881,6 +926,7 @@ N_PERSOONS | 1 persoonsvorm | Ontleed in vaste volgorde: 1 persoonsvorm, 2 onder
 N_PERSOONS | Twee persoonsvormen | Twee persoonsvormen naast elkaar (is, gaan): komma ertussen.
 N_PERSOONS | twee persoonsvormen | Je zet een komma tussen twee persoonsvormen die naast elkaar staan: "Als het regent, blijf ik thuis." Ook bij een uitbreiding of een uitroep: "Sara, kom je?", "
 SPATIES_OM_KOPPEL | -el, -er en be- | Eén of twee medeklinkers, d of t aan het eind (verlengen) en de zwakke e, zoals in -el, -er en be-.
+STAM_ZONDER_IK | ben | 2Ik ben in vijf groepsapps tegelijk. Klas, voetbal, familie, de vriendengroep en "Verjaardag oma". Die laatste is van 2022. Niemand durft hem op te heffen. Elke
 STAM_ZONDER_IK | ben | 4Ik ben ook uitgenodigd.
 STAM_ZONDER_IK | is houd | De stam van houden is houd, met een d.
 STAM_ZONDER_IK | is rijd | De stam van rijden is rijd, met een d. Die d blijft staan, en daar komt een t achter: rijdt.
@@ -901,6 +947,8 @@ T | t | De stam van snijden is snijd, met een d. Die d blijft staan, en daar kom
 T | t | De stam van verbranden is verbrand, met een d. Die d blijft staan, en daar komt een t achter: verbrandt.
 T | t | De stam van worden is word, met een d. Die d blijft staan, en daar komt een t achter: wordt.
 T | t | Dertien schrijf je met een t: der-tien.
+T | t | Deze zin is goed. Tip voor de foute zin: Bij u krijgt de persoonsvorm een t, ook als u erachter staat: wordt u.
+T | t | Deze zin is goed. Tip voor de foute zin: Updaten: stam update. De laatste klank is een t, en die zit in 't kofschip: geüpdatet.
 T | t | Door de t… heeft niemand alle macht in handen.
 T | t | Een t… regime duldt geen kritiek.
 T | t | Er hoort een e tussen t en l: sleutel.
@@ -988,8 +1036,12 @@ T2 | 't | De laatste letter van de stam is z (kijk bij v en z naar het hele werk
 T2 | 't | De stam eindigt op de klank s: 't kofschip, -t, + e.
 T2 | 't | Deze zin is goed. Dansen: stam dans, s zit in 't kofschip, dus dansten.
 T2 | 't | Deze zin is goed. Fietsen: stam fiets, s zit in 't kofschip: fietste, meervoud fietsten.
+T2 | 't | Deze zin is goed. Tip voor de foute zin: Beantwoorden: stam beantwoord. De d zit niet in 't kofschip: beantwoord + de = beantwoordde.
 T2 | 't | Deze zin is goed. Tip voor de foute zin: Dansen: stam dans, s zit in 't kofschip, dus dansten.
+T2 | 't | Deze zin is goed. Tip voor de foute zin: Downloaden: stam download. De d zit niet in 't kofschip, dus gedownload, met een d.
 T2 | 't | Deze zin is goed. Tip voor de foute zin: Fietsen: stam fiets, s zit in 't kofschip: fietste, meervoud fietsten.
+T2 | 't | Deze zin is goed. Tip voor de foute zin: Proeven heeft in het hele werkwoord een v, en de v zit niet in 't kofschip: proefde.
+T2 | 't | Deze zin is goed. Tip voor de foute zin: Updaten: stam update. De laatste klank is een t, en die zit in 't kofschip: geüpdatet.
 T2 | 't | Eindigt de stam op een letter uit 't kofschip (t, k, f, s, ch, p), dan schrijf je -te of -ten: ik fietste. Anders -de of -den: ik speelde.
 T2 | 't | Groep 7 en 8: verleden tijd met 't kofschip, het voltooid deelwoord en jij en je.
 T2 | 't | Je hoort aan het eind van de stam een m (game): niet in 't kofschip, dus d.
@@ -1011,12 +1063,15 @@ T2 | 't | Voltooid deelwoord: meestal ge + stam + t of d. Gebruik 't kofschip (t
 T2 | 't | Wat is 't kofschip? Een ezelsbruggetje voor de verleden tijd. Eindigt de stam van een werkwoord op een t, k, f, s, ch of p, dan krijgt de verleden tijd -te of -
 T2 | 't | Werkwoordspelling oefenen op het eigen niveau: d, t of dt, 't kofschip en het voltooid deelwoord. De regel staat bij elke fout. Van groep 5 tot het eindexamen. 
 T2 | 't | Werkwoordspelling: d, t of dt, 't kofschip en het voltooid deelwoord.
+U | U | Deze zin is goed. Tip voor de foute zin: U is enkelvoud: leverde, zonder n.
 VERHUISD_HIJ | verveeld | 2 Toch verveeld hij geen moment.
 VINDT_IK | Staat | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam.
 VINDT_IK | Staat | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam. Het onderwerp is enkelvoud: dus niet het hele werkwoord.
 VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
 VINDT_IK | Staat | Tegenwoordige tijd: zoek het onderwerp. Bij ik schrijf je de stam. Bij jij/je (vóór de persoonsvorm), hij, zij, het, u en een naam: stam + t. Staat jij/je áchte
+VTD_GEWORDEN | Aangepast geworden | Aangepast geworden klopt niet.
 WEEKDAGEN_MAANDEN | Maandag | Op Maandag ga ik zwemmen.
+WEEKDAGEN_MAANDEN | Mei | Mijn verjaardag is in Mei.
 WERD_VERWAARLOOST | is gisteren bezorgt | 1 Het pakketje is gisteren bezorgt.
 WIJ_LOOP | We is | Deze zin is goed. We is meervoud: bezichtigden.
 WIJ_LOOP | We is | Deze zin is goed. We is meervoud: moeten.
@@ -1024,6 +1079,7 @@ WIJ_LOOP | Wij is | Wij is meervoud.
 WORD_ZONDER_IK | word | 1 De aarde word steeds warmer.
 WORD_ZONDER_IK | word | 1 Wanneer word jouw broer twaalf?
 WORD_ZONDER_IK | word | 2 Volgens de wethouder word de bieb te weinig bezocht.
+WORD_ZONDER_IK | word | 2 Zijn roman word alom geprezen.
 WORD_ZONDER_IK | word | Bekijk het antwoord wordt. De stam is word. Bij hij komt er een t bij: wordt.
 WORD_ZONDER_IK | word | De stam van worden is word, met een d.
 WORD_ZONDER_IK | word | De stam van worden is word, met een d. Die d blijft staan, en daar komt een t achter: wordt.

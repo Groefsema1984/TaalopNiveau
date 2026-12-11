@@ -23,6 +23,10 @@ jobs:
           node tools/taalcheck/taalcheck.mjs
       - name: Alle opgaven (vorm)
         run: node tools/controleer.js
+      - name: Foute spellingkeuzes zijn geen bestaande woorden (OpenTaal-lijst)
+        run: node tools/woordcheck.js
+      - name: Goed antwoord is niet vaak het langste (lengtecheck, grens 40%)
+        run: node tools/lengtecheck.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Server (Code.gs) met een nagebootste Sheet
@@ -51,6 +55,9 @@ jobs:
           node tools/afwisseltest.js
           node tools/noodremtest.js
           node tools/schematest.js
+          node tools/vloeiendtest.js
+          node tools/bewijstest.js
+          node tools/minder-mc-test.js
           node tools/steuntest.js
           node tools/installtest.js
           node tools/xsstest.js

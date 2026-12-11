@@ -17,7 +17,7 @@ const DOEL={'1A':'De school zorgt voor een rijke taal- en leesomgeving','1B':'De
 const DOEL_VO={'6C':'Zakelijke tekstgenres (aanvulling havo/vwo)','6D':'Overtuigingskracht van argumentatie (aanvulling havo/vwo)','9C':'Literatuur uit verschillende periodes','9D':'Literatuur in haar tijd en context (aanvulling havo/vwo)'};
 const KD={};for(const [k,v] of Object.entries(DOEL)){KD['PO-'+k]=v;KD['VO-'+k]=v}for(const [k,v] of Object.entries(DOEL_VO)) KD['VO-'+k]=v;
 // conceptnummers (SLO 2024) per subdomein; BES zet ze om naar het besluit
-const SUB={woordlezen:[3],luisteren:[3],letterlijk:[3],hoofdzaak:[3],afleiden:[4],verbanden:[4],schema:[4,7],kritisch:[4,8],fictie:[18,19],
+const SUB={woordlezen:[3],luisteren:[3],letterlijk:[3],hoofdzaak:[3],afleiden:[4],bewijs:[3,4],verbanden:[4],schema:[4,7],kritisch:[4,8],fictie:[18,19],
  klanken:[13,12],leestekens:[13],regels:[13],werkwoorden:[13],leenwoorden:[13,15],
  betekenis:[12],context:[12],relaties:[12],vorming:[12],figuurlijk:[12],schooltaal:[12,2],
  zinsbouw:[12,13],woordsoorten:[12],zinsdelen:[12],schrijven:[5,13],formuleren:[5,13],mondeling:[9]};

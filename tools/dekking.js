@@ -10,7 +10,7 @@ vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThi
 const {LDS,NIVEAUS,DOMEINEN,SUBDOMEINEN,TEKSTEN}=ctx.X;
 // onderdeel van de app → domein van het referentiekader taal (Expertgroep Doorlopende Leerlijnen, 2009) en vanaf welk niveau het verwacht wordt
 const REF={
-  'L.woordlezen':['2.1 Lezen: technisch lezen (kerndoelen groep 3–5)',1,3],'L.letterlijk':['2.1 Lezen van zakelijke teksten (vanaf N10 in afleiden en hoofdzaak)',1,9],'L.afleiden':['2.1 Lezen van zakelijke teksten',1],
+  'L.woordlezen':['2.1 Lezen: technisch lezen (kerndoelen groep 3–5)',1,3],'L.bewijs':['2.1 Lezen: informatie terugvinden en onderbouwen met de tekst',2,12],'L.letterlijk':['2.1 Lezen van zakelijke teksten (vanaf N10 in afleiden en hoofdzaak)',1,9],'L.afleiden':['2.1 Lezen van zakelijke teksten',1],
   'L.hoofdzaak':['2.1 Lezen van zakelijke teksten',2],'L.verbanden':['2.1 Lezen van zakelijke teksten',2],'L.kritisch':['2.1 Lezen van zakelijke teksten',4],
   'L.schema':['2.1 Lezen van zakelijke teksten (schematische teksten)',2],'L.fictie':['2.2 Lezen van fictionele, narratieve en literaire teksten',1],
   'L.luisteren':['1.2 Mondelinge taalvaardigheid: luisteren',1],'Z.mondeling':['1.1/1.3 Mondelinge taalvaardigheid: gesprekken en spreken (om de twee niveaus)',2,12,2],

@@ -130,6 +130,16 @@ function invoerVak(id,extra=''){
 }
 const tekstBlok = it => it.tekst?`<div class="leestekst" tabindex="0">${it.tekst}</div>`:'';
 const dicteeKnop = it => it.dictee?`<button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 ${it.dom==='L'?'Luister (nog een keer)':'Luister nog een keer'}</button>`:'';
+// Vloeiend lezen (flitsen): het woord of de zin staat er even, daarna verschijnen de keuzes. Eén keer opnieuw flitsen mag.
+function flitsStart(herhaal){
+  const f=$('#qbody .flitswoord'); if(!f) return; const op=$('#qbody .opties'); const ms=+f.dataset.ms||1500;
+  if(!f.dataset.t) f.dataset.t=f.innerHTML;
+  f.classList.remove('weg'); f.innerHTML=f.dataset.t; if(op) op.classList.add('flitswacht');
+  const k=$('#qbody .flitsopnieuw'); if(k) k.style.display='none';
+  clearTimeout(window._flitsT); window._flitsT=setTimeout(()=>{ if(!document.body.contains(f)) return;
+    f.classList.add('weg'); f.textContent='Wat stond er? Kies hieronder.'; if(op) op.classList.remove('flitswacht');
+    if(k&&!herhaal&&!(Q&&Q.klaar)) k.style.display='' },ms);
+}
 function itemHtml(it){
   const ld=LD[it.ld]; let h='';
   const vraag=`${tekstBlok(it)}<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}${dicteeKnop(it)}`;
@@ -155,6 +165,9 @@ function itemHtml(it){
       h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div>${/^Maak (een zin|het woord)/.test(it.vvraag||'')?'':'<p class="zacht">Tik de delen aan in de goede volgorde.</p>'}<div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
       break;
     case 'tik':
+      if(it.tik.alineas){ // bewijszin: de tekst zelf bestaat uit aanklikbare zinnen (zelfde vorm als Begrijpend Lezen: klik, doel zin)
+        h=`<div class="vraag">${it.tik.vraag}</div><div class="tekst bewijstekst">${it.tik.titel?`<h4>${esc(it.tik.titel)}</h4>`:''}${it.tik.alineas.map(p=>`<p>${p.map(i=>`<span role="button" tabindex="0" class="tikwoord bewijszin" data-i="${i}" onclick="tikWoord(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tikWoord(${i})}">${esc(it.tik.woorden[i])}</span>`).join(' ')}</p>`).join('')}</div><p class="zacht klein">Klik op de zin. Nog een keer klikken = weghalen.</p>`;
+        break; }
       h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Nog een keer tikken = weghalen.':'Tik het woord aan. Nog een keer tikken = weghalen.'}</p>`;
       break;
     case 'koppel':
