@@ -104,6 +104,7 @@ KOMMA_MAAR | klemt maar | 3Hij haalde adem, scheurde de envelop open en las de e
 KOMMA_MAAR | klemt maar | De klok in de gymzaal tikte luider dan Ilias zich herinnerde. Tweehonderd tafeltjes in rijen, en op elk tafeltje een envelop. Hij had zich maandenlang voorberei
 KOMMA_MAAR | lacht maar | Ze lacht maar ze is verdrietig.
 KOMMA_MAAR | tegenargument maar | Enkelvoudige argumentatie: één argument. Meervoudige (nevenschikkende) argumentatie: meerdere argumenten die elk los het standpunt steunen. Onderschikkende argu
+LEIDT_TWIJFEL | leiden | Er is een wezenlijk verschil tussen twijfel die zich laat leiden door argumenten en bewijs, en twijfel die als strategie wordt ingezet om onwelgevallige conclus
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout zit | Lees als een redacteur: controleer elke persoonsvorm en elk voltooid deelwoord. Een fout zit vaak in een lange zin met een bijzin.
 LICHT_AMANDELGEUR | fout zit | Lees als een redacteur: controleer elke persoonsvorm, elk voltooid deelwoord en lastige woorden. Een fout zit vaak in een lange zin met een bijzin.
@@ -322,7 +323,9 @@ MORFOLOGIK_RULE_NL_NL | Dangling | Foute samentrekking: je laat een woord weg da
 MORFOLOGIK_RULE_NL_NL | Desastre | Desastre is geen Nederlands woord.
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Flexner | 1In 1939 publiceerde de Amerikaanse onderwijsvernieuwer Abraham Flexner een essay met de paradoxale titel "The Usefulness of Useless Knowledge". Zijn stelling: 
+MORFOLOGIK_RULE_NL_NL | Flexner | Flexner wees op Maxwell en Hertz, wier theoretische werk over elektromagnetische golven decennia later de radio mogelijk maakte, iets wat geen van beiden had vo
 MORFOLOGIK_RULE_NL_NL | Flexner | In 1939 publiceerde de Amerikaanse onderwijsvernieuwer Abraham Flexner een essay met de paradoxale titel "The Usefulness of Useless Knowledge". Zijn stelling: d
+MORFOLOGIK_RULE_NL_NL | Flexner | Zoek de zin met het historische voorbeeld waarop Flexner zich beroept. Welke zin is het?
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Friesch | Friesch is oude spelling. Nu schrijf je Fries.
 MORFOLOGIK_RULE_NL_NL | Grafiekbeschrijving | Grafiekbeschrijving in een artikel

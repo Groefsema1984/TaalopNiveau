@@ -1,23 +1,23 @@
 # Dekking van het Referentiekader taal
 
-Automatisch gemaakt met `node tools/dekking.js`. **394 leerdoelen**, 113 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
+Automatisch gemaakt met `node tools/dekking.js`. **405 leerdoelen**, 113 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
 
 ## Leerdoelen per niveau en domein
 
 | Niveau | Referentie | Lezen | Woordenschat | Spelling | Grammatica en schrijven | Totaal |
 |---|---|---|---|---|---|---|
 | 1 | Groep 3 | 24 | 6 | 7 | 5 | 42 |
-| 2 | Groep 4 | 9 | 5 | 10 | 6 | 30 |
-| 3 | Groep 5 | 10 | 8 | 6 | 8 | 32 |
-| 4 | Groep 6 | 9 | 9 | 6 | 9 | 33 |
-| 5 | 1F | 8 | 9 | 8 | 9 | 34 |
-| 6 | 2F | 8 | 9 | 7 | 9 | 33 |
-| 7 | 2F | 8 | 9 | 7 | 8 | 32 |
-| 8 | 2F | 8 | 9 | 7 | 9 | 33 |
-| 9 | 2F → 3F | 9 | 9 | 5 | 8 | 31 |
-| 10 | 3F | 8 | 9 | 6 | 8 | 31 |
-| 11 | 3F | 8 | 9 | 6 | 8 | 31 |
-| 12 | 4F | 8 | 9 | 6 | 9 | 32 |
+| 2 | Groep 4 | 10 | 5 | 10 | 6 | 31 |
+| 3 | Groep 5 | 11 | 8 | 6 | 8 | 33 |
+| 4 | Groep 6 | 10 | 9 | 6 | 9 | 34 |
+| 5 | 1F | 9 | 9 | 8 | 9 | 35 |
+| 6 | 2F | 9 | 9 | 7 | 9 | 34 |
+| 7 | 2F | 9 | 9 | 7 | 8 | 33 |
+| 8 | 2F | 9 | 9 | 7 | 9 | 34 |
+| 9 | 2F → 3F | 10 | 9 | 5 | 8 | 32 |
+| 10 | 3F | 9 | 9 | 6 | 8 | 32 |
+| 11 | 3F | 9 | 9 | 6 | 8 | 32 |
+| 12 | 4F | 9 | 9 | 6 | 9 | 33 |
 
 ## Onderdelen per niveau
 
@@ -28,6 +28,7 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Lezen: Woorden en zinnen lezen | 2.1 Lezen: technisch lezen (kerndoelen groep 3–5) | 20 | 2 | 2 | 1 |  |  |  |  |  |  |  |  |
 | Lezen: Letterlijk begrijpen | 2.1 Lezen van zakelijke teksten (vanaf N10 in afleiden en hoofdzaak) | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |  |  |  |
 | Lezen: Tussen de regels | 2.1 Lezen van zakelijke teksten | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Lezen: Bewijs zoeken in de tekst | 2.1 Lezen: informatie terugvinden en onderbouwen met de tekst |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Hoofdzaak en structuur | 2.1 Lezen van zakelijke teksten |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Verwijs- en signaalwoorden | 2.1 Lezen van zakelijke teksten |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Doel, mening en argumenten | 2.1 Lezen van zakelijke teksten |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 |
@@ -118,6 +119,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Waar en wanneer speelt het verhaal? _(Fictie en literatuur)_
 - 🎧 Luisteren naar uitleg en een verhaal _(Luisteren)_
 - Een lijstje en een rooster lezen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Woorden en zinnen lezen _(Woorden en zinnen lezen)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
@@ -162,6 +164,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Hoe voelt de hoofdpersoon zich? _(Fictie en literatuur)_
 - 🎧 Luisteren naar een mededeling en een verhaal _(Luisteren)_
 - Roosters en tabellen lezen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Woorden en zinnen lezen _(Woorden en zinnen lezen)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
@@ -208,6 +211,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Soorten verhalen: sprookje, fabel, gedicht _(Fictie en literatuur)_
 - 🎧 Luisteren naar een uitleg en een interview _(Luisteren)_
 - Dienstregelingen en tabellen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -254,6 +258,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Opbouw van een verhaal: begin, probleem, oplossing _(Fictie en literatuur)_
 - 🎧 Luisteren naar nieuws en een spreekbeurt _(Luisteren)_
 - Grafieken en tabellen vergelijken _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -302,6 +307,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Wie vertelt het verhaal? _(Fictie en literatuur)_
 - 🎧 Luisteren naar een podcast en instructie _(Luisteren)_
 - Informatie halen uit tabellen en grafieken _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -349,6 +355,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Genres: thriller, fantasy, historische roman en meer _(Fictie en literatuur)_
 - 🎧 Luisteren naar een betoog en een discussie _(Luisteren)_
 - Schema’s, grafieken en infographics _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -395,6 +402,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Personages: karakter en motieven _(Fictie en literatuur)_
 - 🎧 Luisteren naar een radioreportage en een college _(Luisteren)_
 - Gegevens interpreteren en kritisch lezen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -443,6 +451,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Drogredenen herkennen (1) _(Doel, mening en argumenten)_
 - 🎧 Luisteren naar een debat en een column _(Luisteren)_
 - Complexe tabellen en grafieken analyseren _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
@@ -488,6 +497,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Soorten argumenten en hun zwakke plek _(Doel, mening en argumenten)_
 - 🎧 Luisteren naar een lezing en een interview _(Luisteren)_
 - Statistiek en bronnen kritisch lezen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
@@ -533,6 +543,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Drogredenen herkennen (2) _(Doel, mening en argumenten)_
 - 🎧 Luisteren naar een betoog op 3F-niveau _(Luisteren)_
 - Data in betogen en rapporten beoordelen _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
@@ -578,6 +589,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Argumentatiestructuur en weerlegging analyseren _(Doel, mening en argumenten)_
 - 🎧 Luisteren naar een beschouwing op 4F-niveau _(Luisteren)_
 - Tabellen en grafieken in wetenschappelijke teksten _(Schema's, tabellen en grafieken)_
+- Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_

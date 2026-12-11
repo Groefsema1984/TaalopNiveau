@@ -1902,6 +1902,71 @@
    "kd": [],
    "ref": "4F"
   },
+  "L2.bewijs": {
+   "kd": [
+    "PO-2A",
+    "PO-2B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.bewijs": {
+   "kd": [
+    "PO-2A",
+    "PO-2B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L4.bewijs": {
+   "kd": [
+    "PO-2A",
+    "PO-2B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L5.bewijs": {
+   "kd": [
+    "PO-2A",
+    "PO-2B"
+   ],
+   "ref": "1F"
+  },
+  "L6.bewijs": {
+   "kd": [
+    "PO-2A",
+    "PO-2B"
+   ],
+   "ref": "2F"
+  },
+  "L7.bewijs": {
+   "kd": [
+    "VO-2A",
+    "VO-2B"
+   ],
+   "ref": "2F"
+  },
+  "L8.bewijs": {
+   "kd": [
+    "VO-2A",
+    "VO-2B"
+   ],
+   "ref": "2F"
+  },
+  "L9.bewijs": {
+   "kd": [],
+   "ref": "2F → 3F"
+  },
+  "L10.bewijs": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.bewijs": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L12.bewijs": {
+   "kd": [],
+   "ref": "4F"
+  },
   "L1.woordlezen": {
    "kd": [
     "PO-2A"

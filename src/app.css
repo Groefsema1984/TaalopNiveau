@@ -324,6 +324,12 @@ body[data-fase="midden"] .leestekst{font-size:20px}
 .tikwoord{border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:10px 12px;font-size:19px;min-height:48px;font-family:var(--tekst)}
 .tikwoord.kies{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--kaart))}
 .tikwoord.goed{border-color:var(--goed);background:color-mix(in srgb,var(--goed) 12%,var(--kaart))}
+.bewijstekst p{line-height:1.7;margin:0 0 10px}
+.tikwoord.bewijszin{display:inline;border:0;border-bottom:2px dotted var(--lijn);border-radius:4px;padding:2px 3px;min-height:0;font-size:inherit;line-height:1.7;text-align:left;background:none;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tikwoord.bewijszin.kies,.tikwoord.bewijszin.goed,.tikwoord.bewijszin.fout{border-bottom-width:3px;border-bottom-style:solid}
+.tikwoord.bewijszin.kies{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.tikwoord.bewijszin.goed{border-color:var(--goed);background:color-mix(in srgb,var(--goed) 16%,transparent)}
+.tikwoord.bewijszin.fout{border-color:var(--fout);background:color-mix(in srgb,var(--fout) 12%,transparent)}
 .tikwoord.fout{border-color:var(--fout);background:color-mix(in srgb,var(--fout) 10%,var(--kaart))}
 .taalin input{font-size:22px;letter-spacing:.3px;width:min(520px,100%)}
 .dicteeknop{margin:4px 0 12px}
