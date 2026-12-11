@@ -1,18 +1,12 @@
 # Leerdoelen die nog boven de lengtegrens (40%) zitten; getal = huidig percentage (mag niet stijgen). Wordt per verbeterronde kleiner.
 Z6.woordsoorten 100
-Z11.bronnen 82
 Z5.wg 79
-W12.literair 73
-W11.framing 72
-Z10.samenhang 65
-W9.gevoelswaarde 64
 Z12.zinsdelen 63
 L8.fictie 62
 L9.fictie 58
 L4.fictie 57
 L6.fictie 57
 L11.fictie 57
-Z3.tijd 55
 Z11.woordsoorten 54
 Z3.verhaal 53
 Z1.zin 52
