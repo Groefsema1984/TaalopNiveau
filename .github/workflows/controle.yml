@@ -23,6 +23,8 @@ jobs:
           node tools/taalcheck/taalcheck.mjs
       - name: Alle opgaven (vorm)
         run: node tools/controleer.js
+      - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
+        run: node tools/motortest.js
       - name: Foute spellingkeuzes zijn geen bestaande woorden (OpenTaal-lijst)
         run: node tools/woordcheck.js
       - name: Goed antwoord is niet vaak het langste (lengtecheck, grens 40%)
@@ -54,10 +56,12 @@ jobs:
           node tools/apptest.js
           node tools/afwisseltest.js
           node tools/noodremtest.js
+          node tools/schoolkaartjetest.js
           node tools/itemtest.js
           node tools/schematest.js
           node tools/vloeiendtest.js
           node tools/bewijstest.js
+          node tools/tweedevormtest.js
           node tools/minder-mc-test.js
           node tools/steuntest.js
           node tools/installtest.js

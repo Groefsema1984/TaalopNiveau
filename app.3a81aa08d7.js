@@ -158,7 +158,7 @@ function opnSlimBalk() {
 //   Alle apps op groefsema1984.github.io delen die opslag: één keer inloggen opent ze allemaal.
 // - Leerlinggegevens blijven op de server beveiligd: daar staat dezelfde code als scripteigenschap MASTER_CODE.
 // - Nieuwe code? node tools/masterhash.js "nieuwe code" en vervang GS_MASTER hieronder in elke app.
-const GS_MASTER = { zout:'cd0ea45b5a7fc373660cf7e7f7a0a674', rondes:310000, hash:'7edf4482ebf8427da9021ae98b87919051721583c9256b03bd2612738a856c68' };
+const GS_MASTER = { zout:'53f9cf2edac16f4de9305d71fdc2f092', rondes:310000, hash:'41f70387e1bb11cb9e56b02b26b86c39e4dff6f9023a4f742132232142dabbea' };
 const GS_MASTER_KEY = 'gs-master';
 const gsMasterNorm = c => String(c||'').trim().toLowerCase();
 async function gsMasterCheck(code){
@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '88c1216c2d';
+const BOUW = '3a81aa08d7';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -390,10 +390,11 @@ async function sync(){
   const upd=S.upd, metStaat=upd!==laatstVerstuurd();
   try{
     // gezin: naam en groep beheert de ouder in het portaal; de stand van het abonnement hoort niet in de staat
-    const uit=()=>S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S;
+    // school: de voornaam die de leerling zelf koos blijft op dit apparaat (de server kent alleen het nummer)
+    const uit=()=>S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S.school?Object.assign({},S,{naam:'',eigenNaam:undefined}):S;
     let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{},typeof opnDossierVak==='function'&&opnDossierVak()?{vak:opnDossierVak()}:{}));
     if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
-    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin) Object.assign(S,bew) }
+    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang}, sch=S.school?{naam:S.naam,eigenNaam:S.eigenNaam,school:S.school,srv:S.srv,klasinst:S.klasinst}:null; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin) Object.assign(S,bew); if(sch) Object.assign(S,sch) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
     if(j.steun&&S&&S.gezin&&typeof steunVanServer==='function') steunVanServer(j.steun);
     const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
@@ -598,6 +599,27 @@ function normTekst(s,ld={}){
 }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
+// waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
+function volgWaarom(it,volg){
+  const ld=LD[it.ld]||{}; const d=it.stappen.map(s=>zonderHtml(s[0]).trim()); const n=d.length;
+  if(ld.volgWaarom){ const w=ld.volgWaarom(it.v,volg); if(w) return w }
+  const zin=/^[A-Z]/.test(d[0])&&/[.!?]$/.test(d[n-1]);
+  const p=volg.findIndex((x,i)=>x!==i);
+  if(p<0) return '';
+  if((it.ook||[]).some(o=>o[0]!==0&&o[0]===volg[0])) return 'Lees je volgorde nog eens rustig na: een deel staat op de verkeerde plek.';
+  const e=d.every(x=>!/\s/.test(x))?'woord':'deel';
+  if(zin){
+    if(p===0) return `Je begon met "${d[volg[0]]}". Een zin begint met het ${e} met de hoofdletter: "${d[0]}".`;
+    if(volg[n-1]!==n-1) return `"${d[n-1]}" heeft het leesteken aan het eind, dus dat ${e} komt als laatste.`;
+    return `Het begin en het eind kloppen. Lees je zin zachtjes hardop: klinkt hij niet goed, dan staat er een ${e} op de verkeerde plek.`;
+  }
+  if(d.every(x=>x.length<=3&&!/\s/.test(x))){ // klanken: een woord maken
+    if(p===0) return 'Zeg het woord langzaam en luister: welke klank hoor je als eerste?';
+    return `Tot en met "${d[p-1]}" klopt het. Zeg het woord langzaam: daarna hoor je "${d[p]}".`;
+  }
+  if(p===0) return `"${d[volg[0]]}" komt niet als eerste. Het begint met: "${d[0]}".`;
+  return `Tot en met "${d[p-1]}" klopt het. Daarna komt "${d[p]}", niet "${d[volg[p]]}". Vraag je bij elke stap af: wat moet er eerst gebeurd zijn?`;
+}
 
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
@@ -809,7 +831,7 @@ function nakijk(){
     case 'volgorde': {
       const ok=[it.stappen.map((s,i)=>i)].concat(it.ook||[]); goed=ok.some(o=>o.length===Q.volg.length&&o.every((x,i)=>x===Q.volg[i]));
       gegeven=Q.volg.map(x=>zonderHtml(it.stappen[x][0])).join(' / '); juist=it.stappen.map(s=>zonderHtml(s[0])).join(' / ');
-      if(!goed) fb='De goede volgorde staat hieronder.';
+      if(!goed) fb=volgWaarom(it,Q.volg)+' De goede volgorde staat hieronder.';
       break; }
     case 'tik': {
       const g=it.tik.goed.slice().sort((a,b)=>a-b), k=(Q.tik||[]).slice().sort((a,b)=>a-b);
@@ -6581,6 +6603,38 @@ BEWIJS(9,'De verhuizing van oma',[['Klik op de zin waaruit blijkt hoe lang oma i
 
 bewijsLeerdoelen();
 
+// ===== Ronde 7 V3: meer soorten hoofdzaakvragen op niveau 6 (11-12-2026) =====
+// L6.hoofdzaak had vooral "Wat is de hoofdgedachte?". Nu ook: welke titel past, en wat doet een alinea.
+// Moet vóór l9-slot laden (daar maakt leesLeerdoelen de leerdoelen uit TEKSTEN).
+(function(){
+  const HZ={
+    'Nepnieuws herkennen':[
+      ['Welke titel past ook goed bij deze tekst?','Zo ontmasker je een nepbericht','Waarom sociale media verboden moeten worden§Dat staat niet in de tekst. De tekst geeft tips, geen verbod.','De geschiedenis van de krant§Over vroeger gaat de tekst niet.','Hoe je zelf een nieuwsbericht schrijft§De tekst gaat over berichten controleren, niet over schrijven.'],
+      ['Wat doet alinea 2?','Ze geeft tips om nepnieuws te herkennen.','Ze legt uit wat nepnieuws precies is.§Dat doet alinea 1.','Ze waarschuwt voor koppen die je laten klikken.§Dat staat in alinea 3.','Ze noemt de gevolgen van nepnieuws.§Daar gaat de tekst niet over.']],
+    'Reclame van influencers':[
+      ['Welke titel past ook goed bij deze tekst?','Filmpje of reclame?','Zo word je zelf een bekende influencer§De tekst geeft geen tips om influencer te worden.','De beste spullen om online te kopen§De tekst raadt geen spullen aan.','Waarom TikTok slecht is voor kinderen§Dat staat niet in de tekst.'],
+      ['Wat doet alinea 3?','Ze legt uit waarom verborgen reclame lastig is.','Ze noemt de regels voor influencers.§Dat doet alinea 2.','Ze vertelt hoe influencers geld verdienen.§Dat staat in alinea 1.','Ze geeft een oplossing voor het probleem.§Alinea 3 geeft geen oplossing. Ze legt uit waarom het lastig is.']],
+    'Schermen en slaap':[
+      ['Welke titel past ook goed bij deze tekst?','Waarom je beter geen scherm in bed gebruikt','De beste apps om voor het slapen te gebruiken§De tekst raadt juist aan om geen scherm te gebruiken.','Hoe een tablet in de fabriek wordt gemaakt§Daar gaat de tekst niet over.','Waarom kinderen meer moeten sporten§Sport komt niet voor in de tekst.'],
+      ['Wat doet alinea 2?','Ze legt uit hoe een scherm je slaap verstoort.','Ze geeft een advies voor het slapengaan.§Dat doet alinea 3.','Ze vertelt hoeveel kinderen in bed op een scherm kijken.§Alinea 1 zegt dat veel kinderen dat doen, maar noemt geen aantal.','Ze noemt de voordelen van blauw licht.§Blauw licht wordt juist als probleem genoemd.']],
+    'Wilde bijen':[
+      ['Welke titel past ook goed bij deze tekst?','Bijen zonder imker hebben hulp nodig','Zo maak je zelf honing in je tuin§De tekst gaat niet over honing maken.','Waarom bijen gevaarlijk zijn voor kinderen§De tekst noemt geen gevaren van bijen.','Alles wat je moet weten over de honingbij§De tekst gaat juist over wilde bijen.'],
+      ['Wat doet alinea 2?','Ze legt uit waarom wilde bijen belangrijk zijn.','Ze vertelt waar wilde bijen wonen.§Dat staat in alinea 1.','Ze noemt wat jij kunt doen om bijen te helpen.§Dat staat in alinea 3.','Ze legt uit hoe een imker honing oogst.§Daar gaat de tekst niet over.']],
+    'De wolf is terug':[
+      ['Welke titel past ook goed bij deze tekst?','De wolf: welkom of niet?','Zo jaag je op wilde zwijnen§Daar gaat de tekst niet over.','Waarom de wolf is uitgestorven§De wolf is juist terug in Nederland.','De Veluwe als vakantieplek§De Veluwe wordt alleen genoemd als plek waar de wolf leeft.'],
+      ['Wat doet alinea 3?','Ze noemt bezwaren tegen de wolf.','Ze noemt voordelen van de wolf.§Dat doet alinea 2.','Ze vertelt sinds wanneer de wolf terug is.§Dat staat in alinea 1.','Ze legt uit hoe je een wolf herkent.§Daar gaat de tekst niet over.']],
+    'Zeehonden in de opvang':[
+      ['Wat is de hoofdgedachte?','Zwakke zeehonden kunnen in een opvang weer sterk worden.','Zeehonden zijn gevaarlijke dieren die je moet vermijden.§Dat een zeehond kan bijten, is maar een detail in alinea 3.','Er leven steeds minder zeehonden langs de kust.§Dat staat niet in de tekst.','Het Zeehondencentrum ligt in de provincie Groningen.§Dat klopt, maar het is een detail en niet de hoofdgedachte.'],
+      ['Wat doet alinea 3?','Ze vertelt wat je doet als je een zeehond vindt.','Ze legt uit waarom zeehonden ziek worden.§Dat staat niet in de tekst.','Ze vertelt wat er in de opvang gebeurt.§Dat staat in alinea 2.','Ze noemt waar zeehonden worden gevonden.§Dat staat in alinea 1.']],
+    'Zo werkt een sluis':[
+      ['Welke titel past ook goed bij deze tekst?','Een lift voor schepen','De langste rivier van Nederland§De tekst gaat niet over rivieren zelf, maar over sluizen.','Zo bestuur je een groot schip§De tekst legt niet uit hoe je een schip bestuurt.','Waarom schepen soms zinken§Daar gaat de tekst niet over.']]
+  };
+  for(const [titel,vragen] of Object.entries(HZ)){
+    const t=TEKSTEN.find(x=>x.niv===6&&x.titel===titel); if(!t) throw new Error('Hoofdzaak: tekst niet gevonden: '+titel);
+    vragen.forEach(q=>t.vragen.push(['hoofdzaak'].concat(q)));
+  }
+})();
+
 // ===== Slot van de vragenbank: leesleerdoelen maken uit alle teksten (dit bestand wordt als laatste geladen) =====
 leesLeerdoelen();
 
@@ -6872,6 +6926,30 @@ leesLeerdoelen();
   ]);
 })();
 
+// ===== Ronde 7 V2: groep 3 ruimer (11-12-2026) =====
+// Z1.zin had 12 zinnen en W0.groep vier groepen plaatjes. Bij gespreid herhalen leert een kind dan de antwoorden,
+// niet de vaardigheid. Nu 24 zinnen en zes groepen. Moet vóór l9b/l9e laden (die gebruiken de pool).
+(function(){
+  const Z=LD['Z1.zin']; if(Z&&Z.pool) [
+    'Welke zin is helemaal af?|De bus stopt.|De bus.§Wat doet de bus? Er ontbreekt iets.|stopt hier§Wie stopt er?|De bus stopt en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Oma bakt een taart.|Oma een taart.§Hier mist het werkwoord bakt.|bakt een taart§Wie bakt er?|Oma bakt een taart en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Wij gaan naar huis.|Wij naar huis.§Hier mist het werkwoord gaan.|gaan naar huis§Wie gaan er naar huis?|Wij gaan naar huis en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|De vis zwemt.|De vis.§Wat doet de vis? Er ontbreekt iets.|zwemt snel§Wie zwemt er?|De vis zwemt en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Ik pak mijn tas.|Ik mijn tas.§Hier mist het werkwoord pak.|pak mijn tas§Wie pakt de tas?|Ik pak mijn tas en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Het regent hard.|Het hard.§Hier mist het werkwoord regent.|regent hard§Een zin begint met een hoofdletter en zegt wie of wat iets doet.|Het regent hard, want§Deze zin is niet af. Na want moet nog iets komen.',
+    'Welke zin is helemaal af?|De juf leest voor.|De juf voor.§Hier mist het werkwoord leest.|leest voor§Wie leest er voor?|De juf leest voor en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Opa drinkt koffie.|Opa koffie.§Hier mist het werkwoord drinkt.|drinkt koffie§Wie drinkt er koffie?|Opa drinkt koffie en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|De baby huilt.|De baby.§Wat doet de baby? Er ontbreekt iets.|huilt hard§Wie huilt er?|De baby huilt, want§Deze zin is niet af. Na want moet nog iets komen.',
+    'Welke zin is helemaal af?|Wij spelen een spel.|Wij een spel.§Hier mist het werkwoord spelen.|spelen een spel§Wie spelen er?|Wij spelen een spel en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|De bloem is geel.|De bloem geel.§Hier mist het werkwoord is.|is geel§Wat is geel?|De bloem is geel en§Deze zin is niet af. Na en moet nog iets komen.',
+    'Welke zin is helemaal af?|Ik zie de maan.|Ik de maan.§Hier mist het werkwoord zie.|zie de maan§Wie ziet de maan?|Ik zie de maan en§Deze zin is niet af. Na en moet nog iets komen.'
+  ].forEach(x=>{ const q=parseMC(x); if(Z.pool[0]&&Z.pool[0].uitleg&&!q.uitleg) q.uitleg=Z.pool[0].uitleg; Z.pool.push(q) });
+  if(typeof GROEPEN_PLAATJE!=='undefined') GROEPEN_PLAATJE.push(
+    ['groente','groente',[['🥕','wortel'],['🥦','broccoli'],['🥒','komkommer'],['🧅','ui']]],
+    ['speelgoed','speelgoed',[['⚽','bal'],['🧸','knuffel'],['🪁','vlieger'],['🧩','puzzel']]]
+  );
+})();
+
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
 // (werkwoordsvormen, meervoud, verkleinwoorden) oefent het ook door het zelf te typen.
@@ -7040,6 +7118,144 @@ leesLeerdoelen();
       it.vraag=String(it.vraag).replace(/^Welk woord past\?/,'Typ het woord dat past.').replace(/~/g,'___')+`<br><i>Beginletter: <b>${esc(g[0].toLowerCase())}</b>. Aantal letters: ${g.length}.</i>` }
     return it };
   if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__minderMc={koppel:kp,typen:ty};
+})();
+
+// ===== Ronde 6: een tweede vraagvorm voor leerdoelen die alleen meerkeuze hadden (11-12-2026) =====
+// Zelf maken onthoud je beter dan herkennen (generatie-effect; Kang e.a. 2007). Bij spelling helpt het ook
+// om niet steeds foute woordbeelden te zien. Per leerdoel komt er één vorm bij; meerkeuze blijft bestaan.
+// - Dictee: woord horen en zelf schrijven (S2.woordbeeld, S7/S8.leenwoorden, S11/S12.regels).
+// - Teken typen: "Typ het teken dat aan het eind hoort" (S2.hoofdletters).
+// - Hoofdletters tikken: de zin staat er zonder hoofdletters; tik de woorden die er een krijgen (S1/S2).
+// - Waar stopt de zin: twee zinnen zonder punt; tik het laatste woord van de eerste zin (Z1.zin).
+// - Woordvolgorde: tik de delen aan in de goede volgorde; het eerste zinsdeel staat vast (Z5.zinsbouw).
+// Z10/Z11.zinsbouw blijven meerkeuze: een zin herschrijven heeft daar meer dan één goed antwoord.
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').trim();
+  const ldv=id=>LDS.find(l=>l.id===id);
+  const fouten=ld=>v=>v.fout.map(f=>[kaal(f[0]),f[1]||'',f[2]||ld.tag||'']);
+  const tikOk={};   // per leerdoel: is de tik-vorm geschikt voor deze vraag?
+  const volgOk={};
+  // past de vorm niet bij de gekozen vraag, dan maakt maakItem hieronder er meerkeuze van; tot die tijd een lege vulling
+  const LEEG_TIK={vraag:'',woorden:['-'],goed:[0]}, LEEG_VOLG={vraag:'',delen:['-','-','-'],ook:[]};
+
+  // 1) dictee
+  const EEN_WOORD=/^[^\s<>]{2,25}$/, NIET_DICTEE=new Set(['ge-e-maild']);   // klinkt voorgelezen niet duidelijk
+  const dicteeOk=v=>/^Wel(ke|k) (spelling|woord|meervoud) is goed/.test(kaal(v.vraag))&&EEN_WOORD.test(kaal(v.goed))&&!NIET_DICTEE.has(kaal(v.goed));
+  for(const id of ['S2.woordbeeld','S7.leenwoorden','S8.leenwoorden','S11.regels','S12.regels']){
+    const ld=ldv(id); if(!ld||ld.antw) continue;
+    ld.antw=v=>kaal(v.goed); ld.fouten=fouten(ld); ld.openOk=dicteeOk;
+    ld.dictee=v=>dicteeOk(v)?kaal(v.goed):'';
+    ld.tweedeVorm='dictee';
+  }
+
+  // 2) teken typen
+  const TEKEN=/^Welk teken hoort aan het eind\?/;
+  { const ld=ldv('S2.hoofdletters'); if(ld&&!ld.antw){
+    ld.leesteken=true; ld.antw=v=>kaal(v.goed); ld.fouten=fouten(ld);
+    ld.openOk=v=>TEKEN.test(kaal(v.vraag))&&/^[.?!]$/.test(kaal(v.goed));
+    ld.tweedeVorm='teken';
+  } }
+
+  // 3) hoofdletters tikken: alleen zinnen die verschillen in hoofdletters (niet in leestekens)
+  const hoofdletterTik=v=>{ const g=kaal(v.goed); if(!/^Welke zin is goed geschreven\?/.test(kaal(v.vraag))) return null;
+    const w=g.split(/\s+/); const goed=w.map((x,i)=>/^[A-Z]/.test(x)?i:-1).filter(i=>i>=0);
+    if(!goed.length||!v.fout.some(f=>kaal(f[0]).toLowerCase()===g.toLowerCase())) return null;
+    return {vraag:goed.length>1?'In deze zin ontbreken hoofdletters. Tik alle woorden die een hoofdletter krijgen.':'In deze zin ontbreekt een hoofdletter. Tik het woord dat een hoofdletter krijgt.',
+      woorden:w.map(x=>x.toLowerCase()),goed,tag:'hoofdletter',
+      uitleg:'Een zin begint met een hoofdletter. Een naam van een persoon, dier, plaats of straat krijgt ook altijd een hoofdletter.'} };
+  for(const id of ['S1.leestekens','S2.hoofdletters']){ const ld=ldv(id); if(!ld||ld.tik) continue;
+    ld.tik=v=>hoofdletterTik(v)||LEEG_TIK; tikOk[id]=v=>!!hoofdletterTik(v); }
+
+  // 4) waar stopt de zin? Twee korte zinnen achter elkaar, zonder punt en hoofdletter in het midden.
+  { const ld=ldv('Z1.zin'); if(ld&&ld.pool&&!ld.tik){
+    const zinnen=ld.pool.map(q=>kaal(q.goed)).filter(z=>/^[A-Z][a-z ]+\.$/.test(z));
+    const naam=z=>/^(Sem|Ik)\b/.test(z);   // een naam of "ik" midden in de rij verraadt waar de tweede zin begint
+    const maak=v=>{ const a=kaal(v.goed); const i=zinnen.indexOf(a); if(i<0) return null;
+      let b=null; for(let k=1;k<zinnen.length&&!b;k++){ const c=zinnen[(i+k*5)%zinnen.length]; if(c!==a&&!naam(c)) b=c }
+      if(!b) return null;
+      const wa=a.slice(0,-1).split(' '), wb=b.slice(0,-1).split(' ');
+      const woorden=wa.map((x,j)=>j===0||x==='Sem'?x:x.toLowerCase()).concat(wb.map(x=>x.toLowerCase()));
+      return {vraag:'Hier staan twee zinnen, maar de punt is weg. Tik het laatste woord van de eerste zin.',woorden,goed:[wa.length-1],tag:'zin',
+        uitleg:`De eerste zin is: "${a}" Daarna begint een nieuwe zin: "${b}" Na het laatste woord van een zin komt een punt.`} };
+    ld.tik=v=>maak(v)||LEEG_TIK; tikOk['Z1.zin']=v=>!!maak(v);
+  } }
+
+  // 5) woordvolgorde met vast eerste zinsdeel (persoonsvorm op de tweede plaats)
+  { const ld=ldv('Z5.zinsbouw'); if(ld&&ld.pool&&!ld.volg){
+    const maak=v=>{ if(!/^Welke zin is goed\?/.test(kaal(v.vraag))||!v.fout.length) return null;
+      const g=kaal(v.goed), f=kaal(v.fout[0][0]); const gw=g.split(' '), fw=f.split(' ');
+      if(gw.length!==fw.length||gw.slice().sort().join(' ')!==fw.slice().sort().join(' ')) return null;
+      let p=0; while(p<gw.length&&gw[p]===fw[p]) p++;
+      if(p<1||p>=gw.length-1) return null;
+      const delen=[gw.slice(0,p).join(' ')].concat(gw.slice(p));
+      // gelijke woorden mogen van plaats wisselen
+      const ook=[]; for(let i=1;i<delen.length;i++) for(let j=i+1;j<delen.length;j++) if(delen[i]===delen[j]){ const o=delen.map((d,k)=>k); o[i]=j; o[j]=i; ook.push(o) }
+      return {vraag:`Maak een goede zin. De zin begint met: <b>${esc(delen[0])}</b>`,delen:delen.map(esc),ook,eerste:delen[0]} };
+    ld.volg=v=>maak(v)||LEEG_VOLG; volgOk['Z5.zinsbouw']=v=>!!maak(v);
+    ld.volgWaarom=v=>{ const m=maak(v); return m?`De zin begint met "${m.eerste}". In een gewone zin komt de persoonsvorm direct daarna, op de tweede plaats. Daarna komt het onderwerp.`:'' };
+  } }
+
+
+  // ===== V2: minder meerkeuze vanaf niveau 4 (doel: hoogstens de helft) =====
+  // a) spelling in een zin met een open plek: dictee (woord horen, zin zien, zelf schrijven)
+  const SPEL_GAT=/^(Hoe schrijf je het\?|Welke spelling is goed:?)?\s*"?([^"]*___[^"]*?)"?\s*\??\s*$/;
+  const gatZin=v=>{ const m=kaal(v.vraag).match(SPEL_GAT); return m&&/___/.test(m[2])?m[2].trim():'' };
+  const gatOk=v=>!!gatZin(v)&&/^[A-Za-zÀ-ÿ’'-]{2,25}$/.test(kaal(v.goed));
+  for(const ld of LDS){ if(ld.niv<4||ld.dom!=='S'||ld.antw||!ld.pool||ld.pool.length<4) continue;
+    if(ld.pool.filter(gatOk).length<ld.pool.length/2) continue;
+    ld.antw=v=>kaal(v.goed); ld.fouten=fouten(ld); ld.openOk=gatOk;
+    ld.dictee=v=>gatOk(v)?`${kaal(v.goed)}. ${gatZin(v).replace(/___/,kaal(v.goed))}`:'';
+    ld.tweedeVorm='dicteeZin'; }
+  // b) "Welk woord past?" zelf typen met beginletter en aantal letters (zelfde vorm als niveau 10-12)
+  const eenWoordPast=v=>/^Welk woord past\?/.test(kaal(v.vraag))&&/^[a-zà-ÿ]{3,20}$/i.test(kaal(v.goed));
+  for(const ld of LDS){ if(ld.niv<4||ld.antw||!ld.pool||ld.pool.filter(eenWoordPast).length<4) continue;
+    ld.antw=v=>kaal(v.goed); ld.openOk=eenWoordPast; ld.typHint=true; ld.fouten=fouten(ld); }
+
+  // een vorm die niet past bij de gekozen vraag → meerkeuze met hetzelfde zaadje; dictee alleen bij zelf schrijven
+  const _maakItemTweede=maakItem;
+  maakItem=function(id,opt={}){ let it=_maakItemTweede(id,opt); const ld=LD[id]; if(!ld) return it;
+    if((it.vorm==='tik'&&tikOk[id]&&!tikOk[id](it.v))||(it.vorm==='volgorde'&&volgOk[id]&&!volgOk[id](it.v)))
+      it=_maakItemTweede(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
+    if(ld.tweedeVorm==='dictee'){
+      if(it.vorm==='open'&&it.dictee) it.vraag='Luister en schrijf het woord op.';
+      else it.dictee='';
+    }
+    if(ld.tweedeVorm==='dicteeZin'){
+      if(it.vorm==='open'&&it.dictee) it.vraag=`Luister en schrijf het woord op.<br><i>${esc(gatZin(it.v)).replace('___','<span class="gat"></span>')}</i>`;
+      else it.dictee='';
+    }
+    if(ld.tweedeVorm==='teken'&&it.vorm==='open') it.vraag=String(it.vraag).replace('Welk teken hoort aan het eind?','Typ het teken dat aan het eind hoort.');
+    return it };
+})();
+
+// ===== Ronde 7 V1: bij letterlijke leesvragen het antwoord terugzoeken en aantikken in de tekst (11-12-2026) =====
+// Terugzoeken ("waar staat het?") is een eigen leesstrategie. Bij meerkeuze herkent een kind het antwoord;
+// hier moet het zelf de plek in de tekst vinden. Zelfde vorm als de bewijszin en Begrijpend Lezen (klik, doel zin).
+// Alleen als het goede antwoord letterlijk in precies één zin van de tekst staat; anders blijft het meerkeuze.
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+  const norm=s=>kaal(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,'').trim();
+  const cache={};
+  const opbouw=(v)=>{ if(cache[v.tid]) return cache[v.tid];
+    const t=TEKSTEN.find(x=>x.id===v.tid); if(!t||!t.tekst||!t.tekst.length) return cache[v.tid]=null;
+    const woorden=[], alineas=[]; t.tekst.forEach(a=>{ const p=[]; bewijsZinnen(a).forEach(z=>{ p.push(woorden.length); woorden.push(z) }); alineas.push(p) });
+    return cache[v.tid]={titel:t.titel,woorden,alineas} };
+  const maak=v=>{ if(!v||!v.q) return null; const g=norm(v.q.goed); if(g.length<4) return null;
+    const o=opbouw(v); if(!o||o.woorden.length<3) return null;
+    const goed=o.woorden.map((z,i)=>norm(z).includes(g)?i:-1).filter(i=>i>=0);
+    if(goed.length!==1) return null;
+    // een foute keuze die ook in die zin staat, maakt aanwijzen dubbelzinnig
+    if(v.q.fout.some(f=>{ const n=norm(f[0]); return n.length>=4&&norm(o.woorden[goed[0]]).includes(n) })) return null;
+    return {vraag:`${esc(kaal(v.q.vraag))} <b>Tik in de tekst op de zin waarin het antwoord staat.</b>`,titel:o.titel,woorden:o.woorden,alineas:o.alineas,goed,tag:'letterlijk',
+      uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}. De zin waarin dat staat, is nu groen.`} };
+  const LEEG={vraag:'',woorden:['-'],goed:[0]};
+  const ok={};
+  for(const ld of LDS){ if(ld.sub!=='letterlijk'||ld.dom!=='L'||ld.tik||ld.niv<2) continue;
+    ld.tik=v=>maak(v)||LEEG; ok[ld.id]=v=>!!maak(v); }
+  const _maakItemTekstTik=maakItem;
+  maakItem=function(id,opt={}){ let it=_maakItemTekstTik(id,opt);
+    if(it.vorm==='tik'&&ok[id]&&!ok[id](it.v)) it=_maakItemTekstTik(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
+    return it };
 })();
 
 // ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
@@ -7734,14 +7950,16 @@ async function gezinStart(){
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
     if(opnNaKoppelen()) return;
     melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(j.naam)+'!'); go(S.niv?'home':'instapIntro'); planSync(1500,true);
-  }catch(e){ btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000) }
+  }catch(e){ btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000)
+    // de melding verdwijnt na een paar seconden; de uitleg op het scherm blijft staan (geen "Even geduld" meer)
+    const u=$('#gzUitleg'); if(u){ u.className='melden'; u.innerHTML='<b>Koppelen lukte niet.</b> '+esc(e.message)+' Vraag je ouder om een nieuwe koppellink, of typ hieronder een nieuwe code.' } }
 }
 Object.assign(SCHERMEN,{
 gezinKoppel(){
   return `<div class="wrap" style="max-width:600px"><div class="kaart">
    <span class="eyebrow" style="color:var(--knop)">Thuis met ouderaccount</span><h2 style="margin-top:6px">Koppel dit apparaat</h2>
    ${gezinEerstBeginscherm()?gezinBeginschermUitleg():''}
-   <p>${gezinEerstBeginscherm()?'Liever gewoon hier in de browser oefenen? Dat kan ook: koppel dan hieronder.':GEZIN_KOPPEL?'Even geduld, we koppelen dit apparaat…':'Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.'}</p>
+   <p id="gzUitleg">${gezinEerstBeginscherm()?'Liever gewoon hier in de browser oefenen? Dat kan ook: koppel dan hieronder.':GEZIN_KOPPEL?'Even geduld, we koppelen dit apparaat…':'Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.'}</p>
    <label class="label">Koppelcode</label><input type="text" id="gzCode" data-code="2" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD-EFGH" maxlength="30" style="font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase" onkeydown="if(event.key==='Enter')gezinStart()" value="${esc(GEZIN_KOPPEL)}">
    <div class="voet"><button class="knop vol${gezinEerstBeginscherm()?' zacht':''}" id="gzStart" onclick="gezinStart()">${gezinEerstBeginscherm()?'Toch hier in de browser koppelen':'Koppelen'}</button></div>
    <p class="klein zacht">Nog geen code? Je ouder maakt die op ${OPN_APP?'op-niveau.nl':`<a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">op-niveau.nl</a>`}. Een code werkt één keer en 7 dagen lang.</p></div>
