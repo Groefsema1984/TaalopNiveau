@@ -29,7 +29,7 @@ let fout=0;
 for(const [k,v] of boven){ const b=basis[k];
   if(b===undefined){ console.log('✗',k,v.pct+'% van de vragen: goed antwoord duidelijk het langst (grens '+GRENS+'%)'); fout++ }
   else if(v.pct>b+10){ console.log('✗',k,v.pct+'% (basis '+b+'%): erger geworden'); fout++ }
-  if(process.argv.includes('--lijst')) v.vb.slice(0,30).forEach(x=>console.log('    ',x)) }
+  if(process.argv.includes('--lijst')){ console.log(k,v.pct+'%'); v.vb.forEach(x=>console.log('    ',x)) } }
 const weg=Object.keys(basis).filter(k=>!uit[k]||uit[k].pct<=GRENS);
 console.log(`lengtecheck: ${tot} vragen, goed antwoord duidelijk het langst bij ${Math.round(100*lang/tot)}%; ${boven.length} leerdoelen boven ${GRENS}% (${Object.keys(basis).length} op de basislijst)`+(weg.length?`; nu onder de grens, mag van de basislijst: ${weg.join(' ')}`:''));
 process.exit(fout?1:0);
