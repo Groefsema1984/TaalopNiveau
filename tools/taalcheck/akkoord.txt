@@ -393,6 +393,7 @@ MORFOLOGIK_RULE_NL_NL | bra-e | Hoe schrijf je het? "Twee ___ (bra-e) honden."
 MORFOLOGIK_RULE_NL_NL | broo | Kijk naar het plaatje: 🍞 broo?
 MORFOLOGIK_RULE_NL_NL | bu-zoek | Hoe schrijf je het? "We gaan op ___ (bu-zoek) bij oma."
 MORFOLOGIK_RULE_NL_NL | busroosters | 4Een later beginnende school is in Nederland echter niet eenvoudig te regelen, onder meer vanwege busroosters en sporttrainingen. Tieners kunnen zelf wel iets d
+MORFOLOGIK_RULE_NL_NL | busroosters | Andere dingen, zoals busroosters, passen erbij.
 MORFOLOGIK_RULE_NL_NL | busroosters | Andere zaken, zoals busroosters, zijn afgestemd op de huidige tijden.
 MORFOLOGIK_RULE_NL_NL | busroosters | Ouders klagen er al generaties over: tieners komen 's ochtends hun bed niet uit en liggen 's avonds tot laat wakker. Vaak wordt dat gezien als luiheid. Slaapond
 MORFOLOGIK_RULE_NL_NL | ce-suur | De goede spelling is cesuur. ce-suur.
