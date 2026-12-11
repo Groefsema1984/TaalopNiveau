@@ -130,6 +130,16 @@ function invoerVak(id,extra=''){
 }
 const tekstBlok = it => it.tekst?`<div class="leestekst" tabindex="0">${it.tekst}</div>`:'';
 const dicteeKnop = it => it.dictee?`<button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 ${it.dom==='L'?'Luister (nog een keer)':'Luister nog een keer'}</button>`:'';
+// Vloeiend lezen (flitsen): het woord of de zin staat er even, daarna verschijnen de keuzes. Eén keer opnieuw flitsen mag.
+function flitsStart(herhaal){
+  const f=$('#qbody .flitswoord'); if(!f) return; const op=$('#qbody .opties'); const ms=+f.dataset.ms||1500;
+  if(!f.dataset.t) f.dataset.t=f.innerHTML;
+  f.classList.remove('weg'); f.innerHTML=f.dataset.t; if(op) op.classList.add('flitswacht');
+  const k=$('#qbody .flitsopnieuw'); if(k) k.style.display='none';
+  clearTimeout(window._flitsT); window._flitsT=setTimeout(()=>{ if(!document.body.contains(f)) return;
+    f.classList.add('weg'); f.textContent='Wat stond er? Kies hieronder.'; if(op) op.classList.remove('flitswacht');
+    if(k&&!herhaal&&!(Q&&Q.klaar)) k.style.display='' },ms);
+}
 function itemHtml(it){
   const ld=LD[it.ld]; let h='';
   const vraag=`${tekstBlok(it)}<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}${dicteeKnop(it)}`;

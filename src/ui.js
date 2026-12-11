@@ -241,6 +241,7 @@ function naRender(){
   if(Q.it.vorm==='v3') $('#kCheck').textContent='Verder';
   if(!rendertGoed()) return opgaveOverslaan(); _overslaan=0;
   steunNaRender();
+  try{ flitsStart() }catch(e){}
 }
 // Vangnet: rendert een opgave niet goed (lege kolom, onzichtbare knoppen, NaN in de tekst),
 // dan krijgt de leerling een vervangende opgave in plaats van vast te lopen.

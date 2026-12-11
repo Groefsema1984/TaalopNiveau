@@ -1,15 +1,15 @@
 # Dekking van het Referentiekader taal
 
-Automatisch gemaakt met `node tools/dekking.js`. **391 leerdoelen**, 113 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
+Automatisch gemaakt met `node tools/dekking.js`. **394 leerdoelen**, 113 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
 
 ## Leerdoelen per niveau en domein
 
 | Niveau | Referentie | Lezen | Woordenschat | Spelling | Grammatica en schrijven | Totaal |
 |---|---|---|---|---|---|---|
 | 1 | Groep 3 | 24 | 6 | 7 | 5 | 42 |
-| 2 | Groep 4 | 8 | 5 | 10 | 6 | 29 |
-| 3 | Groep 5 | 9 | 8 | 6 | 8 | 31 |
-| 4 | Groep 6 | 8 | 9 | 6 | 9 | 32 |
+| 2 | Groep 4 | 9 | 5 | 10 | 6 | 30 |
+| 3 | Groep 5 | 10 | 8 | 6 | 8 | 32 |
+| 4 | Groep 6 | 9 | 9 | 6 | 9 | 33 |
 | 5 | 1F | 8 | 9 | 8 | 9 | 34 |
 | 6 | 2F | 8 | 9 | 7 | 9 | 33 |
 | 7 | 2F | 8 | 9 | 7 | 8 | 32 |
@@ -25,7 +25,7 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 
 | Onderdeel | Referentiekader | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Lezen: Woorden en zinnen lezen | 2.1 Lezen: technisch lezen (kerndoelen groep 3–5) | 20 | 1 | 1 |  |  |  |  |  |  |  |  |  |
+| Lezen: Woorden en zinnen lezen | 2.1 Lezen: technisch lezen (kerndoelen groep 3–5) | 20 | 2 | 2 | 1 |  |  |  |  |  |  |  |  |
 | Lezen: Letterlijk begrijpen | 2.1 Lezen van zakelijke teksten (vanaf N10 in afleiden en hoofdzaak) | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |  |  |  |
 | Lezen: Tussen de regels | 2.1 Lezen van zakelijke teksten | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Hoofdzaak en structuur | 2.1 Lezen van zakelijke teksten |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
@@ -114,6 +114,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Lezen**
 
+- 🎧 Vlot lezen: korte woorden flitsen _(Woorden en zinnen lezen)_
 - Waar en wanneer speelt het verhaal? _(Fictie en literatuur)_
 - 🎧 Luisteren naar uitleg en een verhaal _(Luisteren)_
 - Een lijstje en een rooster lezen _(Schema's, tabellen en grafieken)_
@@ -157,6 +158,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Lezen**
 
+- 🎧 Vlot lezen: langere woorden flitsen _(Woorden en zinnen lezen)_
 - Hoe voelt de hoofdpersoon zich? _(Fictie en literatuur)_
 - 🎧 Luisteren naar een mededeling en een verhaal _(Luisteren)_
 - Roosters en tabellen lezen _(Schema's, tabellen en grafieken)_
@@ -202,6 +204,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 **Lezen**
 
+- 🎧 Vlot lezen: lange woorden en zinnen flitsen _(Woorden en zinnen lezen)_
 - Soorten verhalen: sprookje, fabel, gedicht _(Fictie en literatuur)_
 - 🎧 Luisteren naar een uitleg en een interview _(Luisteren)_
 - Dienstregelingen en tabellen _(Schema's, tabellen en grafieken)_

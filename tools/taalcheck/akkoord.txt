@@ -757,9 +757,13 @@ NL_AFGEBROKEN_WOORD | Be- schrijf | Be- schrijf je met een e.
 NL_AFGEBROKEN_WOORD | ver- schrijf | Het begin ver- schrijf je met een v: verhaal.
 NL_CHECKCASE_CHRISTENDOM | Christendom | De islam en het Christendom zijn wereldgodsdiensten.
 NL_CHECKCASE_KERSTMIS | kerstmis | Met kerstmis eten we bij oma.
+NL_CHECKCASE_MAMA | Mama | Er stond: Mama bakt een taart.. Kijk nog eens goed: Mama at een taart. is net anders.
+NL_CHECKCASE_MAMA | Mama | Er stond: Mama bakt een taart.. Kijk nog eens goed: Mama bakt een koek. is net anders.
+NL_CHECKCASE_MAMA | Mama | Er stond: Mama bakt een taart.. Kijk nog eens goed: Papa bakt een taart. is net anders.
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | In de Middeleeuwen was goed en kwaad juist heel duidelijk.
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Ridders, engelen en een religieuze opdracht passen bij de Middeleeuwen.
 NL_CHECKCASE_OPA | Opa | Elke zaterdag fietste ik met opa naar zijn volkstuin aan de rand van de stad. Ik vond het vreselijk. Terwijl mijn vrienden gameden, stond ik met mijn handen in 
+NL_CHECKCASE_PAPA | Papa | Er stond: Mama bakt een taart.. Kijk nog eens goed: Papa bakt een taart. is net anders.
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | 4Het internet zoals de meeste mensen het kennen, met websites en links, kwam pas in 1991. Toen maakte de Britse onderzoeker Tim Berners-Lee het World Wide Web o
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | Op de vraag wie het internet heeft uitgevonden, bestaat geen kort antwoord. Het internet is niet het werk van één uitvinder, maar het resultaat van tientallen j
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | Wanneer werd het World Wide Web openbaar?
