@@ -156,4 +156,20 @@ BEWIJS(12,'De tragedie van de meent',[['Klik op de zin met het bewijs dat gemeen
 BEWIJS(12,'Het recht om vergeten te worden',[['Klik op de zin waaruit blijkt dat het bericht niet verdwijnt.','blijft bestaan'],['Klik op de zin met het belang dat botst met het recht om vergeten te worden.','de vrijheid om informatie te vinden']]);
 BEWIJS(12,'Beschouwing: Oorlogstaal',[['Klik op de zin die de schaduwkant van oorlogstaal concreet maakt.','niet hard genoeg vocht'],['Klik op de zin met de conclusie van de schrijver.','bewust mogen kiezen']]);
 
+// Bewijsvragen bij de extra korte teksten van niveau 7-9 (l8c2, verbeterronde 5)
+BEWIJS(7,'De eerste schooldag',[['Klik op de zin waaruit blijkt dat Sami zenuwachtig wordt.','wangen warm'],['Klik op de zin waaruit blijkt dat het meisje hetzelfde lokaal zoekt.','hetzelfde rooster']]);
+BEWIJS(7,'Waarom is de zee zout?',[['Klik op de zin die uitlegt waarom het zout in zee achterblijft.','Het zout verdampt niet'],['Klik op de zin die uitlegt hoe het zout in het water komt.','lost er een heel klein beetje zout op']]);
+BEWIJS(7,'De neus van een hond',[['Klik op de zin die zegt hoeveel reukcellen een hond heeft.','300 miljoen'],['Klik op de zin waaruit blijkt dat een hond geen arts is.','kan een arts niet vervangen']]);
+BEWIJS(7,'Een schooluniform voor iedereen?',[['Klik op de zin met het standpunt van de schrijver.','zou moeten invoeren'],['Klik op de zin waarin de schrijver het tegenargument deels toegeeft.','Dat klopt']]);
+BEWIJS(7,'De invaller',[['Klik op de zin waaruit blijkt dat Ruben graag wil spelen.','sprong zo snel op'],['Klik op de zin waaruit blijkt dat Ruben een vaste plek in het team krijgt.','Volgende week begin jij']]);
+BEWIJS(8,'Waarom verliezen bomen hun bladeren?',[['Klik op de zin die uitlegt waarom de wortels in de winter moeilijk water opnemen.','koud of bevroren'],['Klik op de zin waaruit blijkt dat de gele kleuren er al waren.','die er al die tijd al waren']]);
+BEWIJS(8,'De Afsluitdijk',[['Klik op de zin die zegt waarom de dijk steeds sterker moet worden.','stijgende zeespiegel'],['Klik op de zin waaruit blijkt wat er achter de dijk met het zoute water gebeurde.','zoetwatermeer']]);
+BEWIJS(8,'Column: De groepsapp',[['Klik op de zin waaruit blijkt hoeveel tijd de schrijver aan berichten kwijt is.','twintig minuten'],['Klik op de zin met de verklaring die de schrijver geeft voor zijn gedrag.','bang zijn om ergens buiten te vallen']]);
+BEWIJS(8,'Gamen: zonde van je tijd?',[['Klik op de zin met het standpunt van de schrijver.','als je het met mate doet'],['Klik op de zin die een nadeel van te veel gamen noemt.','slaapt te weinig']]);
+BEWIJS(8,'De brief',[['Klik op de zin waaruit blijkt dat Yasmin bang is voor wat er in de brief staat.','niet wilde weten'],['Klik op de zin waaruit blijkt dat het kaartje veel voor Yasmin betekent.','las het tien keer']]);
+BEWIJS(9,'Microplastics',[['Klik op de zin die noemt waar microplastics zijn gevonden.','menselijk bloed'],['Klik op de zin die uitlegt hoe microplastics in ons voedsel komen.','Vissen en schelpdieren']]);
+BEWIJS(9,'Het placebo-effect',[['Klik op de zin die uitlegt waarom een nep-pil toch kan helpen.','let minder op de pijn'],['Klik op de zin waaruit blijkt wat een placebo niet kan.','geneest geen infectie']]);
+BEWIJS(9,'Column: Het cijfer',[['Klik op de zin waaruit blijkt dat de schrijver de stof wel begreep.','snapte de stof echt'],['Klik op de zin waaruit blijkt dat de schrijver twijfelt aan zijn eigen voorstel.','Ik weet niet of']]);
+BEWIJS(9,'De verhuizing van oma',[['Klik op de zin waaruit blijkt hoe lang oma in het huis woonde.','zestig jaar'],['Klik op de zin waaruit blijkt dat oma de theepot wil meenemen.','Die gaat mee']]);
+
 bewijsLeerdoelen();

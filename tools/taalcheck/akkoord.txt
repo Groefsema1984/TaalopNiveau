@@ -386,6 +386,7 @@ MORFOLOGIK_RULE_NL_NL | Yamuna | In 2017 kende een rechtbank in India de riviere
 MORFOLOGIK_RULE_NL_NL | Zitte | Zitte bestaat niet. Iets neerzetten is zetten.
 MORFOLOGIK_RULE_NL_NL | a- | Zonder is a-.
 MORFOLOGIK_RULE_NL_NL | acc | Accommodatie begint met acc.
+MORFOLOGIK_RULE_NL_NL | afkoel-verklaring | Zoek de zin met het bewijs dat past bij de afkoel-verklaring. Welke zin is het?
 MORFOLOGIK_RULE_NL_NL | amsterdammer | Mijn oom is een echte amsterdammer.
 MORFOLOGIK_RULE_NL_NL | ap | Hoe schrijf je het? "Ik drink een glas ___ (?ap)."
 MORFOLOGIK_RULE_NL_NL | apdeet | Update spreek je uit als ‘apdeet’, maar je schrijft het Engels: updatete.
@@ -822,6 +823,7 @@ NL_SIMPLE_REPLACE_JE_T | je t | Aan het eind hoor je altijd een t. Maak het woor
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet p.
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet s.
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet z.
+NL_SIMPLE_REPLACE_MIJNE | mijne | "Wat had je?" Het is de eerste vraag die ik hoor als ik een toets terugkrijg. Niet: wat heb je geleerd? Niet: wat vond je moeilijk? Nee, het cijfer. Een 6,8. Mi
 NL_SIMPLE_REPLACE_MIJNE | mijne | 2Toen zag hij Daan. Daan fietste rustig het plein op, op een blauwe fiets. "Hé!" riep Jesse. Daan remde, keek naar de fiets en werd rood. "Sorry", zei hij. "Ik 
 NL_SIMPLE_REPLACE_MIJNE | mijne | Jesse stond al tien minuten bij de fietsenstalling. Zijn fiets was weg. Hij liep de rijen voor de derde keer langs, maar zijn blauwe fiets met de kapotte bel st
 NL_SIMPLE_REPLACE_MIJNE | mijne | Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."
@@ -924,6 +926,7 @@ N_PERSOONS | 1 persoonsvorm | Ontleed in vaste volgorde: 1 persoonsvorm, 2 onder
 N_PERSOONS | Twee persoonsvormen | Twee persoonsvormen naast elkaar (is, gaan): komma ertussen.
 N_PERSOONS | twee persoonsvormen | Je zet een komma tussen twee persoonsvormen die naast elkaar staan: "Als het regent, blijf ik thuis." Ook bij een uitbreiding of een uitroep: "Sara, kom je?", "
 SPATIES_OM_KOPPEL | -el, -er en be- | Eén of twee medeklinkers, d of t aan het eind (verlengen) en de zwakke e, zoals in -el, -er en be-.
+STAM_ZONDER_IK | ben | 2Ik ben in vijf groepsapps tegelijk. Klas, voetbal, familie, de vriendengroep en "Verjaardag oma". Die laatste is van 2022. Niemand durft hem op te heffen. Elke
 STAM_ZONDER_IK | ben | 4Ik ben ook uitgenodigd.
 STAM_ZONDER_IK | is houd | De stam van houden is houd, met een d.
 STAM_ZONDER_IK | is rijd | De stam van rijden is rijd, met een d. Die d blijft staan, en daar komt een t achter: rijdt.
