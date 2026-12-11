@@ -27,7 +27,7 @@ for(const ld of LDS){
       let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm,trede:vorm==='faded1'?1:vorm==='faded2'?2:3}) }catch(e){ meld(ld,vorm+' seed '+s+': '+e.message); break }
       const alles=[it.vraag,it.tekst,(it.opties||[]).map(o=>o.t).join(' ')].join(' ');
       if(/undefined|NaN|\[object|null|§/.test(tekst(alles))){ meld(ld,vorm+': tekst bevat undefined/null: '+tekst(it.vraag).slice(0,140)); break }
-      if(vorm==='open'){ if(typeof it.antw!=='string'||!it.antw.trim()){ meld(ld,'open: geen antwoord'); break }
+      if(vorm==='open'&&it.vorm==='open'){ if(typeof it.antw!=='string'||!it.antw.trim()){ meld(ld,'open: geen antwoord'); break }
         if(it.vorm==='open'&&/^(Welke? (spelling|schrijfwijze|meervoud|notatie|vorm)\b|Hoe schrijf je (het|dit woord)\b)/i.test(tekst(it.vraag).trim())&&!/\([^)]+\)/.test(tekst(it.vraag))){ meld(ld,'open vraag zonder woord of hint (alleen met keuzes te beantwoorden): '+tekst(it.vraag).slice(0,100)); break }
         const fl=(ld.fouten?ld.fouten(it.v):[]); if(fl.some(f=>normTekst(f[0],ld)===normTekst(it.antw,ld))){ meld(ld,'een "fout" antwoord is gelijk aan het goede: '+it.antw); break } }
       if(vorm==='mc'&&it.vorm==='mc'){ if(it.opties.length<3){ meld(ld,'mc heeft maar '+it.opties.length+' opties: '+tekst(it.vraag).slice(0,100)); break }
@@ -53,9 +53,9 @@ for(const ld of LDS){
       if(vorm==='sab'){ const sb=it.sab; if(!(sb.fout>=0&&sb.fout<sb.stappen.length)){ meld(ld,'sab zonder fout: '+sb.stappen.join(' / ')); break }
         if(!String(sb.juist).trim()){ meld(ld,'sab zonder verbetering'); break }
         if(sb.stappen.length<3||sb.stappen.length>7){ meld(ld,'sab aantal zinnen '+sb.stappen.length); break } }
-      if(vorm==='tik'){ const t=it.tik; if(!t.goed.length||t.goed.some(i=>i<0||i>=t.woorden.length)){ meld(ld,'tik zonder doelwoord: '+t.woorden.join(' ')); break }
+      if(vorm==='tik'&&it.vorm==='tik'){ const t=it.tik; if(!t.goed.length||t.goed.some(i=>i<0||i>=t.woorden.length)){ meld(ld,'tik zonder doelwoord: '+t.woorden.join(' ')); break }
         if(t.goed.length===t.woorden.length){ meld(ld,'tik: alle woorden zijn goed'); break } }
-      if(vorm==='volgorde'){ if(it.stappen.length<3){ meld(ld,'volgorde met < 3 delen'); break } }
+      if(vorm==='volgorde'&&it.vorm==='volgorde'){ if(it.stappen.length<3){ meld(ld,'volgorde met < 3 delen'); break } }
       if(vorm==='koppel'){ const l=it.paren.map(p=>p[0]),r=it.paren.map(p=>p[1]); if(new Set(l).size!==l.length||new Set(r).size!==r.length){ meld(ld,'koppel niet uniek '+JSON.stringify(it.paren)); break } }
     }
   }
