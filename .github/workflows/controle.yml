@@ -56,6 +56,7 @@ jobs:
           node tools/schematest.js
           node tools/vloeiendtest.js
           node tools/bewijstest.js
+          node tools/minder-mc-test.js
           node tools/steuntest.js
           node tools/installtest.js
           node tools/xsstest.js

@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '630b33b31f';
+const BOUW = '4b7dfb63d1';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -4784,12 +4784,14 @@ P({id:'L10.fictie',niv:10,dom:'L',sub:'fictie',naam:'Thema, motief en titel inte
  FRAG('Op de eerste en de laatste bladzijde van het boek staat de hoofdpersoon op hetzelfde perron.')+'Hoe noem je deze opbouw, en wat kan het betekenen?|cyclische opbouw: er is niets veranderd, of hij is wel veranderd en ziet hetzelfde anders|chronologische opbouw: alles staat netjes in de volgorde waarin het gebeurde|een flashback: het verhaal springt terug naar vroeger§Er wordt niet teruggesprongen; begin en eind spiegelen elkaar.',
 ]);
 P({id:'L11.fictie',niv:11,dom:'L',sub:'fictie',naam:'Poëzie lezen: klank, beeld en vorm',
-  uitleg:'Rijm: gelijke klanken (eindrijm aan het eind van regels, beginrijm/alliteratie bij gelijke beginklanken). Enjambement: een zin loopt door over het einde van de regel. Metafoor: iets wordt met een ander woord benoemd zonder "als". Vergelijking: met "als" of "zoals". Personificatie: iets levenloos krijgt menselijke eigenschappen.'},[
+  uitleg:'Rijm: gelijke klanken (eindrijm aan het eind van regels, beginrijm/alliteratie bij gelijke beginklanken). Enjambement: een zin loopt door over het einde van de regel. Metafoor: iets wordt met een ander woord benoemd zonder "als". Vergelijking: met "als" of "zoals". Personificatie: iets levenloos krijgt menselijke eigenschappen. Hyperbool: een sterke overdrijving. Oxymoron: twee woorden die elkaar tegenspreken (een oorverdovende stilte).'},[
  FRAG('De wind / fluistert mijn naam / door de kieren van het huis')+'Welk stijlmiddel zie je in "de wind fluistert"?|personificatie|vergelijking§Er staat geen "als" of "zoals".|alliteratie',
  FRAG('Haar ogen waren meren / waarin ik verdronk')+'Welk stijlmiddel is "haar ogen waren meren"?|metafoor|vergelijking§Bij een vergelijking staat "als": haar ogen waren als meren.|personificatie',
  FRAG('Ik ging / naar buiten en zag / hoe de zon / onderging')+'Hoe heet het dat de zin over de regels doorloopt?|enjambement|eindrijm|refrein§Een refrein is een regel die terugkomt.',
  FRAG('Wie wind zaait, zal storm oogsten')+'Welke klankherhaling zit in "wie wind"?|alliteratie (beginrijm)|eindrijm (rijm aan het eind)§Eindrijm is gelijke klank aan het eind van regels.|assonantie (klinkerrijm)',
  FRAG('Zijn hart was zo koud als ijs')+'Welk stijlmiddel is dit?|vergelijking|metafoor§Er staat "als": dan is het een vergelijking.|personificatie§Het hart doet niets wat een mens doet. Er staat "als": dan is het een vergelijking.',
+ FRAG('Ik heb je al duizend keer gezegd / dat ik je mis')+'Welk stijlmiddel zie je in "al duizend keer"?|hyperbool (overdrijving)|metafoor (beeldspraak)§Er wordt niets met een ander woord benoemd. Het aantal wordt sterk overdreven.|personificatie (vermenselijking)§Er krijgt niets menselijke eigenschappen. Het aantal wordt sterk overdreven.',
+ FRAG('Een oorverdovende stilte / vulde de lege kamer')+'Welk stijlmiddel is "oorverdovende stilte"?|oxymoron (tegenstrijdige woorden)|hyperbool (overdrijving)§Er wordt niet vooral overdreven: twee woorden spreken elkaar tegen, want stilte maakt geen geluid.|vergelijking (met als of zoals)§Er staat geen "als" of "zoals".',
  'Wat is een <b>sonnet</b>?|een gedicht van veertien regels met een wending (volta)|een gedicht zonder rijm en zonder vaste lengte§Een sonnet heeft vaak juist wel rijm. Het kenmerk is: veertien regels met een wending.|een lang verhalend gedicht over een held of een strijd§Dat is een epos of ballade.',
  FRAG('Het is te laat. Het is te laat. / Het licht gaat uit. Het is te laat.')+'Wat is het effect van de herhaling?|het benadrukt het gevoel van onomkeerbaarheid en wanhoop|het maakt het gedicht juist vrolijker en luchtiger|de dichter wist gewoon niets anders meer te bedenken§Herhaling is in poëzie vrijwel altijd een bewuste keuze.',
  FRAG('Een gedicht beschrijft in de eerste strofe een bloeiende tuin en in de laatste dezelfde tuin, verwilderd en leeg.')+'Wat doet de dichter hier?|een contrast maken dat vergankelijkheid laat zien|een tuin beschrijven voor mensen die van tuinieren houden§Het gaat niet om tuinieren maar om wat de tuin symboliseert.|een flashback maken naar de jeugd van de dichter',
@@ -4820,6 +4822,9 @@ P({id:'L9.drogreden',niv:9,dom:'L',sub:'kritisch',naam:'Drogredenen herkennen (1
 ]);
 P({id:'L10.argumentatie',niv:10,dom:'L',sub:'kritisch',naam:'Soorten argumenten en hun zwakke plek',tag:'mening',
   uitleg:'Argumentatie op basis van oorzaak en gevolg (A leidt tot B), voor- en nadelen, vergelijking (net als bij X), voorbeeld (bij Y ging het zo), gezag (een deskundige zegt het) of kenmerk/eigenschap. Elke soort heeft een kritische vraag: klopt het verband? Is de vergelijking terecht? Is het voorbeeld representatief? Is de deskundige echt deskundig?'},[
+ '"Bij de buren werkt de nieuwe fietsenstalling uitstekend: er staan geen fietsen meer op de stoep. Zo\'n stalling werkt dus." Op welk type argument berust dit?|voorbeeld|vergelijking§Er worden geen twee situaties naast elkaar gezet; één geval dient als bewijs.|gezag§Er wordt geen deskundige genoemd. Eén geval dient als bewijs.',
+ '"Een walvis is een zoogdier, want hij zoogt zijn jongen." Op welk type argument berust dit?|kenmerk of eigenschap|oorzaak en gevolg§Zogen veroorzaakt niet dat een walvis een zoogdier is: het is een kenmerk van zoogdieren.|voorbeeld§Er wordt geen voorbeeld gegeven, maar een kenmerk genoemd.',
+ '"De nieuwe sporthal levert de gemeente geld op en geeft jongeren een plek om te sporten. We moeten hem dus bouwen." Op welk type argument berust dit?|voor- en nadelen|gezag§Er wordt geen deskundige genoemd. Er worden voordelen opgesomd.|vergelijking§Er wordt niets vergeleken. Er worden voordelen opgesomd.',
  '"In Denemarken werkt de suikertaks goed, dus zal hij ook in Nederland werken." Op welk type argument berust dit?|vergelijking|oorzaak en gevolg§Het argument vergelijkt twee landen.|gezag§Er wordt geen deskundige genoemd. Twee landen worden vergeleken.',
  '"In Denemarken werkt de suikertaks goed, dus zal hij ook in Nederland werken." Wat is de kritische vraag?|zijn de situaties in Denemarken en Nederland wel vergelijkbaar?|is Denemarken een groot of juist een klein land in Europa?§De grootte is niet het punt; het gaat om relevante overeenkomsten.|wie heeft dit precies gezegd en wanneer?§Wie het zei, is minder belangrijk. De vraag is of de landen vergelijkbaar zijn.',
  '"Als we de snelheid verlagen naar 100 km per uur, daalt de uitstoot van stikstof." Op welk type argument berust dit?|oorzaak en gevolg|een voorbeeld§Er wordt geen voorbeeld gegeven. Het gaat om wat het gevolg is.|een beroep op gezag§Er wordt geen deskundige genoemd.',
@@ -6521,6 +6526,48 @@ leesLeerdoelen();
     }
   }
   if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__koppelExtra=n;
+})();
+
+// ===== Minder meerkeuze in niveau 10-12 (verbeterronde 4, voorstel 4) =====
+// Waarom: in 3F/4F was 62-69% van de vragen meerkeuze. Herkennen is makkelijker dan zelf ophalen,
+// en op dit niveau moet een leerling begrippen en woorden actief kunnen gebruiken.
+// 1) Koppelen: een uitspraak, fragment of begrip koppelen aan de juiste term (vier tegelijk).
+// 2) Zelf typen: bij "Welk woord past?" typt de leerling het woord zelf, met beginletter en lengte als steun,
+//    zodat er maar één goed antwoord is.
+// Beide vormen komen naast meerkeuze, niet in plaats ervan.
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+  const KOPPEL=[
+    {id:'L10.argumentatie',vraag:'Koppel elke uitspraak aan het type argument.',re:/^("[^"]{10,140}")\s*Op welk type argument berust dit\?$/},
+    {id:'L11.drogreden',vraag:'Koppel elke uitspraak aan de drogreden.',re:/^("[^"]{10,140}")\s*Welke (?:drogreden|fout) is dit\?$/},
+    {id:'L11.fictie',vraag:'Koppel elk fragment aan het stijlmiddel.',re:/^(.{5,120}?)\s*Welk stijlmiddel (?:zie je in |is )?("[^"]{3,60}"|dit)\?$/,links:m=>m[2]==='dit'?m[1]:m[2]},
+    {id:'Z10.debat',vraag:'Koppel elke vraag aan het goede antwoord.',re:/^(.{10,90}\?)$/,maxG:80},
+    {id:'L12.fictie',vraag:'Koppel elke beschrijving aan de periode of stroming.',re:/^(.{20,150}?)\s*Bij welke (?:periode|stroming|beweging)[^?]*\?$/}
+  ];
+  let kp=0;
+  for(const c of KOPPEL){ const ld=LD[c.id]; if(!ld||ld.koppel||!ld.pool) continue;
+    const paren=[], l=new Set(), r=new Set();
+    for(const q of ld.pool){ const m=kaal(q.vraag).match(c.re); const g=kaal(q.goed); if(!m||!g||g.length>(c.maxG||60)) continue;
+      const links=c.links?c.links(m):m[1], lk=links.toLowerCase(), rk=g.toLowerCase(); if(l.has(lk)||r.has(rk)) continue; l.add(lk); r.add(rk);
+      paren.push([esc(links),esc(g)]) }
+    if(paren.length>=5){ ld.koppel=(v,rng)=>({vraag:c.vraag,paren:rng.shuffle(paren).slice(0,4)}); ld.koppelParen=paren; ld.koppelHoog=true; kp++ }
+  }
+  // zelf typen bij "Welk woord past?" (één woord als antwoord)
+  const TYPEN=['W10.schooltaal','W12.vorming','Z10.verwijzen'];
+  const eenWoord=v=>/^Welk woord past\?/.test(kaal(v.vraag))&&/^[a-zà-ÿ]{3,20}$/i.test(kaal(v.goed));
+  let ty=0;
+  for(const id of TYPEN){ const ld=LD[id]; if(!ld||ld.antw||!ld.pool) continue;
+    if(ld.pool.filter(eenWoord).length<4) continue;
+    ld.antw=v=>kaal(v.goed); ld.openOk=eenWoord; ld.typHint=true;
+    ld.fouten=v=>v.fout.map(f=>[kaal(f[0]),f[1]||'',f[2]||ld.tag||'']); ty++ }
+  const _vormenHoog=vormen;
+  vormen=function(ld){ const v=_vormenHoog(ld); if(ld.koppelHoog) v.push('koppel'); return v };
+  const _maakItemHoog=maakItem;
+  maakItem=function(id,opt={}){ const it=_maakItemHoog(id,opt); const ld=LD[id];
+    if(ld&&ld.typHint&&it.vorm==='open'){ const g=kaal(it.v.goed);
+      it.vraag=String(it.vraag).replace(/^Welk woord past\?/,'Typ het woord dat past.').replace(/~/g,'___')+`<br><i>Beginletter: <b>${esc(g[0].toLowerCase())}</b>. Aantal letters: ${g.length}.</i>` }
+    return it };
+  if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__minderMc={koppel:kp,typen:ty};
 })();
 
 // ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
