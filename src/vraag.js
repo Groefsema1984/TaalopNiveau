@@ -55,6 +55,27 @@ function normTekst(s,ld={}){
 }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
+// waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
+function volgWaarom(it,volg){
+  const ld=LD[it.ld]||{}; const d=it.stappen.map(s=>zonderHtml(s[0]).trim()); const n=d.length;
+  if(ld.volgWaarom){ const w=ld.volgWaarom(it.v,volg); if(w) return w }
+  const zin=/^[A-Z]/.test(d[0])&&/[.!?]$/.test(d[n-1]);
+  const p=volg.findIndex((x,i)=>x!==i);
+  if(p<0) return '';
+  if((it.ook||[]).some(o=>o[0]!==0&&o[0]===volg[0])) return 'Lees je volgorde nog eens rustig na: een deel staat op de verkeerde plek.';
+  const e=d.every(x=>!/\s/.test(x))?'woord':'deel';
+  if(zin){
+    if(p===0) return `Je begon met "${d[volg[0]]}". Een zin begint met het ${e} met de hoofdletter: "${d[0]}".`;
+    if(volg[n-1]!==n-1) return `"${d[n-1]}" heeft het leesteken aan het eind, dus dat ${e} komt als laatste.`;
+    return `Het begin en het eind kloppen. Lees je zin zachtjes hardop: klinkt hij niet goed, dan staat er een ${e} op de verkeerde plek.`;
+  }
+  if(d.every(x=>x.length<=3&&!/\s/.test(x))){ // klanken: een woord maken
+    if(p===0) return 'Zeg het woord langzaam en luister: welke klank hoor je als eerste?';
+    return `Tot en met "${d[p-1]}" klopt het. Zeg het woord langzaam: daarna hoor je "${d[p]}".`;
+  }
+  if(p===0) return `"${d[volg[0]]}" komt niet als eerste. Het begint met: "${d[0]}".`;
+  return `Tot en met "${d[p-1]}" klopt het. Daarna komt "${d[p]}", niet "${d[volg[p]]}". Vraag je bij elke stap af: wat moet er eerst gebeurd zijn?`;
+}
 
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
@@ -266,7 +287,7 @@ function nakijk(){
     case 'volgorde': {
       const ok=[it.stappen.map((s,i)=>i)].concat(it.ook||[]); goed=ok.some(o=>o.length===Q.volg.length&&o.every((x,i)=>x===Q.volg[i]));
       gegeven=Q.volg.map(x=>zonderHtml(it.stappen[x][0])).join(' / '); juist=it.stappen.map(s=>zonderHtml(s[0])).join(' / ');
-      if(!goed) fb='De goede volgorde staat hieronder.';
+      if(!goed) fb=volgWaarom(it,Q.volg)+' De goede volgorde staat hieronder.';
       break; }
     case 'tik': {
       const g=it.tik.goed.slice().sort((a,b)=>a-b), k=(Q.tik||[]).slice().sort((a,b)=>a-b);
