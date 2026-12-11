@@ -1,17 +1,9 @@
 # Leerdoelen die nog boven de lengtegrens (40%) zitten; getal = huidig percentage (mag niet stijgen). Wordt per verbeterronde kleiner.
-Z5.schrijven 100
 Z6.woordsoorten 100
-Z6.schrijven 100
 Z7.bb 100
-Z7.schrijven 100
-Z9.betoog 100
-Z10.schrijven 100
-Z11.schrijven 100
 Z10.debat 100
 L10.luisteren 88
-Z8.samenvatten 85
 Z5.onderwerp 84
-Z12.schrijven 82
 Z11.bronnen 82
 Z5.wg 79
 L12.luisteren 78

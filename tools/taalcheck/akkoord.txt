@@ -499,6 +499,7 @@ MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het in
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | jamexperiment | 4Critici plaatsen kanttekeningen. Latere pogingen om het jamexperiment te herhalen, leverden wisselende resultaten op. Bovendien hangt het effect af van de situ
+MORFOLOGIK_RULE_NL_NL | jamexperiment | 4Critici plaatsen kanttekeningen. Latere pogingen om het jamexperiment te herhalen, leverden wisselende resultaten op. Bovendien is het effect afhankelijk van d
 MORFOLOGIK_RULE_NL_NL | jamexperiment | In een gemiddelde supermarkt staan meer dan twintig soorten tandpasta. Op streamingdiensten kunnen we kiezen uit duizenden films. Meer keuze lijkt vanzelfspreke
 MORFOLOGIK_RULE_NL_NL | jamexperiment | Welke functie heeft het jamexperiment in de redenering van Schwartz?
 MORFOLOGIK_RULE_NL_NL | k-a-s-t | Hak het woord: k-a-s-t. Tel elke klank één keer.

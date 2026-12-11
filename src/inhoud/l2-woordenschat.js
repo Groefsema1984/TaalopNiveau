@@ -257,7 +257,7 @@ woordenschat(12,[
  'verifiëren|controleren of iets waar is|Journalisten moeten hun bronnen ~.|controleren|',
  'falsificatie|het weerleggen van een bewering met een tegenvoorbeeld|Eén zwarte zwaan is genoeg voor ~ van de bewering dat alle zwanen wit zijn.|weerlegging|',
  'ambiguïteit|meerduidigheid, op meer manieren op te vatten|De ~ van de wettekst leidde tot rechtszaken.|dubbelzinnigheid|eenduidigheid',
- 'relativisme|de opvatting dat waarheid of moraal afhangt van situatie of cultuur|Volgens het ~ bestaat er geen absolute waarheid.||',
+ 'relativisme|de opvatting dat waarheid of moraal afhankelijk is van situatie of cultuur|Volgens het ~ bestaat er geen absolute waarheid.||',
  'impliceren|als gevolg of betekenis met zich meebrengen|Wat wil je daarmee ~?|inhouden|',
  'anachronisme|iets wat niet past in de tijd waarin het geplaatst is|Een smartphone in een film over de middeleeuwen is een ~.||',
  'pejoratief|met een ongunstige, negatieve bijbetekenis|"Bemoeial" is een ~ woord.|ongunstig|',
