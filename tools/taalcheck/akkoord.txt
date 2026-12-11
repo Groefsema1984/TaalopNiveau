@@ -494,9 +494,11 @@ MORFOLOGIK_RULE_NL_NL | fietsde | 2 We fietsde naar het bos.
 MORFOLOGIK_RULE_NL_NL | filterbubbelargument | Hij introduceert een nuancering van het filterbubbelargument.
 MORFOLOGIK_RULE_NL_NL | frankrijk | We gaan op vakantie naar frankrijk.
 MORFOLOGIK_RULE_NL_NL | ge-heim-zin-nig | Welk woord staat er? ge-heim-zin-nig
+MORFOLOGIK_RULE_NL_NL | gedownloadt | 1 Ik heb gisteren een nieuwe app gedownloadt.
 MORFOLOGIK_RULE_NL_NL | gee-maild | Zonder streepjes lees je gee-maild. De streepjes laten zien: ge-e-maild.
 MORFOLOGIK_RULE_NL_NL | gepunctueerd | Welke zin is het best gepunctueerd?
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
+MORFOLOGIK_RULE_NL_NL | geüpdated | 1 Het programma is gisteren geüpdated.
 MORFOLOGIK_RULE_NL_NL | grafiektruc | Welke grafiektruc zie je hier?
 MORFOLOGIK_RULE_NL_NL | gu-zin | Hoe schrijf je het? "Ons ___ (gu-zin) heeft vier kinderen."
 MORFOLOGIK_RULE_NL_NL | halver wege | Hij vertrok halver wege de film.
@@ -524,6 +526,7 @@ MORFOLOGIK_RULE_NL_NL | koei | Luister naar de klank: in koei schrijf je oei.
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
 MORFOLOGIK_RULE_NL_NL | koninginnedag | Tussen-n: schrijf -en- als het eerste deel een meervoud op alleen -en heeft (pannen → pannenkoek, boeken → boekenkast). Heeft het eerste deel ook of alleen een 
 MORFOLOGIK_RULE_NL_NL | koninginnedag | Uitzondering: koninginnedag.
+MORFOLOGIK_RULE_NL_NL | koopd | 2 Mijn vader koopd daar altijd vis.
 MORFOLOGIK_RULE_NL_NL | kr | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
 MORFOLOGIK_RULE_NL_NL | kr | Na kr schrijf je één i: kritiek.
 MORFOLOGIK_RULE_NL_NL | le-gi-tiem | De goede spelling is legitiem. le-gi-tiem.
@@ -661,6 +664,7 @@ MORFOLOGIK_RULE_NL_NL | pannekoek | Groep 7 Schrijf je pannenkoek of pannekoek?
 MORFOLOGIK_RULE_NL_NL | pasen | We vieren pasen in april.
 MORFOLOGIK_RULE_NL_NL | per-ren | Met rr wordt de klank kort: per-ren.
 MORFOLOGIK_RULE_NL_NL | personaal | personaal: zij-vorm, maar je kijkt mee met Emma
+MORFOLOGIK_RULE_NL_NL | proefte | 1 De connaisseur proefte de wijn met gesloten ogen.
 MORFOLOGIK_RULE_NL_NL | ps | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | ps | Psychologie begint met ps.
 MORFOLOGIK_RULE_NL_NL | pseudo | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
@@ -725,6 +729,7 @@ MORFOLOGIK_RULE_NL_NL | tik-tik | Al weken hoorde Mees 's nachts gekras boven zi
 MORFOLOGIK_RULE_NL_NL | toond | 4 Onderzoek toond aan dat de concentratie dan daalt.
 MORFOLOGIK_RULE_NL_NL | tsie | De klank tsie aan het eind schrijf je als -tie: informatie.
 MORFOLOGIK_RULE_NL_NL | tsie | De klank tsie aan het eind schrijf je als -tie: vakantie.
+MORFOLOGIK_RULE_NL_NL | tt | Deze zin is goed. Tip voor de foute zin: Verwachten: stam verwacht, die eindigt op t. Verleden tijd: verwacht + te = verwachtte, met tt.
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieëntwintig | Getallen tot en met duizend schrijf je aan elkaar: honderdvijftig, tweehonderddrieëntwintig. Komen twee klinkers tegen elkaar die apart klinken, dan krijgt de t
 MORFOLOGIK_RULE_NL_NL | ue | Na ff komt eu, niet ue: chauffeur.
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
@@ -805,6 +810,7 @@ NL_SIMPLE_REPLACE_FF | ff | Aan het eind van een woord staat nooit ff. Je schrij
 NL_SIMPLE_REPLACE_FF | ff | Aan het eind van een woord staat nooit ff. Je schrijft neef met één f.
 NL_SIMPLE_REPLACE_FF | ff | Na ff komt eu, niet ue: chauffeur.
 NL_SIMPLE_REPLACE_HIJ_VIND | Hij vind | 1F Welke zin is goed? A. Hij vind het leuk. B. Hij vindt het leuk.
+NL_SIMPLE_REPLACE_IS_GEBEURT | is gebeurt | 1 Wat er gisteren in de klas is gebeurt, weet niemand precies.
 NL_SIMPLE_REPLACE_IS_MAKEN | is maken | Het werkwoord is maken. De zin staat in de tegenwoordige tijd.
 NL_SIMPLE_REPLACE_IS_T | is t | De laatste klank van de stam is t: -te(n).
 NL_SIMPLE_REPLACE_IS_T | is t | De weg is t… afgesloten.
@@ -826,6 +832,7 @@ NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het b
 NL_SIMPLE_REPLACE_NÍET | níet | Wat kun je níet uit de grafiek halen?
 NL_SIMPLE_REPLACE_NÍET | níet | Welke conclusie kun je níet trekken uit de tabel?
 NL_SIMPLE_REPLACE_OP_T | op t | Achter een stam op t komt geen extra t.
+NL_SIMPLE_REPLACE_OP_T | op t | Deze zin is goed. Tip voor de foute zin: Verwachten: stam verwacht, die eindigt op t. Verleden tijd: verwacht + te = verwachtte, met tt.
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_OTT | ott | Werkwoordstijden: ott, ovt, vtt, vvt
 NL_SIMPLE_REPLACE_OTT | ott | ott (onvoltooid tegenwoordig): ik werk. ovt (onvoltooid verleden): ik werkte. vtt (voltooid tegenwoordig): ik heb gewerkt. vvt (voltooid verleden): ik had gewer
@@ -906,6 +913,7 @@ NL_SIMPLE_REPLACE___ | …. | We gaan twee tekeningen met elkaar v….
 NL_SIMPLE_REPLACE___ | …. | Zijn keuze was nogal o….
 NL_SIMPLE_REPLACE___ | …. | Zijn stelling verdient enige n….
 NL_SIMPLE_REPLACE___ | …. | Zonder vrienden voelt Tim zich e….
+NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Tip voor de foute zin: Beantwoorden: stam beantwoord. De d zit niet in 't kofschip: beantwoord + de = beantwoordde.
 NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Tip voor de foute zin: Verleden tijd: stam beantwoord + de: beantwoordde.
 NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Verleden tijd: stam beantwoord + de: beantwoordde.
 NL_SIMPLE_REPLACE___DE | + de | Staat de vorm vóór een zelfstandig naamwoord (de verhuisde kast)? Dan is het een voltooid deelwoord als bijvoeglijk naamwoord: voltooid deelwoord + e. Is het de
@@ -936,6 +944,8 @@ T | t | De stam van snijden is snijd, met een d. Die d blijft staan, en daar kom
 T | t | De stam van verbranden is verbrand, met een d. Die d blijft staan, en daar komt een t achter: verbrandt.
 T | t | De stam van worden is word, met een d. Die d blijft staan, en daar komt een t achter: wordt.
 T | t | Dertien schrijf je met een t: der-tien.
+T | t | Deze zin is goed. Tip voor de foute zin: Bij u krijgt de persoonsvorm een t, ook als u erachter staat: wordt u.
+T | t | Deze zin is goed. Tip voor de foute zin: Updaten: stam update. De laatste klank is een t, en die zit in 't kofschip: geüpdatet.
 T | t | Door de t… heeft niemand alle macht in handen.
 T | t | Een t… regime duldt geen kritiek.
 T | t | Er hoort een e tussen t en l: sleutel.
@@ -1023,8 +1033,12 @@ T2 | 't | De laatste letter van de stam is z (kijk bij v en z naar het hele werk
 T2 | 't | De stam eindigt op de klank s: 't kofschip, -t, + e.
 T2 | 't | Deze zin is goed. Dansen: stam dans, s zit in 't kofschip, dus dansten.
 T2 | 't | Deze zin is goed. Fietsen: stam fiets, s zit in 't kofschip: fietste, meervoud fietsten.
+T2 | 't | Deze zin is goed. Tip voor de foute zin: Beantwoorden: stam beantwoord. De d zit niet in 't kofschip: beantwoord + de = beantwoordde.
 T2 | 't | Deze zin is goed. Tip voor de foute zin: Dansen: stam dans, s zit in 't kofschip, dus dansten.
+T2 | 't | Deze zin is goed. Tip voor de foute zin: Downloaden: stam download. De d zit niet in 't kofschip, dus gedownload, met een d.
 T2 | 't | Deze zin is goed. Tip voor de foute zin: Fietsen: stam fiets, s zit in 't kofschip: fietste, meervoud fietsten.
+T2 | 't | Deze zin is goed. Tip voor de foute zin: Proeven heeft in het hele werkwoord een v, en de v zit niet in 't kofschip: proefde.
+T2 | 't | Deze zin is goed. Tip voor de foute zin: Updaten: stam update. De laatste klank is een t, en die zit in 't kofschip: geüpdatet.
 T2 | 't | Eindigt de stam op een letter uit 't kofschip (t, k, f, s, ch, p), dan schrijf je -te of -ten: ik fietste. Anders -de of -den: ik speelde.
 T2 | 't | Groep 7 en 8: verleden tijd met 't kofschip, het voltooid deelwoord en jij en je.
 T2 | 't | Je hoort aan het eind van de stam een m (game): niet in 't kofschip, dus d.
@@ -1046,6 +1060,7 @@ T2 | 't | Voltooid deelwoord: meestal ge + stam + t of d. Gebruik 't kofschip (t
 T2 | 't | Wat is 't kofschip? Een ezelsbruggetje voor de verleden tijd. Eindigt de stam van een werkwoord op een t, k, f, s, ch of p, dan krijgt de verleden tijd -te of -
 T2 | 't | Werkwoordspelling oefenen op het eigen niveau: d, t of dt, 't kofschip en het voltooid deelwoord. De regel staat bij elke fout. Van groep 5 tot het eindexamen. 
 T2 | 't | Werkwoordspelling: d, t of dt, 't kofschip en het voltooid deelwoord.
+U | U | Deze zin is goed. Tip voor de foute zin: U is enkelvoud: leverde, zonder n.
 VERHUISD_HIJ | verveeld | 2 Toch verveeld hij geen moment.
 VINDT_IK | Staat | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam.
 VINDT_IK | Staat | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam. Het onderwerp is enkelvoud: dus niet het hele werkwoord.
@@ -1061,6 +1076,7 @@ WIJ_LOOP | Wij is | Wij is meervoud.
 WORD_ZONDER_IK | word | 1 De aarde word steeds warmer.
 WORD_ZONDER_IK | word | 1 Wanneer word jouw broer twaalf?
 WORD_ZONDER_IK | word | 2 Volgens de wethouder word de bieb te weinig bezocht.
+WORD_ZONDER_IK | word | 2 Zijn roman word alom geprezen.
 WORD_ZONDER_IK | word | Bekijk het antwoord wordt. De stam is word. Bij hij komt er een t bij: wordt.
 WORD_ZONDER_IK | word | De stam van worden is word, met een d.
 WORD_ZONDER_IK | word | De stam van worden is word, met een d. Die d blijft staan, en daar komt een t achter: wordt.
