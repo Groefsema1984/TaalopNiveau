@@ -1,27 +1,32 @@
-// Maakt kerndoelen/koppeling.json: per leerdoel de kerndoelen Nederlands (SLO, definitieve conceptkerndoelen 2024)
+// Maakt kerndoelen/koppeling.json: per leerdoel de kerndoelen Nederlands (Besluit vernieuwde kerndoelen, Stb. 2026, 198)
 // en het referentieniveau. Start eerst een webserver in de repo (python3 -m http.server 8765), draai dan: node tools/kerndoelen.js
 // Niveau 1-6 = basisschool (po), 7-8 = onderbouw vo, 9-12 = bovenbouw (daar gelden examenprogramma's, geen kerndoelen).
 const fs=require('fs');const {chromium}=require('playwright');
 const URL=process.env.URL||'http://127.0.0.1:8765/index.html';
-const PO={1:'Rijke taal- en leesomgeving',2:'Taal in de leergebieden',3:'Luisteren en lezen met begrip',4:'Luisteren en lezen met diep begrip',5:'Doelgericht spreken en schrijven',
- 6:'Creatief taalgebruik',7:'Schrijven om te leren',8:'Betrouwbaarheid van bronnen verkennen',9:'Doelgericht gesprekken voeren',10:'Gesprekken voeren om te leren',
- 11:'Reflecteren op taalactiviteiten',12:'Relatie tussen vorm en betekenis van taal',13:'Spelling, formulering en interpunctie',14:'Talige identiteit',15:'Taalvariatie en taalverandering',
- 16:'Ontwikkelen van een eigen leesvoorkeur',17:'Verkennen van de waarde van literatuur',18:'Inzicht in verhalende teksten',19:'Inzicht in genrekenmerken van literatuur'};
-const VOX={16:'Inzicht in zakelijke tekstgenres (3 havo/vwo)',17:'Overtuigingskracht van argumentatie (3 havo/vwo)',18:'Ontwikkelen van een eigen leesvoorkeur',19:'Verkennen van de waarde van literatuur',
- 20:'Inzicht in verhalende teksten',21:'Inzicht in genrekenmerken van literatuur',22:'Verkennen van literatuur uit verschillende tijden',23:'Literatuur in haar tijd en context (3 havo/vwo)'};
-const KD={};for(const [k,v] of Object.entries(PO)) KD['PO-'+k]=v;for(let k=1;k<=15;k++) KD['VO-'+k]=PO[k];for(const [k,v] of Object.entries(VOX)) KD['VO-'+k]=v;
-// po-nummers per subdomein; in het vo schuiven de literatuurdoelen op (po 18 = vo 20, po 19 = vo 21)
+// Codes volgen het Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde (Stb. 2026, 198; geldt sinds 1-8-2026,
+// overgang tot 1-8-2031): kerndoel 1-9 met doelzin A/B/C/D. SUB hieronder gebruikt nog de nummers 1-19 uit de
+// conceptkerndoelen (SLO 2024); BES zet die om naar de code uit het besluit.
+const BES={1:'1A',2:'1B',3:'2A',4:'2B',8:'2C',5:'3A',6:'3B',7:'3C',9:'4A',10:'4B',11:'5A',12:'6A',13:'6B',14:'7A',15:'7B',16:'8A',17:'8B',18:'9A',19:'9B'};
+const DOEL={'1A':'De school zorgt voor een rijke taal- en leesomgeving','1B':'De school stimuleert de taalontwikkeling in alle leergebieden',
+ '2A':'Begrip van zakelijke en literaire teksten','2B':'Evalueren van en reflecteren op zakelijke en literaire teksten','2C':'De betrouwbaarheid van verschillende bronnen verkennen',
+ '3A':'Spreken en schrijven afgestemd op doel, publiek en context','3B':'Creatief taalgebruik','3C':'Schrijven om kennis op te bouwen',
+ '4A':'Gesprekken voeren afgestemd op doel en context','4B':'Gesprekken voeren om kennis op te bouwen of een aanpak te kiezen',
+ '5A':'Reflecteren op proces en product van taalactiviteiten','6A':'De relatie tussen vorm en betekenis van taal','6B':'Regels en procedures voor spelling, formulering en interpunctie',
+ '7A':'Taal en identiteit','7B':'Taalvariatie en taalverandering in het Nederlandse taalgebied','8A':'Een eigen leesvoorkeur ontwikkelen','8B':'De waarde van literatuur verkennen',
+ '9A':'Inzicht in verhalende teksten','9B':'Inzicht in genrekenmerken van literatuur'};
+const DOEL_VO={'6C':'Zakelijke tekstgenres (aanvulling havo/vwo)','6D':'Overtuigingskracht van argumentatie (aanvulling havo/vwo)','9C':'Literatuur uit verschillende periodes','9D':'Literatuur in haar tijd en context (aanvulling havo/vwo)'};
+const KD={};for(const [k,v] of Object.entries(DOEL)){KD['PO-'+k]=v;KD['VO-'+k]=v}for(const [k,v] of Object.entries(DOEL_VO)) KD['VO-'+k]=v;
+// conceptnummers (SLO 2024) per subdomein; BES zet ze om naar het besluit
 const SUB={woordlezen:[3],luisteren:[3],letterlijk:[3],hoofdzaak:[3],afleiden:[4],verbanden:[4],schema:[4,7],kritisch:[4,8],fictie:[18,19],
  klanken:[13,12],leestekens:[13],regels:[13],werkwoorden:[13],leenwoorden:[13,15],
  betekenis:[12],context:[12],relaties:[12],vorming:[12],figuurlijk:[12],schooltaal:[12,2],
  zinsbouw:[12,13],woordsoorten:[12],zinsdelen:[12],schrijven:[5,13],formuleren:[5,13],mondeling:[9]};
-const naarVO=n=>n===18?20:n===19?21:n;
 (async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto(URL);await p.waitForTimeout(1500);
  const r=await p.evaluate(()=>({lds:LDS.map(l=>({id:l.id,sub:l.sub,niv:l.niv})),niv:NIVEAUS.map(n=>[n.n,n.ref])}));await b.close();
  const REF=Object.fromEntries(r.niv.map(([n,ref])=>[n,/^Groep/.test(ref)?'op weg naar 1F':ref]));
- const out={versie:'2026',vak:'nederlands',bron:'https://slo.nl/publish/pages/22236/definitieve-conceptkerndoelen-nederlands-toelichtingsdocument.pdf',
+ const out={versie:'2026',vak:'nederlands',bron:'Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)',
   toelichting:'Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen.',leerdoelen:{},kerndoelen:KD};
  const mis=[];for(const l of r.lds){const s=SUB[l.sub];if(!s&&l.niv<=8)mis.push(l.id);
-  const kd=l.niv<=6?(s||[]).map(n=>'PO-'+n):l.niv<=8?(s||[]).map(n=>'VO-'+naarVO(n)):[];out.leerdoelen[l.id]={kd,ref:REF[l.niv]||''}}
+  const kd=l.niv<=6?[...new Set((s||[]).map(n=>'PO-'+BES[n]))]:l.niv<=8?[...new Set((s||[]).map(n=>'VO-'+BES[n]))]:[];out.leerdoelen[l.id]={kd,ref:REF[l.niv]||''}}
  fs.writeFileSync('kerndoelen/koppeling.json',JSON.stringify(out,null,1)+'\n');
  console.log(r.lds.length+' leerdoelen, zonder koppeling (po/vo): '+mis.length+(mis.length?' '+mis.join(' '):''));if(mis.length)process.exit(1)})();
