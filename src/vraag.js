@@ -138,7 +138,7 @@ function leeropdrachtHtml(it){
       const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`:'';
       vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is: ${ld.antw?esc(goed):goed}</b></p>`:''}` }
   }catch(e){ vb='' }
-  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}</div><p class="eyebrow">Nu jij!</p>`;
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
 }
 const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan',schema:'Stap voor stap met het schema'};
 // Contrast bij het uitgewerkte voorbeeld: naast de goede vorm ook de meest gemaakte fout laten zien.
