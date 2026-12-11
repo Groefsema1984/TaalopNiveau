@@ -1031,6 +1031,7 @@ VINDT_IK | Staat | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de
 VINDT_IK | Staat | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam. Het onderwerp is enkelvoud: dus niet het hele werkwoord.
 VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
 VINDT_IK | Staat | Tegenwoordige tijd: zoek het onderwerp. Bij ik schrijf je de stam. Bij jij/je (vóór de persoonsvorm), hij, zij, het, u en een naam: stam + t. Staat jij/je áchte
+VTD_GEWORDEN | Aangepast geworden | Aangepast geworden klopt niet.
 WEEKDAGEN_MAANDEN | Maandag | Op Maandag ga ik zwemmen.
 WERD_VERWAARLOOST | is gisteren bezorgt | 1 Het pakketje is gisteren bezorgt.
 WIJ_LOOP | We is | Deze zin is goed. We is meervoud: bezichtigden.
