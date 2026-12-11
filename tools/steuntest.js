@@ -33,6 +33,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   r=await p.evaluate(()=>{ const it=maakItem('L0.letters1',{vorm:'koppel',seed:7}); let d=document.getElementById('qbody'); if(d) d.remove();
     document.body.insertAdjacentHTML('beforeend','<div id="qbody">'+itemHtml(it)+'</div>'); Q={it}; const t=voorleesTekst(); document.getElementById('qbody').remove(); return t });
   ok(!/\p{Extended_Pictographic}/u.test(r)&&/\b(\w+)\. /.test(r),'voorlezen: plaatjes (emoji) worden niet voorgelezen, alleen het woord ('+r.slice(-60)+')');
+  r=await p.evaluate(()=>{ const ld=LDS.find(l=>l.schema); const it=maakItem(ld.id,{vorm:'schema',seed:9}); let d=document.getElementById('qbody'); if(d) d.remove();
+    document.body.insertAdjacentHTML('beforeend','<div id="qbody">'+itemHtml(it)+'</div>'); Q={it}; const q=document.getElementById('qbody');
+    const verborgen=[...q.querySelectorAll('[hidden]')].map(x=>x.textContent.replace(/\s+/g,' ').trim()).filter(t=>t.length>8); const t=voorleesTekst(); q.remove();
+    return {n:verborgen.length, lek:verborgen.filter(v=>t.includes(v)).length} });
+  ok(r.n>0&&r.lek===0,'voorlezen: verborgen stappen van het werkwoordschema worden niet voorgelezen ('+r.lek+' van '+r.n+')');
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
   console.log(fouten?`\n${fouten} fout`:'\nDyslexiemodus Taal: alles goed'); process.exit(fouten?1:0);
