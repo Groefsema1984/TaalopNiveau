@@ -1,6 +1,6 @@
 # Dekking van het Referentiekader taal
 
-Automatisch gemaakt met `node tools/dekking.js`. **391 leerdoelen**, 93 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
+Automatisch gemaakt met `node tools/dekking.js`. **391 leerdoelen**, 111 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
 
 ## Leerdoelen per niveau en domein
 

@@ -16,6 +16,7 @@ CODERINGSFOUT | p?l | Kijk naar het plaatje: 🏹 p?l
 CODERINGSFOUT | r?st | Kijk naar het plaatje: 🍚 r?st
 DEZE_WASMIDDEL | die | Meisje is een het-woord: dat meisje, niet die meisje.
 DEZE_WASMIDDEL | die | Paard is een het-woord: dat paard, niet die paard.
+DEZE_WASMIDDEL | die | mensen aan de rand van de stad, minder mobiele mensen en vakmensen die gereedschap vervoeren
 DE_IPV_HET | de | Het lidwoord de midden in de zin krijgt geen hoofdletter.
 DE_IPV_HET | de | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 DE_IPV_HET | de | Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).
@@ -44,6 +45,7 @@ DIT_VERANDERD | gerechtvaardigd | het gerechtvaardigd of wettig zijn
 DR | dr | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
+DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Daans fiets was ook blauw.
 ECHTER | Echter betekent hetzelfde | Echter betekent hetzelfde als maar.
 EE | ee | Eén hokje klopt niet. Zeg het woord langzaam: b - ee - n. Kijk dan naar elk hokje.
 EE | ee | Eén hokje klopt niet. Zeg het woord langzaam: b - ee - r. Kijk dan naar elk hokje.
@@ -71,6 +73,8 @@ HEBT_ZONDER_U_JE | hebt | Het gaat er vooral om dat jíj het goed hebt begrepen.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
+HUN_HEBBEN | Hun hebben | "Hun hebben gelijk." Veel mensen ergeren zich aan "hun" als onderwerp. In de standaardtaal hoort daar "zij". Toch hoor je de vorm al tientallen jaren, en steeds
+HUN_HEBBEN | Hun hebben | "Hun hebben" en de taalnorm
 IE | ie | Eén hokje klopt niet. Zeg het woord langzaam: f - ie - t - s. Kijk dan naar elk hokje.
 IE | ie | Eén hokje klopt niet. Zeg het woord langzaam: m - ie - r. Kijk dan naar elk hokje.
 IE | ie | Eén hokje klopt niet. Zeg het woord langzaam: w - ie - l. Kijk dan naar elk hokje.
@@ -325,6 +329,7 @@ MORFOLOGIK_RULE_NL_NL | Grafiekbeschrijving | Grafiekbeschrijving in een artikel
 MORFOLOGIK_RULE_NL_NL | Gruffalo | Beste medewerker, ik heb het boek "De Gruffalo" geleend. Kan ik de uitleentermijn met twee weken verlengen? Met vriendelijke groet, Sem de Vries
 MORFOLOGIK_RULE_NL_NL | Herdanken | Herdanken bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
+MORFOLOGIK_RULE_NL_NL | Hullie | Hullie is spreektaal en hoort niet in een examen.
 MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | Leesheid | -heid betekent niet "het kan". Leesheid bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Leeslijk | Leeslijk bestaat niet. -baar betekent "het kan".
@@ -341,6 +346,8 @@ MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Op-ge-ge-ten | Op-ge-ge-ten: de e staat aan het eind van de klankgroep, dus één e.
 MORFOLOGIK_RULE_NL_NL | Op-ge-ge-ten | Op-ge-ge-ten: één e en één t.
+MORFOLOGIK_RULE_NL_NL | Ostrom | Ostrom liet juist zien dat het ook anders kan.
+MORFOLOGIK_RULE_NL_NL | Ostrom | Wat zou Ostrom zeggen over een dorp dat samen een visvijver beheert?
 MORFOLOGIK_RULE_NL_NL | Personaal | Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. 
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
@@ -558,6 +565,9 @@ MORFOLOGIK_RULE_NL_NL | noodtas | 🎧 Instructie: een noodtas inpakken (instruc
 MORFOLOGIK_RULE_NL_NL | nu-an-ce | De goede spelling is nuance. nu-an-ce.
 MORFOLOGIK_RULE_NL_NL | o-o | Klinkerbotsing (o-o): koppelteken.
 MORFOLOGIK_RULE_NL_NL | o-pas | Zonder apostrof lees je de a kort: o-pas.
+MORFOLOGIK_RULE_NL_NL | oan | 3Door het warmere klimaat wordt de kans op een nieuwe tocht steeds kleiner. Toch blijven veel Friezen hopen. Zodra het een paar dagen vriest, gaat het in Friesl
+MORFOLOGIK_RULE_NL_NL | oan | De Elfstedentocht is een schaatstocht van bijna tweehonderd kilometer langs elf Friese steden. De eerste officiële tocht werd in 1909 gereden. De laatste was in
+MORFOLOGIK_RULE_NL_NL | oan | Wat betekent "It giet oan?" ongeveer?
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ogel | Hoe schrijf je het? "De ___ (?ogel) zingt."
 MORFOLOGIK_RULE_NL_NL | on-be-leefd | Welk woord staat er? on-be-leefd
@@ -752,6 +762,7 @@ NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Ridders, engelen en een religieuze op
 NL_CHECKCASE_OPA | Opa | Elke zaterdag fietste ik met opa naar zijn volkstuin aan de rand van de stad. Ik vond het vreselijk. Terwijl mijn vrienden gameden, stond ik met mijn handen in 
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | 4Het internet zoals de meeste mensen het kennen, met websites en links, kwam pas in 1991. Toen maakte de Britse onderzoeker Tim Berners-Lee het World Wide Web o
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | Op de vraag wie het internet heeft uitgevonden, bestaat geen kort antwoord. Het internet is niet het werk van één uitvinder, maar het resultaat van tientallen j
+NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | Wanneer werd het World Wide Web openbaar?
 NL_SIMPLE_REPLACE_BESTUDEERD_HET | bestudeerd het | 2 Hij bestudeerd het de komende weken.
 NL_SIMPLE_REPLACE_DE_BRANDT | De brandt | De brandt.
 NL_SIMPLE_REPLACE_DE_IS_EEN | de is een | Het woord de is een gewoon woord. Alleen de naam van de straat krijgt een hoofdletter.
@@ -785,6 +796,8 @@ NL_SIMPLE_REPLACE_JE_T | je t | Aan het eind hoor je altijd een t. Maak het woor
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet p.
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet s.
 NL_SIMPLE_REPLACE_JE_T | je t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet z.
+NL_SIMPLE_REPLACE_MIJNE | mijne | 2Toen zag hij Daan. Daan fietste rustig het plein op, op een blauwe fiets. "Hé!" riep Jesse. Daan remde, keek naar de fiets en werd rood. "Sorry", zei hij. "Ik 
+NL_SIMPLE_REPLACE_MIJNE | mijne | Jesse stond al tien minuten bij de fietsenstalling. Zijn fiets was weg. Hij liep de rijen voor de derde keer langs, maar zijn blauwe fiets met de kapotte bel st
 NL_SIMPLE_REPLACE_MIJNE | mijne | Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."
 NL_SIMPLE_REPLACE_MIJNE | mijne | Typ het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."
 NL_SIMPLE_REPLACE_MN | mn | Dit antwoord voldoet niet. Noem welk boek het is en wat je wilt. Gebruik een nette aanhef en groet. Schrijf correct, zonder afkortingen als mn of thx.
