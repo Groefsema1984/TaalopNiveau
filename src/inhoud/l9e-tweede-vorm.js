@@ -73,6 +73,22 @@
     ld.volgWaarom=v=>{ const m=maak(v); return m?`De zin begint met "${m.eerste}". In een gewone zin komt de persoonsvorm direct daarna, op de tweede plaats. Daarna komt het onderwerp.`:'' };
   } }
 
+
+  // ===== V2: minder meerkeuze vanaf niveau 4 (doel: hoogstens de helft) =====
+  // a) spelling in een zin met een open plek: dictee (woord horen, zin zien, zelf schrijven)
+  const SPEL_GAT=/^(Hoe schrijf je het\?|Welke spelling is goed:?)?\s*"?([^"]*___[^"]*?)"?\s*\??\s*$/;
+  const gatZin=v=>{ const m=kaal(v.vraag).match(SPEL_GAT); return m&&/___/.test(m[2])?m[2].trim():'' };
+  const gatOk=v=>!!gatZin(v)&&/^[A-Za-zÀ-ÿ’'-]{2,25}$/.test(kaal(v.goed));
+  for(const ld of LDS){ if(ld.niv<4||ld.dom!=='S'||ld.antw||!ld.pool||ld.pool.length<4) continue;
+    if(ld.pool.filter(gatOk).length<ld.pool.length/2) continue;
+    ld.antw=v=>kaal(v.goed); ld.fouten=fouten(ld); ld.openOk=gatOk;
+    ld.dictee=v=>gatOk(v)?`${kaal(v.goed)}. ${gatZin(v).replace(/___/,kaal(v.goed))}`:'';
+    ld.tweedeVorm='dicteeZin'; }
+  // b) "Welk woord past?" zelf typen met beginletter en aantal letters (zelfde vorm als niveau 10-12)
+  const eenWoordPast=v=>/^Welk woord past\?/.test(kaal(v.vraag))&&/^[a-zà-ÿ]{3,20}$/i.test(kaal(v.goed));
+  for(const ld of LDS){ if(ld.niv<4||ld.antw||!ld.pool||ld.pool.filter(eenWoordPast).length<4) continue;
+    ld.antw=v=>kaal(v.goed); ld.openOk=eenWoordPast; ld.typHint=true; ld.fouten=fouten(ld); }
+
   // een vorm die niet past bij de gekozen vraag → meerkeuze met hetzelfde zaadje; dictee alleen bij zelf schrijven
   const _maakItemTweede=maakItem;
   maakItem=function(id,opt={}){ let it=_maakItemTweede(id,opt); const ld=LD[id]; if(!ld) return it;
@@ -80,6 +96,10 @@
       it=_maakItemTweede(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
     if(ld.tweedeVorm==='dictee'){
       if(it.vorm==='open'&&it.dictee) it.vraag='Luister en schrijf het woord op.';
+      else it.dictee='';
+    }
+    if(ld.tweedeVorm==='dicteeZin'){
+      if(it.vorm==='open'&&it.dictee) it.vraag=`Luister en schrijf het woord op.<br><i>${esc(gatZin(it.v)).replace('___','<span class="gat"></span>')}</i>`;
       else it.dictee='';
     }
     if(ld.tweedeVorm==='teken'&&it.vorm==='open') it.vraag=String(it.vraag).replace('Welk teken hoort aan het eind?','Typ het teken dat aan het eind hoort.');
