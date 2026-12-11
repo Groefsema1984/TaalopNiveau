@@ -390,6 +390,7 @@ MORFOLOGIK_RULE_NL_NL | afkoel-verklaring | Zoek de zin met het bewijs dat past 
 MORFOLOGIK_RULE_NL_NL | amsterdammer | Mijn oom is een echte amsterdammer.
 MORFOLOGIK_RULE_NL_NL | ap | Hoe schrijf je het? "Ik drink een glas ___ (?ap)."
 MORFOLOGIK_RULE_NL_NL | apdeet | Update spreek je uit als ‘apdeet’, maar je schrijft het Engels: updatete.
+MORFOLOGIK_RULE_NL_NL | aria-hidden | [hidden],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
 MORFOLOGIK_RULE_NL_NL | bak-ker | Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.
 MORFOLOGIK_RULE_NL_NL | bak-ker | In veel woorden hoor je een zwakke /u/ die je met een e schrijft: lep-el, bak-ker, be-zoek, ge-zin, ver-haal. Op het eind: -el, -er of -en, niet -ul of -ur.
@@ -503,6 +504,7 @@ MORFOLOGIK_RULE_NL_NL | geüpdated | 1 Het programma is gisteren geüpdated.
 MORFOLOGIK_RULE_NL_NL | grafiektruc | Welke grafiektruc zie je hier?
 MORFOLOGIK_RULE_NL_NL | gu-zin | Hoe schrijf je het? "Ons ___ (gu-zin) heeft vier kinderen."
 MORFOLOGIK_RULE_NL_NL | halver wege | Hij vertrok halver wege de film.
+MORFOLOGIK_RULE_NL_NL | hidden | [hidden],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]
 MORFOLOGIK_RULE_NL_NL | hon | Kijk naar het plaatje: 🐕 hon?
 MORFOLOGIK_RULE_NL_NL | hont | Groep 5 Schrijf je hond of hont?
 MORFOLOGIK_RULE_NL_NL | idee-ën | Zonder trema lees je ideeen als één klank. Het trema laat zien: idee-ën.
@@ -728,6 +730,7 @@ MORFOLOGIK_RULE_NL_NL | thx | Dit antwoord voldoet niet. Noem welk boek het is e
 MORFOLOGIK_RULE_NL_NL | thx | Waarom vervang je "thx" in een zakelijke e-mail?
 MORFOLOGIK_RULE_NL_NL | tik-tik | Al weken hoorde Mees 's nachts gekras boven zijn kamer. "Dat is de wind", zei zijn moeder. Maar Mees geloofde het niet. Wind kraste niet in een ritme: tik-tik, 
 MORFOLOGIK_RULE_NL_NL | toond | 4 Onderzoek toond aan dat de concentratie dan daalt.
+MORFOLOGIK_RULE_NL_NL | true | [hidden],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]
 MORFOLOGIK_RULE_NL_NL | tsie | De klank tsie aan het eind schrijf je als -tie: informatie.
 MORFOLOGIK_RULE_NL_NL | tsie | De klank tsie aan het eind schrijf je als -tie: vakantie.
 MORFOLOGIK_RULE_NL_NL | tt | Deze zin is goed. Tip voor de foute zin: Verwachten: stam verwacht, die eindigt op t. Verleden tijd: verwacht + te = verwachtte, met tt.
