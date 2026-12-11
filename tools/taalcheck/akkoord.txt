@@ -360,6 +360,8 @@ MORFOLOGIK_RULE_NL_NL | Op-ge-ge-ten | Op-ge-ge-ten: één e en één t.
 MORFOLOGIK_RULE_NL_NL | Ostrom | Ostrom liet juist zien dat het ook anders kan.
 MORFOLOGIK_RULE_NL_NL | Ostrom | Wat zou Ostrom zeggen over een dorp dat samen een visvijver beheert?
 MORFOLOGIK_RULE_NL_NL | Personaal | Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. 
+MORFOLOGIK_RULE_NL_NL | Ruimtekat | De Ruimtekat
+MORFOLOGIK_RULE_NL_NL | Ruimtekat | Hoe laat is De Ruimtekat afgelopen?
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Spanjereis | Afleidingen van aardrijkskundige namen houden de hoofdletter: Amsterdams, Fries, Nederlandse. Bij een voorvoegsel voor een naam komt er een koppelteken en houdt
