@@ -196,7 +196,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '8bced54559';
+const BOUW = 'c90d187d5b';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -2382,9 +2382,13 @@ itemHtml=function(it){
   const o=it.opdr, spreek=o.soort==='spreek';
   return `<div class="vraag">${o.taak}</div>
     <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld</summary><div class="leestekst">${o.voorbeeld}</div></details>
-    <label class="label">${spreek?'Oefen het hardop: zeg het tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Schrijf nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
-    <textarea id="eigen" rows="${spreek?3:6}" placeholder="${spreek?'Mijn steekwoorden…':'Mijn tekst…'}" autocapitalize="sentences"></textarea>
-    <div id="opdrCheck" hidden><label class="label">Kijk je eigen ${spreek?'verhaal':'tekst'} na. Vink aan wat je goed hebt gedaan.</label>${o.check.map((c,i)=>`<label class="checkrij"><input type="checkbox" data-i="${i}"> ${c}</label>`).join('')}</div>`;
+    <div class="opdrstap"><b>Stap 1 · Plan.</b> ${spreek?'Bedenk wat je gaat zeggen':'Bedenk wat je gaat schrijven'}: voor wie is het, wat wil je vertellen (twee of drie punten) en in welke volgorde?
+      <textarea id="plan" rows="2" placeholder="Mijn plan in steekwoorden (mag ook leeg)…" aria-label="Mijn plan"></textarea></div>
+    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Schrijf nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
+    <textarea id="eigen" rows="${spreek?3:6}" placeholder="${spreek?'Mijn steekwoorden…':'Mijn tekst…'}" autocapitalize="sentences" oninput="opdrTel()"></textarea>
+    ${spreek?'':'<p class="klein zacht" id="opdrTel">0 woorden</p>'}
+    <p class="klein zacht">Je plan en je tekst blijven op dit scherm. We bewaren ze niet en sturen ze nergens heen.</p>
+    <div id="opdrCheck" hidden><div id="opdrApp"></div><label class="label"><b>Stap 3 · Kijk na.</b> Kijk je eigen ${spreek?'verhaal':'tekst'} na. Vink aan wat je goed hebt gedaan.</label>${o.check.map((c,i)=>`<label class="checkrij"><input type="checkbox" data-i="${i}"> ${c}</label>`).join('')}</div>`;
 };
 // stap 1: zelf schrijven of hardop oefenen; stap 2: nakijken met de checklist
 function opdrachtStap(){
@@ -2392,7 +2396,8 @@ function opdrachtStap(){
   if(Q.ofase===1){
     const tekst=($('#eigen').value||'').trim(), n=tekst?tekst.split(/\s+/).length:0;
     if(o.soort!=='spreek'&&n<(o.min||10)){ Q.ofase=0; melding(`Schrijf eerst je tekst: minstens ${o.min||10} woorden (nu ${n}).`); return }
-    $('#eigen').disabled=true; $('#opdrCheck').hidden=false; $('#kCheck').textContent='Klaar met nakijken'; return;
+    $('#eigen').disabled=true; if($('#plan')) $('#plan').disabled=true; $('#opdrCheck').hidden=false; $('#kCheck').textContent='Klaar met nakijken';
+    if(o.soort!=='spreek') $('#opdrApp').innerHTML=opdrAppCheck(tekst,o); return;
   }
   const vink=$$('#opdrCheck input'); const aantal=vink.filter(x=>x.checked).length, alles=aantal===vink.length;
   // tweede ronde: wie nog niet alles heeft, verbetert eerst één punt en kijkt dan opnieuw na
@@ -2404,6 +2409,22 @@ function opdrachtStap(){
     $('#kCheck').textContent='Klaar met verbeteren'; return;
   }
   opdrachtAf();
+}
+// Woorden tellen tijdens het schrijven
+function opdrTel(){ const t=$('#eigen'), n=$('#opdrTel'); if(t&&n){ const k=zcWoorden(t.value).length; n.textContent=k+(k===1?' woord':' woorden') } }
+// Gratis check door de app (gedeelde zelfcheck van Op Niveau): lengte, signaalwoorden en hoofdletters/punten.
+// Telt nooit mee voor het niveau; de tekst wordt niet bewaard of verstuurd (alleen hier op het scherm gelezen).
+const OPDR_KERN=[[/volgordewoorden|eerst, dan|eerst, daarna|tot slot/i,'eerst|daarna|dan|vervolgens|tot slot|ten slotte'],[/aanhef/i,'beste|lieve|geachte|hoi|hallo'],
+  [/groet/i,'groet|groeten|groetjes|liefs'],[/want|omdat|reden/i,'want|omdat|doordat|daarom|dus'],[/maar|tegenargument|andere kant/i,'maar|echter|toch|hoewel'],[/conclusie|kortom|samenvat/i,'kortom|dus|concluderend|samenvattend'],[/met "u"/i,'u|uw']];
+function opdrAppCheck(tekst,o){
+  const kern=[]; OPDR_KERN.forEach(([re,k])=>{ if(o.check.some(c=>re.test(c))&&!kern.includes(k)) kern.push(k) });
+  const r=zcBeoordeel(tekst,{kern,min:o.min||0,max:o.max||0}); const zin=zcAdvies(r,{min:o.min,max:o.max},[]).filter(z=>!/^Sterk!/.test(z));
+  const zinnen=String(tekst).split(/(?<=[.!?])\s+/).map(z=>z.trim()).filter(Boolean);
+  const zonderHoofdletter=zinnen.filter(z=>/^[a-zà-ÿ]/.test(z)&&!/^'s /.test(z)).length, zonderPunt=/[.!?"”)]$/.test(String(tekst).trim())?0:1;
+  if(zonderHoofdletter) zin.push(zonderHoofdletter===1?'Eén zin begint niet met een hoofdletter.':`${zonderHoofdletter} zinnen beginnen niet met een hoofdletter.`);
+  if(zonderPunt) zin.push('Je laatste zin eindigt nog niet met een punt, vraagteken of uitroepteken.');
+  const tekstje=zin.length?zin.slice(0,3).map(z=>`<li>${zcEsc(z.replace(/^Je noemde (.*) nog niet\.$/,'Je gebruikte nog geen woord als $1.').replace(/"([^"|]+)"/g,'"$1"'))}</li>`).join(''):'<li>De app ziet geen punten om te verbeteren. Kijk nu zelf na met de lijst.</li>';
+  return `<div class="fb hint opdrapp"><b>Check van de app</b> <span class="klein zacht">(telt niet mee)</span><ul>${tekstje}</ul></div>`;
 }
 function opdrachtAf(){
   const it=Q.it, o=it.opdr; if(Q.klaar) return;
@@ -8235,6 +8256,115 @@ LUISTER_ERBIJ(12,[
     if(it.vorm==='tik'&&ok[id]&&!ok[id](it.v)) it=_maakItemTekstTik(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
     return it };
 })();
+
+// ===== Zelfcheck: open opdracht zelf nakijken (gedeeld bestand, in elk vak gelijk) =====
+// Regel (Sander 12-12): open schrijf-, spreek- en uitlegopdrachten blijven. De app geeft een gratis check
+// (kernwoorden, lengte, checklist) en een kort advies. Het telt NOOIT mee voor het niveau.
+// De tekst van het kind wordt NOOIT opgeslagen of verstuurd: geen S-veld, geen localStorage, geen server, geen AI.
+//
+// Gebruik:
+//   html = zcHtml('uniek-id', {
+//     vraag: 'Leg uit hoe een plant voedsel maakt.',
+//     kern: ['fotosynthese', 'zonlicht|licht', 'bladgroen|chlorofyl'],   // | = één van deze woorden is goed
+//     begrippen: ['fotosynthese'],          // optioneel: uitleg uit begrippen.json bij een gemist woord
+//     min: 30, max: 120,                    // aantal woorden (optioneel)
+//     checklist: ['Ik begin met een duidelijke zin.', 'Ik noem een voorbeeld.'],
+//     voorbeeld: 'Een plant maakt voedsel met ...',  // optioneel, pas zichtbaar na de check
+//     spreken: false,                       // true: kind spreekt het uit en vinkt alleen de checklist af (geen tekstvak)
+//     klaar: r => {}                        // optioneel: krijgt alleen getallen {woorden, kern, kernGoed, vinkjes, vinkjesTotaal}
+//   });
+//   Zet html in de pagina; de knop roept zcNakijken('uniek-id') aan.
+//   Begrippen laden (eenmalig, optioneel): zcLaadBegrippen('begrippen/begrippen.json').
+
+const ZC = { opdr: {}, begrip: {} };
+
+function zcLaadBegrippen(url) {
+  return fetch(url).then(r => r.ok ? r.json() : null).then(j => { if (j && j.begrippen) Object.assign(ZC.begrip, j.begrippen); }).catch(() => {});
+}
+
+// kleine letters, zonder accenten en leestekens
+function zcNorm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s-]/g, ' '); }
+function zcWoorden(t) { return zcNorm(t).split(/\s+/).filter(Boolean); }
+
+// Komt een kernwoord voor? Ook verbogen vormen tellen (planten, plantje, verdampt): de stam moet aan het begin van een woord staan.
+function zcBevat(woorden, kern) {
+  return String(kern).split('|').some(k => {
+    const delen = zcWoorden(k); if (!delen.length) return false;
+    const stam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
+    if (delen.length === 1) { const s = stam(delen[0]); return woorden.some(w => w === delen[0] || (s.length >= 4 && w.startsWith(s))); }
+    const zin = ' ' + woorden.join(' ') + ' ';
+    return zin.includes(' ' + delen.join(' ') + ' ');   // woordgroep: precies zo
+  });
+}
+
+// De check zelf: alleen getallen en lijsten met kernwoorden, nooit de tekst
+function zcBeoordeel(tekst, o) {
+  const w = zcWoorden(tekst), n = w.length;
+  const kern = o.kern || [], mist = kern.filter(k => !zcBevat(w, k));
+  const r = { woorden: n, kern: kern.length, kernGoed: kern.length - mist.length, mist: mist.map(k => String(k).split('|')[0]) };
+  r.teKort = !o.spreken && o.min ? n < o.min : false;
+  r.teLang = !o.spreken && o.max ? n > o.max : false;
+  return r;
+}
+
+// Kort advies, hoogstens drie zinnen, het belangrijkste eerst
+function zcAdvies(r, o, open) {
+  const zinnen = [];
+  if (!o.spreken && r.woorden === 0) return ['Schrijf eerst je antwoord in het vak.'];
+  if (r.teKort) zinnen.push(`Schrijf nog wat meer: minstens ${o.min} woorden. Nu zijn het er ${r.woorden}.`);
+  if (r.mist.length) {
+    const m = r.mist.slice(0, 2), b = m.map(k => ZC.begrip[k] && ZC.begrip[k].uitleg).find(Boolean);
+    zinnen.push(`Je noemde ${m.map(k => '"' + k + '"').join(' en ')} nog niet.` + (b && (o.begrippen || []).includes(m[0]) ? ` Weet je nog? ${m[0]}: ${b}` : ''));
+  }
+  if (open.length) zinnen.push('Kijk nog eens naar dit punt van de lijst: "' + open[0].replace(/\.$/, '') + '".');
+  if (r.teLang && zinnen.length < 3) zinnen.push(`Maak het wat korter: hoogstens ${o.max} woorden.`);
+  if (!zinnen.length) zinnen.push(o.spreken ? 'Goed gedaan! Je hebt alles van de lijst gedaan.' : 'Sterk! Je gebruikte de belangrijke woorden en je antwoord is goed van lengte.');
+  return zinnen.slice(0, 3);
+}
+
+const zcEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function zcHtml(id, o) {
+  ZC.opdr[id] = o;
+  const lijst = (o.checklist || []).map((c, i) => `<label class="zcvink"><input type="checkbox" id="zc-${zcEsc(id)}-v${i}"> ${zcEsc(c)}</label>`).join('');
+  const lengte = !o.spreken && (o.min || o.max) ? `<p class="klein zacht">${o.min && o.max ? `${o.min} tot ${o.max} woorden` : o.min ? `minstens ${o.min} woorden` : `hoogstens ${o.max} woorden`} · <span id="zc-${zcEsc(id)}-n">0 woorden</span></p>` : '';
+  return `<div class="zelfcheck kaart" id="zc-${zcEsc(id)}">
+    ${o.vraag ? `<p><b>${zcEsc(o.vraag)}</b></p>` : ''}
+    ${o.spreken ? '<p class="klein zacht">Zeg je antwoord hardop, tegen iemand thuis of tegen jezelf. Vink daarna af wat je gedaan hebt.</p>'
+      : `<textarea id="zc-${zcEsc(id)}-t" rows="6" autocomplete="off" aria-label="Jouw antwoord" data-zc-tel="${zcEsc(id)}"></textarea>${lengte}`}
+    ${lijst ? `<div class="zclijst"><p class="klein"><b>Controleer zelf:</b></p>${lijst}</div>` : ''}
+    <button class="knop" type="button" data-zc-na="${zcEsc(id)}">Kijk mijn antwoord na</button>
+    <div class="zcadvies" id="zc-${zcEsc(id)}-a" aria-live="polite"></div>
+    <p class="klein zacht">Je antwoord blijft op dit scherm. We bewaren het niet en sturen het nergens heen. Dit telt niet mee voor je niveau.</p>
+  </div>`;
+}
+
+function zcTel(id) {
+  const t = document.getElementById('zc-' + id + '-t'), n = document.getElementById('zc-' + id + '-n');
+  if (t && n) { const k = zcWoorden(t.value).length; n.textContent = k + (k === 1 ? ' woord' : ' woorden'); }
+}
+
+function zcNakijken(id) {
+  const o = ZC.opdr[id]; if (!o) return;
+  const t = document.getElementById('zc-' + id + '-t'), tekst = t ? t.value : '';
+  const r = zcBeoordeel(tekst, o);
+  const vinkjes = (o.checklist || []).map((c, i) => { const v = document.getElementById('zc-' + id + '-v' + i); return v && v.checked; });
+  const open = (o.checklist || []).filter((c, i) => !vinkjes[i]);
+  const zinnen = zcAdvies(r, o, open);
+  const a = document.getElementById('zc-' + id + '-a');
+  if (a) a.innerHTML = `<div class="zcuitkomst">${zinnen.map(z => `<p>${zcEsc(z)}</p>`).join('')}</div>`
+    + (o.voorbeeld && (o.spreken || r.woorden) ? `<details class="zcvoorbeeld"><summary>Bekijk een voorbeeldantwoord</summary><p>${zcEsc(o.voorbeeld)}</p></details>` : '');
+  if (typeof o.klaar === 'function') o.klaar({ woorden: r.woorden, kern: r.kern, kernGoed: r.kernGoed, vinkjes: vinkjes.filter(Boolean).length, vinkjesTotaal: vinkjes.length });
+}
+
+// Geen onclick/oninput in de HTML (strenge CSP met alleen gehashte scripts): één luisteraar voor alle zelfchecks
+if (typeof document !== 'undefined' && !ZC.luistert) {
+  ZC.luistert = true;
+  document.addEventListener('input', e => { const id = e.target && e.target.dataset && e.target.dataset.zcTel; if (id) zcTel(id); });
+  document.addEventListener('click', e => { const k = e.target && e.target.closest && e.target.closest('[data-zc-na]'); if (k) zcNakijken(k.dataset.zcNa); });
+}
+
+if (typeof module !== 'undefined') module.exports = { zcNorm, zcWoorden, zcBevat, zcBeoordeel, zcAdvies, zcHtml, ZC };
 
 // ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij taal is dat de regel of de

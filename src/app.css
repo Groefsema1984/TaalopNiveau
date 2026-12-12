@@ -562,3 +562,7 @@ details.voorbeeld .leestekst{margin-top:8px}
 .flitswoord.weg{color:var(--zacht);font-size:22px;font-weight:400}
 .opties.flitswacht{visibility:hidden}
 .flitsopnieuw{margin:-6px 0 12px}
+/* schrijfopdracht in stappen: plannen, schrijven, nakijken (ronde 9) */
+.opdrstap{margin:10px 0;font-size:16px}
+.opdrstap textarea{margin-top:6px}
+.opdrapp ul{margin:6px 0 0 18px;padding:0}

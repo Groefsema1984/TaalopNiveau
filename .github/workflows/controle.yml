@@ -31,6 +31,8 @@ jobs:
         run: node tools/lengtecheck.js
       - name: Twijfelgevallen Taaladvies (nooit een toegestane vorm als fout)
         run: node tools/twijfelcheck.js
+      - name: Zelfcheck open opdrachten (gedeelde module, bewaart en verstuurt niets)
+        run: node tools/zelfchecktest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Server (Code.gs) met een nagebootste Sheet

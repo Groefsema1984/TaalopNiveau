@@ -54,6 +54,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.fill('#eigen','Ik vind dat er een dag zonder huiswerk moet komen, want dan heb je tijd om te sporten. Bovendien ben je dan uitgerust. Toch kan huiswerk soms helpen. Daarom vind ik één dag zonder huiswerk goed. Ook kun je dan afspreken met vrienden of muziek maken. Natuurlijk moet je wel blijven oefenen voor toetsen, maar dat kan op de andere dagen. Zo blijft er genoeg tijd over voor andere dingen.');
   await p.locator('#kCheck').click(); await p.waitForTimeout(100);
   ok(await p.locator('#opdrCheck').isVisible(),'na het schrijven: zelf nakijken met de checklist');
+  ok(await p.locator('#plan').count()===1&&/Stap 1/.test(await p.locator('.opdrstap').innerText()),'stap 1: eerst plannen (steekwoorden, mag leeg)');
+  ok(/\d+ woorden/.test(await p.locator('#opdrTel').innerText()),'woorden tellen tijdens het schrijven');
+  ok(/Check van de app/.test(await p.locator('#opdrApp').innerText()),'na het schrijven: gratis check van de app (telt niet mee)');
+  ok(await p.evaluate(()=>!JSON.stringify(S).includes('dag zonder huiswerk')&&!JSON.stringify(localStorage).includes('dag zonder huiswerk')),'de tekst van het kind wordt nergens bewaard');
+  ok(await p.evaluate(()=>/hoofdletter/.test(opdrAppCheck('ik ga naar school. daarna ga ik spelen.',{check:['Ik gebruik volgordewoorden.'],min:5}))&&/eerst/.test(opdrAppCheck('Ik ga naar school. Ik speel.',{check:['Ik gebruik volgordewoorden, zoals eerst en daarna.'],min:3}))),'de check ziet ontbrekende hoofdletters en volgordewoorden');
   const vk=p.locator('#opdrCheck input'); for(let i=0;i<await vk.count()-1;i++) await vk.nth(i).check();
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/schrijfopdracht.png',fullPage:true});
   await p.locator('#kCheck').click(); await p.waitForTimeout(200);
