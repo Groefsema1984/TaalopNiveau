@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5953cd2239';
+const BOUW = '8c0abd7049';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -2389,12 +2389,12 @@ itemHtml=function(it){
   if(it.vorm!=='opdracht') return _itemHtmlOpdr(it);
   const o=it.opdr, spreek=o.soort==='spreek';
   return `<div class="vraag">${o.taak}</div>
-    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld</summary><div class="leestekst">${o.voorbeeld}</div></details>
+    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld.</summary><div class="leestekst">${o.voorbeeld}</div></details>
     <div class="opdrstap"><b>Stap 1 · Plan.</b> ${spreek?'Bedenk wat je gaat zeggen':'Bedenk wat je gaat schrijven'}: voor wie is het, wat wil je vertellen (twee of drie punten) en in welke volgorde?
       <textarea id="plan" rows="2" placeholder="Mijn plan in steekwoorden (mag ook leeg)…" aria-label="Mijn plan"></textarea></div>
-    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Schrijf nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
+    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Typ nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
     <textarea id="eigen" rows="${spreek?3:6}" placeholder="${spreek?'Mijn steekwoorden…':'Mijn tekst…'}" autocapitalize="sentences" oninput="opdrTel()"></textarea>
-    ${spreek?'':'<p class="klein zacht" id="opdrTel">0 woorden</p>'}
+    ${spreek?'':'<p class="klein zacht" id="opdrTel" aria-hidden="true">0 woorden</p>'}
     <p class="klein zacht">Je plan en je tekst blijven op dit scherm. We bewaren ze niet en sturen ze nergens heen.</p>
     <div id="opdrCheck" hidden><div id="opdrApp"></div><label class="label"><b>Stap 3 · Kijk na.</b> Kijk je eigen ${spreek?'verhaal':'tekst'} na. Vink aan wat je goed hebt gedaan.</label>${o.check.map((c,i)=>`<label class="checkrij"><input type="checkbox" data-i="${i}"> ${c}</label>`).join('')}</div>`;
 };

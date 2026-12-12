@@ -33,12 +33,12 @@ itemHtml=function(it){
   if(it.vorm!=='opdracht') return _itemHtmlOpdr(it);
   const o=it.opdr, spreek=o.soort==='spreek';
   return `<div class="vraag">${o.taak}</div>
-    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld</summary><div class="leestekst">${o.voorbeeld}</div></details>
+    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld.</summary><div class="leestekst">${o.voorbeeld}</div></details>
     <div class="opdrstap"><b>Stap 1 · Plan.</b> ${spreek?'Bedenk wat je gaat zeggen':'Bedenk wat je gaat schrijven'}: voor wie is het, wat wil je vertellen (twee of drie punten) en in welke volgorde?
       <textarea id="plan" rows="2" placeholder="Mijn plan in steekwoorden (mag ook leeg)…" aria-label="Mijn plan"></textarea></div>
-    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Schrijf nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
+    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Typ nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
     <textarea id="eigen" rows="${spreek?3:6}" placeholder="${spreek?'Mijn steekwoorden…':'Mijn tekst…'}" autocapitalize="sentences" oninput="opdrTel()"></textarea>
-    ${spreek?'':'<p class="klein zacht" id="opdrTel">0 woorden</p>'}
+    ${spreek?'':'<p class="klein zacht" id="opdrTel" aria-hidden="true">0 woorden</p>'}
     <p class="klein zacht">Je plan en je tekst blijven op dit scherm. We bewaren ze niet en sturen ze nergens heen.</p>
     <div id="opdrCheck" hidden><div id="opdrApp"></div><label class="label"><b>Stap 3 · Kijk na.</b> Kijk je eigen ${spreek?'verhaal':'tekst'} na. Vink aan wat je goed hebt gedaan.</label>${o.check.map((c,i)=>`<label class="checkrij"><input type="checkbox" data-i="${i}"> ${c}</label>`).join('')}</div>`;
 };
