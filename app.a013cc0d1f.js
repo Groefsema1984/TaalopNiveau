@@ -196,7 +196,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'bd42f48dde';
+const BOUW = 'a013cc0d1f';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1585,6 +1585,7 @@ LDS.slice(NIEUW_BEGIN_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10) });
 // één klank zijn (aa, oo, oe) staan in één hokje. Bij woord maken tikt het kind de klanken in de goede volgorde.
 const NIEUW_BLOK_LDS=LDS.length;
 // [woord, klanken, plaatje]: woorden van minstens drie klanken, zonder dubbele klank (dan is de tikvolgorde eenduidig) en met een plaatje dat maar één ding kan zijn
+// Sleutelplaatjes die twee namen kunnen hebben (🌹 roos/bloem, 🕸️ web/spinnenweb, 🐈 kat/poes) zijn vervangen: bij klankvragen telt het woord dat het kind zelf bedenkt.
 const LEESBLOKKEN=[
   {nr:1,nieuw:['i','k','m','s','p'],letters:'i, k, m, s, p',woorden:[]},
   {nr:2,nieuw:['aa','r','e','v','n'],letters:'aa, r, e, v, n',woorden:[['raam',['r','aa','m'],'🪟'],['vis',['v','i','s'],'🐟'],['vaas',['v','aa','s'],'🏺'],['mes',['m','e','s'],'🔪'],['kip',['k','i','p'],'🐔'],['pen',['p','e','n'],'🖊️'],['kaas',['k','aa','s'],'🧀'],['maan',['m','aa','n'],'🌙'],['spin',['s','p','i','n'],'🕷️']]},
@@ -1623,10 +1624,10 @@ LDS.slice(NIEUW_BLOK_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,12) });
 // Bij elke letter hoort een woord met een plaatje waarin je die klank duidelijk hoort. Het kind luistert (🔊) en tikt de letter.
 // Blok 1 t/m 7 = de letters tot het letterfeest; blok 8 (ch, sch, ng, nk) komt daarna.
 const SLEUTEL={i:['vis','🐟',['v','i','s'],'midden'],k:['kip','🐔',['k','i','p'],'begin'],m:['maan','🌙',['m','aa','n'],'begin'],s:['sok','🧦',['s','o','k'],'begin'],p:['pen','🖊️',['p','e','n'],'begin'],
-  aa:['kaas','🧀',['k','aa','s'],'midden'],r:['roos','🌹',['r','oo','s'],'begin'],e:['bed','🛏️',['b','e','d'],'midden'],v:['vos','🦊',['v','o','s'],'begin'],n:['neus','👃',['n','eu','s'],'begin'],
+  aa:['kaas','🧀',['k','aa','s'],'midden'],r:['raam','🪟',['r','aa','m'],'begin'],e:['bed','🛏️',['b','e','d'],'midden'],v:['vos','🦊',['v','o','s'],'begin'],n:['neus','👃',['n','eu','s'],'begin'],
   t:['tent','⛺',['t','e','n','t'],'begin'],ee:['been','🦵',['b','ee','n'],'midden'],b:['bal','⚽',['b','a','l'],'begin'],oo:['boom','🌳',['b','oo','m'],'midden'],d:['deur','🚪',['d','eu','r'],'begin'],
-  oe:['koe','🐄',['k','oe'],'eind'],z:['zon','☀️',['z','o','n'],'begin'],ij:['bij','🐝',['b','ij'],'eind'],h:['hoed','🎩',['h','oe','d'],'begin'],w:['web','🕸️',['w','e','b'],'begin'],
-  o:['sok','🧦',['s','o','k'],'midden'],a:['kat','🐈',['k','a','t'],'midden'],u:['bus','🚌',['b','u','s'],'midden'],j:['jas','🧥',['j','a','s'],'begin'],eu:['neus','👃',['n','eu','s'],'midden'],
+  oe:['koe','🐄',['k','oe'],'eind'],z:['zon','☀️',['z','o','n'],'begin'],ij:['bij','🐝',['b','ij'],'eind'],h:['hoed','🎩',['h','oe','d'],'begin'],w:['wolk','☁️',['w','o','l','k'],'begin'],
+  o:['sok','🧦',['s','o','k'],'midden'],a:['bal','⚽',['b','a','l'],'midden'],u:['bus','🚌',['b','u','s'],'midden'],j:['jas','🧥',['j','a','s'],'begin'],eu:['neus','👃',['n','eu','s'],'midden'],
   ie:['mier','🐜',['m','ie','r'],'midden'],l:['lamp','💡',['l','a','m','p'],'begin'],ou:['hout','🪵',['h','ou','t'],'midden'],uu:['vuur','🔥',['v','uu','r'],'midden'],g:['geit','🐐',['g','ei','t'],'begin'],
   au:['auto','🚗',['au','t','o'],'begin'],ui:['huis','🏠',['h','ui','s'],'midden'],f:['fiets','🚲',['f','ie','t','s'],'begin'],ei:['geit','🐐',['g','ei','t'],'midden']};
 Object.assign(SLEUTEL,{ch:['acht','8️⃣',['a','ch','t'],'midden'],sch:['schaap','🐑',['sch','aa','p'],'begin'],ng:['ring','💍',['r','i','ng'],'eind'],nk:['bank','🛋️',['b','a','nk'],'eind']});
@@ -4505,7 +4506,7 @@ ZD(Z_('Z6.lv',6,'zinsdelen','Het lijdend voorwerp',ZINSDEEL_UITLEG.lv,{verwar:['
  '[bb:Gisteren] [pv:vonden] [o:wij] [lv:een portemonnee] [bb:op straat].','[o:Opa] [pv:repareert] [lv:mijn fiets].','[pv:Heb] [o:jij] [lv:mijn sleutels] [wg:gezien]?','[o:De kinderen] [pv:bouwen] [lv:een zandkasteel] [bb:op het strand].']);
 T(Z_('Z6.woordsoorten',6,'woordsoorten','Voorzetsels, voegwoorden en telwoorden','Een voorzetsel zegt vaak waar iets is: op, in, onder, naast, achter. Een voegwoord verbindt zinnen: en, maar, want, omdat, als, dat. Een telwoord geeft een aantal of volgorde: drie, veel, eerste.',{tag:'woordsoort'}),[
  'Tik het voorzetsel aan.|De kat ligt *onder* de tafel.|Onder zegt waar de kat ligt.','Tik het voegwoord aan.|Ik blijf thuis *omdat* ik ziek ben.|Omdat verbindt twee zinnen.',
- 'Tik het telwoord aan.|In de klas zitten *achtentwintig* kinderen.|Achtentwintig is een aantal.','Tik het voorzetsel aan.|We fietsen *langs* de rivier.|Langs is een voorzetsel.',
+ 'Tik het telwoord aan.|In de klas zitten *dertig* kinderen.|Dertig is een aantal.','Tik het voorzetsel aan.|We fietsen *langs* de rivier.|Langs is een voorzetsel.',
  'Tik het voegwoord aan.|Ze lacht *maar* ze is verdrietig.|Maar verbindt twee zinnen.','Tik het telwoord aan.|Mila werd *tweede* bij de wedstrijd.|Tweede geeft een volgorde.',
  'Tik het voorzetsel aan.|De kat ligt *onder* de bank.|Onder zegt waar de kat ligt.','Tik het voegwoord aan.|Ik weet *dat* je gelijk hebt.|Dat verbindt hier twee zinnen.']);
 SB(Z_('Z6.formuleren',6,'formuleren','Zoek de zin die niet goed loopt','Lees elke zin alsof je hem hardop voorleest. Loopt hij niet, staat er iets dubbel, of klopt de verwijzing niet? Dan is dat de fout.',{tag:'stijl',vrij:true}),[

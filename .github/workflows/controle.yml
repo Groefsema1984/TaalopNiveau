@@ -29,6 +29,8 @@ jobs:
         run: node tools/woordcheck.js
       - name: Goed antwoord is niet vaak het langste (lengtecheck, grens 40%)
         run: node tools/lengtecheck.js
+      - name: Twijfelgevallen Taaladvies (nooit een toegestane vorm als fout)
+        run: node tools/twijfelcheck.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Server (Code.gs) met een nagebootste Sheet

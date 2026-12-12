@@ -210,7 +210,7 @@ ZD(Z_('Z6.lv',6,'zinsdelen','Het lijdend voorwerp',ZINSDEEL_UITLEG.lv,{verwar:['
  '[bb:Gisteren] [pv:vonden] [o:wij] [lv:een portemonnee] [bb:op straat].','[o:Opa] [pv:repareert] [lv:mijn fiets].','[pv:Heb] [o:jij] [lv:mijn sleutels] [wg:gezien]?','[o:De kinderen] [pv:bouwen] [lv:een zandkasteel] [bb:op het strand].']);
 T(Z_('Z6.woordsoorten',6,'woordsoorten','Voorzetsels, voegwoorden en telwoorden','Een voorzetsel zegt vaak waar iets is: op, in, onder, naast, achter. Een voegwoord verbindt zinnen: en, maar, want, omdat, als, dat. Een telwoord geeft een aantal of volgorde: drie, veel, eerste.',{tag:'woordsoort'}),[
  'Tik het voorzetsel aan.|De kat ligt *onder* de tafel.|Onder zegt waar de kat ligt.','Tik het voegwoord aan.|Ik blijf thuis *omdat* ik ziek ben.|Omdat verbindt twee zinnen.',
- 'Tik het telwoord aan.|In de klas zitten *achtentwintig* kinderen.|Achtentwintig is een aantal.','Tik het voorzetsel aan.|We fietsen *langs* de rivier.|Langs is een voorzetsel.',
+ 'Tik het telwoord aan.|In de klas zitten *dertig* kinderen.|Dertig is een aantal.','Tik het voorzetsel aan.|We fietsen *langs* de rivier.|Langs is een voorzetsel.',
  'Tik het voegwoord aan.|Ze lacht *maar* ze is verdrietig.|Maar verbindt twee zinnen.','Tik het telwoord aan.|Mila werd *tweede* bij de wedstrijd.|Tweede geeft een volgorde.',
  'Tik het voorzetsel aan.|De kat ligt *onder* de bank.|Onder zegt waar de kat ligt.','Tik het voegwoord aan.|Ik weet *dat* je gelijk hebt.|Dat verbindt hier twee zinnen.']);
 SB(Z_('Z6.formuleren',6,'formuleren','Zoek de zin die niet goed loopt','Lees elke zin alsof je hem hardop voorleest. Loopt hij niet, staat er iets dubbel, of klopt de verwijzing niet? Dan is dat de fout.',{tag:'stijl',vrij:true}),[
