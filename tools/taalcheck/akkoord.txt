@@ -885,6 +885,7 @@ NL_SIMPLE_REPLACE_ZJ | zj | garage is een leenwoord. g klinkt als zj. Onthoud he
 NL_SIMPLE_REPLACE_ZJ | zj | genre is een leenwoord. g klinkt als zj. Onthoud het woordbeeld.
 NL_SIMPLE_REPLACE__ | ~ | Welk werkwoord hoort erbij? "Een beroep ~ op iemand."
 NL_SIMPLE_REPLACE__ | ~ | Welk werkwoord hoort erbij? "Een besluit ~."
+NL_SIMPLE_REPLACE__ | ~ | Welk werkwoord hoort erbij? "Een fout ~."
 NL_SIMPLE_REPLACE__ | ~ | Welk werkwoord hoort erbij? "Een rol ~."
 NL_SIMPLE_REPLACE__ | ~ | Welk werkwoord hoort erbij? "Een vraag ~."
 NL_SIMPLE_REPLACE__ | ~ | Welk werkwoord hoort erbij? "Rekening ~ met iets."
