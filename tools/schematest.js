@@ -35,6 +35,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // in een toets geen schema
   ok(await p.evaluate(()=>maakItem('S5.ww-vt',{trede:3,vorm:'schema',bron:'toets'}).vorm)==='open','in een toets wordt het schema een open vraag');
   // alle niveaus: ook op niveau 1 en 10 een leeropdracht, en die toont zonder fouten
+  // ook als de afwisselregel een andere vorm kiest (twee keer meerkeuze achter elkaar), blijft de leeropdracht staan
+  { const r=await p.evaluate(()=>{ const oud=SES; const id=LDS.find(l=>l.niv===10&&l.dom==='S').id; let lo=true,vorm=''; for(let k=0;k<40;k++){ SES={soort:'oefen',vormen:['mc','mc']}; S.ld={}; S.lo={}; const a=itemVoor(id); if(!a.leeropdracht){ lo=false; vorm=a.vorm } } SES=oud; return {lo,vorm:vorm||'40 keer goed',id} });
+    ok(r.lo,'leeropdracht blijft bij een andere vorm na twee keer meerkeuze ('+r.id+', '+r.vorm+')') }
   for(const n of [1,10]){ const r=await p.evaluate(n=>{ S.ld={}; S.lo={}; const id=LDS.find(l=>l.niv===n&&l.dom==='S').id; const a=itemVoor(id); const h=leeropdrachtHtml(a); return {ok:!!a.leeropdracht&&!/undefined|NaN/.test(h),id,lo:!!a.leeropdracht,h:h.replace(/<[^>]+>/g,' ').slice(0,400)} },n); ok(r.ok,'leeropdracht ook op niveau '+n+(r.ok?'':' ('+r.id+', leeropdracht='+r.lo+': '+r.h+')')) }
   // woordenschat die blijft: elk woord krijgt een eigen herhaalplanning
   const wl=await p.evaluate(()=>{ S.wl={}; S.lo={W5x:1}; startOefen({modus:'ld',niv:5,ld:'W5.woordenlijn-schooltaal'}); let it=Q.it; if(it.vorm==='koppel'){ it=maakItem(it.ld,{trede:3,vorm:'mc',bron:'oefen'}); Q.it=it }
