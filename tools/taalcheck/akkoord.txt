@@ -493,6 +493,7 @@ MORFOLOGIK_RULE_NL_NL | eu | oe, ie, ui, eu, ei en ou
 MORFOLOGIK_RULE_NL_NL | eu- | Goed is bene- of eu-.
 MORFOLOGIK_RULE_NL_NL | f-gat | 1Het was de viool van zijn grootvader geweest, en daarvóór van diens vader. Toen Elias hem als twaalfjarige kreeg, zat er een barst in het blad, van de kam tot 
 MORFOLOGIK_RULE_NL_NL | f-gat | Het was de viool van zijn grootvader geweest, en daarvóór van diens vader. Toen Elias hem als twaalfjarige kreeg, zat er een barst in het blad, van de kam tot a
+MORFOLOGIK_RULE_NL_NL | f-ie-t-s | Lees klank voor klank: f-ie-t-s.
 MORFOLOGIK_RULE_NL_NL | fietsde | 2 We fietsde naar het bos.
 MORFOLOGIK_RULE_NL_NL | filterbubbelargument | Hij introduceert een nuancering van het filterbubbelargument.
 MORFOLOGIK_RULE_NL_NL | frankrijk | We gaan op vakantie naar frankrijk.
@@ -716,6 +717,8 @@ MORFOLOGIK_RULE_NL_NL | sj-klank | De sj-klank schrijf je hier als ch: douche.
 MORFOLOGIK_RULE_NL_NL | sj-klank | Machine komt uit het Frans. De sj-klank schrijf je met ch.
 MORFOLOGIK_RULE_NL_NL | sleutul | Hoe schrijf je het? "De ___ (sleutul) ligt op tafel."
 MORFOLOGIK_RULE_NL_NL | sp | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
+MORFOLOGIK_RULE_NL_NL | spel-le-tjes | Lees elk stukje: spel-le-tjes.
+MORFOLOGIK_RULE_NL_NL | spel-le-tjes | Welk woord staat er? spel-le-tjes
 MORFOLOGIK_RULE_NL_NL | ss | Discussie schrijf je met sc en ss.
 MORFOLOGIK_RULE_NL_NL | ss | Na -isch komt sch, niet ss: elektrische.
 MORFOLOGIK_RULE_NL_NL | ss | Na -isch komt sch, niet ss: logische.
