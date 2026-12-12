@@ -1,0 +1,390 @@
+{
+ "versie": 1,
+ "vak": "taal",
+ "bijgewerkt": "2026-12-12",
+ "begrippen": {
+  "klinker": {
+   "uitleg": "Een klank die je met open mond maakt, zoals a, e, i, o, u, aa, oe en ei.",
+   "niv": 1,
+   "ook": []
+  },
+  "medeklinker": {
+   "uitleg": "Een klank waarbij je mond, tong of lippen iets tegenhouden, zoals b, k, m en s.",
+   "niv": 1,
+   "ook": []
+  },
+  "lettergreep": {
+   "uitleg": "Een stukje van een woord met één klinkerklank. Ta-fel heeft twee lettergrepen.",
+   "niv": 2,
+   "ook": []
+  },
+  "zelfstandig naamwoord": {
+   "uitleg": "Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.",
+   "niv": 2,
+   "ook": [
+    "engels"
+   ]
+  },
+  "lidwoord": {
+   "uitleg": "De woorden \"de\", \"het\" en \"een\", die voor een zelfstandig naamwoord staan.",
+   "niv": 2,
+   "ook": [
+    "engels"
+   ]
+  },
+  "meervoud": {
+   "uitleg": "De vorm van een woord voor meer dan één: boek wordt boeken.",
+   "niv": 2,
+   "ook": [
+    "engels"
+   ]
+  },
+  "verkleinwoord": {
+   "uitleg": "Een woord dat iets kleins aanduidt, meestal met -je: huisje, boompje.",
+   "niv": 2,
+   "ook": []
+  },
+  "werkwoord": {
+   "uitleg": "Een woord dat zegt wat iemand doet of wat er gebeurt, zoals lopen of regenen.",
+   "niv": 2,
+   "ook": [
+    "engels"
+   ]
+  },
+  "bijvoeglijk naamwoord": {
+   "uitleg": "Een woord dat iets zegt over een zelfstandig naamwoord: een groot huis.",
+   "niv": 3,
+   "ook": [
+    "engels"
+   ]
+  },
+  "samenstelling": {
+   "uitleg": "Een nieuw woord dat uit twee of meer woorden bestaat, zoals voetbal of fietsbel.",
+   "niv": 3,
+   "ook": []
+  },
+  "stam": {
+   "uitleg": "Het werkwoord zonder -en: van lopen is de stam loop.",
+   "niv": 3,
+   "ook": []
+  },
+  "persoonsvorm": {
+   "uitleg": "Het werkwoord dat verandert als je de zin in een andere tijd of naar meervoud zet.",
+   "niv": 4,
+   "ook": [
+    "engels"
+   ]
+  },
+  "onderwerp": {
+   "uitleg": "Het zinsdeel dat zegt wie of wat iets doet. Het past bij de persoonsvorm.",
+   "niv": 4,
+   "ook": [
+    "engels"
+   ]
+  },
+  "infinitief": {
+   "uitleg": "Het hele werkwoord, zoals het in het woordenboek staat: lopen, werken, zijn.",
+   "niv": 4,
+   "ook": [
+    "engels"
+   ]
+  },
+  "voltooid deelwoord": {
+   "uitleg": "De werkwoordsvorm na \"heb\" of \"ben\", zoals gewerkt, gelopen of gebeld.",
+   "niv": 5,
+   "ook": [
+    "engels"
+   ]
+  },
+  "hulpwerkwoord": {
+   "uitleg": "Een werkwoord dat een ander werkwoord helpt, zoals hebben, zijn, zullen of kunnen.",
+   "niv": 5,
+   "ook": [
+    "engels"
+   ]
+  },
+  "koppelwerkwoord": {
+   "uitleg": "Een werkwoord dat het onderwerp aan een eigenschap koppelt, zoals zijn, worden, blijven, lijken.",
+   "niv": 6,
+   "ook": []
+  },
+  "werkwoordelijk gezegde": {
+   "uitleg": "Alle werkwoorden in een zin samen, als er geen koppelwerkwoord is.",
+   "niv": 6,
+   "ook": []
+  },
+  "naamwoordelijk gezegde": {
+   "uitleg": "Een koppelwerkwoord met wat het onderwerp is of wordt: is ziek, werd kapitein.",
+   "niv": 7,
+   "ook": []
+  },
+  "lijdend voorwerp": {
+   "uitleg": "Het zinsdeel waar iets mee gebeurt. Vraag: wie of wat + gezegde + onderwerp?",
+   "niv": 5,
+   "ook": [
+    "engels"
+   ]
+  },
+  "meewerkend voorwerp": {
+   "uitleg": "Het zinsdeel voor wie iets bedoeld is. Je kunt er meestal \"aan\" of \"voor\" bij zetten.",
+   "niv": 6,
+   "ook": []
+  },
+  "bijwoordelijke bepaling": {
+   "uitleg": "Een zinsdeel dat zegt waar, wanneer, hoe of waarom iets gebeurt.",
+   "niv": 6,
+   "ook": []
+  },
+  "bijvoeglijke bepaling": {
+   "uitleg": "Een woord of woordgroep die iets zegt over een zelfstandig naamwoord en daarbij hoort.",
+   "niv": 8,
+   "ook": []
+  },
+  "voorzetselvoorwerp": {
+   "uitleg": "Een zinsdeel met een vast voorzetsel bij het werkwoord, zoals wachten op of denken aan.",
+   "niv": 10,
+   "ook": []
+  },
+  "voorzetsel": {
+   "uitleg": "Een woord dat vaak een plaats of tijd aangeeft, zoals op, in, onder en na.",
+   "niv": 4,
+   "ook": [
+    "engels"
+   ]
+  },
+  "voegwoord": {
+   "uitleg": "Een woord dat zinnen of woorden verbindt, zoals en, maar, want, omdat en als.",
+   "niv": 5,
+   "ook": [
+    "engels",
+    "begrijpend-lezen"
+   ]
+  },
+  "bijwoord": {
+   "uitleg": "Een woord dat iets zegt over een werkwoord, bijvoeglijk naamwoord of de zin: snel, erg, gisteren.",
+   "niv": 7,
+   "ook": [
+    "engels"
+   ]
+  },
+  "voornaamwoord": {
+   "uitleg": "Een woord dat in de plaats van een naam staat, zoals ik, hij, die of deze.",
+   "niv": 5,
+   "ook": [
+    "engels"
+   ]
+  },
+  "telwoord": {
+   "uitleg": "Een woord dat een aantal of volgorde aangeeft, zoals drie, veel of eerste.",
+   "niv": 6,
+   "ook": []
+  },
+  "hoofdzin": {
+   "uitleg": "Een zin die alleen kan staan en een eigen onderwerp en persoonsvorm heeft.",
+   "niv": 6,
+   "ook": [
+    "engels"
+   ]
+  },
+  "bijzin": {
+   "uitleg": "Een zin die niet alleen kan staan. De persoonsvorm staat meestal achteraan.",
+   "niv": 6,
+   "ook": [
+    "engels"
+   ]
+  },
+  "inversie": {
+   "uitleg": "Het onderwerp staat achter de persoonsvorm: Morgen ga ik in plaats van Ik ga morgen.",
+   "niv": 5,
+   "ook": []
+  },
+  "tegenwoordige tijd": {
+   "uitleg": "De werkwoordstijd voor nu of altijd: ik werk, hij werkt.",
+   "niv": 3,
+   "ook": [
+    "engels"
+   ]
+  },
+  "verleden tijd": {
+   "uitleg": "De werkwoordstijd voor vroeger: ik werkte, hij liep.",
+   "niv": 4,
+   "ook": [
+    "engels"
+   ]
+  },
+  "alinea": {
+   "uitleg": "Een stukje tekst over één deelonderwerp. Na een alinea begint een nieuwe regel.",
+   "niv": 4,
+   "ook": [
+    "begrijpend-lezen"
+   ]
+  },
+  "kernzin": {
+   "uitleg": "De zin die zegt waar een alinea over gaat, vaak de eerste zin.",
+   "niv": 5,
+   "ook": [
+    "begrijpend-lezen"
+   ]
+  },
+  "signaalwoord": {
+   "uitleg": "Een woord dat het verband tussen zinnen laat zien, zoals daarom, maar of ten eerste.",
+   "niv": 5,
+   "ook": [
+    "begrijpend-lezen"
+   ]
+  },
+  "hoofdgedachte": {
+   "uitleg": "Het belangrijkste wat de schrijver met de hele tekst wil zeggen, in één zin.",
+   "niv": 5,
+   "ook": [
+    "begrijpend-lezen"
+   ]
+  },
+  "onderwerp van een tekst": {
+   "uitleg": "Waar de tekst over gaat, in een paar woorden.",
+   "niv": 4,
+   "ook": [
+    "begrijpend-lezen"
+   ]
+  },
+  "tekstsoort": {
+   "uitleg": "Het soort tekst, zoals een verhaal, uitleg, betoog, instructie of nieuwsbericht.",
+   "niv": 4,
+   "ook": [
+    "begrijpend-lezen"
+   ]
+  },
+  "schrijfdoel": {
+   "uitleg": "Wat de schrijver wil: informeren, overtuigen, amuseren of iets laten doen.",
+   "niv": 5,
+   "ook": [
+    "begrijpend-lezen"
+   ]
+  },
+  "feit": {
+   "uitleg": "Iets wat je kunt nagaan en wat waar of niet waar is.",
+   "niv": 4,
+   "ook": [
+    "begrijpend-lezen",
+    "burgerschap"
+   ]
+  },
+  "mening": {
+   "uitleg": "Wat iemand ergens van vindt. Een ander kan het er niet mee eens zijn.",
+   "niv": 4,
+   "ook": [
+    "begrijpend-lezen",
+    "burgerschap"
+   ]
+  },
+  "standpunt": {
+   "uitleg": "De mening die een schrijver of spreker verdedigt.",
+   "niv": 6,
+   "ook": [
+    "begrijpend-lezen",
+    "burgerschap"
+   ]
+  },
+  "argument": {
+   "uitleg": "Een reden die een standpunt ondersteunt.",
+   "niv": 6,
+   "ook": [
+    "begrijpend-lezen",
+    "burgerschap"
+   ]
+  },
+  "tegenargument": {
+   "uitleg": "Een reden tegen het standpunt, die de schrijver noemt en vaak weerlegt.",
+   "niv": 7,
+   "ook": [
+    "begrijpend-lezen"
+   ]
+  },
+  "synoniem": {
+   "uitleg": "Een woord met (bijna) dezelfde betekenis, zoals blij en vrolijk.",
+   "niv": 3,
+   "ook": [
+    "engels"
+   ]
+  },
+  "tegenstelling": {
+   "uitleg": "Een woord met de omgekeerde betekenis, zoals groot en klein.",
+   "niv": 3,
+   "ook": [
+    "engels"
+   ]
+  },
+  "uitdrukking": {
+   "uitleg": "Een vaste woordgroep met een figuurlijke betekenis, zoals de kat uit de boom kijken.",
+   "niv": 5,
+   "ook": []
+  },
+  "spreekwoord": {
+   "uitleg": "Een vaste zin met een levensles, zoals Oost west, thuis best.",
+   "niv": 5,
+   "ook": []
+  },
+  "figuurlijk": {
+   "uitleg": "Niet letterlijk bedoeld: de woorden betekenen iets anders dan er staat.",
+   "niv": 5,
+   "ook": [
+    "begrijpend-lezen"
+   ]
+  },
+  "register": {
+   "uitleg": "Hoe formeel of informeel je taal is, passend bij de lezer of luisteraar.",
+   "niv": 8,
+   "ook": [
+    "engels"
+   ]
+  },
+  "gevoelswaarde": {
+   "uitleg": "Het gevoel dat een woord oproept: positief, neutraal of negatief.",
+   "niv": 9,
+   "ook": []
+  },
+  "ironie": {
+   "uitleg": "Het omgekeerde zeggen van wat je bedoelt, vaak om iets te benadrukken.",
+   "niv": 10,
+   "ook": [
+    "begrijpend-lezen",
+    "engels"
+   ]
+  },
+  "eufemisme": {
+   "uitleg": "Een verzachtend woord voor iets onprettigs, zoals overlijden in plaats van doodgaan.",
+   "niv": 11,
+   "ook": []
+  },
+  "framing": {
+   "uitleg": "Met woordkeus een onderwerp in een bepaald licht zetten.",
+   "niv": 11,
+   "ook": [
+    "burgerschap",
+    "begrijpend-lezen"
+   ]
+  },
+  "afkorting": {
+   "uitleg": "Een verkorte schrijfwijze van een woord of woordgroep, zoals bijv. of d.w.z.",
+   "niv": 6,
+   "ook": []
+  },
+  "homofoon": {
+   "uitleg": "Woorden die hetzelfde klinken, maar anders geschreven worden, zoals hard en hart.",
+   "niv": 6,
+   "ook": []
+  },
+  "'t kofschip": {
+   "uitleg": "Ezelsbruggetje: eindigt de stam op een letter uit 't kofschip, dan krijg je -te en -t.",
+   "niv": 5,
+   "ook": []
+  },
+  "samenvatting": {
+   "uitleg": "Een korte tekst met alleen de hoofdzaken van een langere tekst, in je eigen woorden.",
+   "niv": 6,
+   "ook": [
+    "begrijpend-lezen"
+   ]
+  }
+ }
+}

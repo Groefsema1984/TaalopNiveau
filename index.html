@@ -865,6 +865,21 @@ details.voorbeeld .leestekst{margin-top:8px}
 .flitswoord.weg{color:var(--zacht);font-size:22px;font-weight:400}
 .opties.flitswacht{visibility:hidden}
 .flitsopnieuw{margin:-6px 0 12px}
+/* schrijfopdracht in stappen: plannen, schrijven, nakijken (ronde 9) */
+.opdrstap{margin:10px 0;font-size:16px}
+.opdrstap textarea{margin-top:6px}
+.opdrapp ul{margin:6px 0 0 18px;padding:0}
+
+/* zelfcheck.js: open opdracht zelf nakijken (gedeeld, in elk vak gelijk; kleuren via de variabelen van het vak) */
+.zelfcheck textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.5;padding:12px;border:2px solid var(--lijn);border-radius:var(--r,10px);background:var(--kaart);color:var(--ink)}
+.zelfcheck textarea:focus{outline:none;border-color:var(--knop)}
+.zclijst{margin:12px 0}
+.zcvink{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.zcvink input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--knop)}
+.zcuitkomst{margin-top:14px;padding:12px 14px;border-left:4px solid var(--knop);background:var(--bg);border-radius:6px}
+.zcuitkomst p{margin:4px 0}
+.zcvoorbeeld{margin-top:10px}
+.zcvoorbeeld summary{cursor:pointer;font-weight:700;color:var(--knop)}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand in Rekenen op Niveau en Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -951,7 +966,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.0a0cc78e1c.js"></script>
+<script src="app.aa0abd14a1.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
