@@ -378,6 +378,13 @@
    "uitleg": "Ezelsbruggetje: eindigt de stam op een letter uit 't kofschip, dan krijg je -te en -t.",
    "niv": 5,
    "ook": []
+  },
+  "samenvatting": {
+   "uitleg": "Een korte tekst met alleen de hoofdzaken van een langere tekst, in je eigen woorden.",
+   "niv": 6,
+   "ook": [
+    "begrijpend-lezen"
+   ]
   }
  }
 }
