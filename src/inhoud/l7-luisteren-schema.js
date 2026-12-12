@@ -22,7 +22,7 @@ function LUISTER(niv,naam,fragmenten){
     vraag:v=>`🎧 <b>${esc(fragmenten[v.fi].titel)}</b> <span class="zacht klein">(${esc(fragmenten[v.fi].soort)})</span><br>${v.q.vraag}`,
     opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'Luister nog een keer naar dat stukje.',f[2]||'luisteren'])),
     goedUitleg:v=>(v.q.uitleg?v.q.uitleg+' ':'')+`<details><summary>Lees wat je hoorde</summary><p>${esc(fragmenten[v.fi].tekst)}</p></details>`,
-    pool});
+    pool,frag:fragmenten});
 }
 LUISTER(1,'Luisteren naar een kort verhaal',[
  {titel:'De zoekgeraakte knuffel',soort:'verhaal',tekst:'Mila heeft een knuffel. Het is een konijn met lange oren. Op een dag is het konijn weg. Mila zoekt onder haar bed en in de kast. Dan blaft de hond. Het konijn ligt in de mand van de hond!',vragen:[
