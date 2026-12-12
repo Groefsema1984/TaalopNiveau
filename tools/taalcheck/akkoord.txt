@@ -1101,6 +1101,7 @@ WORD_ZONDER_IK | word | Bekijk het antwoord wordt. De stam is word. Bij hij komt
 WORD_ZONDER_IK | word | De stam van worden is word, met een d.
 WORD_ZONDER_IK | word | De stam van worden is word, met een d. Die d blijft staan, en daar komt een t achter: wordt.
 WORD_ZONDER_IK | word | De stam van worden is word, met een d. Die d blijft staan.
+WORD_ZONDER_IK | word | De stam van worden is word.
 X-EN | hui-en | Hoe schrijf je het? "Twee grote ___ (hui-en)."
 X-EN | idee-en | Zonder trema lees je idee-en als een andere klank: ideeën.
 X-EN | zee-en | Meervoud van zee: zee-en, met trema.
