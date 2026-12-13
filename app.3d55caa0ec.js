@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '7c92a41fbf';
+const BOUW = '3d55caa0ec';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -9036,8 +9036,12 @@ let GEZIN_SLEUTEL = (()=>{ try{
 }catch(e){ return null } })();
 function gezinKoekjeWeg(){ try{ document.cookie='opn-koppel=;max-age=0;path=/;SameSite=Lax;Secure' }catch(e){} }
 // opstart met een koppelcode (uit de link of het cookie): al gekoppeld → negeren; anders koppelen (op de iPad in Safari eerst naar het beginscherm)
+// schooldemo: met ?opnieuw=1 begint een proefleerling van een democode weer leeg (echte leerlingen nooit)
+const GEZIN_OPNIEUW=(()=>{ try{ return /[?&]opnieuw=1(&|$)/.test(location.search) }catch(e){ return false } })();
+const gezinIsDemo = () => !!(S&&(S.demoAcc||S.naam==='Demo'));
 function gezinOpstart(){
   if(!(GEZIN_KOPPEL||GEZIN_SLEUTEL)||!GEZIN.url) return false;
+  if(GEZIN_OPNIEUW&&S&&S.gezin&&gezinIsDemo()){ try{ localStorage.removeItem(KEY); localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){} S=Object.assign(nieuweStaat(),{demoAcc:true}) }
   if(S&&S.gezin&&S.id&&!gezinIsOntkoppeld()){ gezinKoekjeWeg(); if(opnNaKoppelen()) return true; try{ if(location.search) history.replaceState(null,'',location.pathname) }catch(e){} return false }
   go('gezinKoppel');
   if(!gezinEerstBeginscherm()) setTimeout(()=>{ if(scherm==='gezinKoppel'&&$('#gzCode')) gezinStart() },60);
@@ -9067,8 +9071,10 @@ async function gezinStart(){
   if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder. Doorgaan?')) return;
   const btn=$('#gzStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
-    S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
+    const demo=!!j.demo||j.naam==='Demo', leeg=demo&&GEZIN_OPNIEUW;   // schooldemo opnieuw: de oude stand van de server niet terugzetten
+    S=j.staat&&!leeg?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
     Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
+    if(demo) S.demoAcc=true;
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
     if(j.steun) steunVanServer(j.steun);
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
