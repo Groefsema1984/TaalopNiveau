@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '9b41738ddc';
+const BOUW = '5cd8ac06b5';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -659,7 +659,7 @@ function maakItem(ldId,opt={}){
     it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
   if(vorm==='sab') it.sab=ld.sab(v);
   if(vorm==='tik') it.tik=ld.tik(v);
-  if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
+  if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; if(k.kop) it.kop=k.kop; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
   if(vorm==='schema') it.schema=ld.schema(v).map(x=>{ const o=x.opties.map(o=>({t:o[0],goed:!!o[1],fb:o[2]||''})); return {vraag:x.vraag,opties:x.vast?o:it.r.shuffle(o)} });
   return it;
@@ -680,6 +680,18 @@ function leeropdrachtHtml(it){
   }catch(e){ vb='' }
   return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
 }
+// koppelen: kopjes boven de twee rijtjes, passend bij wat erin staat (ronde 12). Een koppel-definitie mag zelf kop:[links,rechts] meegeven.
+const KOP_TITELS=[[/elke vraag/i,'Vragen','Antwoorden'],[/begrip/i,'Begrippen','Uitleg'],[/hetzelfde betekent/i,'Woorden','Bijna hetzelfde'],
+ [/tegenovergestelde/i,'Woorden','Tegenovergesteld'],[/plaatje aan de klank/i,'Plaatjes','Klanken'],[/aan het goede plaatje/i,'Woorden','Plaatjes'],
+ [/rijmen/i,'Woorden','Rijmt op'],[/vaste verbinding/i,'Verbindingen','Werkwoorden'],[/zinsdeel/i,'Vet gedrukt','Zinsdelen'],
+ [/woordsoort|soort voornaamwoord/i,'Vet gedrukt','Woordsoorten'],[/stijlmiddel/i,'Fragmenten','Stijlmiddelen'],[/periode|stroming/i,'Beschrijvingen','Periodes'],
+ [/type argument/i,'Uitspraken','Soort argument'],[/drogreden/i,'Uitspraken','Drogredenen'],[/rijtje/i,'Rijtjes','Groepen'],
+ [/beschrijving aan het goede woord/i,'Beschrijvingen','Woorden'],[/vandaan komt/i,'Woorden','Talen'],[/informele/i,'Informeel','Formeel'],
+ [/taal aan wat/i,'Talen','Wat erbij past'],[/oude woord/i,'Oud woord','Nu'],[/straattaal/i,'Straattaal','Betekenis'],[/Vlaamse/i,'Vlaams','In Nederland'],
+ [/betekenis|betekent/i,'Woorden','Betekenissen']];
+function kopTitels(it){ if(it.kop) return it.kop; const v=String(it.kvraag||''); for(const [re,l,r] of KOP_TITELS) if(re.test(v)) return [l,r];
+  const p=it.paren||[]; const t=x=>String(x).replace(/<[^>]*>/g,'').trim(); if(p.length&&p.every(x=>/\?$/.test(t(x[0])))) return ['Vragen','Antwoorden'];
+  return ['Kies eerst','Hoort erbij'] }
 // koppelen: een antwoord dat een hele zin is (3 woorden of meer) begint met een hoofdletter; losse woorden blijven zoals ze zijn
 function kopZin(t){ const s=String(t); return /^[a-zà-ÿ]/.test(s)&&s.replace(/<[^>]*>/g,'').trim().split(/\s+/).length>=3?s[0].toUpperCase()+s.slice(1):s }
 const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan',schema:'Stap voor stap met het schema'};
@@ -734,7 +746,7 @@ function itemHtml(it){
       h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Nog een keer tikken = weghalen.':'Tik het woord aan. Nog een keer tikken = weghalen.'}</p>`;
       break;
     case 'koppel':
-      h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik eerst een vraag aan en daarna het antwoord dat erbij hoort.</p><div class="koppelgrid"><div><div class="kopkop">Vragen</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">Antwoorden</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${kopZin(it.paren[i][1])}</button>`).join('')}</div></div>`;
+      h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik eerst iets uit het eerste rijtje aan en daarna wat erbij hoort.</p><div class="koppelgrid"><div><div class="kopkop">${kopTitels(it)[0]}</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">${kopTitels(it)[1]}</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${kopZin(it.paren[i][1])}</button>`).join('')}</div></div>`;
       break;
     case 'schema':
       h=vraag+`<div class="wwschema"><p class="zacht klein">Werk het schema stap voor stap af. Tik bij elke stap het goede antwoord aan.</p>${it.schema.map((x,s)=>`<div class="wwstap" data-s="${s}" ${s?'hidden':''}><p class="label"><span class="nr">${s+1}</span> ${x.vraag}</p><div class="opties">${x.opties.map((o,i)=>`<button type="button" class="optie sopt" data-i="${i}" onclick="tikSchema(${s},${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div><p class="wwfb klein" hidden></p></div>`).join('')}<div class="wwstap" id="wwslot" hidden><p class="label"><span class="nr">${it.schema.length+1}</span> Schrijf nu het woord op.</p>${invoerVak('antw')}</div></div>`;
@@ -5145,19 +5157,19 @@ P({id:'L7.fictie',niv:7,dom:'L',sub:'fictie',naam:'Genres: thriller, fantasy, hi
  'Wat is een kenmerk van een <b>thriller</b>?|spanning: de hoofdpersoon is in gevaar|er komen altijd draken in voor§Dat past bij fantasy.|het speelt altijd in de toekomst§Dat hoort bij sciencefiction. Een thriller draait om spanning en gevaar.',
  'Wat maakt een roman <b>historisch</b>?|het speelt in een echte periode uit het verleden|het is heel lang geleden geschreven door een oude schrijver§Een historische roman kan pas vorig jaar geschreven zijn.|alles in het verhaal is echt precies zo gebeurd§De personages zijn vaak verzonnen.',
 ]);
-P({id:'L8.fictie',niv:8,dom:'L',sub:'fictie',naam:'Personages: karakter en motieven',
-  uitleg:'Een rond personage heeft meerdere kanten en verandert in het verhaal. Een vlak personage heeft één eigenschap en verandert niet. Het motief van een personage is de reden waarom het iets doet. Leid het karakter af uit wat iemand doet en zegt.'},[
+P({id:'L8.fictie',niv:8,dom:'L',sub:'fictie',naam:'Personages: karakter en beweegredenen',
+  uitleg:'Een rond personage heeft meerdere kanten en verandert in het verhaal. Een vlak personage heeft één eigenschap en verandert niet. De beweegreden van een personage is de reden waarom het iets doet. Leid het karakter af uit wat iemand doet en zegt.'},[
  FRAG('Aan het begin is Jonas een egoïst die alleen aan zichzelf denkt. Na de brand helpt hij de buren hun huis op te bouwen.')+'Wat voor personage is Jonas?|een rond personage, want hij verandert|een vlak personage, want hij blijft egoïst§Een vlak personage verandert niet; Jonas wel.|een bijfiguur, want hij is niet belangrijk',
  FRAG('De gemene stiefmoeder is in het hele sprookje alleen maar gemeen.')+'Wat voor personage is de stiefmoeder?|een vlak personage|een rond personage§Ze heeft maar één kant en verandert niet.|de verteller',
- FRAG('Hamid steelt een brood, omdat zijn kleine zusje al twee dagen niets heeft gegeten.')+'Wat is het motief van Hamid?|hij wil zijn zusje te eten geven|hij houdt gewoon van stelen§Er staat een reden bij: zijn zusje heeft honger.|hij heeft zelf erge honger',
+ FRAG('Hamid steelt een brood, omdat zijn kleine zusje al twee dagen niets heeft gegeten.')+'Wat is de beweegreden van Hamid?|hij wil zijn zusje te eten geven|hij houdt gewoon van stelen§Er staat een reden bij: zijn zusje heeft honger.|hij heeft zelf erge honger',
  FRAG('"Natuurlijk help ik je", zei Vera met een glimlach. Toen hij weg was, gooide ze zijn huiswerk in de prullenbak.')+'Wat leer je over het karakter van Vera?|ze doet aardig, maar is onbetrouwbaar|ze is behulpzaam en meent wat ze zegt§Wat ze doet, spreekt haar woorden tegen.|ze is vergeetachtig en slordig',
  FRAG('De oude visser praat weinig. Maar elke ochtend legt hij een vis bij de deur van de weduwe.')+'Welke eigenschap past het best bij de visser?|zorgzaam, zonder het te laten merken|onvriendelijk, want hij zegt weinig§Hij praat weinig, maar zijn daad laat iets anders zien.|lui en ongeïnteresseerd',
  'Wat is een <b>antagonist</b>?|de tegenstander van de hoofdpersoon|de hoofdpersoon zelf, die het verhaal draagt§Dat is de protagonist.|de verteller, die het verhaal vertelt§De verteller vertelt het verhaal. De antagonist is de tegenstander.',
- FRAG('Liv liegt tegen haar ouders over het feest, omdat ze bang is dat ze anders haar vrienden kwijtraakt.')+'Wat is het motief van Liv?|ze wil haar vrienden niet kwijtraken|ze wil haar ouders pesten|ze vergeet steeds de waarheid te zeggen',
+ FRAG('Liv liegt tegen haar ouders over het feest, omdat ze bang is dat ze anders haar vrienden kwijtraakt.')+'Wat is de beweegreden van Liv?|ze wil haar vrienden niet kwijtraken|ze wil haar ouders pesten|ze vergeet steeds de waarheid te zeggen',
  'Hoe leer je het karakter van een personage in een goed verhaal meestal kennen?|door wat het doet en zegt|doordat de verteller het precies opsomt§Dat kan, maar sterker is laten zien ("show, don\'t tell").|door de titel van het boek§De titel zegt weinig over het karakter. Je leert het kennen door wat het personage doet en zegt.',
 ]);
 P({id:'L9.fictie',niv:9,dom:'L',sub:'fictie',naam:'Tijd en perspectief in een roman',
-  uitleg:'Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. Personaal perspectief: hij/zij-vertelling, maar je kijkt mee door de ogen van één personage.'},[
+  uitleg:'Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. Personaal perspectief (een personale verteller): hij/zij-vertelling, maar je kijkt mee door de ogen van één personage.'},[
  FRAG('Terwijl ze naar het graf keek, dacht ze terug aan die zomer van 1998, toen ze samen op de dijk zaten.')+'Welke tijdsprong zie je hier?|een flashback (terugblik)|een vooruitwijzing§Ze denkt terug, dus het gaat naar het verleden.|chronologisch vertellen',
  FRAG('Hij zette de koffer bij de deur. Hij wist toen nog niet dat hij hem nooit meer zou openen.')+'Hoe heet dit procedé?|een vooruitwijzing|een flashback naar vroeger§Er wordt vooruit gekeken naar later.|een open einde',
  FRAG('Het boek begint met de begrafenis van de hoofdpersoon en vertelt daarna hoe het zover kwam.')+'Hoe is dit verhaal opgebouwd?|niet-chronologisch: het einde staat aan het begin|chronologisch: alles in de goede volgorde§Dan zou het met de geboorte of het begin beginnen.|met een open einde: de afloop blijft onzeker',
@@ -8618,6 +8630,10 @@ P({id:'L8.literatuurcontext',niv:8,dom:'L',sub:'fictie',naam:'Literatuur in haar
 // 3) Koppelen: leerdoelen waarin elke vraag één woord of uitdrukking uitlicht en het antwoord een korte betekenis is.
 // Meerkeuze blijft bestaan; de app wisselt af. Spelling telt bij typen gewoon mee (geen tikfout-coulance in Taal).
 (function(){
+  // kopjes boven de rijtjes bij "Koppel wat bij elkaar hoort" (ronde 12): per leerdoel, anders per subdomein
+  const KOP_L9B={vorming:['Woorden','Betekenissen'],schooltaal:['Woorden','Betekenissen'],figuurlijk:['Uitdrukkingen','Betekenissen'],
+    'W7.vorming':['Woorddelen','Betekenissen'],'W8.vorming':['Woorddelen','Betekenissen'],'W9.figuurlijk':['Zinnen','Stijlfiguren'],'W12.literair':['Zinnen','Stijlfiguren'],
+    'S8.afkort':['Woorden','Afkortingen'],'Z3.tijd':['Nu','Verleden tijd'],'Z7.bijzin':['Zinnen','Bijzinnen'],'W12.schooltaal':['Woorden','Betekenissen']};
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').trim();
   // vraag waarin duidelijk is wat er moet komen: het hele werkwoord of grondwoord staat erbij, of het is een vaste opdracht
   const OPEN_VRAAG=/___[^(]*\([a-zë .…]+\)|\(([a-zë ]+)\)\s*$|meervoud van|verkleinwoord van|maak je van|zelfstandig naamwoord hoort bij|^Eén [^,]+, (twee|drie|vier|zes|veel) …$/i;
@@ -8676,7 +8692,7 @@ P({id:'L8.literatuurcontext',niv:8,dom:'L',sub:'fictie',naam:'Literatuur in haar
     const paren=[], links=new Set(), rechts=new Set();
     pool.forEach(q=>{ const t=term(q), g=kaal(q.goed); if(!t||!g||g.length>60||/___|~/.test(q.vraag)||!(vaak.includes(patroon(q))||BETEKENIS.test(kaal(q.vraag)))) return;
       const lk=t.toLowerCase(), rk=g.toLowerCase(); if(links.has(lk)||rechts.has(rk)) return; links.add(lk); rechts.add(rk); paren.push([esc(t),esc(g)]) });
-    if(paren.length>=5){ ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:r.shuffle(paren).slice(0,4)}); kp++ }
+    if(paren.length>=5){ const kop=KOP_L9B[ld.id]||KOP_L9B[ld.sub]||null; ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:r.shuffle(paren).slice(0,4),kop}); kp++ }
   }
   // 4) leerdoelen die al zelf schrijven hadden (meerkeuze én typen): een vraag die alleen met de keuzes te beantwoorden is
   //    ("Welke spelling is goed?", "Hoe schrijf je het?" zonder het woord of een hint erbij) blijft meerkeuze
@@ -10668,7 +10684,7 @@ function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
 let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorage.getItem('ton-stem-actief')==='1' }catch(e){ return false } })()};
 function voorleesTekst(){
   const el=document.querySelector('#qbody'); if(!el) return '';
-  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,.flitswoord,.flitsopnieuw').forEach(x=>x.remove());
+  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,.flitswoord,.flitsopnieuw,.kopkop').forEach(x=>x.remove());
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]').forEach(x=>x.remove());   // verborgen stappen (schema, nakijklijst) niet voorlezen: dat verklapt het antwoord
   if(el.querySelector('.flitswoord')) kloon.querySelectorAll('.opties').forEach(x=>x.remove());   // vloeiend lezen: zelf lezen is de oefening
   if(Q&&Q.it&&Q.it.dom==='L'&&Q.it.niv<=2) kloon.querySelectorAll('.leestekst').forEach(x=>x.remove());   // zelf lezen is hier de oefening
@@ -11386,8 +11402,8 @@ SCHERMEN.docentEffect=function(){
   // Kleine groepen: de groeimaat schommelt sterk, dus voorzichtig formuleren (zelfde grens als het kwaliteitsdashboard).
   const weinig=s&&s.n<METING_WEINIG;
   return `<div class="wrap"><div class="top"><h1>Groei: start- en eindmeting${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button><button class="knop zacht klein" onclick="exportEffect()">CSV</button></div>
-   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met start- én eindmeting</span><b>${s.n}</b></div><div><span>Gemiddeld bij startmeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Groeimaat (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div></div>
-    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Groeimaat d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b>${weinig?' (nog weinig leerlingen: dit getal kan sterk schommelen, wees voorzichtig)':''}. De groeimaat is de gemiddelde winst gedeeld door de spreiding bij de startmeting; vanaf 0,2 klein, 0,5 duidelijk, 0,8 groot. Ter vergelijking: een jaar gewoon taalonderwijs geeft vaak al een groei van rond de 0,4.`:''}</p>
+   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met start- én eindmeting</span><b>${s.n}</b></div><div><span>Gemiddeld bij startmeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div>${weinig?`<div><span>Vooruitgegaan</span><b>${s.beter} van ${s.n}</b></div>`:`<div><span>Groeimaat (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div>`}</div>
+    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${weinig?`Bij minder dan ${METING_WEINIG} leerlingen met beide metingen geven we geen groeimaat voor de groep: dat getal schommelt dan te sterk. Kijk naar de groei per leerling in de tabel hieronder.`:''}${!weinig&&s.d!=null?`Groeimaat d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b>. De groeimaat is de gemiddelde winst gedeeld door de spreiding bij de startmeting; vanaf 0,2 klein, 0,5 duidelijk, 0,8 groot. Ter vergelijking: een jaar gewoon taalonderwijs geeft vaak al een groei van rond de 0,4.`:''}</p>
     <div class="kaart" style="margin-top:10px;border-left:4px solid #B4570F"><b>Wat dit wel en niet zegt</b><p class="klein" style="margin:6px 0 0">Dit is de groei tussen twee metingen. Er is geen vergelijkingsgroep, dus het is geen bewijs dat de app die groei veroorzaakt. Ook gewone lessen, ouder worden en het opnieuw maken van dezelfde soort opgaven geven groei. Wilt u meer weten, vergelijk dan met de groei van vorig jaar of met een groep die de app niet gebruikt.</p></div>`:'<p class="zacht">Nog geen leerlingen met zowel een start- als een eindmeting.</p>'}</div>
    <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Startmeting</th><th>Eindmeting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
 };
