@@ -76,6 +76,7 @@ jobs:
           node tools/tweedevormtest.js
           node tools/minder-mc-test.js
           node tools/steuntest.js
+          node tools/voorleesraartest.js
           node tools/installtest.js
           node tools/xsstest.js
           node tools/contacttest.js
