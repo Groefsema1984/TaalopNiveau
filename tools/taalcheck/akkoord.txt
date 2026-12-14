@@ -328,6 +328,7 @@ MORFOLOGIK_RULE_NL_NL | -sie | Woorden met -ig, -lijk en -isch, woorden met -tie
 MORFOLOGIK_RULE_NL_NL | -sie | Woorden met -tie, -sie en -cie
 MORFOLOGIK_RULE_NL_NL | -ssie | Aan het eind hoor je vaak /sie/. Je schrijft dan -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emulsie. Na een d
 MORFOLOGIK_RULE_NL_NL | -ssie | Aan het eind van veel woorden hoor je /sie/, maar je schrijft -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emul
+MORFOLOGIK_RULE_NL_NL | -ssie | Je schrijft discussie met ss: -ssie, net als commissie.
 MORFOLOGIK_RULE_NL_NL | -ssie | Na een dubbele s: -ssie.
 MORFOLOGIK_RULE_NL_NL | -t | De stam eindigt op de klank s: 't kofschip, -t, + e.
 MORFOLOGIK_RULE_NL_NL | -te | 't kofschip: k → -te.
@@ -413,6 +414,7 @@ MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Op-ge-ge-ten | Op-ge-ge-ten: de e staat aan het eind van de klankgroep, dus één e.
 MORFOLOGIK_RULE_NL_NL | Op-ge-ge-ten | Op-ge-ge-ten: één e en één t.
+MORFOLOGIK_RULE_NL_NL | Opdanken | Opdanken bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Ostrom | Ostrom liet juist zien dat het ook anders kan.
 MORFOLOGIK_RULE_NL_NL | Ostrom | Wat zou Ostrom zeggen over een dorp dat samen een visvijver beheert?
 MORFOLOGIK_RULE_NL_NL | Personaal | Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. 
@@ -728,6 +730,7 @@ MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - oo - m. In het midden h
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - u - s. In het midden hoor je u, niet oo.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: k - a - t. In het midden hoor je a, niet oo.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: k - oe. Aan het eind hoor je oe, niet oo.
+MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: p - au - w. In het midden hoor je au, niet oo.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: r - oo - s. Aan het begin hoor je r, niet d.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: r - oo - s. Aan het begin hoor je r, niet m.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: r - oo - s. Aan het begin hoor je r, niet n.
@@ -840,6 +843,7 @@ MORFOLOGIK_RULE_NL_NL | sp | Nieuw in blok 9: twee medeklinkers vooraan. Zoals s
 MORFOLOGIK_RULE_NL_NL | spel-le-tjes | Lees elk stukje: spel-le-tjes.
 MORFOLOGIK_RULE_NL_NL | spel-le-tjes | Welk woord staat er? spel-le-tjes
 MORFOLOGIK_RULE_NL_NL | ss | Discussie schrijf je met sc en ss.
+MORFOLOGIK_RULE_NL_NL | ss | Je schrijft discussie met ss: -ssie, net als commissie.
 MORFOLOGIK_RULE_NL_NL | ss | Na -isch komt sch, niet ss: elektrische.
 MORFOLOGIK_RULE_NL_NL | ss | Na -isch komt sch, niet ss: logische.
 MORFOLOGIK_RULE_NL_NL | st | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 

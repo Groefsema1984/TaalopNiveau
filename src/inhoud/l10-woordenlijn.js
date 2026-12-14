@@ -141,7 +141,7 @@ WOORDENLIJN(5,'vaktaal',[
  'handel|het kopen en verkopen van spullen|In de Gouden Eeuw verdiende Amsterdam veel geld met ~.|geschiedenis',
  'kolonie|een gebied dat door een ander land wordt bestuurd|Suriname was tot 1954 een ~ van Nederland.|geschiedenis',
  'opstand|verzet van een groep mensen tegen de machthebber|Willem van Oranje leidde de ~ tegen de Spaanse koning.|geschiedenis',
- 'republiek|een land zonder koning, met een bestuur dat niet erft|Na de opstand tegen Spanje werd Nederland een ~.|geschiedenis',
+ 'republiek|een land zonder koning of koningin, waar de leider de macht niet erft|Na de opstand tegen Spanje werd Nederland een ~.|geschiedenis',
  'fotosynthese|het proces waarbij een plant met zonlicht suiker maakt uit water en koolstofdioxide|Door ~ maakt een blad voedsel voor de plant.|natuur',
  'kringloop|een proces dat steeds opnieuw rondgaat|Verdampen, regenen en naar zee stromen: dat is de ~ van het water.|natuur',
  'geleider|een stof waar stroom of warmte goed doorheen gaat|Koper is een goede ~, daarom zitten er koperdraden in kabels.|natuur',
@@ -156,7 +156,7 @@ WOORDENLIJN(6,'schooltaal',[
  'doelgroep|de mensen voor wie een tekst of product bedoeld is|De ~ van dit tijdschrift is kinderen van tien tot twaalf jaar.',
  'tekstdoel|de reden waarom een schrijver een tekst schrijft|Het ~ van een reclame is meestal overtuigen.',
  'objectief|zonder eigen mening, alleen met de feiten|Een journalist probeert ~ te schrijven.',
- 'relevant|belangrijk voor het onderwerp|Haal alleen ~ informatie uit de bron.',
+ 'relevant|belangrijk voor het onderwerp|Gebruik alleen informatie die ~ is.',
  'gebeurtenis|iets wat op een bepaald moment plaatsvindt|De opening van de nieuwe brug was een grote ~ in het dorp.',
  'hoofdzaak|het belangrijkste|Zet bij het samenvatten de ~ voorop en laat details weg.',
  'definitie|een precieze uitleg van wat een woord betekent|In de woordenlijst staat de ~ van elk moeilijk woord.',
@@ -174,7 +174,7 @@ WOORDENLIJN(6,'vaktaal',[
  'organisme|een levend wezen, zoals een plant, een dier of een bacterie|Een bacterie is een heel klein ~.|natuur',
  'energie|wat nodig is om iets te laten bewegen, warm te maken of te laten werken|Zonnepanelen maken ~ uit zonlicht.|natuur',
  'zwaartekracht|de kracht die dingen naar de aarde toe trekt|Door de ~ valt een appel naar beneden.|natuur',
- 'percentage|een deel van honderd|Een ~ van 50 betekent de helft.|rekenen'
+ 'percentage|hoeveel delen van de honderd iets is|Een ~ van 50 betekent de helft.|rekenen'
 ]);
 // ---------- niveau 7 (klas 1) ----------
 WOORDENLIJN(7,'schooltaal',[

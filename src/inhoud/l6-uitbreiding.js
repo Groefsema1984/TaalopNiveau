@@ -188,7 +188,7 @@ PO({id:'S4.tie',niv:4,dom:'S',sub:'regels',naam:'Woorden met -tie, -sie en -cie'
  'Hoe schrijf je het? "We maken een ___ naar het museum."|excursie|excurtie§Na een r schrijf je hier -sie.|exkursie§Excursie schrijf je met een c, net als excuus.',
  'Hoe schrijf je het? "Dat is de nieuwste ___ van de app."|versie|vertie§Na een r schrijf je -sie: versie.|vercie§Na een r schrijf je -sie: versie.',
  'Hoe schrijf je het? "Ik heb een goede ___ gegeven."|presentatie|presentasie§De klank tsie aan het eind schrijf je als -tie: presentatie.|presentacie§De klank tsie aan het eind schrijf je als -tie: presentatie.',
- 'Hoe schrijf je het? "Er is een ___ op de gang."|discussie|discutie§Na een dubbele s: -ssie.|diskussie§Discussie schrijf je met sc en ss.',
+ 'Hoe schrijf je het? "Er is een ___ op de gang."|discussie|discutie§Je schrijft discussie met ss: -ssie, net als commissie.|diskussie§Discussie schrijf je met sc en ss.',
  'Hoe schrijf je het? "Mijn ___ is dat het lukt."|intuïtie|intuïsie§De klank tsie aan het eind schrijf je als -tie: intuïtie.|intuitie§Let op het trema: intu-ï-tie.',
 ]);
 P({id:'S5.meervoud',niv:5,dom:'S',sub:'leenwoorden',naam:'Meervoud: -s, -\'s of -en',tag:'tussenn',
@@ -328,7 +328,7 @@ P({id:'Z4.vergelijken',niv:4,dom:'Z',sub:'woordsoorten',naam:'Groot, groter, gro
  'Vul in: "Wie heeft de ___ punten?" (veel)|meeste|veelste§Veelste bestaat niet. Veel wordt meer, meest.|meer§Veel, meer, meest.',
  'Vul in: "Hij heeft ___ fouten dan ik." (weinig)|minder|weiniger§Weiniger bestaat niet. Weinig wordt minder.|minst§Weinig, minder, minst.',
  'Wat is de overtreffende trap van <b>goed</b>?|best|goedst§Goedst bestaat niet. Goed wordt beter, best.|beter§Beter is de vergrotende trap.',
- 'Welke zin is correct?|Lisa is groter dan Tom.|Lisa is groter als Tom.§Na een vergrotende trap: dan.|Lisa is grootst dan Tom.§Na dan komt de vergrotende trap: groter.',
+ 'Welke zin is correct?|Lisa is groter dan Tom.|Lisa is groter als Tom.§Na een vergrotende trap: dan.|Lisa is grootst dan Tom.§Vóór dan staat de vergrotende trap: groter dan.',
  'Vul in: "Dat was het ___ moment van de dag." (mooi)|mooiste|mooiere§Mooier vergelijkt twee dingen; hier is het de top: mooiste.|mooister§Mooister bestaat niet. Je zegt mooiste.',
 ]);
 P({id:'Z5.tijden',niv:5,dom:'Z',sub:'woordsoorten',naam:'Werkwoordstijden: ott, ovt, vtt, vvt',tag:'woordsoort',

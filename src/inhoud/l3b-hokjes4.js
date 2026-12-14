@@ -6,7 +6,7 @@ const NIEUW_HOKJES4_LDS=LDS.length;
 const HOOFD4=w=>w.startsWith('ij')?'IJ'+w.slice(2):w[0].toUpperCase()+w.slice(1);
 // foute keuzes die toevallig een echt woord zijn, laten we weg (vlak, zaak, ook, vin ...)
 const ECHT4=['vlak','zaak','berk','ook','ban','vin','tan','slank','bang','drang','ving','tank','hard','voed','ligt','reist','zijl','peil','sous','guit','huit','bik','rink','ruist','eis','puil','brijn','bruin','zuil','goed','koes','soes','suis','voedt','hoedt','paart','hardt','bet','likt','wek','kuis'];
-const HOKJE4=(k,leeg)=>`<span style="display:inline-flex;gap:4px;vertical-align:middle">${k.map((x,i)=>`<span style="display:inline-block;min-width:1.7em;padding:2px 6px;border:2px solid currentColor;border-radius:6px;text-align:center;font-weight:700">${i===leeg?'?':x}</span>`).join('')}</span>`;
+const HOKJE4=(k,leeg)=>`<span aria-hidden="true" style="display:inline-flex;gap:4px;vertical-align:middle">${k.map((x,i)=>`<span style="display:inline-block;min-width:1.7em;padding:2px 6px;border:2px solid currentColor;border-radius:6px;text-align:center;font-weight:700">${i===leeg?'?':x}</span>`).join('')}</span>`;
 // [woord, klanken, plaatje, index van de lastige klank, langer woord (bij verlengen)]
 const HOKJES4=[
   {id:'S2.ngnk',naam:'ng of nk? Luister naar het eind',keuze:['ng','nk','ngk','n','nkg'],
