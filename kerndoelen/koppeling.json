@@ -2395,6 +2395,37 @@
     "VO-6D"
    ],
    "ref": "2F"
+  },
+  "Z4.samendenken": {
+   "kd": [
+    "PO-4A",
+    "PO-4B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z7.samendenken": {
+   "kd": [
+    "VO-4A",
+    "VO-4B"
+   ],
+   "ref": "2F"
+  },
+  "L7.literatuurperiodes": {
+   "kd": [
+    "VO-9A",
+    "VO-9B",
+    "VO-9C"
+   ],
+   "ref": "2F"
+  },
+  "L8.literatuurcontext": {
+   "kd": [
+    "VO-9A",
+    "VO-9B",
+    "VO-9C",
+    "VO-9D"
+   ],
+   "ref": "2F"
   }
  },
  "kerndoelen": {
