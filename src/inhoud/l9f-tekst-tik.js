@@ -16,7 +16,7 @@
     if(goed.length!==1) return null;
     // een foute keuze die ook in die zin staat, maakt aanwijzen dubbelzinnig
     if(v.q.fout.some(f=>{ const n=norm(f[0]); return n.length>=4&&norm(o.woorden[goed[0]]).includes(n) })) return null;
-    return {vraag:`${esc(kaal(v.q.vraag))} <b>Tik in de tekst op de zin waarin het antwoord staat.</b>`,titel:o.titel,woorden:o.woorden,alineas:o.alineas,goed,tag:'letterlijk',
+    return {vraag:`${esc(kaal(v.q.vraag))} <b>Tik op de zin met het antwoord.</b>`,titel:o.titel,woorden:o.woorden,alineas:o.alineas,goed,tag:'letterlijk',
       uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}. De zin waarin dat staat, is nu groen.`} };
   const LEEG={vraag:'',woorden:['-'],goed:[0]};
   const ok={};

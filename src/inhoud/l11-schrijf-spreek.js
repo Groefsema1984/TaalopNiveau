@@ -115,11 +115,11 @@ OPDRACHT({id:'Z3.schrijfopdracht',niv:3,sub:'schrijven',naam:'Zelf schrijven: ee
  OPS('Schrijf aan je oma wat je vorige week op school hebt gedaan. Vertel over één ding.',
   'Lieve oma,<br>Vorige week hebben we in de klas een vogelhuisje gemaakt. Ik heb het hout geschuurd en mijn vriend Ali heeft de spijkers erin getikt. Nu zit het huisje aan een boom in de tuin van school. Er woont al een koolmees in!<br>Groetjes, Sam',
   ['Ik begin met een aanhef, zoals "Lieve oma,".','Ik vertel over één ding: wat, wie en waar.','Elke zin begint met een hoofdletter en eindigt met een punt.','Ik sluit af met een groet en mijn naam.'],20,
-  'Waarmee begin je een bericht aan je oma?|met een aanhef, zoals "Lieve oma,"|met je naam§Je naam zet je aan het eind, onder de groet.|met "Doei!"§Doei zeg je aan het eind, en het is een beetje kort voor een bericht.|met een vraag over het weer bij jullie§Dat kan in het bericht, maar je begint met een aanhef.'),
+  'Waarmee begin je een bericht aan je oma?|met een aanhef, zoals "Lieve oma,"|met je naam§Je naam zet je aan het eind, onder de groet.|met "Doei!"§Doei zeg je aan het eind. Het is ook wat kort.|met een vraag over het weer bij jullie§Dat kan in het bericht, maar je begint met een aanhef.'),
  OPS('Schrijf hoe je een boterham met kaas maakt. Gebruik woorden als eerst, dan en daarna.',
   'Eerst pak je een boterham. Dan smeer je er een beetje boter op. Daarna leg je een plak kaas op de boterham. Tot slot doe je er nog een boterham bovenop. Klaar!',
   ['Ik zet de stappen in de goede volgorde.','Ik gebruik woorden als eerst, dan, daarna en tot slot.','Iemand anders kan het nadoen met mijn uitleg.','Elke zin begint met een hoofdletter en eindigt met een punt.'],20,
-  'Welk woord gebruik je voor de laatste stap?|tot slot|eerst§Eerst gebruik je voor de eerste stap.|dan§Dan gebruik je voor een stap in het midden.|bovendien§Bovendien voegt iets toe, maar zegt niet dat dit de laatste stap is.'),
+  'Welk woord gebruik je voor de laatste stap?|tot slot|eerst§Eerst gebruik je voor de eerste stap.|dan§Dan gebruik je voor een stap in het midden.|bovendien§Bovendien voegt iets toe. Het is niet de laatste stap.'),
  OPS('Schrijf over je lievelingsdier. Vertel hoe het eruitziet en waarom je het leuk vindt.',
   'Mijn lievelingsdier is de otter. Een otter heeft een bruine vacht en een lange staart. Hij kan heel goed zwemmen en vangt vissen. Ik vind de otter leuk, omdat hij altijd lijkt te spelen. Soms drijft hij op zijn rug in het water.',
   ['Ik noem mijn lievelingsdier in de eerste zin.','Ik vertel hoe het dier eruitziet.','Ik geef een reden met "omdat".','Elke zin begint met een hoofdletter en eindigt met een punt.'],25,
@@ -134,14 +134,14 @@ OPDRACHT({id:'Z4.schrijfopdracht',niv:4,sub:'schrijven',naam:'Zelf schrijven: ui
  OPS('Je klasgenoot was ziek. Schrijf een kort berichtje over wat jullie vandaag in de klas hebben gedaan.',
   'Hoi Lotte,<br>Beterschap! Vandaag hebben we bij rekenen breuken geoefend, blz. 34 en 35. Bij taal hebben we een gedicht over de herfst geschreven. Morgen moet je je leesboek meenemen, want dan is er een boekenkring. Tot snel!<br>Groetjes, Mila',
   ['Ik begin vriendelijk, bijvoorbeeld met "Beterschap!".','Ik noem per vak kort wat we gedaan hebben.','Ik schrijf wat de ander morgen moet meenemen of doen.','Ik lees mijn bericht na op hoofdletters en punten.'],30,
-  'Wat is het belangrijkste in dit bericht?|wat de ander moet weten voor morgen|hoe leuk jouw eigen dag op school was§Het bericht is voor je zieke klasgenoot: die moet weten wat hij gemist heeft.|wie er naast je zat§Dat is niet belangrijk voor de lezer.|een grap over de juf§Dat mag, maar het belangrijkste is de informatie.'),
+  'Wat is het belangrijkste in dit bericht?|wat de ander moet weten voor morgen|hoe leuk jouw eigen dag op school was§Het bericht is voor je zieke klasgenoot. Wat heeft hij gemist?|wie er naast je zat§Dat is niet belangrijk voor de lezer.|een grap over de juf§Dat mag, maar het belangrijkste is de informatie.'),
  OPS('Schrijf in een paar zinnen waarom je school een moestuin zou moeten hebben.',
   'Onze school moet een moestuin krijgen. Kinderen leren dan hoe groente groeit. Ook zijn we dan meer buiten, en dat is gezond. Bovendien kunnen we de groente opeten bij de kookles. Daarom vind ik dat er een moestuin moet komen.',
   ['Ik zeg in de eerste zin wat ik vind.','Ik geef minstens twee redenen.','Ik gebruik woorden als ook, bovendien of daarom.','Ik eindig met een zin die mijn mening herhaalt.'],30,
   'Hoe overtuig je de lezer het best?|door je mening met redenen te ondersteunen|door je mening heel vaak te herhalen§Herhalen is geen reden. Een lezer wil weten waarom.|door alleen te zeggen dat iedereen het wil§Dat is geen echte reden, en het is misschien niet waar.|door het niet te zeggen§Dan weet de lezer niet wat je vindt.')
 ]);
 OPDRACHT({id:'Z5.schrijfopdracht',niv:5,sub:'schrijven',naam:'Zelf schrijven: e-mail, uitleg en mening',
-  uitleg:'Schrijf voor een echte lezer. Begin met waar het om gaat, zet bij elk nieuw punt een nieuwe alinea en controleer daarna je spelling.'},[
+  uitleg:'Schrijf voor een echte lezer. Begin met waar het om gaat. Zet elk nieuw punt in een nieuwe alinea. Controleer daarna je spelling.'},[
  OPS('Schrijf een e-mail aan de directeur met een idee voor het schoolplein.',
   'Beste meneer De Vries,<br><br>Ik ben Yara uit groep 7. Ik heb een idee voor het schoolplein: een bankje in de schaduw van de grote boom.<br><br>In de pauze willen veel kinderen even rustig zitten, maar er is nu geen plek voor. Met een bankje kunnen ze daar praten of lezen.<br><br>Zou u erover willen nadenken? Ik help graag mee om geld in te zamelen.<br><br>Met vriendelijke groet,<br>Yara',
   ['Ik gebruik een nette aanhef, zoals "Beste meneer De Vries,".','Ik zeg in het begin wie ik ben en wat mijn idee is.','Ik leg uit waarom het een goed idee is.','Ik sluit netjes af met "Met vriendelijke groet" en mijn naam.'],40,
@@ -156,7 +156,7 @@ OPDRACHT({id:'Z5.schrijfopdracht',niv:5,sub:'schrijven',naam:'Zelf schrijven: e-
   'Waarom noem je in je tekst ook een tegenargument?|zodat je laat zien dat je ook de andere kant ziet|zodat je mening verandert§Je mening blijft hetzelfde; je laat alleen zien dat je goed hebt nagedacht.|omdat een tekst anders te kort is§Het gaat niet om de lengte, maar om een eerlijke afweging.|zodat de lezer niet meer weet wat je zelf vindt§Je mening moet juist duidelijk blijven.')
 ]);
 OPDRACHT({id:'Z6.schrijfopdracht',niv:6,sub:'schrijven',naam:'Zelf schrijven: samenvatten en een brief',
-  uitleg:'Bepaal eerst je doel en je lezer. Maak een korte planning in steekwoorden. Schrijf daarna in alinea\'s, en lees je tekst na op spelling en op de volgorde.'},[
+  uitleg:'Bepaal eerst je doel en je lezer. Maak een korte planning in steekwoorden. Schrijf daarna in alinea\'s. Lees je tekst na op spelling en volgorde.'},[
  OPS('Vat deze tekst samen in twee of drie zinnen:<br><i>Bijen zijn erg belangrijk voor de natuur. Ze vliegen van bloem naar bloem en nemen daarbij stuifmeel mee. Zo zorgen ze ervoor dat planten vruchten en zaden kunnen maken. Zonder bijen zouden er veel minder appels, peren en aardbeien zijn. Helaas gaat het slecht met de bijen. Er zijn minder bloemen en er worden veel bestrijdingsmiddelen gebruikt. Daarom zaaien steeds meer mensen bloemen in hun tuin.</i>',
   'Bijen zijn belangrijk, omdat ze stuifmeel van bloem naar bloem brengen. Daardoor kunnen planten vruchten maken. Het gaat slecht met de bijen door minder bloemen en door bestrijdingsmiddelen, daarom zaaien mensen meer bloemen.',
   ['Mijn samenvatting is veel korter dan de tekst.','Ik heb alleen de belangrijkste informatie opgeschreven.','Ik heb het in mijn eigen woorden gezegd.','Ik heb geen eigen mening toegevoegd.'],20,
@@ -263,7 +263,7 @@ OPDRACHT({id:'Z12.schrijfopdracht',niv:12,sub:'schrijven',naam:'Zelf schrijven: 
 
 // ---------- spreekopdrachten ----------
 OPDRACHT({id:'Z3.spreekopdracht',niv:3,sub:'mondeling',naam:'Zelf spreken: iets vertellen of uitleggen',
-  uitleg:'Bedenk eerst wat je wilt vertellen. Vertel het in de goede volgorde, praat rustig en kijk naar wie luistert.'},[
+  uitleg:'Bedenk eerst wat je wilt vertellen. Vertel het in de goede volgorde. Praat rustig en kijk naar je luisteraar.'},[
  OPP('Vertel aan iemand thuis wat je vandaag op school het leukst vond. Neem één minuut.',
   'Vandaag vond ik de gymles het leukst. We deden trefbal in twee teams. Eerst was ons team aan het verliezen, maar op het eind hebben we toch gewonnen, omdat ik de laatste speler raakte. Dat was echt spannend!',
   ['Ik vertelde wat ik het leukst vond.','Ik vertelde het in de goede volgorde: eerst, toen, op het eind.','Ik zei waarom ik het leuk vond.','Ik praatte rustig en keek naar de ander.'],
@@ -278,7 +278,7 @@ OPDRACHT({id:'Z3.spreekopdracht',niv:3,sub:'mondeling',naam:'Zelf spreken: iets 
   'Hoe kun je een korte spreekbeurt goed afsluiten?|met een vraag of een korte samenvatting|door gewoon te stoppen midden in een zin§Dan weten de luisteraars niet dat je klaar bent.|met een heel nieuw onderwerp§Dan raken de luisteraars in de war.|door weg te lopen§Sluit eerst netjes af.')
 ]);
 OPDRACHT({id:'Z5.spreekopdracht',niv:5,sub:'mondeling',naam:'Zelf spreken: presenteren en je mening geven',
-  uitleg:'Maak een korte planning met steekwoorden. Begin met een opening die de aandacht trekt, geef je informatie of mening met redenen en sluit duidelijk af.'},[
+  uitleg:'Maak een korte planning met steekwoorden. Begin met een opening die de aandacht trekt. Geef je informatie of mening met redenen. Sluit duidelijk af.'},[
  OPP('Bereid een presentatie van één minuut voor over je hobby. Oefen hem hardop.',
   'Wie van jullie heeft weleens een vlieger gebouwd? Mijn hobby is vliegers bouwen. Ik maak ze van bamboestokjes, papier en touw. Het moeilijkste is dat de vlieger in balans moet zijn, anders draait hij rondjes. Op het strand van Castricum laat ik ze op als het waait. Als je wilt, mag je in de pauze mijn nieuwste vlieger bekijken.',
   ['Ik begon met een opening die de aandacht trekt.','Ik vertelde wat mijn hobby is en wat ik ervoor doe.','Ik gaf een interessant detail of voorbeeld.','Ik sloot duidelijk af.'],

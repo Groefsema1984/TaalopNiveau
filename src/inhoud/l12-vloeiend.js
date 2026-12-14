@@ -53,7 +53,7 @@ const VLOEIEND={
 };
 [2,3,4].forEach(niv=>{ const V=VLOEIEND[niv];
   L({id:`L${niv}.vloeiend`,niv,dom:'L',sub:'woordlezen',naam:V.naam,oefen:true,
-    uitleg:'Lees het woord of de zin in één keer. Kijk naar het hele woord, niet letter voor letter. Let op: de keuzes lijken op elkaar en verschillen soms in maar één letter.',
+    uitleg:'Lees het woord in één keer. Kijk naar het hele woord tegelijk. Let op: de keuzes lijken op elkaar. Soms scheelt het maar één letter.',
     gen:r=>{ const zin=r.f()<0.4; const rij=r.pick(zin?V.zinnen:V.rijen); const w=r.pick(rij); return {zin,w,f:r.shuffle(rij.filter(x=>x!==w)).slice(0,3)} },
     vraag:v=>`${v.zin?'De zin':'Het woord'} staat er maar even. Lees goed!<div class="flitswoord${v.zin?' zin':''}" data-ms="${v.zin?V.zinMs:V.ms}">${v.w}</div><button type="button" class="knop zacht klein flitsopnieuw" style="display:none" onclick="flitsStart(true)">Nog één keer flitsen</button>`,
     opties:v=>[[v.w,true]].concat(v.f.map(x=>[x,false,`Er stond: ${v.w}. Kijk nog eens goed: ${x} is net anders.`,'woordbeeld'])),

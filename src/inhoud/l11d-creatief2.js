@@ -41,7 +41,7 @@
    OPS(`Je bent op de kermis. Beschrijf wat je ziet, hoort, ruikt, proeft en voelt.`,
     `Overal knipperen gekleurde lampjes. De draaimolen speelt een vrolijk liedje. Ik ruik suikerspin en patat. De suikerspin smelt op mijn tong. In de botsauto's voel ik elke botsing in mijn buik.`,
     [`Ik beschrijf wat ik zie.`,`Ik beschrijf wat ik hoor en ruik.`,`Ik beschrijf wat ik proef en voel.`,`Elke zin begint met een hoofdletter en eindigt met een punt.`],30,
-    `Met welk zintuig merk je dat er suikerspin is als je die nog niet ziet?|je neus|je ogen§Die gebruik je pas als je de suikerspin ziet.|je oren§Een suikerspin maakt geen geluid.|je handen§Die gebruik je pas als je hem vasthoudt.`)
+    `Je ziet de suikerspin nog niet. Met welk zintuig merk je hem?|je neus|je ogen§Die gebruik je pas als je de suikerspin ziet.|je oren§Een suikerspin maakt geen geluid.|je handen§Die gebruik je pas als je hem vasthoudt.`)
   ]);
 
   ERBIJ(5,[

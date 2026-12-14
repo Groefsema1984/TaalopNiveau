@@ -31,7 +31,7 @@
   { const r=RNG(8081), regels=[];
     for(let i=0;i<16;i++){ const [,zin,ws]=GROEP[i%GROEP.length], ander=GROEP[(i+3)%GROEP.length];
       const drie=r.shuffle(ws).slice(0,3), odd=r.pick(ander[2]), rij=r.shuffle(drie.concat([odd]));
-      regels.push(`Welk woord hoort er niet bij: ${rij.join(', ')}?|${odd}|`+drie.map(w=>`${w}§${HOOFD(w)} ${zin}, net als de andere twee. ${HOOFD(odd)} hoort er niet bij.`).join('|')) }
+      regels.push(`Wat hoort er niet bij? ${HOOFD(rij.join(', '))}.|${odd}|`+drie.map(w=>`${w}§Ook ${w} ${zin}. ${HOOFD(odd)} hoort er niet bij.`).join('|')) }
     erbij('W1.groep',regels); }
 
   // ---------- Z1.vraagzin: punt of vraagteken ----------
@@ -39,14 +39,14 @@
   const PUNT=['Mijn zus is zeven jaar','We gaan morgen naar opa','De kat zit op het dak','Ik lust geen spruitjes'];
   erbij('Z1.vraagzin',[
     ...VRAAG.map(z=>`Wat moet er aan het eind: "${z}"|?|.§Je vraagt iets: vraagteken.|!§Een uitroepteken zet je bij een uitroep. Hier stel je een vraag.`),
-    ...PUNT.map(z=>`Wat moet er aan het eind: "${z}"|.|?§Je vertelt iets en je vraagt niets: punt.|!§Een uitroepteken zet je bij een uitroep, zoals "Pas op!". Hier vertel je gewoon iets.`)]);
+    ...PUNT.map(z=>`Wat moet er aan het eind: "${z}"|.|?§Je vertelt iets en je vraagt niets: punt.|!§Bij een uitroep zet je een uitroepteken: "Pas op!" Hier vertel je gewoon iets.`)]);
 
   // ---------- Z2.gesprek ----------
   erbij('Z2.gesprek',[
-    'Je wilt iets lenen van een klasgenoot. Wat zeg je?|Mag ik je gum even lenen?|Geef me je gum.§Dat is niet beleefd. Je vraagt het netjes.|Ik pak je gum, hoor.§Je pakt niet zomaar iets van een ander. Je vraagt het eerst.|Gum!§Met één woord weet de ander niet wat je wilt. Stel een hele vraag.',
+    'Je wilt iets lenen van een klasgenoot. Wat zeg je?|Mag ik je gum even lenen?|Geef me je gum.§Dat is niet beleefd. Je vraagt het netjes.|Ik pak je gum, hoor.§Je pakt niet zomaar iets van een ander. Je vraagt het eerst.|Gum!§Eén woord zegt niet wat je wilt. Stel een hele vraag.',
     'Je botst per ongeluk tegen een klasgenoot aan. Wat zeg je?|Sorry, dat was per ongeluk. Gaat het?|Kijk dan ook uit!§Jij botste tegen de ander aan. Dan zeg je sorry.|Niets, je loopt gewoon door.§Laat merken dat het je spijt: zeg sorry.|Haha, je viel bijna!§Uitlachen is onaardig. Zeg sorry en vraag of het gaat.',
-    'De juf vraagt hoe je weekend was. Wat is een goed antwoord?|Leuk! Ik ben met mijn opa gaan vissen.|Gewoon.§Met één woord vertel je bijna niets. Vertel wat je deed.|Weet ik niet meer.§Denk even na en vertel één ding dat je deed.|Waarom wilt u dat weten?§De juf is benieuwd. Vertel kort wat je deed.',
-    'Een klasgenoot vertelt een grap die jij al kent. Wat doe je?|Je luistert en lacht mee, of je zegt vriendelijk dat je hem al kent.|Je roept: "Saai, die ken ik al!"§Dat is niet aardig. Je kunt het vriendelijk zeggen.|Je vertelt snel zelf het einde van de grap.§Dan bederf je de grap voor de anderen.|Je gaat iets anders doen.§Dan luister je niet naar je klasgenoot.'
+    'De juf vraagt hoe je weekend was. Wat is een goed antwoord?|Leuk! Ik ben met mijn opa gaan vissen.|Gewoon.§Met één woord vertel je bijna niets. Vertel wat je deed.|Weet ik niet meer.§Denk na. Vertel één ding dat je deed.|Waarom wilt u dat weten?§De juf is benieuwd. Vertel kort wat je deed.',
+    'Een klasgenoot vertelt een grap. Jij kent hem al. Wat doe je?|Je luistert en lacht vriendelijk mee.|Je roept: "Saai, die ken ik al!"§Dat is niet aardig. Je kunt het vriendelijk zeggen.|Je vertelt snel zelf het einde.§Dan bederf je de grap voor de anderen.|Je gaat iets anders doen.§Dan luister je niet naar je klasgenoot.'
   ]);
 
   // ---------- Z3.tijd ----------
@@ -92,7 +92,7 @@
     'Je publiek kijkt verveeld. Wat doe je?|Je stelt een vraag aan het publiek of je laat een voorbeeld zien.|Je gaat sneller praten, dan ben je eerder klaar.§Dan begrijpt het publiek nog minder.|Je zegt dat ze beter moeten opletten.§Dat maakt het niet boeiender. Betrek je publiek erbij.',
     'Hoe sluit je een presentatie goed af?|Je vat de belangrijkste punten samen en bedankt het publiek.|Je zegt "Dat was het" en gaat zitten.§Zo mist je publiek een duidelijk slot.|Je begint aan een nieuw onderwerp.§Een nieuw onderwerp aan het eind verwart je publiek.',
     'In een discussie ben je het niet eens met Lotte. Wat zeg je?|Ik begrijp je punt, maar ik denk er anders over, omdat …|Wat jij zegt, slaat nergens op.§Dat is onbeleefd en het is geen argument.|Ik heb gewoon gelijk.§Je geeft geen reden. Leg uit waarom je het anders ziet.',
-    'Waarom kijk je je publiek aan tijdens een presentatie?|Zo voelt je publiek zich aangesproken en houd je de aandacht vast.|Zo zie je wie er niet oplet en kun je die persoon aanspreken.§Je kijkt je publiek aan om het erbij te houden, niet om mensen aan te spreken.|Dat hoeft niet; je kunt beter naar je dia kijken.§Als je naar je dia kijkt, verlies je het contact met je publiek.'
+    'Waarom kijk je je publiek aan tijdens een presentatie?|Zo voelt je publiek zich aangesproken en houd je de aandacht vast.|Zo zie je wie er niet oplet en kun je die persoon aanspreken.§Je kijkt je publiek aan om de aandacht vast te houden.|Dat hoeft niet; je kunt beter naar je dia kijken.§Als je naar je dia kijkt, verlies je het contact met je publiek.'
   ]);
 
   // ---------- Z6.zinsbouw ----------
