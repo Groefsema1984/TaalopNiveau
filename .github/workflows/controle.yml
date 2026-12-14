@@ -80,3 +80,4 @@ jobs:
           node tools/terugtest.js
           node tools/winkelapptest.js
           node tools/demoopnieuwtest.js
+          node tools/filmtest.js
