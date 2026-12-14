@@ -18,6 +18,11 @@ async function ronde(b,demo){
   const na=await p.evaluate(()=>({niv:S.niv||0,id:S.id,ld:Object.keys(S.ld||{}).filter(k=>k==='S4.ww-tt').length}));
   if(demo) ok(na.id==='k1'&&!na.niv&&!na.ld,'demo + ?opnieuw=1: opnieuw gekoppeld en weer leeg ('+JSON.stringify(na)+')');
   else ok(na.niv===4&&na.ld>0,'echte leerling + ?opnieuw=1: stand blijft ('+JSON.stringify(na)+')');
+  // schooldemo: de schoolleider kiest een groep op het startscherm (?groep=N); alleen een democode volgt die groep
+  await p.goto(URL+'?koppel=ABCD-EFGH&opnieuw=1&groep=4'); await p.waitForTimeout(2500);
+  const k=await p.evaluate(()=>S.klas);
+  if(demo) ok(k==='groep 4','demo + ?groep=4: proefleerling zit in groep 4 ('+k+')');
+  else ok(k==='groep 6','echte leerling + ?groep=4: klas blijft van de server ('+k+')');
   ok(!errs.length,(demo?'demo':'echt')+': geen fouten '+errs.join(' | '));
   await c.close();
 }
