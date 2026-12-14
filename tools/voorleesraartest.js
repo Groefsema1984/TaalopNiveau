@@ -1,0 +1,23 @@
+// Taal op Niveau © 2026 Op Niveau. Browsertest: zegt de stem niets geks? (kwaliteitsronde 14-12)
+// Per leerdoel een paar vragen: geen "=" of "~" in de voorleestekst, keuzes die alleen een leesteken zijn worden bij naam
+// voorgelezen, en keuzes die hetzelfde klinken (kg / kg.) worden niet voorgelezen.
+// Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/voorleesraartest.js
+const {chromium}=require('playwright');
+(async()=>{
+  const b=await chromium.launch(); const p=await b.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.route(/unsplash|script\.google|elevenlabs|supabase|texttospeech|op-niveau/,r=>r.abort());
+  await p.goto('http://127.0.0.1:8765/index.html'); await p.waitForTimeout(1200);
+  const r=await p.evaluate(()=>{ const fout=[]; let n=0; const vormen=[null,'mc','open','koppel','volgorde','schema','tik'];
+    for(const ld of LDS) for(let i=0;i<6;i++){ let it; try{ it=maakItem(ld.id,{seed:31+i*7919,trede:3,vorm:vormen[i%vormen.length]}) }catch(e){ continue } if(!it) continue;
+      let t; try{ document.getElementById('qbody')?.remove(); document.body.insertAdjacentHTML('beforeend','<div id="qbody">'+itemHtml(it)+'</div>'); window.Q=Object.assign(window.Q||{},{it});
+        const opt=[...document.querySelectorAll('#qbody .optie')].map(o=>o.textContent.trim()); t=voorleesTekst(); document.getElementById('qbody').remove(); n++;
+        if(/=\s*weg|(?:^|\s)~(?:\s|$)/.test(t)) fout.push(ld.id+' teken: '+t.slice(0,90));
+        if(opt.some(o=>/^[^\p{L}\p{N}\s]{1,3}$/u.test(o))&&/Kies een antwoord\.\s*[^\p{L}\s]/u.test(t)) fout.push(ld.id+' leesteken zonder naam: '+t.slice(-80));
+        const k=opt.map(o=>o.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&new Set(k).size<k.length&&/Kies een antwoord/.test(t)) fout.push(ld.id+' keuzes klinken gelijk: '+t.slice(-80));
+      }catch(e){} }
+    return {n,fout} });
+  console.log(r.fout.slice(0,15).join('\n'));
+  const ok=!r.fout.length&&!errs.length&&r.n>1500;
+  console.log(ok?`Voorlezen zegt niets geks (${r.n} vragen)`:`✗ ${r.fout.length} meldingen, ${errs.length} fouten, ${r.n} vragen`);
+  await b.close(); process.exit(ok?0:1);
+})();
