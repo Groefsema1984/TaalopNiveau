@@ -6,3 +6,8 @@ S3.ei-ij blouw # dialect, geen standaardwoord
 S4.g-ch egt # afkorting/dialect, geen woord dat een kind kent
 S6.leenwoorden teem # dialectwoord, geen woord dat een kind kent
 S5.regels boomen # werkwoord voor varen met een boom (vaarboom), kent een kind niet als woord
+goed skateten # skaten, skatete, skateten (Woordenlijst); OpenTaal mist de vorm
+goed geforward # forwarden, geforward (Woordenlijst)
+goed mediëren # Woordenlijst: mediëren
+goed geoutsourcete # outsourcen, geoutsourcet; bijvoeglijk geoutsourcete (Woordenlijst)
+goed sla's # meervoud van sla (Woordenlijst)

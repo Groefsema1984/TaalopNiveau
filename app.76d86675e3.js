@@ -231,7 +231,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b311afbdee';
+const BOUW = '76d86675e3';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -4245,7 +4245,7 @@ sp('S2.clusters',2,'klanken','sch, ng, nk en cht',KAT.CLUSTER,[
 sp('S2.klankgroepen',2,'klanken','aai, ooi, oei, eeuw, ieuw en uw',KAT.CLUSTER,[
  'haai|Een ~ heeft scherpe tanden.|haay,haaj|aai','mooi|Wat een ~ tekening!|moi,mooj|ooi','groei|Die plant ~t snel.|groi,groej|oei','sneeuw|In de winter valt er ~.|sneuw,sneew|eeuw',
  'nieuw|Ik heb een ~e fiets.|niew,nuw|ieuw','duw|Geef me geen ~.|duuw,du|uw','draai|Ik maak een ~ op de wip.|drai,dray|aai','kooi|De vogel zit in een ~.|koy,kooj|ooi',
- 'leeuw|De ~ is de koning van de dieren.|leuw,leew|eeuw','koei|Ik heb een ~ op mijn arm.|koeij,koej|oei','zaaien|We gaan zaadjes ~.|zaien,zajen|aai','ruw|Het hout is ~.|ruuw,ru|uw']);
+ 'leeuw|De ~ is de koning van de dieren.|leuw,leew|eeuw','boei|In de haven drijft een rode ~.|boeij,boej|oei','zaaien|We gaan zaadjes ~.|zaien,zajen|aai','ruw|Het hout is ~.|ruuw,ru|uw']);
 P(S_('S2.hoofdletters',2,'leestekens','Vraagteken, uitroepteken en namen','Een vraag eindigt met een vraagteken: Kom je spelen? Roep je een zin hard? Dan komt er een uitroepteken: Pas op! Namen krijgen een hoofdletter. Denk aan mensen, dieren, plaatsen en straten.',{flits:true,tag:'hoofdletter'}),[
  'Welk teken hoort aan het eind? <i>Kom je bij mij spelen</i>|?|.§Het is een vraag: vraagteken.|!§Je stelt een vraag, dus een vraagteken.|,§Een komma staat nooit aan het eind.',
  'Welk teken hoort aan het eind? <i>Pas op, de pan is heet</i>|!|?§Het is geen vraag.|,§Een komma staat nooit aan het eind.|:§Een dubbele punt komt voor een opsomming.',
@@ -4322,9 +4322,9 @@ WWT(S_('S4.ww-tt',4,'werkwoorden','Werkwoord tegenwoordige tijd: alle personen')
  'zwemmen|zwem|zwom|gezwommen|h|in het meer|','schrijven|schrijf|schreef|geschreven|h|een brief|','lezen|lees|las|gelezen|h|een boek|','kijken|kijk|keek|gekeken|h|naar de film|',
  'bellen|bel|belde|gebeld|h|naar opa|','dansen|dans|danste|gedanst|h|op het feest|','leren|leer|leerde|geleerd|h|voor de toets|','helpen|help|hielp|geholpen|h|de juf|']);
 WWT(S_('S4.ww-d',4,'werkwoorden','Werkwoorden met een d in de stam: ik word, hij wordt',{verwar:['S4.ww-tt']}),[
- 'worden|word|werd|geworden|z|later piloot|','vinden|vind|vond|gevonden|h|een euro|','houden|houd|hield|gehouden|h|van pannenkoeken|','rijden|rijd|reed|gereden|h|op een paard|',
+ 'worden|word|werd|geworden|z|snel moe|','vinden|vind|vond|gevonden|h|een euro|','houden|houd|hield|gehouden|h|de deur open|','rijden|rijd|reed|gereden|h|op een paard|',
  'antwoorden|antwoord|antwoordde|geantwoord|h|op de vraag|','branden|brand|brandde|gebrand|h|een kaarsje|','zenden|zend|zond|gezonden|h|een bericht|','snijden|snijd|sneed|gesneden|h|het brood|',
- 'wenden|wend|wendde|gewend|h|de boot|','melden|meld|meldde|gemeld|h|zich bij de juf|']);
+ 'wenden|wend|wendde|gewend|h|de boot|','melden|meld|meldde|gemeld|h|een fout|']);
 P(S_('S4.leestekens',4,'leestekens','Komma bij een opsomming en aanhalingstekens','Bij een opsomming zet je komma\'s tussen de dingen. Voor het laatste woord staat "en" of "of", zonder komma. Wat iemand letterlijk zegt, staat tussen aanhalingstekens: Juf zegt: "Pak je boek."',{tag:'hoofdletter'}),[
  'Welke zin is goed?|Ik koop appels, peren en bananen.|Ik koop appels peren en bananen.§Bij een opsomming komt er een komma tussen.|Ik koop appels, peren, en bananen.§Voor "en" komt geen komma.|Ik koop, appels, peren en bananen.§Na koop komt geen komma. De komma\'s staan tussen de dingen die je opsomt.',
  'Welke zin is goed?|Juf zegt: "Pak je boek."|Juf zegt "Pak je boek."§Voor de aanhalingstekens staat een dubbele punt.|Juf zegt: Pak je boek.§Wat juf zegt, staat tussen aanhalingstekens.|Juf zegt: "pak je boek."§Na de dubbele punt begint het gezegde met een hoofdletter.',
@@ -4350,8 +4350,8 @@ const zwakZonder=(...uit)=>WW_ZWAK.filter(x=>!uit.includes(x.split('|')[0]));
 WWV(S_('S5.ww-vt',5,'werkwoorden',"Verleden tijd: 't kofschip (-te of -de)"),zwakZonder('praten','wachten','zetten'));
 WWD(S_('S5.ww-vd',5,'werkwoorden','Voltooid deelwoord: d of t?',{verwar:['S5.ww-vt']}),zwakZonder('praten','wachten','zetten','fietsen','verbazen'));
 WWT(S_('S5.ww-jij',5,'werkwoorden','Jij en je: vóór of achter de persoonsvorm',{verwar:['S4.ww-tt']}),[
- 'worden|word|werd|geworden|z|later piloot|','vinden|vind|vond|gevonden|h|het leuk|','lopen|loop|liep|gelopen|h|naar huis|','werken|werk|werkte|gewerkt|h|in de tuin|',
- 'houden|houd|hield|gehouden|h|van spruitjes|','spelen|speel|speelde|gespeeld|h|op het plein|','rijden|rijd|reed|gereden|h|op een paard|','schrijven|schrijf|schreef|geschreven|h|een brief|',
+ 'worden|word|werd|geworden|z|snel moe|','vinden|vind|vond|gevonden|h|het leuk|','lopen|loop|liep|gelopen|h|naar huis|','werken|werk|werkte|gewerkt|h|in de tuin|',
+ 'houden|houd|hield|gehouden|h|de deur open|','spelen|speel|speelde|gespeeld|h|op het plein|','rijden|rijd|reed|gereden|h|op een paard|','schrijven|schrijf|schreef|geschreven|h|een brief|',
  'antwoorden|antwoord|antwoordde|geantwoord|h|op de vraag|','zwemmen|zwem|zwom|gezwommen|h|in het meer|'],
  PERS.filter(x=>['jij','hij','ik'].includes(x.p)));
 sp('S5.leenwoorden',5,'leenwoorden','Leenwoorden: c, x, y, eau en ou',KAT.LEEN,[
@@ -4382,7 +4382,7 @@ SB(S_('S5.saboteur',5,'werkwoorden','Zoek de spelfout in de tekst','Lees elke zi
 // ---------- Niveau 6 (groep 8) ----------
 WWB(S_('S6.ww-bn',6,'werkwoorden','Bijvoeglijk gebruikt voltooid deelwoord of verleden tijd',{verwar:['S5.ww-vd','S5.ww-vt']}),WW_ZWAK.filter(x=>x.split('|')[6]));
 WWT(S_('S6.ww-mix',6,'werkwoorden','Werkwoordspelling gemengd: d, t of dt',{verwar:['S5.ww-jij','S4.ww-d']}),[
- 'worden|word|werd|geworden|z|later piloot|','vinden|vind|vond|gevonden|h|het leuk|','houden|houd|hield|gehouden|h|van spruitjes|','rijden|rijd|reed|gereden|h|op een paard|',
+ 'worden|word|werd|geworden|z|snel moe|','vinden|vind|vond|gevonden|h|het leuk|','houden|houd|hield|gehouden|h|de deur open|','rijden|rijd|reed|gereden|h|op een paard|',
  'antwoorden|antwoord|antwoordde|geantwoord|h|op de vraag|','branden|brand|brandde|gebrand|h|een kaarsje|','verbranden|verbrand|verbrandde|verbrand|h|het oude papier|','raden|raad|raadde|geraden|h|het antwoord|',
  'werken|werk|werkte|gewerkt|h|in de tuin|','beantwoorden|beantwoord|beantwoordde|beantwoord|h|de vraag|','verhuizen|verhuis|verhuisde|verhuisd|z|naar Groningen|','leven|leef|leefde|geleefd|h|gezond|']);
 sp('S6.tussen-n',6,'regels','Samenstellingen: met of zonder tussen-n',KAT.TUSSEN,[
@@ -8152,7 +8152,7 @@ LUISTER_ERBIJ(12,[
     regels['S8.ww-zin'].push(`${ev} ___ (${inf}) ${aanv}.|${hij}|${fA.join('|')}`);
     // B. meervoud, met een enkelvoud vlak voor de persoonsvorm
     const mv=MV[i%MV.length];
-    regels['S8.ww-zin'].push(`${mv} ___ (${inf}) ${aanv}.|${inf}|${hij}§Het onderwerp is ${mv.split(' ').slice(0,2).join(' ').toLowerCase()}: meervoud. Bij meervoud gebruik je het hele werkwoord: ${inf}.|${tEind(w)?stam.replace(/t$/,'d'):stam}§Het onderwerp is meervoud: ${inf}.|${vtm}§De zin staat in de tegenwoordige tijd: ${inf}.`);
+    regels['S8.ww-zin'].push(`${mv} ___ (${inf}) ${aanv}.|${inf}|${hij}§Het onderwerp is ${mv.split(' ').slice(0,2).join(' ').toLowerCase()}: meervoud. Bij meervoud gebruik je het hele werkwoord: ${inf}.|${tEind(w)?stam.replace(/t$/,'d'):stam}§Het onderwerp is meervoud: ${inf}.`);   // geen verleden tijd als foute keuze: zonder tijdwoord is die ook goed (nachtcontrole 14-12)
     // D. verleden tijd met een bijzin ertussen
     const sterk=!vte.startsWith(stam);
     const fD=[`${vtm}§Het onderwerp is ${k}: enkelvoud. Dus ${vte}.`,`${hij}§De zin gaat over vroeger (toen): verleden tijd, ${vte}.`];
@@ -10744,7 +10744,7 @@ function voorleesTekst(){
   const LTNAAM={'.':'punt',',':'komma',':':'dubbele punt',';':'puntkomma','?':'vraagteken','!':'uitroepteken','"':'aanhalingstekens','\'':'apostrof','-':'streepje','(':'haakje','…':'puntje puntje puntje'};
   kloon.querySelectorAll('.optie').forEach(o=>{ const t=o.textContent.trim(); if(/^[^\p{L}\p{N}\s]{1,3}$/u.test(t)) o.textContent=[...t].map(c=>LTNAAM[c]||'').join(' ').trim()||t });
   // keuzes die hetzelfde klinken (kg / kg. / KG, enz / enz.): voorlezen helpt dan niet en verwart. Lees alleen de vraag.
-  kloon.querySelectorAll('.opties').forEach(x=>{ const k=[...x.querySelectorAll('.optie')].map(o=>o.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&new Set(k).size<k.length) x.remove() });
+  kloon.querySelectorAll('.opties').forEach(x=>{ const k=[...x.querySelectorAll('.optie')].map(o=>o.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&new Set(k).size<k.length) x.replaceWith(document.createTextNode(' Kijk goed naar de hoofdletters en leestekens. Tik het goede antwoord aan. ')) });
   // vóór de keuzes "Kies een antwoord.": anders klinkt de eerste keuze als het antwoord op de vraag (zelfde als Rekenen, 14-12)
   kloon.querySelectorAll('.opties').forEach(x=>{ if(x.querySelector('.optie')) x.prepend(document.createTextNode(' Kies een antwoord. ')) });
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin

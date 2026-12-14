@@ -34,6 +34,8 @@ for(const ld of LDS){
     if(it.vorm!=='mc') continue;
     const goed=it.opties.find(o=>o.goed); if(!goed) continue;
     const g=kaal(goed.t); if(/\s/.test(g)||g.length<3) continue;
+    // ook andersom: het goede antwoord moet een bestaand woord zijn (14-12: "koei" stond als goed antwoord)
+    if(!/[^\p{L}'-]/u.test(g)&&!bestaat(g)&&!akkoord.has('goed '+g)&&!gemeld.has('goed '+g)){ gemeld.add('goed '+g); fout++; console.log(`✗ ${ld.id}: goed antwoord "${g}" staat niet in de woordenlijst`) }
     for(const o of it.opties){ if(o.goed) continue; const w=kaal(o.t);
       if(/\s/.test(w)||!bestaat(w)) continue;
       const sleutel=ld.id+' '+w; if(akkoord.has(sleutel)||gemeld.has(sleutel)) continue;
