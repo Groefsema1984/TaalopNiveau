@@ -564,4 +564,7 @@ details.voorbeeld .leestekst{margin-top:8px}
 /* schrijfopdracht in stappen: plannen, schrijven, nakijken (ronde 9) */
 .opdrstap{margin:10px 0;font-size:16px}
 .opdrstap textarea{margin-top:6px}
+.terugblik{margin-top:14px;padding:12px 14px;border:2px solid var(--lijn);border-radius:12px}
+.terugblik input{width:100%;margin-top:6px}
+.tbkeuze{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .opdrapp ul{margin:6px 0 0 18px;padding:0}
