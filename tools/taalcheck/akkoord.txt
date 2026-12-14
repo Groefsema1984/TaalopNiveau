@@ -686,6 +686,7 @@ MORFOLOGIK_RULE_NL_NL | pannekoek | Groep 7 Schrijf je pannenkoek of pannekoek?
 MORFOLOGIK_RULE_NL_NL | pasen | We vieren pasen in april.
 MORFOLOGIK_RULE_NL_NL | per-ren | Met rr wordt de klank kort: per-ren.
 MORFOLOGIK_RULE_NL_NL | personaal | personaal: zij-vorm, maar je kijkt mee met Emma
+MORFOLOGIK_RULE_NL_NL | personale | Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. 
 MORFOLOGIK_RULE_NL_NL | proefte | 1 De connaisseur proefte de wijn met gesloten ogen.
 MORFOLOGIK_RULE_NL_NL | ps | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | ps | Psychologie begint met ps.
