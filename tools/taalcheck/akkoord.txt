@@ -15,6 +15,8 @@ CODERINGSFOUT | k?s | Kijk naar het plaatje: 🧦 k?s
 CODERINGSFOUT | li?t | Kijk naar het plaatje: 💡 li?t
 CODERINGSFOUT | p?l | Kijk naar het plaatje: 🏹 p?l
 CODERINGSFOUT | r?st | Kijk naar het plaatje: 🍚 r?st
+DEN | den | Dat is Van den vos Reynaerde.
+DEN | den | Uit welke periode komt Van den vos Reynaerde?
 DEZE_WASMIDDEL | die | Meisje is een het-woord: dat meisje, niet die meisje.
 DEZE_WASMIDDEL | die | Paard is een het-woord: dat paard, niet die paard.
 DEZE_WASMIDDEL | die | mensen aan de rand van de stad, minder mobiele mensen en vakmensen die gereedschap vervoeren
@@ -327,6 +329,8 @@ MORFOLOGIK_RULE_NL_NL | -ën | Na ee: -ën met trema.
 MORFOLOGIK_RULE_NL_NL | -ën | Woorden op -ee krijgen -ën: ideeën.
 MORFOLOGIK_RULE_NL_NL | -ën | Woorden op -ee krijgen -ën: zeeën.
 MORFOLOGIK_RULE_NL_NL | -’s | Engelse leenwoorden schrijf je meestal zoals in het Engels: computer, meeting, deadline. Het meervoud krijgt meestal -s (computers, meetings). Woorden op -y kri
+MORFOLOGIK_RULE_NL_NL | Aemstel | In welke tijd werd Gijsbrecht van Aemstel voor het eerst opgevoerd?
+MORFOLOGIK_RULE_NL_NL | Aemstel | Wie schreef het toneelstuk Gijsbrecht van Aemstel?
 MORFOLOGIK_RULE_NL_NL | Bij ee | Bij ee en e botsen de klinkers. Daarom komt er een streepje: zee-egel.
 MORFOLOGIK_RULE_NL_NL | Bra-ve | Bra-ve: de a staat aan het eind van de klankgroep, dus één a.
 MORFOLOGIK_RULE_NL_NL | Charybdis | Wat betekent: "Tussen Scylla en Charybdis"?
