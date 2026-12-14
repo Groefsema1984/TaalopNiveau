@@ -8,27 +8,27 @@ const S_=(id,niv,sub,naam,uitleg,extra={})=>{ if(uitleg&&typeof uitleg==='object
 
 // ---------- categorieën ----------
 const KAT={
-  KLANK:{uitleg:'Zeg het woord langzaam en luister naar elke klank. Voor elke klank schrijf je de letter(s). Een korte klank schrijf je met één letter (kat, vis), een lange klank in een kort woord met twee letters (kaas, boom, vuur).',
+  KLANK:{uitleg:'Zeg het woord langzaam. Luister naar elke klank. Voor elke klank schrijf je de letter(s). Een korte klank: één letter (kat, vis). Een lange klank: twee letters (kaas, boom).',
     fb:(v,x)=>`Luister nog eens goed: ${v.w}. Hoor je een korte of een lange klank?`,tag:'klank'},
-  GROEP:{uitleg:'Sommige klanken schrijf je met twee letters samen: oe, ie, ui, eu, ei, ij, ou, au. Die letters horen bij elkaar. Zeg het woord en luister welke klank je hoort.',
+  GROEP:{uitleg:'Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu, ei, ij. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?',
     fb:(v,x)=>`In ${v.w} hoor je de klank ${v.extra}. Die schrijf je als ${v.extra}.`,tag:'klank'},
-  CLUSTER:{uitleg:'Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.',
-    fb:(v,x)=>`Luister naar de klank: in ${v.w} schrijf je ${v.extra}.`,tag:'klank'},
-  VERDUBBEL:{uitleg:'Klap het woord in klankgroepen. Eindigt een klankgroep op een <b>korte</b> klank, dan verdubbel je de medeklinker: bom-men, kat-ten. Eindigt een klankgroep op een <b>lange</b> klank, dan schrijf je die met één letter: bo-men, ra-men.',
+  CLUSTER:{uitleg:'Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Of aan aai, ooi, oei, eeuw en ieuw.',
+    fb:(v,x)=>`Luister naar de klank. In ${v.w} schrijf je ${v.extra}.`,tag:'klank'},
+  VERDUBBEL:{uitleg:'Klap het woord in klankgroepen. Eindigt een klankgroep op een <b>korte</b> klank? Dan verdubbel je de medeklinker: bom-men, kat-ten. Eindigt een klankgroep op een <b>lange</b> klank? Dan schrijf je één letter: bo-men, ra-men.',
     fb:(v,x)=>`Klap het woord: ${v.extra}. ${/(.)\1/.test(v.w.replace(/aa|ee|oo|uu/g,''))?'De eerste klankgroep heeft een korte klank, dus een dubbele medeklinker.':'De eerste klankgroep eindigt op een lange klank, dus één letter.'}`,tag:'klankgroep',
     stappen:v=>[st(`Klap het woord in klankgroepen: ${v.extra}.`),st(/(.)\1/.test(v.w.replace(/aa|ee|oo|uu/g,''))?'De eerste klankgroep heeft een korte klank: dubbele medeklinker.':'De eerste klankgroep eindigt op een lange klank: één letter.'),st('Dus: {?}',v.w)],
     waarom:{vraag:'Waarom schrijf je bomen met één o?',opties:['De klankgroep bo- eindigt op een lange klank: dan schrijf je één letter.','Omdat het meervoud is.','Omdat je de o kort uitspreekt.']}},
-  VERLENG:{uitleg:'Hoor je aan het eind een t, maar twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.',
+  VERLENG:{uitleg:'Hoor je aan het eind een t? Twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.',
     fb:(v,x)=>`Maak het woord langer: ${v.extra}. Dan hoor je welke letter het is.`,tag:'klank',
     stappen:v=>[st('Je hoort een t aan het eind. Is het een d of een t?'),st('Maak het woord langer: {?}',v.extra),st('Dus: {?}',v.w)],
     waarom:{vraag:'Hoe weet je of hond met een d of een t eindigt?',opties:['Maak het woord langer: honden. Dan hoor je een d.','Je hoort aan het eind een t, dus een t.','Je zoekt het onderwerp van de zin.']}},
-  WEET:{uitleg:'Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld: schrijf het woord, bedek het, schrijf het opnieuw en controleer. Een ezelsbruggetje helpt ook.',
+  WEET:{uitleg:'Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld. Schrijf het woord en bedek het. Schrijf het opnieuw en controleer. Een ezelsbruggetje helpt ook.',
     fb:(v,x)=>`${v.w} is een weetwoord: dat moet je onthouden.${v.extra?' Tip: '+v.extra.charAt(0).toLowerCase()+v.extra.slice(1):''}`,tag:'klank'},
-  IG:{uitleg:'Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig krijgt nooit een -ch aan het eind.',
+  IG:{uitleg:'Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig). Je hoort -luhk bij -lijk (vrolijk). En -isch klinkt als -ies (logisch). Een woord op -ig krijgt nooit een -ch aan het eind.',
     fb:(v,x)=>`Het einde klinkt anders dan je het schrijft. ${/^-/.test(v.extra)?'Je schrijft '+v.extra:v.extra}`,tag:'klank'},
-  TUSSEN:{uitleg:'Tussen-n: schrijf -en- als het eerste deel een meervoud op alleen -en heeft (pannen → pannenkoek, boeken → boekenkast). Heeft het eerste deel ook of alleen een meervoud op -s, of is er geen meervoud? Dan -e- (rijstebrij) of niets. Uitzonderingen onthoud je: zonnebril, Koninginnedag.',
+  TUSSEN:{uitleg:'Tussen-n: kijk naar het eerste deel. Heeft dat alleen een meervoud op -en? Schrijf dan -en- (pannen → pannenkoek, boeken → boekenkast). Heeft het ook een meervoud op -s, of geen meervoud? Dan -e- (rijstebrij) of niets. Uitzonderingen onthoud je: zonnebril, Koninginnedag.',
     fb:(v,x)=>`${v.extra}`,tag:'tussenn'},
-  LEEN:{uitleg:'Leenwoorden komen uit een andere taal en houden vaak hun eigen spelling: cadeau (Frans), computer (Engels), taxi. Leer het woordbeeld en let op de letters die je anders hoort: c, x, y, eau, ou, ch.',
+  LEEN:{uitleg:'Leenwoorden komen uit een andere taal. Ze houden vaak hun eigen spelling: cadeau (Frans), computer (Engels), taxi. Leer het woordbeeld. Let op letters die je anders hoort: c, x, y, eau, ou, ch.',
     fb:(v,x)=>`${v.w} is een leenwoord.${v.extra?' '+v.extra:''} Onthoud het woordbeeld.`,tag:'klank'},
   LASTIG:{uitleg:'Bij lastige woorden helpt het om het woord in stukjes te verdelen en te kijken waar het vandaan komt (onmiddellijk = on + middel + lijk). Let op dubbele letters, trema en woorden die vaak fout gaan.',
     fb:(v,x)=>`De goede spelling is ${v.w}.${v.extra?' '+v.extra:''}`,tag:'klank'},
@@ -45,8 +45,8 @@ sp('S1.klankgroepen',1,'klanken','oe, ie, ui, eu, ei en ou',KAT.GROEP,[
  'koe|De ~ staat in de wei.|koeh,koo|oe','muis|De kat vangt een ~.|mois,muus|ui','vier|Ik ben ~ jaar.|vir,viir|ie','deur|Doe de ~ dicht.|dur,duer|eu',
  'goud|De ring is van ~.|gaud,gowd|ou','geit|De ~ eet gras.|geid,geet|ei','tuin|We spelen in de ~.|tun,toin|ui','soep|Ik eet ~ met een lepel.|suep,soop|oe',
  'brief|Ik schrijf een ~ aan oma.|brif,breef|ie','fout|Dat is een ~.|fauwt,fowt|ou']);
-P(S_('S1.leestekens',1,'leestekens','Hoofdletter en punt','Een zin begint met een hoofdletter en eindigt met een punt. Een naam begint ook altijd met een hoofdletter: Sam, Lisa, Utrecht.',{flits:true,tag:'hoofdletter'}),[
- 'Welke zin is goed geschreven?|Ik ga naar school.|ik ga naar school.§Een zin begint met een hoofdletter.|Ik ga naar school§Aan het eind van een zin staat een punt.',
+P(S_('S1.leestekens',1,'leestekens','Hoofdletter en punt','Een zin begint met een hoofdletter. Achteraan staat een punt. Een naam begint ook altijd met een hoofdletter: Sam, Lisa, Utrecht.',{flits:true,tag:'hoofdletter'}),[
+ 'Welke zin is goed geschreven?|Ik ga naar school.|ik ga naar school.§Een zin begint met een hoofdletter.|Ik ga naar school§Achter een zin staat een punt.',
  'Welke zin is goed geschreven?|De kat is zwart.|de kat is zwart.§Een zin begint met een hoofdletter.|De kat is zwart§Vergeet de punt niet.',
  'Welke zin is goed geschreven?|Sam heeft een hond.|sam heeft een hond.§Sam is een naam en staat vooraan: hoofdletter.|Sam heeft een Hond.§Hond is geen naam.',
  'Welk woord krijgt een hoofdletter?|Lisa|fiets§Fiets is geen naam.|boom§Boom is geen naam.|blij§Blij is een gewoon woord. Alleen een naam krijgt een hoofdletter.',
@@ -66,33 +66,33 @@ sp('S2.klankgroepen',2,'klanken','aai, ooi, oei, eeuw, ieuw en uw',KAT.CLUSTER,[
  'haai|Een ~ heeft scherpe tanden.|haay,haaj|aai','mooi|Wat een ~ tekening!|moi,mooj|ooi','groei|Die plant ~t snel.|groi,groej|oei','sneeuw|In de winter valt er ~.|sneuw,sneew|eeuw',
  'nieuw|Ik heb een ~e fiets.|niew,nuw|ieuw','duw|Geef me geen ~.|duuw,du|uw','draai|Ik maak een ~ op de wip.|drai,dray|aai','kooi|De vogel zit in een ~.|koy,kooj|ooi',
  'leeuw|De ~ is de koning van de dieren.|leuw,leew|eeuw','koei|Ik heb een ~ op mijn arm.|koeij,koej|oei','zaaien|We gaan zaadjes ~.|zaien,zajen|aai','ruw|Het hout is ~.|ruuw,ru|uw']);
-P(S_('S2.hoofdletters',2,'leestekens','Vraagteken, uitroepteken en namen','Een vraag eindigt met een vraagteken: Kom je spelen? Een zin die je hard roept, bijvoorbeeld als je schrikt, eindigt met een uitroepteken: Pas op! Namen van mensen, dieren, plaatsen en straten krijgen een hoofdletter.',{flits:true,tag:'hoofdletter'}),[
- 'Welk teken hoort aan het eind? <i>Kom je bij mij spelen</i>|?|.§Het is een vraag: vraagteken.|!§Je stelt een vraag, dus een vraagteken.|,§Een komma staat niet aan het eind van een zin.',
- 'Welk teken hoort aan het eind? <i>Pas op, de pan is heet</i>|!|?§Het is geen vraag.|,§Een komma staat niet aan het eind van een zin.|:§Een dubbele punt zet je voor een opsomming of uitleg.',
- 'Welk teken hoort aan het eind? <i>Hoe oud ben jij</i>|?|.§Het is een vraag: vraagteken.|!§Hoe is een vraagwoord, dus een vraagteken.|,§Een komma staat niet aan het eind van een zin.',
- 'Welk teken hoort aan het eind? <i>Ik eet een appel</i>|.|?§Het is geen vraag.|!§Je roept het niet.|,§Een komma staat niet aan het eind van een zin.',
+P(S_('S2.hoofdletters',2,'leestekens','Vraagteken, uitroepteken en namen','Een vraag eindigt met een vraagteken: Kom je spelen? Roep je een zin hard? Dan komt er een uitroepteken: Pas op! Namen krijgen een hoofdletter. Denk aan mensen, dieren, plaatsen en straten.',{flits:true,tag:'hoofdletter'}),[
+ 'Welk teken hoort aan het eind? <i>Kom je bij mij spelen</i>|?|.§Het is een vraag: vraagteken.|!§Je stelt een vraag, dus een vraagteken.|,§Een komma staat nooit aan het eind.',
+ 'Welk teken hoort aan het eind? <i>Pas op, de pan is heet</i>|!|?§Het is geen vraag.|,§Een komma staat nooit aan het eind.|:§Een dubbele punt komt voor een opsomming.',
+ 'Welk teken hoort aan het eind? <i>Hoe oud ben jij</i>|?|.§Het is een vraag: vraagteken.|!§Hoe is een vraagwoord, dus een vraagteken.|,§Een komma staat nooit aan het eind.',
+ 'Welk teken hoort aan het eind? <i>Ik eet een appel</i>|.|?§Het is geen vraag.|!§Je roept het niet.|,§Een komma staat nooit aan het eind.',
  'Welke zin is goed geschreven?|Onze hond heet Max.|Onze hond heet max.§Max is een naam: hoofdletter.|onze hond heet Max.§Een zin begint met een hoofdletter.|Onze Hond heet Max.§Hond is geen naam.',
  'Welke zin is goed geschreven?|Waar woon jij?|Waar woon jij.§Het is een vraag.|waar woon jij?§Hoofdletter vooraan.|Waar woon jij!§Waar is een vraagwoord, dus een vraagteken.',
- 'Welke zin is goed geschreven?|Ik woon in de Dorpsstraat.|Ik woon in de dorpsstraat.§De naam van een straat krijgt een hoofdletter.|ik woon in de Dorpsstraat.§Hoofdletter vooraan.|Ik woon in De Dorpsstraat.§Het woord de is een gewoon woord. Alleen de naam van de straat krijgt een hoofdletter.',
+ 'Welke zin is goed geschreven?|Ik woon in de Dorpsstraat.|Ik woon in de dorpsstraat.§De naam van een straat krijgt een hoofdletter.|ik woon in de Dorpsstraat.§Hoofdletter vooraan.|Ik woon in De Dorpsstraat.§Het woord de is een gewoon woord. Alleen de straatnaam krijgt een hoofdletter.',
  'Welke zin is goed geschreven?|Help, de kat zit in de boom!|Help, de kat zit in de boom?§Het is geen vraag.|help, de kat zit in de boom!§Hoofdletter vooraan.|Help, de Kat zit in de boom!§Kat is een gewoon woord, geen naam.',
- 'Welk teken hoort aan het eind? <i>Heb jij een huisdier</i>|?|.§Het is een vraag: vraagteken.|!§Je stelt een vraag, dus een vraagteken.|,§Een komma staat niet aan het eind van een zin.',
- 'Welk teken hoort aan het eind? <i>Ik heb een rode fiets</i>|.|?§Het is geen vraag.|,§Een komma staat niet aan het eind van een zin.|:§Een dubbele punt zet je voor een opsomming of uitleg.',
+ 'Welk teken hoort aan het eind? <i>Heb jij een huisdier</i>|?|.§Het is een vraag: vraagteken.|!§Je stelt een vraag, dus een vraagteken.|,§Een komma staat nooit aan het eind.',
+ 'Welk teken hoort aan het eind? <i>Ik heb een rode fiets</i>|.|?§Het is geen vraag.|,§Een komma staat nooit aan het eind.|:§Een dubbele punt komt voor een opsomming.',
  'Welke zin is goed geschreven?|Mijn juf heet Sanne.|Mijn juf heet sanne.§Sanne is een naam: hoofdletter.|mijn juf heet Sanne.§Een zin begint met een hoofdletter.|Mijn Juf heet Sanne.§Juf is hier geen naam.',
  'Welke zin is goed geschreven?|Wij gaan naar Utrecht.|Wij gaan naar utrecht.§Utrecht is de naam van een stad: hoofdletter.|wij gaan naar Utrecht.§Hoofdletter vooraan.|Wij Gaan naar Utrecht.§Gaan is geen naam.',
  'uitleg:Vraag → vraagteken. Roepen of schrikken → uitroepteken. Gewone zin → punt. Namen krijgen een hoofdletter.']);
-P(S_('S2.woordbeeld',2,'regels','Woorden met -je, -tje en -pje','Een verkleinwoord maak je met -je (huisje), -tje (stoeltje), -pje (boompje) of -etje (balletje). Na een m komt -pje: boom → boompje, raam → raampje.',{flits:true,tag:'klank'}),[
+P(S_('S2.woordbeeld',2,'regels','Woorden met -je, -tje en -pje','Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Na een m komt -pje. Dus boompje en raampje.',{flits:true,tag:'klank'}),[
  'Welk woord is goed geschreven?|boompje|boomje§Na een m komt -pje.|boomtje§Na een m komt -pje: boompje.|bompje§Boom heeft een lange o.',
  'Welk woord is goed geschreven?|raampje|raamtje§Na een m komt -pje.|raamje§Na een m komt -pje: raampje.|rampje§Rampje heeft een korte a. Raam heeft een lange aa.',
  'Welk woord is goed geschreven?|stoeltje|stoelje§Na de l komt hier -tje.|stoelpje§Na een l komt -tje: stoeltje.|stultje§Stoel schrijf je met oe.',
- 'Welk woord is goed geschreven?|balletje|baltje§Na een korte klank komt -etje.|balje§Na een korte klank met een l komt -etje, en de l wordt dubbel: balletje.|baletje§Na een korte klank verdubbel je de l.',
- 'Welk woord is goed geschreven?|visje|vistje§Na een s komt -je.|visetje§Na een s komt alleen -je: visje.|vissje§Na een s komt -je, de s wordt niet dubbel.',
+ 'Welk woord is goed geschreven?|balletje|baltje§Na een korte klank komt -etje.|balje§Na een korte klank komt -etje. De l wordt dubbel: balletje.|baletje§Na een korte klank verdubbel je de l.',
+ 'Welk woord is goed geschreven?|visje|vistje§Na een s komt -je.|visetje§Na een s komt alleen -je: visje.|vissje§Na een s komt -je. De s blijft enkel.',
  'Welk woord is goed geschreven?|deurtje|deurje§Na de r komt -tje.|deurpje§Na een r komt -tje: deurtje.|durtje§Deur schrijf je met eu.',
  'Welk woord is goed geschreven?|bloempje|bloemje§Na een m komt -pje.|bloemtje§Na een m komt -pje: bloempje.|blumpje§Bloem schrijf je met oe.',
- 'Welk woord is goed geschreven?|ringetje|ringje§Na -ng komt -etje.|ringtje§Na een korte klank met ng komt -etje: ringetje.|rinkje§Ring schrijf je met ng, en er komt -etje achter.',
- 'Welk woord is goed geschreven?|kopje|koptje§Na een p komt -je.|kopetje§Na een p komt alleen -je: kopje.|kobje§Kop eindigt op een p, niet op een b.',
+ 'Welk woord is goed geschreven?|ringetje|ringje§Na -ng komt -etje.|ringtje§Na ng komt -etje: ringetje.|rinkje§Ring schrijf je met ng. Daarna komt -etje.',
+ 'Welk woord is goed geschreven?|kopje|koptje§Na een p komt -je.|kopetje§Na een p komt alleen -je: kopje.|kobje§Kop eindigt op een p.',
  'Welk woord is goed geschreven?|boekje|boektje§Na een k komt -je.|boekpje§Na een k komt alleen -je: boekje.|bukje§Boek schrijf je met oe.',
- 'Welk woord is goed geschreven?|zonnetje|zonje§Na een korte klank komt -etje.|zontje§Na een korte klank met een n komt -etje, en de n wordt dubbel: zonnetje.|zonetje§Na een korte klank verdubbel je de n.',
- 'Welk woord is goed geschreven?|kammetje|kamje§Na een korte klank komt -etje.|kamtje§Na een korte klank met een m komt -etje, en de m wordt dubbel: kammetje.|kametje§Na een korte klank verdubbel je de m.',
+ 'Welk woord is goed geschreven?|zonnetje|zonje§Na een korte klank komt -etje.|zontje§Na een korte klank komt -etje. De n wordt dubbel: zonnetje.|zonetje§Na een korte klank verdubbel je de n.',
+ 'Welk woord is goed geschreven?|kammetje|kamje§Na een korte klank komt -etje.|kamtje§Na een korte klank komt -etje. De m wordt dubbel: kammetje.|kametje§Na een korte klank verdubbel je de m.',
  'uitleg:Na een m komt -pje, na een korte klank -etje, na een s, k, p of t meestal -je.']);
 
 // ---------- Niveau 3 (groep 5) ----------
@@ -116,7 +116,7 @@ WWT(S_('S3.ww-tt',3,'werkwoorden','Werkwoord: ik loop, hij loopt, wij lopen'),[
  'maken|maak|maakte|gemaakt|h|een tekening|','lezen|lees|las|gelezen|h|een boek|','zwemmen|zwem|zwom|gezwommen|h|in het meer|','slapen|slaap|sliep|geslapen|h|in een tent|',
  'kijken|kijk|keek|gekeken|h|naar de film|','koken|kook|kookte|gekookt|h|het eten|','schrijven|schrijf|schreef|geschreven|h|een brief|','bakken|bak|bakte|gebakken|h|een taart|'],
  PERS.filter(x=>['ik','hij','mv'].includes(x.p)));
-P(S_('S3.leestekens',3,'leestekens','Punt, vraagteken, uitroepteken en hoofdletters','Kijk wat voor zin het is: een mededeling (punt), een vraag (vraagteken) of een uitroep (uitroepteken). Namen van mensen, plaatsen en landen krijgen een hoofdletter. Let op: dagen en maanden krijgen géén hoofdletter (maandag, januari).',{tag:'hoofdletter'}),[
+P(S_('S3.leestekens',3,'leestekens','Punt, vraagteken, uitroepteken en hoofdletters','Kijk wat voor zin het is. Een mededeling krijgt een punt. Een vraag krijgt een vraagteken, een uitroep een uitroepteken. Namen van mensen, plaatsen en landen krijgen een hoofdletter. Let op: dagen en maanden krijgen géén hoofdletter (maandag, januari).',{tag:'hoofdletter'}),[
  'Welke zin is goed geschreven?|Op maandag ga ik zwemmen.|Op Maandag ga ik zwemmen.§Dagen van de week krijgen geen hoofdletter.|op maandag ga ik zwemmen.§Hoofdletter vooraan.|Op maandag ga ik zwemmen?§Het is geen vraag.',
  'Welke zin is goed geschreven?|Mijn verjaardag is in mei.|Mijn verjaardag is in Mei.§Maanden krijgen geen hoofdletter.|mijn verjaardag is in mei.§Hoofdletter vooraan.|Mijn Verjaardag is in mei.§Verjaardag is een gewoon woord, geen naam.',
  'Welke zin is goed geschreven?|We gaan op vakantie naar Frankrijk.|We gaan op vakantie naar frankrijk.§Een land krijgt een hoofdletter.|We gaan op Vakantie naar Frankrijk.§Vakantie is geen naam.|we gaan op vakantie naar Frankrijk.§Een zin begint altijd met een hoofdletter.',
@@ -145,7 +145,7 @@ WWT(S_('S4.ww-d',4,'werkwoorden','Werkwoorden met een d in de stam: ik word, hij
  'worden|word|werd|geworden|z|later piloot|','vinden|vind|vond|gevonden|h|een euro|','houden|houd|hield|gehouden|h|van pannenkoeken|','rijden|rijd|reed|gereden|h|op een paard|',
  'antwoorden|antwoord|antwoordde|geantwoord|h|op de vraag|','branden|brand|brandde|gebrand|h|een kaarsje|','zenden|zend|zond|gezonden|h|een bericht|','snijden|snijd|sneed|gesneden|h|het brood|',
  'wenden|wend|wendde|gewend|h|de boot|','melden|meld|meldde|gemeld|h|zich bij de juf|']);
-P(S_('S4.leestekens',4,'leestekens','Komma bij een opsomming en aanhalingstekens','Bij een opsomming zet je komma\'s tussen de dingen die je opsomt. Voor het laatste woord staat "en" of "of", zonder komma. Wat iemand letterlijk zegt, staat tussen aanhalingstekens: Juf zegt: "Pak je boek."',{tag:'hoofdletter'}),[
+P(S_('S4.leestekens',4,'leestekens','Komma bij een opsomming en aanhalingstekens','Bij een opsomming zet je komma\'s tussen de dingen. Voor het laatste woord staat "en" of "of", zonder komma. Wat iemand letterlijk zegt, staat tussen aanhalingstekens: Juf zegt: "Pak je boek."',{tag:'hoofdletter'}),[
  'Welke zin is goed?|Ik koop appels, peren en bananen.|Ik koop appels peren en bananen.§Bij een opsomming komt er een komma tussen.|Ik koop appels, peren, en bananen.§Voor "en" komt geen komma.|Ik koop, appels, peren en bananen.§Na koop komt geen komma. De komma\'s staan tussen de dingen die je opsomt.',
  'Welke zin is goed?|Juf zegt: "Pak je boek."|Juf zegt "Pak je boek."§Voor de aanhalingstekens staat een dubbele punt.|Juf zegt: Pak je boek.§Wat juf zegt, staat tussen aanhalingstekens.|Juf zegt: "pak je boek."§Na de dubbele punt begint het gezegde met een hoofdletter.',
  'Welke zin is goed?|Op mijn brood wil ik kaas, ham of pindakaas.|Op mijn brood wil ik kaas ham of pindakaas.§Zet komma\'s tussen de dingen die je opsomt.|Op mijn brood wil ik kaas, ham, of pindakaas.§Voor "of" komt geen komma.|Op, mijn brood wil ik kaas, ham of pindakaas.§Na op komt geen komma. De komma\'s staan tussen de dingen die je opsomt.',
@@ -179,7 +179,7 @@ sp('S5.leenwoorden',5,'leenwoorden','Leenwoorden: c, x, y, eau en ou',KAT.LEEN,[
  'bureau|Mijn boeken liggen op mijn ~.|buro,bureo|eau klinkt als oo.','garage|De auto staat in de ~.|garaazje,garasje|g klinkt als zj.','centrum|We winkelen in het ~.|sentrum,centrumm|c klinkt hier als s.','menu|Wat staat er op het ~?|menuu,menoe|Uit het Frans.',
  'chauffeur|De ~ rijdt de bus.|sjoffeur,chauffeurr|ch klinkt als sj, au als oo.','camping|We kamperen op een ~.|kemping,camfing|Uit het Engels.','examen|Mijn zus heeft ~.|eksamen,egzamen|x klinkt als ks.','hobby|Tekenen is mijn ~.|hobbie,hoby|y klinkt als ie.',
  'citroen|Een ~ is zuur.|sitroen,citroun|c klinkt hier als s.','journalist|De ~ schrijft voor de krant.|zjoernalist,journalisd|j klinkt als zj, ou als oe.','restaurant|We eten in een ~.|restorant,restaurand|au klinkt als oo.']);
-P(S_('S5.leestekens',5,'leestekens','Directe rede en hoofdletters bij namen','Directe rede: wat iemand letterlijk zegt staat tussen aanhalingstekens. Staat de spreker ervoor, dan komt er een dubbele punt. Staat de spreker erachter, dan komt er een komma ná het sluitteken ("Ik ben moe", zei Sem). Een vraagteken of uitroepteken blijft binnen de aanhalingstekens ("Kom je?" vroeg Sem). Namen van talen, volken en feestdagen krijgen een hoofdletter: Engels, Nederlanders, Kerstmis.',{tag:'hoofdletter'}),[
+P(S_('S5.leestekens',5,'leestekens','Directe rede en hoofdletters bij namen','Directe rede: wat iemand letterlijk zegt staat tussen aanhalingstekens. Staat de spreker ervoor, dan komt er een dubbele punt. Staat de spreker erachter? Dan komt er een komma ná het sluitteken: "Ik ben moe", zei Sem. Een vraagteken of uitroepteken blijft binnen de aanhalingstekens ("Kom je?" vroeg Sem). Namen van talen, volken en feestdagen krijgen een hoofdletter: Engels, Nederlanders, Kerstmis.',{tag:'hoofdletter'}),[
  'Welke zin is goed?|"Ik ben moe", zei Sem.|"Ik ben moe." zei Sem.§Staat de spreker erachter, dan een komma in plaats van een punt.|"Ik ben moe" zei Sem.§Er hoort een komma bij.|Ik ben moe, zei Sem.§Wat Sem zegt, staat tussen aanhalingstekens.',
  'Welke zin is goed?|Ik leer Engels en Frans.|Ik leer engels en frans.§Talen krijgen een hoofdletter.|Ik leer Engels en frans.§Ook Frans is een taal.|ik leer Engels en Frans.§Een zin begint altijd met een hoofdletter.',
  'Welke zin is goed?|Met Kerstmis eten we bij oma.|Met kerstmis eten we bij oma.§Feestdagen krijgen een hoofdletter.|Met Kerstmis eten we bij Oma.§Oma is hier geen naam.|met Kerstmis eten we bij oma.§Een zin begint altijd met een hoofdletter.',
@@ -214,7 +214,7 @@ sp('S6.leenwoorden',6,'leenwoorden','Engelse en Franse leenwoorden',KAT.LEEN,[
  'chatten|Na school ga ik even ~.|tsjetten,chetten|Uit het Engels.','skateboard|Hij doet trucs op zijn ~.|sketbord,skatebord|Uit het Engels.','team|Ons ~ heeft gewonnen.|tiem,teem|ea klinkt als ie.','interview|De burgemeester gaf een ~.|interviu,intervjoe|Uit het Engels.',
  'paraplu|Neem een ~ mee, het regent.|paraplue,parapluu|Uit het Frans.','jury|De ~ kiest de winnaar.|zjurie,juri|j klinkt als zj, y als ie.','genre|Welk ~ boek lees jij graag?|zjanre,gendre|g klinkt als zj.','manager|De ~ leidt het bedrijf.|menedzjer,maneger|Uit het Engels.',
  'souvenir|Ik koop een ~ in Parijs.|soevenir,souvenier|ou klinkt als oe.','cursus|Mama volgt een ~ Spaans.|kursus,cursis|c klinkt als k.','website|Kijk op onze ~.|wepsite,websijt|Uit het Engels.','apparaat|Dit ~ maakt koffie.|aparaat,apparraat|Twee p\'s, één r.']);
-P(S_('S6.apostrof',6,'leestekens',"Meervoud en bezit met 's",'Woorden die eindigen op a, o, u, i of y krijgen in het meervoud \'s: auto\'s, opa\'s, menu\'s, baby\'s. Zo blijft de klank lang. Bij -e is het gewoon -s: tantes. Bezit bij een naam op een lange klinker: Anna\'s fiets, maar Peters fiets.',{flits:true,tag:'hoofdletter'}),[
+P(S_('S6.apostrof',6,'leestekens',"Meervoud en bezit met 's",'Eindigt een woord op a, o, u, i of y? Dan krijgt het meervoud \'s: auto\'s, opa\'s, menu\'s, baby\'s. Zo blijft de klank lang. Bij -e is het gewoon -s: tantes. Bezit bij een naam op een lange klinker: Anna\'s fiets, maar Peters fiets.',{flits:true,tag:'hoofdletter'}),[
  "Wat is het meervoud van <b>opa</b>?|opa's|opas§Zonder apostrof lees je de a kort: o-pas.|opa'en|opaas",
  "Wat is het meervoud van <b>foto</b>?|foto's|fotos§Na een o aan het eind komt 's.|foto'en|fotoos",
  "Wat is het meervoud van <b>tante</b>?|tantes|tante's§Na een e komt gewoon -s, zonder apostrof.|tanten|tantees",
@@ -224,7 +224,7 @@ P(S_('S6.apostrof',6,'leestekens',"Meervoud en bezit met 's",'Woorden die eindig
  "Wat is het meervoud van <b>baby</b>?|baby's|babys§Na een y komt 's.|babies§Dat is Engels; in het Nederlands is het baby's.|baby'en",
  "Wat is het meervoud van <b>pizza</b>?|pizza's|pizzas§Na een a aan het eind komt 's.|pizzaas|pizze",
  "uitleg:Na a, o, u, i en y komt 's, zodat de klank lang blijft. Na een e of een medeklinker komt gewoon -s."]);
-SB(S_('S6.saboteur',6,'werkwoorden','Zoek de fout: werkwoorden in een tekst','Controleer elk werkwoord: wat is het onderwerp, is het tegenwoordige of verleden tijd, is het een voltooid deelwoord? Gebruik verlengen en \'t kofschip.',{tag:'dt'}),[
+SB(S_('S6.saboteur',6,'werkwoorden','Zoek de fout: werkwoorden in een tekst','Controleer elk werkwoord. Wat is het onderwerp? Welke tijd is het? Is het een voltooid deelwoord? Gebruik verlengen en \'t kofschip.',{tag:'dt'}),[
  'Lees de tekst over een schoolreis.|Vorige week gingen we op schoolreis. # We {fietsde→fietsten} naar het bos. # Daar hadden de juffen een speurtocht uitgezet. # Ons groepje vond als eerste de schat. # Iedereen was moe maar blij.|Fietsen: stam fiets, s zit in \'t kofschip: fietste, meervoud fietsten.|kofschip',
  'Lees het bericht.|Hoi Mila, # {Wordt→Word} je ook zo moe van die hitte? # Ik lig de hele dag in het zwembad. # Morgen gaan we naar het strand. # Groetjes, Fenna|Je staat achter de persoonsvorm: dan geen t. Word je.|dt',
  'Lees de tekst over de bibliotheek.|In de bibliotheek leen je boeken. # Je {betaald→betaalt} een klein bedrag per jaar. # Kinderen mogen gratis lenen. # Je kunt er ook kranten lezen.|Je staat vóór de persoonsvorm en de zin is tegenwoordige tijd: stam + t, betaalt.|dt',

@@ -17,7 +17,7 @@ EXTRA_OPDR('Z3.schrijfopdracht',[
  OPS(`Schrijf wat je in het weekend hebt gedaan. Vertel wie erbij was, wat jullie deden en waar het was.`,
   `Zaterdag ben ik met mijn broer en mijn vader naar het strand geweest. Het waaide hard. We hebben een vlieger opgelaten en een groot zandkasteel gebouwd. Toen de zee kwam, spoelde het kasteel weg. Daarna kregen we een ijsje.`,
   [`Ik vertel wie erbij was.`,`Ik vertel wat we deden en waar het was.`,`Ik zet de dingen in de goede volgorde.`,`Ik gebruik woorden als toen en daarna.`],25,
-  `Welke vier vragen helpen je bij een verslag?|wie, wat, waar en wanneer|hoe duur, hoe ver, hoe lang en hoe groot§Die vragen passen soms, maar wie, wat, waar en wanneer zijn de basis.|ja, nee, misschien en soms§Dat zijn geen vragen, maar antwoorden.|waarom, waarom, waarom en waarom§Eén keer waarom is fijn, maar je hebt meer nodig.`),
+  `Welke vier vragen helpen je bij een verslag?|wie, wat, waar en wanneer|hoe duur, hoe ver, hoe lang en hoe groot§Die vragen passen soms. Wie, wat, waar en wanneer zijn de basis.|ja, nee, misschien en soms§Dat zijn geen vragen, maar antwoorden.|waarom, waarom, waarom en waarom§Eén keer waarom is fijn, maar je hebt meer nodig.`),
  OPS(`Je kat is weg. Schrijf een briefje dat je bij de buren door de brievenbus doet.`,
   `Beste buren,<br>Onze kat Pip is sinds gisteren weg. Pip is zwart met een witte staartpunt en heeft een rood bandje om. Hebt u haar gezien? Wilt u dan aanbellen op nummer 8?<br>Dank u wel!<br>Groetjes, Lisa`,
   [`Ik schrijf wat er aan de hand is.`,`Ik beschrijf hoe de kat eruitziet.`,`Ik schrijf wat de buren moeten doen als ze de kat zien.`,`Ik schrijf beleefd, met "u" en "dank u wel".`],25,
@@ -48,11 +48,11 @@ EXTRA_OPDR('Z4.schrijfopdracht',[
  OPS(`Schrijf een kort verhaal dat begint met deze zin: "Toen ik de deur opendeed, kon ik mijn ogen niet geloven."`,
   `Toen ik de deur opendeed, kon ik mijn ogen niet geloven. Op de stoep stond een pinguïn! Hij keek me aan en waggelde zo naar binnen. Ik belde meteen de dierentuin. Daar waren ze hem al de hele ochtend kwijt. Een uur later kwam een verzorger hem halen. De pinguïn zwaaide met zijn vleugel toen hij wegging.`,
   [`Ik begin met de zin uit de opdracht.`,`Ik vertel wat er zo verrassend was.`,`Er gebeurt iets en dat wordt opgelost.`,`Mijn verhaal heeft een duidelijk einde.`],35,
-  `Waarom is "Toen ik de deur opendeed, kon ik mijn ogen niet geloven" een goed begin?|omdat de lezer meteen wil weten wat er te zien was|omdat het de laatste zin van het verhaal is§Het is juist de eerste zin.|omdat het zegt hoe het verhaal afloopt§Het zegt niets over het einde, en dat maakt het spannend.|omdat er geen hoofdpersoon in staat§Er staat wel een hoofdpersoon in: "ik".`),
+  `Kijk naar dit begin: "Toen ik de deur opendeed, kon ik mijn ogen niet geloven." Waarom is dit goed?|omdat de lezer meteen wil weten wat er te zien was|omdat het de laatste zin van het verhaal is§Het is juist de eerste zin.|omdat het zegt hoe het verhaal afloopt§Het zegt niets over het einde, en dat maakt het spannend.|omdat er geen hoofdpersoon in staat§Er staat wel een hoofdpersoon in: "ik".`),
  OPS(`Beschrijf iemand die je goed kent, bijvoorbeeld je opa of je buurvrouw, zonder de naam te noemen. De lezer moet die persoon voor zich zien.`,
   `Mijn buurman is lang en heeft grijs krullend haar. Hij draagt altijd een groene trui, ook als het warm is. Elke ochtend loopt hij met zijn hond langs de vijver. Hij lacht vaak en fluit liedjes. Als ik mijn bal over de schutting gooi, gooit hij hem altijd terug.`,
   [`Ik vertel hoe de persoon eruitziet.`,`Ik vertel wat de persoon vaak doet.`,`Ik vertel hoe de persoon is: aardig, druk, grappig of rustig.`,`Ik noem geen naam.`],30,
-  `Wat maakt een beschrijving van een persoon levendig?|een voorbeeld van wat de persoon vaak doet|alleen de leeftijd van de persoon§Met alleen een leeftijd zie je de persoon nog niet voor je.|een lijst met woorden zonder zinnen§Een lijst leest niet prettig. Met hele zinnen komt de persoon tot leven.|het adres van de persoon§Dat is privé, en je ziet de persoon er niet door voor je.`)
+  `Wat maakt een beschrijving van een persoon levendig?|een voorbeeld van wat de persoon vaak doet|alleen de leeftijd van de persoon§Met alleen een leeftijd zie je de persoon nog niet voor je.|een lijst met woorden zonder zinnen§Een lijst leest niet prettig. Met hele zinnen komt de persoon tot leven.|het adres van de persoon§Dat is privé. Zo zie je de persoon niet voor je.`)
 ]);
 
 EXTRA_OPDR('Z5.schrijfopdracht',[
@@ -252,7 +252,7 @@ EXTRA_OPDR('Z3.spreekopdracht',[
  OPP(`Bel in gedachten je opa of oma op om te vragen of je een nachtje mag logeren. Oefen het gesprek hardop.`,
   `Hoi oma, met Lucas! Hoe gaat het met u? ... Fijn! Ik wil iets vragen. Mag ik volgende week zaterdag bij u logeren? Mama zegt dat het goed is. ... Echt? Leuk! Dan neem ik mijn slaapzak mee. Tot zaterdag, dag oma!`,
   [`Ik zei eerst wie ik was.`,`Ik vroeg hoe het met de ander ging.`,`Ik stelde mijn vraag duidelijk: wat, wanneer?`,`Ik sloot het gesprek vriendelijk af.`],
-  `Wat zeg je als eerste als je iemand belt?|je zegt wie je bent|je stelt meteen je vraag§Eerst zeg je wie je bent; dan weet de ander met wie hij praat.|je zegt "dag" en stopt meteen§Dan heb je nog niets gevraagd.|je wacht tot de ander raadt wie je bent§Dat is onhandig. Zeg zelf wie je bent.`),
+  `Wat zeg je als eerste als je iemand belt?|je zegt wie je bent|je stelt meteen je vraag§Eerst zeg je wie je bent. Dan weet de ander wie er praat.|je zegt "dag" en stopt meteen§Dan heb je nog niets gevraagd.|je wacht tot de ander raadt wie je bent§Dat is onhandig. Zeg zelf wie je bent.`),
  OPP(`Leg aan iemand uit hoe je van school naar huis loopt of fietst.`,
   `Als je de school uit komt, ga je naar links. Je loopt rechtdoor tot de bakker. Daar ga je bij het zebrapad oversteken. Dan neem je de tweede straat rechts, dat is de Lindelaan. Ons huis is het derde huis aan de linkerkant, met de rode deur.`,
   [`Ik begon bij het begin: de school.`,`Ik gebruikte woorden als links, rechts en rechtdoor.`,`Ik noemde dingen die je onderweg ziet, zoals de bakker.`,`Ik zei waaraan je het huis herkent.`],

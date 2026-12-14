@@ -10,7 +10,7 @@
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').trim();
   const PATRONEN=[
     { re:/^Wat (?:is|betekent) (?:een |de |het )?(.{2,40}?)(?: letterlijk| bij een onderzoek| in een onderzoek)?\?$/, vraag:'Koppel elk begrip aan wat het betekent.', links:m=>m[1] },
-    { re:/^(.{5,70}) zijn allemaal …$/, vraag:'Koppel elk rijtje aan het woord voor de hele groep.', links:m=>m[1] },
+    { re:/^(.{5,70}) zijn allemaal …$/, vraag:'Koppel elk rijtje aan zijn groep.', links:m=>m[1] },
     { re:/^((?:Iemand die .{5,90}|.{5,90}\. Je (?:bent|voelt je))) …$/, vraag:'Koppel elke beschrijving aan het goede woord.', links:m=>m[1].replace(/,? (?:is|Je bent|Je voelt je)$/,'').replace(/\.$/,'') + ' …' },
     { re:/^Welk soort voornaamwoord is (\S+)\? (.{5,80})$/, vraag:'Koppel elk vet gedrukt woord aan de soort voornaamwoord.', links:m=>`<b>${esc(m[1])}</b> in: ${esc(m[2])}`, html:true },
     { re:/^Welke woordsoort is (\S+)(?: in: "(.{5,80})"\?|\? (.{5,80}))$/, vraag:'Koppel elk vet gedrukt woord aan de woordsoort.', links:m=>`<b>${esc(m[1])}</b> in: ${esc(m[2]||m[3])}`, html:true },

@@ -93,7 +93,7 @@
       if(v.e.syn&&!syn.has(v.e.w)) syn.set(v.e.w,v.e.syn); if(v.e.teg&&!teg.has(v.e.w)) teg.set(v.e.w,v.e.teg) }
     const uniek=m=>{ const r=new Set(), out=[]; m.forEach((b,w)=>{ const k=b.toLowerCase(); if(!r.has(k)&&!m.has(b)){ r.add(k); out.push([esc(w),esc(b)]) } }); return out };
     const ps=uniek(syn), pt=uniek(teg);
-    if(ps.length>=5) ld.koppel=(v,r)=>({vraag:'Koppel elk woord aan een woord dat (bijna) hetzelfde betekent.',paren:r.shuffle(ps).slice(0,4)});
+    if(ps.length>=5) ld.koppel=(v,r)=>({vraag:'Koppel woorden die hetzelfde betekenen.',paren:r.shuffle(ps).slice(0,4)});
     else if(pt.length>=5) ld.koppel=(v,r)=>({vraag:'Koppel elk woord aan het tegenovergestelde.',paren:r.shuffle(pt).slice(0,4)});
     if(ld.koppel) kp++ }
   if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__vormenExtra={open,verbeter:verb,koppel:kp};

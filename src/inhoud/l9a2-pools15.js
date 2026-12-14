@@ -24,8 +24,8 @@
     `Wat betekent: "De koe bij de horens vatten"?|een probleem flink aanpakken|een koe vangen op de boerderij§${LET}|heel bang zijn voor koeien§Het gaat niet over bang zijn, maar over iets aanpakken.|een probleem uit de weg gaan§Dat is het omgekeerde: je pakt het juist aan.`,
     `Wat betekent: "Iemand de wind van voren geven"?|iemand flink de les lezen|iemand een compliment geven§Dat is het omgekeerde: je bent juist streng.|iemand helpen met fietsen§${LET}|iemand een waaier geven§${LET}`,
     `Wat betekent: "Een oogje in het zeil houden"?|goed opletten|een gat in een zeil maken§${LET}|met één oog dicht kijken§${LET}|gaan zeilen op een meer§${LET}`,
-    `Wat betekent: "Tussen de regels door lezen"?|snappen wat er niet letterlijk staat|alleen de witte stukjes lezen§${LET}|een tekst heel snel lezen§Het gaat niet over snel lezen, maar over wat er niet letterlijk staat.|een paar regels overslaan§${LET}`,
-    `Wat betekent: "Iemand een loer draaien"?|iemand een gemene streek leveren|iemand een rondje laten draaien§${LET}|iemand stiekem bekijken§Loeren is kijken, maar iemand een loer draaien is iemand een streek leveren.|iemand helpen met een klusje§Dat is het omgekeerde: je doet iemand juist iets gemeens.`,
+    `Wat betekent: "Tussen de regels door lezen"?|snappen wat er niet letterlijk staat|alleen de witte stukjes lezen§${LET}|een tekst heel snel lezen§Het gaat over wat er niet letterlijk staat.|een paar regels overslaan§${LET}`,
+    `Wat betekent: "Iemand een loer draaien"?|iemand een gemene streek leveren|iemand een rondje laten draaien§${LET}|iemand stiekem bekijken§Loeren is kijken. Iemand een loer draaien is iemand een streek leveren.|iemand helpen met een klusje§Dat is het omgekeerde: je doet iemand juist iets gemeens.`,
     `Wat betekent: "In de wolken zijn"?|heel blij zijn|in een vliegtuig zitten§${LET}|heel verdrietig zijn§Dat is het omgekeerde: je bent juist heel blij.|hoog in een boom zitten§${LET}`,
     `Wat betekent: "Op rolletjes lopen"?|heel goed en vlot gaan|op rolschaatsen lopen§${LET}|heel langzaam gaan§Dat is het omgekeerde: het gaat juist vlot.|helemaal mislukken§Dat is het omgekeerde: het gaat juist goed.`,
   ]);
@@ -45,7 +45,7 @@
     `Het grote plan "loopt met een sisser af". Wat betekent dat?|er komt uiteindelijk weinig van|het wordt een heel groot succes§Dat is het omgekeerde: er komt juist weinig van.|het eindigt met een vuurwerkshow§${LET}|het wordt steeds spannender en luider§Een sisser maakt maar een klein geluidje: er komt weinig van.`,
     `De burgemeester "neemt geen blad voor de mond". Wat betekent dat?|hij zegt eerlijk wat hij vindt|hij eet geen sla tijdens de lunch§${LET}|hij praat heel zacht en voorzichtig§Dat is het omgekeerde: hij zegt het juist recht voor zijn raap.|hij houdt zijn mening voor zich§Dat is het omgekeerde: hij zegt juist wat hij vindt.`,
     `De gestolen schilderijen "komen boven water". Wat betekent dat?|ze worden teruggevonden|ze dobberen in een rivier§${LET}|ze worden opnieuw gestolen§Dat is het omgekeerde: ze worden juist gevonden.|ze worden nat van de regen§${LET}`,
-    `De voetbalclub "komt met de schrik vrij". Wat betekent dat?|het liep net goed af|de spelers waren bang voor de tegenstander§Het gaat niet over bang zijn voor iemand, maar over een gevaar dat net goed afloopt.|ze kregen een boete voor hun gedrag§Het is het omgekeerde: ze kwamen er juist zonder straf van af.|ze verloren met heel veel doelpunten§Het liep juist net goed af.`,
+    `De voetbalclub "komt met de schrik vrij". Wat betekent dat?|het liep net goed af|de spelers waren bang voor de tegenstander§Het gaat om een gevaar dat net goed afloopt.|ze kregen een boete voor hun gedrag§Het is het omgekeerde: ze kwamen er juist zonder straf van af.|ze verloren met heel veel doelpunten§Het liep juist net goed af.`,
   ]);
 
   // ---------- Schooltaal: woorden in opdrachten en vaktaal bij teksten ----------
@@ -92,15 +92,15 @@
     FRAG('Na het eten gaat Jip in bad.')+'Wanneer gaat Jip in bad?|na het eten|voor het ontbijt§Er staat: na het eten.|in de pauze',
     FRAG('Op de boerderij voert Liv de kalfjes. Het is lente.')+'Wanneer speelt dit verhaal?|in de lente|in de herfst§Er staat: het is lente.|in de nacht',
     FRAG('Op de boerderij voert Liv de kalfjes. Het is lente.')+'Waar is Liv?|op de boerderij|in de dierentuin§Er staat: op de boerderij.|in het zwembad',
-    FRAG('Op zondagochtend gaan Mats en opa vissen bij de rivier.')+'Waar gaan ze vissen?|bij de rivier|bij de zee§Er staat: bij de rivier.|in de sloot',
-    FRAG('Op zondagochtend gaan Mats en opa vissen bij de rivier.')+'Wanneer gaan ze vissen?|op zondagochtend|op zaterdagavond§Er staat: zondagochtend.|op maandag na school',
+    FRAG('Mats en opa vissen bij de rivier.')+'Waar gaan ze vissen?|bij de rivier|bij de zee§Er staat: bij de rivier.|in de sloot',
+    FRAG('Op zondagochtend gaan Mats en opa vissen.')+'Wanneer gaan ze vissen?|op zondagochtend|op zaterdagavond§Er staat: zondagochtend.|op maandag na school',
     FRAG('Het is donker buiten. De maan schijnt. Lina kan niet slapen.')+'Wanneer speelt dit verhaal?|\'s nachts|\'s middags§Het is donker en de maan schijnt.|in de ochtend',
   ]);
   erbij('L3.fictie',[
     FRAG('Bas kijkt uit het raam. Het regent al de hele dag. Hij zucht diep.')+'Hoe voelt Bas zich?|verveeld|blij§Wie blij is, zucht meestal niet diep.|boos',
     FRAG('Als Noor het cadeau openmaakt, roept ze: "Wauw, precies wat ik wilde!"')+'Hoe voelt Noor zich?|blij|bang|jaloers§Ze krijgt zelf wat ze wilde, dus ze is niet jaloers.',
     FRAG('Met een rood hoofd kijkt Daan naar de grond. Iedereen heeft gezien dat hij viel.')+'Hoe voelt Daan zich?|beschaamd|trots§Een rood hoofd en naar de grond kijken passen bij schaamte.|verveeld',
-    FRAG('Lena gluurt om de hoek. Wat zit er in die grote doos?')+'Hoe voelt Lena zich?|nieuwsgierig|verdrietig|boos§Ze is niet boos: ze wil weten wat er in de doos zit.',
+    FRAG('Lena gluurt om de hoek. Wat zit er in die grote doos?')+'Hoe voelt Lena zich?|nieuwsgierig|verdrietig|boos§Ze is niet boos. Ze wil weten wat er in de doos zit.',
     FRAG('"Het is niet eerlijk!" roept Mo. Hij balt zijn vuisten.')+'Hoe voelt Mo zich?|boos|blij|moe§Wie moe is, balt geen vuisten.',
     FRAG('Fleur heeft haar beste vriendin al een week niet gezien. Ze mist haar erg.')+'Hoe voelt Fleur zich?|verdrietig|trots|bang§Ze is niet bang: ze mist haar vriendin.',
     FRAG('Na de lange wandeling ploft Jesse op de bank. Zijn ogen vallen bijna dicht.')+'Hoe voelt Jesse zich?|moe|boos|nieuwsgierig',
@@ -111,7 +111,7 @@
     FRAG('Neem 200 gram bloem. Doe er twee eieren bij en roer het goed.')+'Wat voor tekst is dit?|een recept|een sprookje|een gedicht',
     FRAG('Ik zag een kat / zo zwart als roet / hij liep heel stil / op zachte voet')+'Wat voor tekst is dit?|een gedicht|een fabel§Er zijn korte regels met rijm: roet en voet.|een recept',
     FRAG('Gisteren is in onze stad een nieuwe brug geopend. De brug is 80 meter lang.')+'Wat voor tekst is dit?|een nieuwsbericht|een sprookje§Er is geen toverij: het gaat over iets wat echt gebeurd is.|een gedicht',
-    FRAG('De wolf zei tegen het lam: "Jij maakt mijn water vies!" Het lam stond verder stroomafwaarts, maar de wolf luisterde niet. Wie sterk is, zoekt altijd een reden.')+'Waaraan zie je dat dit een fabel is?|dieren praten en er zit een les in|het begint met "Er was eens"§Dat staat er niet, en het hoort bij een sprookje.|er staan feiten over wolven in§Het zijn geen feiten: echte dieren praten niet.',
+    FRAG('De wolf zei tegen het lam: "Jij maakt mijn water vies!" Het lam stond verder stroomafwaarts. Maar de wolf luisterde niet. Wie sterk is, zoekt altijd een reden.')+'Waaraan zie je dat dit een fabel is?|dieren praten en er zit een les in|het begint met "Er was eens"§Dat staat er niet, en het hoort bij een sprookje.|er staan feiten over wolven in§Het zijn geen feiten: echte dieren praten niet.',
     FRAG('Wat is het verschil tussen een kikker en een pad? Een pad heeft een droge, bobbelige huid. Een kikker is gladder en natter.')+'Wat voor tekst is dit?|een informatieve tekst|een fabel over een kikker§De dieren praten niet en er is geen les: het zijn feiten.|een gedicht over een pad',
   ]);
   erbij('L5.fictie',[

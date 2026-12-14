@@ -61,7 +61,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   for(const [id,niv] of [['L2.letterlijk',2],['L5.letterlijk',5]]){
     ok(await zoek(id,niv,'tik'),id+': komt als tikvraag in de tekst');
     const t=await p.evaluate(()=>({g:Q.it.tik.goed,n:document.querySelectorAll('.bewijszin').length,v:Q.it.tik.vraag.replace(/<[^>]+>/g,'')}));
-    ok(t.n>=3&&t.g.length===1&&/Tik in de tekst/.test(t.v),id+': tekst met aantikbare zinnen ('+t.n+' zinnen)');
+    ok(t.n>=3&&t.g.length===1&&/Tik (in de tekst|op de zin)/.test(t.v),id+': tekst met aantikbare zinnen ('+t.n+' zinnen)');
     await p.locator(`.bewijszin[data-i="${t.g[0]}"]`).click(); await indienen();
     ok(await laatste()===true,id+': de goede zin aantikken telt als goed');
   }

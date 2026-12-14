@@ -16,7 +16,7 @@ woordenschat(1,[
  'kraan|daar komt water uit|Ik draai de ~ open.||',
  'nest|het huisje van een vogel|De vogel bouwt een ~ in de boom.||',
  'schelp|het harde huisje van een zeedier|Op het strand vind ik een mooie ~.||',
- 'jas|kleding die je buiten over je andere kleren draagt|Doe je ~ aan, het is koud.||',
+ 'jas|kleding die je buiten over je kleren draagt|Doe je ~ aan, het is koud.||',
  'fluisteren|heel zacht praten|In de bibliotheek moet je ~.||schreeuwen',
  'springen|met je voeten van de grond omhoog gaan|De kikker kan ver ~.||',
  'lachen|geluid maken omdat iets grappig is|Om die grap moet ik ~.||huilen',
@@ -29,11 +29,11 @@ woordenschat(2,[
  'verdrietig|je bent niet blij en je wilt huilen|Lisa is ~ omdat haar konijn ziek is.|bedroefd|blij',
  'eerlijk|je liegt niet en je speelt niet vals|Bij een spel moet je ~ zijn.||oneerlijk',
  'nieuwsgierig|je wilt graag iets weten|Ik ben ~ wat er in het pakje zit.|benieuwd|',
- 'verlegen|je durft niet goed iets te zeggen tegen anderen|Het nieuwe meisje is nog een beetje ~.||',
+ 'verlegen|je durft weinig te zeggen tegen anderen|Het nieuwe meisje is nog een beetje ~.||',
  'buurman|de man die naast je woont|Onze ~ heeft een grote hond.||',
- 'wolk|een grijze of witte plek in de lucht, van waterdruppels|Er komt een donkere ~ aan.||',
+ 'wolk|een grijze of witte plek in de lucht|Er komt een donkere ~ aan.||',
  'pad|een smalle weg om op te lopen|We lopen over een ~ door het bos.||',
- 'schuilen|ergens onder gaan staan zodat je niet nat wordt|Bij de bushalte gaan we ~ voor de regen.||',
+ 'schuilen|ergens onder gaan staan tegen de regen|Bij de bushalte gaan we ~ voor de regen.||',
  'klimmen|met handen en voeten omhoog gaan|De jongen gaat in de boom ~.||',
  'bouwen|iets maken, zoals een huis of een hut|We gaan een hut ~ van takken.|maken|slopen',
  'verstoppen|iets ergens neerleggen waar niemand het ziet|Ik ga de paaseieren ~ in de tuin.||',
@@ -44,7 +44,7 @@ woordenschat(2,[
  'vriendelijk|aardig en lief voor anderen|De juf is altijd ~.|aardig|onvriendelijk',
  'stal|een huis voor dieren op de boerderij|Het paard staat in de ~.||',
  'dapper|je durft iets wat eng is|Het ~ meisje redde de kat uit de sloot.|moedig|bang',
- 'beloning|iets wat je krijgt omdat je iets goed hebt gedaan|Als ~ krijgt de hond een koekje.||straf',
+ 'beloning|iets wat je krijgt voor iets goeds|Als ~ krijgt de hond een koekje.||straf',
  'oud|al heel lang bestaan of geleefd|Mijn opa is al heel ~.||jong',
 ]);
 woordenschat(3,[
@@ -105,7 +105,7 @@ woordenschat(5,[
  'overtuigen|zo praten dat iemand gaat geloven wat jij zegt|Hij probeert zijn moeder te ~ dat hij een hond mag.||',
  'tijdelijk|maar voor een korte tijd|De weg is ~ afgesloten.||blijvend',
  'verschil|waarin twee dingen niet hetzelfde zijn|Zie jij het ~ tussen de twee tekeningen?||overeenkomst',
- 'overeenkomst|waarin twee dingen hetzelfde zijn|Een ~ tussen een kat en een leeuw is dat ze allebei snorharen hebben.||verschil',
+ 'overeenkomst|waarin twee dingen hetzelfde zijn|Een ~: een kat en een leeuw hebben allebei snorharen.||verschil',
  'zelfstandig|zonder hulp van anderen|Mijn zusje kan al ~ fietsen.||',
  'vermoeden|een idee dat iets zo is, zonder dat je het zeker weet|De politie heeft een ~ wie de dader is.||',
  'inwoner|iemand die in een plaats of land woont|Elke ~ van het dorp kreeg een uitnodiging.||',
@@ -270,34 +270,34 @@ woordenschat(12,[
 
 // ---------- woordvorming ----------
 P({id:'W1.vorming',niv:1,dom:'W',sub:'vorming',naam:'Twee woorden worden één woord',flits:true,
-  uitleg:'Je kunt twee woorden aan elkaar plakken tot één nieuw woord: voet + bal = voetbal. Het laatste stukje zegt wat het is (een bal), het eerste stukje zegt wat voor bal.'},[
+  uitleg:'Je kunt twee woorden aan elkaar plakken. Zo krijg je een nieuw woord: voetbal. Het laatste stukje zegt: het is een bal. Het eerste stukje zegt wat voor bal.'},[
  'Welk woord maak je van <b>voet</b> + <b>bal</b>?|voetbal|balvoet§Het eerste stukje komt vooraan: voet + bal.|voetbel§Bel is een ander woord. Je hoort: voet + bal.|voeten§Voeten is meer dan één voet. Er hoort nog bal bij.',
  'Welk woord maak je van <b>zand</b> + <b>bak</b>?|zandbak|bakzand§Het eerste stukje komt vooraan: zand + bak.|zandbek§Bek is een ander woord. Je hoort: zand + bak.|zanden§Er hoort nog bak bij: zand + bak.',
  'Welk woord maak je van <b>boom</b> + <b>hut</b>?|boomhut|hutboom§Het eerste stukje komt vooraan.|bomen§Bomen is meer dan één boom. Er hoort nog hut bij.|boomhot§Hot is een ander woord. Je hoort: boom + hut.',
  'Welk woord maak je van <b>regen</b> + <b>jas</b>?|regenjas|jasregen§Het eerste stukje komt vooraan.|regenjes§Jes is een ander woord. Je hoort: regen + jas.|regen§Er hoort nog jas bij: regen + jas.',
  'Welk woord maak je van <b>school</b> + <b>tas</b>?|schooltas|tasschool§Het eerste stukje komt vooraan.|schooltos§Tos is een ander woord. Je hoort: school + tas.|scholen§Scholen is meer dan één school. Er hoort nog tas bij.',
  'Welk woord maak je van <b>bad</b> + <b>eend</b>?|badeend|eendbad§Het eerste stukje komt vooraan.|badeent§Eend schrijf je met een d: eenden.|baden§Baden is meer dan één bad. Er hoort nog eend bij.',
- 'Wat is een <b>vuilnisbak</b>?|een bak voor vuilnis|vuilnis in een tas§Het laatste stukje zegt wat het is: een bak.|een vieze tas§Er staat geen tas in het woord. Het is een bak.|een kast§Er staat geen tas in het woord. Het is een bak.',
- 'Wat is een <b>fietsbel</b>?|een bel op een fiets|een fiets met een bel§Het laatste stukje zegt wat het is: een bel.|een bel van school§Het woord gaat over een fiets, niet over school.|een fietspomp§Een fietspomp is iets anders: daar pomp je je band mee op.',
+ 'Wat is een <b>vuilnisbak</b>?|een bak voor vuilnis|vuilnis in een tas§Het laatste stukje zegt: het is een bak.|een vieze tas§Er staat geen tas in het woord. Het is een bak.|een kast§Er staat geen tas in het woord. Het is een bak.',
+ 'Wat is een <b>fietsbel</b>?|een bel op een fiets|een fiets met een bel§Het laatste stukje zegt: het is een bel.|een bel van school§Het woord gaat over een fiets.|een fietspomp§Met een fietspomp pomp je je band op.',
 ]);
 P({id:'W2.vorming',niv:2,dom:'W',sub:'vorming',naam:'Verkleinwoorden en meervoud',flits:true,
-  uitleg:'Een verkleinwoord maak je met -je, -tje, -pje of -etje: huis → huisje, boom → boompje, bal → balletje. Meervoud is meer dan één: boek → boeken, auto → auto\'s.'},[
+  uitleg:'Een verkleinwoord krijgt -je, -tje, -pje of -etje. Zoals huisje, boompje en balletje. Meervoud is meer dan één: boeken, auto\'s.'},[
  'Wat is het verkleinwoord van <b>huis</b>?|huisje|huistje§Na de s komt alleen -je.|huizen§Dat is het meervoud.|huisetje§Na de s komt alleen -je: huisje.',
  'Wat is het verkleinwoord van <b>boom</b>?|boompje|boomje§Na de m komt -pje.|bomen§Dat is het meervoud.|boomtje§Na de m komt -pje, niet -tje.',
- 'Wat is het verkleinwoord van <b>bal</b>?|balletje|baltje§Na een korte klank en een l komt -etje: balletje.|ballen§Dat is het meervoud.|balje§Na een korte klank en een l komt -etje: balletje.',
- 'Wat is het verkleinwoord van <b>stoel</b>?|stoeltje|stoelje§Na de l met een lange klank komt -tje.|stoelen§Dat is het meervoud.|stoelpje§Na de l met een lange klank komt -tje, niet -pje.',
- 'Wat is het meervoud van <b>kat</b>?|katten|katen§Bij een korte klank verdubbel je de medeklinker: kat-ten.|kats§Het meervoud van kat krijgt -en: katten.|katje§Dat is een verkleinwoord.',
- 'Wat is het meervoud van <b>auto</b>?|auto\'s|autos§Na een a, o, u of i aan het eind komt \'s.|autoen§Na een o aan het eind komt \'s: auto\'s.|autootjes§Autootjes is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>boek</b>?|boeken|boeks§Een meervoud met -s past niet bij boek: je zegt boeken.|boekken§Boek heeft een lange klank: je verdubbelt de k niet.|boekjes§Dat is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>appel</b>?|appels|appelz§Een meervoud op -s schrijf je met een s, niet met een z.|appel\'s§Geen apostrof na een l.|appeltje§Appeltje is een verkleinwoord.',
+ 'Wat is het verkleinwoord van <b>bal</b>?|balletje|baltje§Na een korte klank komt -etje: balletje.|ballen§Dat is het meervoud.|balje§Na een korte klank komt -etje: balletje.',
+ 'Wat is het verkleinwoord van <b>stoel</b>?|stoeltje|stoelje§Na een lange klank en l: -tje.|stoelen§Dat is het meervoud.|stoelpje§Na een lange klank en l: -tje.',
+ 'Wat is het meervoud van <b>kat</b>?|katten|katen§Een korte klank: dubbele medeklinker. Dus kat-ten.|kats§Het meervoud van kat krijgt -en: katten.|katje§Dat is een verkleinwoord.',
+ 'Wat is het meervoud van <b>auto</b>?|auto\'s|autos§Eindigt het op a, o, u of i? Dan komt er \'s.|autoen§Na een o achteraan komt \'s: auto\'s.|autootjes§Autootjes is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>boek</b>?|boeken|boeks§Bij boek zeg je boeken, niet boeks.|boekken§Boek heeft een lange klank: één k.|boekjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>appel</b>?|appels|appelz§Een meervoud op -s krijgt een s.|appel\'s§Geen apostrof na een l.|appeltje§Appeltje is een verkleinwoord.',
  'Wat is het verkleinwoord van <b>raam</b>?|raampje|raamtje§Na de m komt -pje.|ramen§Dat is het meervoud.|raamje§Na de m komt -pje, niet -je.',
  'Wat is het verkleinwoord van <b>deur</b>?|deurtje|deurje§Na de r komt -tje.|deuren§Dat is het meervoud.|deurpje§Na de r komt -tje, niet -pje.',
  'Wat is het verkleinwoord van <b>tas</b>?|tasje|tastje§Na de s komt alleen -je.|tassen§Dat is het meervoud.|tasetje§Na de s komt alleen -je: tasje.',
- 'Wat is het verkleinwoord van <b>muis</b>?|muisje|muistje§Na de s komt alleen -je.|muizen§Dat is het meervoud.|muizje§Het verkleinwoord komt van muis, met een s: muisje.',
- 'Wat is het meervoud van <b>bus</b>?|bussen|busen§Na een korte klank verdubbel je de s: bus-sen.|buss§Het meervoud krijgt -en: bussen.|busjes§Dat is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>oma</b>?|oma\'s|omas§Na een a aan het eind komt \'s.|omaen§Na een a aan het eind komt \'s: oma\'s.|omaas§Na een a aan het eind komt \'s: oma\'s.',
- 'Wat is het meervoud van <b>vogel</b>?|vogels|vogelz§Een meervoud op -s schrijf je met een s.|vogel\'s§Geen apostrof na een l.|vogeltjes§Dat is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>schoen</b>?|schoenen|schoens§Een meervoud met -s past niet bij schoen: je zegt schoenen.|schoennen§Schoen heeft een lange klank: je verdubbelt de n niet.|schoentjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het verkleinwoord van <b>muis</b>?|muisje|muistje§Na de s komt alleen -je.|muizen§Dat is het meervoud.|muizje§Het komt van muis, met een s: muisje.',
+ 'Wat is het meervoud van <b>bus</b>?|bussen|busen§Na een korte klank: dubbele s. Dus bus-sen.|buss§Het meervoud krijgt -en: bussen.|busjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>oma</b>?|oma\'s|omas§Na een a aan het eind komt \'s.|omaen§Na een a achteraan komt \'s: oma\'s.|omaas§Na een a achteraan komt \'s: oma\'s.',
+ 'Wat is het meervoud van <b>vogel</b>?|vogels|vogelz§Een meervoud op -s krijgt een s.|vogel\'s§Geen apostrof na een l.|vogeltjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>schoen</b>?|schoenen|schoens§Bij schoen zeg je schoenen, niet schoens.|schoennen§Schoen heeft een lange klank: één n.|schoentjes§Dat is een verkleinwoord in het meervoud.',
 ]);
 P({id:'W3.vorming',niv:3,dom:'W',sub:'vorming',naam:'Voorvoegsels: on-, ver-, be-, her-',
   uitleg:'Een voorvoegsel verandert de betekenis van een woord. on- betekent "niet": eerlijk → oneerlijk. her- betekent "opnieuw": herhalen, herschrijven. ver- en be- maken van een woord vaak een werkwoord: verkopen, bedanken.'},[
@@ -333,7 +333,7 @@ P({id:'W5.vorming',niv:5,dom:'W',sub:'vorming',naam:'Woordfamilies',
  'Welk woord is de persoon die iets onderzoekt?|onderzoeker|onderzoek§Dat is de handeling.|onderzocht§Onderzocht is een vorm van het werkwoord.|onderzoekbaar§Onderzoekbaar betekent: het kan onderzocht worden.',
 ]);
 P({id:'W6.vorming',niv:6,dom:'W',sub:'vorming',naam:'Van werkwoord naar zelfstandig naamwoord',
-  uitleg:'Van een werkwoord maak je vaak een zelfstandig naamwoord: beslissen → de beslissing, ontdekken → de ontdekking, groeien → de groei. In zakelijke teksten komt dat veel voor.'},[
+  uitleg:'Van een werkwoord maak je vaak een zelfstandig naamwoord. Zoals beslissen → de beslissing, groeien → de groei. In zakelijke teksten komt dat veel voor.'},[
  'Welk zelfstandig naamwoord hoort bij <b>beslissen</b>?|beslissing|beslisser§Dat is de persoon die beslist.|beslist§Beslist is een vorm van het werkwoord.|beslissend§Beslissend is een bijvoeglijk naamwoord.',
  'Welk zelfstandig naamwoord hoort bij <b>groeien</b>?|groei|groeiing§Dat woord bestaat niet.|gegroeid§Gegroeid is een vorm van het werkwoord.|groeier§Groeier bestaat niet als gewoon woord.',
  'Welk zelfstandig naamwoord hoort bij <b>verbeteren</b>?|verbetering|verbeterd§Verbeterd is een vorm van het werkwoord.|verbeter§Verbeter is de stam van het werkwoord.|verbeteraar§Verbeteraar is geen gewoon woord. Het gaat om de handeling.',
@@ -413,20 +413,20 @@ P({id:'W12.vorming',niv:12,dom:'W',sub:'vorming',naam:'Precieze betekenisverschi
 // ---------- uitdrukkingen en spreekwoorden ----------
 P({id:'W3.figuurlijk',niv:3,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen (1)',
   uitleg:'Een uitdrukking bedoel je niet letterlijk. "Hij heeft het hoog in zijn bol" gaat niet over een bol. Denk aan de situatie waarin je de uitdrukking hoort.'},[
- 'Wat betekent: "Ik zit met de handen in het haar"?|ik weet niet wat ik moet doen|ik was mijn haar met shampoo§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ik heb een nieuw kapsel§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ik heb het erg koud op mijn hoofd§Dat heeft niets met de uitdrukking te maken: het gaat erom dat je niet weet wat je moet doen.',
+ 'Wat betekent: "Ik zit met de handen in het haar"?|ik weet niet wat ik moet doen|ik was mijn haar met shampoo§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ik heb een nieuw kapsel§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ik heb het erg koud op mijn hoofd§Dat heeft niets met de uitdrukking te maken. Het gaat erom dat je niet weet wat je moet doen.',
  'Wat betekent: "Hij is zo trots als een pauw"?|hij is heel trots|hij heeft mooie veren§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij is een vogel§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij is heel bang§Dat is juist het omgekeerde: een pauw laat trots zijn veren zien.',
  'Wat betekent: "Ze heeft groene vingers"?|ze kan goed met planten omgaan|ze heeft vieze handen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze heeft verf op haar handen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze is jaloers§Jaloers is groen van jaloezie. Groene vingers gaat over planten.',
  'Wat betekent: "Dat is een eitje"?|dat is heel makkelijk|dat is heel lekker§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|dat is heel breekbaar§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|dat is heel klein§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
  'Wat betekent: "Hij praat je de oren van het hoofd"?|hij praat heel veel|hij is doof§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij luistert goed§Dat is het omgekeerde: hij praat juist heel veel.|hij doet pijn§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
  'Wat betekent: "Hij loopt als een kip zonder kop"?|hij loopt zenuwachtig en doelloos rond|hij heeft geen hoed of pet op§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij loopt heel langzaam en moe§Een kip zonder kop rent juist wild en zenuwachtig rond, niet langzaam.|hij is een boer met veel kippen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
- 'Wat betekent: "Ze gaan met de noorderzon vertrekken"?|ze vertrekken stiekem, zonder iets te zeggen|ze gaan op reis naar het noorden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze gaan op vakantie in de zon§Het gaat niet over de vakantie, maar over stiekem weggaan.|ze vertrekken \'s ochtends heel vroeg§Het gaat niet om het tijdstip, maar om stiekem vertrekken zonder iets te zeggen.',
+ 'Wat betekent: "Ze gaan met de noorderzon vertrekken"?|ze vertrekken stiekem, zonder iets te zeggen|ze gaan op reis naar het noorden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze gaan op vakantie in de zon§Het gaat niet over de vakantie, maar over stiekem weggaan.|ze vertrekken \'s ochtends heel vroeg§Het gaat om stiekem vertrekken zonder iets te zeggen.',
  'Wat betekent: "Hij heeft boter op zijn hoofd"?|hij doet zelf wat hij anderen verwijt|hij heeft vet haar van de boter§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij heeft honger en wil eten§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij heeft een ongeluk gehad§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
 ]);
 P({id:'W4.figuurlijk',niv:4,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen (2)',
-  uitleg:'Een uitdrukking bedoel je niet letterlijk. Denk aan de situatie waarin je de uitdrukking hoort, en kies de betekenis die dan past.'},[
+  uitleg:'Een uitdrukking bedoel je niet letterlijk. Wanneer hoor je de uitdrukking? Kies de betekenis die dan past.'},[
  'Wat betekent: "Iemand een hart onder de riem steken"?|iemand moed inspreken|iemand een riem geven§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iemand opereren§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iemand straffen§Dat is het omgekeerde: je spreekt iemand juist moed in.',
  'Wat betekent: "Door de mand vallen"?|ontmaskerd worden|van een fiets vallen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|boodschappen laten vallen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|struikelen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
- 'Wat betekent: "Twee vliegen in één klap slaan"?|met één actie twee dingen bereiken|insecten vangen met een vliegenmepper§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|twee keer heel hard ergens op slaan§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|twee keer proberen voor het lukt§Het gaat niet om twee keer proberen, maar om twee dingen tegelijk bereiken.',
+ 'Wat betekent: "Twee vliegen in één klap slaan"?|met één actie twee dingen bereiken|insecten vangen met een vliegenmepper§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|twee keer heel hard ergens op slaan§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|twee keer proberen voor het lukt§Het gaat om twee dingen tegelijk bereiken.',
  'Wat betekent: "De kat uit de boom kijken"?|eerst afwachten hoe iets loopt|een kat uit een hoge boom redden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|naar boven in een boom kijken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|heel bang zijn voor katten§Het gaat niet over bang zijn, maar over eerst afwachten.',
  'Wat betekent: "Iets onder de knie hebben"?|iets goed kunnen|een blessure hebben§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iets verstoppen§Het gaat niet over verstoppen, maar over iets goed kunnen.|knielen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
  'Wat betekent: "Op je tenen lopen"?|je uiterste best doen, het is net te zwaar|dansen op je tenen, net als ballet§Het gaat niet over dansen, maar over je uiterste best doen.|heel stil lopen zodat niemand je hoort§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|pijn hebben aan je tenen en voeten§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
@@ -442,7 +442,7 @@ P({id:'W5.figuurlijk',niv:5,dom:'W',sub:'figuurlijk',naam:'Spreekwoorden',
  'Wat betekent: "Al doende leert men"?|door het te doen, leer je het|je leert alleen uit boeken§Het spreekwoord zegt juist dat je leert door iets te doen.|wie niets doet, leert veel§Dat is het omgekeerde: door niets te doen, leer je niets.|doen is beter dan denken§Bijna, maar het spreekwoord zegt vooral dat je leert door het te doen.',
  'Wat betekent: "Haastige spoed is zelden goed"?|als je te snel werkt, gaat het mis|snel werken is altijd beter§Het spreekwoord zegt het omgekeerde: te snel gaat vaak mis.|je moet nooit opschieten§Het spreekwoord zegt niet nooit opschieten, maar niet te snel werken.|spoed is een ernstige ziekte§Spoed betekent haast, het is geen ziekte.',
  'Wat betekent: "De appel valt niet ver van de boom"?|kinderen lijken vaak op hun ouders|appels vallen recht naar beneden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|fruit is gezond§Het gaat niet over fruit, maar over kinderen die op hun ouders lijken.|je moet niet ver weggaan§Het gaat niet over weggaan, maar over op je ouders lijken.',
- 'Wat betekent: "Geen nieuws, goed nieuws"?|hoor je niets, dan is er niets ergs|het nieuws op tv is altijd slecht§Het spreekwoord zegt juist dat niets horen meestal goed is.|je moet beter geen nieuws kijken§Het gaat niet over het journaal, maar over niets horen van iemand.|er gebeurt eigenlijk nooit iets§Het gaat er niet om dat er nooit iets gebeurt, maar dat niets horen meestal betekent dat het goed gaat.',
+ 'Wat betekent: "Geen nieuws, goed nieuws"?|hoor je niets, dan is er niets ergs|het nieuws op tv is altijd slecht§Het spreekwoord zegt juist dat niets horen meestal goed is.|je moet beter geen nieuws kijken§Het gaat niet over het journaal, maar over niets horen van iemand.|er gebeurt eigenlijk nooit iets§Het gaat niet om dat er nooit iets gebeurt. Niets horen betekent meestal dat het goed gaat.',
 ]);
 P({id:'W6.figuurlijk',niv:6,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen in de krant',
   uitleg:'In kranten en nieuws staan veel uitdrukkingen. Kijk naar het onderwerp van het bericht: welke betekenis past daarbij?'},[
@@ -524,18 +524,18 @@ P({id:'W12.figuurlijk',niv:12,dom:'W',sub:'figuurlijk',naam:'Toespelingen en kla
 
 // ---------- schooltaal en vaktaal ----------
 P({id:'W4.schooltaal',niv:4,dom:'W',sub:'schooltaal',naam:'Woorden in opdrachten (1)',
-  uitleg:'In opdrachten staan woorden die precies zeggen wat je moet doen: noem (alleen opschrijven), beschrijf (vertellen hoe iets is), vergelijk (overeenkomsten en verschillen), leg uit (waarom of hoe).'},[
- 'De opdracht is: "<b>Noem</b> drie dieren uit de tekst." Wat doe je?|je schrijft drie dieren op, zonder uitleg|je legt uit waarom het dieren zijn§Bij noem hoef je niets uit te leggen; dat is leg uit.|je tekent drie dieren§Je hoeft niet te tekenen: noemen is opschrijven.|je vergelijkt de dieren§Vergelijken is iets anders: dan zeg je wat hetzelfde en wat anders is.',
+  uitleg:'Opdrachtwoorden zeggen precies wat je moet doen. Noem: alleen opschrijven. Beschrijf: vertel hoe iets is. Vergelijk: wat is hetzelfde en wat anders? Leg uit: waarom of hoe.'},[
+ 'De opdracht is: "<b>Noem</b> drie dieren uit de tekst." Wat doe je?|je schrijft drie dieren op, zonder uitleg|je legt uit waarom het dieren zijn§Bij noem hoef je niets uit te leggen; dat is leg uit.|je tekent drie dieren§Je hoeft niet te tekenen: noemen is opschrijven.|je vergelijkt de dieren§Bij vergelijken zeg je wat hetzelfde en anders is.',
  'De opdracht is: "<b>Vergelijk</b> een kat en een hond." Wat doe je?|je zegt wat hetzelfde en wat anders is|je zegt welk dier je het leukst vindt§Welke je het leukst vindt, is je mening. Vergelijken is: wat is hetzelfde en wat is anders?|je beschrijft alleen de kat heel precies§Bij vergelijken kijk je naar allebei, niet alleen naar de kat.|je telt de poten en de oren van allebei§Poten tellen is geen vergelijking: je zoekt overeenkomsten en verschillen.',
  'De opdracht is: "<b>Leg uit</b> waarom het ijs smelt." Wat doe je?|je vertelt de reden, met "omdat" of "doordat"|je schrijft alleen op dat het ijs smelt§Dat is te kort: bij leg uit geef je de reden.|je tekent het ijs voor en na het smelten§Je hoeft niet te tekenen: je legt het uit in woorden.|je noemt drie soorten ijs die smelten§Soorten noemen is noemen, geen uitleggen.',
- 'De opdracht is: "<b>Beschrijf</b> de hoofdpersoon." Wat doe je?|je vertelt hoe de hoofdpersoon is en eruitziet|je noemt alleen de naam van de hoofdpersoon§Alleen de naam is te weinig: bij ‘beschrijf’ vertel je hoe iemand is.|je zegt of je de hoofdpersoon aardig vindt§Of je iemand aardig vindt, is je mening, geen beschrijving.|je vergelijkt de hoofdpersoon met jezelf§Vergelijken is iets anders: dan zet je twee dingen naast elkaar.',
+ 'De opdracht is: "<b>Beschrijf</b> de hoofdpersoon." Wat doe je?|je vertelt hoe de hoofdpersoon is en eruitziet|je noemt alleen de naam van de hoofdpersoon§Alleen de naam is te weinig. Bij ‘beschrijf’ vertel je hoe iemand is.|je zegt of je de hoofdpersoon aardig vindt§Of je iemand aardig vindt, is je mening, geen beschrijving.|je vergelijkt de hoofdpersoon met jezelf§Vergelijken is iets anders: dan zet je twee dingen naast elkaar.',
  'De opdracht is: "<b>Onderstreep</b> de werkwoorden." Wat doe je?|je zet een streep onder de werkwoorden|je schrijft de werkwoorden over§Overschrijven is iets anders: je zet er een streep onder.|je streept de werkwoorden door§Doorstrepen is een streep dóór het woord. Onderstrepen is eronder.|je omcirkelt de zelfstandige naamwoorden§Je onderstreept de werkwoorden, niet de zelfstandige naamwoorden.',
  'De opdracht is: "<b>Orden</b> de zinnen." Wat doe je?|je zet de zinnen in de goede volgorde|je schrijft de zinnen netjes over§Netjes overschrijven is iets anders: ordenen is in de goede volgorde zetten.|je streept foute zinnen door§Je streept niets door: je zet de zinnen in volgorde.|je telt de zinnen§Tellen is iets anders: ordenen is in de goede volgorde zetten.',
  'De opdracht is: "<b>Vat samen</b>." Wat doe je?|je schrijft kort het belangrijkste op|je schrijft de hele tekst opnieuw over§Alles overschrijven is het omgekeerde: je schrijft alleen het belangrijkste op.|je geeft je mening over de tekst§Een samenvatting is zonder je mening.|je bedenkt een nieuwe titel voor de tekst§Een titel is te kort: een samenvatting vertelt kort het belangrijkste.',
- 'De opdracht is: "<b>Voorspel</b> wat er gebeurt." Wat doe je?|je bedenkt wat er waarschijnlijk hierna komt|je vertelt wat er al gebeurd is§Voorspellen gaat over wat er hierna komt, niet over wat al gebeurd is.|je zoekt het op in de tekst§Bij voorspellen staat het antwoord nog niet in de tekst: je bedenkt het zelf.|je schrijft een einde dat je leuk vindt§Je bedenkt wat waarschijnlijk gebeurt, niet wat je zelf leuk vindt.',
+ 'De opdracht is: "<b>Voorspel</b> wat er gebeurt." Wat doe je?|je bedenkt wat er waarschijnlijk hierna komt|je vertelt wat er al gebeurd is§Voorspellen gaat over wat er hierna komt.|je zoekt het op in de tekst§Bij voorspellen staat het antwoord nog niet in de tekst. Je bedenkt het zelf.|je schrijft een einde dat je leuk vindt§Je bedenkt wat waarschijnlijk gebeurt, niet wat je zelf leuk vindt.',
 ]);
 P({id:'W5.schooltaal',niv:5,dom:'W',sub:'schooltaal',naam:'Woorden in opdrachten (2)',
-  uitleg:'Let op de opdrachtwoorden: verklaar (geef de oorzaak), toon aan (bewijs het), licht toe (geef extra uitleg of een voorbeeld), beargumenteer (geef redenen voor je mening).'},[
+  uitleg:'Let op de opdrachtwoorden. Verklaar: geef de oorzaak. Toon aan: bewijs het. Licht toe: geef extra uitleg of een voorbeeld. Beargumenteer: geef redenen voor je mening.'},[
  'De opdracht is: "<b>Verklaar</b> waarom het water stijgt." Wat doe je?|je geeft de oorzaak|je beschrijft hoe hoog het water staat§Hoe hoog het water staat, is een beschrijving. Bij ‘verklaar’ geef je de oorzaak.|je geeft je mening§Je mening is iets anders: bij ‘verklaar’ geef je de oorzaak.|je noemt een voorbeeld§Een voorbeeld noemen is geen verklaring: je geeft de oorzaak.',
  'De opdracht is: "<b>Licht toe</b>." Wat doe je?|je geeft extra uitleg of een voorbeeld|je doet het licht in de klas even aan§Het is geen echt licht: toelichten is extra uitleg geven.|je vat het antwoord kort in één zin samen§Samenvatten maakt het korter; toelichten maakt het juist duidelijker met extra uitleg.|je antwoordt alleen met ja of met nee§Met ja of nee geef je geen toelichting.',
  'De opdracht is: "<b>Beargumenteer</b> je antwoord." Wat doe je?|je geeft redenen waarom je dat vindt|je schrijft alleen je antwoord op§Alleen het antwoord is te weinig: je geeft redenen.|je herhaalt de vraag§De vraag herhalen is geen reden.|je zoekt de betekenis op§De betekenis opzoeken is geen argument.',
@@ -547,7 +547,7 @@ P({id:'W5.schooltaal',niv:5,dom:'W',sub:'schooltaal',naam:'Woorden in opdrachten
 ]);
 P({id:'W6.schooltaal',niv:6,dom:'W',sub:'schooltaal',naam:'Vaktaal bij teksten',
   uitleg:'Bij lezen en schrijven horen vaste begrippen: alinea, kernzin, inleiding, kern, slot, tussenkopje, bron, tekstsoort.'},[
- 'Wat is een <b>tussenkopje</b>?|een korte titel boven een deel van de tekst|de eerste zin van de hele tekst§De eerste zin van de tekst is geen kopje: een kopje staat boven een deel van de tekst.|de naam van de schrijver bovenaan de tekst§De naam van de schrijver is geen kopje.|de laatste zin onderaan een alinea§De laatste zin is geen kopje: een kopje staat boven een deel van de tekst.',
+ 'Wat is een <b>tussenkopje</b>?|een korte titel boven een deel van de tekst|de eerste zin van de hele tekst§De eerste zin is geen kopje. Een kopje staat boven een deel van de tekst.|de naam van de schrijver bovenaan de tekst§De naam van de schrijver is geen kopje.|de laatste zin onderaan een alinea§De laatste zin is geen kopje: een kopje staat boven een deel van de tekst.',
  'Wat is een <b>kernzin</b>?|de zin met het belangrijkste van een alinea|de eerste zin van de hele tekst, altijd§De kernzin hoort bij een alinea en staat vaak, maar niet altijd, vooraan.|de langste zin die in de alinea staat§Een lange zin is niet vanzelf de belangrijkste.|een zin met een vraag aan de lezer§Een kernzin is een bewering met de belangrijkste informatie, geen vraag.',
  'Wat is de <b>inleiding</b> van een tekst?|het begin: waar gaat de tekst over?|het belangrijkste deel, in het midden§Het belangrijkste deel is meestal het middenstuk. De inleiding is het begin.|het einde, met een conclusie§Het einde heet het slot.|de titel die boven de tekst staat§De titel staat boven de tekst; de inleiding is het eerste stuk tekst.',
  'Wat is een <b>bron</b>?|de plek waar informatie vandaan komt|een plaatje dat bij de tekst hoort§Een plaatje is een illustratie, geen bron.|een moeilijk woord met uitleg§Een moeilijk woord is geen bron.|de conclusie aan het eind§De conclusie is het einde van een tekst, geen bron.',

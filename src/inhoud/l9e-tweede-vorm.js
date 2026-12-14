@@ -53,7 +53,7 @@
       if(!b) return null;
       const wa=a.slice(0,-1).split(' '), wb=b.slice(0,-1).split(' ');
       const woorden=wa.map((x,j)=>j===0||x==='Sem'?x:x.toLowerCase()).concat(wb.map(x=>x.toLowerCase()));
-      return {vraag:'Hier staan twee zinnen, maar de punt is weg. Tik het laatste woord van de eerste zin.',woorden,goed:[wa.length-1],tag:'zin',
+      return {vraag:'Hier staan twee zinnen. De punt is weg. Tik het laatste woord van de eerste zin.',woorden,goed:[wa.length-1],tag:'zin',
         uitleg:`De eerste zin is: "${a}" Daarna begint een nieuwe zin: "${b}" Na het laatste woord van een zin komt een punt.`} };
     ld.tik=v=>maak(v)||LEEG_TIK; tikOk['Z1.zin']=v=>!!maak(v);
   } }

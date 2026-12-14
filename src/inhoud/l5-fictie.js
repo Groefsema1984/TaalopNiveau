@@ -4,7 +4,7 @@
 // Elke vraag heeft een kort fragment, zodat de leerling het begrip in een echte tekst toepast in plaats van een definitie te stampen.
 const FRAG = (t) => `<span class="fragment"><i>${t}</i></span><br>`;
 P({id:'L1.fictie',niv:1,dom:'L',sub:'fictie',naam:'Wie is er in het verhaal?',flits:true,
-  uitleg:'In een verhaal gaat het over iemand: de hoofdpersoon. Lees goed over wie het gaat en wat die doet.'},[
+  uitleg:'Een verhaal gaat over de hoofdpersoon. Over wie gaat het? Wat doet die?'},[
  FRAG('Sam zit in de zandbak. Hij bouwt een hoge toren.')+'Wie zit in de zandbak?|Sam|de juf§De juf staat er niet in.|een hond§Er staat geen hond in het verhaal.',
  FRAG('Mia heeft een rode bal. Ze gooit de bal naar Bo.')+'Wie heeft de bal?|Mia|Bo§Bo krijgt de bal, maar Mia heeft hem.|mama§Mama staat er niet in.',
  FRAG('De kat is op het dak. Opa haalt een ladder.')+'Wie haalt de ladder?|opa|de kat§De kat zit op het dak.|oma§Oma staat er niet in.',
@@ -15,15 +15,15 @@ P({id:'L1.fictie',niv:1,dom:'L',sub:'fictie',naam:'Wie is er in het verhaal?',fl
  FRAG('Nina en Jet spelen op het plein. Nina valt.')+'Wie valt er?|Nina|Jet§Jet speelt mee, maar valt niet.|het plein§Een plein kan niet vallen.',
 ]);
 P({id:'L2.fictie',niv:2,dom:'L',sub:'fictie',naam:'Waar en wanneer speelt het verhaal?',flits:true,
-  uitleg:'Een verhaal speelt ergens (de plaats) en op een bepaald moment (de tijd). Zoek woorden als: in, op, bij, \'s ochtends, in de winter.'},[
+  uitleg:'Een verhaal speelt op een plaats. En op een bepaalde tijd. Zoek woorden als in, op of \'s ochtends.'},[
  FRAG('Het sneeuwt. Kim maakt een sneeuwpop in de tuin.')+'Waar is Kim?|in de tuin|op school§School staat er niet.|in bed§Kim is buiten.',
  FRAG('Het sneeuwt. Kim maakt een sneeuwpop in de tuin.')+'Wanneer speelt het verhaal?|in de winter|in de zomer§In de zomer sneeuwt het niet.|op een feest§Er is geen feest.',
- FRAG('\'s Avonds laat hoort Ruben een geluid op zolder.')+'Wanneer hoort Ruben het geluid?|\'s avonds|\'s ochtends§Er staat: \'s avonds laat.|tussen de middag',
+ FRAG('\'s Avonds hoort Ruben een geluid op zolder.')+'Wanneer hoort Ruben het geluid?|\'s avonds|\'s ochtends§Er staat: \'s avonds laat.|tussen de middag',
  FRAG('Op het strand bouwt Fien een kasteel. De zon schijnt.')+'Waar is Fien?|op het strand|in het donkere bos|in de klas op school',
  FRAG('In de klas is het stil. De juf deelt de toets uit.')+'Waar speelt dit verhaal?|in de klas|thuis|in de winkel',
  FRAG('Het is de eerste dag van de vakantie. Daan pakt zijn koffer.')+'Wanneer speelt dit?|aan het begin van de vakantie|op de allerlaatste schooldag§Het is al vakantie.|op zijn eigen verjaardag',
  FRAG('In de dierentuin kijkt Sara naar de apen. Het is zaterdag.')+'Waar is Sara?|in de dierentuin|in het bos§De apen zitten in de dierentuin.|op de boerderij',
- FRAG('Lang geleden woonde er een koning in een groot kasteel.')+'Wanneer speelt dit verhaal?|lang geleden|deze week§"Lang geleden" betekent: vroeger.|volgend jaar',
+ FRAG('Lang geleden woonde een koning in een kasteel.')+'Wanneer speelt dit verhaal?|lang geleden|deze week§"Lang geleden" betekent: vroeger.|volgend jaar',
 ]);
 P({id:'L3.fictie',niv:3,dom:'L',sub:'fictie',naam:'Hoe voelt de hoofdpersoon zich?',
   uitleg:'Hoe iemand zich voelt, staat er vaak niet letterlijk. Kijk naar wat de persoon doet en zegt: huilen, lachen, trillen, stampen.'},[
@@ -32,31 +32,31 @@ P({id:'L3.fictie',niv:3,dom:'L',sub:'fictie',naam:'Hoe voelt de hoofdpersoon zic
  FRAG('Met trillende knieën stapt Bram het podium op.')+'Hoe voelt Bram zich?|zenuwachtig|boos|verveeld§Trillende knieën passen bij spanning, niet bij verveling.',
  FRAG('Toen de hamster dood was, wilde Lieke niet meer eten.')+'Hoe voelt Lieke zich?|verdrietig|vrolijk|nieuwsgierig',
  FRAG('Max kijkt steeds naar de klok. Hij gaapt en zucht.')+'Hoe voelt Max zich?|verveeld|bang§Gapen en zuchten passen bij verveling.|trots',
- FRAG('"Kijk, dat heb ik helemaal zelf gemaakt!" zegt Yara en ze houdt de taart omhoog.')+'Hoe voelt Yara zich?|trots|jaloers|boos',
+ FRAG('"Kijk, dat heb ik helemaal zelf gemaakt!" zegt Yara. Ze houdt de taart omhoog.')+'Hoe voelt Yara zich?|trots|jaloers|boos',
  FRAG('Ties kijkt naar de nieuwe fiets van zijn buurjongen. "Die wil ik ook", moppert hij.')+'Hoe voelt Ties zich?|jaloers|trots§Hij is niet trots, hij wil iets wat een ander heeft.|blij',
  FRAG('In het donkere bos hoort Ilse takken kraken. Ze houdt haar adem in.')+'Hoe voelt Ilse zich?|bang|vrolijk|verveeld',
 ]);
 P({id:'L4.fictie',niv:4,dom:'L',sub:'fictie',naam:'Soorten verhalen: sprookje, fabel, gedicht',
   uitleg:'Een sprookje begint vaak met "Er was eens" en heeft toverij. Een fabel heeft dieren die praten en een les. Een gedicht heeft korte regels, vaak met rijm. Een informatieve tekst vertelt feiten.'},[
- FRAG('Er was eens een arme molenaar die een slimme kat had. De kat kon praten en droeg laarzen.')+'Wat voor tekst is dit?|een sprookje|een fabel§In een fabel praten dieren ook, maar "Er was eens" en toverlaarzen horen bij een sprookje.|een nieuwsbericht',
+ FRAG('Er was eens een arme molenaar die een slimme kat had. De kat kon praten en droeg laarzen.')+'Wat voor tekst is dit?|een sprookje|een fabel§In een fabel praten dieren ook. Maar "Er was eens" en toverlaarzen horen bij een sprookje.|een nieuwsbericht',
  FRAG('De haas lachte de schildpad uit. Maar de schildpad won de wedstrijd. Wie langzaam en volhoudend werkt, komt ook aan.')+'Wat voor tekst is dit?|een fabel|een sprookje§Er is geen toverij, wel een les met dieren: een fabel.|een gedicht',
  FRAG('De regen tikt / op het dak / ik lig in bed / en lach')+'Wat voor tekst is dit?|een gedicht|een verhaal§De korte regels laten zien dat het een gedicht is.|een recept',
  FRAG('Een egel heeft ongeveer 6000 stekels. Hij houdt een winterslaap van november tot maart.')+'Wat voor tekst is dit?|een informatieve tekst|een fabel over een egel§De egel praat niet en er is geen les; het zijn feiten.|een sprookje over een egel',
- FRAG('De vos zei tegen de raaf: "Wat zing je mooi!" De raaf opende zijn snavel en liet de kaas vallen. Pas op voor vleiers.')+'Wat is de les van deze fabel?|pas op voor mensen die je alleen maar complimentjes geven|raven kunnen heel erg mooi zingen als ze dat willen§Dat zegt de vos alleen om de kaas te krijgen.|vossen houden meer van kaas dan van zingen',
+ FRAG('De vos zei tegen de raaf: "Wat zing je mooi!" De raaf zong en liet de kaas vallen. Pas op voor vleiers.')+'Wat is de les van deze fabel?|pas op voor mensen die je alleen maar complimentjes geven|raven kunnen heel erg mooi zingen als ze dat willen§Dat zegt de vos alleen om de kaas te krijgen.|vossen houden meer van kaas dan van zingen',
  FRAG('Het was een donkere nacht. Lisa hoorde voetstappen op de trap. Wie kon dat zijn?')+'Wat voor verhaal is dit waarschijnlijk?|een spannend verhaal|een grappig verhaal|een sprookje§Er is geen "Er was eens" of toverij.',
  FRAG('Hoe maak je een vlieger? Pak twee stokjes en leg ze in een kruis.')+'Wat voor tekst is dit?|een instructie|een gedicht over vliegers|een fabel',
- FRAG('In een land hier ver vandaan woonde een prinses die alles in goud veranderde wat ze aanraakte.')+'Waaraan zie je dat dit een sprookje is?|er is toverij en het speelt in een verzonnen land|er staan echte feiten in over een prinses§Goud maken door aanraken is geen feit.|er praten dieren met elkaar, net als mensen',
+ FRAG('Ver hier vandaan woonde een prinses. Alles wat ze aanraakte, werd goud.')+'Waaraan zie je dat dit een sprookje is?|er is toverij en het speelt in een verzonnen land|er staan echte feiten in over een prinses§Goud maken door aanraken is geen feit.|er praten dieren met elkaar, net als mensen',
 ]);
 P({id:'L5.fictie',niv:5,dom:'L',sub:'fictie',naam:'Opbouw van een verhaal: begin, probleem, oplossing',
-  uitleg:'Een verhaal heeft meestal een begin (wie, waar, wanneer), een probleem of conflict, een spannend hoogtepunt en een oplossing of afloop. Zoek eerst het probleem: daar draait het verhaal om.'},[
- FRAG('Noor wil heel graag meedoen aan de musical, maar ze is bang om te zingen waar anderen bij zijn.')+'Wat is het probleem in dit verhaal?|Noor durft niet te zingen voor publiek|Noor kan niet dansen in de musical§Daar staat niets over.|er is helemaal geen musical op school',
+  uitleg:'Een verhaal heeft meestal een begin: wie, waar, wanneer. Dan komt een probleem of conflict. Na het spannende hoogtepunt volgt de afloop. Zoek eerst het probleem: daar draait het verhaal om.'},[
+ FRAG('Noor wil graag meedoen aan de musical. Maar ze durft niet te zingen waar anderen bij zijn.')+'Wat is het probleem in dit verhaal?|Noor durft niet te zingen voor publiek|Noor kan niet dansen in de musical§Daar staat niets over.|er is helemaal geen musical op school',
  FRAG('Tijdens het kamp raakt Jesse de groep kwijt in het bos. Het wordt donker.')+'Welk deel van het verhaal is dit?|het probleem|de oplossing§Er is nog niets opgelost.|het einde',
  FRAG('Uiteindelijk vindt de hond de weg naar huis, en het hele gezin rent naar buiten.')+'Welk deel van het verhaal is dit?|de afloop|het begin§Het probleem is al opgelost: dit is het einde.|het probleem',
  FRAG('In een klein dorp aan zee woonde de twaalfjarige Ilias met zijn moeder.')+'Welk deel van het verhaal is dit?|het begin|het hoogtepunt|de afloop§Er wordt pas iemand voorgesteld.',
  FRAG('De bal rolt naar de rand van het dak. Nog één centimeter en hij valt naar beneden...')+'Welk deel van het verhaal is dit waarschijnlijk?|het spannende hoogtepunt|het rustige begin van het verhaal§We zitten midden in de spanning.|de afloop: alles komt goed',
  FRAG('Femke krijgt ruzie met haar beste vriendin. Op het eind maken ze het weer goed.')+'Wat is de oplossing in dit verhaal?|ze maken het weer goed|ze krijgen ruzie§Dat is het probleem, niet de oplossing.|Femke zoekt een nieuwe vriendin',
  FRAG('Het verhaal stopt als Kai op het punt staat de deur te openen. Wat erachter zit, lees je niet.')+'Hoe noem je zo\'n einde?|een open einde|een gesloten einde§Bij een gesloten einde weet je hoe het afloopt.|een begin',
- FRAG('Aan het eind van het boek is de schat gevonden, zijn de vrienden verzoend en gaat iedereen tevreden naar huis.')+'Hoe noem je zo\'n einde?|een gesloten einde|een open einde§Alles is opgelost: dat is een gesloten einde.|een spannend hoogtepunt',
+ FRAG('Aan het eind is de schat gevonden en zijn de vrienden verzoend. Iedereen gaat tevreden naar huis.')+'Hoe noem je zo\'n einde?|een gesloten einde|een open einde§Alles is opgelost: dat is een gesloten einde.|een spannend hoogtepunt',
 ]);
 P({id:'L6.fictie',niv:6,dom:'L',sub:'fictie',naam:'Wie vertelt het verhaal?',
   uitleg:'In een ik-verhaal vertelt een personage zelf ("ik"); je weet alleen wat die persoon weet. In een hij/zij-verhaal vertelt iemand buiten het verhaal. Let op: de verteller is niet hetzelfde als de schrijver.'},[
