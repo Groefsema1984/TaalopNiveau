@@ -167,7 +167,7 @@ function volgende(ctx){
 function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0?'nieuw':'oefen'};
   let it=maakItem(id,opt);
   // alle niveaus: bij een nieuw leerdoel eerst een korte leeropdracht (uitleg met een voorbeeld), één keer per leerdoel
-  if(x.tr===0&&!(S.lo&&S.lo[id])){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
+  const lo=x.tr===0&&!(S.lo&&S.lo[id]);
   const h=(typeof SES!=='undefined'&&SES&&SES.soort==='oefen')?(SES.vormen=SES.vormen||[]):null;
   if(h&&it.vorm==='mc'&&h.length>=2&&h.slice(-2).every(v=>v==='mc')){
     const ld=LD[id]; let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
@@ -176,6 +176,8 @@ function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0
     zoek: for(const vorm of shuffle(vs)) for(let k=0;k<30;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen (5 was soms te weinig: W1.vorming, Z5)
       try{ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break zoek } }catch(e){} } }
   if(h){ h.push(it.vorm); if(h.length>10) h.shift() }
+  // pas na de afwisselregel: een andere vorm is een nieuw item, en ook dat krijgt de leeropdracht (anders viel die soms weg)
+  if(lo){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
   return it }
 
 // ---------- niveau omlaag ----------
@@ -214,3 +216,31 @@ const BADGES = [
   {id:'4f',e:'🏆',naam:'Niveau 12 (4F-niveau)',uit:'Taaltoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
 ];
 function badgesBijwerken(){ BADGES.forEach(b=>{ if(!S.badges.includes(b.id)&&b.test()){ S.badges=S.badges.concat([b.id]); setTimeout(()=>melding(`${b.e} Badge: ${b.naam}`),600) } }) }
+
+// ===== Tweelingvragen (regel 12-12): dezelfde vraag in een andere vorm (open, meerkeuze) of met andere keuzes is hetzelfde item =====
+// Twee sleutels: (1) leerdoel + de gegenereerde opgave (it.v), los van vorm en extra tips; (2) leestekst + vraagtekst + goed antwoord,
+// voor dezelfde vraag in een ander leerdoel. Een spiegelvraag heeft een andere opgave en blijft een ander item.
+function tweelingSleutels(it){ if(!it) return [];
+  const schoon=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').toLowerCase().replace(/\s+/g,' ').trim(), uit=[];
+  if(it.ld&&it.v!==undefined){ let v; try{ v=JSON.stringify(it.v) }catch(e){} if(v&&v!=='{}'&&v!=='null') uit.push(it.ld+'#'+v) }
+  const vr=schoon(it.vorm==='sab'?it.sab&&it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?it.tik&&it.tik.vraag:it.vorm==='volgorde'?it.vvraag:it.vraag);
+  const goed=(it.opties||[]).filter(o=>o.goed).map(o=>o.t)[0], antw=schoon(it.antw!=null&&it.antw!==''&&typeof it.antw!=='object'?it.antw:goed);
+  if(vr&&antw&&!['koppel','volgorde','tik','sab'].includes(it.vorm)) uit.push(schoon(it.tekst).slice(0,80)+'|'+vr+'|'+antw);   // bij koppel, volgorde, tik en sab zegt de opdrachtzin alleen niet genoeg
+  // zelfde vraagtekst en zelfde goede antwoord in hetzelfde leerdoel = zelfde vraag, welke vorm of keuzes er ook bij staan
+  const nrm=t=>(t!=null&&typeof t==='object'?JSON.stringify(t):String(t==null?'':t)).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
+  const q=it.sab?nrm('sab '+(it.sab.intro||'')+' '+(it.sab.fw||'')):nrm(it.vraag||it.v), gd=nrm(it.antw!=null?it.antw:(it.opties||[]).filter(o=>o.goed).map(o=>o.t).join(' '));
+  if(it.ld&&q.length>=6&&gd) uit.push('q:'+it.ld+'|'+q+'|'+gd);
+  if(it.v&&it.v.kern) uit.push('kern|'+it.v.kern);   // vak kan zelf zeggen waar de vraag over gaat (bijv. begrip in twee richtingen)
+  return uit }
+// Is het item een tweeling van een vraag die net geweest is (gehad = lijst sleutels)? Dan opnieuw maken: zelfde leerdoel en vorm, andere opgave.
+function geenTweeling(it,gehad,n){ if(!it||it.bron==='spiegel'||!gehad||!gehad.length) return it;
+  const tw=x=>tweelingSleutels(x).some(k=>gehad.includes(k));
+  for(let i=0;i<(n||20)&&tw(it);i++){
+    try{ const x=maakItem(it.ld,{trede:it.trede,vorm:it.vorm,bron:it.bron}); if(it.leeropdracht) x.leeropdracht=it.leeropdracht; it=x }catch(e){ break } }
+  return it }
+// Een lijst (toets, oefentoets, meting) zonder tweelingen: een tweeling wordt een nieuw item van hetzelfde leerdoel en dezelfde vorm
+function zonderTweelingen(items,gehad){ const g=(gehad||[]).slice();
+  return items.map(it=>{ if(!it) return it; let x=it;
+    for(let i=0;i<40&&tweelingSleutels(x).some(k=>g.includes(k));i++){ try{ const n=maakItem(it.ld,{trede:it.trede||3,vorm:it.vorm,bron:it.bron}); if(n.vorm===it.vorm) x=n }catch(e){ break } }
+    for(let i=0;i<40&&tweelingSleutels(x).some(k=>g.includes(k));i++){ try{ x=maakItem(it.ld,{trede:it.trede||3,bron:it.bron}) }catch(e){ break } }
+    g.push(...tweelingSleutels(x)); return x }) }

@@ -577,3 +577,7 @@ body.filmopen{overflow:hidden}
 .filmtegel span{padding:8px 10px}
 .filmtegel small{display:block;color:var(--goed,#2a7);margin-top:2px}
 .filmtegel:focus-visible,.filmtegel:hover{outline:2px solid var(--knop)}
+/* schrijfopdracht in stappen: plannen, schrijven, nakijken (ronde 9) */
+.opdrstap{margin:10px 0;font-size:16px}
+.opdrstap textarea{margin-top:6px}
+.opdrapp ul{margin:6px 0 0 18px;padding:0}

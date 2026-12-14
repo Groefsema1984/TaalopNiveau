@@ -21,6 +21,8 @@
   const lev=(a,b)=>{ if(Math.abs(a.length-b.length)>6) return 99; const d=Array.from({length:b.length+1},(_,i)=>i);
     for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t } } return d[b.length] };
   const ZIN_VRAAG=/^Welke? (zin|schrijfwijze|notatie)[^?]*\?$|^Welke zin is (goed|correct)/i;
+  // "Welke zin betekent ...?" en "Welke zin bevat een fout?": daar is de andere zin niet fout of juist wél het antwoord, dus geen zin verbeteren
+  const NIET_VERBETER=/betekent|bevat|fout/i;
   // de foute zin die het dichtst bij de goede ligt (1 tot 4 tekens anders), anders geen
   const bijnaZin=v=>{ const g=kaal(v.goed); let best=null, bd=5; v.fout.forEach(f=>{ const t=kaal(f[0]); const d=lev(t,g); if(d>0&&d<bd){ bd=d; best=t } }); return best };
   const ALLEEN_MC=/^(Welke? (spelling|schrijfwijze|meervoud|notatie|vorm)\b|Hoe schrijf je (het|dit woord)\b)/i;
@@ -46,10 +48,10 @@
       open++; continue;
     }
     // 2) zin verbeteren (vanaf groep 5)
-    const zin=pool.filter(q=>ZIN_VRAAG.test(kaal(q.vraag))&&kaal(q.goed).length<=90&&bijnaZin(q));
+    const zin=pool.filter(q=>ZIN_VRAAG.test(kaal(q.vraag))&&!NIET_VERBETER.test(kaal(q.vraag))&&kaal(q.goed).length<=90&&bijnaZin(q));
     if(ld.niv>=3&&zin.length>=4&&zin.length>=pool.length/2){
       ld.verbeter=true; ld.hoofd=true; ld.leesteken=true;
-      ld.openOk=v=>ZIN_VRAAG.test(kaal(v.vraag))&&!!bijnaZin(v);
+      ld.openOk=v=>ZIN_VRAAG.test(kaal(v.vraag))&&!NIET_VERBETER.test(kaal(v.vraag))&&!!bijnaZin(v);
       ld.antw=v=>kaal(v.goed);
       ld.fouten=v=>v.fout.map(f=>[kaal(f[0]),f[1]||'Deze zin is nog niet goed. Kijk naar hoofdletters, leestekens en spelling.',f[2]||ld.tag||'']);
       verb++; continue;
