@@ -37,17 +37,17 @@ function WOORDENLIJN(niv,soort,regels){
   return L({id:`W${niv}.woordenlijn-${soort}`,niv,dom:'W',sub:'schooltaal',woordenlijn:true,lijst,
     naam:soort==='schooltaal'?'Woordenschat die blijft: schooltaalwoorden':'Woordenschat die blijft: vaktaal uit de zaakvakken',
     uitleg:soort==='schooltaal'
-      ?'Schooltaalwoorden kom je in elk vak tegen, in opdrachten en in teksten. Lees de zin en zoek het woord dat precies past. Elk woord komt later nog een paar keer terug, zodat je het blijft onthouden.'
-      :'Vaktaal zijn de woorden van een vak, zoals aardrijkskunde, geschiedenis of natuur. Lees de zin en de betekenis goed. Elk woord komt later nog een paar keer terug, zodat je het blijft onthouden.',
+      ?'Schooltaalwoorden kom je in elk vak tegen, in opdrachten en in teksten. Lees de zin en zoek het woord dat precies past. Elk woord komt later nog een paar keer terug. Zo onthoud je het.'
+      :'Vaktaal zijn de woorden van een vak, zoals aardrijkskunde, geschiedenis of natuur. Lees de zin en de betekenis goed. Elk woord komt later nog een paar keer terug. Zo onthoud je het.',
     gen:r=>{ const e=wlKies(lijst,r); const modus=r.ja()?'zin':'bet'; const n=modus==='zin'?'w':'bet';
       const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e)).map(x=>x[n]))].slice(0,3); return {e,modus,f} },
     vraag:v=>v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(v.e.zin.replace('~',v.e.w))}</i>`,
     opties:v=>v.modus==='zin'
-      ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Het woord dat past, betekent: ${esc(v.e.bet)}.`,'woord']))
-      :[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(v.e.bet)}.`,'woord'])),
+      ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Zoek het woord met deze betekenis. ${esc(v.e.bet.charAt(0).toUpperCase()+v.e.bet.slice(1))}.`,'woord']))
+      :[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'])),
     antw:v=>v.e.w,
     alt:v=>zonderAccent(v.e.w)!==v.e.w?[zonderAccent(v.e.w)]:[],
-    fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${x.bet}. Hier past een woord dat betekent: ${v.e.bet}.`,'woord']),
+    fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${HB(x.bet)}. Hier past een woord met deze betekenis: ${HB(v.e.bet)}.`,'woord']),
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:[v.e].concat(r.shuffle(lijst.filter(x=>x!==v.e)).slice(0,3)).map(x=>[esc(x.w),esc(x.bet)])}),
     goedUitleg:v=>`<b>${esc(v.e.w)}</b>: ${esc(v.e.bet)}. ${wlWanneer(v.e.w)}`});
 }
@@ -64,8 +64,8 @@ verwerk=function(it,res){ const r=_verwerkWl(it,res); try{ const ld=LD[it.ld]; i
 WOORDENLIJN(3,'schooltaal',[
  'oorzaak|waardoor iets gebeurt|De ~ van de overstroming was de harde regen.',
  'gevolg|wat er gebeurt doordat iets anders gebeurde|Het ~ van de storm was dat er bomen omvielen.',
- 'overeenkomst|iets wat twee dingen allebei hebben|Een ~ tussen een kat en een leeuw is dat ze allebei snorharen hebben.',
- 'verschil|waarin twee dingen niet hetzelfde zijn|Het ~ tussen een fiets en een step is dat een fiets trappers heeft.',
+ 'overeenkomst|iets wat twee dingen allebei hebben|Een ~: een kat en een leeuw hebben allebei snorharen.',
+ 'verschil|waarin twee dingen niet hetzelfde zijn|Het ~ is: een fiets heeft trappers, een step niet.',
  'onderwerp|waar een tekst over gaat|Het ~ van deze tekst is de walvis.',
  'voorbeeld|iets wat laat zien wat er bedoeld wordt|Een appel is een ~ van fruit.',
  'kenmerk|iets waaraan je iets herkent|Een ~ van een vogel is dat hij veren heeft.',
@@ -85,14 +85,14 @@ WOORDENLIJN(3,'vaktaal',[
  'eeuw|een periode van honderd jaar|Mijn overgrootvader werd bijna een ~ oud.|geschiedenis',
  'museum|een gebouw waar je oude of bijzondere dingen kunt bekijken|In het ~ zagen we het skelet van een mammoet.|geschiedenis',
  'zoogdier|een dier waarvan de jongen melk drinken bij de moeder|Een walvis lijkt op een vis, maar is een ~.|natuur',
- 'seizoen|een van de vier delen van het jaar|Welk ~ vind jij het mooist: de lente, de zomer, de herfst of de winter?|natuur',
+ 'seizoen|een van de vier delen van het jaar|Welk ~ vind jij het mooist: lente, zomer, herfst of winter?|natuur',
  'wortel|het deel van een plant dat onder de grond water opneemt|Een plant neemt water op met zijn ~.|natuur',
- 'omtrek|de lengte van de rand rondom een figuur|Je meet de ~ van het plein door er helemaal omheen te lopen.|rekenen'
+ 'omtrek|de lengte van de rand rondom een figuur|De ~ meet je door om het plein heen te lopen.|rekenen'
 ]);
 // ---------- niveau 4 (groep 6) ----------
 WOORDENLIJN(4,'schooltaal',[
  'toelichten|iets extra uitleggen, zodat het duidelijker wordt|Kun je je antwoord ~ met een voorbeeld?',
- 'bewering|iets wat iemand zegt of schrijft en wat waar of niet waar kan zijn|De ~ "alle vogels kunnen vliegen" klopt niet.',
+ 'bewering|iets wat iemand zegt en wat waar of niet waar is|De ~ "alle vogels kunnen vliegen" klopt niet.',
  'conclusie|wat je aan het eind besluit, na nadenken of onderzoeken|Na het proefje trokken we de ~ dat warm water sneller verdampt.',
  'informatie|gegevens of kennis over iets|Op internet zocht ik ~ over haaien.',
  'bron|de plek waar je informatie vandaan haalt|Schrijf onder je werkstuk welke ~ je hebt gebruikt.',
@@ -111,7 +111,7 @@ WOORDENLIJN(4,'vaktaal',[
  'legenda|de uitleg bij de tekens op een kaart|In de ~ staat dat een blauwe lijn een rivier is.|aardrijkskunde',
  'hunebed|een graf van grote stenen uit de prehistorie|In Drenthe staat een ~ van meer dan 5000 jaar oud.|geschiedenis',
  'monnik|een man die in een klooster leeft voor zijn geloof|De ~ schreef het boek met de hand over.|geschiedenis',
- 'tijdlijn|een lijn waarop je gebeurtenissen in de goede volgorde zet|Op de ~ zie je dat de Romeinen hier eerder waren dan de ridders.|geschiedenis',
+ 'tijdlijn|een lijn waarop je gebeurtenissen in de goede volgorde zet|Op de ~ zie je: de Romeinen kwamen vóór de ridders.|geschiedenis',
  'archeoloog|iemand die oude spullen uit de grond opgraaft en onderzoekt|De ~ vond een Romeinse munt in de grond.|geschiedenis',
  'skelet|alle botten van een mens of dier samen|Je ~ zorgt ervoor dat je lichaam stevig is.|natuur',
  'verdampen|van vloeibaar water in waterdamp veranderen|In de zon gaat het water uit de plas langzaam ~.|natuur',
