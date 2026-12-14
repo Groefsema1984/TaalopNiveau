@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b8f0394613';
+const BOUW = '4ea2f37640';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -9971,6 +9971,8 @@ function instapVraag(){
   // nooit twee keer dezelfde vraag in één instaptoets
   const sleutel0=x=>[vraagTekstVan(x),x.tekst,x.antw,(x.opties||[]).filter(o=>o.goed).map(o=>o.t).join(),JSON.stringify([x.paren||x.koppel||null,x.stappen||null,x.tik?x.tik.woorden:null])].map(y=>String(y||'').replace(/<[^>]+>/g,'').trim()).join('|'), sleutel=x=>tweelingSleutels(x).concat(sleutel0(x)), gehad=SES.vragen=SES.vragen||[];
   for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<25;poging++){ const x=poging<15?LD[it.ld]:l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
+  // klein leerdoel (bijv. groep 3 met maar een paar plaatjes): dan een ander leerdoel van dit domein, ook in een andere vorm (maar geen derde meerkeuze)
+  for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<40;poging++){ const x=l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,bron:'instap'}); const mc3=n.vorm==='mc'&&(SES.vormen||[]).slice(-2).length===2&&(SES.vormen||[]).slice(-2).every(v=>v==='mc'); if(['open','mc'].includes(n.vorm)&&!mc3&&!sleutel(n).some(k=>gehad.includes(k))) it=n }catch(e){} }
   gehad.push(...sleutel(it)); vormen.push(it.vorm); it.instapK=SES.k;
   SES.blok=[it]; SES.bi=0;
 }
