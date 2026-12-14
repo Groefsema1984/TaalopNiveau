@@ -70,7 +70,7 @@ function voorleesTekst(){
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin
   kloon.querySelectorAll('tr,h2,h3,h4,caption').forEach(e=>e.append('. '));   // tabel per rij en titel als eigen zin voorlezen, niet als één lange zin (zoals BL)
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
-  kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/[.?!]?$/,'. ') });
+  kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/([?!])?\.?$/,(m,a)=>(a||'.')+' ') });
   // plaatjes (emoji) niet voorlezen: de stem zegt anders de naam van het plaatje én het woord erbij ("kip, kip")
   // bij een leestekenvraag is "puntje puntje puntje" zelf een leesteken (beletselteken): zeg daar "open plek"
   const gat=/leesteken/i.test(kloon.textContent)?' open plek ':' puntje puntje puntje ';

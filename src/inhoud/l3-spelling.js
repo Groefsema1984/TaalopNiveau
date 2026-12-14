@@ -10,9 +10,9 @@ const S_=(id,niv,sub,naam,uitleg,extra={})=>{ if(uitleg&&typeof uitleg==='object
 const KAT={
   KLANK:{uitleg:'Zeg het woord langzaam. Luister naar elke klank. Voor elke klank schrijf je de letter(s). Een korte klank: één letter (kat, vis). Een lange klank: twee letters (kaas, boom).',
     fb:(v,x)=>`Luister nog eens goed: ${v.w}. Hoor je een korte of een lange klank?`,tag:'klank'},
-  GROEP:{uitleg:'Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu, ei, ij. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?',
+  GROEP:{uitleg:'Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu. Of ei, ij en ou. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?',
     fb:(v,x)=>`In ${v.w} hoor je de klank ${v.extra}. Die schrijf je als ${v.extra}.`,tag:'klank'},
-  CLUSTER:{uitleg:'Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Of aan aai, ooi, oei, eeuw en ieuw.',
+  CLUSTER:{uitleg:'Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Ook aai, ooi en oei. En eeuw, ieuw en uw.',
     fb:(v,x)=>`Luister naar de klank. In ${v.w} schrijf je ${v.extra}.`,tag:'klank'},
   VERDUBBEL:{uitleg:'Klap het woord in klankgroepen. Eindigt een klankgroep op een <b>korte</b> klank? Dan verdubbel je de medeklinker: bom-men, kat-ten. Eindigt een klankgroep op een <b>lange</b> klank? Dan schrijf je één letter: bo-men, ra-men.',
     fb:(v,x)=>`Klap het woord: ${v.extra}. ${/(.)\1/.test(v.w.replace(/aa|ee|oo|uu/g,''))?'De eerste klankgroep heeft een korte klank, dus een dubbele medeklinker.':'De eerste klankgroep eindigt op een lange klank, dus één letter.'}`,tag:'klankgroep',

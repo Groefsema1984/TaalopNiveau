@@ -231,7 +231,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'edf63b1642';
+const BOUW = '21443f802c';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1785,7 +1785,7 @@ WL(1,['Welk woord hoort bij 🐱?|kat|kam§Lees letter voor letter: k-a-t.|tak|k
  'Welk woord hoort bij 🐄?|koe|kou|kei|kieuw','Welk woord hoort bij 🔥?|vuur|vuil|veer|vaar']);
 WL(2,['Welke zin hoort bij 🐶⚽?|De hond speelt met een bal.|De hond eet een bal.§Lees elk woord goed: speelt.|De bal speelt met een hond.§Wie speelt er met wat?|De hond slaapt bij de bal.',
  'Welke zin hoort bij 🌧️☂️?|Het regent, dus ik pak een paraplu.|Het sneeuwt, dus ik pak een paraplu.|De zon schijnt, dus ik pak een paraplu.|Het regent, dus ik pak een pet.',
- 'Welke zin hoort bij 🐦🌳?|De vogel zit in de boom.|De vogel zit onder de boom.§Lees het kleine woord goed: in.|De boom zit in de vogel.|De vis zit in de boom.',
+ 'Welke zin hoort bij 🐦🌳?|De vogel zit in de boom.|De vogel zit in de zee.§Kijk naar het plaatje. Zie je een zee?|De boom zit in de vogel.|De vis zit in de boom.',
  'Welk woord hoort bij 🍓?|aardbei|aardbij|aardig|arbeid','Welk woord hoort bij 🦁?|leeuw|leuw|lauw|leeuwerik','Welk woord hoort bij 🚂?|trein|tuin|trap|trui',
  'Welke zin hoort bij 🧒📖?|Het kind leest een boek.|Het kind leent een boek.§Lees: leest, met een s.|Het kind lijmt een boek.|Het boek leest een kind.',
  'Welk woord hoort bij 🐸?|kikker|kokker|kakker|kieken']);
@@ -3439,7 +3439,7 @@ const VLOEIEND={
     uitleg:'Lees het woord in één keer. Kijk naar het hele woord tegelijk. Let op: de keuzes lijken op elkaar. Soms scheelt het maar één letter.',
     gen:r=>{ const zin=r.f()<0.4; const rij=r.pick(zin?V.zinnen:V.rijen); const w=r.pick(rij); return {zin,w,f:r.shuffle(rij.filter(x=>x!==w)).slice(0,3)} },
     vraag:v=>`${v.zin?'De zin':'Het woord'} staat er maar even. Lees goed!<div class="flitswoord${v.zin?' zin':''}" data-ms="${v.zin?V.zinMs:V.ms}">${v.w}</div><button type="button" class="knop zacht klein flitsopnieuw" style="display:none" onclick="flitsStart(true)">Nog één keer flitsen</button>`,
-    opties:v=>[[v.w,true]].concat(v.f.map(x=>[x,false,`Er stond: ${v.w}. Kijk nog eens goed: ${x} is net anders.`,'woordbeeld'])),
+    opties:v=>[[v.w,true]].concat(v.f.map(x=>[x,false,`Er stond: "${v.w.replace(/[.?!]$/,'')}". Jij koos: "${x.replace(/[.?!]$/,'')}". Kijk nog eens goed.`,'woordbeeld'])),
     goedUitleg:v=>`Goed gelezen: ${v.w}`
   });
 });
@@ -4190,9 +4190,9 @@ const S_=(id,niv,sub,naam,uitleg,extra={})=>{ if(uitleg&&typeof uitleg==='object
 const KAT={
   KLANK:{uitleg:'Zeg het woord langzaam. Luister naar elke klank. Voor elke klank schrijf je de letter(s). Een korte klank: één letter (kat, vis). Een lange klank: twee letters (kaas, boom).',
     fb:(v,x)=>`Luister nog eens goed: ${v.w}. Hoor je een korte of een lange klank?`,tag:'klank'},
-  GROEP:{uitleg:'Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu, ei, ij. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?',
+  GROEP:{uitleg:'Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu. Of ei, ij en ou. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?',
     fb:(v,x)=>`In ${v.w} hoor je de klank ${v.extra}. Die schrijf je als ${v.extra}.`,tag:'klank'},
-  CLUSTER:{uitleg:'Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Of aan aai, ooi, oei, eeuw en ieuw.',
+  CLUSTER:{uitleg:'Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Ook aai, ooi en oei. En eeuw, ieuw en uw.',
     fb:(v,x)=>`Luister naar de klank. In ${v.w} schrijf je ${v.extra}.`,tag:'klank'},
   VERDUBBEL:{uitleg:'Klap het woord in klankgroepen. Eindigt een klankgroep op een <b>korte</b> klank? Dan verdubbel je de medeklinker: bom-men, kat-ten. Eindigt een klankgroep op een <b>lange</b> klank? Dan schrijf je één letter: bo-men, ra-men.',
     fb:(v,x)=>`Klap het woord: ${v.extra}. ${/(.)\1/.test(v.w.replace(/aa|ee|oo|uu/g,''))?'De eerste klankgroep heeft een korte klank, dus een dubbele medeklinker.':'De eerste klankgroep eindigt op een lange klank, dus één letter.'}`,tag:'klankgroep',
@@ -4678,7 +4678,7 @@ const Z_=(id,niv,sub,naam,uitleg,extra={})=>{ if(uitleg&&typeof uitleg==='object
 const ZINSDEEL_UITLEG={
   pv:'Zo vind je de persoonsvorm. Maak de zin vragend: het werkwoord vooraan is de persoonsvorm. Of verander de tijd: het werkwoord dat verandert, is de persoonsvorm. Er is maar één persoonsvorm per (hoofd)zin.',
   o:'Het onderwerp vind je met de vraag: wie of wat + persoonsvorm? Het onderwerp verandert mee als je de persoonsvorm meervoud maakt.',
-  wg:'Het werkwoordelijk gezegde is alle werkwoorden in de zin. Dus de persoonsvorm plus de andere werkwoorden. Te + werkwoord hoort er ook bij.',
+  wg:'Het werkwoordelijk gezegde is alle werkwoorden in de zin. Dus de persoonsvorm plus de andere werkwoorden. Te + werkwoord hoort er ook bij. En het losse deel van een werkwoord: probeert op te lossen.',
   lv:'Het lijdend voorwerp vind je met de vraag: wie of wat + gezegde + onderwerp? (Wat eet Sem? Een appel.) In een lijdende zin is er geen lijdend voorwerp.',
   mv:'Het meewerkend voorwerp vind je met: aan of voor wie + gezegde + onderwerp + lijdend voorwerp? Je kunt er vaak "aan" of "voor" voor zetten.',
   bb:'Een bijwoordelijke bepaling vertelt meer over de handeling: wanneer, waar, hoe, waarom. Het is wat overblijft als je de andere zinsdelen hebt gevonden.',
@@ -5474,7 +5474,7 @@ PO({id:'S3.toonloos',niv:3,dom:'S',sub:'regels',naam:'De zwakke e: -el, -er, -en
  'Hoe schrijf je het? "Ons ___ (gu-zin) heeft vier kinderen."|gezin|guzin§Je hoort uh, maar je schrijft ge-: gezin.|gizin§Je hoort uh, maar je schrijft ge-: gezin.',
  'Hoe schrijf je het? "De juf leest een ___ (vur-haal) voor."|verhaal|vurhaal§Je hoort uh, maar je schrijft ver-: verhaal.|ferhaal§Het begin ver- schrijf je met een v: verhaal.',
  'Hoe schrijf je het? "Mijn ___ (zustur) heet Fleur."|zuster|zustur§Je hoort uh, maar je schrijft -er: zuster.|zustir§Je hoort uh, maar je schrijft -er: zuster.',
- 'Hoe schrijf je het? "De ___ (sleutul) ligt op tafel."|sleutel|sleutul§Je hoort uh, maar je schrijft -el: sleutel.|sleutl§Er hoort een e tussen t en l: sleutel.',
+ 'Hoe schrijf je het? "Met de ___ maak ik de deur open."|sleutel|sleutul§Je hoort uh, maar je schrijft -el: sleutel.|sleutl§Er hoort een e tussen t en l: sleutel.',
  'Hoe schrijf je het? "Ik ga ___ (wandulen)."|wandelen|wandulen§Je hoort uh, maar je schrijft -el-: wandelen.|wanndelen§Wandelen heeft één n: wan-de-len.',
 ]);
 PO({id:'S4.tie',niv:4,dom:'S',sub:'regels',naam:'Woorden met -tie, -sie en -cie',tag:'klank',
@@ -7036,7 +7036,7 @@ TEKST(1,{titel:'Jarig',tekst:['Sem is jarig. Hij is zes. Er zijn veel ballonnen.
 
 // ---------- Niveau 2 (groep 4) ----------
 WL(2,['Welk woord hoort bij 🧦?|sokken|socken§Lees goed: kk.|sokker|zokken',
- 'Welke zin hoort bij 🐱🛏️?|De kat slaapt op het bed.|De kat springt van het bed.§Lees goed: slaapt.|Het bed slaapt op de kat.|De kat eet op het bed.',
+ 'Welke zin hoort bij 🐱🛏️?|De kat slaapt op het bed.|De hond slaapt op het bed.§Kijk naar het plaatje. Zie je een hond?|Het bed slaapt op de kat.|De kat slaapt in de tuin.§Kijk naar het plaatje. Zie je een tuin?',
  'Welk woord hoort bij 🐌?|slak|slank§Lees letter voor letter: s-l-a-k.|stak|plak',
  'Welke zin hoort bij 🍦☀️?|Het is warm, dus ik eet een ijsje.|Het is koud, dus ik eet een ijsje.§Kijk naar de zon: het is warm.|Het is warm, dus ik eet soep.|Het ijsje eet mij op.']);
 TEKST(2,{titel:'De mol',tekst:['Een mol woont onder de grond. Hij graaft lange gangen. Met zijn sterke voorpoten schuift hij de aarde opzij. Die aarde duwt hij naar boven. Zo zie je in het gras hoopjes aarde: molshopen. Een mol ziet bijna niets. Maar hij ruikt en voelt heel goed. Zo vindt hij wormen.'],vragen:[
@@ -10751,7 +10751,7 @@ function voorleesTekst(){
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin
   kloon.querySelectorAll('tr,h2,h3,h4,caption').forEach(e=>e.append('. '));   // tabel per rij en titel als eigen zin voorlezen, niet als één lange zin (zoals BL)
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
-  kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/[.?!]?$/,'. ') });
+  kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/([?!])?\.?$/,(m,a)=>(a||'.')+' ') });
   // plaatjes (emoji) niet voorlezen: de stem zegt anders de naam van het plaatje én het woord erbij ("kip, kip")
   // bij een leestekenvraag is "puntje puntje puntje" zelf een leesteken (beletselteken): zeg daar "open plek"
   const gat=/leesteken/i.test(kloon.textContent)?' open plek ':' puntje puntje puntje ';

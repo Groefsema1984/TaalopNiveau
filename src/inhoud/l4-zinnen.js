@@ -7,7 +7,7 @@ const Z_=(id,niv,sub,naam,uitleg,extra={})=>{ if(uitleg&&typeof uitleg==='object
 const ZINSDEEL_UITLEG={
   pv:'Zo vind je de persoonsvorm. Maak de zin vragend: het werkwoord vooraan is de persoonsvorm. Of verander de tijd: het werkwoord dat verandert, is de persoonsvorm. Er is maar één persoonsvorm per (hoofd)zin.',
   o:'Het onderwerp vind je met de vraag: wie of wat + persoonsvorm? Het onderwerp verandert mee als je de persoonsvorm meervoud maakt.',
-  wg:'Het werkwoordelijk gezegde is alle werkwoorden in de zin. Dus de persoonsvorm plus de andere werkwoorden. Te + werkwoord hoort er ook bij.',
+  wg:'Het werkwoordelijk gezegde is alle werkwoorden in de zin. Dus de persoonsvorm plus de andere werkwoorden. Te + werkwoord hoort er ook bij. En het losse deel van een werkwoord: probeert op te lossen.',
   lv:'Het lijdend voorwerp vind je met de vraag: wie of wat + gezegde + onderwerp? (Wat eet Sem? Een appel.) In een lijdende zin is er geen lijdend voorwerp.',
   mv:'Het meewerkend voorwerp vind je met: aan of voor wie + gezegde + onderwerp + lijdend voorwerp? Je kunt er vaak "aan" of "voor" voor zetten.',
   bb:'Een bijwoordelijke bepaling vertelt meer over de handeling: wanneer, waar, hoe, waarom. Het is wat overblijft als je de andere zinsdelen hebt gevonden.',

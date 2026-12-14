@@ -29,7 +29,7 @@ TEKST(1,{titel:'Jarig',tekst:['Sem is jarig. Hij is zes. Er zijn veel ballonnen.
 
 // ---------- Niveau 2 (groep 4) ----------
 WL(2,['Welk woord hoort bij 🧦?|sokken|socken§Lees goed: kk.|sokker|zokken',
- 'Welke zin hoort bij 🐱🛏️?|De kat slaapt op het bed.|De kat springt van het bed.§Lees goed: slaapt.|Het bed slaapt op de kat.|De kat eet op het bed.',
+ 'Welke zin hoort bij 🐱🛏️?|De kat slaapt op het bed.|De hond slaapt op het bed.§Kijk naar het plaatje. Zie je een hond?|Het bed slaapt op de kat.|De kat slaapt in de tuin.§Kijk naar het plaatje. Zie je een tuin?',
  'Welk woord hoort bij 🐌?|slak|slank§Lees letter voor letter: s-l-a-k.|stak|plak',
  'Welke zin hoort bij 🍦☀️?|Het is warm, dus ik eet een ijsje.|Het is koud, dus ik eet een ijsje.§Kijk naar de zon: het is warm.|Het is warm, dus ik eet soep.|Het ijsje eet mij op.']);
 TEKST(2,{titel:'De mol',tekst:['Een mol woont onder de grond. Hij graaft lange gangen. Met zijn sterke voorpoten schuift hij de aarde opzij. Die aarde duwt hij naar boven. Zo zie je in het gras hoopjes aarde: molshopen. Een mol ziet bijna niets. Maar hij ruikt en voelt heel goed. Zo vindt hij wormen.'],vragen:[

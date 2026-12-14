@@ -13,7 +13,7 @@ WL(1,['Welk woord hoort bij 🐱?|kat|kam§Lees letter voor letter: k-a-t.|tak|k
  'Welk woord hoort bij 🐄?|koe|kou|kei|kieuw','Welk woord hoort bij 🔥?|vuur|vuil|veer|vaar']);
 WL(2,['Welke zin hoort bij 🐶⚽?|De hond speelt met een bal.|De hond eet een bal.§Lees elk woord goed: speelt.|De bal speelt met een hond.§Wie speelt er met wat?|De hond slaapt bij de bal.',
  'Welke zin hoort bij 🌧️☂️?|Het regent, dus ik pak een paraplu.|Het sneeuwt, dus ik pak een paraplu.|De zon schijnt, dus ik pak een paraplu.|Het regent, dus ik pak een pet.',
- 'Welke zin hoort bij 🐦🌳?|De vogel zit in de boom.|De vogel zit onder de boom.§Lees het kleine woord goed: in.|De boom zit in de vogel.|De vis zit in de boom.',
+ 'Welke zin hoort bij 🐦🌳?|De vogel zit in de boom.|De vogel zit in de zee.§Kijk naar het plaatje. Zie je een zee?|De boom zit in de vogel.|De vis zit in de boom.',
  'Welk woord hoort bij 🍓?|aardbei|aardbij|aardig|arbeid','Welk woord hoort bij 🦁?|leeuw|leuw|lauw|leeuwerik','Welk woord hoort bij 🚂?|trein|tuin|trap|trui',
  'Welke zin hoort bij 🧒📖?|Het kind leest een boek.|Het kind leent een boek.§Lees: leest, met een s.|Het kind lijmt een boek.|Het boek leest een kind.',
  'Welk woord hoort bij 🐸?|kikker|kokker|kakker|kieken']);

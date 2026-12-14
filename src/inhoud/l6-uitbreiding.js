@@ -177,7 +177,7 @@ PO({id:'S3.toonloos',niv:3,dom:'S',sub:'regels',naam:'De zwakke e: -el, -er, -en
  'Hoe schrijf je het? "Ons ___ (gu-zin) heeft vier kinderen."|gezin|guzin§Je hoort uh, maar je schrijft ge-: gezin.|gizin§Je hoort uh, maar je schrijft ge-: gezin.',
  'Hoe schrijf je het? "De juf leest een ___ (vur-haal) voor."|verhaal|vurhaal§Je hoort uh, maar je schrijft ver-: verhaal.|ferhaal§Het begin ver- schrijf je met een v: verhaal.',
  'Hoe schrijf je het? "Mijn ___ (zustur) heet Fleur."|zuster|zustur§Je hoort uh, maar je schrijft -er: zuster.|zustir§Je hoort uh, maar je schrijft -er: zuster.',
- 'Hoe schrijf je het? "De ___ (sleutul) ligt op tafel."|sleutel|sleutul§Je hoort uh, maar je schrijft -el: sleutel.|sleutl§Er hoort een e tussen t en l: sleutel.',
+ 'Hoe schrijf je het? "Met de ___ maak ik de deur open."|sleutel|sleutul§Je hoort uh, maar je schrijft -el: sleutel.|sleutl§Er hoort een e tussen t en l: sleutel.',
  'Hoe schrijf je het? "Ik ga ___ (wandulen)."|wandelen|wandulen§Je hoort uh, maar je schrijft -el-: wandelen.|wanndelen§Wandelen heeft één n: wan-de-len.',
 ]);
 PO({id:'S4.tie',niv:4,dom:'S',sub:'regels',naam:'Woorden met -tie, -sie en -cie',tag:'klank',
