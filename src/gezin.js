@@ -86,7 +86,7 @@ async function gezinStart(){
     const demo=!!j.demo||j.naam==='Demo', leeg=demo&&GEZIN_OPNIEUW;   // schooldemo opnieuw: de oude stand van de server niet terugzetten
     S=j.staat&&!leeg?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
     Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
-    if(demo) S.demoAcc=true;
+    if(demo){ S.demoAcc=true; const g=+globalThis.OPN_GROEP; S.klas='groep '+(g>=3&&g<=8?g:6) }   // schooldemo: de groep die de schoolleider koos (anders groep 6)
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
     if(j.steun) steunVanServer(j.steun);
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}

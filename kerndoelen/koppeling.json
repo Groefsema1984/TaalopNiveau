@@ -271,42 +271,48 @@
   "Z3.schrijfopdracht": {
    "kd": [
     "PO-3A",
-    "PO-6B"
+    "PO-6B",
+    "PO-5A"
    ],
    "ref": "op weg naar 1F"
   },
   "Z4.schrijfopdracht": {
    "kd": [
     "PO-3A",
-    "PO-6B"
+    "PO-6B",
+    "PO-5A"
    ],
    "ref": "op weg naar 1F"
   },
   "Z5.schrijfopdracht": {
    "kd": [
     "PO-3A",
-    "PO-6B"
+    "PO-6B",
+    "PO-5A"
    ],
    "ref": "1F"
   },
   "Z6.schrijfopdracht": {
    "kd": [
     "PO-3A",
-    "PO-6B"
+    "PO-6B",
+    "PO-5A"
    ],
    "ref": "2F"
   },
   "Z7.schrijfopdracht": {
    "kd": [
     "VO-3A",
-    "VO-6B"
+    "VO-6B",
+    "VO-5A"
    ],
    "ref": "2F"
   },
   "Z8.schrijfopdracht": {
    "kd": [
     "VO-3A",
-    "VO-6B"
+    "VO-6B",
+    "VO-5A"
    ],
    "ref": "2F"
   },
@@ -328,19 +334,22 @@
   },
   "Z3.spreekopdracht": {
    "kd": [
-    "PO-4A"
+    "PO-4A",
+    "PO-5A"
    ],
    "ref": "op weg naar 1F"
   },
   "Z5.spreekopdracht": {
    "kd": [
-    "PO-4A"
+    "PO-4A",
+    "PO-5A"
    ],
    "ref": "1F"
   },
   "Z7.spreekopdracht": {
    "kd": [
-    "VO-4A"
+    "VO-4A",
+    "VO-5A"
    ],
    "ref": "2F"
   },
@@ -351,6 +360,60 @@
   "Z11.spreekopdracht": {
    "kd": [],
    "ref": "3F"
+  },
+  "Z3.creatief": {
+   "kd": [
+    "PO-3A",
+    "PO-6B",
+    "PO-3B",
+    "PO-5A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z4.creatief": {
+   "kd": [
+    "PO-3A",
+    "PO-6B",
+    "PO-3B",
+    "PO-5A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z5.creatief": {
+   "kd": [
+    "PO-3A",
+    "PO-6B",
+    "PO-3B",
+    "PO-5A"
+   ],
+   "ref": "1F"
+  },
+  "Z6.creatief": {
+   "kd": [
+    "PO-3A",
+    "PO-6B",
+    "PO-3B",
+    "PO-5A"
+   ],
+   "ref": "2F"
+  },
+  "Z7.creatief": {
+   "kd": [
+    "VO-3A",
+    "VO-6B",
+    "VO-3B",
+    "VO-5A"
+   ],
+   "ref": "2F"
+  },
+  "Z8.creatief": {
+   "kd": [
+    "VO-3A",
+    "VO-6B",
+    "VO-3B",
+    "VO-5A"
+   ],
+   "ref": "2F"
   },
   "L2.vloeiend": {
    "kd": [
@@ -2274,6 +2337,95 @@
   "L12.kritisch": {
    "kd": [],
    "ref": "4F"
+  },
+  "W3.taalvariatie": {
+   "kd": [
+    "PO-7A",
+    "PO-7B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W4.taalvariatie": {
+   "kd": [
+    "PO-7A",
+    "PO-7B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "W5.taalvariatie": {
+   "kd": [
+    "PO-7A",
+    "PO-7B"
+   ],
+   "ref": "1F"
+  },
+  "W6.taalvariatie": {
+   "kd": [
+    "PO-7A",
+    "PO-7B"
+   ],
+   "ref": "2F"
+  },
+  "W7.taalvariatie": {
+   "kd": [
+    "VO-7A",
+    "VO-7B"
+   ],
+   "ref": "2F"
+  },
+  "W8.taalvariatie": {
+   "kd": [
+    "VO-7A",
+    "VO-7B"
+   ],
+   "ref": "2F"
+  },
+  "L7.tekstsoort": {
+   "kd": [
+    "VO-2B",
+    "VO-2C",
+    "VO-6C"
+   ],
+   "ref": "2F"
+  },
+  "L8.argumentkracht": {
+   "kd": [
+    "VO-2B",
+    "VO-2C",
+    "VO-6D"
+   ],
+   "ref": "2F"
+  },
+  "Z4.samendenken": {
+   "kd": [
+    "PO-4A",
+    "PO-4B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "Z7.samendenken": {
+   "kd": [
+    "VO-4A",
+    "VO-4B"
+   ],
+   "ref": "2F"
+  },
+  "L7.literatuurperiodes": {
+   "kd": [
+    "VO-9A",
+    "VO-9B",
+    "VO-9C"
+   ],
+   "ref": "2F"
+  },
+  "L8.literatuurcontext": {
+   "kd": [
+    "VO-9A",
+    "VO-9B",
+    "VO-9C",
+    "VO-9D"
+   ],
+   "ref": "2F"
   }
  },
  "kerndoelen": {

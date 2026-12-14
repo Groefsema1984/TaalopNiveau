@@ -41,6 +41,7 @@ const NIET_DOEN = {
   relaties:'Verbeter niet elk woord; prijs het als je kind een nieuw woord probeert.',
   vorming:'Leer geen losse regels zonder voorbeelden; werk vanuit woorden die je kind kent.',
   figuurlijk:'Neem uitdrukkingen niet voor lief; vraag of je kind ze echt begrijpt.',
+  taalvariatie:'Verbeter dialect, streektaal of thuistaal niet als fout; praat er samen over hoe woorden ergens anders klinken.',
   schooltaal:'Vertaal opdrachten niet meteen naar gewone taal; laat eerst zelf proberen wat er gevraagd wordt.',
   klanken:'Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.',
   regels:'Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.',

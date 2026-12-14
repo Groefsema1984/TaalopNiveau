@@ -31,6 +31,8 @@ jobs:
         run: node tools/lengtecheck.js
       - name: Twijfelgevallen Taaladvies (nooit een toegestane vorm als fout)
         run: node tools/twijfelcheck.js
+      - name: Verboden woorden (nooit "hangen", regel Sander)
+        run: node tools/verbodencheck.js
       - name: Zelfcheck open opdrachten (gedeelde module, bewaart en verstuurt niets)
         run: node tools/zelfchecktest.js
       - name: Begrippenlijst taal (vorm en lengte uitleg)
@@ -62,6 +64,7 @@ jobs:
           node tools/apptest.js
           node tools/afwisseltest.js
           node tools/noodremtest.js
+          node tools/filmtest.js
           node tools/tweelingtest.js 8765
           node tools/schoolkaartjetest.js
           node tools/itemtest.js
