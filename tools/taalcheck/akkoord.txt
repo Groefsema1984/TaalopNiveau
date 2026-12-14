@@ -379,6 +379,7 @@ MORFOLOGIK_RULE_NL_NL | Tenminsten | Tenminsten bestaat niet. Je schrijft ten mi
 MORFOLOGIK_RULE_NL_NL | Thermo | Thermo betekent warmte, niet afstand.
 MORFOLOGIK_RULE_NL_NL | Thermo | Thermo betekent warmte. Druk meet je met een barometer.
 MORFOLOGIK_RULE_NL_NL | Thermo | Thermo betekent warmte. Tijd meet je met een klok.
+MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | Usefulness | 1In 1939 publiceerde de Amerikaanse onderwijsvernieuwer Abraham Flexner een essay met de paradoxale titel "The Usefulness of Useless Knowledge". Zijn stelling: 
 MORFOLOGIK_RULE_NL_NL | Usefulness | In 1939 publiceerde de Amerikaanse onderwijsvernieuwer Abraham Flexner een essay met de paradoxale titel "The Usefulness of Useless Knowledge". Zijn stelling: d
