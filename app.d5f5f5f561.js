@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5f317bdc9b';
+const BOUW = 'd5f5f5f561';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -2429,8 +2429,8 @@ function opdrAppCheck(tekst,o){
   const r=zcBeoordeel(tekst,{kern,min:o.min||0,max:o.max||0}); const zin=zcAdvies(r,{min:o.min,max:o.max},[]).filter(z=>!/^Sterk!/.test(z));
   const zinnen=String(tekst).split(/(?<=[.!?])\s+/).map(z=>z.trim()).filter(Boolean);
   const zonderHoofdletter=zinnen.filter(z=>/^[a-zà-ÿ]/.test(z)&&!/^'s /.test(z)).length, zonderPunt=/[.!?"”)]$/.test(String(tekst).trim())?0:1;
-  if(zonderHoofdletter) zin.push(zonderHoofdletter===1?'Eén zin begint niet met een hoofdletter.':`${zonderHoofdletter} zinnen beginnen niet met een hoofdletter.`);
-  if(zonderPunt) zin.push('Je laatste zin eindigt nog niet met een punt, vraagteken of uitroepteken.');
+  if(zonderHoofdletter&&!o.gedicht) zin.push(zonderHoofdletter===1?'Eén zin begint niet met een hoofdletter.':`${zonderHoofdletter} zinnen beginnen niet met een hoofdletter.`);
+  if(zonderPunt&&!o.gedicht) zin.push('Je laatste zin eindigt nog niet met een punt, vraagteken of uitroepteken.');
   const tekstje=zin.length?zin.slice(0,3).map(z=>`<li>${zcEsc(z.replace(/^Je noemde (.*) nog niet\.$/,'Je gebruikte nog geen woord als $1.').replace(/"([^"|]+)"/g,'"$1"'))}</li>`).join(''):'<li>De app ziet geen punten om te verbeteren. Kijk nu zelf na met de lijst.</li>';
   return `<div class="fb hint opdrapp"><b>Check van de app</b> <span class="klein zacht">(telt niet mee)</span><ul>${tekstje}</ul></div>`;
 }
@@ -3052,6 +3052,138 @@ EXTRA_OPDR('Z11.spreekopdracht',[
   [`Ik noemde de vraag en de spelregels.`,`Ik verdeelde het woord eerlijk.`,`Ik vatte de standpunten tussendoor samen.`,`Ik sloot af met een conclusie of vervolgstap.`],
   `Wat is de belangrijkste taak van een gespreksleider?|zorgen dat iedereen aan bod komt|zelf zo veel mogelijk zijn mening geven§Een gespreksleider houdt zich met zijn eigen mening in.|het gesprek zo kort mogelijk houden§Kort mag, maar iedereen moet aan bod komen.|bepalen wie gelijk heeft§De groep komt samen tot een conclusie.`)
 ]);
+
+// ===== Creatief schrijven (kerndoel 3B en 5A, Stb. 2026, 198) — ronde 10, 14-12-2026 =====
+// Niveau 3-8 (groep 5 tot en met klas 2): 4 creatieve opdrachten per niveau, elk met voorbeeld, checklist,
+// minimaal aantal woorden en een meerkeuzevraag over de aanpak (alleen die komt in toetsen). Zelfde stappen als
+// de schrijfopdrachten: plannen, schrijven, nakijken, terugkijken. Niets wordt bewaard (anoniem door ontwerp).
+// Bij gedichten (gedicht:true) slaat de app-check hoofdletters en punten over: in een gedicht mag dat anders.
+// Voorbeelden zijn zelf geschreven; sprookjes en fabels (Roodkapje, De drie biggetjes, De haas en de schildpad) zijn
+// vrij van rechten.
+(function(){
+  const G=o=>Object.assign(o,{gedicht:true});
+  const CR=(niv,naam,uitleg,taken)=>OPDRACHT({id:`Z${niv}.creatief`,niv,sub:'schrijven',naam,uitleg,kdExtra:['3B','5A']},taken);
+
+  CR(3,'Creatief schrijven: elfje, gesprek en een ander einde',
+   'Bij creatief schrijven verzin je zelf iets. Je kiest je woorden met zorg, zodat de lezer het voor zich ziet. Bekijk eerst het voorbeeld en schrijf dan je eigen tekst.',[
+   G(OPS(`Schrijf een elfje over een seizoen. Een elfje heeft vijf regels en elf woorden: 1, 2, 3, 4 en 1 woord.`,
+    `Herfst<br>bladeren vallen<br>ze dwarrelen rond<br>ik spring er middenin<br>heerlijk`,
+    [`Mijn elfje heeft vijf regels.`,`Ik gebruik precies elf woorden: 1, 2, 3, 4 en 1.`,`Elke regel gaat over hetzelfde onderwerp.`,`Het laatste woord zegt wat ik ervan vind of voel.`],11,
+    `Hoeveel woorden heeft een elfje?|elf|vijf§Een elfje heeft vijf regels, maar elf woorden.|tien§Tel maar: 1 + 2 + 3 + 4 + 1 = 11.|twaalf§Een elfje heeft er één minder: elf.`)),
+   OPS(`Een kat en een muis praten met elkaar. Schrijf wat ze tegen elkaar zeggen.`,
+    `De kat zegt: "Kom eens uit je holletje, kleine muis."<br>De muis zegt: "Nee hoor, dan eet je me op!"<br>De kat zegt: "Ik heb net gegeten. Ik wil alleen spelen."<br>De muis zegt: "Dat zeg je elke keer!"`,
+    [`Ik schrijf wie er praat.`,`Wat iemand zegt, zet ik tussen aanhalingstekens.`,`Na "zegt" zet ik een dubbele punt.`,`De kat en de muis zeggen allebei minstens twee keer iets.`],25,
+    `Wat zet je om de woorden die iemand zegt?|aanhalingstekens|haakjes§Haakjes gebruik je voor iets extra's, niet voor wat iemand zegt.|komma's§Een komma zet je in een zin, niet om iemands woorden heen.|sterretjes§Sterretjes horen niet in een verhaal.`),
+   OPS(`Bedenk een ander einde voor het sprookje van Roodkapje. Begin bij het moment dat de wolf in het bed van oma ligt.`,
+    `Roodkapje kwam binnen en keek naar het bed. "Oma, wat hebt u grote oren!" zei ze. Toen zag ze de staart van de wolf onder de deken. Snel rende ze naar buiten en riep de jager. De jager joeg de wolf het bos uit. Oma zat veilig in de kast. Samen aten ze de koek uit het mandje op.`,
+    [`Mijn einde begint waar de wolf in het bed van oma ligt.`,`Er gebeurt iets anders dan in het echte sprookje.`,`Het probleem wordt op een nieuwe manier opgelost.`,`Elke zin begint met een hoofdletter en eindigt met een punt.`],35,
+    `Wat doe je als je een ander einde schrijft?|je laat het verhaal anders aflopen|je schrijft het hele verhaal over§Het begin blijft hetzelfde. Alleen het einde verandert.|je verandert alleen de titel§Dan is het einde nog steeds hetzelfde.|je haalt de hoofdpersoon weg§Roodkapje blijft gewoon in het verhaal.`),
+   OPS(`Beschrijf een dier met vergelijkingen. Gebruik "zo ... als" of "als een".`,
+    `Mijn hamster is zo zacht als een wolkje. Hij is zo snel als de wind als hij door zijn tunnel rent. Zijn oogjes zijn zo zwart als drop. Als hij slaapt, ligt hij opgerold als een balletje.`,
+    [`Ik beschrijf één dier.`,`Ik gebruik minstens drie vergelijkingen met "zo ... als" of "als een".`,`Mijn vergelijkingen passen bij het dier.`,`Elke zin begint met een hoofdletter en eindigt met een punt.`],25,
+    `Welke zin is een vergelijking?|Mijn kat is zo zacht als een kussen.|Mijn kat heet Minoes.§Dat is een naam, geen vergelijking.|Mijn kat ligt op de bank.§Hier vergelijk je niets met iets anders.|Mijn kat eet twee keer per dag.§Dat is een feit, geen vergelijking.`)
+  ]);
+
+  CR(4,'Creatief schrijven: naamgedicht, ik-verhaal en spanning',
+   'Bij creatief schrijven kies je zelf hoe je iets vertelt: als gedicht, als verhaal of door de ogen van iemand anders. Lees eerst het voorbeeld. Kijk hoe de schrijver de lezer nieuwsgierig maakt.',[
+   G(OPS(`Schrijf een acrostichon met het woord ZOMER of WINTER. De eerste letters van je regels vormen samen het woord.`,
+    `<b>Z</b>on op mijn gezicht<br><b>O</b>p het strand met een emmer<br><b>M</b>et mijn voeten in de zee<br><b>E</b>en ijsje dat smelt<br><b>R</b>ennen tot de avond valt`,
+    [`De eerste letters van mijn regels vormen samen het woord.`,`Ik gebruik voor elke letter één regel.`,`Elke regel past bij het woord.`,`Ik lees mijn gedicht hardop en kijk of het lekker loopt.`],12,
+    `Wat is een acrostichon?|een gedicht waarin de eerste letters samen een woord vormen|een gedicht waarin elke regel rijmt§Rijmen mag, maar bij een acrostichon gaat het om de eerste letters.|een gedicht van precies elf woorden§Dat is een elfje.|een gedicht dat je achterstevoren leest§Je leest het gewoon van boven naar beneden.`)),
+   OPS(`Je bent een oude fiets. Vertel in de ik-vorm wat je allemaal meemaakt.`,
+    `Ik ben een oude blauwe fiets. Elke ochtend brengt Noor mij naar school. Mijn bel doet het niet meer, maar mijn trappers wel. Als het regent, sta ik nat in het fietsenrek. Ik droom van een nieuwe ketting.`,
+    [`Ik schrijf in de ik-vorm, alsof ik de fiets ben.`,`Ik vertel wat de fiets ziet, voelt of meemaakt.`,`Ik gebruik minstens één gevoel of wens van de fiets.`,`Elke zin begint met een hoofdletter en eindigt met een punt.`],30,
+    `Wie is de ik in dit verhaal?|de fiets|de schrijver van het boek§In dit verhaal doe je alsof je de fiets bent.|de juf of de meester§Die komt niet in het verhaal voor.|het meisje op de fiets§Zij rijdt op de fiets, maar de fiets vertelt het verhaal.`),
+   OPS(`Schrijf het begin van een spannend verhaal. Zorg dat de lezer verder wil lezen.`,
+    `Het was donker op zolder. Tim hoorde iets kraken achter de oude kast. Hij hield zijn adem in. Langzaam ging de kastdeur open, heel langzaam. En toen zag hij twee gele ogen.`,
+    [`Ik begin meteen met iets spannends.`,`Ik vertel wat de hoofdpersoon hoort, ziet of voelt.`,`Ik gebruik korte zinnen om het spannend te maken.`,`Ik stop op een moment dat de lezer verder wil lezen.`],30,
+    `Hoe maak je een begin spannend?|je laat iets geheimzinnigs gebeuren|je vertelt meteen hoe het afloopt§Dan hoeft de lezer niet meer verder te lezen.|je begint met het weerbericht§Dat is meestal niet spannend.|je schrijft alleen heel lange zinnen§Korte zinnen maken een tekst juist spannender.`),
+   G(OPS(`Schrijf een gedicht van vier regels over de winter. Laat regel 2 en regel 4 rijmen.`,
+    `De sneeuw valt zacht op straat,<br>de lucht is grijs en wit.<br>Ik bouw een sneeuwpop met een hoed<br>die op een stoepje zit.`,
+    [`Mijn gedicht heeft vier regels.`,`Regel 2 en regel 4 rijmen.`,`Alle regels gaan over de winter.`,`Ik lees het hardop en luister of het lekker klinkt.`],16,
+    `Welk woord rijmt op <b>wit</b>?|zit|wat§Wat en wit beginnen hetzelfde, maar ze rijmen niet.|wind§Wind begint met een w, maar rijmt niet op wit.|wol§Wol rijmt niet: de klank aan het eind is anders.`))
+  ]);
+
+  CR(5,'Creatief schrijven: beeldspraak, gesprek en een ander einde',
+   'Beeldspraak maakt je tekst levendig. Bij beeldspraak zeg je iets op een andere manier: de zon lacht, of de lucht is een zwarte deken. Bekijk eerst het voorbeeld en zoek de beeldspraak.',[
+   G(OPS(`Schrijf een kort gedicht waarin de wind dingen doet die een mens doet.`,
+    `De wind fluit door de straten.<br>Hij rukt aan mijn jas<br>en gooit de bladeren omhoog.<br>Dan gaat hij liggen in het gras.`,
+    [`De wind doet in mijn gedicht dingen die een mens doet.`,`Ik gebruik minstens drie werkwoorden die bij een mens passen.`,`Mijn gedicht heeft minstens vier regels.`,`Ik lees het hardop en kijk of elk woord nodig is.`],16,
+    `Welke zin is beeldspraak?|De zon lacht naar ons.|De zon schijnt fel.§Dat is gewoon wat de zon doet. Er is geen beeldspraak.|De zon is een ster.§Dat is een feit uit de natuur.|De zon gaat om acht uur onder.§Dat is een feit, geen beeldspraak.`)),
+   OPS(`Twee vrienden willen allebei iets anders doen op woensdagmiddag. Schrijf hun gesprek. Laat zien hoe ze het samen oplossen.`,
+    `"Ik wil voetballen," zei Sem.<br>"Maar het regent," zei Yara. "Laten we een film kijken."<br>Sem keek naar buiten. "Het is maar een beetje regen."<br>"Goed," zei Yara. "Eerst een uur voetballen en daarna een film?"<br>"Afgesproken!" riep Sem.`,
+    [`Ik laat twee personen om de beurt praten.`,`Ik gebruik aanhalingstekens en woorden als zei, vroeg en riep.`,`Je merkt wat elke persoon wil.`,`Aan het eind hebben ze samen een oplossing.`],40,
+    `Waarom gebruik je woorden als <i>vroeg</i> en <i>riep</i> in plaats van steeds <i>zei</i>?|de lezer hoort dan beter hoe iets gezegd wordt|zei mag je maar één keer gebruiken§Zei mag vaker, maar afwisselen maakt je tekst levendiger.|vroeg en riep zijn kortere woorden§Ze zijn niet korter. Het gaat om hoe iets gezegd wordt.|dan hoef je geen aanhalingstekens te gebruiken§Aanhalingstekens blijven gewoon nodig.`),
+   OPS(`Bedenk een ander einde voor de fabel van de haas en de schildpad. Begin op het moment dat de haas wakker wordt.`,
+    `De haas lag te slapen onder een boom. Toen hij wakker werd, zag hij de schildpad bijna bij de finish. De haas rende zo hard als hij kon. Vlak voor de streep stopte hij. "Samen over de finish?" vroeg hij. De schildpad knikte. Zij aan zij liepen ze over de streep. Vanaf die dag waren ze vrienden.`,
+    [`Mijn einde begint als de haas wakker wordt.`,`Er gebeurt iets anders dan in de bekende fabel.`,`Ik laat zien wat de dieren denken of voelen.`,`Mijn verhaal heeft een duidelijk slot.`],40,
+    `Wat is de les van de echte fabel van de haas en de schildpad?|wie volhoudt, kan winnen, ook als hij langzaam is|wie het snelst is, wint altijd§Juist niet: de snelle haas verliest in de echte fabel.|je moet nooit tegen een schildpad een wedstrijd doen§Dat is geen les. Het gaat om volhouden.|hazen slapen graag onder een boom§Dat gebeurt in het verhaal, maar het is niet de les.`),
+   OPS(`Beschrijf een onweersbui. Gebruik minstens twee keer beeldspraak.`,
+    `De lucht werd een zwarte deken. Toen knalde de donder als een kanon. Bliksemschichten waren gouden draden aan de hemel. De regen trommelde op het dak. Na tien minuten was het stil, alsof er niets was gebeurd.`,
+    [`Ik beschrijf wat je ziet en hoort bij een onweersbui.`,`Ik gebruik minstens twee keer beeldspraak of een vergelijking.`,`Mijn beeldspraak past bij onweer.`,`Elke zin begint met een hoofdletter en eindigt met een punt.`],35,
+    `Wat betekent <i>de lucht werd een zwarte deken</i>?|de lucht werd heel donker|er lag een deken in de lucht§Dat kan niet echt. Het is beeldspraak voor een donkere lucht.|het ging sneeuwen§Een deken van sneeuw is wit, en hier staat zwart.|de lucht werd warm en zacht§Een deken is warm, maar hier gaat het om de kleur zwart.`)
+  ]);
+
+  CR(6,'Creatief schrijven: haiku, dagboek en een ander perspectief',
+   'Een schrijver kiest wie het verhaal vertelt. Vertelt de hoofdpersoon het zelf (ik-vorm), dan kruip je in het hoofd van die persoon. Lees eerst het voorbeeld en let op wat de ik denkt en voelt.',[
+   G(OPS(`Schrijf een haiku over de natuur. Een haiku heeft drie regels met 5, 7 en 5 lettergrepen.`,
+    `Ochtend in het bos<br>een specht klopt op de boomstam<br>de mist trekt omhoog`,
+    [`Mijn haiku heeft drie regels.`,`De regels hebben 5, 7 en 5 lettergrepen.`,`Mijn haiku gaat over de natuur of een seizoen.`,`Ik beschrijf één moment, alsof ik een foto maak.`],8,
+    `Hoeveel lettergrepen hebben de drie regels van een haiku?|5, 7 en 5|7, 5 en 7§Andersom: de middelste regel is de langste.|5, 5 en 5§De middelste regel heeft er meer: zeven.|3, 5 en 3§Dan is de haiku te kort: het is 5, 7 en 5.`)),
+   OPS(`Nina moet morgen een spreekbeurt houden voor de hele klas. Schrijf haar dagboekbladzijde van vanavond: wat denkt en voelt ze?`,
+    `Lief dagboek,<br>Morgen is mijn spreekbeurt over haaien. Mijn buik voelt nu al raar. Wat als ik alles vergeet? Ik heb mijn kaartjes wel vijf keer geoefend. Mama zegt dat ik het goed kan. Misschien heeft ze gelijk. Ik ga nu slapen en morgen doe ik gewoon mijn best.<br>Liefs, Nina`,
+    [`Ik schrijf in de ik-vorm, als Nina.`,`Ik laat zien wat ze denkt én wat ze voelt.`,`Ik gebruik minstens één vraag die ze zichzelf stelt.`,`Aan het eind zie je hoe ze zich voelt.`],50,
+    `Waarom past de ik-vorm goed bij een dagboek?|je laat de gedachten van de schrijver zien|een dagboek mag nooit in de hij-vorm§Het mag wel, maar de ik-vorm laat gedachten beter zien.|de ik-vorm heeft minder woorden nodig§Het gaat niet om het aantal woorden.|dan hoeft de tekst geen hoofdletters§Hoofdletters horen er altijd bij.`),
+   OPS(`Vertel het sprookje van de drie biggetjes door de ogen van de wolf. Leg uit waarom het volgens hem anders ging.`,
+    `Iedereen noemt mij de grote boze wolf. Maar die avond was ik alleen maar verdwaald. Het stormde en ik zocht een droge plek. Ik klopte beleefd op de deur van het strohuisje. Niemand deed open. Toen blies de storm het huisje om, niet ik! Waarom gelooft niemand mij?`,
+    [`Ik vertel het verhaal als de wolf, in de ik-vorm.`,`De wolf legt uit waarom het anders ging dan iedereen denkt.`,`Ik gebruik minstens één gebeurtenis uit het echte sprookje.`,`Elke zin begint met een hoofdletter en eindigt met een leesteken.`],50,
+    `Wat verandert er als de wolf het sprookje vertelt?|je ziet het verhaal door de ogen van de wolf|de biggetjes worden de hoofdpersonen§Juist niet: nu is de wolf de hoofdpersoon.|het verhaal krijgt een andere titel§Een titel kan veranderen, maar het belangrijkste is wie vertelt.|het wordt een gedicht in plaats van een verhaal§Het blijft een verhaal, alleen verteld door de wolf.`),
+   OPS(`Schrijf een verhaal met een open einde: de lezer moet zelf bedenken hoe het afloopt.`,
+    `Op de zolder van opa vond Daan een oude kist. Er zat een kaart in met een rood kruis. Het kruis stond precies op het veldje achter zijn huis. Die nacht pakte Daan een schep en een zaklamp. Hij groef en groef. Opeens raakte de schep iets hards. Daan knielde en veegde de aarde weg.`,
+    [`Mijn verhaal heeft een begin en een midden.`,`Ik bouw spanning op naar het einde.`,`Ik vertel niet hoe het afloopt: de lezer bedenkt dat zelf.`,`Elke zin begint met een hoofdletter en eindigt met een punt.`],50,
+    `Wat is een open einde?|de lezer bedenkt zelf hoe het afloopt|het verhaal stopt midden in een zin§Je maakt je zinnen wel af. Alleen de afloop vertel je niet.|het verhaal heeft geen begin§Een open einde gaat over het einde, niet over het begin.|alle problemen worden opgelost§Dan is het einde juist gesloten.`)
+  ]);
+
+  CR(7,'Creatief schrijven: metaforen, laten zien en twee kanten',
+   'Een goede schrijver vertelt niet alles, maar laat het zien. Niet: Lotte was zenuwachtig. Wel: Lotte tikte met haar pen op tafel en keek steeds op de klok. Met metaforen en details maak je een tekst sterker.',[
+   G(OPS(`Schrijf een gedicht over een voorwerp dat je elke dag gebruikt. Gebruik minstens twee metaforen.`,
+    `Mijn telefoon is een raam<br>naar de hele wereld.<br>Hij is een kletskous in mijn zak<br>die nooit zijn mond houdt.<br>Maar 's avonds, op het nachtkastje,<br>is hij een stille steen.`,
+    [`Ik gebruik minstens twee metaforen: iets ís iets anders.`,`Mijn metaforen zeggen iets over hoe het voorwerp is.`,`Ik kies bewust waar een regel eindigt.`,`Ik lees mijn gedicht hardop en schrap overbodige woorden.`],25,
+    `Wat is het verschil tussen een metafoor en een vergelijking?|bij een metafoor ontbreekt het woordje als|een metafoor rijmt altijd§Rijm heeft niets met metaforen te maken.|een vergelijking is altijd langer§Het gaat niet om de lengte, maar om het woordje als.|een metafoor gaat altijd over dieren§Een metafoor kan over alles gaan.`)),
+   OPS(`Laat zien dat iemand zenuwachtig is, zonder het woord zenuwachtig te gebruiken.`,
+    `Lotte tikte met haar pen op de tafel. Ze keek voor de derde keer op de klok. Haar handen waren klam. Toen de leraar haar naam noemde, schoof ze haar stoel zo hard naar achteren dat die bijna omviel.`,
+    [`Ik gebruik het woord zenuwachtig niet.`,`Ik laat zien wat de persoon doet.`,`Ik beschrijf minstens één ding dat je aan haar lichaam merkt.`,`De lezer snapt zelf hoe de persoon zich voelt.`],40,
+    `Waarom schrijf je <i>Haar handen trilden</i> in plaats van <i>Ze was bang</i>?|de lezer merkt zelf hoe ze zich voelt|het woord bang is fout gespeld§Bang is goed gespeld. Het gaat om laten zien.|een zin moet altijd over handen gaan§Dat hoeft niet. Het gaat om wat je laat zien.|zo wordt de tekst korter§De tekst wordt juist iets langer, maar wel sterker.`),
+   OPS(`Er is ruzie op het schoolplein. Schrijf hetzelfde moment twee keer: eerst door de ogen van de één, dan door de ogen van de ander.`,
+    `<b>Daan:</b> Ik stond gewoon te praten toen Mo mijn bal afpakte. Waarom doet hij dat nou altijd?<br><b>Mo:</b> De bal rolde naar mij toe. Ik schopte hem netjes terug, maar Daan begon meteen te schreeuwen. Wat had ik dan fout gedaan?`,
+    [`Ik beschrijf één moment.`,`Ik vertel het twee keer, door twee verschillende personen.`,`Je merkt dat de twee personen het anders zien.`,`Ik schrijf allebei de stukjes in de ik-vorm.`],50,
+    `Waarom schrijf je hetzelfde moment vanuit twee personen?|mensen beleven iets verschillend|dan is je tekst twee keer zo lang§Lang is geen doel. Het gaat om twee manieren van kijken.|dan hoef je geen einde te schrijven§Een einde mag er nog steeds in.|omdat de ik-vorm anders niet mag§De ik-vorm mag altijd. Het gaat om twee kanten.`),
+   OPS(`Schrijf een korte scène met een flashback: iets brengt de hoofdpersoon terug naar vroeger.`,
+    `Sara hield de oude foto vast. Ineens was ze weer zes. Ze stond op het strand en haar opa liet haar zien hoe je een krab vangt. "Rustig," had hij gefluisterd, "niet te snel." Sara glimlachte. Ze legde de foto terug in de doos.`,
+    [`Mijn scène begint in het nu.`,`Iets brengt de hoofdpersoon terug naar vroeger.`,`De lezer merkt duidelijk wanneer het verleden begint en eindigt.`,`Ik gebruik de verleden tijd en de voltooide tijd op de goede plek.`],50,
+    `Wat is een flashback in een verhaal?|een herinnering aan vroeger in het verhaal|een plotselinge flits van een bliksemschicht§Flash betekent flits, maar hier gaat het om een herinnering.|het slot van het verhaal, na het einde§Een flashback kan overal staan, niet alleen aan het eind.|een samenvatting van het verhaal§Een flashback vat niets samen. Je springt terug in de tijd.`)
+  ]);
+
+  CR(8,'Creatief schrijven: column, gedicht en een verrassende wending',
+   'In creatieve teksten speel je met de verwachting van de lezer: met humor, herhaling of een wending die niemand zag aankomen. Lees eerst het voorbeeld en kijk hoe de schrijver de lezer verrast.',[
+   OPS(`Schrijf een korte column over iets kleins dat je ergert. Schrijf met een knipoog.`,
+    `Ze bestaan echt: mensen die in de trein hun muziek laten horen zonder oortjes. Gisteren zat er zo iemand naast me. Ik kreeg een gratis concert, of ik wilde of niet. Na drie haltes kende ik het hele album. Misschien moet ik hem bedanken. Of misschien koop ik voor hem een setje oortjes.`,
+    [`Ik schrijf over één klein, herkenbaar onderwerp.`,`Ik geef mijn eigen mening.`,`Ik gebruik humor of overdrijving.`,`Mijn slotzin is sterk: grappig, verrassend of om over na te denken.`],60,
+    `Wat past het best bij een column?|een persoonlijke mening, vaak met humor|alleen feiten, zonder eigen mening§Dat past bij een nieuwsbericht, niet bij een column.|een lijst met stappen die je volgt§Dat is een instructie.|een gesprek tussen twee personen§Dat is een dialoog, geen column.`),
+   G(OPS(`Schrijf een gedicht waarin één regel steeds terugkomt.`,
+    `Als het stil is in huis<br>hoor ik de klok tikken.<br>Als het stil is in huis<br>ruik ik het brood van gisteren.<br>Als het stil is in huis<br>denk ik aan jou.`,
+    [`Eén regel komt minstens drie keer terug.`,`Na elke herhaling komt er iets nieuws bij.`,`De herhaling geeft mijn gedicht een ritme.`,`Mijn laatste regel is anders of verrast de lezer.`],25,
+    `Wat doet herhaling in een gedicht?|het geeft ritme en legt nadruk|het maakt het gedicht vanzelf grappig§Herhaling kan grappig zijn, maar dat is niet het doel.|het laat zien dat de dichter niets meer weet§Herhaling is een bewuste keuze van de dichter.|het zorgt dat elke regel rijmt§Herhalen is iets anders dan rijmen.`)),
+   OPS(`Schrijf een kort verhaal met een verrassende wending aan het eind.`,
+    `Elke nacht hoorde Ilse gekras op het raam. Haar ouders zeiden dat het een tak was. Maar er stond geen boom bij haar raam. Op de vierde nacht pakte ze haar zaklamp en schoof het gordijn open. Twee ogen keken haar aan. Het was Pluis, de kat van de buren, die al vier dagen naar binnen wilde.`,
+    [`Ik bouw spanning op.`,`Ik geef de lezer een verkeerd idee over wat er aan de hand is.`,`Mijn wending aan het eind is verrassend, maar wel logisch.`,`Mijn verhaal is kort: elk woord moet nodig zijn.`],60,
+    `Wanneer werkt een wending in een verhaal goed?|als hij verrast, maar achteraf wel klopt|als hij niets met het verhaal te maken heeft§Dan voelt de lezer zich bedrogen. Een goede wending klopt achteraf.|als de lezer hem al bij de eerste zin snapt§Dan is het geen verrassing meer.|als het verhaal daarna nog lang doorgaat§Een wending staat juist vaak aan het eind.`),
+   OPS(`Maak van dit saaie bericht een levendige scène: <i>Een jongen miste de bus en kwam te laat.</i>`,
+    `De deuren sloten met een zucht. Joris sprintte, zijn tas bonkte tegen zijn rug. "Wacht!" riep hij. Maar de bus trok op en verdween om de hoek. Hijgend keek hij op zijn telefoon: 8.27 uur. Het eerste uur had hij een toets.`,
+    [`Ik gebruik hetzelfde gebeuren als in het saaie bericht.`,`Ik laat zien wat de hoofdpersoon doet, hoort en voelt.`,`Ik wissel korte en lange zinnen af.`,`Ik vertel niet alles: de lezer begrijpt zelf dat het misgaat.`],50,
+    `Wat maakt een scène levendiger dan een kort bericht?|details die je kunt zien, horen en voelen|meer moeilijke woorden in elke zin§Moeilijke woorden maken een tekst niet levendiger.|alleen maar heel lange zinnen§Afwisseling tussen kort en lang werkt beter.|een samenvatting aan het begin§Een samenvatting verklapt alles meteen.`)
+  ]);
+})();
 
 // ===== Vloeiend lezen groep 4 t/m 6 (niveau 2-4) =====
 // Verbeterronde 3, stap 5 (akkoord Sander 11-12). Na groep 3 moet het woordlezen vlot en automatisch worden.
@@ -7997,9 +8129,9 @@ LUISTER_ERBIJ(12,[
     'Uit welke taal komt het woord <b>karaoke</b>?|Japans|Engels§Karaoke komt uit Japan. Het Engels leende het woord.|Spaans§Karaoke is een Japans woord.|Italiaans§Italiaanse woorden eindigen vaak op -i of -a, maar karaoke is Japans.',
     'Uit welke taal komt het woord <b>paraplu</b>?|Frans|Engels§In het Engels heet een paraplu an umbrella.|Italiaans§In het Italiaans heet het ombrello.|Duits§In het Duits heet het Regenschirm.',
     'Uit welke taal komt het woord <b>tsunami</b>?|Japans|Engels§Tsunami is een Japans woord: een grote golf bij de haven.|Grieks§Tsunami komt uit Japan, waar veel aardbevingen zijn.|Spaans§Tsunami is Japans.',
-    'Welk woord is een leenwoord uit het Engels?|team|tafel§Tafel is al heel lang een Nederlands woord.|fiets§Fiets is een Nederlands woord.|boterham§Boterham is een echt Nederlands woord.',
-    'Welk woord is een leenwoord uit het Frans?|bureau|lamp§Lamp is een Nederlands woord.|stoel§Stoel is een Nederlands woord.|kast§Kast is een Nederlands woord.',
-    'Welk woord is een leenwoord uit het Italiaans?|piano|trommel§Trommel is een Nederlands woord.|fluit§Fluit is een Nederlands woord.|toeter§Toeter is een Nederlands woord.',
+    'Welk woord is een leenwoord uit het Engels?|team|tafel§Tafel zit al heel lang in het Nederlands en komt niet uit het Engels.|fiets§Fiets is een Nederlands woord.|boterham§Boterham is een echt Nederlands woord.',
+    'Welk woord is een leenwoord uit het Frans?|bureau|deur§Deur is een oud Nederlands woord, niet uit het Frans.|stoel§Stoel is een oud Nederlands woord, niet uit het Frans.|bed§Bed is een oud Nederlands woord, niet uit het Frans.',
+    'Welk woord is een leenwoord uit het Italiaans?|piano|trommel§Trommel komt niet uit het Italiaans.|fluit§Fluit komt niet uit het Italiaans.|toeter§Toeter is een Nederlands woord: het klinkt als het geluid.',
     'Wat is een leenwoord?|een woord dat we uit een andere taal hebben|een woord dat je van een vriend leent§Lenen gaat hier over talen, niet over vrienden.|een woord dat je niet mag gebruiken§Leenwoorden mag je gewoon gebruiken.|een woord dat heel oud is§Een leenwoord kan oud of nieuw zijn.',
     'Waarom spreek je <b>restaurant</b> niet uit zoals je het schrijft?|Het komt uit het Frans en houdt de Franse klank.|Het is een heel nieuw woord uit het Engels.§Restaurant is al lang een Nederlands woord.|Er staat een spelfout in het woord.§Restaurant schrijf je echt zo.|Het is een samenstelling van twee woorden.§Restaurant is één woord uit het Frans.',
     'Waarom schrijf je <b>chauffeur</b> met ch en eu?|Het is een Frans woord.|Het is een Engels woord.§Chauffeur is Frans. In het Engels heet het driver.|Zo klinkt het het mooist.§De spelling komt uit het Frans.|Het is een fout.§Chauffeur is goed gespeld.',
@@ -8140,6 +8272,65 @@ LUISTER_ERBIJ(12,[
     'Welke uitspraak past bij taal en identiteit?|Je kunt meerdere talen spreken en ze kunnen allemaal bij je horen.|Je mag maar één taal echt de jouwe noemen.§Meerdere talen kunnen bij je horen.|Wie twee talen spreekt, hoort nergens bij.§Je kunt bij meer groepen horen.|Je identiteit verandert nooit, je hele leven niet.§Je identiteit kan groeien en veranderen.'
   ]);
 })();
+
+// ===== Zakelijke tekstsoorten en de kracht van argumenten (kerndoel vo 6C en 6D, havo/vwo) — ronde 10, 14-12-2026 =====
+// Niveau 7 (klas 1) en niveau 8 (klas 2). Nagekeken met de nakijklijst uit KWALITEIT.md: één goed antwoord,
+// spelling volgens Woordenlijst.org. Tekstdoelen met dezelfde woorden als Begrijpend Lezen: informeren, overtuigen,
+// amuseren, activeren. Alleen verzonnen fragmenten, geen echte personen of scholen.
+// Vorm: vraag|goed|fout§waarom|fout§waarom|fout§waarom.
+P({id:'L7.tekstsoort',niv:7,dom:'L',sub:'kritisch',naam:'Zakelijke teksten: welke tekstsoort?',kdExtra:['6C'],
+  uitleg:'Elke zakelijke tekst heeft een eigen doel en vorm. Een nieuwsbericht informeert, een recensie geeft een oordeel, een betoog wil je overtuigen en een handleiding legt uit hoe je iets doet. Kijk naar het doel en naar de kenmerken, zoals een aanhef of een lijst met stappen.'},[
+ 'uitleg:Herken een tekstsoort aan het doel (informeren, overtuigen, amuseren of activeren) en aan de vaste kenmerken.',
+ 'Welke tekstsoort is dit? <i>Gisteren is in onze stad een nieuwe fietsbrug geopend. De brug is 120 meter lang en alleen bedoeld voor fietsers.</i>|nieuwsbericht|recensie§Een recensie geeft een oordeel. Dit bericht geeft alleen feiten.|betoog§Een betoog probeert je te overtuigen. Hier staan alleen feiten.|handleiding§Een handleiding legt uit hoe je iets doet.',
+ 'Welke tekstsoort is dit? <i>Draai eerst de vier schroeven los. Til daarna de klep op en vervang het filter.</i>|handleiding|nieuwsbericht§Een nieuwsbericht vertelt wat er gebeurd is, niet wat jij moet doen.|column§Een column is een persoonlijke mening, vaak met humor.|advertentie§Een advertentie wil je iets laten kopen.',
+ 'Welke tekstsoort is dit? <i>De film begint sterk, maar het tweede uur is te lang. Ik geef hem drie van de vijf sterren.</i>|recensie|verslag§Een verslag vertelt wat er gebeurd is, zonder sterren te geven.|handleiding§Een handleiding legt uit hoe je iets doet.|nieuwsbericht§Een nieuwsbericht geeft geen eigen oordeel.',
+ 'Welke tekstsoort is dit? <i>Geachte heer De Vries, Op 3 mei bestelde ik bij u een fiets. Tot nu toe heb ik niets ontvangen.</i>|klachtbrief|sollicitatiebrief§In een sollicitatiebrief vraag je om een baan.|uitnodiging§Een uitnodiging vraagt iemand om ergens te komen.|recensie§Een recensie geeft een oordeel voor andere lezers, niet voor de winkel.',
+ 'Welke tekstsoort is dit? <i>Nu tijdelijk 30 procent korting op alle sportschoenen! Alleen deze week.</i>|advertentie|nieuwsbericht§Een nieuwsbericht wil je niets laten kopen.|betoog§Een betoog gebruikt argumenten, geen kortingen.|instructie§Een instructie legt uit hoe je iets doet.',
+ 'Welke tekstsoort is dit? <i>Scholen moeten de lessen een uur later laten beginnen. Jongeren slapen dan beter en kunnen zich beter concentreren.</i>|betoog|nieuwsbericht§Een nieuwsbericht geeft geen standpunt met argumenten.|handleiding§Een handleiding legt uit hoe je iets doet.|verslag§Een verslag vertelt wat er gebeurd is.',
+ 'Welke tekstsoort is dit? <i>Aanwezig: Fatima (voorzitter), Bram en Lies. 1. Opening. 2. Afspraken van de vorige keer.</i>|notulen|nieuwsbericht§Een nieuwsbericht heeft een kop en een lead, geen lijst met aanwezigen.|recensie§Een recensie geeft een oordeel.|advertentie§Een advertentie wil je iets laten kopen.',
+ 'Welke tekstsoort is dit? <i>Ik solliciteer naar de baan van vakkenvuller, omdat ik graag met mensen werk en altijd op tijd ben.</i>|sollicitatiebrief|klachtbrief§In een klachtbrief meld je wat er misging.|betoog§Een betoog is voor een groot publiek, niet om een baan te krijgen.|advertentie§Een advertentie wil iets verkopen.',
+ 'Welke tekstsoort is dit? <i>Vorige week bezocht onze klas het Rijksmuseum. Eerst kregen we een rondleiding, daarna mochten we zelf rondkijken.</i>|verslag|recensie§Een recensie geeft een oordeel. Hier wordt alleen verteld wat er gebeurde.|betoog§Een betoog probeert je te overtuigen.|advertentie§Een advertentie wil je iets laten kopen.',
+ 'Welke tekstsoort is dit? <i>Wat vond u het moeilijkst aan uw eerste jaar als burgemeester? "Dat ik iedereen tevreden wilde houden."</i>|interview|column§Een column is een mening van één schrijver, zonder vragen en antwoorden.|handleiding§Een handleiding legt uit hoe je iets doet.|advertentie§Een advertentie wil je iets laten kopen.',
+ 'Wat is het doel van een nieuwsbericht?|informeren|overtuigen§Dat is het doel van een betoog.|amuseren§Amuseren doet bijvoorbeeld een column of een grappig verhaal.|activeren§Activeren doen bijvoorbeeld een advertentie of een instructie.',
+ 'Wat is het doel van een handleiding?|uitleggen hoe je iets doet|je aan het lachen maken§Dat is amuseren, zoals in een column.|je mening veranderen§Dat probeert een betoog.|vertellen wat er gisteren gebeurde§Dat doet een nieuwsbericht of een verslag.',
+ 'Wat hoort in elk geval in een recensie?|een oordeel met redenen|een lijst met stappen§Stappen staan in een handleiding.|een aanhef, zoals Geachte heer§Een aanhef hoort in een brief.|alleen de prijs van het product§Een prijs mag erin, maar het oordeel is het belangrijkst.',
+ 'In welke tekstsoort vind je een kop, een lead en een romp?|nieuwsbericht|handleiding§Een handleiding heeft stappen, geen lead.|sollicitatiebrief§Een sollicitatiebrief heeft een aanhef en een ondertekening.|notulen§Notulen hebben een lijst met punten en afspraken.',
+ 'Welke tekstsoort begint met een aanhef en eindigt met een ondertekening?|zakelijke brief|nieuwsbericht§Een nieuwsbericht begint met een kop.|recensie§Een recensie heeft geen aanhef.|handleiding§Een handleiding begint meestal met wat je nodig hebt.',
+ 'Je wilt een product terugsturen, omdat het kapot is. Welke tekstsoort schrijf je naar de winkel?|klachtbrief|recensie§Een recensie is voor andere lezers. De winkel moet het probleem oplossen.|uitnodiging§Een uitnodiging vraagt iemand om te komen.|betoog§Een betoog is voor een groot publiek over een stelling.',
+ 'Je wilt dat de gemeente een zebrapad bij school aanlegt. Welke tekst past het best?|een brief met argumenten|een verslag van de laatste schoolreis§Een verslag vertelt wat er gebeurd is. Het vraagt niets aan de gemeente.|een recensie van de nieuwe speeltuin§Een recensie geeft een oordeel over iets, maar vraagt niets.|een handleiding voor het oversteken§Een handleiding legt uit hoe je iets doet. De gemeente moet iets doen.',
+ 'Wat is het verschil tussen een nieuwsbericht en een column?|in een column geeft de schrijver een eigen mening|een column is altijd langer§Lengte maakt het verschil niet.|een nieuwsbericht staat nooit in de krant§Nieuwsberichten staan juist vaak in de krant.|een column bevat nooit humor§Columns zijn juist vaak grappig.',
+ 'Bij welke tekstsoort hoort deze zin? <i>Klik op Opslaan om je wijzigingen te bewaren.</i>|instructie|recensie§Een recensie geeft een oordeel.|betoog§Een betoog geeft een standpunt met argumenten.|interview§Een interview bestaat uit vragen en antwoorden.',
+ 'Welke tekstsoort is dit? <i>Het concert was een feest: de zangeres had een prachtige stem, alleen het geluid was soms te hard.</i>|recensie|nieuwsbericht§Een nieuwsbericht geeft geen oordeel over de zangeres.|notulen§Notulen leggen vast wat er in een vergadering is besproken.|handleiding§Een handleiding legt uit hoe je iets doet.',
+ 'Welk kenmerk hoort bij een zakelijke tekst?|duidelijke en precieze informatie|veel rijm, ritme en mooie beeldspraak§Dat past bij een gedicht.|een spannend einde dat open blijft§Dat past bij een verhaal.|een grap of woordspeling in elke zin§Dat past bij een grappig verhaal, niet bij een zakelijke tekst.',
+ 'In welke tekstsoort lees je de datum, de plaats en wat je moet meenemen?|uitnodiging|recensie§Een recensie geeft een oordeel.|column§Een column geeft een mening, vaak met humor.|klachtbrief§In een klachtbrief meld je wat er misging.'
+]);
+
+P({id:'L8.argumentkracht',niv:8,dom:'L',sub:'kritisch',naam:'Argumenten wegen: wat overtuigt het meest?',kdExtra:['6D'],
+  uitleg:'Niet elk argument is even sterk. Een argument dat voor iedereen geldt en dat je kunt controleren (een feit, een onderzoek of een deskundige) overtuigt meer dan een persoonlijke smaak, een gevoel of "iedereen doet het". Vraag jezelf steeds af: klopt het, en past het bij het standpunt?'},[
+ 'uitleg:Een sterk argument past bij het standpunt, geldt voor veel mensen en kun je controleren.',
+ 'Standpunt: <i>Er moet een overdekte fietsenstalling bij school komen.</i> Welk argument overtuigt het meest?|In de winter worden elke dag honderden fietsen nat en ze roesten sneller.|Ik vind een fietsenstalling met een dak er gewoon veel mooier uitzien.§Dat is alleen een eigen smaak, geen reden voor iedereen.|Iedereen op school wil zo\'n dak, dat weet toch iedereen wel.§Dat is niet bewezen: je gaat uit van wat iedereen zou willen.|Op andere scholen in het land staat ook een overdekte fietsenstalling.§Dat zegt nog niet waarom het hier nodig is.',
+ 'Welk soort argument is dit? <i>Uit een onderzoek onder 2000 leerlingen blijkt dat ze minder goed slapen met een telefoon op hun kamer.</i>|een argument met onderzoek als bron|een persoonlijke ervaring van de schrijver§Een ervaring gaat over één persoon, niet over 2000 leerlingen.|een gevoel van de schrijver§Hier staat geen gevoel, maar een uitkomst van onderzoek.|een voorbeeld uit een verhaal§Het gaat om onderzoek, niet om een verhaal.',
+ 'Standpunt: <i>Snoep in de schoolkantine moet weg.</i> Welk argument is het zwakst?|Mijn broer houdt helemaal niet van snoep.|Te veel suiker is slecht voor je tanden.§Dit argument geldt voor iedereen en past bij het standpunt.|Leerlingen kiezen dan vaker fruit of brood.§Dit is een gevolg dat past bij het standpunt.|Gezond eten helpt je om je goed te concentreren.§Dit argument is algemeen en past bij school.',
+ 'Waarom is dit argument zwak? <i>Je moet deze app downloaden, want al mijn vrienden hebben hem.</i>|het steunt op wat veel mensen doen, niet op de app zelf|het argument is veel te kort§Kort kan prima. Het probleem is waar het argument op steunt.|vrienden hebben nooit gelijk§Vrienden kunnen gelijk hebben, maar "iedereen doet het" bewijst niets.|apps mag je niet aanraden§Aanraden mag. Het argument zegt alleen niets over de app.',
+ 'Welk argument steunt op een deskundige?|Een tandarts zegt dat je twee keer per dag moet poetsen.|Mijn oom poetst nooit en heeft nog al zijn tanden.§Dat is één persoonlijk voorbeeld, geen deskundige.|Tandenpoetsen is gewoon iets wat je hoort te doen.§Dat is een mening zonder bron.|Iedereen die ik ken, poetst twee keer per dag.§Wat bekenden doen, maakt iemand nog geen deskundige.',
+ 'Welk argument past bij het standpunt <i>Huiswerk moet worden afgeschaft</i>?|Leerlingen hebben dan meer tijd om te sporten en uit te rusten.|Met huiswerk oefen je thuis wat je in de les hebt geleerd.§Dat is een argument vóór huiswerk.|Op sommige scholen krijg je al in groep 5 huiswerk.§Dat is een feit, maar het steunt het standpunt niet.|Huiswerk helpt je om de stof beter te onthouden.§Dat is een argument tegen het standpunt.',
+ 'Wat is een tegenargument?|een argument tegen jouw standpunt|een argument dat heel sterk is§Een tegenargument kan sterk of zwak zijn. Het gaat in tegen jouw standpunt.|een argument zonder bron§Een tegenargument kan best een bron hebben.|het laatste argument van een betoog§Het kan overal staan. Het gaat om de richting.',
+ 'Waarom noem je in een betoog ook een tegenargument?|je laat zien dat je beide kanten kent en je ontkracht het|zodat je tekst langer wordt§Lengte is geen doel.|omdat je eigen standpunt dan niet meer telt§Je standpunt blijft gewoon staan.|zodat de lezer het met de andere kant eens wordt§Juist niet: je ontkracht het tegenargument.',
+ 'Standpunt: <i>De school moet zonnepanelen op het dak leggen.</i> Welk argument is een feit?|Zonnepanelen maken stroom uit zonlicht.|Zonnepanelen zien er heel modern uit.§Of iets modern is, is een mening.|Een dak zonder zonnepanelen is saai.§Saai is een mening.|Iedereen vindt zonnepanelen een goed idee.§Dat is niet waar: niet iedereen vindt dat.',
+ 'Welk soort argument is dit? <i>Als de bus vaker rijdt, komen minder leerlingen te laat.</i>|een argument dat een gevolg noemt|een argument met een deskundige§Er wordt geen deskundige genoemd.|een persoonlijke ervaring§Er staat geen ervaring van één persoon.|een argument met cijfers§Er staan geen cijfers in de zin.',
+ 'Standpunt: <i>Er moet een watertappunt op het schoolplein komen.</i> Welk argument overtuigt het meest?|Leerlingen drinken dan vaker water in plaats van frisdrank.|Een watertappunt ziet er vrolijk uit op het plein.§Dat is een smaak, geen sterke reden.|Mijn vriendin heeft in de pauze altijd heel veel dorst.§Dat geldt voor één persoon.|Op tv zag ik laatst een reclame voor flessen water.§Een reclame zegt niets over het schoolplein.',
+ 'Waarom overtuigt dit argument niet? <i>Deze film is de beste film van het jaar, omdat het de beste film is.</i>|het argument herhaalt alleen het standpunt|het argument is te lang§Het is juist kort. Het probleem is dat het niets nieuws zegt.|films kun je niet vergelijken§Dat kan wel, met argumenten.|het noemt geen acteurs§Acteurs noemen hoeft niet. Er moet een echte reden staan.',
+ 'Waarom is een voorbeeld van één persoon zwakker dan de uitkomst van een groot onderzoek?|één persoon zegt weinig over de meeste mensen|een voorbeeld van één persoon is altijd verzonnen§Niet waar: maar één geval zegt weinig over iedereen.|cijfers kun je beter onthouden dan een verhaal§Het gaat niet om onthouden, maar om hoeveel mensen het geldt.|grote onderzoeken staan altijd in de krant§Dat is niet waar, en het is ook niet de reden.',
+ 'Welke bron maakt een argument over gezonde voeding het sterkst?|het Voedingscentrum|een reclame van een snoepmerk§Een snoepmerk wil vooral snoep verkopen.|een anonieme reactie op internet§Je weet niet wie dit schreef of wat die persoon weet.|een stripverhaal over een kok§Een strip is geen bron voor feiten.',
+ 'Wat staat in de inleiding van een betoog?|het onderwerp en vaak je standpunt|alle argumenten met bronnen§Die staan in het middenstuk.|een samenvatting van de argumenten§Die staat meestal in het slot.|alleen een tegenargument§Een tegenargument staat in het middenstuk.',
+ 'Met welk signaalwoord kondig je een argument aan?|omdat|maar§Maar gebruik je voor een tegenstelling.|daarna§Daarna gebruik je voor een volgorde in tijd.|bijvoorbeeld§Bijvoorbeeld kondigt een voorbeeld aan.',
+ 'Standpunt: <i>De schooldag moet om 15.00 uur eindigen.</i> Welk argument overtuigt het meest?|Leerlingen hebben dan meer tijd voor sport, muziek of een bijbaan.|Om 15.00 uur begint mijn favoriete programma op tv.§Dat is een persoonlijke reden.|De meeste leerlingen in mijn klas hebben een rode tas.§Dat heeft niets met het standpunt te maken.|Ik heb om 15.00 uur altijd erg veel honger.§Dat geldt alleen voor jou.',
+ 'Wat maakt een argument sterker?|een betrouwbare bron die het bevestigt|een uitroepteken aan het eind van de zin§Een uitroepteken maakt iets niet waarder.|meer hoofdletters in de zin§Hoofdletters veranderen niets aan de inhoud.|een moeilijk woord in de zin§Moeilijke woorden bewijzen niets.',
+ 'Je wilt je ouders overtuigen dat je later naar bed mag. Welk argument werkt het best?|Ik maak al mijn huiswerk en sta elke ochtend op tijd op.|Al mijn vrienden mogen veel later opblijven dan ik.§Wat anderen mogen, zegt niets over jou.|Ik ben al groot, dus ik mag dat zelf weten.§Groot zijn alleen overtuigt je ouders niet.|Als ik niet later mag, ben ik de hele week boos.§Dreigen is geen argument.',
+ 'Standpunt: <i>Wiskunde is een belangrijk vak.</i> Welk argument is alleen persoonlijk?|Ik vind wiskunde gewoon het allerleukste vak.|Met wiskunde leer je logisch nadenken.§Dit geldt voor iedereen die wiskunde leert.|Veel beroepen vragen om goed kunnen rekenen.§Dit is een algemeen argument.|In de techniek gebruik je wiskunde elke dag.§Dit is een algemeen argument over beroepen.',
+ 'Waarom overtuigt een argument met cijfers vaak meer dan een gevoel?|cijfers kun je controleren|cijfers zijn altijd grappig§Cijfers zijn niet grappig. Je kunt ze wel nakijken.|een gevoel mag je niet opschrijven§Een gevoel mag, maar is moeilijk te controleren.|cijfers zijn altijd kort§Het gaat niet om kort, maar om controleren.',
+ 'Wat is de beste reactie op het tegenargument <i>Een schoolplein met gras wordt modderig</i>?|Met tegelpaden door het gras blijft het droog.|Modder is eigenlijk best leuk om in te spelen.§Dat lost het probleem niet op.|Wie dat zegt, snapt gewoon niets van schoolpleinen.§Iemand dom noemen is geen argument.|Een plein van tegels is ook niet zo heel mooi.§Dat ontkracht het tegenargument niet.'
+]);
 
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
@@ -8311,6 +8502,44 @@ LUISTER_ERBIJ(12,[
       it.vraag=String(it.vraag).replace(/^Welk woord past\?/,'Typ het woord dat past.').replace(/~/g,'___')+`<br><i>Beginletter: <b>${esc(g[0].toLowerCase())}</b>. Aantal letters: ${g.length}.</i>` }
     return it };
   if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__minderMc={koppel:kp,typen:ty};
+})();
+
+// ===== Minder meerkeuze in niveau 10-12, deel 2 (ronde 10, voorstel 5; startsein Sander 14-12-2026) =====
+// Doel: buiten lezen hoogstens 50% meerkeuze per niveau. Twee vormen naast meerkeuze, niet in plaats ervan:
+// 1) Koppelen: vier vragen uit het leerdoel koppelen aan hun antwoord (zelf ophalen in plaats van herkennen).
+//    Vragen zonder eigen inhoud ("Welke zin is goed?") doen niet mee. Elke rechterkant komt maar één keer voor, ook als je "bij ..." weglaat, zodat er nooit twee goede paren zijn.
+// 2) Leesteken typen bij "Welk leesteken past het best?" (alleen tekens die op elk toetsenbord staan).
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+  const KOPPEL=['W10.figuurlijk','Z10.samenhang','Z10.woordsoorten','Z10.zinsdelen','W11.framing','Z11.bronnen','Z11.zinsdelen',
+    'S12.leestekens','Z12.publiek','Z12.mondeling','Z12.zinsbouw','Z12.zinsdelen','Z12.woordsoorten'];
+  // vragen zonder eigen inhoud ("Welke zin is goed?") niet koppelen: dan past een ander antwoord er ook bij
+  const ALGEMEEN=/^Welke (zin|formulering|afsluiting|uitspraak|openingszin)\b(?![^?]*betekent dat)[^?]*\?$/;
+  const sleutel=g=>g.toLowerCase().replace(/\s+bij\s+.*$/,'').replace(/[.!?]+$/,'');
+  let kp=0;
+  for(const id of KOPPEL){ const ld=LD[id]; if(!ld||ld.koppel||!ld.pool) continue;
+    const paren=[], l=new Set(), r=new Set();
+    for(const q of ld.pool){ const links=kaal(q.vraag), g=kaal(q.goed);
+      if(!links||!g||links.length>150||g.length>90||ALGEMEEN.test(links)) continue;
+      const lk=links.toLowerCase(), rk=sleutel(g); if(l.has(lk)||r.has(rk)) continue; l.add(lk); r.add(rk);
+      paren.push([esc(links),esc(g)]) }
+    if(paren.length>=4){ ld.koppel=(v,rng)=>({vraag:'Koppel elke vraag aan het goede antwoord.',paren:rng.shuffle(paren).slice(0,4)}); ld.koppelParen=paren; ld.koppelHoog=true; kp++ }
+  }
+  // leerdoelen die al een koppelvorm hebben: die vorm komt vaker aan de beurt
+  for(const id of ['Z11.woordsoorten','W11.figuurlijk','W11.relaties']){ const ld=LD[id]; if(ld&&ld.koppel&&!ld.koppelHoog){ ld.koppelHoog=true; kp++ } }
+  // leesteken typen
+  const TEKEN_VRAAG=/^Welk leesteken past het best\?/, TEKENS=/^[:;,.?!]$/;
+  let ty=0;
+  for(const id of ['S10.leestekens']){ const ld=LD[id]; if(!ld||ld.antw||!ld.pool) continue;
+    const ok=v=>TEKEN_VRAAG.test(kaal(v.vraag))&&TEKENS.test(kaal(v.goed));
+    if(ld.pool.filter(ok).length<4) continue;
+    ld.leesteken=true; ld.antw=v=>kaal(v.goed); ld.openOk=ok; ld.tekenTypen=true;
+    ld.fouten=v=>v.fout.map(f=>[kaal(f[0]),f[1]||'',f[2]||ld.tag||'']); ty++ }
+  const _maakItemTeken=maakItem;
+  maakItem=function(id,opt={}){ const it=_maakItemTeken(id,opt); const ld=LD[id];
+    if(ld&&ld.tekenTypen&&it.vorm==='open') it.vraag=String(it.vraag).replace(/^Welk leesteken past het best\?/,'Typ het leesteken dat past.');
+    return it };
+  if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__koppelHoog={koppel:kp,typen:ty};
 })();
 
 // ===== Ronde 6: een tweede vraagvorm voor leerdoelen die alleen meerkeuze hadden (11-12-2026) =====
