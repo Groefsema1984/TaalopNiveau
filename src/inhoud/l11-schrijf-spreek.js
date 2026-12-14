@@ -9,7 +9,7 @@ const NIEUW_OPDR_LDS = LDS.length;
 const OPDR_TAKEN={};
 function OPDRACHT(def,taken){
   OPDR_TAKEN[def.id]=taken;
-  return L(Object.assign({dom:'Z',oefen:true,opdrachtLd:true,
+  return L(Object.assign({dom:'Z',oefen:true,opdrachtLd:true,kdExtra:['5A'],   // 5A: terugkijken op je eigen tekst (stap 4)
     gen:r=>{ const t=r.pick(OPDR_TAKEN[def.id]); return {t,q:parseMC(t.mc)} },
     vraag:v=>v.q.vraag,
     opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'',def.tag||'formuleren'])),
@@ -88,8 +88,24 @@ function opdrachtAf(){
   onthoudBegin(it); verwerk(it,res); SES.res.push(res.goed); SES.recent.push(it.ld);
   const mist=o.check.filter((c,i)=>!vink[i].checked);
   $('#qfb').innerHTML=`<div class="fb ${alles?'goed':'hint'}"><b>${alles?(beter?'Goed verbeterd! Je tekst voldoet nu aan de hele checklist.':'Goed gedaan! Je tekst voldoet aan de hele checklist.'):(beter?'Goed dat je een punt hebt verbeterd. Dit kun je de volgende keer nog oefenen:':'Dit kun je de volgende keer nog oefenen:')}</b>${mist.length?`<ul>${mist.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="klein">Tip: lees het voorbeeld nog een keer en vergelijk het met jouw ${o.soort==='spreek'?'verhaal':'tekst'}.</p></div>`;
+  $('#qfb').insertAdjacentHTML('beforeend',opdrTerugblikHtml(o,vink));
   $('#qknoppen').innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
 }
+
+// Stap 4 (kerndoel 5A): terugkijken. Eén ding dat goed ging en één ding voor de volgende keer.
+// Blijft alleen op dit scherm: niets wordt bewaard of verstuurd.
+function opdrTerugblikHtml(o,vink){
+  const goed=o.check.filter((c,i)=>vink[i]&&vink[i].checked), mist=o.check.filter((c,i)=>!vink[i]||!vink[i].checked);
+  const tips=(mist.length?mist:['een sterk begin','een duidelijk slot','precieze woorden']).slice(0,3);
+  const kort=c=>String(c).replace(/<[^>]+>/g,'').replace(/[.!?]$/,'');
+  return `<div class="kaart terugblik" id="terugblik"><b>Stap 4 · Kijk terug.</b>
+   ${goed.length?`<p class="klein">Dit ging goed: <b>${kort(goed[0])}</b>${goed.length>1?` en nog ${goed.length-1} punt${goed.length>2?'en':''}`:''}.</p>`:''}
+   <label class="label" for="tbVolgende">Volgende keer let ik op …</label>
+   <input type="text" id="tbVolgende" maxlength="120" autocomplete="off" placeholder="Kies hieronder of typ zelf">
+   <div class="tbkeuze">${tips.map(c=>`<button type="button" class="knop zacht klein" onclick="opdrTerugblik(this)">${esc(kort(c))}</button>`).join(' ')}</div>
+   <p class="klein zacht">Dit blijft op dit scherm. We bewaren het niet en sturen het nergens heen.</p></div>`;
+}
+function opdrTerugblik(btn){ const i=$('#tbVolgende'); if(i){ i.value=btn.textContent; i.focus() } }
 
 // ---------- schrijfopdrachten ----------
 const OPS=(taak,voorbeeld,check,min,mc)=>({soort:'schrijf',taak,voorbeeld,check,min,mc});

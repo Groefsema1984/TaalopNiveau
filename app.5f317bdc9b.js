@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '69af8f6edb';
+const BOUW = '5f317bdc9b';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -243,7 +243,7 @@ const NIVEAUS = [
 // subdomeinen (onderdelen): het wiel op de domeinpagina heeft per onderdeel een ring per niveau
 const SUBDOMEINEN = {
   L:[{id:'woordlezen',naam:'Woorden en zinnen lezen'},{id:'letterlijk',naam:'Letterlijk begrijpen'},{id:'afleiden',naam:'Tussen de regels'},{id:'bewijs',naam:'Bewijs zoeken in de tekst'},{id:'hoofdzaak',naam:'Hoofdzaak en structuur'},{id:'verbanden',naam:'Verwijs- en signaalwoorden'},{id:'kritisch',naam:'Doel, mening en argumenten'},{id:'schema',naam:'Schema\'s, tabellen en grafieken'},{id:'luisteren',naam:'Luisteren'},{id:'fictie',naam:'Fictie en literatuur'}],
-  W:[{id:'betekenis',naam:'Woordbetekenis'},{id:'context',naam:'Woord in de zin'},{id:'relaties',naam:'Synoniemen en tegenstellingen'},{id:'vorming',naam:'Woordvorming'},{id:'figuurlijk',naam:'Uitdrukkingen'},{id:'schooltaal',naam:'Schooltaal en vaktaal'}],
+  W:[{id:'betekenis',naam:'Woordbetekenis'},{id:'context',naam:'Woord in de zin'},{id:'relaties',naam:'Synoniemen en tegenstellingen'},{id:'vorming',naam:'Woordvorming'},{id:'figuurlijk',naam:'Uitdrukkingen'},{id:'schooltaal',naam:'Schooltaal en vaktaal'},{id:'taalvariatie',naam:'Taal en taalvariatie'}],
   S:[{id:'klanken',naam:'Klanken en letters'},{id:'regels',naam:'Spellingregels'},{id:'werkwoorden',naam:'Werkwoordspelling'},{id:'leestekens',naam:'Hoofdletters en leestekens'},{id:'leenwoorden',naam:'Leenwoorden en lastige woorden'}],
   Z:[{id:'zinsbouw',naam:'Zinsbouw'},{id:'woordsoorten',naam:'Woordsoorten'},{id:'zinsdelen',naam:'Zinsdelen'},{id:'formuleren',naam:'Formuleren en stijl'},{id:'schrijven',naam:'Tekst schrijven'},{id:'mondeling',naam:'Spreken en gesprekken'}]
 };
@@ -2365,7 +2365,7 @@ const NIEUW_OPDR_LDS = LDS.length;
 const OPDR_TAKEN={};
 function OPDRACHT(def,taken){
   OPDR_TAKEN[def.id]=taken;
-  return L(Object.assign({dom:'Z',oefen:true,opdrachtLd:true,
+  return L(Object.assign({dom:'Z',oefen:true,opdrachtLd:true,kdExtra:['5A'],   // 5A: terugkijken op je eigen tekst (stap 4)
     gen:r=>{ const t=r.pick(OPDR_TAKEN[def.id]); return {t,q:parseMC(t.mc)} },
     vraag:v=>v.q.vraag,
     opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'',def.tag||'formuleren'])),
@@ -2444,8 +2444,24 @@ function opdrachtAf(){
   onthoudBegin(it); verwerk(it,res); SES.res.push(res.goed); SES.recent.push(it.ld);
   const mist=o.check.filter((c,i)=>!vink[i].checked);
   $('#qfb').innerHTML=`<div class="fb ${alles?'goed':'hint'}"><b>${alles?(beter?'Goed verbeterd! Je tekst voldoet nu aan de hele checklist.':'Goed gedaan! Je tekst voldoet aan de hele checklist.'):(beter?'Goed dat je een punt hebt verbeterd. Dit kun je de volgende keer nog oefenen:':'Dit kun je de volgende keer nog oefenen:')}</b>${mist.length?`<ul>${mist.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="klein">Tip: lees het voorbeeld nog een keer en vergelijk het met jouw ${o.soort==='spreek'?'verhaal':'tekst'}.</p></div>`;
+  $('#qfb').insertAdjacentHTML('beforeend',opdrTerugblikHtml(o,vink));
   $('#qknoppen').innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
 }
+
+// Stap 4 (kerndoel 5A): terugkijken. Eén ding dat goed ging en één ding voor de volgende keer.
+// Blijft alleen op dit scherm: niets wordt bewaard of verstuurd.
+function opdrTerugblikHtml(o,vink){
+  const goed=o.check.filter((c,i)=>vink[i]&&vink[i].checked), mist=o.check.filter((c,i)=>!vink[i]||!vink[i].checked);
+  const tips=(mist.length?mist:['een sterk begin','een duidelijk slot','precieze woorden']).slice(0,3);
+  const kort=c=>String(c).replace(/<[^>]+>/g,'').replace(/[.!?]$/,'');
+  return `<div class="kaart terugblik" id="terugblik"><b>Stap 4 · Kijk terug.</b>
+   ${goed.length?`<p class="klein">Dit ging goed: <b>${kort(goed[0])}</b>${goed.length>1?` en nog ${goed.length-1} punt${goed.length>2?'en':''}`:''}.</p>`:''}
+   <label class="label" for="tbVolgende">Volgende keer let ik op …</label>
+   <input type="text" id="tbVolgende" maxlength="120" autocomplete="off" placeholder="Kies hieronder of typ zelf">
+   <div class="tbkeuze">${tips.map(c=>`<button type="button" class="knop zacht klein" onclick="opdrTerugblik(this)">${esc(kort(c))}</button>`).join(' ')}</div>
+   <p class="klein zacht">Dit blijft op dit scherm. We bewaren het niet en sturen het nergens heen.</p></div>`;
+}
+function opdrTerugblik(btn){ const i=$('#tbVolgende'); if(i){ i.value=btn.textContent; i.focus() } }
 
 // ---------- schrijfopdrachten ----------
 const OPS=(taak,voorbeeld,check,min,mc)=>({soort:'schrijf',taak,voorbeeld,check,min,mc});
@@ -5189,7 +5205,7 @@ P({id:'S8.afkort',niv:8,dom:'S',sub:'leestekens',naam:'Afkortingen en symbolen',
  'Hoe schrijf je de afkorting van "kilogram"?|kg|kg.§Eenheden krijgen geen punt.|Kg§Maten schrijf je met kleine letters: kg.|KG.§Maten schrijf je met kleine letters, zonder punt: kg.',
 ]);
 P({id:'S9.hoofdletters',niv:9,dom:'S',sub:'leestekens',naam:'Hoofdletters: talen, feestdagen, titels, aardrijkskunde',tag:'hoofdletter',
-  uitleg:'Hoofdletter: namen van talen en volken (Nederlands, Fransen), feestdagen (Kerstmis, Pasen, Koningsdag), aardrijkskundige namen (de Noordzee, Zuid-Holland), unieke historische gebeurtenissen (de Tweede Wereldoorlog, de Slag bij Waterloo). Kleine letter: dagen en maanden (maandag, juni), windrichtingen (het noorden), historische periodes (de middeleeuwen, de renaissance), godsdiensten en hun aanhangers (de islam, christenen).'},[
+  uitleg:'Hoofdletter: namen van talen en volken (Nederlands, Fransen), feestdagen (Kerstmis, Pasen, Koningsdag), aardrijkskundige namen (de Noordzee, Zuid-Holland), unieke historische gebeurtenissen (de Tweede Wereldoorlog, de Slag bij Waterloo). Kleine letter: dagen en maanden (maandag, juni), windrichtingen (het noorden), historische periodes (de middeleeuwen, de renaissance), godsdiensten en hun gelovigen (de islam, christenen).'},[
  'Welke zin is goed?|We vieren Pasen in april.|We vieren pasen in april.§Feestdagen krijgen een hoofdletter.|We vieren Pasen in April.§Maanden krijgen geen hoofdletter.',
  'Welke zin is goed?|Ze spreekt vloeiend Frans.|Ze spreekt vloeiend frans.§Talen krijgen een hoofdletter.|Ze Spreekt vloeiend Frans.§Een werkwoord midden in een zin krijgt geen hoofdletter.',
  'Welke zin is goed?|In het noorden van Nederland ligt de Waddenzee.|In het Noorden van Nederland ligt de Waddenzee.§Windrichtingen krijgen een kleine letter.|In het noorden van Nederland ligt de waddenzee.§Namen van zeeën krijgen een hoofdletter.',
@@ -6768,10 +6784,10 @@ TEKST(5,{titel:'Lichtvervuiling',tekst:['\'s Nachts is het in Nederland bijna ne
  ['hoofdzaak','Wat is de hoofdgedachte van alinea 2?','Kunstlicht is een probleem voor veel dieren.','Trekvogels vliegen \'s nachts en gebruiken de sterren.§Dat is een detail in de alinea.','Vleermuizen en nachtvlinders zijn nachtdieren.§Dat is een detail.','Gemeenten vervangen oude lampen door nieuwe.§Dat staat in alinea 3.'],
  ['verbanden','"Door al het licht raken ze de weg kwijt." Wie zijn ze?','de trekvogels','de vleermuizen§Die komen pas in de zin daarna.','de gemeenten§Die staan in alinea 3.','de sterren§Sterren raken de weg niet kwijt.'],
  ['kritisch','Wat is de bedoeling van de schrijver?','informeren over lichtvervuiling','de lezer overhalen om lampen te kopen§Er wordt niets verkocht.','een spannend verhaal vertellen§Het is een informatieve tekst.','de lezer laten lachen§Het is een informatieve tekst.']]});
-TEKST(5,{titel:'De kat die thuiskwam',tekst:['Drie weken lang was Minoes weg. Lina had overal briefjes opgehangen. Elke avond stond ze bij het raam. Haar ouders zeiden voorzichtig dat Minoes misschien niet meer terugkwam.','Toen hoorde Lina op een ochtend gekrabbel aan de achterdeur. Ze rende naar beneden. Daar zat Minoes, mager en vies, maar ze spinde.','Lina tilde haar op en begroef haar gezicht in de vacht. Ze zei niets. Dat hoefde ook niet.'],vragen:[
+TEKST(5,{titel:'De kat die thuiskwam',tekst:['Drie weken lang was Minoes weg. Lina had overal briefjes opgeplakt. Elke avond stond ze bij het raam. Haar ouders zeiden voorzichtig dat Minoes misschien niet meer terugkwam.','Toen hoorde Lina op een ochtend gekrabbel aan de achterdeur. Ze rende naar beneden. Daar zat Minoes, mager en vies, maar ze spinde.','Lina tilde haar op en begroef haar gezicht in de vacht. Ze zei niets. Dat hoefde ook niet.'],vragen:[
  ['afleiden','Waarom stond Lina elke avond bij het raam?','Ze hoopte dat Minoes terugkwam.','Ze keek naar de sterren.§Daar staat niets over.','Ze wachtte op haar ouders.§Daar staat niets over.','Ze verveelde zich.§Ze miste haar kat.'],
  ['afleiden','Wat kun je zeggen over Minoes toen ze terugkwam?','Ze had het een tijd zwaar gehad.','Ze was dikker geworden.§Ze was juist mager.','Ze was boos op Lina.§Ze spinde.','Ze was ziek en moest naar de dierenarts.§Daar staat niets over.'],
- ['verbanden','"Dat hoefde ook niet." Wat hoefde niet?','iets zeggen','Minoes optillen§Dat deed Lina wel.','naar beneden rennen§Dat deed Lina al.','briefjes ophangen§Dat was eerder in het verhaal.'],
+ ['verbanden','"Dat hoefde ook niet." Wat hoefde niet?','iets zeggen','Minoes optillen§Dat deed Lina wel.','naar beneden rennen§Dat deed Lina al.','briefjes opplakken§Dat was eerder in het verhaal.'],
  ['kritisch','Wat voor tekst is dit?','een verhaal','een uitleg§Er wordt niet uitgelegd hoe iets werkt.','een betoog§Er wordt niemand overtuigd.','een nieuwsbericht§Het is een verzonnen verhaal over gevoelens.']]});
 
 // ---------- Niveau 6 (groep 8) ----------
@@ -7071,7 +7087,7 @@ leesLeerdoelen();
     'Lees het artikel.|Steeds meer mensen werken een deel van de week thuis. # Het aantal thuiswerkers {zijn→is} in vijf jaar flink gestegen. # Werkgevers zien voordelen en nadelen. # Over de gevolgen voor het verkeer is minder bekend.|Het onderwerp is "het aantal" (enkelvoud), niet "thuiswerkers": is.|dt',
     'Lees de notulen.|De voorzitter opende de vergadering om acht uur. # Eerst werden de notulen {goedgekeurt→goedgekeurd}. # Daarna besprak het bestuur de begroting. # De vergadering eindigde om tien uur.|Voltooid deelwoord: verleng het woord, de goedgekeurde notulen. Je hoort een d.|kofschip',
     'Lees de tekst op de website.|{Word→Wordt} u als klant goed geholpen? # Laat het ons weten via het formulier. # Wij gebruiken uw mening om onze service te verbeteren. # Alvast bedankt!|Bij u krijgt de persoonsvorm een t, ook als u erachter staat: wordt u.|dt',
-    'Lees het persbericht.|Het museum is na een lange verbouwing weer open. # In de {vernieuwden→vernieuwde} zalen hangen ruim tweehonderd schilderijen. # Bezoekers kunnen online een tijdslot reserveren. # Kinderen tot twaalf jaar mogen gratis naar binnen.|Vernieuwde staat hier als bijvoeglijk naamwoord bij zalen: de vernieuwde zalen, zonder n.|kofschip',
+    'Lees het persbericht.|Het museum is na een lange verbouwing weer open. # In de {vernieuwden→vernieuwde} zalen zijn ruim tweehonderd schilderijen te zien. # Bezoekers kunnen online een tijdslot reserveren. # Kinderen tot twaalf jaar mogen gratis naar binnen.|Vernieuwde staat hier als bijvoeglijk naamwoord bij zalen: de vernieuwde zalen, zonder n.|kofschip',
     'Lees het betoog.|Wie {beweerd→beweert} dat lezen saai is, heeft nog nooit het juiste boek gevonden. # Er bestaat voor iedereen een verhaal dat pakt. # Bibliothecarissen helpen graag met zoeken. # Geef lezen dus nog een kans.|Wie is het onderwerp (enkelvoud) en de zin staat in de tegenwoordige tijd: stam + t, beweert.|dt',
   ]);
   erbij('S11.saboteur',[
@@ -7629,7 +7645,7 @@ LUISTER_ERBIJ(7,[
  {titel:'Nieuws: minder vogels in de stad',soort:'nieuws',tekst:'Het aantal huismussen in Nederlandse steden is de afgelopen dertig jaar sterk gedaald. Dat blijkt uit tellingen van vogelorganisaties. Een belangrijke oorzaak is dat nieuwe huizen zo goed zijn afgesloten dat mussen er geen nestplek meer vinden. Ook zijn er minder struiken en meer tegels in tuinen. Gemeenten proberen het tij te keren met nestkasten en groene schoolpleinen.',vragen:[
   'Waarover gaat het nieuwsbericht?|De huismus komt minder voor in de stad.|Er komen meer vogels in de stad.|Vogelorganisaties hebben nieuwe vogels ontdekt.|Mussen veroorzaken schade aan huizen.',
   'Waarom vinden mussen geen nestplek in nieuwe huizen?|De huizen zijn te goed afgesloten.|Er zijn te veel katten.§Katten worden in het bericht niet genoemd.|De daken zijn te hoog.|Er is te veel lawaai.',
-  'Wat doen gemeenten eraan?|nestkasten ophangen en schoolpleinen groener maken|tegels in tuinen verbieden|mussen uit het buitenland halen|minder huizen bouwen',
+  'Wat doen gemeenten eraan?|nestkasten plaatsen en schoolpleinen groener maken|tegels in tuinen verbieden|mussen uit het buitenland halen|minder huizen bouwen',
   'Wat betekent "het tij keren" hier?|een slechte ontwikkeling omdraaien|de zee tegenhouden|de vogels tellen|nieuwe tegels leggen']},
  {titel:'Discussie: telefoon in de klas',soort:'discussie',tekst:'Docent: Sinds dit schooljaar mogen telefoons niet meer in de klas. Hoe bevalt dat? Sanne: Beter dan ik dacht. Ik let beter op en in de pauze praten we meer met elkaar. Jayden: Ik vind het lastig. Ik gebruikte mijn telefoon als agenda en om woorden op te zoeken. Docent: Dat is een terecht punt. Daarvoor kun je ook de laptop van school gebruiken. Jayden: Dat klopt, maar die is vaak traag.',vragen:[
   'Wat vindt Sanne van het telefoonverbod?|Het bevalt haar beter dan ze dacht.|Ze vindt het lastig.§Dat vindt Jayden.|Ze wil het verbod afschaffen.|Ze heeft geen mening.',
@@ -7952,6 +7968,176 @@ LUISTER_ERBIJ(12,[
     'Wat is de goede afkorting van "met andere woorden"?|m.a.w.|maw§Na elke letter komt een punt: m.a.w.|m.a.w§Na de w ontbreekt de punt.|M.A.W.§Midden in een zin schrijf je kleine letters.',
     'Wat is de goede afkorting van "nummer"?|nr.|nmr.§De afkorting is nr.|nr§Na nr komt een punt.|Nr.§Midden in een zin schrijf je een kleine letter.',
     'Wat is de goede afkorting van "eventueel"?|evt.|evnt.§De afkorting is evt.|evt§Na evt komt een punt.|Evt.§Midden in een zin schrijf je een kleine letter.'
+  ]);
+})();
+
+// ===== Taal en identiteit, taalvariatie en taalverandering (kerndoel 7A/7B, Stb. 2026, 198) — ronde 10, 14-12-2026 =====
+// Niveau 3-8 (groep 5 tot en met klas 2). Nagekeken met de nakijklijst uit KWALITEIT.md: één goed antwoord, feiten
+// gecontroleerd (erkende talen: rijksoverheid.nl/onderwerpen/erkende-talen), spelling volgens Woordenlijst.org.
+// Vaste afspraken: geen oordeel over dialect, streektaal, straattaal of thuistaal (anders is niet fout); nooit vragen
+// naar de eigen thuistaal of afkomst van het kind (anoniem door ontwerp). Alleen verzonnen voorbeelden.
+// Vorm: vraag|goed|fout§waarom|fout§waarom|fout§waarom. Tweede vorm: koppelen (woord aan betekenis of herkomst).
+(function(){
+  const TV=(niv,naam,uitleg,koppel,regels)=>{
+    const ld=P({id:`W${niv}.taalvariatie`,niv,dom:'W',sub:'taalvariatie',naam,uitleg,kdExtra:['7A','7B']},regels);
+    ld.koppel=(v,r)=>{ const rechts=new Set(); return {vraag:koppel.vraag,paren:r.shuffle(koppel.paren).filter(p=>!rechts.has(p[1])&&rechts.add(p[1])).slice(0,4)} };   // elke rechterkant maar één keer
+    return ld };
+
+  TV(3,'Woorden uit andere talen',
+    'Veel Nederlandse woorden komen uit een andere taal. Die noem je leenwoorden. Pizza komt uit het Italiaans, sushi uit het Japans en cadeau uit het Frans. Vaak zie je het nog aan de spelling of de klank.',
+    {vraag:'Koppel elk woord aan de taal waar het vandaan komt.',paren:[['pizza','Italiaans'],['sushi','Japans'],['cadeau','Frans'],['computer','Engels'],['spaghetti','Italiaans'],['karaoke','Japans'],['trottoir','Frans'],['weekend','Engels']]},[
+    'uitleg:Een leenwoord is een woord dat het Nederlands uit een andere taal heeft overgenomen.',
+    'Uit welke taal komt het woord <b>pizza</b>?|Italiaans|Engels§Pizza komt uit Italië en uit het Italiaans.|Frans§In het Frans zeggen ze ook pizza, maar het woord komt uit het Italiaans.|Spaans§Pizza is een Italiaans gerecht met een Italiaanse naam.',
+    'Uit welke taal komt het woord <b>sushi</b>?|Japans|Chinees§Sushi is een Japans gerecht met een Japans woord.|Engels§Het Engels heeft sushi ook geleend, uit het Japans.|Italiaans§Italiaanse woorden zijn bijvoorbeeld pizza en pasta.',
+    'Uit welke taal komt het woord <b>cadeau</b>?|Frans|Engels§In het Engels heet een cadeau a present of a gift.|Duits§In het Duits heet een cadeau ein Geschenk.|Italiaans§Cadeau is Frans: je ziet het aan de letters -eau.',
+    'Uit welke taal komt het woord <b>computer</b>?|Engels|Frans§In het Frans zeggen ze ordinateur.|Duits§Het Duits leende computer ook uit het Engels.|Italiaans§Computer komt van het Engelse to compute: rekenen.',
+    'Uit welke taal komt het woord <b>spaghetti</b>?|Italiaans|Frans§Spaghetti is Italiaans, net als pizza en pasta.|Engels§Het Engels heeft spaghetti ook uit het Italiaans.|Grieks§Spaghetti komt uit Italië.',
+    'Uit welke taal komt het woord <b>trottoir</b>?|Frans|Engels§In het Engels heet een trottoir pavement of sidewalk.|Italiaans§Trottoir komt van het Franse trotter: lopen.|Duits§In het Duits heet het Bürgersteig.',
+    'Uit welke taal komt het woord <b>weekend</b>?|Engels|Frans§Weekend komt uit het Engels: week + end.|Duits§Het Duits heeft het woord ook uit het Engels.|Spaans§Weekend is Engels: het eind van de week.',
+    'Uit welke taal komt het woord <b>karaoke</b>?|Japans|Engels§Karaoke komt uit Japan. Het Engels leende het woord.|Spaans§Karaoke is een Japans woord.|Italiaans§Italiaanse woorden eindigen vaak op -i of -a, maar karaoke is Japans.',
+    'Uit welke taal komt het woord <b>paraplu</b>?|Frans|Engels§In het Engels heet een paraplu an umbrella.|Italiaans§In het Italiaans heet het ombrello.|Duits§In het Duits heet het Regenschirm.',
+    'Uit welke taal komt het woord <b>tsunami</b>?|Japans|Engels§Tsunami is een Japans woord: een grote golf bij de haven.|Grieks§Tsunami komt uit Japan, waar veel aardbevingen zijn.|Spaans§Tsunami is Japans.',
+    'Welk woord is een leenwoord uit het Engels?|team|tafel§Tafel is al heel lang een Nederlands woord.|fiets§Fiets is een Nederlands woord.|boterham§Boterham is een echt Nederlands woord.',
+    'Welk woord is een leenwoord uit het Frans?|bureau|lamp§Lamp is een Nederlands woord.|stoel§Stoel is een Nederlands woord.|kast§Kast is een Nederlands woord.',
+    'Welk woord is een leenwoord uit het Italiaans?|piano|trommel§Trommel is een Nederlands woord.|fluit§Fluit is een Nederlands woord.|toeter§Toeter is een Nederlands woord.',
+    'Wat is een leenwoord?|een woord dat we uit een andere taal hebben|een woord dat je van een vriend leent§Lenen gaat hier over talen, niet over vrienden.|een woord dat je niet mag gebruiken§Leenwoorden mag je gewoon gebruiken.|een woord dat heel oud is§Een leenwoord kan oud of nieuw zijn.',
+    'Waarom spreek je <b>restaurant</b> niet uit zoals je het schrijft?|Het komt uit het Frans en houdt de Franse klank.|Het is een heel nieuw woord uit het Engels.§Restaurant is al lang een Nederlands woord.|Er staat een spelfout in het woord.§Restaurant schrijf je echt zo.|Het is een samenstelling van twee woorden.§Restaurant is één woord uit het Frans.',
+    'Waarom schrijf je <b>chauffeur</b> met ch en eu?|Het is een Frans woord.|Het is een Engels woord.§Chauffeur is Frans. In het Engels heet het driver.|Zo klinkt het het mooist.§De spelling komt uit het Frans.|Het is een fout.§Chauffeur is goed gespeld.',
+    'Welk woord komt <b>niet</b> uit een andere taal?|brood|pizza§Pizza komt uit het Italiaans.|sushi§Sushi komt uit het Japans.|computer§Computer komt uit het Engels.',
+    'Welk woord komt <b>niet</b> uit het Engels?|bakker|sorry§Sorry komt uit het Engels.|team§Team komt uit het Engels.|weekend§Weekend komt uit het Engels.',
+    'Je eet een croissant. Uit welke taal komt dat woord?|Frans|Engels§Croissant komt uit Frankrijk: het betekent halve maan.|Italiaans§In Italië heet het cornetto.|Duits§In het Duits heet het Hörnchen.',
+    'Uit welke taal komt het woord <b>emoji</b>?|Japans|Engels§Emoji klinkt Engels, maar komt uit het Japans: e = plaatje, moji = teken.|Frans§Emoji is een Japans woord.|Spaans§Emoji komt uit Japan.',
+    'Uit welke taal komt het woord <b>opera</b>?|Italiaans|Frans§De opera begon in Italië. Het woord is Italiaans.|Engels§Het Engels leende opera uit het Italiaans.|Duits§Opera komt uit het Italiaans.'
+  ]);
+
+  TV(4,'Formeel en informeel: je of u',
+    'Je praat niet tegen iedereen op dezelfde manier. Tegen vrienden praat je informeel: hoi, je, groetjes. Tegen iemand die je niet kent of in een officiële brief praat je formeel: beste of geachte, u, met vriendelijke groet. Allebei is goed, op de juiste plek.',
+    {vraag:'Koppel het informele woord aan het formele woord.',paren:[['hoi','goedendag'],['je','u'],['groetjes','met vriendelijke groet'],['ff','even'],['oké','akkoord'],['gaaf','uitstekend'],['doei','tot ziens']]},[
+    'uitleg:Formeel taalgebruik gebruik je tegen onbekenden, ouderen en in officiële teksten. Informeel taalgebruik gebruik je tegen vrienden en familie.',
+    'Je schrijft een e-mail aan de directeur van een museum. Hoe begin je?|Geachte heer De Wit,|Hoi meneer, alles goed?§Hoi is te informeel voor iemand die je niet kent.|Yo meneer De Wit,§Yo is straattaal en past niet in een officiële mail.|Hallo lieve allemaal,§Je schrijft aan één persoon.',
+    'Je appt je beste vriendin. Hoe sluit je af?|Groetjes!|Met vriendelijke groet,§Dat is te formeel voor je vriendin.|Hoogachtend,§Hoogachtend is heel formeel, voor officiële brieven.|Geachte,§Geachte is een begin, geen afsluiting.',
+    'Welke zin is <b>formeel</b>?|Kunt u mij helpen?|Kun je me ff helpen?§Ff en je zijn informeel.|Help me even, oké?§Dit is informeel.|Hé, help jij mij?§Hé is informeel.',
+    'Welke zin is <b>informeel</b>?|Kom je ook?|Komt u ook?§U is formeel.|Wilt u ook komen?§U is formeel.|Bent u ook aanwezig?§Dit is formeel taalgebruik.',
+    'Tegen wie zeg je meestal <b>u</b>?|een onbekende oudere mevrouw in de winkel|je broer van tien jaar§Tegen familie zeg je meestal je.|je klasgenoot naast je§Tegen een klasgenoot zeg je je.|je beste vriend uit de straat§Tegen een vriend zeg je je.',
+    'Wat is het formele woord voor <b>hoi</b>?|goedendag|doei (tot ziens)§Doei is ook informeel, en het is een afscheid.|joe§Joe is informeel.|hé§Hé is informeel.',
+    'Wat is het formele woord voor <b>ff</b>?|even|effe§Effe is spreektaal, ook informeel.|snel§Snel betekent iets anders.|ffies§Dat is ook informeel.',
+    'Welke afsluiting past bij een sollicitatiebrief?|Met vriendelijke groet,|Doei en tot snel!§Doei is te informeel.|Dikke kus en een knuffel,§Dat zet je onder een berichtje aan een vriend.|Tot snel, groetjes!§Dat past niet in een officiële brief.',
+    'Is informeel taalgebruik fout?|Nee, het past alleen niet overal.|Ja, je moet altijd formeel praten.§Tegen vrienden is formeel juist vreemd.|Ja, het staat niet in het woordenboek.§Veel informele woorden staan wel in het woordenboek.|Nee, het mag altijd en overal.§In een officiële brief past het niet.',
+    'Je belt de huisarts. Welke zin past het best?|Goedemorgen, ik wil graag een afspraak maken.|Hé, ik moet ff langskomen bij jullie.§Dat is te informeel voor de assistent.|Yo, wanneer kan ik nou eens komen?§Yo past niet in een telefoongesprek met de huisarts.|Doei, ik kom morgen wel even langs.§Doei is een afscheid en informeel.',
+    'Welke zin past in een berichtje aan je opa, die graag informeel praat?|Hoi opa, kom je zaterdag?|Geachte grootvader,§Dat is heel formeel en vreemd tegen je opa.|Hoogachtend, uw kleinkind§Dat is voor officiële brieven.|Zeer geachte heer,§Dat zeg je niet tegen je opa.',
+    'Welke vraag stel je formeel aan een onbekende?|Mag ik u iets vragen?|Mag ik je ff wat vragen?§Ff en je zijn informeel.|Hé, effe een vraagje?§Hé en effe zijn informeel.|Yo, vraagje?§Yo is straattaal.',
+    'Welk woord past in een zakelijke e-mail?|graag|chill (ontspannen)§Chill is informeel.|vet§Vet is informeel voor gaaf.|top§Top is informeel.',
+    'Waarom schrijf je in een klacht aan een bedrijf <b>u</b>?|Het is beleefd tegen iemand die je niet kent.|U is korter en sneller te typen dan je.§Dat is niet de reden.|Je mag in een e-mail nooit je schrijven.§Je mag wel je schrijven, maar u is hier beleefder.|Het bedrijf wil dat je boos klinkt.§U klinkt juist rustig en beleefd.',
+    'Wat is een informele manier om te zeggen: <i>Dat is uitstekend.</i>|Dat is gaaf.|Dat is voortreffelijk.§Voortreffelijk is nog formeler.|Dat is uitmuntend.§Uitmuntend is ook formeel.|Dat is buitengewoon.§Buitengewoon is formeel.',
+    'Wat betekent <b>formeel</b>?|netjes en beleefd, zoals in een officiële brief|gezellig, grappig en met veel emoji§Dat past meer bij informeel.|kort en snel, zoals in een appje§Formeel is juist vaak wat langer.|met zo veel mogelijk moeilijke woorden§Formeel gaat over beleefd, niet over moeilijk.',
+    'Wat betekent <b>informeel</b>?|gewoon en ontspannen, zoals tegen vrienden|onbeleefd en grof tegen andere mensen§Informeel is niet onbeleefd.|alleen voor volwassenen op hun werk§Iedereen praat weleens informeel.|met spelfouten en zonder hoofdletters§Informeel heeft niets met spelfouten te maken.',
+    'Je houdt een spreekbeurt voor de klas. Hoe begin je?|Goedemorgen allemaal, mijn spreekbeurt gaat over vulkanen.|Yo, vulkanen dus, let effe op.§Dat is te informeel voor een spreekbeurt.|Geachte dames en heren, hoogachtend.§Dat is te formeel, en hoogachtend is een afsluiting.|Ff over vulkanen, oké, kom op.§Ff is te informeel.',
+    'Welke zin is <b>formeel</b>?|Wij danken u voor uw bericht.|Thanks voor je appje!§Thanks en appje zijn informeel.|Top dat je reageert!§Top is informeel.|Fijn, doei en tot later!§Dit is informeel.',
+    'Welk woord is <b>informeel</b>?|doei|tot ziens§Tot ziens is netjes en beleefd.|goedendag§Goedendag is formeel.|dank u wel§Dank u wel is formeel.'
+  ]);
+
+  TV(5,'Talen en streektalen in Nederland',
+    'In Nederland is Nederlands de officiële taal. In de provincie Friesland is ook het Fries een officiële taal. Limburgs en Nedersaksisch zijn erkende streektalen. De Nederlandse Gebarentaal is erkend als taal. Veel mensen spreken thuis ook een andere taal. Een dialect is de manier van praten in een bepaalde streek.',
+    {vraag:'Koppel elke taal aan wat erbij past.',paren:[['Fries','officiële taal in Friesland'],['Limburgs','erkende streektaal in het zuiden'],['Nedersaksisch','erkende streektaal in het oosten en noorden'],['Nederlandse Gebarentaal','taal met handen en gezicht'],['Nederlands','officiële taal van heel Nederland']]},[
+    'uitleg:Nederland heeft één officiële taal voor het hele land (Nederlands), een tweede officiële taal in Friesland (Fries), erkende streektalen en de Nederlandse Gebarentaal.',
+    'Welke taal is naast het Nederlands een officiële taal in de provincie Friesland?|Fries|Limburgs§Limburgs is een erkende streektaal, vooral in Limburg.|Engels§Engels is geen officiële taal in Friesland.|Duits§Duits is de taal van ons buurland.',
+    'Wat is de officiële taal van heel Nederland?|Nederlands|Fries§Fries is officieel in de provincie Friesland, niet in heel Nederland.|Engels§Engels is geen officiële taal van Nederland.|Limburgs§Limburgs is een streektaal.',
+    'Waar wordt Limburgs vooral gesproken?|in Limburg|in Friesland§Daar spreken veel mensen Fries.|in Zeeland§In Zeeland spreken mensen Zeeuws.|in Groningen§In Groningen spreken mensen Gronings.',
+    'Wat is een dialect?|de manier van praten in een bepaalde streek|een taal die je op school leert§Op school leer je vooral standaardtaal.|een fout in je zinnen of in je spelling§Een dialect is geen fout, het is een andere manier van praten.|een taal uit het buitenland§Een dialect hoort bij een streek in je eigen land.',
+    'Is praten in een dialect fout?|Nee, het is een andere manier van praten.|Ja, alleen Nederlands is goed.§Een dialect is niet fout, alleen anders.|Ja, behalve als je op vakantie bent.§Een dialect is nooit fout.|Nee, maar alleen voor ouderen.§Ook kinderen spreken dialect.',
+    'Hoe noem je het Nederlands dat je op school, op het journaal en in boeken gebruikt?|standaardtaal|streektaal§Een streektaal hoort bij een bepaalde streek.|omgangstaal§Omgangstaal is de gewone taal van alledag, vaak informeel.|straattaal§Straattaal is informele taal van vooral jongeren.',
+    'Wat is de Nederlandse Gebarentaal?|een taal met gebaren van handen en gezicht|een geheimtaal die je bij spelletjes gebruikt§Gebarentaal is een echte taal.|een soort morsecode met lichtjes en piepjes§Morsecode bestaat uit puntjes en streepjes.|een manier om op muziek te dansen§Gebarentaal is een taal om mee te praten.',
+    'Wie gebruiken de Nederlandse Gebarentaal vooral?|doven en slechthorenden|alleen kleuters in groep 1 en 2§Mensen van alle leeftijden gebruiken gebarentaal.|alleen leraren op de basisschool§Leraren gebruiken het niet vaker dan anderen.|piloten in de cockpit§Piloten praten via de radio.',
+    'Welke taal is een erkende streektaal in het oosten en noorden van Nederland?|Nedersaksisch|Fries§Fries is een officiële taal in Friesland.|Surinaams Nederlands§Dat is het Nederlands zoals het in Suriname gesproken wordt.|Frans§Frans is de taal van Frankrijk.',
+    'Waarom zijn streektalen erkend?|om ze te beschermen, zodat ze blijven bestaan|omdat ze beter en mooier zijn dan Nederlands§Geen taal is beter dan een andere.|omdat iedereen in Nederland ze moet leren§Niet iedereen hoeft een streektaal te leren.|omdat ze nieuw zijn en nog groeien§Streektalen zijn juist heel oud.',
+    'Veel kinderen spreken thuis een andere taal dan op school. Hoe heet het als je twee talen spreekt?|tweetalig|tweederangs§Tweederangs betekent minder goed.|tweeledig§Tweeledig betekent: met twee kanten.|tweestemmig§Tweestemmig gaat over zingen.',
+    'Is tweetalig zijn handig?|Ja, je kunt met meer mensen praten.|Nee, dan leer je slechter Nederlands.§Tweetalige kinderen kunnen allebei de talen goed leren.|Nee, je mag maar één taal spreken.§Je mag zoveel talen spreken als je wilt.|Alleen als één taal Engels is.§Elke taal die je spreekt is handig.',
+    'In welke provincie staan veel plaatsnaamborden in twee talen?|Friesland|Utrecht§In Utrecht staan de borden in het Nederlands.|Zeeland§In Zeeland staan de borden in het Nederlands.|Noord-Holland§In Noord-Holland staan de borden in het Nederlands.',
+    'Welke uitspraak over talen is waar?|Geen taal of dialect is beter dan een andere.|Standaardtaal is mooier dan een dialect.§Mooi of lelijk is een mening, geen feit.|Een streektaal is een soort fout Nederlands.§Een streektaal is een eigen taal.|Gebarentaal is geen echte taal.§Gebarentaal is een echte, erkende taal.',
+    'Wanneer is standaardtaal handig?|als iedereen in het land je moet begrijpen|als je met je oma in het dialect praat§Dan kun je juist dialect spreken.|als je geheimpjes wilt delen§Standaardtaal begrijpt bijna iedereen.|als je alleen thuis bent§Dan maakt het niet uit hoe je praat.',
+    'Wat is een streektaal?|een taal die in een bepaald deel van het land gesproken wordt|een taal met heel strenge regels voor kinderen op school§Streek gaat over een gebied, niet over streng.|een taal die je alleen op straat spreekt§Dat lijkt meer op straattaal.|een oude taal die bijna niemand meer spreekt§Streektalen worden nog door veel mensen gesproken.',
+    'Hoe zeg je <b>dank je wel</b> in de Nederlandse Gebarentaal?|met een gebaar van je hand|door te fluiten§Gebarentaal gebruikt geen geluid.|door het op te schrijven§Gebarentaal gebruik je met je handen, niet met pen en papier.|door hard te praten§Gebarentaal is zonder stem.',
+    'Een Fries kind zegt thuis <i>tige tank</i>. Wat betekent dat in het Nederlands?|dank je wel|goedemorgen§Goedemorgen is in het Fries goeie moarn.|tot ziens§Dat is een afscheid.|alsjeblieft§Dat is een andere beleefdheid.',
+    'Welke zin is waar?|In Nederland worden veel verschillende talen gesproken.|In Nederland spreekt iedereen alleen Nederlands.§Veel mensen spreken ook Fries, een streektaal, gebarentaal of een andere taal.|In Nederland mag je alleen Nederlands praten.§Je mag elke taal spreken.|Nederland heeft geen streektalen.§Limburgs en Nedersaksisch zijn erkende streektalen.',
+    'Je hoort iemand met een zachte g praten. Wat zegt dat?|Hij komt waarschijnlijk uit het zuiden van Nederland of uit Vlaanderen.|Hij praat fout Nederlands en moet nog veel oefenen.§Een zachte g is geen fout.|Hij is verkouden en praat door zijn neus.§Een zachte g hoort bij een streek.|Hij komt uit het buitenland en leert nu Nederlands op les.§De zachte g hoort bij het zuiden van het Nederlandse taalgebied.'
+  ]);
+
+  TV(6,'Taal verandert: nieuwe en oude woorden',
+    'Taal verandert steeds. Er komen nieuwe woorden bij, zoals appen en vloggen. Andere woorden gebruiken we bijna niet meer, zoals rijwiel. Soms verandert ook de betekenis van een woord, of de spelling.',
+    {vraag:'Koppel het oude woord aan het woord dat we nu meestal gebruiken.',paren:[['rijwiel','fiets'],['autobus','bus'],['automobiel','auto'],['telefoneren','bellen'],['grammofoon','platenspeler']]},[
+    'uitleg:Nieuwe woorden ontstaan vaak bij nieuwe uitvindingen. Oude woorden verdwijnen als niemand ze meer nodig heeft.',
+    'Welk woord is pas ontstaan na de komst van de smartphone?|appen|fietsen§Fietsen bestaat al meer dan honderd jaar.|schrijven§Schrijven is een heel oud woord.|lezen§Lezen is een heel oud woord.',
+    'Welk woord gebruiken mensen nu bijna niet meer?|rijwiel|fiets§Fiets gebruiken we elke dag.|auto§Auto is een gewoon woord.|trein§Trein is een gewoon woord.',
+    'Wat betekent het nieuwe woord <b>vloggen</b>?|filmpjes over je leven maken en online zetten|lang wandelen in de natuur met een rugzak§Dat heet hiken of wandelen.|een blog op papier schrijven§Een vlog is een video, geen tekst.|vlaggen ophijsen bij een feest§Vloggen heeft niets met vlaggen te maken.',
+    'Waarom ontstaan er nieuwe woorden?|omdat er nieuwe dingen en ideeën komen|omdat oude woorden fout zijn§Oude woorden zijn niet fout.|omdat het elk jaar moet van de regering§Nieuwe woorden ontstaan vanzelf, door mensen.|omdat woorden slijten als je ze vaak zegt§Woorden slijten niet als een schoen.',
+    'Wat betekende <b>gemeen</b> vroeger?|gewoon of van iedereen samen|heel lief en aardig§Gemeen betekende nooit lief.|heel snel en haastig§Gemeen had niets met snelheid te maken.|heel duur en deftig§Gemeen had niets met geld te maken.',
+    'Je overgrootvader zei <i>Ik pak het rijwiel.</i> Wat bedoelde hij?|Ik pak de fiets.|Ik pak de auto.§Een auto heeft vier wielen en een motor.|Ik pak de trein.§Een trein rijdt over rails.|Ik pak de step.§Een step heeft geen trappers.',
+    'Welk woord is een nieuw werkwoord dat uit een merknaam komt?|googelen|stofzuigen§Stofzuigen is al een oud woord.|koken§Koken is een heel oud woord.|tekenen§Tekenen is een heel oud woord.',
+    'Hoe schrijf je <b>googelen</b> volgens de Woordenlijst?|googelen|googlen§Volgens de Woordenlijst schrijf je googelen, met een e.|Googlen§Een werkwoord krijgt geen hoofdletter.|goegelen§Googelen houdt de oo van Google.',
+    'Wat is een <b>selfie</b>?|een foto die je van jezelf maakt|een zelfgemaakte taart met slagroom§Selfie gaat over een foto.|een eigen kamer op zolder§Selfie gaat over een foto.|een soort spelletje op het schoolplein§Selfie gaat over een foto van jezelf.',
+    'Waarom gebruiken we het woord <b>grammofoon</b> bijna niet meer?|Bijna niemand heeft er nog een.|Het woord is te moeilijk.§Moeilijke woorden blijven ook bestaan als we ze nodig hebben.|Het is verboden.§Woorden worden niet verboden.|Het is een Engels woord.§Dat is niet de reden dat een woord verdwijnt.',
+    'Wat betekent <b>influencer</b>?|iemand die online volgers beïnvloedt|iemand die griep heeft en thuisblijft§Griep heet ook influenza, maar een influencer is iets anders.|iemand die een winkel heeft§Dat is een winkelier.|iemand die nieuws leest§Dat is een nieuwslezer.',
+    'Welke uitspraak over taal is waar?|Taal verandert, en dat is normaal.|Taal blijft altijd precies hetzelfde.§Taal verandert steeds.|Nieuwe woorden zijn altijd fout.§Nieuwe woorden zijn niet fout.|Alleen jongeren veranderen taal.§Iedereen verandert taal, ook volwassenen.',
+    'Hoe heet een woord dat bijna niemand meer gebruikt?|verouderd|vernieuwd§Vernieuwd is juist nieuw.|vertaald§Vertaald betekent: in een andere taal gezet.|verkleind§Verkleind betekent: kleiner gemaakt.',
+    'Sinds 1995 schrijf je <b>pannenkoek</b> met een n in het midden. Wat laat dat zien?|Ook de spelling van woorden kan veranderen.|Pannenkoeken zijn sinds 1995 anders.§Het gaat om de spelling, niet om de pannenkoek.|De letter n is nieuw.§De letter n is heel oud.|Iedereen spelde het vroeger fout.§Het was toen gewoon de goede spelling.',
+    'Wat betekent het woord <b>vroeger</b> in de zin: <i>Het woord slecht betekende vroeger eenvoudig.</i>|in de tijd lang geleden|in de vroege ochtend§Vroeger gaat hier over lang geleden.|in de toekomst§Vroeger gaat over het verleden.|vandaag§Vroeger is niet vandaag.',
+    'Welk woord is nieuw sinds er internet is?|downloaden|wandelen§Wandelen is een oud woord.|zwemmen§Zwemmen is een oud woord.|knutselen§Knutselen is een oud woord.',
+    'Je oma zegt <i>Ik ga telefoneren.</i> Hoe zeggen veel mensen het nu?|Ik ga bellen.|Ik ga schrijven.§Telefoneren is praten via de telefoon.|Ik ga fietsen.§Dat heeft niets met telefoneren te maken.|Ik ga zingen.§Dat heeft niets met telefoneren te maken.',
+    'Waar komen nieuwe woorden in het Nederlands vaak vandaan?|uit het Engels|uit het Latijn van vroeger§Latijn levert nu weinig nieuwe woorden.|uit het Fins§Het Fins levert weinig woorden aan het Nederlands.|uit de dierentaal§Dieren maken geen woorden.',
+    'Wat is een <b>neologisme</b>?|een nieuw woord|een woord dat heel oud is§Dat heet een verouderd woord.|een woord met een fout§Een neologisme is goed, alleen nieuw.|een woord uit een dialect§Dat heet een dialectwoord.',
+    'Welk woord verandert van betekenis als er iets nieuws komt?|muis (bij de computer)|tafel (in de keuken)§Tafel heeft nog steeds dezelfde betekenis.|boom (in het bos)§Boom heeft nog steeds dezelfde betekenis.|brood (bij de bakker)§Brood heeft nog steeds dezelfde betekenis.'
+  ]);
+
+  TV(7,'Jongerentaal, straattaal en register',
+    'Jongeren maken vaak eigen woorden. Straattaal is jongerentaal met woorden uit veel talen, zoals het Sranantongo (uit Suriname), het Arabisch en het Engels. Register betekent: de taal die je kiest bij een situatie. In een vriendengroep praat je anders dan in een sollicitatie. Geen register is fout; het moet passen bij de situatie.',
+    {vraag:'Koppel het straattaalwoord aan de betekenis.',paren:[['mattie','vriend'],['osso','huis'],['doekoe','geld'],['chill','ontspannen'],['wollah','echt waar'],['skeer','zonder geld']]},[
+    'uitleg:Straattaal en jongerentaal zijn informele registers. Ze zijn niet fout, maar je kiest standaardtaal als iedereen je moet begrijpen of als het officieel is.',
+    'Wat betekent het straattaalwoord <b>mattie</b>?|vriend|moeder§Moeder heet in straattaal anders.|meester§Mattie heeft niets met school te maken.|matras§Mattie betekent vriend.',
+    'Uit welke taal komen veel straattaalwoorden, zoals <b>osso</b> (huis)?|Sranantongo|Fries§Fries levert geen straattaalwoorden als osso.|Duits§Osso komt niet uit het Duits.|Japans§Osso komt uit het Sranantongo, uit Suriname.',
+    'Wat betekent <b>register</b> als het over taal gaat?|de soort taal die je kiest bij een situatie|een lijst achter in een boek§Dat is een andere betekenis van register.|een kassa in een winkel of supermarkt§Dat is een andere betekenis.|het volume van je stem als je praat§Register gaat hier over woordkeuze.',
+    'Welk register past in een sollicitatiegesprek?|formele standaardtaal|straattaal§Straattaal past bij vrienden, niet bij een sollicitatie.|chattaal met afkortingen§Afkortingen zoals ff of ik ga ff passen hier niet.|dialect dat de ander niet kent§De ander moet je goed kunnen volgen.',
+    'Is straattaal fout Nederlands?|Nee, het is een informeel register dat bij een groep hoort.|Ja, want het staat nooit in een boek, krant of woordenboek.§Veel straattaalwoorden staan zelfs in woordenboeken.|Ja, want de woorden komen uit allerlei andere talen.§Veel gewone woorden komen ook uit andere talen.|Nee, het past overal, ook in een sollicitatie.§In een officiële brief past het niet.',
+    'Wat doe je als je overschakelt van straattaal naar standaardtaal, bijvoorbeeld als de docent binnenkomt?|codewisselen|overdrijven§Overdrijven is iets groter maken dan het is.|nazeggen§Nazeggen is herhalen wat een ander zegt.|stotteren§Stotteren is iets anders.',
+    'Waarom gebruiken jongeren eigen woorden?|om te laten zien dat ze bij een groep horen|omdat ze de gewone woorden niet kennen§Jongeren kennen de gewone woorden meestal ook.|omdat het moet van school§School vraagt juist vaak standaardtaal.|omdat volwassenen dat vragen§Jongeren bedenken hun eigen woorden.',
+    'Wat betekent <b>doekoe</b>?|geld|eten§Doekoe gaat over geld.|kleding§Doekoe gaat over geld.|school§Doekoe gaat over geld.',
+    'Je schrijft een verslag voor geschiedenis. Welke zin past?|De soldaten waren erg moe.|De soldaten waren echt kapot, wollah.§Wollah is straattaal en past niet in een verslag.|De soldaten waren ff helemaal op.§Ff is informeel.|De soldaten waren dood moe, man.§Dat is spreektaal.',
+    'Welk woord uit het Engels gebruiken jongeren vaak voor <i>ontspannen</i>?|chill|cool§Cool betekent gaaf.|nice§Nice betekent leuk.|random§Random betekent willekeurig.',
+    'Welke uitspraak over register is waar?|Een goede spreker past zijn taal aan de situatie aan.|Je moet altijd zo formeel mogelijk praten.§Tegen vrienden is dat juist vreemd.|Wie straattaal spreekt, kan geen standaardtaal.§Veel jongeren kunnen allebei.|Register is alleen belangrijk voor volwassenen.§Ook jongeren kiezen steeds een register.',
+    'Wat betekent <b>skeer</b> in straattaal?|zonder geld|heel moe§Skeer gaat over geld.|heel blij§Skeer gaat over geld.|heel bang§Skeer gaat over geld.',
+    'Je mailt een docent dat je ziek bent. Welke zin past?|Beste meneer Jansen, ik ben vandaag ziek en kom niet naar school.|Yo meester, ben ff ziek, zie je morgen in de les oké.§Dat is te informeel voor een mail aan een docent.|Ziek. Kom niet. Doei. Groetjes van mij.§Zonder aanhef en hele zinnen is dat onbeleefd.|Wollah ik ben echt ziek man, sorry hoor, ik kom niet.§Straattaal past niet in deze mail.',
+    'Wat is <b>jongerentaal</b>?|woorden en uitdrukkingen die vooral jongeren gebruiken|de taal die kleuters leren in groep 1 en 2§Kleuters leren gewone taal.|de taal van een school of een klas§Een school heeft geen eigen taal.|een taal die alleen jongens op school spreken§Jongerentaal is voor jongens en meisjes.',
+    'Waarom verandert jongerentaal snel?|Woorden worden minder bijzonder als iedereen ze gebruikt, en dan komen er nieuwe.|Omdat jongeren de oude woorden steeds vergeten na een tijdje.§Dat is niet de reden.|Omdat het van school moet, elk nieuw schooljaar.§School bepaalt jongerentaal niet.|Omdat de officiële woordenlijst elk jaar helemaal verandert.§Jongerentaal verandert los van de woordenlijst.',
+    'Wat betekent het als iemand een <b>sociolect</b> spreekt?|de taal die past bij een bepaalde groep mensen|een dialect uit Zuid-Holland§Een dialect hoort bij een streek, een sociolect bij een groep.|een geheimtaal voor spionnen§Een sociolect is niet geheim.|een buitenlandse taal die je op school leert§Een sociolect is een variant van een taal.',
+    'Welk woord is een voorbeeld van <b>vaktaal</b> (taal van een beroep)?|diagnose (dokter)|mattie (vriend)§Mattie is straattaal.|chill (ontspannen)§Chill is jongerentaal.|doei (tot ziens)§Doei is informele taal.',
+    'Je praat met je oma en met je vrienden op een andere manier. Hoe heet dat?|je past je register aan|je spreekt twee dialecten§Het gaat om je woordkeuze bij een situatie.|je bent onbeleefd§Je aanpassen is juist beleefd.|je vertaalt§Je blijft in dezelfde taal.',
+    'Wat betekent <b>wollah</b>?|echt waar|tot ziens§Wollah betekent echt waar.|dank je§Wollah betekent echt waar.|hallo§Wollah betekent echt waar.',
+    'Welke zin over straattaal is waar?|Sommige straattaalwoorden worden later gewone woorden.|Straattaalwoorden verdwijnen altijd binnen een jaar.§Sommige woorden blijven juist lang.|Straattaal bestaat alleen in Amsterdam.§Straattaal hoor je in veel steden.|Straattaal is verboden op school.§Straattaal is niet verboden, maar past niet bij elke opdracht.'
+  ]);
+
+  TV(8,'Nederlands in Vlaanderen en taal en identiteit',
+    'Nederlands wordt gesproken in Nederland, in Vlaanderen (België) en in Suriname. In Vlaanderen gebruiken mensen soms andere woorden: een gsm is een mobiele telefoon, schoon betekent mooi. Allebei is goed Nederlands. De taal die je spreekt, hoort bij wie je bent: je identiteit. Mensen laten met hun taal zien bij welke groep ze horen.',
+    {vraag:'Koppel het Vlaamse woord aan het woord dat in Nederland gebruikelijk is.',paren:[['gsm','mobiele telefoon'],['schoon','mooi'],['goesting','zin'],['plezant','leuk'],['frietkot','frietkraam'],['ambetant','vervelend'],['kot','studentenkamer']]},[
+    'uitleg:Het Nederlands heeft verschillende varianten, zoals het Nederlands in Nederland, in Vlaanderen en in Suriname. Ze zijn allemaal correct Nederlands.',
+    'In welke landen is Nederlands een officiële taal?|Nederland, België en Suriname|alleen Nederland en verder nergens§Ook in België en Suriname is Nederlands een officiële taal.|Nederland en Duitsland§In Duitsland spreken ze Duits.|Nederland en Frankrijk§In Frankrijk spreken ze Frans.',
+    'Een Vlaming zegt: <i>Ik bel je met mijn gsm.</i> Wat is een gsm?|een mobiele telefoon|een spelcomputer voor in je hand§Een gsm is een telefoon.|een computer met een groot scherm§Een gsm is een telefoon.|een fiets met een bel§Een gsm is een telefoon.',
+    'Wat betekent <b>schoon</b> in Vlaanderen meestal?|mooi|niet vies§In Vlaanderen zeggen ze voor niet vies: proper.|nieuw§Schoon betekent daar mooi.|groot§Schoon betekent daar mooi.',
+    'Is het Nederlands in Vlaanderen fout Nederlands?|Nee, het is een andere variant van het Nederlands.|Ja, alleen het Nederlands in Nederland is goed.§Het Vlaams Nederlands is net zo correct.|Ja, want het klinkt anders.§Een andere uitspraak is geen fout.|Nee, maar het is geen echt Nederlands.§Het is wel echt Nederlands.',
+    'Wat betekent <b>goesting</b>?|zin (in iets)|honger (trek in eten)§Goesting is breder: zin in iets.|haast (weinig tijd)§Goesting betekent zin.|ruzie (onenigheid)§Goesting betekent zin.',
+    'Wat is <b>identiteit</b>?|wie je bent en waar je bij hoort|het nummer van je paspoort§Een paspoort is een identiteitsbewijs, niet je identiteit zelf.|je adres en je postcode§Je adres is waar je woont.|je lengte en je gewicht§Lengte is een kenmerk van je lichaam.',
+    'Hoe kan taal bij je identiteit horen?|Met je taal laat je zien bij welke groep of streek je hoort.|Taal heeft niets met wie je bent te maken.§Je taal zegt juist veel over waar je bij hoort.|Alleen je naam hoort bij je identiteit.§Ook je taal hoort erbij.|Alleen volwassenen hebben een identiteit.§Ook kinderen hebben een identiteit.',
+    'Wat betekent <b>plezant</b>?|leuk|duur§Plezant betekent leuk.|vervelend§Dat is juist ambetant.|lekker§Plezant betekent leuk.',
+    'Wat is de <b>Taalunie</b>?|de organisatie van Nederland, Vlaanderen en Suriname voor de Nederlandse taal|een vakbond voor alle leraren Nederlands§De Taalunie werkt aan de Nederlandse taal.|een school waar je vreemde talen leert§De Taalunie is geen school.|een woordenboek met Nederlandse woorden§De Taalunie maakt onder meer de Woordenlijst.',
+    'Wie maakt de officiële Woordenlijst Nederlandse Taal (het Groene Boekje)?|de Taalunie|de Nederlandse regering alleen§Ook Vlaanderen en Suriname doen mee, via de Taalunie.|een grote uitgeverij§De officiële woordenlijst komt van de Taalunie.|de leraren van Nederland§Leraren gebruiken de lijst, maar maken hem niet.',
+    'Een Vlaamse vriend zegt: <i>Dat is echt ambetant.</i> Wat bedoelt hij?|Dat is echt vervelend.|Dat is echt leuk.§Dat is plezant.|Dat is echt duur.§Ambetant betekent vervelend.|Dat is echt lekker.§Ambetant betekent vervelend.',
+    'Waarom zou iemand zijn dialect blijven spreken, ook als hij standaardtaal kent?|omdat het bij zijn streek en familie hoort|omdat hij geen standaardtaal kan§Hij kent de standaardtaal juist wel.|omdat het moet van de gemeente§Dat moet niet.|omdat dialect korter en sneller te zeggen is§Dat is niet de reden.',
+    'Welke zin is een mening en geen feit?|Vlaams Nederlands klinkt mooier dan Nederlands uit Nederland.|In Vlaanderen spreken mensen Nederlands.§Dat is een feit.|In Suriname is Nederlands een officiële taal.§Dat is een feit.|De Taalunie maakt de Woordenlijst.§Dat is een feit.',
+    'Wat is een <b>frietkot</b>?|een kraam waar je friet koopt|een kamer voor studenten§Dat is een kot.|een keukenkastje§Een frietkot is een kraam of zaakje.|een frituurpan§Een frietkot is een kraam of zaakje.',
+    'Waarom heten varianten als het Vlaams Nederlands en het Surinaams Nederlands allemaal Nederlands?|Ze hebben dezelfde grammatica en bijna dezelfde woorden.|Ze klinken in elk land precies hetzelfde.§De uitspraak verschilt juist.|Ze hebben precies dezelfde woorden.§Sommige woorden verschillen.|Alle mensen die ze spreken, wonen in Nederland.§Ze worden in verschillende landen gesproken.',
+    'Je verhuist van Groningen naar Limburg. Wat merk je misschien aan de taal?|Mensen gebruiken andere woorden en praten met een andere klank.|Mensen spreken daar geen Nederlands.§In Limburg spreken mensen ook Nederlands.|Je mag daar je eigen dialect niet spreken.§Je mag altijd je eigen manier van praten houden.|Er is geen enkel verschil met het Gronings.§Er zijn vaak verschillen in klank en woorden.',
+    'Wat bedoelen mensen met <b>accent</b>?|de manier waarop je klanken uitspreekt|de klemtoon op één lettergreep van een woord§Dat is ook een betekenis, maar hier gaat het om uitspraak.|een teken op een letter§Dat is een accentteken, zoals in café.|de snelheid van je praten§Accent gaat over je klanken.',
+    'Heeft iedereen een accent?|Ja, iedereen spreekt met een eigen klank.|Nee, alleen mensen uit het buitenland.§Ook mensen uit Nederland hebben een accent.|Nee, alleen mensen met een dialect.§Ook wie standaardtaal spreekt, heeft een accent.|Nee, alleen kinderen.§Iedereen heeft een accent.',
+    'Wat betekent <b>kot</b> voor een Vlaamse student?|een studentenkamer|een kast voor je kleren§Een kot is een kamer.|een kat die op straat woont§Een kot is een kamer.|een kraam op de markt§Een kot is een kamer.',
+    'Welke uitspraak past bij taal en identiteit?|Je kunt meerdere talen spreken en ze kunnen allemaal bij je horen.|Je mag maar één taal echt de jouwe noemen.§Meerdere talen kunnen bij je horen.|Wie twee talen spreekt, hoort nergens bij.§Je kunt bij meer groepen horen.|Je identiteit verandert nooit, je hele leven niet.§Je identiteit kan groeien en veranderen.'
   ]);
 })();
 
@@ -10290,6 +10476,7 @@ const NIET_DOEN = {
   relaties:'Verbeter niet elk woord; prijs het als je kind een nieuw woord probeert.',
   vorming:'Leer geen losse regels zonder voorbeelden; werk vanuit woorden die je kind kent.',
   figuurlijk:'Neem uitdrukkingen niet voor lief; vraag of je kind ze echt begrijpt.',
+  taalvariatie:'Verbeter dialect, streektaal of thuistaal niet als fout; praat er samen over hoe woorden ergens anders klinken.',
   schooltaal:'Vertaal opdrachten niet meteen naar gewone taal; laat eerst zelf proberen wat er gevraagd wordt.',
   klanken:'Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.',
   regels:'Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.',

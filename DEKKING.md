@@ -1,6 +1,6 @@
 # Dekking van het Referentiekader taal
 
-Automatisch gemaakt met `node tools/dekking.js`. **405 leerdoelen**, 155 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
+Automatisch gemaakt met `node tools/dekking.js`. **411 leerdoelen**, 155 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
 
 ## Leerdoelen per niveau en domein
 
@@ -8,12 +8,12 @@ Automatisch gemaakt met `node tools/dekking.js`. **405 leerdoelen**, 155 leestek
 |---|---|---|---|---|---|---|
 | 1 | Groep 3 | 24 | 6 | 7 | 5 | 42 |
 | 2 | Groep 4 | 10 | 5 | 10 | 6 | 31 |
-| 3 | Groep 5 | 11 | 8 | 6 | 8 | 33 |
-| 4 | Groep 6 | 10 | 9 | 6 | 9 | 34 |
-| 5 | 1F | 9 | 9 | 8 | 9 | 35 |
-| 6 | 2F | 9 | 9 | 7 | 9 | 34 |
-| 7 | 2F | 9 | 9 | 7 | 8 | 33 |
-| 8 | 2F | 9 | 9 | 7 | 9 | 34 |
+| 3 | Groep 5 | 11 | 9 | 6 | 8 | 34 |
+| 4 | Groep 6 | 10 | 10 | 6 | 9 | 35 |
+| 5 | 1F | 9 | 10 | 8 | 9 | 36 |
+| 6 | 2F | 9 | 10 | 7 | 9 | 35 |
+| 7 | 2F | 9 | 10 | 7 | 8 | 34 |
+| 8 | 2F | 9 | 10 | 7 | 9 | 35 |
 | 9 | 2F → 3F | 10 | 9 | 5 | 8 | 32 |
 | 10 | 3F | 9 | 9 | 6 | 8 | 32 |
 | 11 | 3F | 9 | 9 | 6 | 8 | 32 |
@@ -41,6 +41,7 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Woorden: Woordvorming | Woordenschat: woordvorming | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Woorden: Uitdrukkingen | Woordenschat: figuurlijk taalgebruik |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 1 |
 | Woorden: Schooltaal en vaktaal | Woordenschat: schooltaal en vaktaal (4 Begrippenlijst) |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 4 |
+| Woorden: Taal en taalvariatie | ? | – | – | 1 | 1 | 1 | 1 | 1 | 1 | – | – | – | – |
 | Spelling: Klanken en letters | 4 Taalverzorging: spelling (klank-tekenkoppeling) | 6 | 8 | 1 | 1 |  |  |  |  |  |  |  |  |
 | Spelling: Spellingregels | 4 Taalverzorging: spellingregels |  | 1 | 3 | 2 | 1 | 2 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Spelling: Werkwoordspelling | 4 Taalverzorging: werkwoordspelling |  |  | 1 | 2 | 4 | 3 | 3 | 3 | 2 | 2 | 2 | 2 |
@@ -53,7 +54,7 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Zinnen: Tekst schrijven | 3 Schrijfvaardigheid |  | 1 | 2 | 2 | 2 | 4 | 2 | 3 | 2 | 3 | 3 | 2 |
 | Zinnen: Spreken en gesprekken | 1.1/1.3 Mondelinge taalvaardigheid: gesprekken en spreken (om de twee niveaus) |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
-Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op een hoger niveau terug in een breder leerdoel (bijvoorbeeld zinsdelen in "Zinsdelen benoemen" of klanken in de spellingleerdoelen).
+Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op een hoger niveau terug in een breder leerdoel (bijvoorbeeld zinsdelen in "Zinsdelen benoemen" of klanken in de spellingleerdoelen).
 
 ## Niveau 1 · Groep 3 · Leren lezen en schrijven
 
@@ -182,6 +183,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Voorvoegsels: on-, ver-, be-, her- _(Woordvorming)_
 - Uitdrukkingen (1) _(Uitdrukkingen)_
 - Verwarwoorden: leren of lenen, liggen of leggen _(Woord in de zin)_
+- Woorden uit andere talen _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -229,6 +231,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Uitdrukkingen (2) _(Uitdrukkingen)_
 - Woorden in opdrachten (1) _(Schooltaal en vaktaal)_
 - Verwarwoorden: kennen of kunnen, als of dan _(Woord in de zin)_
+- Formeel en informeel: je of u _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -276,6 +279,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Spreekwoorden _(Uitdrukkingen)_
 - Woorden in opdrachten (2) _(Schooltaal en vaktaal)_
 - Woorden voor gevoel en karakter _(Woordbetekenis)_
+- Talen en streektalen in Nederland _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -325,6 +329,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Uitdrukkingen in de krant _(Uitdrukkingen)_
 - Vaktaal bij teksten _(Schooltaal en vaktaal)_
 - Verwarwoorden: dankzij of door, ondanks, enkel _(Woord in de zin)_
+- Taal verandert: nieuwe en oude woorden _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -373,6 +378,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Uitdrukkingen en beeldspraak _(Uitdrukkingen)_
 - Woorden uit zaakvakken _(Schooltaal en vaktaal)_
 - Verwarwoorden: bijna of zowat, irriteren, nauwelijks _(Woord in de zin)_
+- Jongerentaal, straattaal en register _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -420,6 +426,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Vaste combinaties en uitdrukkingen _(Uitdrukkingen)_
 - Woorden voor tekstanalyse _(Schooltaal en vaktaal)_
 - Formeel of informeel: het goede register _(Woordbetekenis)_
+- Nederlands in Vlaanderen en taal en identiteit _(Taal en taalvariatie)_
 
 **Spelling**
 
