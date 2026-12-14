@@ -17,6 +17,21 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
       return p.length===4&&l.size===4&&r.size===4?'ok':'paren '+p.length },id);
     ok(r==='ok',id+': koppelvraag met vier verschillende paren ('+r+')');
   }
+  // niveau 8-9 (ronde 11): vaste koppelparen, en creatief schrijven heeft 8 opdrachten per niveau
+  for(const id of ['W8.figuurlijk','Z8.discussie','Z9.zinsbouw']){
+    const r=await p.evaluate(id=>{ const ld=LD[id]; if(!ld.koppel) return 'geen koppel'; const v=vormen(ld); if(v.filter(x=>x==='koppel').length<2) return 'koppel te weinig';
+      const k=ld.koppel(null,RNG(5)); const l=new Set(k.paren.map(x=>x[0])), r=new Set(k.paren.map(x=>x[1])); return k.paren.length===4&&l.size===4&&r.size===4?'ok':'paren '+k.paren.length },id);
+    ok(r==='ok',id+': koppelvorm met vier paren, vaker aan de beurt ('+r+')');
+  }
+  const mc89=await p.evaluate(()=>[8,9].map(n=>{ const l=LDS.filter(x=>x.niv===n&&x.dom!=='L'); return Math.round(100*l.reduce((s,x)=>{ const v=vormen(x); return s+v.filter(y=>y==='mc').length/v.length },0)/l.length) }));
+  ok(mc89.every(x=>x<=50),'meerkeuze niveau 8 en 9 hoogstens 50% ('+mc89.join('% en ')+'%)');
+  const cr=await p.evaluate(()=>[3,4,5,6,7,8].map(n=>(OPDR_TAKEN['Z'+n+'.creatief']||[]).length));
+  ok(cr.every(x=>x>=8),'creatief schrijven: 8 opdrachten per niveau ('+cr.join(',')+')');
+  // koppelen op de telefoon: kopjes boven de twee rijtjes
+  for(let i=0;i<40;i++){ await p.evaluate(()=>{ startOefen({modus:'ld',niv:8,ld:'Z8.discussie'}) }); await p.waitForTimeout(60); if(await p.evaluate(()=>Q&&Q.it&&Q.it.vorm==='koppel')) break }
+  const kk=await p.evaluate(()=>[...document.querySelectorAll('.kopkop')].map(x=>x.textContent));
+  ok(kk.join('|')==='Vragen|Antwoorden','koppelvraag heeft de kopjes Vragen en Antwoorden ('+kk.join('|')+')');
+  ok(await p.evaluate(()=>[...document.querySelectorAll('.kp.rechts')].every(b=>/^[A-Z]/.test(b.textContent)||b.textContent.trim().split(/\s+/).length<3)),'antwoorden die een zin zijn, beginnen met een hoofdletter');
   let kop=false;
   for(let i=0;i<40&&!kop;i++){ await p.evaluate(()=>{ startOefen({modus:'ld',niv:12,ld:'L12.fictie'}) }); await p.waitForTimeout(60); kop=await p.evaluate(()=>Q&&Q.it&&Q.it.vorm==='koppel') }
   ok(kop,'L12.fictie komt ook als koppelvraag in het oefenen');
