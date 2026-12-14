@@ -1,7 +1,7 @@
 {
  "versie": 1,
  "vak": "taal",
- "bijgewerkt": "2026-12-12",
+ "bijgewerkt": "2026-12-14",
  "begrippen": {
   "klinker": {
    "uitleg": "Een klank die je met open mond maakt, zoals a, e, i, o, u, aa, oe en ei.",
@@ -384,6 +384,13 @@
    "niv": 6,
    "ook": [
     "begrijpend-lezen"
+   ]
+  },
+  "samenhang": {
+   "uitleg": "Hoe zinnen en alinea's op elkaar aansluiten, bijvoorbeeld met signaalwoorden en verwijswoorden. Dan kun je een tekst makkelijk volgen.",
+   "niv": 6,
+   "ook": [
+    "samenhangend"
    ]
   }
  }
