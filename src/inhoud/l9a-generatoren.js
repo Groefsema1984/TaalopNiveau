@@ -14,7 +14,7 @@
 
   // ---------- W1.vorming: twee woorden worden één woord ----------
   const SAMEN=[['regen','jas'],['boom','hut'],['zon','bril'],['ijs','beer'],['school','tas'],['brood','trommel'],['vuur','toren'],['kerst','boom'],['sneeuw','pop'],['hand','doek'],['bad','kamer'],['fiets','bel'],['tuin','hek'],['vis','kom'],['melk','fles'],['deur','bel'],['appel','taart'],['speel','tuin'],['boek','winkel'],['zand','kasteel'],['hoofd','pijn'],['dak','goot'],['kaas','plank'],['vlinder','net']];
-  erbij('W1.vorming',SAMEN.map(([a,b])=>`Welk woord maak je van <b>${a}</b> + <b>${b}</b>?|${a}${b}|${b}${a}§Het eerste stukje komt vooraan: ${a} + ${b}.|${a} ${b}§Van twee woorden maak je één woord: je schrijft ze aan elkaar.|${a}§Er hoort nog ${b} bij: ${a} + ${b}.`));
+  erbij('W1.vorming',SAMEN.map(([a,b])=>`Welk woord maak je van <b>${a}</b> + <b>${b}</b>?|${a}${b}|${b}${a}§Het eerste stukje komt vooraan: ${a} + ${b}.|${a} ${b}§Van twee woorden maak je één woord. Je schrijft het aan elkaar.|${a}§Er hoort nog ${b} bij: ${a} + ${b}.`));
 
   // ---------- W4.vorming: -baar, -loos, -heid ----------
   const BAAR=[['drinkbaar','drinken'],['leesbaar','lezen'],['draagbaar','dragen'],['wasbaar','wassen'],['breekbaar','breken'],['buigbaar','buigen'],['hoorbaar','horen'],['betaalbaar','betalen'],['opvouwbaar','opvouwen'],['afsluitbaar','afsluiten'],['verplaatsbaar','verplaatsen'],['herkenbaar','herkennen'],['voorspelbaar','voorspellen'],['oplaadbaar','opladen']];
@@ -37,7 +37,7 @@
   const S1=[['Ik zie een vis.',''],['De bal is rood.',''],['Tim heeft een kat.',''],['Wij gaan naar het bos.',''],['Papa kookt soep.',''],['De zon is warm.',''],['Ik ben zes jaar.',''],['Oma woont in Utrecht.','Utrecht'],['Mijn hond heet Max.','Max'],['De boom is hoog.',''],['Ik eet een peer.',''],['Lies speelt met Bas.','Bas'],['De maan is wit.',''],['Wij zingen een lied.',''],['Ik heb een rode jas.',''],['De koe geeft melk.',''],['Noor gaat naar school.',''],['De vis zwemt in de sloot.',''],['Ik woon in Heiloo.','Heiloo'],['De muis is klein.',''],['Kim leest een boek.',''],['Ik drink thee.',''],['Het paard rent hard.',''],['Opa heeft een boot.','']];
   erbij('S1.leestekens',S1.map(([z,n])=>{ const klein=z.charAt(0).toLowerCase()+z.slice(1), geenPunt=z.slice(0,-1);
     const derde=n?`|${z.replace(n,n.toLowerCase())}§${n} is een naam. Een naam krijgt altijd een hoofdletter.`:'';
-    return `Welke zin is goed geschreven?|${z}|${klein}§Een zin begint met een hoofdletter.|${geenPunt}§Aan het eind van een zin staat een punt.${derde}` }));
+    return `Welke zin is goed geschreven?|${z}|${klein}§Een zin begint met een hoofdletter.|${geenPunt}§Achter een zin staat een punt.${derde}` }));
 
   // ---------- S3.leestekens: punt, vraagteken, uitroepteken ----------
   const VRAAG=['Waar woon jij','Hoe laat is het','Ga je mee naar buiten','Heb jij mijn pen gezien','Wanneer ben je jarig','Wat eet jij het liefst','Kun je me helpen','Waarom huil je'];
@@ -55,7 +55,7 @@
   // [begin, a, b, c, slot]
   const OPS=[['In mijn tas zitten','boeken','een etui','een appel',''],['Op de boerderij wonen','koeien','geiten','kippen',''],['Wij spelen','voetbal','tikkertje','verstoppertje',''],['Mijn lievelingskleuren zijn','blauw','groen','geel',''],['Op het strand vind je','schelpen','zand','kwallen',''],['In de klas staan','tafels','stoelen','kasten',''],['Voor de taart heb je','meel','suiker','eieren','nodig'],['Oma breit','sjaals','mutsen','wanten',''],['In de zomer eten we','ijs','aardbeien','meloen',''],['Ik ga met','Sam','Lisa','Mo','naar de film'],['We zagen','leeuwen','olifanten','apen','in de dierentuin'],['In het bos groeien','eiken','beuken','dennen',''],['Bij het ontbijt eet ik','brood','yoghurt','fruit',''],['Noor speelt','piano','gitaar','drums',''],['Ik neem','een handdoek','zonnebrand','een boek','mee'],['In de zee zwemmen','vissen','krabben','zeehonden',''],['We gaan naar','Parijs','Rome','Berlijn','']];
   erbij('S4.leestekens',OPS.map(([v,a,b,c,s])=>{ const st=s?' '+s:''; const w=v.split(' ').pop();
-    return `Welke zin is goed?|${v} ${a}, ${b} en ${c}${st}.|${v} ${a} ${b} en ${c}${st}.§Bij een opsomming komt er een komma tussen de dingen die je opsomt.|${v}, ${a} ${b} en ${c}${st}.§Na ${w} komt geen komma. De komma staat tussen de dingen die je opsomt.` }));
+    return `Welke zin is goed?|${v} ${a}, ${b} en ${c}${st}.|${v} ${a} ${b} en ${c}${st}.§Bij een opsomming komt een komma tussen de dingen.|${v}, ${a} ${b} en ${c}${st}.§Na ${w} komt geen komma. De komma staat tussen de dingen die je opsomt.` }));
 
   // ---------- Z1.woordsoort: tik het ding of dier aan ----------
   erbij('Z1.woordsoort',[

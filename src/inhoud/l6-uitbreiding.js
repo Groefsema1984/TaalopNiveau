@@ -5,28 +5,28 @@
 
 // ---------------- Woordenschat ----------------
 P({id:'W1.groep',niv:1,dom:'W',sub:'relaties',naam:'Welk woord hoort er niet bij?',flits:true,
-  uitleg:'Kijk wat de woorden samen hebben. Zijn het dieren, kleuren, eten of dingen om te spelen? Het woord dat niet in die groep past, hoort er niet bij.'},[
- 'Welk woord hoort er niet bij: appel, peer, banaan, stoel?|stoel|appel§Appel, peer en banaan zijn fruit.|peer§Peer is fruit, net als appel en banaan.|banaan§Banaan is fruit, net als appel en peer.',
- 'Welk woord hoort er niet bij: rood, blauw, geel, hond?|hond|rood§Rood, blauw en geel zijn kleuren.|blauw§Blauw is een kleur, net als rood en geel.|geel§Geel is een kleur, net als rood en blauw.',
- 'Welk woord hoort er niet bij: koe, varken, schaap, fiets?|fiets|koe§Koe, varken en schaap zijn dieren op de boerderij.|schaap§Een schaap is een boerderijdier, net als koe en varken.|varken§Een varken is een boerderijdier, net als koe en schaap.',
- 'Welk woord hoort er niet bij: broek, jas, trui, lepel?|lepel|broek§Broek, jas en trui zijn kleren.|jas§Een jas is kleding, net als broek en trui.|trui§Een trui is kleding, net als broek en jas.',
- 'Welk woord hoort er niet bij: auto, bus, trein, boom?|boom|auto§Auto, bus en trein zijn voertuigen.|bus§Een bus is een vervoermiddel, net als auto en trein.|trein§Een trein is een vervoermiddel, net als auto en bus.',
- 'Welk woord hoort er niet bij: oog, neus, mond, tafel?|tafel|oog§Oog, neus en mond zitten in je gezicht.|neus§De neus is een deel van je gezicht, net als oog en mond.|mond§De mond is een deel van je gezicht, net als oog en neus.',
- 'Welk woord hoort er niet bij: bal, pop, blokken, brood?|brood|bal§Bal, pop en blokken zijn speelgoed.|pop§Een pop is speelgoed, net als bal en blokken.|blokken§Blokken zijn speelgoed, net als bal en pop.',
- 'Welk woord hoort er niet bij: zon, maan, ster, schoen?|schoen|zon§Zon, maan en sterren zie je aan de hemel.|maan§De maan zie je aan de hemel, net als zon en sterren.|ster§Een ster zie je aan de hemel, net als zon en maan.',
+  uitleg:'Kijk wat de woorden samen hebben. Zijn het dieren, kleuren, eten of speelgoed? Welk woord past niet in die groep?'},[
+ 'Wat hoort er niet bij? Appel, peer, banaan, stoel.|stoel|appel§Appel, peer en banaan zijn fruit.|peer§Peer is fruit, net als appel en banaan.|banaan§Banaan is fruit, net als appel en peer.',
+ 'Wat hoort er niet bij? Rood, blauw, geel, hond.|hond|rood§Rood, blauw en geel zijn kleuren.|blauw§Blauw is ook een kleur.|geel§Geel is ook een kleur.',
+ 'Wat hoort er niet bij? Koe, varken, schaap, fiets.|fiets|koe§Koe, varken en schaap wonen op de boerderij.|schaap§Een schaap is ook een boerderijdier.|varken§Een varken is ook een boerderijdier.',
+ 'Wat hoort er niet bij? Broek, jas, trui, lepel.|lepel|broek§Broek, jas en trui zijn kleren.|jas§Een jas is ook kleding.|trui§Een trui is ook kleding.',
+ 'Wat hoort er niet bij? Auto, bus, trein, boom.|boom|auto§Auto, bus en trein zijn voertuigen.|bus§Een bus is ook een vervoermiddel.|trein§Een trein is ook een vervoermiddel.',
+ 'Wat hoort er niet bij? Oog, neus, mond, tafel.|tafel|oog§Oog, neus en mond zitten in je gezicht.|neus§De neus zit ook in je gezicht.|mond§De mond zit ook in je gezicht.',
+ 'Wat hoort er niet bij? Bal, pop, blokken, brood.|brood|bal§Bal, pop en blokken zijn speelgoed.|pop§Een pop is ook speelgoed.|blokken§Blokken zijn speelgoed, net als bal en pop.',
+ 'Wat hoort er niet bij? Zon, maan, ster, schoen.|schoen|zon§Zon, maan en sterren staan aan de hemel.|maan§De maan zie je aan de hemel.|ster§Een ster zie je aan de hemel.',
 ]);
 P({id:'W2.groep',niv:2,dom:'W',sub:'relaties',naam:'Het woord voor de hele groep',flits:true,
-  uitleg:'Sommige woorden zijn een naam voor een hele groep. Appel, peer en kers zijn allemaal fruit. "Fruit" is het groepswoord.'},[
- 'Hamer, zaag en schroevendraaier zijn allemaal …|gereedschap|speelgoed§Met speelgoed speel je; hiermee maak je iets.|keukenspullen§In de keuken gebruik je pannen en lepels, geen zaag.|meubels§Meubels zijn bijvoorbeeld stoelen en kasten.',
- 'Tulp, roos en zonnebloem zijn allemaal …|bloemen|bomen§Een boom is veel groter en heeft een stam.|groenten§Groenten eet je, zoals sla en wortel. Een tulp eet je niet.|dieren§Dieren leven en bewegen. Een roos is een plant.',
- 'Mus, merel en duif zijn allemaal …|vogels|vissen§Vissen zwemmen; deze dieren vliegen.|insecten§Insecten hebben zes poten, zoals een mier of bij.|huisdieren§Huisdieren wonen bij mensen in huis, zoals een hond of kat.',
- 'Stoel, kast en bank zijn allemaal …|meubels|gereedschap§Gereedschap gebruik je om te klussen, zoals een hamer.|kleren§Kleren trek je aan, zoals een broek of trui.|speelgoed§Met speelgoed speel je, zoals een bal of pop.',
- 'Viool, trommel en gitaar zijn allemaal …|muziekinstrumenten|speelgoed voor kinderen§Je kunt ermee spelen, maar ze maken muziek.|gereedschap om te klussen§Gereedschap gebruik je om te klussen, zoals een hamer.|sporten§Sporten zijn bijvoorbeeld voetbal en tennis.',
- 'Wortel, sla en spinazie zijn allemaal …|groenten|fruit§Fruit is zoet, zoals een appel; dit zijn groenten.|bloemen§Bloemen zijn planten die mooi bloeien, zoals een tulp.|snoep§Snoep is zoet, zoals drop en chocola.',
- 'Voetbal, hockey en tennis zijn allemaal …|sporten|spelletjes op de computer§Spelletjes op de computer speel je op een scherm. Deze sporten doe je buiten of in een zaal.|vakken op school§Vakken op school zijn bijvoorbeeld rekenen en taal.|feesten§Feesten zijn bijvoorbeeld een verjaardag of Sinterklaas.',
+  uitleg:'Sommige woorden noemen een hele groep. Appel, peer en kers zijn allemaal fruit. "Fruit" is het groepswoord.'},[
+ 'Hamer, zaag en schroevendraaier zijn allemaal …|gereedschap|speelgoed§Met speelgoed speel je; hiermee maak je iets.|keukenspullen§In de keuken gebruik je pannen en lepels.|meubels§Meubels zijn bijvoorbeeld stoelen en kasten.',
+ 'Tulp, roos en zonnebloem zijn allemaal …|bloemen|bomen§Een boom is groter en heeft een stam.|groenten§Groenten eet je, zoals sla en wortel. Een tulp eet je niet.|dieren§Dieren leven en bewegen. Een roos is een plant.',
+ 'Mus, merel en duif zijn allemaal …|vogels|vissen§Vissen zwemmen; deze dieren vliegen.|insecten§Insecten hebben zes poten, zoals een mier.|huisdieren§Huisdieren wonen bij mensen. Denk aan een hond.',
+ 'Stoel, kast en bank zijn allemaal …|meubels|gereedschap§Met gereedschap klus je, zoals met een hamer.|kleren§Kleren trek je aan, zoals een broek.|speelgoed§Met speelgoed speel je, zoals met een bal.',
+ 'Viool, trommel en gitaar zijn allemaal …|muziekinstrumenten|speelgoed voor kinderen§Je kunt ermee spelen, maar ze maken muziek.|gereedschap om te klussen§Met gereedschap klus je, zoals met een hamer.|sporten§Sporten zijn bijvoorbeeld voetbal en tennis.',
+ 'Wortel, sla en spinazie zijn allemaal …|groenten|fruit§Fruit is zoet, zoals een appel. Dit zijn groenten.|bloemen§Bloemen bloeien mooi, zoals een tulp.|snoep§Snoep is zoet, zoals drop en chocola.',
+ 'Voetbal, hockey en tennis zijn allemaal …|sporten|spelletjes op de computer§Computerspelletjes speel je op een scherm. Deze sporten doe je buiten of binnen.|vakken op school§Vakken op school zijn bijvoorbeeld rekenen en taal.|feesten§Feesten zijn bijvoorbeeld een verjaardag of Sinterklaas.',
  'Maandag, woensdag en zondag zijn allemaal …|dagen|maanden§Maanden zijn januari, februari enzovoort.|seizoenen§De seizoenen zijn lente, zomer, herfst en winter.|feestdagen§Feestdagen zijn bijvoorbeeld Kerstmis en Koningsdag.',
- 'Rood, blauw en geel zijn allemaal …|kleuren|vormen§Een vorm is bijvoorbeeld een cirkel of een vierkant.|dieren§Dieren leven en bewegen, zoals een hond.|letters§Letters zijn a, b, c enzovoort.',
- 'Broek, trui en jas zijn allemaal …|kleren|meubels§Meubels zijn bijvoorbeeld een stoel en een kast.|eten§Eten stop je in je mond, zoals brood.|speelgoed§Met speelgoed speel je, zoals een bal of pop.',
+ 'Rood, blauw en geel zijn allemaal …|kleuren|vormen§Een cirkel en een vierkant zijn vormen.|dieren§Dieren leven en bewegen, zoals een hond.|letters§Letters zijn a, b, c enzovoort.',
+ 'Broek, trui en jas zijn allemaal …|kleren|meubels§Meubels zijn bijvoorbeeld een stoel en een kast.|eten§Eten stop je in je mond, zoals brood.|speelgoed§Met speelgoed speel je, zoals met een bal.',
  'Hond, kat en konijn zijn allemaal …|huisdieren|wilde dieren§Wilde dieren wonen niet bij mensen in huis.|vogels§Vogels hebben veren en vleugels, zoals een mus.|vissen§Vissen leven in het water.',
  'Januari, mei en oktober zijn allemaal …|maanden|dagen§Dagen zijn maandag, dinsdag enzovoort.|seizoenen§De seizoenen zijn lente, zomer, herfst en winter.|feestdagen§Feestdagen zijn bijvoorbeeld Kerstmis en Koningsdag.',
 ]);
@@ -38,7 +38,7 @@ P({id:'W3.verwar',niv:3,dom:'W',sub:'context',naam:'Verwarwoorden: leren of lene
  'Kies het goede woord: "De kat ___ in de zon."|ligt|legt§De kat doet niets neer; hij is plat: liggen.|ligd§Hij ligt eindigt op een t: stam lig + t.',
  'Kies het goede woord: "Wil jij de borden op tafel ___?"|zetten|zitten§Borden kunnen niet zitten; je plaatst ze: zetten.|zitte§Zitte bestaat niet. Iets neerzetten is zetten.',
  'Kies het goede woord: "Ik ga op de bank ___."|zitten|zetten§Jij zelf gaat zitten. Iets anders neerplaatsen is zetten.|zet§Zet gebruik je als je iets neerzet. Zelf op de bank gaan is zitten.',
- 'Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."|lenen|leren§Leren is kennis opdoen; een pen krijg je tijdelijk: lenen.|leenen§Lenen schrijf je met één e: le-nen, want de e staat aan het eind van de klankgroep.',
+ 'Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."|lenen|leren§Leren is kennis opdoen; een pen krijg je tijdelijk: lenen.|leenen§Lenen schrijf je met één e: le-nen. De e staat aan het eind van de klankgroep.',
  'Kies het goede woord: "Mijn sleutels ___ op het kastje."|liggen|leggen§Ze worden niet neergelegd; ze zijn daar al: liggen.|liggen gaan§Liggen gaan zeg je niet. Sleutels liggen gewoon ergens: ze liggen.',
 ]);
 P({id:'W4.verwar',niv:4,dom:'W',sub:'context',naam:'Verwarwoorden: kennen of kunnen, als of dan',
@@ -64,7 +64,7 @@ P({id:'W5.gevoel',niv:5,dom:'W',sub:'betekenis',naam:'Woorden voor gevoel en kar
  'Je verheugt je erg op een feest. Je bent …|enthousiast|onverschillig§Onverschillig: het kan je niets schelen.|teleurgesteld§Teleurgesteld ben je als iets tegenvalt.|bezorgd§Bezorgd ben je als je je zorgen maakt.',
 ]);
 P({id:'W6.verwar',niv:6,dom:'W',sub:'context',naam:'Verwarwoorden: dankzij of door, ondanks, enkel',
-  uitleg:'Dankzij gebruik je bij iets positiefs (dankzij jouw hulp), door bij iets negatiefs of neutraals (door de regen). Ondanks = hoewel er iets in de weg zat. Enkel = alleen. Enige = er is er maar één. Sommige = een paar.'},[
+  uitleg:'Dankzij gebruik je bij iets positiefs (dankzij jouw hulp). Door gebruik je bij iets negatiefs of neutraals (door de regen). Ondanks = hoewel er iets in de weg zat. Enkel = alleen. Enige = er is er maar één. Sommige = een paar.'},[
  'Kies het goede woord: "___ de file kwam ik te laat."|Door|Dankzij§Een file is niet positief; gebruik "door".|Ondanks§De file hield je juist op.',
  'Kies het goede woord: "___ jouw hulp is het gelukt!"|Dankzij|Door§"Door" mag ook, maar bij iets positiefs past "dankzij" beter.|Ondanks§Ondanks betekent: hoewel er iets tegen was.',
  'Kies het goede woord: "___ de regen gingen we toch naar het strand."|Ondanks|Dankzij§We gingen hoewel het regende: ondanks.|Door§Door betekent dat de regen de oorzaak is. Hier gingen ze juist toch, dus ondanks.',
@@ -143,34 +143,34 @@ P({id:'W12.literair',niv:12,dom:'W',sub:'schooltaal',naam:'Literaire en retorisc
 
 // ---------------- Spelling ----------------
 PO({id:'S1.beginklank',niv:1,dom:'S',sub:'klanken',naam:'Welke klank hoor je vooraan?',flits:true,tag:'klank',
-  uitleg:'Zeg het woord langzaam en luister naar de eerste klank: m-aan. De eerste klank is /m/.'},[
- 'Met welke letter begint <b>maan</b>?|m|n§Luister goed: m-aan, je lippen gaan op elkaar.|w§Bij de w tuiten je lippen. Bij maan druk je je lippen op elkaar: mmm.',
+  uitleg:'Zeg het woord langzaam. Hoor je de eerste klank? m-aan. De eerste klank is /m/.'},[
+ 'Met welke letter begint <b>maan</b>?|m|n§Luister goed: m-aan, je lippen gaan op elkaar.|w§Bij de w tuiten je lippen. Bij maan sluit je je lippen: mmm.',
  'Met welke letter begint <b>vis</b>?|v|f§Bij vis gebruik je de v.|w§Bij vis raken je tanden je onderlip: vvv. Bij de w doe je dat zachter.',
- 'Met welke letter begint <b>zon</b>?|z|s§Bij zon schrijf je een z.|n§Bij het woord zon zoem je met je tong achter je tanden: zzz.',
+ 'Met welke letter begint <b>zon</b>?|z|s§Bij zon schrijf je een z.|n§Bij zon zoem je: zzz.',
  'Met welke letter begint <b>boom</b>?|b|d§Bij de b gaan je lippen op elkaar.|p§Bij boom bromt je keel mee: b. Bij de p blaas je alleen lucht.',
  'Met welke letter begint <b>kat</b>?|k|t§Kat begint achter in je mond: k. De t maak je voor in je mond.|g§De g klinkt als schrapen. Kat begint met een korte k.',
- 'Met welke letter begint <b>dak</b>?|d|b§De d maak je met je tong achter je tanden.|t§Bij dak bromt je keel mee: d. Bij de t blaas je alleen lucht.',
+ 'Met welke letter begint <b>dak</b>?|d|b§De d maak je met je tong.|t§Bij dak bromt je keel mee: d. Bij de t blaas je alleen lucht.',
  'Met welke letter begint <b>roos</b>?|r|l§Bij de l blijft je tong omhoog. Bij roos rolt of schraapt de r.|w§Bij de w tuiten je lippen. Roos begint met de r.',
  'Met welke letter begint <b>huis</b>?|h|g§De g klinkt schraperig. Huis begint met een zachte zucht: h.|j§De j hoor je in jas. Huis begint met h.',
 ]);
 PO({id:'S2.v-f-z-s',niv:2,dom:'S',sub:'klanken',naam:'v of f, z of s',tag:'klank',
-  uitleg:'Aan het begin van een woord hoor je v en f, z en s soms bijna hetzelfde. Aan het eind van een woord schrijf je altijd f of s (lief, huis). Wordt het woord langer, dan komt de v of z vaak terug: lieve, huizen.'},[
- 'Hoe schrijf je het? "Ik heb een ___ (lie?) konijn."|lief|liev§Aan het eind van een woord schrijf je nooit een v.|lieff§Aan het eind van een woord staat nooit ff. Je schrijft lief met één f.',
- 'Hoe schrijf je het? "Mijn ___ (hui?) is groot."|huis|huiz§Aan het eind schrijf je s, ook al is het meervoud huizen.|huiss§Aan het eind van een woord staat nooit ss. Je schrijft huis met één s.',
+  uitleg:'Vooraan klinken v en f soms bijna hetzelfde. Dat geldt ook voor z en s. Achteraan schrijf je f of s: lief, huis. Maak je het langer? Dan komt de v of z terug: huizen.'},[
+ 'Hoe schrijf je het? "Ik heb een ___ (lie?) konijn."|lief|liev§Achteraan schrijf je nooit een v.|lieff§Achteraan staat nooit ff. Je schrijft lief met één f.',
+ 'Hoe schrijf je het? "Mijn ___ (hui?) is groot."|huis|huiz§Achteraan schrijf je s: huis, maar huizen.|huiss§Achteraan staat nooit ss. Je schrijft huis met één s.',
  'Hoe schrijf je het? "Twee grote ___ (hui-en)."|huizen|huisen§In het meervoud komt de z terug.|huizzen§Na ui hoort één medeklinker: hui-zen.',
- 'Hoe schrijf je het? "De ___ (?ogel) zingt."|vogel|fogel§Vogel begint met een v.|vogul§Vogel spreek je uit als vo-gel, met een e in de tweede klankgroep.',
- 'Hoe schrijf je het? "Ik drink een glas ___ (?ap)."|sap|zapp§Sap begint met een s.|sapp§Na een korte klank aan het eind staat één p: sap.',
- 'Hoe schrijf je het? "Wat een ___ (?ware) tas!"|zware|sware§Zwaar begint met zw.|zwaare§Zwa-re: de a staat aan het eind van de klankgroep, dus één a.',
- 'Hoe schrijf je het? "Onze hond is heel ___ (bra?)."|braaf|braav§Aan het eind schrijf je een f.|braf§Braf heeft een korte a. Braaf heeft een lange aa, dus twee keer a.',
- 'Hoe schrijf je het? "Twee ___ (bra-e) honden."|brave|brafe§Als het woord langer wordt, komt de v terug: brave.|braave§Bra-ve: de a staat aan het eind van de klankgroep, dus één a.',
- 'Hoe schrijf je het? "De ___ (?ee) is groot."|zee|see§Zee begint met een z.|zeee§Zee schrijf je met twee e\'s, niet drie.',
+ 'Hoe schrijf je het? "De ___ (?ogel) zingt."|vogel|fogel§Vogel begint met een v.|vogul§Je klapt vo-gel. In gel staat een e.',
+ 'Hoe schrijf je het? "Ik drink een glas ___ (?ap)."|sap|zapp§Sap begint met een s.|sapp§Achteraan staat één p: sap.',
+ 'Hoe schrijf je het? "Wat een ___ (?ware) tas!"|zware|sware§Zwaar begint met zw.|zwaare§Zwa-re: de a staat achteraan, dus één a.',
+ 'Hoe schrijf je het? "Onze hond is heel ___ (bra?)."|braaf|braav§Aan het eind schrijf je een f.|braf§Braf heeft een korte a. Braaf heeft een lange aa: twee keer a.',
+ 'Hoe schrijf je het? "Twee ___ (bra-e) honden."|brave|brafe§Langer gemaakt komt de v terug: brave.|braave§Bra-ve: de a staat achteraan, dus één a.',
+ 'Hoe schrijf je het? "De ___ (?ee) is groot."|zee|see§Zee begint met een z.|zeee§Zee schrijf je met twee e\'s.',
  'Hoe schrijf je het? "Ik ga op de ___ (?iets)."|fiets|viets§Fiets begint met een f.|fietz§Aan het eind schrijf je een s.',
- 'Hoe schrijf je het? "Mijn ___ (nee?) is verkouden."|neef|neev§Aan het eind van een woord schrijf je nooit een v.|neeff§Aan het eind van een woord staat nooit ff. Je schrijft neef met één f.',
- 'Hoe schrijf je het? "Ik heb twee ___ (nee-en)."|neven|nefen§Als het woord langer wordt, komt de v terug: ne-ven.|neeven§Ne-ven: de e staat aan het eind van de klankgroep, dus één e.',
+ 'Hoe schrijf je het? "Mijn ___ (nee?) is verkouden."|neef|neev§Achteraan schrijf je nooit een v.|neeff§Achteraan staat nooit ff. Je schrijft neef met één f.',
+ 'Hoe schrijf je het? "Ik heb twee ___ (nee-en)."|neven|nefen§Langer gemaakt komt de v terug: ne-ven.|neeven§Ne-ven: de e staat achteraan, dus één e.',
  'Hoe schrijf je het? "Wij ___ (?ingen) een lied."|zingen|singen§Zingen begint met een z.|zinngen§Zingen heeft één n voor de g: zin-gen.',
 ]);
 PO({id:'S3.toonloos',niv:3,dom:'S',sub:'regels',naam:'De zwakke e: -el, -er, -en, be-, ge-, ver-',tag:'klankgroep',
-  uitleg:'In veel woorden hoor je een zwakke /u/ die je met een e schrijft: lep-el, bak-ker, be-zoek, ge-zin, ver-haal. Op het eind: -el, -er of -en, niet -ul of -ur.'},[
+  uitleg:'In veel woorden hoor je een zwakke /u/. Die schrijf je met een e: lep-el, bak-ker, be-zoek, ge-zin, ver-haal. Op het eind: -el, -er of -en, niet -ul of -ur.'},[
  'Hoe schrijf je het? "Ik eet met een ___ (lepul?)."|lepel|lepul§De zwakke klank schrijf je met een e.|leppel§Le-pel: de e staat aan het eind van de klankgroep. Daarom één p.',
  'Hoe schrijf je het? "De ___ (bakkur?) bakt brood."|bakker|bakkur§Je hoort uh aan het eind, maar je schrijft -er: bakker.|bakkar§Na een korte klank: kk. De zwakke klank: -er.',
  'Hoe schrijf je het? "We gaan op ___ (bu-zoek) bij oma."|bezoek|buzoek§Be- schrijf je met een e.|bizoek§Je hoort uh, maar je schrijft be-: bezoek.',
@@ -181,7 +181,7 @@ PO({id:'S3.toonloos',niv:3,dom:'S',sub:'regels',naam:'De zwakke e: -el, -er, -en
  'Hoe schrijf je het? "Ik ga ___ (wandulen)."|wandelen|wandulen§Je hoort uh, maar je schrijft -el-: wandelen.|wanndelen§Wandelen heeft één n: wan-de-len.',
 ]);
 PO({id:'S4.tie',niv:4,dom:'S',sub:'regels',naam:'Woorden met -tie, -sie en -cie',tag:'klank',
-  uitleg:'Aan het eind van veel woorden hoor je /sie/, maar je schrijft -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emulsie. Na een dubbele s: -ssie (discussie, commissie). Twijfel? Zoek het op.'},[
+  uitleg:'Aan het eind hoor je vaak /sie/. Je schrijft dan -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emulsie. Na een dubbele s: -ssie (discussie, commissie). Twijfel? Zoek het op.'},[
  'Hoe schrijf je het? "We gaan op ___ naar Frankrijk."|vakantie|vakansie§Je hoort /sie/, maar je schrijft -tie.|vakancie§De klank tsie aan het eind schrijf je als -tie: vakantie.',
  'Hoe schrijf je het? "De ___ regelt het verkeer."|politie|polisie§De klank tsie aan het eind schrijf je als -tie: politie.|policie§De klank tsie aan het eind schrijf je als -tie: politie.',
  'Hoe schrijf je het? "Op de website staat veel ___."|informatie|informasie§De klank tsie aan het eind schrijf je als -tie: informatie.|informacie§De klank tsie aan het eind schrijf je als -tie: informatie.',
@@ -192,7 +192,7 @@ PO({id:'S4.tie',niv:4,dom:'S',sub:'regels',naam:'Woorden met -tie, -sie en -cie'
  'Hoe schrijf je het? "Mijn ___ is dat het lukt."|intuïtie|intuïsie§De klank tsie aan het eind schrijf je als -tie: intuïtie.|intuitie§Let op het trema: intu-ï-tie.',
 ]);
 P({id:'S5.meervoud',niv:5,dom:'S',sub:'leenwoorden',naam:'Meervoud: -s, -\'s of -en',tag:'tussenn',
-  uitleg:'Meervoud met -en (boeken, katten) of -s (tafels, jongens). Eindigt het woord op a, i, o, u of y, dan apostrof + s, zodat de klank lang blijft: auto\'s, menu\'s, baby\'s. Eindigt het op ee, dan -ën met trema: zeeën, ideeën.'},[
+  uitleg:'Meervoud met -en (boeken, katten) of -s (tafels, jongens). Eindigt het woord op a, i, o, u of y? Dan schrijf je apostrof + s. Zo blijft de klank lang: auto\'s, menu\'s, baby\'s. Eindigt het op ee, dan -ën met trema: zeeën, ideeën.'},[
  'Wat is het meervoud van <b>auto</b>?|auto\'s|autos§Na een o aan het eind: \'s.|autoos§Na een lange klank aan het eind komt \'s: auto\'s.',
  'Wat is het meervoud van <b>menu</b>?|menu\'s|menus§Zonder apostrof lees je me-nus. Daarom menu\'s.|menuen§Menuen bestaat niet. Na een u aan het eind komt \'s.',
  'Wat is het meervoud van <b>zee</b>?|zeeën|zees§Woorden op -ee krijgen -ën: zeeën.|zee\'s§Na ee: -ën met trema.',
@@ -203,7 +203,7 @@ P({id:'S5.meervoud',niv:5,dom:'S',sub:'leenwoorden',naam:'Meervoud: -s, -\'s of 
  'Wat is het meervoud van <b>pyjama</b>?|pyjama\'s|pyjamas§Zonder apostrof lees je de a kort. Daarom pyjama\'s.|pyjamaas§Pyjamaas bestaat niet. Na een a aan het eind komt \'s.',
 ]);
 PO({id:'S6.getallen',niv:6,dom:'S',sub:'regels',naam:'Getallen in woorden schrijven',tag:'klankgroep',
-  uitleg:'Getallen tot en met duizend schrijf je aan elkaar: honderdvijftig, tweehonderddrieëntwintig. Komen twee klinkers tegen elkaar die apart klinken, dan krijgt de tweede een trema: tweeëntwintig, drieëndertig. Na duizend volgt een spatie: tweeduizend vijfhonderd.'},[
+  uitleg:'Getallen tot en met duizend schrijf je aan elkaar: honderdvijftig, tweehonderddrieëntwintig. Komen twee klinkers tegen elkaar en klinken ze apart? Dan krijgt de tweede een trema: tweeëntwintig, drieëndertig. Na duizend volgt een spatie: tweeduizend vijfhonderd.'},[
  'Schrijf in letters: 22|tweeëntwintig|tweeentwintig§De e van "en" botst met "twee": trema op de e.|twee en twintig§Getallen onder de honderd schrijf je aan elkaar: tweeëntwintig.',
  'Schrijf in letters: 33|drieëndertig|drieendertig§Trema: drie-ën-dertig.|drie en dertig§Getallen onder de honderd schrijf je aan elkaar: drieëndertig.',
  'Schrijf in letters: 150|honderdvijftig|honderd vijftig§Tot duizend schrijf je aan elkaar.|honderd-vijftig§Honderdvijftig schrijf je aan elkaar, zonder streepje.',
@@ -283,30 +283,30 @@ P({id:'S12.afleiding',niv:12,dom:'S',sub:'leestekens',naam:'Hoofdletters bij afl
 
 // ---------------- Grammatica en schrijven ----------------
 P({id:'Z1.vraagzin',niv:1,dom:'Z',sub:'zinsbouw',naam:'Vraag of vertelzin?',flits:true,
-  uitleg:'Een vraag eindigt met een vraagteken (?). Een vertelzin eindigt met een punt (.). Bij een vraag staat het werkwoord vaak vooraan: "Ga jij mee?"'},[
+  uitleg:'Een vraag eindigt met een vraagteken (?). Een vertelzin eindigt met een punt (.). In een vraag staat het werkwoord vaak vooraan: "Ga jij mee?"'},[
  'Wat moet er aan het eind: "Ga jij mee naar buiten"|?|.§Je vraagt iets: vraagteken.|!§Een uitroepteken zet je bij een uitroep. Hier stel je een vraag.',
- 'Wat moet er aan het eind: "Ik heb een rode fiets"|.|?§Je vertelt iets: punt.|,§Een komma staat midden in een zin, niet aan het eind.',
+ 'Wat moet er aan het eind: "Ik heb een rode fiets"|.|?§Je vertelt iets: punt.|,§Een komma staat midden in een zin.',
  'Wat moet er aan het eind: "Waar is mijn jas"|?|.§Het begint met "waar": een vraag.|!§Een uitroepteken zet je bij een uitroep. Waar is een vraagwoord.',
- 'Wat moet er aan het eind: "De hond slaapt in zijn mand"|.|?§Het is geen vraag, dus geen vraagteken.|,§Een komma staat midden in een zin, niet aan het eind.',
- 'Wat moet er aan het eind: "Heb jij mijn pen gezien"|?|.§Het is een vraag, dus een vraagteken.|,§Een komma staat midden in een zin, niet aan het eind.',
- 'Wat moet er aan het eind: "Wie wil er een koekje"|?|.§Wie is een vraagwoord, dus een vraagteken.|,§Een komma staat midden in een zin, niet aan het eind.',
- 'Wat moet er aan het eind: "Het regent buiten"|.|?§Je vertelt iets, je vraagt niets.|,§Een komma staat midden in een zin, niet aan het eind.',
- 'Wat moet er aan het eind: "Hoe laat is het"|?|.§Hoe is een vraagwoord, dus een vraagteken.|,§Een komma staat midden in een zin, niet aan het eind.',
+ 'Wat moet er aan het eind: "De hond slaapt in zijn mand"|.|?§Het is geen vraag, dus geen vraagteken.|,§Een komma staat midden in een zin.',
+ 'Wat moet er aan het eind: "Heb jij mijn pen gezien"|?|.§Het is een vraag, dus een vraagteken.|,§Een komma staat midden in een zin.',
+ 'Wat moet er aan het eind: "Wie wil er een koekje"|?|.§Wie is een vraagwoord, dus een vraagteken.|,§Een komma staat midden in een zin.',
+ 'Wat moet er aan het eind: "Het regent buiten"|.|?§Je vertelt iets, je vraagt niets.|,§Een komma staat midden in een zin.',
+ 'Wat moet er aan het eind: "Hoe laat is het"|?|.§Hoe is een vraagwoord, dus een vraagteken.|,§Een komma staat midden in een zin.',
 ]);
 P({id:'Z2.meervoud',niv:2,dom:'Z',sub:'woordsoorten',naam:'Eén of meer: enkelvoud en meervoud',flits:true,
   uitleg:'Eén ding is enkelvoud: één boom. Meer dingen is meervoud: twee bomen. Het meervoud krijgt vaak -en of -s.'},[
- 'Eén boom, twee …|bomen|boommen§Bij een lange klank verdubbel je de m niet: bo-men.|booms§Een meervoud krijgt hier -en: bo-men.',
- 'Eén kat, drie …|katten|kats§Een meervoud krijgt hier -en, en de t wordt dubbel: katten.|katen§Na een korte klank verdubbel je de t.',
+ 'Eén boom, twee …|bomen|boommen§Een lange klank: geen dubbele m. Dus bo-men.|booms§Een meervoud krijgt hier -en: bo-men.',
+ 'Eén kat, drie …|katten|kats§Het meervoud krijgt -en. De t wordt dubbel: katten.|katen§Na een korte klank verdubbel je de t.',
  'Eén tafel, vier …|tafels|tafel\'s§Geen apostrof na een l.|tafelz§Na -el komt een s, geen z: tafels.',
- 'Eén bal, twee …|ballen|balle§Je schrijft -en, met een n aan het eind: ballen.|bal\'s§Geen apostrof na een l.',
+ 'Eén bal, twee …|ballen|balle§Je schrijft -en met een n: ballen.|bal\'s§Geen apostrof na een l.',
  'Eén kind, veel …|kinderen|kinden§Kind wordt kinderen, met -eren.|kindes§Kind wordt kinderen, met -eren.',
  'Eén ei, zes …|eieren|eiers§Ei wordt eieren, met -eren.|eien§Ei wordt eieren, met -eren.',
  'Eén muis, drie …|muizen|muisen§In het meervoud komt de z terug.|muizes§Muis krijgt -en, niet -es: muizen.',
  'Eén stad, twee …|steden|stadden§Stad wordt steden: de a wordt een e.|staden§Stad wordt steden: de a wordt een e.',
  'Eén vis, drie …|vissen|visen§Na een korte klank verdubbel je de s.|viss§Een meervoud krijgt hier -en: vis-sen.',
- 'Eén schaap, drie …|schapen|schaapen§Aan het eind van een klankgroep schrijf je één a: scha-pen.|schaaps§Een meervoud krijgt hier -en: scha-pen.',
- 'Eén brief, twee …|brieven|brieffen§In het meervoud komt de v terug: brie-ven.|briefs§Brief krijgt -en, en de f wordt een v: brieven.',
- 'Eén auto, twee …|auto\'s|autos§Na een o aan het eind komt \'s.|autoen§Na een o aan het eind komt \'s: auto\'s.',
+ 'Eén schaap, drie …|schapen|schaapen§Achteraan in een klankgroep: één a. Dus scha-pen.|schaaps§Een meervoud krijgt hier -en: scha-pen.',
+ 'Eén brief, twee …|brieven|brieffen§In het meervoud komt de v terug: brie-ven.|briefs§Brief krijgt -en. De f wordt een v: brieven.',
+ 'Eén auto, twee …|auto\'s|autos§Na een o aan het eind komt \'s.|autoen§Na een o achteraan komt \'s: auto\'s.',
  'Eén lepel, vier …|lepels|lepel\'s§Geen apostrof na een l.|lepelz§Na -el komt een s, geen z: lepels.',
 ]);
 P({id:'Z3.tijd',niv:3,dom:'Z',sub:'woordsoorten',naam:'Nu, vroeger of later?',
@@ -321,7 +321,7 @@ P({id:'Z3.tijd',niv:3,dom:'Z',sub:'woordsoorten',naam:'Nu, vroeger of later?',
  'Maak de zin verleden tijd: "Wij lopen naar huis."|Wij liepen naar huis.|Wij loopten naar huis.§Lopen is een sterk werkwoord: liepen.|Wij gaan naar huis lopen.§Gaan lopen is later. Verleden tijd is liepen.',
 ]);
 P({id:'Z4.vergelijken',niv:4,dom:'Z',sub:'woordsoorten',naam:'Groot, groter, grootst: trappen van vergelijking',tag:'woordsoort',
-  uitleg:'Stellende trap: groot. Vergrotende trap: groter (dan). Overtreffende trap: grootst. Sommige woorden zijn onregelmatig: goed, beter, best; veel, meer, meest; weinig, minder, minst. Bij lange woorden kan ook: meer bijzonder of het meest bijzonder.'},[
+  uitleg:'Stellende trap: groot. Vergrotende trap: groter (dan). Overtreffende trap: grootst. Sommige woorden zijn onregelmatig. Denk aan goed, beter, best. En veel, meer, meest. En weinig, minder, minst. Bij lange woorden kan ook: meer bijzonder of het meest bijzonder.'},[
  'Vul in: "Mijn tas is ___ dan jouw tas." (zwaar)|zwaarder|zwaarst§Je vergelijkt twee dingen: vergrotende trap.|meer zwaar§Meer zwaar zeg je niet. Je zegt zwaarder.',
  'Vul in: "Dit is de ___ berg van Europa." (hoog)|hoogste|hoger§Je kiest de hoogste van allemaal: overtreffende trap.|meest hoge§Meest hoge zeg je niet. Je zegt hoogste.',
  'Vul in: "Ik zwem ___ dan vorig jaar." (goed)|beter|goeder§Goed is onregelmatig: goed, beter, best.|best§Best is de overtreffende trap. Na dan komt beter.',

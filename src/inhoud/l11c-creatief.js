@@ -10,7 +10,7 @@
   const CR=(niv,naam,uitleg,taken)=>OPDRACHT({id:`Z${niv}.creatief`,niv,sub:'schrijven',naam,uitleg,kdExtra:['3B','5A']},taken);
 
   CR(3,'Creatief schrijven: elfje, gesprek en een ander einde',
-   'Bij creatief schrijven verzin je zelf iets. Je kiest je woorden met zorg, zodat de lezer het voor zich ziet. Bekijk eerst het voorbeeld en schrijf dan je eigen tekst.',[
+   'Bij creatief schrijven verzin je zelf iets. Je kiest je woorden met zorg. Zo ziet de lezer het voor zich. Bekijk eerst het voorbeeld en schrijf dan je eigen tekst.',[
    G(OPS(`Schrijf een elfje over een seizoen. Een elfje heeft vijf regels en elf woorden: 1, 2, 3, 4 en 1 woord.`,
     `Herfst<br>bladeren vallen<br>ze dwarrelen rond<br>ik spring er middenin<br>heerlijk`,
     [`Mijn elfje heeft vijf regels.`,`Ik gebruik precies elf woorden: 1, 2, 3, 4 en 1.`,`Elke regel gaat over hetzelfde onderwerp.`,`Het laatste woord zegt wat ik ervan vind of voel.`],11,
@@ -30,7 +30,7 @@
   ]);
 
   CR(4,'Creatief schrijven: naamgedicht, ik-verhaal en spanning',
-   'Bij creatief schrijven kies je zelf hoe je iets vertelt: als gedicht, als verhaal of door de ogen van iemand anders. Lees eerst het voorbeeld. Kijk hoe de schrijver de lezer nieuwsgierig maakt.',[
+   'Bij creatief schrijven kies je zelf hoe je iets vertelt. Als gedicht, als verhaal of door de ogen van een ander. Lees eerst het voorbeeld. Kijk hoe de schrijver de lezer nieuwsgierig maakt.',[
    G(OPS(`Schrijf een acrostichon met het woord ZOMER of WINTER. De eerste letters van je regels vormen samen het woord.`,
     `<b>Z</b>on op mijn gezicht<br><b>O</b>p het strand met een emmer<br><b>M</b>et mijn voeten in de zee<br><b>E</b>en ijsje dat smelt<br><b>R</b>ennen tot de avond valt`,
     [`De eerste letters van mijn regels vormen samen het woord.`,`Ik gebruik voor elke letter één regel.`,`Elke regel past bij het woord.`,`Ik lees mijn gedicht hardop en kijk of het lekker loopt.`],12,
@@ -50,7 +50,7 @@
   ]);
 
   CR(5,'Creatief schrijven: beeldspraak, gesprek en een ander einde',
-   'Beeldspraak maakt je tekst levendig. Bij beeldspraak zeg je iets op een andere manier: de zon lacht, of de lucht is een zwarte deken. Bekijk eerst het voorbeeld en zoek de beeldspraak.',[
+   'Beeldspraak maakt je tekst levendig. Bij beeldspraak zeg je iets op een andere manier. De zon lacht, of de lucht is een zwarte deken. Bekijk eerst het voorbeeld en zoek de beeldspraak.',[
    G(OPS(`Schrijf een kort gedicht waarin de wind dingen doet die een mens doet.`,
     `De wind fluit door de straten.<br>Hij rukt aan mijn jas<br>en gooit de bladeren omhoog.<br>Dan gaat hij liggen in het gras.`,
     [`De wind doet in mijn gedicht dingen die een mens doet.`,`Ik gebruik minstens drie werkwoorden die bij een mens passen.`,`Mijn gedicht heeft minstens vier regels.`,`Ik lees het hardop en kijk of elk woord nodig is.`],16,

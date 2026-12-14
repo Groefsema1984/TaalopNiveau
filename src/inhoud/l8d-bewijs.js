@@ -3,6 +3,11 @@
 // BEWIJS(niv, titel, [[vraag, stukje uit de goede zin, uitleg bij fout (mag leeg)], …])
 // Het stukje moet in precies één zin van die tekst staan (controleer.js en de opbouw hieronder bewaken dat).
 const BEWIJSVRAGEN=[];
+function bewijsVraag(q){
+  let m=q.match(/^Klik op de zin waaruit blijkt (.*?)\.?$/); if(m) return 'Waaruit blijkt '+m[1]+'?';
+  m=q.match(/^Klik op de zin die (uitlegt|zegt|verklaart|laat zien|onderbouwt|noemt) (.*?)\.?$/); if(m) return 'Welke zin '+(m[1]==='uitlegt'?'legt uit':m[1])+' '+m[2]+'?';
+  return q.replace(/^Klik op de zin/,'Klik op de zin') }
+const bewijsZin=q0=>{ const q=bewijsVraag(q0); return /^Klik/.test(q)?q:'Zoek het bewijs in de tekst. '+q };
 function BEWIJS(niv,titel,vragen){ vragen.forEach(q=>BEWIJSVRAGEN.push({niv,titel,vraag:q[0],stuk:q[1],uitleg:q[2]||''})) }
 function bewijsZinnen(a){ return String(a).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').split(/(?<=[.!?…]["”’']?)\s+(?=["“‘'(]?[A-Z0-9ÉÜ])/).map(z=>z.trim()).filter(Boolean) }
 function bewijsLeerdoelen(){
@@ -17,32 +22,33 @@ function bewijsLeerdoelen(){
     });
     if(pool.length<3) continue;
     L({id:`L${niv}.bewijs`,niv,dom:'L',sub:'bewijs',naam:'Bewijs zoeken in de tekst',ctx:true,
-      uitleg:'Lees eerst de vraag. Zoek dan in de tekst de zin die het antwoord bewijst. Lees die zin nog eens: staat het er echt? Klik dan op die zin.',
+      uitleg:'Lees eerst de vraag. Zoek dan de zin met het bewijs. Lees die zin nog eens. Staat het er echt? Klik dan op die zin.',
       gen:r=>Object.assign({},r.pick(pool)),
-      vraag:v=>v.vraag.replace(/^Klik op de zin/,'Zoek de zin')+' Welke zin is het?',
+      // korte zinnen (leesnorm): "Zoek het bewijs in de tekst." + een directe vraag
+      vraag:v=>bewijsZin(v.vraag),
       tekst:v=>{ const t=TEKSTEN.find(x=>x.niv===niv&&x.titel===v.titel); return tekstHtml(t,niv>=5) },
       // meerkeuze (voor toetsen): de goede zin en drie andere zinnen uit dezelfde tekst, het dichtst erbij
       opties:v=>{ const g=v.goed[0]; const ander=v.woorden.map((z,i)=>i).filter(i=>i!==g&&v.woorden[i].length>=12).sort((a,b)=>Math.abs(a-g)-Math.abs(b-g)||a-b).slice(0,3);
-        return [[esc(v.woorden[g]),true]].concat(ander.map(i=>[esc(v.woorden[i]),false,'Deze zin bewijst dat niet. Lees de vraag nog eens en zoek het bewijs in de tekst.','letterlijk'])) },
-      tik:v=>({vraag:v.vraag,titel:v.titel,woorden:v.woorden,alineas:v.alineas,goed:v.goed,tag:'letterlijk',
+        return [[esc(v.woorden[g]),true]].concat(ander.map(i=>[esc(v.woorden[i]),false,'Deze zin bewijst dat niet. Lees de vraag nog eens. Zoek het bewijs.','letterlijk'])) },
+      tik:v=>({vraag:bewijsZin(v.vraag),titel:v.titel,woorden:v.woorden,alineas:v.alineas,goed:v.goed,tag:'letterlijk',
         uitleg:'Zoek het bewijs in de tekst. '+(v.uitleg||'De goede zin is nu groen: lees hem nog eens.')}),
       goedUitleg:v=>'Goed gezocht: in deze zin staat het bewijs.'});
   }
 }
 
 // ---------- niveau 2 (groep 4) ----------
-BEWIJS(2,'Het nest',[['Klik op de zin waaruit blijkt hoeveel eitjes er in het nest liggen.','vier blauwe eitjes'],['Klik op de zin waaruit blijkt waarom de jonkies piepen.','want ze hebben honger']]);
+BEWIJS(2,'Het nest',[['Klik op de zin waaruit blijkt hoeveel eitjes er zijn.','vier blauwe eitjes'],['Klik op de zin waaruit blijkt waarom de jonkies piepen.','want ze hebben honger']]);
 BEWIJS(2,'Daan is ziek',[['Klik op de zin waaruit blijkt dat Daan zich verveelt.','Daan vindt het saai']]);
 BEWIJS(2,'Hoe maak je limonade?',[['Klik op de zin die zegt wat je als eerste doet.','Pers eerst de citroen']]);
 BEWIJS(2,'Het vogelhuisje',[['Klik op de zin waaruit blijkt welke kleur het huisje krijgt.','verft het huisje groen']]);
 BEWIJS(2,'Een dag op de boerderij',[['Klik op de zin waaruit blijkt hoe de boer de koeien melkt.','met een machine']]);
 BEWIJS(2,'De verloren knuffel',[['Klik op de zin waaruit blijkt dat Noor verdrietig is.','Ze begint te huilen'],['Klik op de zin waaruit blijkt wie de knuffel terugbrengt.','De buurvrouw staat']]);
-BEWIJS(2,'Een taart voor papa',[['Klik op de zin waaruit blijkt hoelang de taart in de oven moet.','Na een half uur']]);
-BEWIJS(2,'De huisjesslak',[['Klik op de zin waaruit blijkt wat een slak doet als hij bang is.','Als hij bang is'],['Klik op de zin waaruit blijkt wanneer je veel slakken ziet.','Na een regenbui']]);
+BEWIJS(2,'Een taart voor papa',[['Klik op de zin waaruit blijkt hoelang de taart bakt.','Na een half uur']]);
+BEWIJS(2,'De huisjesslak',[['Klik op de zin waaruit blijkt wat een bange slak doet.','Als hij bang is'],['Klik op de zin waaruit blijkt wanneer je veel slakken ziet.','Na een regenbui']]);
 BEWIJS(2,'De egel slaapt',[['Klik op de zin waaruit blijkt waar de egel gaat slapen.','onder een berg bladeren']]);
-BEWIJS(2,'De eekhoorn verstopt nootjes',[['Klik op de zin waaruit blijkt hoe er een nieuwe boom kan groeien.','vergeten nootje']]);
-BEWIJS(2,'Vogels voeren',[['Klik op de zin waaruit blijkt welke vogel als eerste komt.','koolmees'],['Klik op de zin waaruit blijkt waarom vogels in de winter weinig eten hebben.','geen bessen']]);
-BEWIJS(2,'De koe geeft melk',[['Klik op de zin waaruit blijkt wat ze in de fabriek van de melk maken.','kaas en yoghurt']]);
+BEWIJS(2,'De eekhoorn verstopt nootjes',[['Klik op de zin waaruit blijkt hoe een boom groeit.','vergeten nootje']]);
+BEWIJS(2,'Vogels voeren',[['Klik op de zin waaruit blijkt welke vogel als eerste komt.','koolmees'],['Klik op de zin waaruit blijkt waarom vogels honger hebben.','geen bessen']]);
+BEWIJS(2,'De koe geeft melk',[['Klik op de zin waaruit blijkt wat de fabriek maakt.','kaas en yoghurt']]);
 BEWIJS(2,'Eieren rapen',[['Klik op de zin waaruit blijkt hoeveel eieren Sara vindt.','negen eieren'],['Klik op de zin waaruit blijkt dat een ei net gelegd is.','nog warm']]);
 BEWIJS(2,'De trekker',[['Klik op de zin waaruit blijkt hoe groot de trekker is.','hoger dan Tim']]);
 
@@ -64,12 +70,12 @@ BEWIJS(4,'Vulkanen',[['Klik op de zin die uitlegt waarom een vulkaan steeds hoge
 BEWIJS(4,'Het geheim van de zolder',[['Klik op de zin waaruit blijkt dat Mees bang is.','Zijn hart bonsde'],['Klik op de zin waaruit blijkt waarom Mees het nog niet vertelt.','niet weg zouden worden gejaagd']]);
 BEWIJS(4,'Moet het schoolplein groener?',[['Klik op de zin waarin de schrijver zijn mening geeft.','Ik vind dat er meer groen'],['Klik op de zin waarin de schrijver een tegenargument weerlegt.','kleren kun je wassen']]);
 BEWIJS(4,'De bibliotheekbus',[['Klik op de zin waaruit blijkt wat het kost als je te laat bent.','tien cent'],['Klik op de zin waaruit blijkt wat Joke het leukst vindt aan haar werk.','Het mooiste vind ik']]);
-BEWIJS(4,'Moeten huisdieren in de klas?',[['Klik op de zin die zegt waarom een vis beter in de klas past dan een cavia.','minder last van drukte'],['Klik op de zin waaruit blijkt dat er in de vakantie niemand voor het dier zorgt.','niemand']]);
+BEWIJS(4,'Moeten huisdieren in de klas?',[['Klik op de zin die zegt waarom een vis beter past.','minder last van drukte'],['Klik op de zin waaruit blijkt dat er in de vakantie niemand voor het dier zorgt.','niemand']]);
 BEWIJS(4,'De maan',[['Klik op de zin die uitlegt waarom de voetstappen er nog staan.','geen wind'],['Klik op de zin waaruit blijkt dat de maan zelf geen licht maakt.','geeft zelf geen licht']]);
 BEWIJS(4,'André Kuipers in de ruimte',[['Klik op de zin die uitlegt waarom de slaapzak vastzit.','Anders drijf je weg'],['Klik op de zin waaruit blijkt hoelang Kuipers de tweede keer in de ruimte was.','ruim een half jaar']]);
 BEWIJS(4,'Planeten',[['Klik op de zin die uitlegt waarom je niet op Jupiter kunt staan.','vooral uit gas'],['Klik op de zin waaruit blijkt waarom er op aarde leven kan zijn.','Daardoor kan er leven zijn']]);
 BEWIJS(4,'De Schijf van Vijf',[['Klik op de zin waaruit blijkt dat je snoep niet nodig hebt.','niet nodig om gezond'],['Klik op de zin waaruit blijkt wat er in het vijfde vak staat.','Het vijfde vak']]);
-BEWIJS(4,'Verstopte suiker',[['Klik op de zin die uitlegt waarom je suiker niet altijd meteen ziet op de verpakking.','andere naam'],['Klik op de zin waaruit blijkt dat ook hartig eten suiker kan bevatten.','ketchup']]);
+BEWIJS(4,'Verstopte suiker',[['Klik op de zin die uitlegt waarom je suiker niet meteen ziet.','andere naam'],['Klik op de zin waaruit blijkt dat ook hartig eten suiker kan bevatten.','ketchup']]);
 BEWIJS(4,'Waarom ontbijten?',[['Klik op de zin waaruit blijkt dat ontbijten helpt bij het opletten in de klas.','beter concentreren'],['Klik op de zin met een tip voor als je haast hebt.','banaan']]);
 
 // ---------- niveau 5 (groep 7) ----------
@@ -89,7 +95,7 @@ BEWIJS(6,'Lichtvervuiling',[['Klik op de zin die uitlegt waarom trekvogels de we
 BEWIJS(6,'De wedstrijd',[['Klik op de zin waaruit blijkt dat Isa zich helemaal concentreert.','alsof ze onder water zat'],['Klik op de zin waaruit blijkt dat de misser van vorige week Isa niet losliet.','twintig keer opnieuw'],['Klik op de zin waaruit blijkt hoe Isa de keeper misleidt.','Ze keek naar de linkerhoek']]);
 BEWIJS(6,'Brief aan de gemeente',[['Klik op de zin waarin Yara laat zien dat ze de gemeente ook begrijpt.','Ik begrijp dat het zwembad oud is'],['Klik op de zin met Yara’s eigen oplossing.','geld inzamelen'],['Klik op de zin die uitlegt waarom het andere zwembad voor ouders een probleem is.','te ver']]);
 BEWIJS(6,'Zo werkt een sluis',[['Klik op de zin waaruit blijkt wanneer de voorste deuren opengaan.','even hoog staat'],['Klik op de zin die zegt hoelang het schutten duurt.','tien tot twintig minuten']]);
-BEWIJS(6,'Nepnieuws herkennen',[['Klik op de zin met het advies als je niet zeker weet of een bericht klopt.','Deel het bericht dan niet'],['Klik op de zin die zegt waarom mensen nepnieuws verzinnen.','boos of bang']]);
+BEWIJS(6,'Nepnieuws herkennen',[['Klik op de zin met het advies voor een twijfelachtig bericht.','Deel het bericht dan niet'],['Klik op de zin die zegt waarom mensen nepnieuws verzinnen.','boos of bang']]);
 BEWIJS(6,'Reclame van influencers',[['Klik op de zin die uitlegt waarom je reclame van een influencer moeilijk herkent.','gewoon gesprek met een vriend'],['Klik op de zin waaruit blijkt dat influencers de regels niet altijd volgen.','Toch gebeurt dat niet altijd']]);
 BEWIJS(6,'Schermen en slaap',[['Klik op de zin die uitlegt waarom je door een scherm later moe wordt.','nog dag is'],['Klik op de zin met het advies van slaapdeskundigen.','een uur voor het slapen']]);
 BEWIJS(6,'Wilde bijen',[['Klik op de zin waaruit blijkt waar wilde bijen wonen.','holletje in de grond'],['Klik op de zin die uitlegt waarom het slecht gaat met wilde bijen.','minder plekken om te nestelen']]);

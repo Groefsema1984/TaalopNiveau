@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'cf13d68d12';
+const BOUW = 'f6f562f829';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1182,6 +1182,8 @@ function wielSvg(dom,huidig){
   return `<svg class="wiel" viewBox="-130 -10 ${W+260} ${W+20}" role="img" aria-label="Voortgang per onderdeel en niveau">${o}</svg>`;
 }
 
+// eerste letter hoofdletter (betekenis als losse zin achter een dubbele punt: kortere zinnen, leesnorm)
+const HB = t => String(t||'').charAt(0).toUpperCase()+String(t||'').slice(1);
 // ===== Vragenbank: hulpfuncties om leerdoelen compact te beschrijven =====
 // De vragenbank bestaat uit lijsten (woorden, zinnen, teksten) en een paar "fabrieken" die daar leerdoelen van maken.
 // Notatie in de lijsten:
@@ -1323,7 +1325,7 @@ function VG(def,regels){
     gen:r=>Object.assign({},r.pick(pool)),
     // losse woorden: kies uit hele zinnen (duidelijk voor groep 3-4); grotere delen: welk deel komt eerst?
     vraag:v=>vgWoorden(v)?`Welke zin is goed?<br><i>${RNG(v.delen.join('').length).shuffle(v.delen).map(esc).join(' &nbsp;·&nbsp; ')}</i>`:`${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(d)}`).join('<br>')}<br><b>${vgEerst(v.vraag)}</b>`,
-    opties:v=>vgWoorden(v)?vgZinnen(v):[[esc(v.delen[0]),true]].concat(v.delen.map((d,i)=>i).filter(i=>i>0&&!v.ook.some(o=>o[0]===i)).slice(0,3).map(i=>[esc(v.delen[i]),false,'Dit deel komt later. Zoek het deel dat het begin vormt: het noemt het onderwerp of het eerste wat er gebeurt.','verband'])),   // een deel dat in een andere goede volgorde vooraan mag staan, is geen afleider
+    opties:v=>vgWoorden(v)?vgZinnen(v):[[esc(v.delen[0]),true]].concat(v.delen.map((d,i)=>i).filter(i=>i>0&&!v.ook.some(o=>o[0]===i)).slice(0,3).map(i=>[esc(v.delen[i]),false,'Dit deel komt later. Zoek eerst het begin. Dat is het onderwerp of het eerste.','verband'])),   // een deel dat in een andere goede volgorde vooraan mag staan, is geen afleider
     volg:v=>({vraag:vgWoorden(v)?'Maak een zin van deze woorden. Tik de woorden aan in de goede volgorde.':v.vraag,delen:v.delen.map(esc),ook:v.ook}),
   },def,{pool}));
 }
@@ -1348,25 +1350,25 @@ function woordenschat(niv,regels){
   const anderen=(r,e,veld,n=3)=>[...new Set(r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e[veld]&&x[veld]!==e.syn&&x[veld]!==e.teg&&!e.niet.includes(x[veld]))).map(x=>x[veld]))].slice(0,n);
   const gat=e=>e.zin.replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
   L({id:`W${niv}.betekenis`,niv,dom:'W',sub:'betekenis',naam:'Wat betekent het woord?',flits:true,
-    uitleg:'Lees het woord en denk aan een zin waarin je het gebruikt. Kies dan de betekenis die in die zin past. Twijfel je? Streep eerst weg wat zeker niet kan.',
+    uitleg:'Lees het woord. Bedenk er een zin bij. Kies de betekenis die in die zin past. Twijfel je? Streep eerst weg wat zeker niet kan.',
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'bet')} },
     vraag:v=>`Wat betekent <b>${esc(v.e.w)}</b>?`,
-    opties:v=>[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${v.e.w}" betekent: ${v.e.bet}.`,'woord'])),
+    opties:v=>[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${v.e.w}" betekent: ${HB(v.e.bet)}.`,'woord'])),
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:r.shuffle(lijst).slice(0,4).map(x=>[esc(x.w),esc(x.bet)])}),
     goedUitleg:v=>`Bijvoorbeeld: ${esc(v.e.zin.replace('~',v.e.w))}`});
   L({id:`W${niv}.context`,niv,dom:'W',sub:'context',naam:'Het goede woord in de zin',
-    uitleg:'Lees de hele zin. Welk woord past bij de betekenis van de zin? De eerste letter staat er al.',
+    uitleg:'Lees de hele zin. Welk woord past in de zin? De eerste letter staat er al.',
     gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w')} },
     vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}`,
     opties:v=>[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${w}" past hier niet. Kijk naar de betekenis van de hele zin.`,'woord'])),
-    antw:v=>v.e.w, fouten:v=>v.f.map(w=>[w,`"${w}" past hier niet. Het goede woord betekent: ${v.e.bet}.`,'woord']),
+    antw:v=>v.e.w, fouten:v=>v.f.map(w=>[w,`"${w}" past hier niet. Het goede woord betekent: ${HB(v.e.bet)}.`,'woord']),
     goedUitleg:v=>`${esc(v.e.w)}: ${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(rel.length>=4) L({id:`W${niv}.relaties`,niv,dom:'W',sub:'relaties',naam:'Hetzelfde of juist het tegenovergestelde',flits:true,
-    uitleg:'Een synoniem betekent (bijna) hetzelfde. Een tegenstelling betekent het omgekeerde. Vervang het woord in een zin: klopt de zin dan nog (synoniem) of zegt hij het omgekeerde (tegenstelling)?',
+    uitleg:'Een synoniem betekent (bijna) hetzelfde. Een tegenstelling betekent het omgekeerde. Zet het woord in een zin. Klopt de zin nog? Dan is het een synoniem. Zegt hij het omgekeerde? Dan is het een tegenstelling.',
     gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; return {e,soort,f:anderen(r,e,soort).concat(anderen(r,e,soort==='syn'?'teg':'syn')).filter((x,i,a)=>x!==e[soort]&&a.indexOf(x)===i).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als <b>${esc(v.e.w)}</b>?`:`Wat is het tegenovergestelde van <b>${esc(v.e.w)}</b>?`,
-    opties:v=>[[esc(v.e[v.soort]),true]].concat(v.f.map(w=>[esc(w),false,v.soort==='syn'?`"${w}" betekent iets anders. "${v.e.w}" betekent: ${v.e.bet}.`:`"${w}" is niet het omgekeerde van "${v.e.w}".`,'woord'])),
+    opties:v=>[[esc(v.e[v.soort]),true]].concat(v.f.map(w=>[esc(w),false,v.soort==='syn'?`"${w}" betekent iets anders. "${v.e.w}" betekent: ${HB(v.e.bet)}.`:`"${w}" is niet het omgekeerde van "${v.e.w}".`,'woord'])),
     goedUitleg:v=>`${esc(v.e.w)}: ${esc(v.e.bet)}.`});
   return lijst;
 }
@@ -1392,7 +1394,7 @@ function SP(def,cat,regels){
 // in de flits en bij meerkeuze is de vraag: welk woord past in de zin en is goed geschreven? (dictee alleen bij open)
 // Afleiders zijn bij voorkeur geen bestaande woorden; is een afleider wel een woord (bomen/bommen), dan mag het niet in de zin passen.
 const _maakItemSp=maakItem;
-maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord past in de zin en is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
+maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord past en is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
 // losse woorden in de goede volgorde: geen meerkeuze maar zelf de zin maken door de woorden aan te tikken (ook in de toetsen; niet in de flits)
 const _maakItemVg=maakItem;
 maakItem=function(id,opt={}){ let it=_maakItemVg(id,opt); const ld=LD[id];
@@ -1436,7 +1438,7 @@ function wwStamStap(w){
   return {vraag:`Wat is de stam van <b>${esc(w.inf)}</b>?`,opties:[[esc(w.stam),true]].concat(f.map(x=>[esc(x),false,`De stam is het hele werkwoord min -en: ${esc(w.inf)} → <b>${esc(w.stam)}</b>.`]))};
 }
 function wwKofStap(w,n){ const l=kofLetter(w), k=inKofschip(l);
-  return {vraag:`Kijk naar de laatste letter van <b>${esc(w.inf)}</b> zonder -en: <b>${esc(l)}</b>. Zit die in 't kofschip (t, k, f, s, ch, p)?`,vast:true,
+  return {vraag:`Kijk naar de laatste letter van <b>${esc(w.inf)}</b> zonder -en: <b>${esc(l)}</b>. Zit die in \'t kofschip?`,vast:true,
     opties:[[`Ja: stam + te${n}`,k,`${esc(l)} zit niet in 't kofschip, dus stam + de${n}.`],[`Nee: stam + de${n}`,!k,`${esc(l)} zit wél in 't kofschip, dus stam + te${n}.`]]} }
 const WW_REGELS = ['ik: alleen de stam','jij of je áchter de persoonsvorm: alleen de stam','hij, zij, het, u, een naam, of jij/je vóór de persoonsvorm: stam + t','meervoud (wij, jullie, zij, twee mensen): het hele werkwoord'];
 function wwSchemaTT(v){
@@ -1466,7 +1468,7 @@ function wwSchemaBN(v){
 function WWT(def,regels,personen=PERS){
   const lijst=regels.map(parseWW);
   return L(Object.assign({sub:'werkwoorden',schema:wwSchemaTT,flits:true,
-    uitleg:'Tegenwoordige tijd: zoek het onderwerp. Bij <b>ik</b> schrijf je de stam. Bij <b>jij/je</b> (vóór de persoonsvorm), <b>hij, zij, het, u</b> en een naam: stam + t. Staat <b>jij/je</b> áchter de persoonsvorm: alleen de stam. Meervoud: het hele werkwoord.',
+    uitleg:'Tegenwoordige tijd: zoek het onderwerp. Bij <b>ik</b> schrijf je de stam. Bij <b>hij, zij, het, u</b> en een naam: stam + t. Ook bij <b>jij/je</b> vóór de persoonsvorm. Staat <b>jij/je</b> áchter de persoonsvorm: alleen de stam. Meervoud: het hele werkwoord.',
     gen:r=>{ const w=r.pick(lijst), ps=r.pick(personen), z=zinTT(w,ps,r); return {w,ps,z,goed:vormTT(w,ps.p,z.inv)} },
     vraag:v=>`Schrijf de goede vorm van het werkwoord.<br><i>${esc(v.z.tekst)}</i>`,
     antw:v=>v.goed, fouten:v=>ttFouten(v.w,v.ps,v.z.inv,v.goed),
@@ -1480,11 +1482,11 @@ function WWT(def,regels,personen=PERS){
 function WWV(def,regels){ // verleden tijd van zwakke werkwoorden: 't kofschip
   const lijst=regels.map(parseWW);
   return L(Object.assign({sub:'werkwoorden',schema:wwSchemaVT,flits:true,
-    uitleg:'Verleden tijd van een zwak werkwoord: neem de stam. Zit de laatste letter van de stam in <b>\'t kofschip</b> (t, k, f, s, ch, p)? Dan stam + <b>te</b>. Anders stam + <b>de</b>. Meervoud: -ten of -den. Let op v en z: kijk naar het hele werkwoord (leven → leefde, verhuizen → verhuisde).',
+    uitleg:'Verleden tijd van een zwak werkwoord: neem de stam. De medeklinkers van <b>\'t kofschip</b> zijn t, k, f, s, ch, p. Zit de laatste letter van de stam daarin? Dan stam + <b>te</b>. Anders stam + <b>de</b>. Meervoud: -ten of -den. Let op v en z: kijk naar het hele werkwoord (leven → leefde, verhuizen → verhuisde).',
     gen:r=>{ const w=r.pick(lijst), ps=r.pick(PERS.filter(x=>x.p!=='u')), mv=ps.p==='mv', inv=r.ja(); return {w,ps,mv,inv,goed:mv?w.vt+'n':w.vt,tw:r.pick(VERLEDEN)} },
     vraag:v=>`Schrijf de verleden tijd.<br><i>${v.inv?`${v.tw} ___ (${esc(v.w.inf)}) ${esc(v.ps.s)} ${esc(v.w.aanv)}.`:`${esc(Cap(v.ps.s))} ___ (${esc(v.w.inf)}) ${esc(v.w.aanv)}.`}</i>`,
     antw:v=>v.goed,
-    fouten:v=>{ const l=kofLetter(v.w), k=inKofschip(l), s=v.w.stam, n=v.mv?'n':''; const fb=`De laatste letter van de stam is ${l}${['v','z'].includes(l)?' (kijk bij v en z naar het hele werkwoord)':''}. Die zit ${k?'wél':'niet'} in 't kofschip, dus -${k?'te':'de'}${n}.`;
+    fouten:v=>{ const l=kofLetter(v.w), k=inKofschip(l), s=v.w.stam, n=v.mv?'n':''; const fb=`De laatste letter van de stam is ${l}${['v','z'].includes(l)?'. Kijk bij v en z naar het hele werkwoord':''}. Die zit ${k?'wél':'niet'} in 't kofschip, dus -${k?'te':'de'}${n}.`;
       return [s+'te'+n,s+'de'+n,s+'e'+n,s+(k?'tte':'dde')+n,metT(s)].filter((x,i,a)=>x!==v.goed&&a.indexOf(x)===i).slice(0,3).map(x=>[x,x===metT(s)?'Dit is de tegenwoordige tijd. De zin gaat over vroeger: verleden tijd.':fb,'kofschip']) },
     opties:v=>[[v.goed,true]].concat(LD[def.id].fouten(v).map(f=>[f[0],false,f[1],f[2]])),
     stappen:v=>{ const l=kofLetter(v.w), k=inKofschip(l); return [st(`Het werkwoord is <b>${esc(v.w.inf)}</b>, de zin gaat over vroeger: verleden tijd.`),st('De stam is {?}',v.w.stam),st(`Laatste letter: ${l}. Zit die in 't kofschip? ${k?'Ja':'Nee'}.`),st(`Dus stam + ${k?'te':'de'}${v.mv?'n (meervoud)':''}: {?}`,v.goed)] },
@@ -1494,13 +1496,13 @@ function WWV(def,regels){ // verleden tijd van zwakke werkwoorden: 't kofschip
 function WWD(def,regels){ // voltooid deelwoord
   const lijst=regels.map(parseWW);
   return L(Object.assign({sub:'werkwoorden',schema:wwSchemaVD,flits:true,
-    uitleg:'Voltooid deelwoord: meestal ge + stam + t of d. Gebruik \'t kofschip (t, k, f, s, ch, p → t, anders d) of verleng het woord: gefietst → de gefietste route (t), verhuisd → de verhuisde kast (d). Begint het werkwoord met be-, ge-, ver-, her-, ont- of er-? Dan komt er geen ge- voor.',
+    uitleg:'Voltooid deelwoord: meestal ge + stam + t of d. Gebruik \'t kofschip: t, k, f, s, ch, p → t, anders d. Of verleng het woord: de gefietste route (t), de verhuisde kast (d). Begint het werkwoord met be-, ge-, ver-, her-, ont- of er-? Dan komt er geen ge- voor.',
     gen:r=>{ const w=r.pick(lijst); const ps=r.pick(PERS.filter(x=>['ik','hij','mv'].includes(x.p))); return {w,ps,goed:w.vd} },
     vraag:v=>{ const h=v.w.hulp==='z'?{ik:'ben',hij:'is',mv:'zijn'}[v.ps.p]:{ik:'heb',hij:'heeft',mv:'hebben'}[v.ps.p]; return `Schrijf het voltooid deelwoord.<br><i>${esc(Cap(v.ps.s))} ${h} ${esc(v.w.aanv)} ___ (${esc(v.w.inf)}).</i>` },
     antw:v=>v.goed,
     fouten:v=>{ const g=v.goed, f=[]; const t=g.replace(/[dt]$/,m=>m==='d'?'t':'d'); f.push([t,`Verleng het woord: ${/d$/.test(g)?'de '+g+'e … (je hoort een d)':'de '+g+'e … (je hoort een t)'}. Of gebruik 't kofschip: ${kofLetter(v.w)} zit ${inKofschip(kofLetter(v.w))?'wél':'niet'} in 't kofschip.`,'kofschip']);
       if(/d$/.test(g)) f.push([g+'t','Achter een voltooid deelwoord komt nooit -dt. Verleng het woord om te horen of het een d of t is.','kofschip']);
-      if(!/^ge/.test(g)) f.push(['ge'+g,'Begint het werkwoord met be-, ge-, ver-, her-, ont- of er-, dan komt er geen ge- voor.','kofschip']); else f.push([g.replace(/^ge/,''),'Het voltooid deelwoord begint hier met ge-.','kofschip']);
+      if(!/^ge/.test(g)) f.push(['ge'+g,'Begint het werkwoord met be-, ge-, ver-, her-, ont- of er-? Dan komt er geen ge- voor.','kofschip']); else f.push([g.replace(/^ge/,''),'Het voltooid deelwoord begint hier met ge-.','kofschip']);
       return f.filter(x=>x[0]!==g) },
     opties:v=>[[v.goed,true]].concat(LD[def.id].fouten(v).slice(0,3).map(f=>[f[0],false,f[1],f[2]])),
     stappen:v=>[st(`Na <b>${v.w.hulp==='z'?'zijn':'hebben'}</b> staat het voltooid deelwoord van <b>${esc(v.w.inf)}</b>.`),st('De stam is {?}',v.w.stam),st(/^ge/.test(v.goed)?'Er komt ge- voor.':'Het werkwoord begint met be-, ver-, her-, ont-, ge- of er-: géén extra ge-.'),st(`Verlengen: de ${esc(v.goed)}e … Je hoort een ${v.goed.slice(-1)}.`),st('Dus: {?}',v.goed)],
@@ -1532,12 +1534,12 @@ function TEKST(niv,t){ t.niv=niv; t.id=niv+'.'+(TEKSTEN.filter(x=>x.niv===niv).l
 function tekstHtml(t,nummer){ return `<h4>${esc(t.titel)}</h4>${t.tekst.map((a,i)=>`<p>${nummer&&t.tekst.length>2?`<span class="nr">${i+1}</span>`:''}${a}</p>`).join('')}` }
 const LEESNAAM={woordlezen:'Woorden en zinnen lezen',letterlijk:'Letterlijk begrijpen: wat staat er?',afleiden:'Tussen de regels lezen',hoofdzaak:'Onderwerp, hoofdgedachte en opbouw',verbanden:'Verwijswoorden en signaalwoorden',kritisch:'Tekstdoel, feit en mening, argumenten'};
 const LEESUITLEG={
-  woordlezen:'Lees het woord of de zin rustig, klank voor klank of in stukjes. Lees daarna nog een keer vlot.',
-  letterlijk:'Lees eerst de vraag. Zoek in de tekst het stukje waar het over gaat. Lees dat stukje nog eens precies en kies dan het antwoord dat er echt staat.',
-  afleiden:'Het antwoord staat er niet letterlijk. Zoek aanwijzingen in de tekst en combineer ze met wat je al weet. Kies het antwoord dat je met de tekst kunt bewijzen.',
-  hoofdzaak:'Het onderwerp is waar de hele tekst over gaat (een paar woorden). De hoofdgedachte is het belangrijkste wat de schrijver erover zegt (een zin). Kijk naar de titel, de eerste en de laatste alinea. Een antwoord dat maar bij één alinea past, is een detail.',
-  verbanden:'Een verwijswoord (hij, die, dat, dit, daar) verwijst naar iets wat eerder staat: zoek terug. Een signaalwoord laat zien hoe zinnen met elkaar te maken hebben: maar (tegenstelling), want/omdat (reden), daardoor (gevolg), dus (conclusie), ook/bovendien (opsomming).',
-  kritisch:'Vraag je af: waarom schreef iemand dit (informeren, overtuigen, amuseren, instrueren)? Een feit kun je controleren, een mening is wat iemand vindt. Een standpunt is een mening die de schrijver verdedigt; een argument is de reden.'
+  woordlezen:'Lees het woord rustig, klank voor klank. Lees daarna nog een keer vlot.',
+  letterlijk:'Lees eerst de vraag. Zoek het stukje waar het over gaat. Lees dat stukje nog eens. Kies wat er echt staat.',
+  afleiden:'Het antwoord staat er niet letterlijk. Zoek aanwijzingen in de tekst. Denk ook aan wat je weet. Kies wat je met de tekst kunt bewijzen.',
+  hoofdzaak:'Het onderwerp is waar de tekst over gaat. De hoofdgedachte is het belangrijkste in de tekst. Kijk naar de titel en de eerste alinea. Kijk ook naar de laatste. Past het bij één alinea? Dan is het een detail.',
+  verbanden:'Een verwijswoord wijst terug, zoals hij of die. Zoek terug in de tekst. Een signaalwoord verbindt zinnen. Maar is een tegenstelling. Want en omdat geven een reden. Daardoor geeft een gevolg. Dus is een conclusie. Ook is een opsomming.',
+  kritisch:'Vraag je af: waarom schreef iemand dit (informeren, overtuigen, amuseren, instrueren)? Een feit kun je controleren, een mening is wat iemand vindt. Een standpunt is een mening van de schrijver. Een argument is de reden.'
 };
 // maakt per niveau per soort een leerdoel van alle vragen van die soort
 function leesLeerdoelen(){
@@ -1575,37 +1577,37 @@ const KLANKEN=[['koe','k-oe',2],['bij','b-ij',2],['zee','z-ee',2],['ei','ei',1],
 const plaatjeVan=w=>(BEGIN_WOORDEN.find(x=>x[0]===w)||[])[1];
 
 L({id:'L0.woordplaatje',niv:1,begin:true,dom:'L',sub:'woordlezen',naam:'Lees het woord en kies het plaatje',
-  uitleg:'Lees de letters één voor één en plak ze aan elkaar: m-aa-n, maan. Zoek dan het plaatje dat erbij hoort.',
+  uitleg:'Lees de letters één voor één. Plak ze aan elkaar: m-aa-n, maan. Zoek dan het plaatje dat erbij hoort.',
   gen:r=>{ const [w,e]=r.pick(BEGIN_WOORDEN); const anders=r.shuffle(BEGIN_WOORDEN.filter(x=>x[0]!==w)); const zelfde=anders.filter(x=>x[0][0]===w[0]||x[0].slice(-1)===w.slice(-1)); const f=[...new Set(zelfde.concat(anders))].slice(0,2); return {w,e,f} },
   vraag:v=>`Lees het woord: <b class="zelflezen" style="font-size:1.4em">${v.w}</b><br>Welk plaatje hoort erbij?`,
-  opties:v=>[[EMO(v.e),true]].concat(v.f.map(x=>[EMO(x[1]),false,`Dit plaatje hoort bij het woord ${x[0]}. Lees het woord nog eens langzaam, klank voor klank.`,'woord'])),
+  opties:v=>[[EMO(v.e),true]].concat(v.f.map(x=>[EMO(x[1]),false,`Dit plaatje hoort bij het woord ${x[0]}. Lees het woord nog eens langzaam.`,'woord'])),
   koppel:(v,r)=>({vraag:'Lees de woorden. Koppel elk woord aan het goede plaatje.',paren:r.shuffle(BEGIN_WOORDEN).slice(0,3).map(x=>[`<b>${x[0]}</b>`,EMO(x[1])])}),
   goedUitleg:v=>`Goed gelezen: ${v.w} ${v.e}`
 });
 L({id:'L0.letter',niv:1,begin:true,dom:'L',sub:'woordlezen',naam:'Zie je de letter?',
-  uitleg:'Kijk goed naar de vorm van de letter. Zoek hem dan in de woorden. Let op letters die op elkaar lijken, zoals b en d, of m en n.',
+  uitleg:'Kijk goed naar de vorm van de letter. Zoek hem dan in de woorden. Let op letters die op elkaar lijken. Zoals b en d, of m en n.',
   gen:r=>{ for(let p=0;p<50;p++){ const l=r.pick(['m','r','s','p','v','b','k','d','n','t','z','h','e','i','o','a']); const met=BEGIN_WOORDEN.filter(x=>x[0].includes(l)), zonder=BEGIN_WOORDEN.filter(x=>!x[0].includes(l)); if(met.length&&zonder.length>=2){ return {l,w:r.pick(met)[0],f:r.shuffle(zonder).slice(0,2).map(x=>x[0])} } } return {l:'m',w:'maan',f:['vis','sok']} },
   vraag:v=>`In welk woord zie je de letter <b style="font-size:1.4em">${v.l}</b>?`,
   opties:v=>[[v.w,true]].concat(v.f.map(x=>[x,false,`In het woord ${x} staat geen ${v.l}. Kijk naar elke letter.`,'letter'])),
   goedUitleg:v=>`Goed: in ${v.w} zie je de ${v.l}.`
 });
 L({id:'S0.plakken',niv:1,begin:true,dom:'S',sub:'klanken',naam:'Klanken plakken: welk woord is het?',
-  uitleg:'Zeg de klanken snel achter elkaar: m... aa... n wordt maan. Zo plak je klanken aan elkaar tot een woord.',
+  uitleg:'Zeg de klanken snel achter elkaar: m... aa... n wordt maan. Zo plak je klanken tot een woord.',
   gen:r=>{ const k=r.pick(KLANKEN.filter(x=>plaatjeVan(x[0]))); const f=r.shuffle(KLANKEN.filter(x=>x[0]!==k[0]&&plaatjeVan(x[0]))).slice(0,2); return {w:k[0],h:k[1],f:f.map(x=>x[0])} },
   vraag:v=>`Plak de klanken aan elkaar: <b>${v.h.replace(/-/g,' - ')}</b>. Welk woord is het?`,
   opties:v=>[[EMO(plaatjeVan(v.w))+' '+v.w,true]].concat(v.f.map(x=>[EMO(plaatjeVan(x))+' '+x,false,`Zeg de klanken snel achter elkaar: ${v.h}. Dan hoor je ${v.w}.`,'klank'])),
   goedUitleg:v=>`Goed: ${v.h} is ${v.w}.`
 });
 L({id:'S0.hakken',niv:1,begin:true,dom:'S',sub:'klanken',naam:'Woorden hakken: hoeveel klanken hoor je?',
-  uitleg:'Zeg het woord heel langzaam en hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe, ie, ui en ei zijn één klank.',
+  uitleg:'Zeg het woord heel langzaam. Hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe: één klank. Ook ie, ui en ei.',
   gen:r=>{ const k=r.pick(KLANKEN); return {w:k[0],h:k[1],n:k[2]} },
   vraag:v=>`Hak het woord in klanken: <b>${v.w}</b>${plaatjeVan(v.w)?' '+EMO(plaatjeVan(v.w)):''}<br>Hoeveel klanken hoor je?`,
-  opties:v=>[[String(v.n),true]].concat([v.n-1,v.n+1,v.n+2].filter(x=>x>=1).slice(0,2).map(x=>[String(x),false,`Hak het woord: ${v.h}. ${/aa|oo|ee|oe|ie|ui|ei|ij/.test(v.w)?'Twee letters die samen één klank maken, tel je één keer.':'Tel elke klank één keer.'}`,'klank'])),
+  opties:v=>[[String(v.n),true]].concat([v.n-1,v.n+1,v.n+2].filter(x=>x>=1).slice(0,2).map(x=>[String(x),false,`Hak het woord: ${v.h}. ${/aa|oo|ee|oe|ie|ui|ei|ij/.test(v.w)?'Twee letters, één klank: tel één keer.':'Tel elke klank één keer.'}`,'klank'])),
   goedUitleg:v=>`Goed: ${v.h}. Dat zijn ${v.n} klank${v.n===1?'':'en'}.`
 });
 const RIJM=[['muis','huis','🐭','🏠'],['beer','peer','🐻','🍐'],['roos','doos','🌹','📦'],['hoed','voet','🎩','🦶'],['sok','klok','🧦','⏰'],['maan','kraan','🌙','🚰'],['bal','sjaal','⚽','🧣']];
 L({id:'S0.rijm',niv:1,begin:true,dom:'S',sub:'klanken',naam:'Rijmen: wat klinkt hetzelfde aan het eind?',
-  uitleg:'Woorden rijmen als ze aan het eind hetzelfde klinken: muis en huis. Zeg de woorden hardop en luister naar het eind.',
+  uitleg:'Woorden rijmen als het eind hetzelfde klinkt. Zoals muis en huis. Zeg de woorden hardop. Luister naar het eind.',
   gen:r=>{ const p=r.pick(RIJM.filter(x=>x[0]!=='bal'&&x[0]!=='maan')); const f=r.shuffle(BEGIN_WOORDEN.filter(x=>!RIJM.some(y=>y.includes(x[0]))&&x[0]!==p[0])).slice(0,2); return {a:p[0],b:p[1],ea:p[2],eb:p[3],f} },
   vraag:v=>`Wat rijmt op <b>${v.a}</b> ${EMO(v.ea)}?`,
   opties:v=>[[EMO(v.eb)+' '+v.b,true]].concat(v.f.map(x=>[EMO(x[1])+' '+x[0],false,`${x[0][0].toUpperCase()+x[0].slice(1)} klinkt aan het eind anders dan ${v.a}. Zeg ze hardop na elkaar.`,'rijm'])),
@@ -1614,7 +1616,7 @@ L({id:'S0.rijm',niv:1,begin:true,dom:'S',sub:'klanken',naam:'Rijmen: wat klinkt 
 });
 const BEGIN_ZINNEN=[['Ik zie een kat.',4],['Mama leest.',2],['De zon schijnt.',3],['Sem heeft een rode bal.',5],['Kom je spelen?',3],['Ik eet een appel.',4],['Wij gaan naar school.',4],['Het regent.',2],['De hond rent hard weg.',5],['Noor pakt haar tas.',4]];
 L({id:'Z0.woorden',niv:1,begin:true,dom:'Z',sub:'zinsbouw',naam:'Hoeveel woorden zijn het?',
-  uitleg:'Een zin bestaat uit woorden. Zeg de zin langzaam en klap bij elk woord één keer in je handen.',
+  uitleg:'Een zin bestaat uit woorden. Zeg de zin langzaam. Klap bij elk woord één keer.',
   gen:r=>{ const [z,n]=r.pick(BEGIN_ZINNEN); return {z,n} },
   vraag:v=>`Hoeveel woorden heeft deze zin?<br><b>${v.z}</b>`,
   opties:v=>[[String(v.n),true]].concat([v.n+1,v.n-1,v.n+2].filter(x=>x>=1).slice(0,2).map(x=>[String(x),false,`Klap bij elk woord: ${v.z.replace(/[.?!]/,'').split(' ').join(' · ')}.`,'zin'])),
@@ -1622,11 +1624,11 @@ L({id:'Z0.woorden',niv:1,begin:true,dom:'Z',sub:'zinsbouw',naam:'Hoeveel woorden
 });
 const GROEPEN_PLAATJE=[['een dier','dieren',[['🐄','koe'],['🐑','schaap'],['🐐','geit'],['🐻','beer'],['🐟','vis']]],['fruit','fruit',[['🍎','appel'],['🍌','banaan'],['🍐','peer'],['🍓','aardbei'],['🍇','druiven']]],['iets om mee te rijden','dingen om mee te rijden',[['🚗','auto'],['🚲','fiets'],['🚌','bus'],['🚂','trein']]],['kleding','kleding',[['🧦','sok'],['🎩','hoed'],['👕','shirt'],['🧣','sjaal']]]];
 L({id:'W0.groep',niv:1,begin:true,dom:'W',sub:'betekenis',naam:'Welk plaatje hoort erbij? En welk niet?',
-  uitleg:'Kijk naar alle plaatjes. Wat hoort bij elkaar? Zijn het dieren, fruit, kleding of dingen om in te rijden?',
+  uitleg:'Kijk naar alle plaatjes. Wat hoort bij elkaar? Zijn het dieren, fruit of kleding?',
   gen:r=>{ const [g,mv,lijst]=r.pick(GROEPEN_PLAATJE); const [ander,ander2]=r.shuffle(GROEPEN_PLAATJE.filter(x=>x[0]!==g)); const t=r.ja()?'is':'niet';
     return t==='is'?{t,g,mv,goed:r.pick(lijst),f:[r.pick(ander[2]),r.pick(ander2[2])]}:{t,g,mv,goed:r.pick(ander[2]),f:r.shuffle(lijst).slice(0,3)} },
   vraag:v=>v.t==='is'?`Welk plaatje is ${v.g}?`:`Welk plaatje hoort er niet bij?`,
-  opties:v=>[[EMO(v.goed[0])+' '+v.goed[1],true]].concat(v.f.map(x=>[EMO(x[0])+' '+x[1],false,v.t==='is'?`${x[1][0].toUpperCase()+x[1].slice(1)} hoort niet bij ${v.mv}.`:`De andere plaatjes zijn allemaal ${v.mv}, net als ${x[1]}.`,'betekenis'])),
+  opties:v=>[[EMO(v.goed[0])+' '+v.goed[1],true]].concat(v.f.map(x=>[EMO(x[0])+' '+x[1],false,v.t==='is'?`${x[1][0].toUpperCase()+x[1].slice(1)} hoort er niet bij.`:`Ook ${x[1]} is ${v.g}.`,'betekenis'])),
   goedUitleg:v=>v.t==='is'?`Goed: ${v.goed[1]} hoort bij ${v.mv}.`:`Goed: de andere zijn ${v.mv}. ${v.goed[1][0].toUpperCase()+v.goed[1].slice(1)} hoort daar niet bij.`
 });
 // Welke klank hoor je vooraan? hoort ook bij het begin van groep 3
@@ -1662,10 +1664,10 @@ LEESBLOKKEN.filter(b=>b.woorden.length>=2).forEach(b=>{
   const alle=LEESBLOKKEN.filter(x=>x.nr<=b.nr).flatMap(x=>x.woorden);
   const dub=[...new Set(alle.flatMap(x=>x[1]).filter(k=>k.length>1))];   // klanken met twee letters die het kind al kent
   L({id:'L0.blok'+b.nr,niv:1,begin:b.nr<=3,dom:'L',sub:'woordlezen',naam:`Leesblok ${b.nr}: lees en maak het woord`,
-    uitleg:`In blok ${b.nr} lees je woorden met ${/^twee/.test(b.letters)?b.letters:'de letters '+b.letters}${b.nr>1?' en de letters van de blokken ervoor':''}. Elke klank heeft een eigen hokje. ${b.nr>=9?`Twee medeklinkers naast elkaar zijn twee klanken, dus twee hokjes: ${b.nr===9?"s | t | oe | l":"h | o | n | d"}.`:`Een klank met meer letters, zoals ${en(dub.slice(-3))}, staat samen in één hokje.`}`,
+    uitleg:`${/^twee/.test(b.letters)?`Nieuw in blok ${b.nr}: ${b.letters.replace(/: /,'. Zoals ')}`:`Nieuwe letters: ${b.letters}`}.${b.nr>1?' Je leest ook de letters van eerdere blokken.':''} Elke klank heeft een eigen hokje. ${b.nr>=9?`Twee medeklinkers zijn twee klanken. Dus twee hokjes: ${b.nr===9?"s | t | oe | l":"h | o | n | d"}.`:`Samen in één hokje: ${dub.slice(-3).join(', ')}.`}`,
     gen:r=>{ const [w,k,e]=r.pick(b.woorden); const fout=bijnaWoord(k,r); const anders=alle.filter(x=>x[0]!==w&&x[1].join('')!==fout.join('')); const ander=r.pick(anders.filter(x=>x[1].length===k.length))||r.pick(anders); return {w,k,e,fout,ander} },
     vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span><br>Welk woord is het?`,
-    opties:v=>[[HOKJES(v.k),true],[HOKJES(v.fout),false,`Eén hokje klopt niet. Zeg het woord langzaam: ${v.k.join(' - ')}. Kijk dan naar elk hokje.`,'klank'],[HOKJES(v.ander[1]),false,`Hier staat ${v.ander[0]}. Lees de hokjes één voor één en plak de klanken aan elkaar.`,'woord']],
+    opties:v=>[[HOKJES(v.k),true],[HOKJES(v.fout),false,`Eén hokje klopt niet. Zeg het woord langzaam: ${v.k.join(' - ')}. Kijk dan naar elk hokje.`,'klank'],[HOKJES(v.ander[1]),false,`Hier staat ${v.ander[0]}. Lees de hokjes één voor één. Plak de klanken aan elkaar.`,'woord']],
     antw:v=>v.w,
     fouten:v=>[[v.fout.join(''),`Eén klank klopt niet. Zeg het woord langzaam: ${v.k.join(' - ')}.`,'klank'],[v.k.slice(0,-1).join(''),'Je bent de laatste klank vergeten. Zeg het woord tot het eind.','klank']],
     volg:v=>({vraag:`Maak het woord bij het plaatje <span style="font-size:1.8em;line-height:1">${v.e}</span>. Tik de klanken aan in de goede volgorde.`,delen:v.k}),
@@ -1697,7 +1699,7 @@ LETTERBLOKKEN.forEach(b=>{
   const eerder=bekend.filter(l=>!b.nieuw.includes(l));
   const dub=b.nieuw.filter(l=>l.length>1);
   L({id:'L0.letters'+b.nr,niv:1,begin:b.nr<=3,dom:'L',sub:'woordlezen',naam:`Letters ${b.nr}: ${b.nieuw.join(' ')}`,letters:true,
-    uitleg:`Nieuwe letters: ${en(b.nieuw)}. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank hoort.${dub.length?` Letters die samen één klank maken, zoals ${en(dub)}, staan samen in één hokje.`:''}`,
+    uitleg:`Nieuwe letters: ${en(b.nieuw)}. Kijk naar het plaatje. Zeg het woord langzaam. Welke klank hoor je? Tik op de letter van die klank.${dub.length?` Samen in één hokje: ${dub.slice(-4).join(', ')}.`:''}`,
     gen:r=>{ // letters die nog niet geleerd zijn, komen vaker
       const open=b.nieuw.filter(l=>!letterGeleerd(l)); const l=(eerder.length&&r.int(1,10)>7)?r.pick(eerder):r.pick(open.length&&r.int(1,10)>3?open:b.nieuw); const [w,e,k,plek]=SLEUTEL[l];
       const anders=r.shuffle(bekend.filter(x=>x!==l&&!k.includes(x))); const zelfde=anders.filter(x=>KLINKER.has(x)===KLINKER.has(l));
@@ -1707,7 +1709,7 @@ LETTERBLOKKEN.forEach(b=>{
       return {l,w,e,k,plek,f,paren} },
     vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span>${ZEG(v.w+'.')} <button type="button" class="knop zacht klein luisterknop" onclick="spreek('${v.w}')">🔊 Luister</button><br>Welke klank hoor je ${PLEK[v.plek]}?`,
     opties:v=>[[HOKJES([v.l]),true]].concat(v.f.map(x=>[HOKJES([x]),false,`Zeg het woord langzaam: ${v.k.join(' - ')}. ${PLEK[v.plek][0].toUpperCase()+PLEK[v.plek].slice(1)} hoor je ${v.l}, niet ${x}.`,'klank'])),
-    koppel:v=>({vraag:'Zeg elk woord langzaam. Koppel het plaatje aan de klank waarmee het begint.',paren:v.paren.map(x=>[`<span style="font-size:1.8em;line-height:1">${SLEUTEL[x][1]}</span>${ZEG(SLEUTEL[x][0]+'.')}`,HOKJES([x])])}),
+    koppel:v=>({vraag:'Zeg elk woord langzaam. Koppel het plaatje aan de eerste klank.',paren:v.paren.map(x=>[`<span style="font-size:1.8em;line-height:1">${SLEUTEL[x][1]}</span>${ZEG(SLEUTEL[x][0]+'.')}`,HOKJES([x])])}),
     goedUitleg:v=>`Goed: in ${v.w} ${v.e} hoor je ${PLEK[v.plek]} de ${v.l}.`
   });
 });
@@ -1770,16 +1772,16 @@ TEKST(1,{titel:'Mijn kat Tijger',tekst:['Ik heb een kat. Hij heet Tijger. Tijger
  ['letterlijk','Hoe heet de kat?','Tijger','Rood§Rood is de kleur van de kat. Zoek terug: hoe heet hij?','Poes','Wit'],
  ['letterlijk','Waar slaapt Tijger graag?','op het bed','bij de deur§Lees nog eens: waar slaapt hij?','in de tuin','op de bank'],
  ['letterlijk','Welke kleur hebben de poten?','wit','rood§Rood is de rest van de kat.','zwart','grijs'],
- ['afleiden','Waarom loopt Tijger naar de deur?','Hij is blij met het kind.','Hij wil graag naar buiten.§Er staat dat hij naar de deur loopt als het kind thuiskomt.','Hij is bang voor de deur.','Hij wil lekker slapen.']]});
+ ['afleiden','Waarom loopt Tijger naar de deur?','Hij is blij met het kind.','Hij wil graag naar buiten.§Komt het kind thuis? Dan loopt hij naar de deur.','Hij is bang voor de deur.','Hij wil lekker slapen.']]});
 TEKST(1,{titel:'Naar het strand',tekst:['Het is warm. Sam en papa gaan naar het strand. Sam bouwt een zandkasteel. Papa zwemt in de zee. Dan eten ze een ijsje.'],vragen:[
  ['letterlijk','Wie gaan er naar het strand?','Sam en papa','Sam en mama§Lees nog eens wie er gaan.','Sam alleen','papa alleen'],
  ['letterlijk','Wat bouwt Sam?','een zandkasteel','een grote hut','een boot van zand§Zoek terug: wat bouwt Sam?','een hoge toren'],
  ['letterlijk','Wat doen ze aan het eind?','Ze eten een ijsje.','Ze gaan zwemmen.','Ze gaan slapen.','Ze bouwen een kasteel.'],
- ['afleiden','Welk seizoen is het waarschijnlijk?','zomer','winter§Het is warm en ze gaan naar het strand.','herfst','het staat er niet']]});
-TEKST(1,{titel:'De verjaardag',tekst:['Lisa is jarig. Ze wordt zeven. Oma geeft haar een pop. Opa geeft een boek. Lisa is heel blij.'],vragen:[
+ ['afleiden','Welk seizoen is het waarschijnlijk?','zomer','winter§Het is warm. Ze gaan naar het strand.','herfst','het staat er niet']]});
+TEKST(1,{titel:'De verjaardag',tekst:['Lisa is jarig. Ze wordt zeven. Oma geeft haar een pop. Opa geeft een boek. Lisa lacht en danst door de kamer.'],vragen:[
  ['letterlijk','Hoe oud wordt Lisa?','zeven','zes§Lees nog eens: ze wordt …','acht','vijf'],
  ['letterlijk','Wat geeft opa?','een boek','een pop§De pop is van oma.','een bal','een fiets'],
- ['afleiden','Hoe voelt Lisa zich?','blij','boos§Er staat: Lisa is heel blij.','moe','bang'],
+ ['afleiden','Hoe voelt Lisa zich?','blij','boos§Lisa lacht en danst: dan ben je blij.','moe','bang'],
  ['afleiden','Wat is er vandaag bij Lisa?','een feestje','een toets§Lisa is jarig: dan is er feest.','een zieke dag','de eerste schooldag']]});
 
 // ---------- Niveau 2 ----------
@@ -1789,14 +1791,14 @@ TEKST(2,{titel:'Het nest',tekst:['In de lente bouwt een merel een nest in onze h
  ['letterlijk','Waarom gaat de merel op de eitjes zitten?','om ze warm te houden','om te slapen§Zoek het woord "om".','om ze te verstoppen','omdat ze moe is'],
  ['verbanden','Waarom piepen de jonkies?','Ze hebben honger.','Ze zijn bang.§Na "want" staat de reden.','Ze hebben het koud.','Ze willen vliegen.'],
  ['hoofdzaak','Waar gaat de tekst vooral over?','hoe jonge merels geboren worden','hoe je een heg moet snoeien§Kijk naar alle zinnen: waar gaan ze over?','wat merels het liefst eten','wanneer de lente begint'],
- ['afleiden','In welk seizoen komen de jonkies uit?','in de lente','in de winter§De merel bouwt in de lente en twee weken later komen ze uit.','in de herfst','dat kun je niet weten']]});
+ ['afleiden','In welk seizoen komen de jonkies uit?','in de lente','in de winter§De merel bouwt in de lente. Twee weken later komen ze uit.','in de herfst','dat kun je niet weten']]});
 TEKST(2,{titel:'Daan is ziek',tekst:['Daan heeft koorts. Hij moet in bed blijven. Mama brengt hem thee met honing. Daan vindt het saai, want zijn vrienden spelen buiten. Dan belt zijn vriend Ali. "Ik kom je straks een strip brengen", zegt Ali. Daan moet lachen.'],vragen:[
  ['letterlijk','Wat brengt mama?','thee met honing','een kom warme soep§Lees nog eens: wat brengt mama?','een nieuw stripboek','een ijsje met slagroom'],
  ['letterlijk','Wie belt Daan op?','Ali','mama','de dokter§Zoek de naam van de beller.','oma'],
  ['verbanden','Waarom vindt Daan het saai?','Zijn vrienden spelen buiten zonder hem.','Hij heeft geen warme thee meer.§Lees wat er na "want" staat.','Hij heeft geen nieuwe strip om te lezen.','Mama is de hele dag naar haar werk.'],
  ['afleiden','Waarom moet Daan aan het eind lachen?','Ali komt iets brengen.','Ali vertelt een grap.§Daar staat niets over. Wat zegt Ali?','Hij is weer beter.','Mama doet gek.'],
- ['hoofdzaak','Wat is de beste titel voor dit verhaal?','Een vriend maakt Daan blij','Thee met honing als je ziek bent§Dat is maar een klein stukje van het verhaal.','Buiten spelen met je vrienden','De dokter komt op bezoek'],
- ['verbanden','"Ik kom je straks een strip brengen." Wie is "je"?','Daan','Ali§Ali praat tegen iemand. Tegen wie?','mama','de vrienden']]});
+ ['hoofdzaak','Wat is de beste titel voor dit verhaal?','Een vriend maakt Daan blij','Thee met honing als je ziek bent§Dat is maar een klein stukje.','Buiten spelen met je vrienden','De dokter komt op bezoek'],
+ ['verbanden','"Ik breng je een strip." Wie is "je"?','Daan','Ali§Ali praat tegen iemand. Tegen wie?','mama','de vrienden']]});
 TEKST(2,{titel:'Hoe maak je limonade?',tekst:['Je hebt nodig: een citroen, water, suiker en een kan. Pers eerst de citroen uit. Doe het sap in de kan. Doe er twee lepels suiker bij. Vul de kan met koud water en roer goed. Klaar is je limonade!'],vragen:[
  ['letterlijk','Wat doe je eerst?','de citroen uitpersen','water in de kan doen§Zoek het woord "eerst".','roeren','suiker toevoegen'],
  ['letterlijk','Hoeveel lepels suiker gaan erin?','twee','een','drie§Lees nog eens goed.','vier'],
@@ -1874,7 +1876,7 @@ TEKST(5,{titel:'Elke dag fruit op school?',tekst:['Op veel basisscholen eten kin
 // ---------- Niveau 6 (2F) ----------
 TEKST(6,{titel:'Lichtvervuiling',tekst:['Wie in een Nederlandse stad naar de nachtelijke hemel kijkt, ziet hooguit een paar sterren. Dat komt door lichtvervuiling: kunstlicht van straatlantaarns, kassen en reclameborden dat de hemel oplicht. Nederland is een van de meest verlichte landen ter wereld.','Lichtvervuiling is niet alleen jammer voor sterrenkijkers. Ook dieren hebben er last van. Trekvogels raken de weg kwijt, omdat ze zich in het donker oriënteren op de sterren. Vleermuizen durven niet te jagen in verlichte gebieden, en nachtvlinders vliegen zich dood rond lampen.','Ook mensen slapen slechter door te veel licht. Ons lichaam maakt het slaaphormoon melatonine pas aan als het donker wordt. Brandt er \'s nachts licht in de slaapkamer, dan wordt er minder van dit hormoon gemaakt.','Gelukkig is het probleem eenvoudig op te lossen. Gemeenten kunnen lampen gebruiken die alleen naar beneden schijnen, of verlichting op rustige wegen \'s nachts dimmen. Op de Waddeneilanden is dat al gebeurd; daar is de sterrenhemel nu weer goed te zien.'],vragen:[
  ['letterlijk','Waardoor raken trekvogels de weg kwijt?','Ze zien de sterren slecht door kunstlicht.','Ze vliegen zich dood rond felle lampen.§Dat gebeurt met nachtvlinders.','Ze durven \'s nachts niet meer te jagen.','Ze slapen slechter door het licht.'],
- ['verbanden','Welk verband is er tussen de zinnen "Trekvogels raken de weg kwijt" en "ze oriënteren zich op de sterren"?','oorzaak-gevolg','tegenstelling§Kijk naar het signaalwoord "omdat".','opsomming','vergelijking'],
+ ['verbanden','Kijk naar twee zinnen: "Trekvogels raken de weg kwijt" en "ze oriënteren zich op de sterren". Welk verband is er?','oorzaak-gevolg','tegenstelling§Kijk naar het signaalwoord "omdat".','opsomming','vergelijking'],
  ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','Lichtvervuiling is schadelijk, maar op te lossen.','In Nederland zie je \'s nachts weinig sterren.§Dat is maar het begin van de tekst.','Vleermuizen jagen niet in verlichte gebieden.','Op de Waddeneilanden is de sterrenhemel mooi.'],
  ['hoofdzaak','Welke functie heeft alinea 4?','Ze geeft oplossingen voor het probleem.','Ze noemt gevolgen voor dieren.§Dat is alinea 2.','Ze legt uit wat lichtvervuiling is.','Ze geeft een tegenargument.'],
  ['afleiden','Wat kun je afleiden uit alinea 3?','Een donkere slaapkamer helpt bij slapen.','Melatonine maakt je juist klaarwakker.§Melatonine is juist het slaaphormoon.','Kunstlicht in je kamer is heel gezond.','Mensen hebben eigenlijk geen last van licht.'],
@@ -2082,17 +2084,17 @@ function WOORDENLIJN(niv,soort,regels){
   return L({id:`W${niv}.woordenlijn-${soort}`,niv,dom:'W',sub:'schooltaal',woordenlijn:true,lijst,
     naam:soort==='schooltaal'?'Woordenschat die blijft: schooltaalwoorden':'Woordenschat die blijft: vaktaal uit de zaakvakken',
     uitleg:soort==='schooltaal'
-      ?'Schooltaalwoorden kom je in elk vak tegen, in opdrachten en in teksten. Lees de zin en zoek het woord dat precies past. Elk woord komt later nog een paar keer terug, zodat je het blijft onthouden.'
-      :'Vaktaal zijn de woorden van een vak, zoals aardrijkskunde, geschiedenis of natuur. Lees de zin en de betekenis goed. Elk woord komt later nog een paar keer terug, zodat je het blijft onthouden.',
+      ?'Schooltaalwoorden kom je in elk vak tegen, in opdrachten en in teksten. Lees de zin en zoek het woord dat precies past. Elk woord komt later nog een paar keer terug. Zo onthoud je het.'
+      :'Vaktaal zijn de woorden van een vak, zoals aardrijkskunde, geschiedenis of natuur. Lees de zin en de betekenis goed. Elk woord komt later nog een paar keer terug. Zo onthoud je het.',
     gen:r=>{ const e=wlKies(lijst,r); const modus=r.ja()?'zin':'bet'; const n=modus==='zin'?'w':'bet';
       const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e)).map(x=>x[n]))].slice(0,3); return {e,modus,f} },
     vraag:v=>v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(v.e.zin.replace('~',v.e.w))}</i>`,
     opties:v=>v.modus==='zin'
-      ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Het woord dat past, betekent: ${esc(v.e.bet)}.`,'woord']))
-      :[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(v.e.bet)}.`,'woord'])),
+      ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Zoek het woord met deze betekenis. ${esc(v.e.bet.charAt(0).toUpperCase()+v.e.bet.slice(1))}.`,'woord']))
+      :[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'])),
     antw:v=>v.e.w,
     alt:v=>zonderAccent(v.e.w)!==v.e.w?[zonderAccent(v.e.w)]:[],
-    fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${x.bet}. Hier past een woord dat betekent: ${v.e.bet}.`,'woord']),
+    fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${HB(x.bet)}. Hier past een woord met deze betekenis: ${HB(v.e.bet)}.`,'woord']),
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:[v.e].concat(r.shuffle(lijst.filter(x=>x!==v.e)).slice(0,3)).map(x=>[esc(x.w),esc(x.bet)])}),
     goedUitleg:v=>`<b>${esc(v.e.w)}</b>: ${esc(v.e.bet)}. ${wlWanneer(v.e.w)}`});
 }
@@ -2109,8 +2111,8 @@ verwerk=function(it,res){ const r=_verwerkWl(it,res); try{ const ld=LD[it.ld]; i
 WOORDENLIJN(3,'schooltaal',[
  'oorzaak|waardoor iets gebeurt|De ~ van de overstroming was de harde regen.',
  'gevolg|wat er gebeurt doordat iets anders gebeurde|Het ~ van de storm was dat er bomen omvielen.',
- 'overeenkomst|iets wat twee dingen allebei hebben|Een ~ tussen een kat en een leeuw is dat ze allebei snorharen hebben.',
- 'verschil|waarin twee dingen niet hetzelfde zijn|Het ~ tussen een fiets en een step is dat een fiets trappers heeft.',
+ 'overeenkomst|iets wat twee dingen allebei hebben|Een ~: een kat en een leeuw hebben allebei snorharen.',
+ 'verschil|waarin twee dingen niet hetzelfde zijn|Het ~ is: een fiets heeft trappers, een step niet.',
  'onderwerp|waar een tekst over gaat|Het ~ van deze tekst is de walvis.',
  'voorbeeld|iets wat laat zien wat er bedoeld wordt|Een appel is een ~ van fruit.',
  'kenmerk|iets waaraan je iets herkent|Een ~ van een vogel is dat hij veren heeft.',
@@ -2130,14 +2132,14 @@ WOORDENLIJN(3,'vaktaal',[
  'eeuw|een periode van honderd jaar|Mijn overgrootvader werd bijna een ~ oud.|geschiedenis',
  'museum|een gebouw waar je oude of bijzondere dingen kunt bekijken|In het ~ zagen we het skelet van een mammoet.|geschiedenis',
  'zoogdier|een dier waarvan de jongen melk drinken bij de moeder|Een walvis lijkt op een vis, maar is een ~.|natuur',
- 'seizoen|een van de vier delen van het jaar|Welk ~ vind jij het mooist: de lente, de zomer, de herfst of de winter?|natuur',
+ 'seizoen|een van de vier delen van het jaar|Welk ~ vind jij het mooist: lente, zomer, herfst of winter?|natuur',
  'wortel|het deel van een plant dat onder de grond water opneemt|Een plant neemt water op met zijn ~.|natuur',
- 'omtrek|de lengte van de rand rondom een figuur|Je meet de ~ van het plein door er helemaal omheen te lopen.|rekenen'
+ 'omtrek|de lengte van de rand rondom een figuur|De ~ meet je door om het plein heen te lopen.|rekenen'
 ]);
 // ---------- niveau 4 (groep 6) ----------
 WOORDENLIJN(4,'schooltaal',[
  'toelichten|iets extra uitleggen, zodat het duidelijker wordt|Kun je je antwoord ~ met een voorbeeld?',
- 'bewering|iets wat iemand zegt of schrijft en wat waar of niet waar kan zijn|De ~ "alle vogels kunnen vliegen" klopt niet.',
+ 'bewering|iets wat iemand zegt en wat waar of niet waar is|De ~ "alle vogels kunnen vliegen" klopt niet.',
  'conclusie|wat je aan het eind besluit, na nadenken of onderzoeken|Na het proefje trokken we de ~ dat warm water sneller verdampt.',
  'informatie|gegevens of kennis over iets|Op internet zocht ik ~ over haaien.',
  'bron|de plek waar je informatie vandaan haalt|Schrijf onder je werkstuk welke ~ je hebt gebruikt.',
@@ -2156,7 +2158,7 @@ WOORDENLIJN(4,'vaktaal',[
  'legenda|de uitleg bij de tekens op een kaart|In de ~ staat dat een blauwe lijn een rivier is.|aardrijkskunde',
  'hunebed|een graf van grote stenen uit de prehistorie|In Drenthe staat een ~ van meer dan 5000 jaar oud.|geschiedenis',
  'monnik|een man die in een klooster leeft voor zijn geloof|De ~ schreef het boek met de hand over.|geschiedenis',
- 'tijdlijn|een lijn waarop je gebeurtenissen in de goede volgorde zet|Op de ~ zie je dat de Romeinen hier eerder waren dan de ridders.|geschiedenis',
+ 'tijdlijn|een lijn waarop je gebeurtenissen in de goede volgorde zet|Op de ~ zie je: de Romeinen kwamen vóór de ridders.|geschiedenis',
  'archeoloog|iemand die oude spullen uit de grond opgraaft en onderzoekt|De ~ vond een Romeinse munt in de grond.|geschiedenis',
  'skelet|alle botten van een mens of dier samen|Je ~ zorgt ervoor dat je lichaam stevig is.|natuur',
  'verdampen|van vloeibaar water in waterdamp veranderen|In de zon gaat het water uit de plas langzaam ~.|natuur',
@@ -2515,11 +2517,11 @@ OPDRACHT({id:'Z3.schrijfopdracht',niv:3,sub:'schrijven',naam:'Zelf schrijven: ee
  OPS('Schrijf aan je oma wat je vorige week op school hebt gedaan. Vertel over één ding.',
   'Lieve oma,<br>Vorige week hebben we in de klas een vogelhuisje gemaakt. Ik heb het hout geschuurd en mijn vriend Ali heeft de spijkers erin getikt. Nu zit het huisje aan een boom in de tuin van school. Er woont al een koolmees in!<br>Groetjes, Sam',
   ['Ik begin met een aanhef, zoals "Lieve oma,".','Ik vertel over één ding: wat, wie en waar.','Elke zin begint met een hoofdletter en eindigt met een punt.','Ik sluit af met een groet en mijn naam.'],20,
-  'Waarmee begin je een bericht aan je oma?|met een aanhef, zoals "Lieve oma,"|met je naam§Je naam zet je aan het eind, onder de groet.|met "Doei!"§Doei zeg je aan het eind, en het is een beetje kort voor een bericht.|met een vraag over het weer bij jullie§Dat kan in het bericht, maar je begint met een aanhef.'),
+  'Waarmee begin je een bericht aan je oma?|met een aanhef, zoals "Lieve oma,"|met je naam§Je naam zet je aan het eind, onder de groet.|met "Doei!"§Doei zeg je aan het eind. Het is ook wat kort.|met een vraag over het weer bij jullie§Dat kan in het bericht, maar je begint met een aanhef.'),
  OPS('Schrijf hoe je een boterham met kaas maakt. Gebruik woorden als eerst, dan en daarna.',
   'Eerst pak je een boterham. Dan smeer je er een beetje boter op. Daarna leg je een plak kaas op de boterham. Tot slot doe je er nog een boterham bovenop. Klaar!',
   ['Ik zet de stappen in de goede volgorde.','Ik gebruik woorden als eerst, dan, daarna en tot slot.','Iemand anders kan het nadoen met mijn uitleg.','Elke zin begint met een hoofdletter en eindigt met een punt.'],20,
-  'Welk woord gebruik je voor de laatste stap?|tot slot|eerst§Eerst gebruik je voor de eerste stap.|dan§Dan gebruik je voor een stap in het midden.|bovendien§Bovendien voegt iets toe, maar zegt niet dat dit de laatste stap is.'),
+  'Welk woord gebruik je voor de laatste stap?|tot slot|eerst§Eerst gebruik je voor de eerste stap.|dan§Dan gebruik je voor een stap in het midden.|bovendien§Bovendien voegt iets toe. Het is niet de laatste stap.'),
  OPS('Schrijf over je lievelingsdier. Vertel hoe het eruitziet en waarom je het leuk vindt.',
   'Mijn lievelingsdier is de otter. Een otter heeft een bruine vacht en een lange staart. Hij kan heel goed zwemmen en vangt vissen. Ik vind de otter leuk, omdat hij altijd lijkt te spelen. Soms drijft hij op zijn rug in het water.',
   ['Ik noem mijn lievelingsdier in de eerste zin.','Ik vertel hoe het dier eruitziet.','Ik geef een reden met "omdat".','Elke zin begint met een hoofdletter en eindigt met een punt.'],25,
@@ -2534,14 +2536,14 @@ OPDRACHT({id:'Z4.schrijfopdracht',niv:4,sub:'schrijven',naam:'Zelf schrijven: ui
  OPS('Je klasgenoot was ziek. Schrijf een kort berichtje over wat jullie vandaag in de klas hebben gedaan.',
   'Hoi Lotte,<br>Beterschap! Vandaag hebben we bij rekenen breuken geoefend, blz. 34 en 35. Bij taal hebben we een gedicht over de herfst geschreven. Morgen moet je je leesboek meenemen, want dan is er een boekenkring. Tot snel!<br>Groetjes, Mila',
   ['Ik begin vriendelijk, bijvoorbeeld met "Beterschap!".','Ik noem per vak kort wat we gedaan hebben.','Ik schrijf wat de ander morgen moet meenemen of doen.','Ik lees mijn bericht na op hoofdletters en punten.'],30,
-  'Wat is het belangrijkste in dit bericht?|wat de ander moet weten voor morgen|hoe leuk jouw eigen dag op school was§Het bericht is voor je zieke klasgenoot: die moet weten wat hij gemist heeft.|wie er naast je zat§Dat is niet belangrijk voor de lezer.|een grap over de juf§Dat mag, maar het belangrijkste is de informatie.'),
+  'Wat is het belangrijkste in dit bericht?|wat de ander moet weten voor morgen|hoe leuk jouw eigen dag op school was§Het bericht is voor je zieke klasgenoot. Wat heeft hij gemist?|wie er naast je zat§Dat is niet belangrijk voor de lezer.|een grap over de juf§Dat mag, maar het belangrijkste is de informatie.'),
  OPS('Schrijf in een paar zinnen waarom je school een moestuin zou moeten hebben.',
   'Onze school moet een moestuin krijgen. Kinderen leren dan hoe groente groeit. Ook zijn we dan meer buiten, en dat is gezond. Bovendien kunnen we de groente opeten bij de kookles. Daarom vind ik dat er een moestuin moet komen.',
   ['Ik zeg in de eerste zin wat ik vind.','Ik geef minstens twee redenen.','Ik gebruik woorden als ook, bovendien of daarom.','Ik eindig met een zin die mijn mening herhaalt.'],30,
   'Hoe overtuig je de lezer het best?|door je mening met redenen te ondersteunen|door je mening heel vaak te herhalen§Herhalen is geen reden. Een lezer wil weten waarom.|door alleen te zeggen dat iedereen het wil§Dat is geen echte reden, en het is misschien niet waar.|door het niet te zeggen§Dan weet de lezer niet wat je vindt.')
 ]);
 OPDRACHT({id:'Z5.schrijfopdracht',niv:5,sub:'schrijven',naam:'Zelf schrijven: e-mail, uitleg en mening',
-  uitleg:'Schrijf voor een echte lezer. Begin met waar het om gaat, zet bij elk nieuw punt een nieuwe alinea en controleer daarna je spelling.'},[
+  uitleg:'Schrijf voor een echte lezer. Begin met waar het om gaat. Zet elk nieuw punt in een nieuwe alinea. Controleer daarna je spelling.'},[
  OPS('Schrijf een e-mail aan de directeur met een idee voor het schoolplein.',
   'Beste meneer De Vries,<br><br>Ik ben Yara uit groep 7. Ik heb een idee voor het schoolplein: een bankje in de schaduw van de grote boom.<br><br>In de pauze willen veel kinderen even rustig zitten, maar er is nu geen plek voor. Met een bankje kunnen ze daar praten of lezen.<br><br>Zou u erover willen nadenken? Ik help graag mee om geld in te zamelen.<br><br>Met vriendelijke groet,<br>Yara',
   ['Ik gebruik een nette aanhef, zoals "Beste meneer De Vries,".','Ik zeg in het begin wie ik ben en wat mijn idee is.','Ik leg uit waarom het een goed idee is.','Ik sluit netjes af met "Met vriendelijke groet" en mijn naam.'],40,
@@ -2556,7 +2558,7 @@ OPDRACHT({id:'Z5.schrijfopdracht',niv:5,sub:'schrijven',naam:'Zelf schrijven: e-
   'Waarom noem je in je tekst ook een tegenargument?|zodat je laat zien dat je ook de andere kant ziet|zodat je mening verandert§Je mening blijft hetzelfde; je laat alleen zien dat je goed hebt nagedacht.|omdat een tekst anders te kort is§Het gaat niet om de lengte, maar om een eerlijke afweging.|zodat de lezer niet meer weet wat je zelf vindt§Je mening moet juist duidelijk blijven.')
 ]);
 OPDRACHT({id:'Z6.schrijfopdracht',niv:6,sub:'schrijven',naam:'Zelf schrijven: samenvatten en een brief',
-  uitleg:'Bepaal eerst je doel en je lezer. Maak een korte planning in steekwoorden. Schrijf daarna in alinea\'s, en lees je tekst na op spelling en op de volgorde.'},[
+  uitleg:'Bepaal eerst je doel en je lezer. Maak een korte planning in steekwoorden. Schrijf daarna in alinea\'s. Lees je tekst na op spelling en volgorde.'},[
  OPS('Vat deze tekst samen in twee of drie zinnen:<br><i>Bijen zijn erg belangrijk voor de natuur. Ze vliegen van bloem naar bloem en nemen daarbij stuifmeel mee. Zo zorgen ze ervoor dat planten vruchten en zaden kunnen maken. Zonder bijen zouden er veel minder appels, peren en aardbeien zijn. Helaas gaat het slecht met de bijen. Er zijn minder bloemen en er worden veel bestrijdingsmiddelen gebruikt. Daarom zaaien steeds meer mensen bloemen in hun tuin.</i>',
   'Bijen zijn belangrijk, omdat ze stuifmeel van bloem naar bloem brengen. Daardoor kunnen planten vruchten maken. Het gaat slecht met de bijen door minder bloemen en door bestrijdingsmiddelen, daarom zaaien mensen meer bloemen.',
   ['Mijn samenvatting is veel korter dan de tekst.','Ik heb alleen de belangrijkste informatie opgeschreven.','Ik heb het in mijn eigen woorden gezegd.','Ik heb geen eigen mening toegevoegd.'],20,
@@ -2663,7 +2665,7 @@ OPDRACHT({id:'Z12.schrijfopdracht',niv:12,sub:'schrijven',naam:'Zelf schrijven: 
 
 // ---------- spreekopdrachten ----------
 OPDRACHT({id:'Z3.spreekopdracht',niv:3,sub:'mondeling',naam:'Zelf spreken: iets vertellen of uitleggen',
-  uitleg:'Bedenk eerst wat je wilt vertellen. Vertel het in de goede volgorde, praat rustig en kijk naar wie luistert.'},[
+  uitleg:'Bedenk eerst wat je wilt vertellen. Vertel het in de goede volgorde. Praat rustig en kijk naar je luisteraar.'},[
  OPP('Vertel aan iemand thuis wat je vandaag op school het leukst vond. Neem één minuut.',
   'Vandaag vond ik de gymles het leukst. We deden trefbal in twee teams. Eerst was ons team aan het verliezen, maar op het eind hebben we toch gewonnen, omdat ik de laatste speler raakte. Dat was echt spannend!',
   ['Ik vertelde wat ik het leukst vond.','Ik vertelde het in de goede volgorde: eerst, toen, op het eind.','Ik zei waarom ik het leuk vond.','Ik praatte rustig en keek naar de ander.'],
@@ -2678,7 +2680,7 @@ OPDRACHT({id:'Z3.spreekopdracht',niv:3,sub:'mondeling',naam:'Zelf spreken: iets 
   'Hoe kun je een korte spreekbeurt goed afsluiten?|met een vraag of een korte samenvatting|door gewoon te stoppen midden in een zin§Dan weten de luisteraars niet dat je klaar bent.|met een heel nieuw onderwerp§Dan raken de luisteraars in de war.|door weg te lopen§Sluit eerst netjes af.')
 ]);
 OPDRACHT({id:'Z5.spreekopdracht',niv:5,sub:'mondeling',naam:'Zelf spreken: presenteren en je mening geven',
-  uitleg:'Maak een korte planning met steekwoorden. Begin met een opening die de aandacht trekt, geef je informatie of mening met redenen en sluit duidelijk af.'},[
+  uitleg:'Maak een korte planning met steekwoorden. Begin met een opening die de aandacht trekt. Geef je informatie of mening met redenen. Sluit duidelijk af.'},[
  OPP('Bereid een presentatie van één minuut voor over je hobby. Oefen hem hardop.',
   'Wie van jullie heeft weleens een vlieger gebouwd? Mijn hobby is vliegers bouwen. Ik maak ze van bamboestokjes, papier en touw. Het moeilijkste is dat de vlieger in balans moet zijn, anders draait hij rondjes. Op het strand van Castricum laat ik ze op als het waait. Als je wilt, mag je in de pauze mijn nieuwste vlieger bekijken.',
   ['Ik begon met een opening die de aandacht trekt.','Ik vertelde wat mijn hobby is en wat ik ervoor doe.','Ik gaf een interessant detail of voorbeeld.','Ik sloot duidelijk af.'],
@@ -2759,7 +2761,7 @@ EXTRA_OPDR('Z3.schrijfopdracht',[
  OPS(`Schrijf wat je in het weekend hebt gedaan. Vertel wie erbij was, wat jullie deden en waar het was.`,
   `Zaterdag ben ik met mijn broer en mijn vader naar het strand geweest. Het waaide hard. We hebben een vlieger opgelaten en een groot zandkasteel gebouwd. Toen de zee kwam, spoelde het kasteel weg. Daarna kregen we een ijsje.`,
   [`Ik vertel wie erbij was.`,`Ik vertel wat we deden en waar het was.`,`Ik zet de dingen in de goede volgorde.`,`Ik gebruik woorden als toen en daarna.`],25,
-  `Welke vier vragen helpen je bij een verslag?|wie, wat, waar en wanneer|hoe duur, hoe ver, hoe lang en hoe groot§Die vragen passen soms, maar wie, wat, waar en wanneer zijn de basis.|ja, nee, misschien en soms§Dat zijn geen vragen, maar antwoorden.|waarom, waarom, waarom en waarom§Eén keer waarom is fijn, maar je hebt meer nodig.`),
+  `Welke vier vragen helpen je bij een verslag?|wie, wat, waar en wanneer|hoe duur, hoe ver, hoe lang en hoe groot§Die vragen passen soms. Wie, wat, waar en wanneer zijn de basis.|ja, nee, misschien en soms§Dat zijn geen vragen, maar antwoorden.|waarom, waarom, waarom en waarom§Eén keer waarom is fijn, maar je hebt meer nodig.`),
  OPS(`Je kat is weg. Schrijf een briefje dat je bij de buren door de brievenbus doet.`,
   `Beste buren,<br>Onze kat Pip is sinds gisteren weg. Pip is zwart met een witte staartpunt en heeft een rood bandje om. Hebt u haar gezien? Wilt u dan aanbellen op nummer 8?<br>Dank u wel!<br>Groetjes, Lisa`,
   [`Ik schrijf wat er aan de hand is.`,`Ik beschrijf hoe de kat eruitziet.`,`Ik schrijf wat de buren moeten doen als ze de kat zien.`,`Ik schrijf beleefd, met "u" en "dank u wel".`],25,
@@ -2790,11 +2792,11 @@ EXTRA_OPDR('Z4.schrijfopdracht',[
  OPS(`Schrijf een kort verhaal dat begint met deze zin: "Toen ik de deur opendeed, kon ik mijn ogen niet geloven."`,
   `Toen ik de deur opendeed, kon ik mijn ogen niet geloven. Op de stoep stond een pinguïn! Hij keek me aan en waggelde zo naar binnen. Ik belde meteen de dierentuin. Daar waren ze hem al de hele ochtend kwijt. Een uur later kwam een verzorger hem halen. De pinguïn zwaaide met zijn vleugel toen hij wegging.`,
   [`Ik begin met de zin uit de opdracht.`,`Ik vertel wat er zo verrassend was.`,`Er gebeurt iets en dat wordt opgelost.`,`Mijn verhaal heeft een duidelijk einde.`],35,
-  `Waarom is "Toen ik de deur opendeed, kon ik mijn ogen niet geloven" een goed begin?|omdat de lezer meteen wil weten wat er te zien was|omdat het de laatste zin van het verhaal is§Het is juist de eerste zin.|omdat het zegt hoe het verhaal afloopt§Het zegt niets over het einde, en dat maakt het spannend.|omdat er geen hoofdpersoon in staat§Er staat wel een hoofdpersoon in: "ik".`),
+  `Kijk naar dit begin: "Toen ik de deur opendeed, kon ik mijn ogen niet geloven." Waarom is dit goed?|omdat de lezer meteen wil weten wat er te zien was|omdat het de laatste zin van het verhaal is§Het is juist de eerste zin.|omdat het zegt hoe het verhaal afloopt§Het zegt niets over het einde, en dat maakt het spannend.|omdat er geen hoofdpersoon in staat§Er staat wel een hoofdpersoon in: "ik".`),
  OPS(`Beschrijf iemand die je goed kent, bijvoorbeeld je opa of je buurvrouw, zonder de naam te noemen. De lezer moet die persoon voor zich zien.`,
   `Mijn buurman is lang en heeft grijs krullend haar. Hij draagt altijd een groene trui, ook als het warm is. Elke ochtend loopt hij met zijn hond langs de vijver. Hij lacht vaak en fluit liedjes. Als ik mijn bal over de schutting gooi, gooit hij hem altijd terug.`,
   [`Ik vertel hoe de persoon eruitziet.`,`Ik vertel wat de persoon vaak doet.`,`Ik vertel hoe de persoon is: aardig, druk, grappig of rustig.`,`Ik noem geen naam.`],30,
-  `Wat maakt een beschrijving van een persoon levendig?|een voorbeeld van wat de persoon vaak doet|alleen de leeftijd van de persoon§Met alleen een leeftijd zie je de persoon nog niet voor je.|een lijst met woorden zonder zinnen§Een lijst leest niet prettig. Met hele zinnen komt de persoon tot leven.|het adres van de persoon§Dat is privé, en je ziet de persoon er niet door voor je.`)
+  `Wat maakt een beschrijving van een persoon levendig?|een voorbeeld van wat de persoon vaak doet|alleen de leeftijd van de persoon§Met alleen een leeftijd zie je de persoon nog niet voor je.|een lijst met woorden zonder zinnen§Een lijst leest niet prettig. Met hele zinnen komt de persoon tot leven.|het adres van de persoon§Dat is privé. Zo zie je de persoon niet voor je.`)
 ]);
 
 EXTRA_OPDR('Z5.schrijfopdracht',[
@@ -2994,7 +2996,7 @@ EXTRA_OPDR('Z3.spreekopdracht',[
  OPP(`Bel in gedachten je opa of oma op om te vragen of je een nachtje mag logeren. Oefen het gesprek hardop.`,
   `Hoi oma, met Lucas! Hoe gaat het met u? ... Fijn! Ik wil iets vragen. Mag ik volgende week zaterdag bij u logeren? Mama zegt dat het goed is. ... Echt? Leuk! Dan neem ik mijn slaapzak mee. Tot zaterdag, dag oma!`,
   [`Ik zei eerst wie ik was.`,`Ik vroeg hoe het met de ander ging.`,`Ik stelde mijn vraag duidelijk: wat, wanneer?`,`Ik sloot het gesprek vriendelijk af.`],
-  `Wat zeg je als eerste als je iemand belt?|je zegt wie je bent|je stelt meteen je vraag§Eerst zeg je wie je bent; dan weet de ander met wie hij praat.|je zegt "dag" en stopt meteen§Dan heb je nog niets gevraagd.|je wacht tot de ander raadt wie je bent§Dat is onhandig. Zeg zelf wie je bent.`),
+  `Wat zeg je als eerste als je iemand belt?|je zegt wie je bent|je stelt meteen je vraag§Eerst zeg je wie je bent. Dan weet de ander wie er praat.|je zegt "dag" en stopt meteen§Dan heb je nog niets gevraagd.|je wacht tot de ander raadt wie je bent§Dat is onhandig. Zeg zelf wie je bent.`),
  OPP(`Leg aan iemand uit hoe je van school naar huis loopt of fietst.`,
   `Als je de school uit komt, ga je naar links. Je loopt rechtdoor tot de bakker. Daar ga je bij het zebrapad oversteken. Dan neem je de tweede straat rechts, dat is de Lindelaan. Ons huis is het derde huis aan de linkerkant, met de rode deur.`,
   [`Ik begon bij het begin: de school.`,`Ik gebruikte woorden als links, rechts en rechtdoor.`,`Ik noemde dingen die je onderweg ziet, zoals de bakker.`,`Ik zei waaraan je het huis herkent.`],
@@ -3109,7 +3111,7 @@ EXTRA_OPDR('Z11.spreekopdracht',[
   const CR=(niv,naam,uitleg,taken)=>OPDRACHT({id:`Z${niv}.creatief`,niv,sub:'schrijven',naam,uitleg,kdExtra:['3B','5A']},taken);
 
   CR(3,'Creatief schrijven: elfje, gesprek en een ander einde',
-   'Bij creatief schrijven verzin je zelf iets. Je kiest je woorden met zorg, zodat de lezer het voor zich ziet. Bekijk eerst het voorbeeld en schrijf dan je eigen tekst.',[
+   'Bij creatief schrijven verzin je zelf iets. Je kiest je woorden met zorg. Zo ziet de lezer het voor zich. Bekijk eerst het voorbeeld en schrijf dan je eigen tekst.',[
    G(OPS(`Schrijf een elfje over een seizoen. Een elfje heeft vijf regels en elf woorden: 1, 2, 3, 4 en 1 woord.`,
     `Herfst<br>bladeren vallen<br>ze dwarrelen rond<br>ik spring er middenin<br>heerlijk`,
     [`Mijn elfje heeft vijf regels.`,`Ik gebruik precies elf woorden: 1, 2, 3, 4 en 1.`,`Elke regel gaat over hetzelfde onderwerp.`,`Het laatste woord zegt wat ik ervan vind of voel.`],11,
@@ -3129,7 +3131,7 @@ EXTRA_OPDR('Z11.spreekopdracht',[
   ]);
 
   CR(4,'Creatief schrijven: naamgedicht, ik-verhaal en spanning',
-   'Bij creatief schrijven kies je zelf hoe je iets vertelt: als gedicht, als verhaal of door de ogen van iemand anders. Lees eerst het voorbeeld. Kijk hoe de schrijver de lezer nieuwsgierig maakt.',[
+   'Bij creatief schrijven kies je zelf hoe je iets vertelt. Als gedicht, als verhaal of door de ogen van een ander. Lees eerst het voorbeeld. Kijk hoe de schrijver de lezer nieuwsgierig maakt.',[
    G(OPS(`Schrijf een acrostichon met het woord ZOMER of WINTER. De eerste letters van je regels vormen samen het woord.`,
     `<b>Z</b>on op mijn gezicht<br><b>O</b>p het strand met een emmer<br><b>M</b>et mijn voeten in de zee<br><b>E</b>en ijsje dat smelt<br><b>R</b>ennen tot de avond valt`,
     [`De eerste letters van mijn regels vormen samen het woord.`,`Ik gebruik voor elke letter één regel.`,`Elke regel past bij het woord.`,`Ik lees mijn gedicht hardop en kijk of het lekker loopt.`],12,
@@ -3149,7 +3151,7 @@ EXTRA_OPDR('Z11.spreekopdracht',[
   ]);
 
   CR(5,'Creatief schrijven: beeldspraak, gesprek en een ander einde',
-   'Beeldspraak maakt je tekst levendig. Bij beeldspraak zeg je iets op een andere manier: de zon lacht, of de lucht is een zwarte deken. Bekijk eerst het voorbeeld en zoek de beeldspraak.',[
+   'Beeldspraak maakt je tekst levendig. Bij beeldspraak zeg je iets op een andere manier. De zon lacht, of de lucht is een zwarte deken. Bekijk eerst het voorbeeld en zoek de beeldspraak.',[
    G(OPS(`Schrijf een kort gedicht waarin de wind dingen doet die een mens doet.`,
     `De wind fluit door de straten.<br>Hij rukt aan mijn jas<br>en gooit de bladeren omhoog.<br>Dan gaat hij liggen in het gras.`,
     [`De wind doet in mijn gedicht dingen die een mens doet.`,`Ik gebruik minstens drie werkwoorden die bij een mens passen.`,`Mijn gedicht heeft minstens vier regels.`,`Ik lees het hardop en kijk of elk woord nodig is.`],16,
@@ -3272,7 +3274,7 @@ EXTRA_OPDR('Z11.spreekopdracht',[
    OPS(`Je bent op de kermis. Beschrijf wat je ziet, hoort, ruikt, proeft en voelt.`,
     `Overal knipperen gekleurde lampjes. De draaimolen speelt een vrolijk liedje. Ik ruik suikerspin en patat. De suikerspin smelt op mijn tong. In de botsauto's voel ik elke botsing in mijn buik.`,
     [`Ik beschrijf wat ik zie.`,`Ik beschrijf wat ik hoor en ruik.`,`Ik beschrijf wat ik proef en voel.`,`Elke zin begint met een hoofdletter en eindigt met een punt.`],30,
-    `Met welk zintuig merk je dat er suikerspin is als je die nog niet ziet?|je neus|je ogen§Die gebruik je pas als je de suikerspin ziet.|je oren§Een suikerspin maakt geen geluid.|je handen§Die gebruik je pas als je hem vasthoudt.`)
+    `Je ziet de suikerspin nog niet. Met welk zintuig merk je hem?|je neus|je ogen§Die gebruik je pas als je de suikerspin ziet.|je oren§Een suikerspin maakt geen geluid.|je handen§Die gebruik je pas als je hem vasthoudt.`)
   ]);
 
   ERBIJ(5,[
@@ -3407,7 +3409,7 @@ const VLOEIEND={
 };
 [2,3,4].forEach(niv=>{ const V=VLOEIEND[niv];
   L({id:`L${niv}.vloeiend`,niv,dom:'L',sub:'woordlezen',naam:V.naam,oefen:true,
-    uitleg:'Lees het woord of de zin in één keer. Kijk naar het hele woord, niet letter voor letter. Let op: de keuzes lijken op elkaar en verschillen soms in maar één letter.',
+    uitleg:'Lees het woord in één keer. Kijk naar het hele woord tegelijk. Let op: de keuzes lijken op elkaar. Soms scheelt het maar één letter.',
     gen:r=>{ const zin=r.f()<0.4; const rij=r.pick(zin?V.zinnen:V.rijen); const w=r.pick(rij); return {zin,w,f:r.shuffle(rij.filter(x=>x!==w)).slice(0,3)} },
     vraag:v=>`${v.zin?'De zin':'Het woord'} staat er maar even. Lees goed!<div class="flitswoord${v.zin?' zin':''}" data-ms="${v.zin?V.zinMs:V.ms}">${v.w}</div><button type="button" class="knop zacht klein flitsopnieuw" style="display:none" onclick="flitsStart(true)">Nog één keer flitsen</button>`,
     opties:v=>[[v.w,true]].concat(v.f.map(x=>[x,false,`Er stond: ${v.w}. Kijk nog eens goed: ${x} is net anders.`,'woordbeeld'])),
@@ -3542,7 +3544,7 @@ woordenschat(1,[
  'kraan|daar komt water uit|Ik draai de ~ open.||',
  'nest|het huisje van een vogel|De vogel bouwt een ~ in de boom.||',
  'schelp|het harde huisje van een zeedier|Op het strand vind ik een mooie ~.||',
- 'jas|kleding die je buiten over je andere kleren draagt|Doe je ~ aan, het is koud.||',
+ 'jas|kleding die je buiten over je kleren draagt|Doe je ~ aan, het is koud.||',
  'fluisteren|heel zacht praten|In de bibliotheek moet je ~.||schreeuwen',
  'springen|met je voeten van de grond omhoog gaan|De kikker kan ver ~.||',
  'lachen|geluid maken omdat iets grappig is|Om die grap moet ik ~.||huilen',
@@ -3555,11 +3557,11 @@ woordenschat(2,[
  'verdrietig|je bent niet blij en je wilt huilen|Lisa is ~ omdat haar konijn ziek is.|bedroefd|blij',
  'eerlijk|je liegt niet en je speelt niet vals|Bij een spel moet je ~ zijn.||oneerlijk',
  'nieuwsgierig|je wilt graag iets weten|Ik ben ~ wat er in het pakje zit.|benieuwd|',
- 'verlegen|je durft niet goed iets te zeggen tegen anderen|Het nieuwe meisje is nog een beetje ~.||',
+ 'verlegen|je durft weinig te zeggen tegen anderen|Het nieuwe meisje is nog een beetje ~.||',
  'buurman|de man die naast je woont|Onze ~ heeft een grote hond.||',
- 'wolk|een grijze of witte plek in de lucht, van waterdruppels|Er komt een donkere ~ aan.||',
+ 'wolk|een grijze of witte plek in de lucht|Er komt een donkere ~ aan.||',
  'pad|een smalle weg om op te lopen|We lopen over een ~ door het bos.||',
- 'schuilen|ergens onder gaan staan zodat je niet nat wordt|Bij de bushalte gaan we ~ voor de regen.||',
+ 'schuilen|ergens onder gaan staan tegen de regen|Bij de bushalte gaan we ~ voor de regen.||',
  'klimmen|met handen en voeten omhoog gaan|De jongen gaat in de boom ~.||',
  'bouwen|iets maken, zoals een huis of een hut|We gaan een hut ~ van takken.|maken|slopen',
  'verstoppen|iets ergens neerleggen waar niemand het ziet|Ik ga de paaseieren ~ in de tuin.||',
@@ -3570,7 +3572,7 @@ woordenschat(2,[
  'vriendelijk|aardig en lief voor anderen|De juf is altijd ~.|aardig|onvriendelijk',
  'stal|een huis voor dieren op de boerderij|Het paard staat in de ~.||',
  'dapper|je durft iets wat eng is|Het ~ meisje redde de kat uit de sloot.|moedig|bang',
- 'beloning|iets wat je krijgt omdat je iets goed hebt gedaan|Als ~ krijgt de hond een koekje.||straf',
+ 'beloning|iets wat je krijgt voor iets goeds|Als ~ krijgt de hond een koekje.||straf',
  'oud|al heel lang bestaan of geleefd|Mijn opa is al heel ~.||jong',
 ]);
 woordenschat(3,[
@@ -3631,7 +3633,7 @@ woordenschat(5,[
  'overtuigen|zo praten dat iemand gaat geloven wat jij zegt|Hij probeert zijn moeder te ~ dat hij een hond mag.||',
  'tijdelijk|maar voor een korte tijd|De weg is ~ afgesloten.||blijvend',
  'verschil|waarin twee dingen niet hetzelfde zijn|Zie jij het ~ tussen de twee tekeningen?||overeenkomst',
- 'overeenkomst|waarin twee dingen hetzelfde zijn|Een ~ tussen een kat en een leeuw is dat ze allebei snorharen hebben.||verschil',
+ 'overeenkomst|waarin twee dingen hetzelfde zijn|Een ~: een kat en een leeuw hebben allebei snorharen.||verschil',
  'zelfstandig|zonder hulp van anderen|Mijn zusje kan al ~ fietsen.||',
  'vermoeden|een idee dat iets zo is, zonder dat je het zeker weet|De politie heeft een ~ wie de dader is.||',
  'inwoner|iemand die in een plaats of land woont|Elke ~ van het dorp kreeg een uitnodiging.||',
@@ -3796,34 +3798,34 @@ woordenschat(12,[
 
 // ---------- woordvorming ----------
 P({id:'W1.vorming',niv:1,dom:'W',sub:'vorming',naam:'Twee woorden worden één woord',flits:true,
-  uitleg:'Je kunt twee woorden aan elkaar plakken tot één nieuw woord: voet + bal = voetbal. Het laatste stukje zegt wat het is (een bal), het eerste stukje zegt wat voor bal.'},[
+  uitleg:'Je kunt twee woorden aan elkaar plakken. Zo krijg je een nieuw woord: voetbal. Het laatste stukje zegt: het is een bal. Het eerste stukje zegt wat voor bal.'},[
  'Welk woord maak je van <b>voet</b> + <b>bal</b>?|voetbal|balvoet§Het eerste stukje komt vooraan: voet + bal.|voetbel§Bel is een ander woord. Je hoort: voet + bal.|voeten§Voeten is meer dan één voet. Er hoort nog bal bij.',
  'Welk woord maak je van <b>zand</b> + <b>bak</b>?|zandbak|bakzand§Het eerste stukje komt vooraan: zand + bak.|zandbek§Bek is een ander woord. Je hoort: zand + bak.|zanden§Er hoort nog bak bij: zand + bak.',
  'Welk woord maak je van <b>boom</b> + <b>hut</b>?|boomhut|hutboom§Het eerste stukje komt vooraan.|bomen§Bomen is meer dan één boom. Er hoort nog hut bij.|boomhot§Hot is een ander woord. Je hoort: boom + hut.',
  'Welk woord maak je van <b>regen</b> + <b>jas</b>?|regenjas|jasregen§Het eerste stukje komt vooraan.|regenjes§Jes is een ander woord. Je hoort: regen + jas.|regen§Er hoort nog jas bij: regen + jas.',
  'Welk woord maak je van <b>school</b> + <b>tas</b>?|schooltas|tasschool§Het eerste stukje komt vooraan.|schooltos§Tos is een ander woord. Je hoort: school + tas.|scholen§Scholen is meer dan één school. Er hoort nog tas bij.',
  'Welk woord maak je van <b>bad</b> + <b>eend</b>?|badeend|eendbad§Het eerste stukje komt vooraan.|badeent§Eend schrijf je met een d: eenden.|baden§Baden is meer dan één bad. Er hoort nog eend bij.',
- 'Wat is een <b>vuilnisbak</b>?|een bak voor vuilnis|vuilnis in een tas§Het laatste stukje zegt wat het is: een bak.|een vieze tas§Er staat geen tas in het woord. Het is een bak.|een kast§Er staat geen tas in het woord. Het is een bak.',
- 'Wat is een <b>fietsbel</b>?|een bel op een fiets|een fiets met een bel§Het laatste stukje zegt wat het is: een bel.|een bel van school§Het woord gaat over een fiets, niet over school.|een fietspomp§Een fietspomp is iets anders: daar pomp je je band mee op.',
+ 'Wat is een <b>vuilnisbak</b>?|een bak voor vuilnis|vuilnis in een tas§Het laatste stukje zegt: het is een bak.|een vieze tas§Er staat geen tas in het woord. Het is een bak.|een kast§Er staat geen tas in het woord. Het is een bak.',
+ 'Wat is een <b>fietsbel</b>?|een bel op een fiets|een fiets met een bel§Het laatste stukje zegt: het is een bel.|een bel van school§Het woord gaat over een fiets.|een fietspomp§Met een fietspomp pomp je je band op.',
 ]);
 P({id:'W2.vorming',niv:2,dom:'W',sub:'vorming',naam:'Verkleinwoorden en meervoud',flits:true,
-  uitleg:'Een verkleinwoord maak je met -je, -tje, -pje of -etje: huis → huisje, boom → boompje, bal → balletje. Meervoud is meer dan één: boek → boeken, auto → auto\'s.'},[
+  uitleg:'Een verkleinwoord krijgt -je, -tje, -pje of -etje. Zoals huisje, boompje en balletje. Meervoud is meer dan één: boeken, auto\'s.'},[
  'Wat is het verkleinwoord van <b>huis</b>?|huisje|huistje§Na de s komt alleen -je.|huizen§Dat is het meervoud.|huisetje§Na de s komt alleen -je: huisje.',
  'Wat is het verkleinwoord van <b>boom</b>?|boompje|boomje§Na de m komt -pje.|bomen§Dat is het meervoud.|boomtje§Na de m komt -pje, niet -tje.',
- 'Wat is het verkleinwoord van <b>bal</b>?|balletje|baltje§Na een korte klank en een l komt -etje: balletje.|ballen§Dat is het meervoud.|balje§Na een korte klank en een l komt -etje: balletje.',
- 'Wat is het verkleinwoord van <b>stoel</b>?|stoeltje|stoelje§Na de l met een lange klank komt -tje.|stoelen§Dat is het meervoud.|stoelpje§Na de l met een lange klank komt -tje, niet -pje.',
- 'Wat is het meervoud van <b>kat</b>?|katten|katen§Bij een korte klank verdubbel je de medeklinker: kat-ten.|kats§Het meervoud van kat krijgt -en: katten.|katje§Dat is een verkleinwoord.',
- 'Wat is het meervoud van <b>auto</b>?|auto\'s|autos§Na een a, o, u of i aan het eind komt \'s.|autoen§Na een o aan het eind komt \'s: auto\'s.|autootjes§Autootjes is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>boek</b>?|boeken|boeks§Een meervoud met -s past niet bij boek: je zegt boeken.|boekken§Boek heeft een lange klank: je verdubbelt de k niet.|boekjes§Dat is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>appel</b>?|appels|appelz§Een meervoud op -s schrijf je met een s, niet met een z.|appel\'s§Geen apostrof na een l.|appeltje§Appeltje is een verkleinwoord.',
+ 'Wat is het verkleinwoord van <b>bal</b>?|balletje|baltje§Na een korte klank komt -etje: balletje.|ballen§Dat is het meervoud.|balje§Na een korte klank komt -etje: balletje.',
+ 'Wat is het verkleinwoord van <b>stoel</b>?|stoeltje|stoelje§Na een lange klank en l: -tje.|stoelen§Dat is het meervoud.|stoelpje§Na een lange klank en l: -tje.',
+ 'Wat is het meervoud van <b>kat</b>?|katten|katen§Een korte klank: dubbele medeklinker. Dus kat-ten.|kats§Het meervoud van kat krijgt -en: katten.|katje§Dat is een verkleinwoord.',
+ 'Wat is het meervoud van <b>auto</b>?|auto\'s|autos§Eindigt het op a, o, u of i? Dan komt er \'s.|autoen§Na een o achteraan komt \'s: auto\'s.|autootjes§Autootjes is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>boek</b>?|boeken|boeks§Bij boek zeg je boeken, niet boeks.|boekken§Boek heeft een lange klank: één k.|boekjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>appel</b>?|appels|appelz§Een meervoud op -s krijgt een s.|appel\'s§Geen apostrof na een l.|appeltje§Appeltje is een verkleinwoord.',
  'Wat is het verkleinwoord van <b>raam</b>?|raampje|raamtje§Na de m komt -pje.|ramen§Dat is het meervoud.|raamje§Na de m komt -pje, niet -je.',
  'Wat is het verkleinwoord van <b>deur</b>?|deurtje|deurje§Na de r komt -tje.|deuren§Dat is het meervoud.|deurpje§Na de r komt -tje, niet -pje.',
  'Wat is het verkleinwoord van <b>tas</b>?|tasje|tastje§Na de s komt alleen -je.|tassen§Dat is het meervoud.|tasetje§Na de s komt alleen -je: tasje.',
- 'Wat is het verkleinwoord van <b>muis</b>?|muisje|muistje§Na de s komt alleen -je.|muizen§Dat is het meervoud.|muizje§Het verkleinwoord komt van muis, met een s: muisje.',
- 'Wat is het meervoud van <b>bus</b>?|bussen|busen§Na een korte klank verdubbel je de s: bus-sen.|buss§Het meervoud krijgt -en: bussen.|busjes§Dat is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>oma</b>?|oma\'s|omas§Na een a aan het eind komt \'s.|omaen§Na een a aan het eind komt \'s: oma\'s.|omaas§Na een a aan het eind komt \'s: oma\'s.',
- 'Wat is het meervoud van <b>vogel</b>?|vogels|vogelz§Een meervoud op -s schrijf je met een s.|vogel\'s§Geen apostrof na een l.|vogeltjes§Dat is een verkleinwoord in het meervoud.',
- 'Wat is het meervoud van <b>schoen</b>?|schoenen|schoens§Een meervoud met -s past niet bij schoen: je zegt schoenen.|schoennen§Schoen heeft een lange klank: je verdubbelt de n niet.|schoentjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het verkleinwoord van <b>muis</b>?|muisje|muistje§Na de s komt alleen -je.|muizen§Dat is het meervoud.|muizje§Het komt van muis, met een s: muisje.',
+ 'Wat is het meervoud van <b>bus</b>?|bussen|busen§Na een korte klank: dubbele s. Dus bus-sen.|buss§Het meervoud krijgt -en: bussen.|busjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>oma</b>?|oma\'s|omas§Na een a aan het eind komt \'s.|omaen§Na een a achteraan komt \'s: oma\'s.|omaas§Na een a achteraan komt \'s: oma\'s.',
+ 'Wat is het meervoud van <b>vogel</b>?|vogels|vogelz§Een meervoud op -s krijgt een s.|vogel\'s§Geen apostrof na een l.|vogeltjes§Dat is een verkleinwoord in het meervoud.',
+ 'Wat is het meervoud van <b>schoen</b>?|schoenen|schoens§Bij schoen zeg je schoenen, niet schoens.|schoennen§Schoen heeft een lange klank: één n.|schoentjes§Dat is een verkleinwoord in het meervoud.',
 ]);
 P({id:'W3.vorming',niv:3,dom:'W',sub:'vorming',naam:'Voorvoegsels: on-, ver-, be-, her-',
   uitleg:'Een voorvoegsel verandert de betekenis van een woord. on- betekent "niet": eerlijk → oneerlijk. her- betekent "opnieuw": herhalen, herschrijven. ver- en be- maken van een woord vaak een werkwoord: verkopen, bedanken.'},[
@@ -3859,7 +3861,7 @@ P({id:'W5.vorming',niv:5,dom:'W',sub:'vorming',naam:'Woordfamilies',
  'Welk woord is de persoon die iets onderzoekt?|onderzoeker|onderzoek§Dat is de handeling.|onderzocht§Onderzocht is een vorm van het werkwoord.|onderzoekbaar§Onderzoekbaar betekent: het kan onderzocht worden.',
 ]);
 P({id:'W6.vorming',niv:6,dom:'W',sub:'vorming',naam:'Van werkwoord naar zelfstandig naamwoord',
-  uitleg:'Van een werkwoord maak je vaak een zelfstandig naamwoord: beslissen → de beslissing, ontdekken → de ontdekking, groeien → de groei. In zakelijke teksten komt dat veel voor.'},[
+  uitleg:'Van een werkwoord maak je vaak een zelfstandig naamwoord. Zoals beslissen → de beslissing, groeien → de groei. In zakelijke teksten komt dat veel voor.'},[
  'Welk zelfstandig naamwoord hoort bij <b>beslissen</b>?|beslissing|beslisser§Dat is de persoon die beslist.|beslist§Beslist is een vorm van het werkwoord.|beslissend§Beslissend is een bijvoeglijk naamwoord.',
  'Welk zelfstandig naamwoord hoort bij <b>groeien</b>?|groei|groeiing§Dat woord bestaat niet.|gegroeid§Gegroeid is een vorm van het werkwoord.|groeier§Groeier bestaat niet als gewoon woord.',
  'Welk zelfstandig naamwoord hoort bij <b>verbeteren</b>?|verbetering|verbeterd§Verbeterd is een vorm van het werkwoord.|verbeter§Verbeter is de stam van het werkwoord.|verbeteraar§Verbeteraar is geen gewoon woord. Het gaat om de handeling.',
@@ -3939,20 +3941,20 @@ P({id:'W12.vorming',niv:12,dom:'W',sub:'vorming',naam:'Precieze betekenisverschi
 // ---------- uitdrukkingen en spreekwoorden ----------
 P({id:'W3.figuurlijk',niv:3,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen (1)',
   uitleg:'Een uitdrukking bedoel je niet letterlijk. "Hij heeft het hoog in zijn bol" gaat niet over een bol. Denk aan de situatie waarin je de uitdrukking hoort.'},[
- 'Wat betekent: "Ik zit met de handen in het haar"?|ik weet niet wat ik moet doen|ik was mijn haar met shampoo§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ik heb een nieuw kapsel§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ik heb het erg koud op mijn hoofd§Dat heeft niets met de uitdrukking te maken: het gaat erom dat je niet weet wat je moet doen.',
+ 'Wat betekent: "Ik zit met de handen in het haar"?|ik weet niet wat ik moet doen|ik was mijn haar met shampoo§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ik heb een nieuw kapsel§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ik heb het erg koud op mijn hoofd§Dat heeft niets met de uitdrukking te maken. Het gaat erom dat je niet weet wat je moet doen.',
  'Wat betekent: "Hij is zo trots als een pauw"?|hij is heel trots|hij heeft mooie veren§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij is een vogel§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij is heel bang§Dat is juist het omgekeerde: een pauw laat trots zijn veren zien.',
  'Wat betekent: "Ze heeft groene vingers"?|ze kan goed met planten omgaan|ze heeft vieze handen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze heeft verf op haar handen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze is jaloers§Jaloers is groen van jaloezie. Groene vingers gaat over planten.',
  'Wat betekent: "Dat is een eitje"?|dat is heel makkelijk|dat is heel lekker§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|dat is heel breekbaar§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|dat is heel klein§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
  'Wat betekent: "Hij praat je de oren van het hoofd"?|hij praat heel veel|hij is doof§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij luistert goed§Dat is het omgekeerde: hij praat juist heel veel.|hij doet pijn§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
  'Wat betekent: "Hij loopt als een kip zonder kop"?|hij loopt zenuwachtig en doelloos rond|hij heeft geen hoed of pet op§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij loopt heel langzaam en moe§Een kip zonder kop rent juist wild en zenuwachtig rond, niet langzaam.|hij is een boer met veel kippen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
- 'Wat betekent: "Ze gaan met de noorderzon vertrekken"?|ze vertrekken stiekem, zonder iets te zeggen|ze gaan op reis naar het noorden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze gaan op vakantie in de zon§Het gaat niet over de vakantie, maar over stiekem weggaan.|ze vertrekken \'s ochtends heel vroeg§Het gaat niet om het tijdstip, maar om stiekem vertrekken zonder iets te zeggen.',
+ 'Wat betekent: "Ze gaan met de noorderzon vertrekken"?|ze vertrekken stiekem, zonder iets te zeggen|ze gaan op reis naar het noorden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|ze gaan op vakantie in de zon§Het gaat niet over de vakantie, maar over stiekem weggaan.|ze vertrekken \'s ochtends heel vroeg§Het gaat om stiekem vertrekken zonder iets te zeggen.',
  'Wat betekent: "Hij heeft boter op zijn hoofd"?|hij doet zelf wat hij anderen verwijt|hij heeft vet haar van de boter§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij heeft honger en wil eten§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|hij heeft een ongeluk gehad§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
 ]);
 P({id:'W4.figuurlijk',niv:4,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen (2)',
-  uitleg:'Een uitdrukking bedoel je niet letterlijk. Denk aan de situatie waarin je de uitdrukking hoort, en kies de betekenis die dan past.'},[
+  uitleg:'Een uitdrukking bedoel je niet letterlijk. Wanneer hoor je de uitdrukking? Kies de betekenis die dan past.'},[
  'Wat betekent: "Iemand een hart onder de riem steken"?|iemand moed inspreken|iemand een riem geven§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iemand opereren§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iemand straffen§Dat is het omgekeerde: je spreekt iemand juist moed in.',
  'Wat betekent: "Door de mand vallen"?|ontmaskerd worden|van een fiets vallen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|boodschappen laten vallen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|struikelen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
- 'Wat betekent: "Twee vliegen in één klap slaan"?|met één actie twee dingen bereiken|insecten vangen met een vliegenmepper§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|twee keer heel hard ergens op slaan§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|twee keer proberen voor het lukt§Het gaat niet om twee keer proberen, maar om twee dingen tegelijk bereiken.',
+ 'Wat betekent: "Twee vliegen in één klap slaan"?|met één actie twee dingen bereiken|insecten vangen met een vliegenmepper§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|twee keer heel hard ergens op slaan§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|twee keer proberen voor het lukt§Het gaat om twee dingen tegelijk bereiken.',
  'Wat betekent: "De kat uit de boom kijken"?|eerst afwachten hoe iets loopt|een kat uit een hoge boom redden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|naar boven in een boom kijken§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|heel bang zijn voor katten§Het gaat niet over bang zijn, maar over eerst afwachten.',
  'Wat betekent: "Iets onder de knie hebben"?|iets goed kunnen|een blessure hebben§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|iets verstoppen§Het gaat niet over verstoppen, maar over iets goed kunnen.|knielen§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
  'Wat betekent: "Op je tenen lopen"?|je uiterste best doen, het is net te zwaar|dansen op je tenen, net als ballet§Het gaat niet over dansen, maar over je uiterste best doen.|heel stil lopen zodat niemand je hoort§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|pijn hebben aan je tenen en voeten§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
@@ -3968,7 +3970,7 @@ P({id:'W5.figuurlijk',niv:5,dom:'W',sub:'figuurlijk',naam:'Spreekwoorden',
  'Wat betekent: "Al doende leert men"?|door het te doen, leer je het|je leert alleen uit boeken§Het spreekwoord zegt juist dat je leert door iets te doen.|wie niets doet, leert veel§Dat is het omgekeerde: door niets te doen, leer je niets.|doen is beter dan denken§Bijna, maar het spreekwoord zegt vooral dat je leert door het te doen.',
  'Wat betekent: "Haastige spoed is zelden goed"?|als je te snel werkt, gaat het mis|snel werken is altijd beter§Het spreekwoord zegt het omgekeerde: te snel gaat vaak mis.|je moet nooit opschieten§Het spreekwoord zegt niet nooit opschieten, maar niet te snel werken.|spoed is een ernstige ziekte§Spoed betekent haast, het is geen ziekte.',
  'Wat betekent: "De appel valt niet ver van de boom"?|kinderen lijken vaak op hun ouders|appels vallen recht naar beneden§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|fruit is gezond§Het gaat niet over fruit, maar over kinderen die op hun ouders lijken.|je moet niet ver weggaan§Het gaat niet over weggaan, maar over op je ouders lijken.',
- 'Wat betekent: "Geen nieuws, goed nieuws"?|hoor je niets, dan is er niets ergs|het nieuws op tv is altijd slecht§Het spreekwoord zegt juist dat niets horen meestal goed is.|je moet beter geen nieuws kijken§Het gaat niet over het journaal, maar over niets horen van iemand.|er gebeurt eigenlijk nooit iets§Het gaat er niet om dat er nooit iets gebeurt, maar dat niets horen meestal betekent dat het goed gaat.',
+ 'Wat betekent: "Geen nieuws, goed nieuws"?|hoor je niets, dan is er niets ergs|het nieuws op tv is altijd slecht§Het spreekwoord zegt juist dat niets horen meestal goed is.|je moet beter geen nieuws kijken§Het gaat niet over het journaal, maar over niets horen van iemand.|er gebeurt eigenlijk nooit iets§Het gaat niet om dat er nooit iets gebeurt. Niets horen betekent meestal dat het goed gaat.',
 ]);
 P({id:'W6.figuurlijk',niv:6,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen in de krant',
   uitleg:'In kranten en nieuws staan veel uitdrukkingen. Kijk naar het onderwerp van het bericht: welke betekenis past daarbij?'},[
@@ -4050,18 +4052,18 @@ P({id:'W12.figuurlijk',niv:12,dom:'W',sub:'figuurlijk',naam:'Toespelingen en kla
 
 // ---------- schooltaal en vaktaal ----------
 P({id:'W4.schooltaal',niv:4,dom:'W',sub:'schooltaal',naam:'Woorden in opdrachten (1)',
-  uitleg:'In opdrachten staan woorden die precies zeggen wat je moet doen: noem (alleen opschrijven), beschrijf (vertellen hoe iets is), vergelijk (overeenkomsten en verschillen), leg uit (waarom of hoe).'},[
- 'De opdracht is: "<b>Noem</b> drie dieren uit de tekst." Wat doe je?|je schrijft drie dieren op, zonder uitleg|je legt uit waarom het dieren zijn§Bij noem hoef je niets uit te leggen; dat is leg uit.|je tekent drie dieren§Je hoeft niet te tekenen: noemen is opschrijven.|je vergelijkt de dieren§Vergelijken is iets anders: dan zeg je wat hetzelfde en wat anders is.',
+  uitleg:'Opdrachtwoorden zeggen precies wat je moet doen. Noem: alleen opschrijven. Beschrijf: vertel hoe iets is. Vergelijk: wat is hetzelfde en wat anders? Leg uit: waarom of hoe.'},[
+ 'De opdracht is: "<b>Noem</b> drie dieren uit de tekst." Wat doe je?|je schrijft drie dieren op, zonder uitleg|je legt uit waarom het dieren zijn§Bij noem hoef je niets uit te leggen; dat is leg uit.|je tekent drie dieren§Je hoeft niet te tekenen: noemen is opschrijven.|je vergelijkt de dieren§Bij vergelijken zeg je wat hetzelfde en anders is.',
  'De opdracht is: "<b>Vergelijk</b> een kat en een hond." Wat doe je?|je zegt wat hetzelfde en wat anders is|je zegt welk dier je het leukst vindt§Welke je het leukst vindt, is je mening. Vergelijken is: wat is hetzelfde en wat is anders?|je beschrijft alleen de kat heel precies§Bij vergelijken kijk je naar allebei, niet alleen naar de kat.|je telt de poten en de oren van allebei§Poten tellen is geen vergelijking: je zoekt overeenkomsten en verschillen.',
  'De opdracht is: "<b>Leg uit</b> waarom het ijs smelt." Wat doe je?|je vertelt de reden, met "omdat" of "doordat"|je schrijft alleen op dat het ijs smelt§Dat is te kort: bij leg uit geef je de reden.|je tekent het ijs voor en na het smelten§Je hoeft niet te tekenen: je legt het uit in woorden.|je noemt drie soorten ijs die smelten§Soorten noemen is noemen, geen uitleggen.',
- 'De opdracht is: "<b>Beschrijf</b> de hoofdpersoon." Wat doe je?|je vertelt hoe de hoofdpersoon is en eruitziet|je noemt alleen de naam van de hoofdpersoon§Alleen de naam is te weinig: bij ‘beschrijf’ vertel je hoe iemand is.|je zegt of je de hoofdpersoon aardig vindt§Of je iemand aardig vindt, is je mening, geen beschrijving.|je vergelijkt de hoofdpersoon met jezelf§Vergelijken is iets anders: dan zet je twee dingen naast elkaar.',
+ 'De opdracht is: "<b>Beschrijf</b> de hoofdpersoon." Wat doe je?|je vertelt hoe de hoofdpersoon is en eruitziet|je noemt alleen de naam van de hoofdpersoon§Alleen de naam is te weinig. Bij ‘beschrijf’ vertel je hoe iemand is.|je zegt of je de hoofdpersoon aardig vindt§Of je iemand aardig vindt, is je mening, geen beschrijving.|je vergelijkt de hoofdpersoon met jezelf§Vergelijken is iets anders: dan zet je twee dingen naast elkaar.',
  'De opdracht is: "<b>Onderstreep</b> de werkwoorden." Wat doe je?|je zet een streep onder de werkwoorden|je schrijft de werkwoorden over§Overschrijven is iets anders: je zet er een streep onder.|je streept de werkwoorden door§Doorstrepen is een streep dóór het woord. Onderstrepen is eronder.|je omcirkelt de zelfstandige naamwoorden§Je onderstreept de werkwoorden, niet de zelfstandige naamwoorden.',
  'De opdracht is: "<b>Orden</b> de zinnen." Wat doe je?|je zet de zinnen in de goede volgorde|je schrijft de zinnen netjes over§Netjes overschrijven is iets anders: ordenen is in de goede volgorde zetten.|je streept foute zinnen door§Je streept niets door: je zet de zinnen in volgorde.|je telt de zinnen§Tellen is iets anders: ordenen is in de goede volgorde zetten.',
  'De opdracht is: "<b>Vat samen</b>." Wat doe je?|je schrijft kort het belangrijkste op|je schrijft de hele tekst opnieuw over§Alles overschrijven is het omgekeerde: je schrijft alleen het belangrijkste op.|je geeft je mening over de tekst§Een samenvatting is zonder je mening.|je bedenkt een nieuwe titel voor de tekst§Een titel is te kort: een samenvatting vertelt kort het belangrijkste.',
- 'De opdracht is: "<b>Voorspel</b> wat er gebeurt." Wat doe je?|je bedenkt wat er waarschijnlijk hierna komt|je vertelt wat er al gebeurd is§Voorspellen gaat over wat er hierna komt, niet over wat al gebeurd is.|je zoekt het op in de tekst§Bij voorspellen staat het antwoord nog niet in de tekst: je bedenkt het zelf.|je schrijft een einde dat je leuk vindt§Je bedenkt wat waarschijnlijk gebeurt, niet wat je zelf leuk vindt.',
+ 'De opdracht is: "<b>Voorspel</b> wat er gebeurt." Wat doe je?|je bedenkt wat er waarschijnlijk hierna komt|je vertelt wat er al gebeurd is§Voorspellen gaat over wat er hierna komt.|je zoekt het op in de tekst§Bij voorspellen staat het antwoord nog niet in de tekst. Je bedenkt het zelf.|je schrijft een einde dat je leuk vindt§Je bedenkt wat waarschijnlijk gebeurt, niet wat je zelf leuk vindt.',
 ]);
 P({id:'W5.schooltaal',niv:5,dom:'W',sub:'schooltaal',naam:'Woorden in opdrachten (2)',
-  uitleg:'Let op de opdrachtwoorden: verklaar (geef de oorzaak), toon aan (bewijs het), licht toe (geef extra uitleg of een voorbeeld), beargumenteer (geef redenen voor je mening).'},[
+  uitleg:'Let op de opdrachtwoorden. Verklaar: geef de oorzaak. Toon aan: bewijs het. Licht toe: geef extra uitleg of een voorbeeld. Beargumenteer: geef redenen voor je mening.'},[
  'De opdracht is: "<b>Verklaar</b> waarom het water stijgt." Wat doe je?|je geeft de oorzaak|je beschrijft hoe hoog het water staat§Hoe hoog het water staat, is een beschrijving. Bij ‘verklaar’ geef je de oorzaak.|je geeft je mening§Je mening is iets anders: bij ‘verklaar’ geef je de oorzaak.|je noemt een voorbeeld§Een voorbeeld noemen is geen verklaring: je geeft de oorzaak.',
  'De opdracht is: "<b>Licht toe</b>." Wat doe je?|je geeft extra uitleg of een voorbeeld|je doet het licht in de klas even aan§Het is geen echt licht: toelichten is extra uitleg geven.|je vat het antwoord kort in één zin samen§Samenvatten maakt het korter; toelichten maakt het juist duidelijker met extra uitleg.|je antwoordt alleen met ja of met nee§Met ja of nee geef je geen toelichting.',
  'De opdracht is: "<b>Beargumenteer</b> je antwoord." Wat doe je?|je geeft redenen waarom je dat vindt|je schrijft alleen je antwoord op§Alleen het antwoord is te weinig: je geeft redenen.|je herhaalt de vraag§De vraag herhalen is geen reden.|je zoekt de betekenis op§De betekenis opzoeken is geen argument.',
@@ -4073,7 +4075,7 @@ P({id:'W5.schooltaal',niv:5,dom:'W',sub:'schooltaal',naam:'Woorden in opdrachten
 ]);
 P({id:'W6.schooltaal',niv:6,dom:'W',sub:'schooltaal',naam:'Vaktaal bij teksten',
   uitleg:'Bij lezen en schrijven horen vaste begrippen: alinea, kernzin, inleiding, kern, slot, tussenkopje, bron, tekstsoort.'},[
- 'Wat is een <b>tussenkopje</b>?|een korte titel boven een deel van de tekst|de eerste zin van de hele tekst§De eerste zin van de tekst is geen kopje: een kopje staat boven een deel van de tekst.|de naam van de schrijver bovenaan de tekst§De naam van de schrijver is geen kopje.|de laatste zin onderaan een alinea§De laatste zin is geen kopje: een kopje staat boven een deel van de tekst.',
+ 'Wat is een <b>tussenkopje</b>?|een korte titel boven een deel van de tekst|de eerste zin van de hele tekst§De eerste zin is geen kopje. Een kopje staat boven een deel van de tekst.|de naam van de schrijver bovenaan de tekst§De naam van de schrijver is geen kopje.|de laatste zin onderaan een alinea§De laatste zin is geen kopje: een kopje staat boven een deel van de tekst.',
  'Wat is een <b>kernzin</b>?|de zin met het belangrijkste van een alinea|de eerste zin van de hele tekst, altijd§De kernzin hoort bij een alinea en staat vaak, maar niet altijd, vooraan.|de langste zin die in de alinea staat§Een lange zin is niet vanzelf de belangrijkste.|een zin met een vraag aan de lezer§Een kernzin is een bewering met de belangrijkste informatie, geen vraag.',
  'Wat is de <b>inleiding</b> van een tekst?|het begin: waar gaat de tekst over?|het belangrijkste deel, in het midden§Het belangrijkste deel is meestal het middenstuk. De inleiding is het begin.|het einde, met een conclusie§Het einde heet het slot.|de titel die boven de tekst staat§De titel staat boven de tekst; de inleiding is het eerste stuk tekst.',
  'Wat is een <b>bron</b>?|de plek waar informatie vandaan komt|een plaatje dat bij de tekst hoort§Een plaatje is een illustratie, geen bron.|een moeilijk woord met uitleg§Een moeilijk woord is geen bron.|de conclusie aan het eind§De conclusie is het einde van een tekst, geen bron.',
@@ -4159,27 +4161,27 @@ const S_=(id,niv,sub,naam,uitleg,extra={})=>{ if(uitleg&&typeof uitleg==='object
 
 // ---------- categorieën ----------
 const KAT={
-  KLANK:{uitleg:'Zeg het woord langzaam en luister naar elke klank. Voor elke klank schrijf je de letter(s). Een korte klank schrijf je met één letter (kat, vis), een lange klank in een kort woord met twee letters (kaas, boom, vuur).',
+  KLANK:{uitleg:'Zeg het woord langzaam. Luister naar elke klank. Voor elke klank schrijf je de letter(s). Een korte klank: één letter (kat, vis). Een lange klank: twee letters (kaas, boom).',
     fb:(v,x)=>`Luister nog eens goed: ${v.w}. Hoor je een korte of een lange klank?`,tag:'klank'},
-  GROEP:{uitleg:'Sommige klanken schrijf je met twee letters samen: oe, ie, ui, eu, ei, ij, ou, au. Die letters horen bij elkaar. Zeg het woord en luister welke klank je hoort.',
+  GROEP:{uitleg:'Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu, ei, ij. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?',
     fb:(v,x)=>`In ${v.w} hoor je de klank ${v.extra}. Die schrijf je als ${v.extra}.`,tag:'klank'},
-  CLUSTER:{uitleg:'Let op klanken die je met meer letters schrijft: sch (schoen), ng (zingen), nk (bank), cht (lucht), aai, ooi, oei, eeuw, ieuw.',
-    fb:(v,x)=>`Luister naar de klank: in ${v.w} schrijf je ${v.extra}.`,tag:'klank'},
-  VERDUBBEL:{uitleg:'Klap het woord in klankgroepen. Eindigt een klankgroep op een <b>korte</b> klank, dan verdubbel je de medeklinker: bom-men, kat-ten. Eindigt een klankgroep op een <b>lange</b> klank, dan schrijf je die met één letter: bo-men, ra-men.',
+  CLUSTER:{uitleg:'Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Of aan aai, ooi, oei, eeuw en ieuw.',
+    fb:(v,x)=>`Luister naar de klank. In ${v.w} schrijf je ${v.extra}.`,tag:'klank'},
+  VERDUBBEL:{uitleg:'Klap het woord in klankgroepen. Eindigt een klankgroep op een <b>korte</b> klank? Dan verdubbel je de medeklinker: bom-men, kat-ten. Eindigt een klankgroep op een <b>lange</b> klank? Dan schrijf je één letter: bo-men, ra-men.',
     fb:(v,x)=>`Klap het woord: ${v.extra}. ${/(.)\1/.test(v.w.replace(/aa|ee|oo|uu/g,''))?'De eerste klankgroep heeft een korte klank, dus een dubbele medeklinker.':'De eerste klankgroep eindigt op een lange klank, dus één letter.'}`,tag:'klankgroep',
     stappen:v=>[st(`Klap het woord in klankgroepen: ${v.extra}.`),st(/(.)\1/.test(v.w.replace(/aa|ee|oo|uu/g,''))?'De eerste klankgroep heeft een korte klank: dubbele medeklinker.':'De eerste klankgroep eindigt op een lange klank: één letter.'),st('Dus: {?}',v.w)],
     waarom:{vraag:'Waarom schrijf je bomen met één o?',opties:['De klankgroep bo- eindigt op een lange klank: dan schrijf je één letter.','Omdat het meervoud is.','Omdat je de o kort uitspreekt.']}},
-  VERLENG:{uitleg:'Hoor je aan het eind een t, maar twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.',
+  VERLENG:{uitleg:'Hoor je aan het eind een t? Twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.',
     fb:(v,x)=>`Maak het woord langer: ${v.extra}. Dan hoor je welke letter het is.`,tag:'klank',
     stappen:v=>[st('Je hoort een t aan het eind. Is het een d of een t?'),st('Maak het woord langer: {?}',v.extra),st('Dus: {?}',v.w)],
     waarom:{vraag:'Hoe weet je of hond met een d of een t eindigt?',opties:['Maak het woord langer: honden. Dan hoor je een d.','Je hoort aan het eind een t, dus een t.','Je zoekt het onderwerp van de zin.']}},
-  WEET:{uitleg:'Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld: schrijf het woord, bedek het, schrijf het opnieuw en controleer. Een ezelsbruggetje helpt ook.',
+  WEET:{uitleg:'Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld. Schrijf het woord en bedek het. Schrijf het opnieuw en controleer. Een ezelsbruggetje helpt ook.',
     fb:(v,x)=>`${v.w} is een weetwoord: dat moet je onthouden.${v.extra?' Tip: '+v.extra.charAt(0).toLowerCase()+v.extra.slice(1):''}`,tag:'klank'},
-  IG:{uitleg:'Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig krijgt nooit een -ch aan het eind.',
+  IG:{uitleg:'Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig). Je hoort -luhk bij -lijk (vrolijk). En -isch klinkt als -ies (logisch). Een woord op -ig krijgt nooit een -ch aan het eind.',
     fb:(v,x)=>`Het einde klinkt anders dan je het schrijft. ${/^-/.test(v.extra)?'Je schrijft '+v.extra:v.extra}`,tag:'klank'},
-  TUSSEN:{uitleg:'Tussen-n: schrijf -en- als het eerste deel een meervoud op alleen -en heeft (pannen → pannenkoek, boeken → boekenkast). Heeft het eerste deel ook of alleen een meervoud op -s, of is er geen meervoud? Dan -e- (rijstebrij) of niets. Uitzonderingen onthoud je: zonnebril, Koninginnedag.',
+  TUSSEN:{uitleg:'Tussen-n: kijk naar het eerste deel. Heeft dat alleen een meervoud op -en? Schrijf dan -en- (pannen → pannenkoek, boeken → boekenkast). Heeft het ook een meervoud op -s, of geen meervoud? Dan -e- (rijstebrij) of niets. Uitzonderingen onthoud je: zonnebril, Koninginnedag.',
     fb:(v,x)=>`${v.extra}`,tag:'tussenn'},
-  LEEN:{uitleg:'Leenwoorden komen uit een andere taal en houden vaak hun eigen spelling: cadeau (Frans), computer (Engels), taxi. Leer het woordbeeld en let op de letters die je anders hoort: c, x, y, eau, ou, ch.',
+  LEEN:{uitleg:'Leenwoorden komen uit een andere taal. Ze houden vaak hun eigen spelling: cadeau (Frans), computer (Engels), taxi. Leer het woordbeeld. Let op letters die je anders hoort: c, x, y, eau, ou, ch.',
     fb:(v,x)=>`${v.w} is een leenwoord.${v.extra?' '+v.extra:''} Onthoud het woordbeeld.`,tag:'klank'},
   LASTIG:{uitleg:'Bij lastige woorden helpt het om het woord in stukjes te verdelen en te kijken waar het vandaan komt (onmiddellijk = on + middel + lijk). Let op dubbele letters, trema en woorden die vaak fout gaan.',
     fb:(v,x)=>`De goede spelling is ${v.w}.${v.extra?' '+v.extra:''}`,tag:'klank'},
@@ -4196,8 +4198,8 @@ sp('S1.klankgroepen',1,'klanken','oe, ie, ui, eu, ei en ou',KAT.GROEP,[
  'koe|De ~ staat in de wei.|koeh,koo|oe','muis|De kat vangt een ~.|mois,muus|ui','vier|Ik ben ~ jaar.|vir,viir|ie','deur|Doe de ~ dicht.|dur,duer|eu',
  'goud|De ring is van ~.|gaud,gowd|ou','geit|De ~ eet gras.|geid,geet|ei','tuin|We spelen in de ~.|tun,toin|ui','soep|Ik eet ~ met een lepel.|suep,soop|oe',
  'brief|Ik schrijf een ~ aan oma.|brif,breef|ie','fout|Dat is een ~.|fauwt,fowt|ou']);
-P(S_('S1.leestekens',1,'leestekens','Hoofdletter en punt','Een zin begint met een hoofdletter en eindigt met een punt. Een naam begint ook altijd met een hoofdletter: Sam, Lisa, Utrecht.',{flits:true,tag:'hoofdletter'}),[
- 'Welke zin is goed geschreven?|Ik ga naar school.|ik ga naar school.§Een zin begint met een hoofdletter.|Ik ga naar school§Aan het eind van een zin staat een punt.',
+P(S_('S1.leestekens',1,'leestekens','Hoofdletter en punt','Een zin begint met een hoofdletter. Achteraan staat een punt. Een naam begint ook altijd met een hoofdletter: Sam, Lisa, Utrecht.',{flits:true,tag:'hoofdletter'}),[
+ 'Welke zin is goed geschreven?|Ik ga naar school.|ik ga naar school.§Een zin begint met een hoofdletter.|Ik ga naar school§Achter een zin staat een punt.',
  'Welke zin is goed geschreven?|De kat is zwart.|de kat is zwart.§Een zin begint met een hoofdletter.|De kat is zwart§Vergeet de punt niet.',
  'Welke zin is goed geschreven?|Sam heeft een hond.|sam heeft een hond.§Sam is een naam en staat vooraan: hoofdletter.|Sam heeft een Hond.§Hond is geen naam.',
  'Welk woord krijgt een hoofdletter?|Lisa|fiets§Fiets is geen naam.|boom§Boom is geen naam.|blij§Blij is een gewoon woord. Alleen een naam krijgt een hoofdletter.',
@@ -4217,33 +4219,33 @@ sp('S2.klankgroepen',2,'klanken','aai, ooi, oei, eeuw, ieuw en uw',KAT.CLUSTER,[
  'haai|Een ~ heeft scherpe tanden.|haay,haaj|aai','mooi|Wat een ~ tekening!|moi,mooj|ooi','groei|Die plant ~t snel.|groi,groej|oei','sneeuw|In de winter valt er ~.|sneuw,sneew|eeuw',
  'nieuw|Ik heb een ~e fiets.|niew,nuw|ieuw','duw|Geef me geen ~.|duuw,du|uw','draai|Ik maak een ~ op de wip.|drai,dray|aai','kooi|De vogel zit in een ~.|koy,kooj|ooi',
  'leeuw|De ~ is de koning van de dieren.|leuw,leew|eeuw','koei|Ik heb een ~ op mijn arm.|koeij,koej|oei','zaaien|We gaan zaadjes ~.|zaien,zajen|aai','ruw|Het hout is ~.|ruuw,ru|uw']);
-P(S_('S2.hoofdletters',2,'leestekens','Vraagteken, uitroepteken en namen','Een vraag eindigt met een vraagteken: Kom je spelen? Een zin die je hard roept, bijvoorbeeld als je schrikt, eindigt met een uitroepteken: Pas op! Namen van mensen, dieren, plaatsen en straten krijgen een hoofdletter.',{flits:true,tag:'hoofdletter'}),[
- 'Welk teken hoort aan het eind? <i>Kom je bij mij spelen</i>|?|.§Het is een vraag: vraagteken.|!§Je stelt een vraag, dus een vraagteken.|,§Een komma staat niet aan het eind van een zin.',
- 'Welk teken hoort aan het eind? <i>Pas op, de pan is heet</i>|!|?§Het is geen vraag.|,§Een komma staat niet aan het eind van een zin.|:§Een dubbele punt zet je voor een opsomming of uitleg.',
- 'Welk teken hoort aan het eind? <i>Hoe oud ben jij</i>|?|.§Het is een vraag: vraagteken.|!§Hoe is een vraagwoord, dus een vraagteken.|,§Een komma staat niet aan het eind van een zin.',
- 'Welk teken hoort aan het eind? <i>Ik eet een appel</i>|.|?§Het is geen vraag.|!§Je roept het niet.|,§Een komma staat niet aan het eind van een zin.',
+P(S_('S2.hoofdletters',2,'leestekens','Vraagteken, uitroepteken en namen','Een vraag eindigt met een vraagteken: Kom je spelen? Roep je een zin hard? Dan komt er een uitroepteken: Pas op! Namen krijgen een hoofdletter. Denk aan mensen, dieren, plaatsen en straten.',{flits:true,tag:'hoofdletter'}),[
+ 'Welk teken hoort aan het eind? <i>Kom je bij mij spelen</i>|?|.§Het is een vraag: vraagteken.|!§Je stelt een vraag, dus een vraagteken.|,§Een komma staat nooit aan het eind.',
+ 'Welk teken hoort aan het eind? <i>Pas op, de pan is heet</i>|!|?§Het is geen vraag.|,§Een komma staat nooit aan het eind.|:§Een dubbele punt komt voor een opsomming.',
+ 'Welk teken hoort aan het eind? <i>Hoe oud ben jij</i>|?|.§Het is een vraag: vraagteken.|!§Hoe is een vraagwoord, dus een vraagteken.|,§Een komma staat nooit aan het eind.',
+ 'Welk teken hoort aan het eind? <i>Ik eet een appel</i>|.|?§Het is geen vraag.|!§Je roept het niet.|,§Een komma staat nooit aan het eind.',
  'Welke zin is goed geschreven?|Onze hond heet Max.|Onze hond heet max.§Max is een naam: hoofdletter.|onze hond heet Max.§Een zin begint met een hoofdletter.|Onze Hond heet Max.§Hond is geen naam.',
  'Welke zin is goed geschreven?|Waar woon jij?|Waar woon jij.§Het is een vraag.|waar woon jij?§Hoofdletter vooraan.|Waar woon jij!§Waar is een vraagwoord, dus een vraagteken.',
- 'Welke zin is goed geschreven?|Ik woon in de Dorpsstraat.|Ik woon in de dorpsstraat.§De naam van een straat krijgt een hoofdletter.|ik woon in de Dorpsstraat.§Hoofdletter vooraan.|Ik woon in De Dorpsstraat.§Het woord de is een gewoon woord. Alleen de naam van de straat krijgt een hoofdletter.',
+ 'Welke zin is goed geschreven?|Ik woon in de Dorpsstraat.|Ik woon in de dorpsstraat.§De naam van een straat krijgt een hoofdletter.|ik woon in de Dorpsstraat.§Hoofdletter vooraan.|Ik woon in De Dorpsstraat.§Het woord de is een gewoon woord. Alleen de straatnaam krijgt een hoofdletter.',
  'Welke zin is goed geschreven?|Help, de kat zit in de boom!|Help, de kat zit in de boom?§Het is geen vraag.|help, de kat zit in de boom!§Hoofdletter vooraan.|Help, de Kat zit in de boom!§Kat is een gewoon woord, geen naam.',
- 'Welk teken hoort aan het eind? <i>Heb jij een huisdier</i>|?|.§Het is een vraag: vraagteken.|!§Je stelt een vraag, dus een vraagteken.|,§Een komma staat niet aan het eind van een zin.',
- 'Welk teken hoort aan het eind? <i>Ik heb een rode fiets</i>|.|?§Het is geen vraag.|,§Een komma staat niet aan het eind van een zin.|:§Een dubbele punt zet je voor een opsomming of uitleg.',
+ 'Welk teken hoort aan het eind? <i>Heb jij een huisdier</i>|?|.§Het is een vraag: vraagteken.|!§Je stelt een vraag, dus een vraagteken.|,§Een komma staat nooit aan het eind.',
+ 'Welk teken hoort aan het eind? <i>Ik heb een rode fiets</i>|.|?§Het is geen vraag.|,§Een komma staat nooit aan het eind.|:§Een dubbele punt komt voor een opsomming.',
  'Welke zin is goed geschreven?|Mijn juf heet Sanne.|Mijn juf heet sanne.§Sanne is een naam: hoofdletter.|mijn juf heet Sanne.§Een zin begint met een hoofdletter.|Mijn Juf heet Sanne.§Juf is hier geen naam.',
  'Welke zin is goed geschreven?|Wij gaan naar Utrecht.|Wij gaan naar utrecht.§Utrecht is de naam van een stad: hoofdletter.|wij gaan naar Utrecht.§Hoofdletter vooraan.|Wij Gaan naar Utrecht.§Gaan is geen naam.',
  'uitleg:Vraag → vraagteken. Roepen of schrikken → uitroepteken. Gewone zin → punt. Namen krijgen een hoofdletter.']);
-P(S_('S2.woordbeeld',2,'regels','Woorden met -je, -tje en -pje','Een verkleinwoord maak je met -je (huisje), -tje (stoeltje), -pje (boompje) of -etje (balletje). Na een m komt -pje: boom → boompje, raam → raampje.',{flits:true,tag:'klank'}),[
+P(S_('S2.woordbeeld',2,'regels','Woorden met -je, -tje en -pje','Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Na een m komt -pje. Dus boompje en raampje.',{flits:true,tag:'klank'}),[
  'Welk woord is goed geschreven?|boompje|boomje§Na een m komt -pje.|boomtje§Na een m komt -pje: boompje.|bompje§Boom heeft een lange o.',
  'Welk woord is goed geschreven?|raampje|raamtje§Na een m komt -pje.|raamje§Na een m komt -pje: raampje.|rampje§Rampje heeft een korte a. Raam heeft een lange aa.',
  'Welk woord is goed geschreven?|stoeltje|stoelje§Na de l komt hier -tje.|stoelpje§Na een l komt -tje: stoeltje.|stultje§Stoel schrijf je met oe.',
- 'Welk woord is goed geschreven?|balletje|baltje§Na een korte klank komt -etje.|balje§Na een korte klank met een l komt -etje, en de l wordt dubbel: balletje.|baletje§Na een korte klank verdubbel je de l.',
- 'Welk woord is goed geschreven?|visje|vistje§Na een s komt -je.|visetje§Na een s komt alleen -je: visje.|vissje§Na een s komt -je, de s wordt niet dubbel.',
+ 'Welk woord is goed geschreven?|balletje|baltje§Na een korte klank komt -etje.|balje§Na een korte klank komt -etje. De l wordt dubbel: balletje.|baletje§Na een korte klank verdubbel je de l.',
+ 'Welk woord is goed geschreven?|visje|vistje§Na een s komt -je.|visetje§Na een s komt alleen -je: visje.|vissje§Na een s komt -je. De s blijft enkel.',
  'Welk woord is goed geschreven?|deurtje|deurje§Na de r komt -tje.|deurpje§Na een r komt -tje: deurtje.|durtje§Deur schrijf je met eu.',
  'Welk woord is goed geschreven?|bloempje|bloemje§Na een m komt -pje.|bloemtje§Na een m komt -pje: bloempje.|blumpje§Bloem schrijf je met oe.',
- 'Welk woord is goed geschreven?|ringetje|ringje§Na -ng komt -etje.|ringtje§Na een korte klank met ng komt -etje: ringetje.|rinkje§Ring schrijf je met ng, en er komt -etje achter.',
- 'Welk woord is goed geschreven?|kopje|koptje§Na een p komt -je.|kopetje§Na een p komt alleen -je: kopje.|kobje§Kop eindigt op een p, niet op een b.',
+ 'Welk woord is goed geschreven?|ringetje|ringje§Na -ng komt -etje.|ringtje§Na ng komt -etje: ringetje.|rinkje§Ring schrijf je met ng. Daarna komt -etje.',
+ 'Welk woord is goed geschreven?|kopje|koptje§Na een p komt -je.|kopetje§Na een p komt alleen -je: kopje.|kobje§Kop eindigt op een p.',
  'Welk woord is goed geschreven?|boekje|boektje§Na een k komt -je.|boekpje§Na een k komt alleen -je: boekje.|bukje§Boek schrijf je met oe.',
- 'Welk woord is goed geschreven?|zonnetje|zonje§Na een korte klank komt -etje.|zontje§Na een korte klank met een n komt -etje, en de n wordt dubbel: zonnetje.|zonetje§Na een korte klank verdubbel je de n.',
- 'Welk woord is goed geschreven?|kammetje|kamje§Na een korte klank komt -etje.|kamtje§Na een korte klank met een m komt -etje, en de m wordt dubbel: kammetje.|kametje§Na een korte klank verdubbel je de m.',
+ 'Welk woord is goed geschreven?|zonnetje|zonje§Na een korte klank komt -etje.|zontje§Na een korte klank komt -etje. De n wordt dubbel: zonnetje.|zonetje§Na een korte klank verdubbel je de n.',
+ 'Welk woord is goed geschreven?|kammetje|kamje§Na een korte klank komt -etje.|kamtje§Na een korte klank komt -etje. De m wordt dubbel: kammetje.|kametje§Na een korte klank verdubbel je de m.',
  'uitleg:Na een m komt -pje, na een korte klank -etje, na een s, k, p of t meestal -je.']);
 
 // ---------- Niveau 3 (groep 5) ----------
@@ -4267,7 +4269,7 @@ WWT(S_('S3.ww-tt',3,'werkwoorden','Werkwoord: ik loop, hij loopt, wij lopen'),[
  'maken|maak|maakte|gemaakt|h|een tekening|','lezen|lees|las|gelezen|h|een boek|','zwemmen|zwem|zwom|gezwommen|h|in het meer|','slapen|slaap|sliep|geslapen|h|in een tent|',
  'kijken|kijk|keek|gekeken|h|naar de film|','koken|kook|kookte|gekookt|h|het eten|','schrijven|schrijf|schreef|geschreven|h|een brief|','bakken|bak|bakte|gebakken|h|een taart|'],
  PERS.filter(x=>['ik','hij','mv'].includes(x.p)));
-P(S_('S3.leestekens',3,'leestekens','Punt, vraagteken, uitroepteken en hoofdletters','Kijk wat voor zin het is: een mededeling (punt), een vraag (vraagteken) of een uitroep (uitroepteken). Namen van mensen, plaatsen en landen krijgen een hoofdletter. Let op: dagen en maanden krijgen géén hoofdletter (maandag, januari).',{tag:'hoofdletter'}),[
+P(S_('S3.leestekens',3,'leestekens','Punt, vraagteken, uitroepteken en hoofdletters','Kijk wat voor zin het is. Een mededeling krijgt een punt. Een vraag krijgt een vraagteken, een uitroep een uitroepteken. Namen van mensen, plaatsen en landen krijgen een hoofdletter. Let op: dagen en maanden krijgen géén hoofdletter (maandag, januari).',{tag:'hoofdletter'}),[
  'Welke zin is goed geschreven?|Op maandag ga ik zwemmen.|Op Maandag ga ik zwemmen.§Dagen van de week krijgen geen hoofdletter.|op maandag ga ik zwemmen.§Hoofdletter vooraan.|Op maandag ga ik zwemmen?§Het is geen vraag.',
  'Welke zin is goed geschreven?|Mijn verjaardag is in mei.|Mijn verjaardag is in Mei.§Maanden krijgen geen hoofdletter.|mijn verjaardag is in mei.§Hoofdletter vooraan.|Mijn Verjaardag is in mei.§Verjaardag is een gewoon woord, geen naam.',
  'Welke zin is goed geschreven?|We gaan op vakantie naar Frankrijk.|We gaan op vakantie naar frankrijk.§Een land krijgt een hoofdletter.|We gaan op Vakantie naar Frankrijk.§Vakantie is geen naam.|we gaan op vakantie naar Frankrijk.§Een zin begint altijd met een hoofdletter.',
@@ -4296,7 +4298,7 @@ WWT(S_('S4.ww-d',4,'werkwoorden','Werkwoorden met een d in de stam: ik word, hij
  'worden|word|werd|geworden|z|later piloot|','vinden|vind|vond|gevonden|h|een euro|','houden|houd|hield|gehouden|h|van pannenkoeken|','rijden|rijd|reed|gereden|h|op een paard|',
  'antwoorden|antwoord|antwoordde|geantwoord|h|op de vraag|','branden|brand|brandde|gebrand|h|een kaarsje|','zenden|zend|zond|gezonden|h|een bericht|','snijden|snijd|sneed|gesneden|h|het brood|',
  'wenden|wend|wendde|gewend|h|de boot|','melden|meld|meldde|gemeld|h|zich bij de juf|']);
-P(S_('S4.leestekens',4,'leestekens','Komma bij een opsomming en aanhalingstekens','Bij een opsomming zet je komma\'s tussen de dingen die je opsomt. Voor het laatste woord staat "en" of "of", zonder komma. Wat iemand letterlijk zegt, staat tussen aanhalingstekens: Juf zegt: "Pak je boek."',{tag:'hoofdletter'}),[
+P(S_('S4.leestekens',4,'leestekens','Komma bij een opsomming en aanhalingstekens','Bij een opsomming zet je komma\'s tussen de dingen. Voor het laatste woord staat "en" of "of", zonder komma. Wat iemand letterlijk zegt, staat tussen aanhalingstekens: Juf zegt: "Pak je boek."',{tag:'hoofdletter'}),[
  'Welke zin is goed?|Ik koop appels, peren en bananen.|Ik koop appels peren en bananen.§Bij een opsomming komt er een komma tussen.|Ik koop appels, peren, en bananen.§Voor "en" komt geen komma.|Ik koop, appels, peren en bananen.§Na koop komt geen komma. De komma\'s staan tussen de dingen die je opsomt.',
  'Welke zin is goed?|Juf zegt: "Pak je boek."|Juf zegt "Pak je boek."§Voor de aanhalingstekens staat een dubbele punt.|Juf zegt: Pak je boek.§Wat juf zegt, staat tussen aanhalingstekens.|Juf zegt: "pak je boek."§Na de dubbele punt begint het gezegde met een hoofdletter.',
  'Welke zin is goed?|Op mijn brood wil ik kaas, ham of pindakaas.|Op mijn brood wil ik kaas ham of pindakaas.§Zet komma\'s tussen de dingen die je opsomt.|Op mijn brood wil ik kaas, ham, of pindakaas.§Voor "of" komt geen komma.|Op, mijn brood wil ik kaas, ham of pindakaas.§Na op komt geen komma. De komma\'s staan tussen de dingen die je opsomt.',
@@ -4330,7 +4332,7 @@ sp('S5.leenwoorden',5,'leenwoorden','Leenwoorden: c, x, y, eau en ou',KAT.LEEN,[
  'bureau|Mijn boeken liggen op mijn ~.|buro,bureo|eau klinkt als oo.','garage|De auto staat in de ~.|garaazje,garasje|g klinkt als zj.','centrum|We winkelen in het ~.|sentrum,centrumm|c klinkt hier als s.','menu|Wat staat er op het ~?|menuu,menoe|Uit het Frans.',
  'chauffeur|De ~ rijdt de bus.|sjoffeur,chauffeurr|ch klinkt als sj, au als oo.','camping|We kamperen op een ~.|kemping,camfing|Uit het Engels.','examen|Mijn zus heeft ~.|eksamen,egzamen|x klinkt als ks.','hobby|Tekenen is mijn ~.|hobbie,hoby|y klinkt als ie.',
  'citroen|Een ~ is zuur.|sitroen,citroun|c klinkt hier als s.','journalist|De ~ schrijft voor de krant.|zjoernalist,journalisd|j klinkt als zj, ou als oe.','restaurant|We eten in een ~.|restorant,restaurand|au klinkt als oo.']);
-P(S_('S5.leestekens',5,'leestekens','Directe rede en hoofdletters bij namen','Directe rede: wat iemand letterlijk zegt staat tussen aanhalingstekens. Staat de spreker ervoor, dan komt er een dubbele punt. Staat de spreker erachter, dan komt er een komma ná het sluitteken ("Ik ben moe", zei Sem). Een vraagteken of uitroepteken blijft binnen de aanhalingstekens ("Kom je?" vroeg Sem). Namen van talen, volken en feestdagen krijgen een hoofdletter: Engels, Nederlanders, Kerstmis.',{tag:'hoofdletter'}),[
+P(S_('S5.leestekens',5,'leestekens','Directe rede en hoofdletters bij namen','Directe rede: wat iemand letterlijk zegt staat tussen aanhalingstekens. Staat de spreker ervoor, dan komt er een dubbele punt. Staat de spreker erachter? Dan komt er een komma ná het sluitteken: "Ik ben moe", zei Sem. Een vraagteken of uitroepteken blijft binnen de aanhalingstekens ("Kom je?" vroeg Sem). Namen van talen, volken en feestdagen krijgen een hoofdletter: Engels, Nederlanders, Kerstmis.',{tag:'hoofdletter'}),[
  'Welke zin is goed?|"Ik ben moe", zei Sem.|"Ik ben moe." zei Sem.§Staat de spreker erachter, dan een komma in plaats van een punt.|"Ik ben moe" zei Sem.§Er hoort een komma bij.|Ik ben moe, zei Sem.§Wat Sem zegt, staat tussen aanhalingstekens.',
  'Welke zin is goed?|Ik leer Engels en Frans.|Ik leer engels en frans.§Talen krijgen een hoofdletter.|Ik leer Engels en frans.§Ook Frans is een taal.|ik leer Engels en Frans.§Een zin begint altijd met een hoofdletter.',
  'Welke zin is goed?|Met Kerstmis eten we bij oma.|Met kerstmis eten we bij oma.§Feestdagen krijgen een hoofdletter.|Met Kerstmis eten we bij Oma.§Oma is hier geen naam.|met Kerstmis eten we bij oma.§Een zin begint altijd met een hoofdletter.',
@@ -4365,7 +4367,7 @@ sp('S6.leenwoorden',6,'leenwoorden','Engelse en Franse leenwoorden',KAT.LEEN,[
  'chatten|Na school ga ik even ~.|tsjetten,chetten|Uit het Engels.','skateboard|Hij doet trucs op zijn ~.|sketbord,skatebord|Uit het Engels.','team|Ons ~ heeft gewonnen.|tiem,teem|ea klinkt als ie.','interview|De burgemeester gaf een ~.|interviu,intervjoe|Uit het Engels.',
  'paraplu|Neem een ~ mee, het regent.|paraplue,parapluu|Uit het Frans.','jury|De ~ kiest de winnaar.|zjurie,juri|j klinkt als zj, y als ie.','genre|Welk ~ boek lees jij graag?|zjanre,gendre|g klinkt als zj.','manager|De ~ leidt het bedrijf.|menedzjer,maneger|Uit het Engels.',
  'souvenir|Ik koop een ~ in Parijs.|soevenir,souvenier|ou klinkt als oe.','cursus|Mama volgt een ~ Spaans.|kursus,cursis|c klinkt als k.','website|Kijk op onze ~.|wepsite,websijt|Uit het Engels.','apparaat|Dit ~ maakt koffie.|aparaat,apparraat|Twee p\'s, één r.']);
-P(S_('S6.apostrof',6,'leestekens',"Meervoud en bezit met 's",'Woorden die eindigen op a, o, u, i of y krijgen in het meervoud \'s: auto\'s, opa\'s, menu\'s, baby\'s. Zo blijft de klank lang. Bij -e is het gewoon -s: tantes. Bezit bij een naam op een lange klinker: Anna\'s fiets, maar Peters fiets.',{flits:true,tag:'hoofdletter'}),[
+P(S_('S6.apostrof',6,'leestekens',"Meervoud en bezit met 's",'Eindigt een woord op a, o, u, i of y? Dan krijgt het meervoud \'s: auto\'s, opa\'s, menu\'s, baby\'s. Zo blijft de klank lang. Bij -e is het gewoon -s: tantes. Bezit bij een naam op een lange klinker: Anna\'s fiets, maar Peters fiets.',{flits:true,tag:'hoofdletter'}),[
  "Wat is het meervoud van <b>opa</b>?|opa's|opas§Zonder apostrof lees je de a kort: o-pas.|opa'en|opaas",
  "Wat is het meervoud van <b>foto</b>?|foto's|fotos§Na een o aan het eind komt 's.|foto'en|fotoos",
  "Wat is het meervoud van <b>tante</b>?|tantes|tante's§Na een e komt gewoon -s, zonder apostrof.|tanten|tantees",
@@ -4375,7 +4377,7 @@ P(S_('S6.apostrof',6,'leestekens',"Meervoud en bezit met 's",'Woorden die eindig
  "Wat is het meervoud van <b>baby</b>?|baby's|babys§Na een y komt 's.|babies§Dat is Engels; in het Nederlands is het baby's.|baby'en",
  "Wat is het meervoud van <b>pizza</b>?|pizza's|pizzas§Na een a aan het eind komt 's.|pizzaas|pizze",
  "uitleg:Na a, o, u, i en y komt 's, zodat de klank lang blijft. Na een e of een medeklinker komt gewoon -s."]);
-SB(S_('S6.saboteur',6,'werkwoorden','Zoek de fout: werkwoorden in een tekst','Controleer elk werkwoord: wat is het onderwerp, is het tegenwoordige of verleden tijd, is het een voltooid deelwoord? Gebruik verlengen en \'t kofschip.',{tag:'dt'}),[
+SB(S_('S6.saboteur',6,'werkwoorden','Zoek de fout: werkwoorden in een tekst','Controleer elk werkwoord. Wat is het onderwerp? Welke tijd is het? Is het een voltooid deelwoord? Gebruik verlengen en \'t kofschip.',{tag:'dt'}),[
  'Lees de tekst over een schoolreis.|Vorige week gingen we op schoolreis. # We {fietsde→fietsten} naar het bos. # Daar hadden de juffen een speurtocht uitgezet. # Ons groepje vond als eerste de schat. # Iedereen was moe maar blij.|Fietsen: stam fiets, s zit in \'t kofschip: fietste, meervoud fietsten.|kofschip',
  'Lees het bericht.|Hoi Mila, # {Wordt→Word} je ook zo moe van die hitte? # Ik lig de hele dag in het zwembad. # Morgen gaan we naar het strand. # Groetjes, Fenna|Je staat achter de persoonsvorm: dan geen t. Word je.|dt',
  'Lees de tekst over de bibliotheek.|In de bibliotheek leen je boeken. # Je {betaald→betaalt} een klein bedrag per jaar. # Kinderen mogen gratis lenen. # Je kunt er ook kranten lezen.|Je staat vóór de persoonsvorm en de zin is tegenwoordige tijd: stam + t, betaalt.|dt',
@@ -4607,16 +4609,16 @@ const HOKJE4=(k,leeg)=>`<span style="display:inline-flex;gap:4px;vertical-align:
 // [woord, klanken, plaatje, index van de lastige klank, langer woord (bij verlengen)]
 const HOKJES4=[
   {id:'S2.ngnk',naam:'ng of nk? Luister naar het eind',keuze:['ng','nk','ngk','n','nkg'],
-    uitleg:'Luister goed naar het eind van het woord. Bij ng hoor je geen k: ring. Bij nk hoor je aan het eind een k: bank.',
+    uitleg:'Luister goed naar het eind van het woord. Bij ng hoor je geen k: ring. Bij nk hoor je een k: bank.',
     fb:(w,k,goed)=>goed==='nk'?`Zeg ${w} langzaam. Aan het eind hoor je een k. Dan schrijf je nk.`:`Zeg ${w} langzaam. Aan het eind hoor je geen k. Dan schrijf je ng.`,
     woorden:[['ring',['r','i','ng'],'💍',2],['slang',['s','l','a','ng'],'🐍',3],['bank',['b','a','nk'],'🛋️',2],['tang',['t','a','ng'],'🔧',2],['vink',['v','i','nk'],'🐦',2],['koning',['k','o','n','i','ng'],'🤴',4],['tong',['t','o','ng'],'👅',2],['drank',['d','r','a','nk'],'🥤',3]]},
   {id:'S2.eiij',naam:'ei of ij? Dat moet je onthouden',keuze:['ei','ij','ui','y','eij','ey'],
-    uitleg:'Ei en ij klinken hetzelfde. Welke je schrijft, moet je onthouden. Kijk goed naar het woord en prent het in: ei in geit, ij in pijl.',
-    fb:(w,k,goed)=>`${HOOFD4(w)} schrijf je met ${goed}. Ei en ij klinken hetzelfde, dus dit woord moet je onthouden.`,
+    uitleg:'Ei en ij klinken hetzelfde. Welke je schrijft, moet je onthouden. Onthoud: geit met ei, pijl met ij.',
+    fb:(w,k,goed)=>`${HOOFD4(w)} schrijf je met ${goed}. Ei en ij klinken hetzelfde. Onthoud dit woord.`,
     woorden:[['geit',['g','ei','t'],'🐐',1],['trein',['t','r','ei','n'],'🚆',2],['pijl',['p','ij','l'],'🏹',1],['rijst',['r','ij','s','t'],'🍚',1],['prijs',['p','r','ij','s'],'🏆',2],['zeil',['z','ei','l'],'⛵',1],['ijs',['ij','s'],'🍦',0],['brein',['b','r','ei','n'],'🧠',2]]},
   {id:'S2.auou',naam:'au of ou? Dat moet je onthouden',keuze:['au','ou','oe','ui','aou','ow'],
-    uitleg:'Au en ou klinken hetzelfde. Welke je schrijft, moet je onthouden: au in auto, ou in hout.',
-    fb:(w,k,goed)=>`${HOOFD4(w)} schrijf je met ${goed}. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.`,
+    uitleg:'Au en ou klinken hetzelfde. Onthoud het: au in auto, ou in hout.',
+    fb:(w,k,goed)=>`${HOOFD4(w)} schrijf je met ${goed}. Au en ou klinken hetzelfde. Onthoud dit woord.`,
     woorden:[['auto',['au','t','o'],'🚗',0],['hout',['h','ou','t'],'🪵',1],['pauw',['p','au','w'],'🦚',1],['touw',['t','ou','w'],'🪢',1],['saus',['s','au','s'],'🥫',1],['goud',['g','ou','d'],'🥇',1],['kous',['k','ou','s'],'🧦',1]]},
   {id:'S2.dteind',naam:'d of t aan het eind? Maak het woord langer',keuze:['d','t','dt','tt','dd'],verleng:true,
     uitleg:'Aan het eind hoor je altijd een t. Maak het woord langer: hond wordt honden. Hoor je dan een d? Dan schrijf je d. Hoor je een t, zoals in voeten? Dan schrijf je t.',
@@ -4647,9 +4649,9 @@ LDS.slice(NIEUW_HOKJES4_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,17) });
 // zinnen ordenen, verbindingswoorden kiezen, stijlfouten opsporen en drie antwoorden vergelijken met een kijkwijzer.
 const Z_=(id,niv,sub,naam,uitleg,extra={})=>{ if(uitleg&&typeof uitleg==='object'){ extra=uitleg; uitleg='' } return Object.assign({id,niv,dom:'Z',sub,naam},uitleg?{uitleg}:{},extra) };
 const ZINSDEEL_UITLEG={
-  pv:'De persoonsvorm vind je zo: maak de zin vragend (het werkwoord dat vooraan komt, is de persoonsvorm) of verander de tijd (het werkwoord dat verandert, is de persoonsvorm). Er is maar één persoonsvorm per (hoofd)zin.',
+  pv:'Zo vind je de persoonsvorm. Maak de zin vragend: het werkwoord vooraan is de persoonsvorm. Of verander de tijd: het werkwoord dat verandert, is de persoonsvorm. Er is maar één persoonsvorm per (hoofd)zin.',
   o:'Het onderwerp vind je met de vraag: wie of wat + persoonsvorm? Het onderwerp verandert mee als je de persoonsvorm meervoud maakt.',
-  wg:'Het werkwoordelijk gezegde bestaat uit alle werkwoorden in de zin (de persoonsvorm plus de andere werkwoorden). Te + werkwoord hoort er ook bij.',
+  wg:'Het werkwoordelijk gezegde is alle werkwoorden in de zin. Dus de persoonsvorm plus de andere werkwoorden. Te + werkwoord hoort er ook bij.',
   lv:'Het lijdend voorwerp vind je met de vraag: wie of wat + gezegde + onderwerp? (Wat eet Sem? Een appel.) In een lijdende zin is er geen lijdend voorwerp.',
   mv:'Het meewerkend voorwerp vind je met: aan of voor wie + gezegde + onderwerp + lijdend voorwerp? Je kunt er vaak "aan" of "voor" voor zetten.',
   bb:'Een bijwoordelijke bepaling vertelt meer over de handeling: wanneer, waar, hoe, waarom. Het is wat overblijft als je de andere zinsdelen hebt gevonden.',
@@ -4658,7 +4660,7 @@ const ZINSDEEL_UITLEG={
 };
 
 // ---------- Niveau 1 (groep 3) ----------
-VG(Z_('Z1.zinsbouw',1,'zinsbouw','Woorden in de goede volgorde','Een zin begint met een hoofdletter. Zoek het woord met de hoofdletter: dat komt eerst. Het woord met de punt komt aan het eind.'),[
+VG(Z_('Z1.zinsbouw',1,'zinsbouw','Woorden in de goede volgorde','Een zin begint met een hoofdletter. Het woord met de hoofdletter komt eerst. Het woord met de punt komt achteraan.'),[
  'Zet de woorden in de goede volgorde.|Ik # eet # een # appel.','Zet de woorden in de goede volgorde.|De # kat # slaapt.','Zet de woorden in de goede volgorde.|Sam # heeft # een # bal.',
  'Zet de woorden in de goede volgorde.|Wij # gaan # naar # school.','Zet de woorden in de goede volgorde.|Mama # leest # een # boek.','Zet de woorden in de goede volgorde.|De # zon # is # heet.',
  'Zet de woorden in de goede volgorde.|Het # paard # rent # snel.','Zet de woorden in de goede volgorde.|Ik # zie # een # vis.','Zet de woorden in de goede volgorde.|Lisa # zit # op # de # bank.',
@@ -4673,7 +4675,7 @@ VG(Z_('Z1.zinsbouw',1,'zinsbouw','Woorden in de goede volgorde','Een zin begint 
  'Zet de woorden in de goede volgorde.|De # boom # is # groot.',
  'Zet de woorden in de goede volgorde.|Mees # speelt # buiten.',
  'Zet de woorden in de goede volgorde.|Ik # lees # een # boek.']);
-P(Z_('Z1.zin',1,'zinsbouw','Is het een zin?','Een zin vertelt iets helemaal. Hij begint met een hoofdletter en eindigt met een punt, vraagteken of uitroepteken. "De hond" is geen zin: je weet niet wat de hond doet.',{flits:true,tag:'zinsdeel'}),[
+P(Z_('Z1.zin',1,'zinsbouw','Is het een zin?','Een zin vertelt iets helemaal. Hij begint met een hoofdletter. Achteraan staat een punt, vraagteken of uitroepteken. "De hond" is geen zin. Wat doet de hond?',{flits:true,tag:'zinsdeel'}),[
  'Welke zin is helemaal af?|De hond blaft.|De hond.§Wat doet de hond? Er ontbreekt iets.|blaft hard§Wie blaft er?|De hond blaft en dan§Deze zin is niet af. Na dan moet nog iets komen.',
  'Welke zin is helemaal af?|Ik speel buiten.|Ik buiten.§Wat doe je buiten?|speel buiten§Wie speelt er?|Ik speel buiten en§Deze zin is niet af. Na en moet nog iets komen.',
  'Welke zin is helemaal af?|Papa kookt soep.|Papa soep.§Wat doet papa?|kookt soep§Wie kookt er?|Papa kookt soep en§Deze zin is niet af. Na en moet nog iets komen.',
@@ -4681,19 +4683,19 @@ P(Z_('Z1.zin',1,'zinsbouw','Is het een zin?','Een zin vertelt iets helemaal. Hij
  'Welke zin is helemaal af?|De vogel vliegt weg.|De vogel weg.§Hier mist het werkwoord: wat doet de vogel?|vliegt weg§Hier staat niet wie er vliegt.|De vogel vliegt weg en de§Deze zin is niet af. Na het woord de moet nog iets komen.',
  'Welke zin is helemaal af?|Ik heb dorst.|Ik dorst.§Hier mist het werkwoord heb.|heb dorst§Hier staat niet wie dorst heeft.|Ik heb dorst, want§Deze zin is niet af. Na want moet nog iets komen.',
  'Welke zin is helemaal af?|De kat slaapt.|De kat.§Wat doet de kat? Er ontbreekt iets.|slaapt op bed§Wie slaapt er?|De kat slaapt en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|Ik eet een appel.|Ik een appel.§Hier mist het werkwoord eet.|ik eet een appel§Een zin begint met een hoofdletter en eindigt met een punt.|Ik eet een appel en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|Mama leest een boek.|Mama een boek.§Wat doet mama?|mama leest een boek§Een zin begint met een hoofdletter en eindigt met een punt.|Mama leest een boek en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|Ik eet een appel.|Ik een appel.§Hier mist het werkwoord eet.|ik eet een appel§Een zin begint met een hoofdletter. Achteraan staat een punt.|Ik eet een appel en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|Mama leest een boek.|Mama een boek.§Wat doet mama?|mama leest een boek§Een zin begint met een hoofdletter. Achteraan staat een punt.|Mama leest een boek en§Deze zin is niet af. Na en moet nog iets komen.',
  'Welke zin is helemaal af?|Het paard rent.|Het paard.§Wat doet het paard?|rent hard weg§Wie rent er?|Het paard rent en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|Sem heeft een bal.|Sem een bal.§Hier mist het werkwoord heeft.|sem heeft een bal§Een zin begint met een hoofdletter en eindigt met een punt.|Sem heeft een bal en§Deze zin is niet af. Na en moet nog iets komen.',
- 'Welke zin is helemaal af?|De zon is warm.|De zon warm.§Hier mist het werkwoord is.|de zon is warm§Een zin begint met een hoofdletter en eindigt met een punt.|De zon is warm en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|Sem heeft een bal.|Sem een bal.§Hier mist het werkwoord heeft.|sem heeft een bal§Een zin begint met een hoofdletter. Achteraan staat een punt.|Sem heeft een bal en§Deze zin is niet af. Na en moet nog iets komen.',
+ 'Welke zin is helemaal af?|De zon is warm.|De zon warm.§Hier mist het werkwoord is.|de zon is warm§Een zin begint met een hoofdletter. Achteraan staat een punt.|De zon is warm en§Deze zin is niet af. Na en moet nog iets komen.',
  'uitleg:Een hele zin zegt wie iets doet en wat hij doet.']);
-T(Z_('Z1.woordsoort',1,'woordsoorten','Tik het ding of dier aan','Een woord voor een mens, dier of ding kun je tellen en je kunt er "de" of "het" voor zetten: de kat, het huis.',{tag:'woordsoort'}),[
+T(Z_('Z1.woordsoort',1,'woordsoorten','Tik het ding of dier aan','Een mens, dier of ding kun je tellen. Je zet er "de" of "het" voor.',{tag:'woordsoort'}),[
  'Tik het dier aan.|De *kat* is zwart.|Een kat is een dier.','Tik het dier aan.|Ik zie een *koe*.|Een koe is een dier.','Tik het ding aan.|De *bal* is rood.|Een bal is een ding.',
  'Tik het ding aan.|Mama pakt de *tas*.|Een tas is een ding.','Tik het dier aan.|Daar zwemt een *vis*.|Een vis is een dier.','Tik het ding aan.|Ik lees een *boek*.|Een boek is een ding.',
  'Tik het dier aan.|Het *paard* rent hard.|Een paard is een dier.','Tik het ding aan.|De *fiets* is nieuw.|Een fiets is een ding.']);
 
 // ---------- Niveau 2 (groep 4) ----------
-VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees alle zinnen eerst. Wat gebeurt er eerst? Woorden als eerst, toen, daarna en ten slotte helpen je.'),[
+VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees alle zinnen eerst. Wat gebeurt er eerst? Woorden als eerst, toen en daarna helpen je.'),[
  'Zet de zinnen in de goede volgorde.|Eerst pak ik mijn tandenborstel. # Dan doe ik er tandpasta op. # Daarna poets ik mijn tanden. # Ten slotte spoel ik mijn mond.',
  'Zet de zinnen in de goede volgorde.|Lisa plant een zaadje. # Ze geeft het elke dag water. # Er komt een klein plantje. # Na een maand is er een bloem.',
  'Zet de zinnen in de goede volgorde.|Tom trekt zijn jas aan. # Hij loopt naar buiten. # Hij stapt op zijn fiets. # Hij fietst naar school.',
@@ -4713,22 +4715,22 @@ VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees alle zinnen
  'Zet de woorden in de goede volgorde.|Vandaag # eten # we # pannenkoeken.',
  'Zet de woorden in de goede volgorde.|De # hond # rent # door # het # park.',
  'Zet de woorden in de goede volgorde.|Kun # jij # goed # zwemmen?']);
-P(Z_('Z2.lidwoord',2,'woordsoorten','De of het?','Voor een zelfstandig naamwoord staat de, het of een. Een verkleinwoord is altijd een het-woord: het huisje. Meervoud is altijd de: de huizen.',{flits:true,tag:'woordsoort'}),[
- 'Welk woord past? ___ huis is groot.|Het|De§Huis is een het-woord.|Een§Een begint hier met een hoofdletter maar zegt niet welk huis.',
- 'Welk woord past? ___ tafel is rond.|De|Het§Tafel is een de-woord.|Dat§Tafel is een de-woord: die tafel, niet dat tafel.',
+P(Z_('Z2.lidwoord',2,'woordsoorten','De of het?','Voor een naamwoord staat de, het of een. Een verkleinwoord is altijd een het-woord: het huisje. Meervoud is altijd de: de huizen.',{flits:true,tag:'woordsoort'}),[
+ 'Welk woord past? ___ huis is groot.|Het|De§Huis is een het-woord.|Een§Een zegt niet welk huis.',
+ 'Welk woord past? ___ tafel is rond.|De|Het§Tafel is een de-woord.|Dat§Tafel is een de-woord. Dus: die tafel.',
  'Welk woord past? ___ boompje groeit.|Het|De§Een verkleinwoord is altijd een het-woord.|Des§Des gebruik je bijna nooit meer. Bij een woord op -je hoort het.',
  'Welk woord past? ___ kinderen spelen.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
- 'Welk woord past? ___ paard eet hooi.|Het|De§Paard is een het-woord.|Die§Paard is een het-woord: dat paard, niet die paard.',
+ 'Welk woord past? ___ paard eet hooi.|Het|De§Paard is een het-woord.|Die§Paard is een het-woord. Dus: dat paard.',
  'Welk woord past? ___ appel is rood.|De|Het§Appel is een de-woord.|Des§Des gebruik je bijna nooit meer. Bij appel hoort de.',
- 'Welk woord past? ___ meisje lacht.|Het|De§Meisje is een verkleinwoord: het.|Die§Meisje is een het-woord: dat meisje, niet die meisje.',
+ 'Welk woord past? ___ meisje lacht.|Het|De§Meisje is een verkleinwoord: het.|Die§Meisje is een het-woord. Dus: dat meisje.',
  'Welk woord past? ___ boeken liggen op tafel.|De|Het§Meervoud is altijd de.|Een§Een gebruik je bij één ding. Boeken zijn er meer.',
- 'Welk woord past? ___ fiets staat buiten.|De|Het§Fiets is een de-woord.|Dat§Fiets is een de-woord: die fiets, niet dat fiets.',
+ 'Welk woord past? ___ fiets staat buiten.|De|Het§Fiets is een de-woord.|Dat§Fiets is een de-woord. Dus: die fiets.',
  'Welk woord past? ___ konijntje slaapt.|Het|De§Een verkleinwoord is altijd een het-woord.|Die§Konijntje is een het-woord: dat konijntje.',
- 'Welk woord past? ___ boek ligt op tafel.|Het|De§Boek is een het-woord.|Die§Boek is een het-woord: dat boek, niet die boek.',
+ 'Welk woord past? ___ boek ligt op tafel.|Het|De§Boek is een het-woord.|Die§Boek is een het-woord. Dus: dat boek.',
  'Welk woord past? ___ schoenen zijn nat.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
  'Welk woord past? ___ water is koud.|Het|De§Water is een het-woord.|Die§Water is een het-woord: dat water.',
  'uitleg:Verkleinwoord: het. Meervoud: de. De rest moet je leren door het vaak te horen en te lezen.']);
-T(Z_('Z2.werkwoord',2,'woordsoorten','Tik het werkwoord aan','Een werkwoord zegt wat iemand doet (lopen, eten) of is. Je kunt er "ik" voor zetten: ik loop, ik eet.',{tag:'woordsoort'}),[
+T(Z_('Z2.werkwoord',2,'woordsoorten','Tik het werkwoord aan','Een werkwoord zegt wat iemand doet of is. Je zet er "ik" voor: ik loop.',{tag:'woordsoort'}),[
  'Tik het werkwoord aan.|De hond *rent* in de tuin.|Rennen is iets wat je doet.','Tik het werkwoord aan.|Ik *drink* melk.|Drinken is iets wat je doet.',
  'Tik het werkwoord aan.|Mijn zus *zingt* een liedje.|Zingen is iets wat je doet.','Tik het werkwoord aan.|De vogel *vliegt* hoog.|Vliegen is iets wat je doet.',
  'Tik het werkwoord aan.|Wij *lezen* een boek.|Lezen is iets wat je doet.','Tik het werkwoord aan.|Opa *slaapt* op de bank.|Slapen is iets wat je doet.',
@@ -4738,27 +4740,27 @@ T(Z_('Z2.werkwoord',2,'woordsoorten','Tik het werkwoord aan','Een werkwoord zegt
  'Tik het werkwoord aan.|Wij *fietsen* naar school.|Fietsen is iets wat je doet.',
  'Tik het werkwoord aan.|De kikker *springt* in de sloot.|Springen is iets wat je doet.',
  'Tik het werkwoord aan.|Ik *eet* een appel.|Eten is iets wat je doet.']);
-P(Z_('Z2.verbinden',2,'schrijven','Zinnen verbinden: en, maar, want','Met <b>en</b> plak je twee dingen aan elkaar. Met <b>maar</b> zeg je dat iets anders is dan je denkt. Met <b>want</b> geef je een reden.',{tag:'verband'}),[
- 'Welk woord past? <i>Ik wil buiten spelen, ___ het regent.</i>|maar|want§Het regent is geen reden om buiten te spelen.|en§Er komt een tegenstelling: je wilt spelen, maar het regent. Dan gebruik je maar.',
+P(Z_('Z2.verbinden',2,'schrijven','Zinnen verbinden: en, maar, want','Met <b>en</b> plak je twee dingen aan elkaar. Met <b>maar</b> zeg je: het is anders. Met <b>want</b> geef je een reden.',{tag:'verband'}),[
+ 'Welk woord past? <i>Ik wil buiten spelen, ___ het regent.</i>|maar|want§Regen is geen reden om buiten te spelen.|en§Een tegenstelling: je wilt spelen, maar het regent. Dan gebruik je maar.',
  'Welk woord past? <i>Ik neem een jas mee, ___ het is koud.</i>|want|maar§Het koud zijn is de reden.|en§Er komt een reden: het is koud. Dan gebruik je want.',
  'Welk woord past? <i>Sam heeft een hond ___ een kat.</i>|en|want§Er wordt geen reden gegeven.|maar§Maar gebruik je bij een tegenstelling. Hier komt er gewoon iets bij.',
- 'Welk woord past? <i>Ik ben moe, ___ ik ga nog niet slapen.</i>|maar|want§Want geeft een reden. Hier is het een tegenstelling: moe, maar toch niet slapen.|en§Er is een tegenstelling: moe, toch niet slapen.',
+ 'Welk woord past? <i>Ik ben moe, ___ ik ga nog niet slapen.</i>|maar|want§Want geeft een reden. Moe, maar toch niet slapen: een tegenstelling.|en§Er is een tegenstelling: moe, toch niet slapen.',
  'Welk woord past? <i>Lisa lacht, ___ de clown is grappig.</i>|want|maar§Maar gebruik je bij een tegenstelling. Hier komt de reden waarom Lisa lacht.|en§Het is de reden waarom Lisa lacht.',
  'Welk woord past? <i>We eten soep ___ brood.</i>|en|want§Want geeft een reden. Hier komt er gewoon iets bij.|maar§Maar gebruik je bij een tegenstelling. Hier komt er gewoon iets bij.',
  'Welk woord past? <i>Ik ga vroeg naar bed, ___ ik ben moe.</i>|want|maar§Moe zijn is de reden.|of§Of gebruik je als je moet kiezen. Hier komt de reden: ik ben moe.',
  'Welk woord past? <i>Ik trek mijn laarzen aan, ___ het regent.</i>|want|maar§De regen is de reden.|of§Of gebruik je als je moet kiezen. Hier komt de reden: het regent.',
- 'Welk woord past? <i>Ik wil een ijsje, ___ ik heb geen geld.</i>|maar|want§Geen geld hebben is geen reden om een ijsje te willen.|of§Of gebruik je als je moet kiezen. Hier is het een tegenstelling.',
+ 'Welk woord past? <i>Ik wil een ijsje, ___ ik heb geen geld.</i>|maar|want§Geen geld is geen reden voor een ijsje.|of§Of gebruik je als je moet kiezen. Hier is het een tegenstelling.',
  'Welk woord past? <i>Op mijn brood wil ik kaas ___ tomaat.</i>|en|want§Er wordt geen reden gegeven.|maar§Maar gebruik je bij een tegenstelling. Hier komt er gewoon iets bij.',
  'Welk woord past? <i>Ik heb een broer ___ een zus.</i>|en|want§Want geeft een reden. Hier komt er gewoon iets bij.|maar§Maar gebruik je bij een tegenstelling. Hier komt er gewoon iets bij.',
  'uitleg:en = erbij, maar = tegenstelling, want = reden.']);
 
 // ---------- Niveau 3 (groep 5) ----------
-VG(Z_('Z3.verhaal',3,'schrijven','Een verhaal in de goede volgorde','Een verhaal heeft een begin (wie, waar, wanneer), een middenstuk (wat gebeurt er, welk probleem) en een slot (hoe loopt het af).'),[
+VG(Z_('Z3.verhaal',3,'schrijven','Een verhaal in de goede volgorde','Een verhaal heeft een begin: wie, waar en wanneer. Dan komt het middenstuk: wat gebeurt er? Het slot vertelt hoe het afloopt.'),[
  'Zet het verhaal in de goede volgorde.|Op een zonnige dag ging Mila naar het park. # Ze speelde met haar bal bij de vijver. # Opeens rolde de bal in het water. # Een eend duwde de bal met zijn snavel naar de kant. # Mila bedankte de eend en ging blij naar huis.',
  'Zet het verhaal in de goede volgorde.|Daan kreeg voor zijn verjaardag een vlieger. # Hij ging meteen naar het strand. # De vlieger vloog hoger en hoger. # Toen brak het touw. # Gelukkig landde de vlieger in de duinen en vond Daan hem terug.',
  'Zet het verhaal in de goede volgorde.|Er was eens een kleine muis die in een oude schuur woonde. # Op een nacht rook hij heerlijke kaas. # Hij liep voorzichtig naar de keuken van de boer. # Daar zat de kat te wachten. # De muis rende snel terug en bleef voortaan in de schuur.',
  'Zet de zinnen in de goede volgorde.|Je hebt een glas, water en een rietje nodig. # Vul het glas met water. # Zet het rietje in het glas. # Blaas zachtjes: je ziet belletjes.']);
-T(Z_('Z3.bijvnw',3,'woordsoorten','Tik het bijvoeglijk naamwoord aan','Een bijvoeglijk naamwoord zegt hoe iets of iemand is: een <b>rode</b> fiets, de hond is <b>lief</b>. Je vindt het met de vraag: hoe is het?',{tag:'woordsoort'}),[
+T(Z_('Z3.bijvnw',3,'woordsoorten','Tik het bijvoeglijk naamwoord aan','Een bijvoeglijk naamwoord zegt hoe iets of iemand is. Zoals een <b>rode</b> fiets, of de hond is <b>lief</b>. Je vindt het met de vraag: hoe is het?',{tag:'woordsoort'}),[
  'Tik het woord aan dat zegt hoe iets is.|Ik heb een *rode* fiets.|Rood zegt hoe de fiets is.','Tik het woord aan dat zegt hoe iets is.|De soep is *heet*.|Heet zegt hoe de soep is.',
  'Tik het woord aan dat zegt hoe iets is.|Wat een *grote* hond!|Groot zegt hoe de hond is.','Tik het woord aan dat zegt hoe iets is.|Mijn oma is *lief*.|Lief zegt hoe oma is.',
  'Tik het woord aan dat zegt hoe iets is.|We wonen in een *oud* huis.|Oud zegt hoe het huis is.','Tik het woord aan dat zegt hoe iets is.|De *kleine* muis piept.|Klein zegt hoe de muis is.',
@@ -4776,7 +4778,7 @@ P(Z_('Z3.leesbaar',3,'formuleren','Een zin beter maken','Een goede zin is duidel
  'Welke zin is het best?|Mijn zus heeft een nieuwe fiets gekregen.|Mijn zus die heeft een nieuwe fiets gekregen.§"die" is hier dubbelop.|Mijn zus heeft gekregen een nieuwe fiets.§Gekregen hoort achteraan.|Een nieuwe fiets mijn zus heeft gekregen.§De woorden staan in een vreemde volgorde.',
  'Welke zin is het best?|Op school maakten we een tekening van een draak.|Op school we maakten een tekening van een draak.§Na op school komt eerst het werkwoord: maakten we.|En toen op school maakten we en toen een draak.§Gebruik niet steeds "en toen".|Op school maakten we een tekening tekening van een draak.§Tekening staat er twee keer.',
  'Welke zin is het best?|Omdat het regende, bleven we binnen.|Omdat het regende, we bleven binnen.§Na de komma komt eerst het werkwoord: bleven we.|Omdat het regende, bleven we we binnen.§We staat er twee keer.|Het regende, omdat we binnen bleven.§Nu klopt de reden niet: we bleven binnen omdat het regende.',
- 'Welke zin is het best?|De kat sprong op de tafel en at de vis op.|De kat die sprong op de tafel en de kat at de vis op.§Je hoeft de kat niet twee keer te noemen.|De kat sprong op de tafel en at op de vis.§Op hoort achteraan: at de vis op.|Op de tafel sprong de kat en de vis at op.§Nu lijkt het of de vis iets opat.',
+ 'Welke zin is het best?|De kat sprong op de tafel en at de vis op.|De kat die sprong op tafel en de kat at de vis.§Je hoeft de kat niet twee keer te noemen.|De kat sprong op de tafel en at op de vis.§Op hoort achteraan: at de vis op.|Op de tafel sprong de kat en de vis at op.§Nu lijkt het of de vis iets opat.',
  'Welke zin is het best?|Gisteren speelde ik met Noor in het park.|Gisteren ik speelde met Noor in het park.§Na gisteren komt eerst het werkwoord: speelde ik.|Gisteren speelde ik met Noor in het park park.§Park staat er twee keer.|En toen gisteren en toen speelde ik met Noor.§Gebruik niet steeds "en toen".',
  'Welke zin is het best?|Opa vertelde een spannend verhaal.|Opa die vertelde een spannend verhaal.§"die" is hier dubbelop.|Opa vertelde een verhaal spannend.§Spannend hoort voor verhaal: een spannend verhaal.|Een spannend verhaal opa vertelde.§De woorden staan in een vreemde volgorde.',
  'uitleg:Een goede zin zegt alles één keer, in een logische volgorde.']);
@@ -4788,18 +4790,18 @@ ZD(Z_('Z4.pv',4,'zinsdelen','Persoonsvorm in langere zinnen',ZINSDEEL_UITLEG.pv,
 ZD(Z_('Z4.onderwerp',4,'zinsdelen','Het onderwerp vinden',ZINSDEEL_UITLEG.o,{flits:true,verwar:['Z4.pv']}),'o',[
  '[o:De hond] [pv:blaft] [bb:naar de postbode].','[bb:Morgen] [pv:komt] [o:mijn tante] [bb:op bezoek].','[o:Mijn broer en ik] [pv:spelen] [lv:een spel].','[pv:Heb] [o:jij] [lv:mijn pen] [wg:gezien]?',
  '[bb:Op zaterdag] [pv:gaan] [o:wij] [bb:naar de markt].','[o:Het meisje met de rode jas] [pv:zwaait] [bb:naar ons].','[o:De kinderen van groep zes] [pv:maken] [lv:een musical].','[bb:Gisteren] [pv:won] [o:ons team] [lv:de wedstrijd].']);
-T(Z_('Z4.woordsoorten',4,'woordsoorten','Lidwoord, zelfstandig naamwoord of bijvoeglijk naamwoord','Lidwoorden: de, het, een. Een zelfstandig naamwoord is een mens, dier, ding of begrip (je kunt er de/het voor zetten). Een bijvoeglijk naamwoord zegt hoe iets is.',{tag:'woordsoort'}),[
+T(Z_('Z4.woordsoorten',4,'woordsoorten','Lidwoord, zelfstandig naamwoord of bijvoeglijk naamwoord','Lidwoorden: de, het, een. Een zelfstandig naamwoord is een mens, dier, ding of begrip. Je zet er de of het voor. Een bijvoeglijk naamwoord zegt hoe iets is.',{tag:'woordsoort'}),[
  'Tik het lidwoord aan.|*Het* konijn eet wortels.|Het is een lidwoord.','Tik het zelfstandig naamwoord aan.|Mijn *vriendin* is lief.|Je kunt zeggen: de vriendin.','Tik het bijvoeglijk naamwoord aan.|We hebben een *gezellig* feest.|Gezellig zegt hoe het feest is.',
  'Tik het zelfstandig naamwoord aan.|De *vrijheid* is belangrijk.|Ook een begrip is een zelfstandig naamwoord: de vrijheid.','Tik het lidwoord aan.|Ik zie *een* vogel.|Een is een lidwoord.','Tik het bijvoeglijk naamwoord aan.|De taart is *lekker*.|Lekker zegt hoe de taart is.',
  'Tik het zelfstandig naamwoord aan.|Ze heeft veel *verdriet*.|Ook een gevoel is een zelfstandig naamwoord: het verdriet.','Tik het bijvoeglijk naamwoord aan.|Dat is een *moeilijke* som.|Moeilijk zegt hoe de som is.']);
-VG(Z_('Z4.brief',4,'schrijven','Een brief of e-mail opbouwen','Een brief heeft een vaste opbouw: aanhef (Beste …), inleiding (waarom schrijf je), kern (wat wil je vertellen of vragen), slot (bedanken of afsluiten) en een groet met je naam.'),[
+VG(Z_('Z4.brief',4,'schrijven','Een brief of e-mail opbouwen','Een brief heeft een vaste opbouw. Eerst de aanhef (Beste …) en de inleiding: waarom schrijf je? Dan de kern: wat wil je vragen? Dan het slot en een groet met je naam.'),[
  'Zet de delen van de e-mail in de goede volgorde.|Beste juf Sanne, # Ik schrijf u omdat ik ziek ben. # Ik heb koorts en moet in bed blijven. # Wilt u mijn huiswerk aan mijn broer geven? # Groetjes, Aya',
  'Zet de delen van de brief in de goede volgorde.|Lieve opa, # Bedankt voor het mooie cadeau! # Ik heb de puzzel meteen gemaakt. # Komt u snel weer langs? # Veel liefs, Sem',
  'Zet de delen van de e-mail in de goede volgorde.|Beste meneer De Boer, # Wij willen graag een rondleiding op uw boerderij. # We zijn met 25 kinderen uit groep 6. # Kan dat op vrijdag 12 juni? # Met vriendelijke groet, Groep 6 van De Regenboog',
  'Zet de delen van de e-mail in de goede volgorde.|Beste meester Ruud, # Ik mail u over mijn werkstuk over vulkanen. # Ik kan geen goede boeken vinden in de bibliotheek. # Mag ik ook informatie van een website gebruiken? # Groetjes, Luuk',
  'Zet de delen van de brief in de goede volgorde.|Beste mevrouw Jansen, # Ik wil graag uw hond uitlaten. # Ik ben elf jaar en ik ben dol op honden. # Kunt u mij laten weten of dat mag? # Met vriendelijke groet, Fleur',
  'Zet de delen van de e-mail in de goede volgorde.|Beste juf Mirjam, # Morgen ben ik er niet. # Ik ga namelijk naar de tandarts. # Wilt u mij zeggen welk huiswerk ik moet maken? # Groetjes, Bilal']);
-P(Z_('Z4.verbinden',4,'formuleren','Signaalwoorden in je eigen tekst','Signaalwoorden laten de lezer zien hoe zinnen met elkaar verbonden zijn: daarom (gevolg), omdat (reden), maar (tegenstelling), bijvoorbeeld (voorbeeld), ook (opsomming), eerst/daarna (tijd).',{tag:'verband'}),[
+P(Z_('Z4.verbinden',4,'formuleren','Signaalwoorden in je eigen tekst','Signaalwoorden laten zien hoe zinnen verbonden zijn. Daarom is gevolg en omdat is reden. Maar is tegenstelling, ook is opsomming. Eerst en daarna gaan over tijd.',{tag:'verband'}),[
  'Welk woord past? <i>Het regende hard. ___ bleven we binnen.</i>|Daarom|Omdat§Omdat geeft een reden; hier volgt een gevolg.|Maar§Er is geen tegenstelling.|Bijvoorbeeld§Bijvoorbeeld geeft een voorbeeld. Hier komt een gevolg: daarom.',
  'Welk woord past? <i>Ik eet veel fruit, ___ appels en bananen.</i>|bijvoorbeeld|daarom§Daarom geeft een gevolg. Hier volgen voorbeelden.|maar§Maar geeft een tegenstelling. Hier volgen voorbeelden.|omdat§Omdat geeft een reden. Hier volgen voorbeelden.',
  'Welk woord past? <i>We konden niet buiten spelen ___ het onweerde.</i>|omdat|daarom§Daarom geeft een gevolg; hier volgt de reden.|maar§Maar geeft een tegenstelling. Hier komt de reden: het onweerde.|ook§Ook betekent er komt iets bij. Hier komt een reden.',
@@ -4821,7 +4823,7 @@ ZD(Z_('Z5.onderwerp',5,'zinsdelen','Onderwerp in lastige zinnen',ZINSDEEL_UITLEG
 ZD(Z_('Z5.wg',5,'zinsdelen','Het werkwoordelijk gezegde',ZINSDEEL_UITLEG.wg,{verwar:['Z4.pv'],rolnaam:'alle werkwoorden van het gezegde'}),'wg',[
  '[o:Wij] [pv:hebben] [lv:een taart] [wg:gebakken].','[o:Ik] [pv:ga] [bb:morgen] [wg:zwemmen].','[o:De film] [pv:wordt] [bb:vanavond] [wg:uitgezonden].','[o:Mijn moeder] [pv:moet] [bb:vandaag] [bb:lang] [wg:werken].',
  '[o:Sem] [pv:heeft] [lv:zijn fiets] [wg:laten] [wg:repareren].','[o:Jullie] [pv:zijn] [bb:te laat] [wg:gekomen].','[o:Zij] [pv:probeert] [lv:het raadsel] [wg:op te lossen].','[bb:Morgen] [pv:zal] [o:de juf] [lv:de toetsen] [wg:nakijken].']);
-T(Z_('Z5.voornaamwoord',5,'woordsoorten','Persoonlijke en bezittelijke voornaamwoorden','Een persoonlijk voornaamwoord staat in plaats van een naam: ik, jij, hij, zij, wij, jullie, mij, hem, haar, ons. Een bezittelijk voornaamwoord zegt van wie iets is: mijn, jouw, zijn, haar, ons, hun.',{tag:'woordsoort'}),[
+T(Z_('Z5.voornaamwoord',5,'woordsoorten','Persoonlijke en bezittelijke voornaamwoorden','Een persoonlijk voornaamwoord staat in plaats van een naam. Denk aan ik, jij, hij, zij, wij en jullie. Een bezittelijk voornaamwoord zegt van wie iets is: mijn, jouw, zijn, haar, ons, hun.',{tag:'woordsoort'}),[
  'Tik het bezittelijk voornaamwoord aan.|Dit is *mijn* fiets.|Mijn zegt van wie de fiets is.','Tik het persoonlijk voornaamwoord aan.|Gisteren zag Lisa *hem* in de winkel.|Hem staat in plaats van een naam.',
  'Tik het bezittelijk voornaamwoord aan.|De kinderen pakken *hun* tassen.|Hun zegt van wie de tassen zijn.','Tik het persoonlijk voornaamwoord aan.|Lisa belt *ons* morgen.|Ons staat hier in plaats van namen.',
  'Tik het bezittelijk voornaamwoord aan.|Is dat *jouw* jas?|Jouw zegt van wie de jas is.','Tik het persoonlijk voornaamwoord aan.|Mag *ik* even?|Ik staat in plaats van je naam.',
@@ -4834,15 +4836,15 @@ P(Z_('Z5.dubbelop',5,'formuleren','Dubbelop en overbodige woorden','Zeg iets maa
  'Welke zin is goed?|Het is een gratis cadeau.|Het is een gratis cadeautje voor niks.§Gratis en voor niks: dubbelop.|Het is een gratis cadeau dat niks kost.§Gratis betekent al dat het niks kost. Dat is dubbelop.|Het is een gratis gratis cadeau.§Gratis staat er twee keer.',
  'Welke zin is goed?|Ik weet niet wie er komt.|Ik weet niet wie dat er komt.§"wie dat" is dubbelop.|Ik weet niet wie of dat er komt.§Wie of dat is dubbelop. Kies één woord: wie.|Ik weet niet wie wie er komt.§Wie staat er twee keer.',
  'uitleg:Zeg alles één keer: geen dubbelop.']);
-V3(Z_('Z5.schrijven',5,'schrijven','Een goed antwoord formuleren','Een goed antwoord is volledig (het beantwoordt de vraag), duidelijk (een hele zin, logische volgorde) en correct (spelling en leestekens).'),[
- 'Je schrijft een kaartje aan je juf, die ziek is.|Beste juf, wat jammer dat u ziek bent. We missen u in de klas. Word snel beter! Groetjes, Noor|Hoi juf, je bent ziek, hè? Nou, beterschap dan. Morgen hebben we gym, daar heb ik zin in. Noor§Er staat een wens in, maar daarna gaat het over gym. Blijf bij de juf en spreek haar netjes aan.|Juf, het is echt stom dat u ziek bent, want nu hebben we een invaller en die is saai. Noor§Je klaagt over de invaller in plaats van de juf beterschap te wensen.|Een kaartje heeft een aanhef, een wens en een groet.;Gebruik hele zinnen en spreek je juf netjes aan.;Let op hoofdletters en leestekens.',
+V3(Z_('Z5.schrijven',5,'schrijven','Een goed antwoord formuleren','Een goed antwoord is volledig: het beantwoordt de vraag. Het is duidelijk: een hele zin in een logische volgorde. En het is correct: let op spelling en leestekens.'),[
+ 'Je schrijft een kaartje aan je juf, die ziek is.|Beste juf, wat jammer dat u ziek bent. We missen u in de klas. Word snel beter! Groetjes, Noor|Hoi juf, je bent ziek, hè? Nou, beterschap dan. Morgen hebben we gym, daar heb ik zin in. Noor§Er staat een wens in, maar daarna gaat het over gym. Blijf bij de juf en spreek haar netjes aan.|Juf, het is echt stom dat u ziek bent. Nu hebben we een invaller en die is saai. Noor§Je klaagt over de invaller in plaats van de juf beterschap te wensen.|Een kaartje heeft een aanhef, een wens en een groet.;Gebruik hele zinnen en spreek je juf netjes aan.;Let op hoofdletters en leestekens.',
  'Vraag: waarom moet je een helm dragen op de skatebaan?|Een helm beschermt je hoofd als je valt. Zo voorkom je hersenletsel.|Een helm is verplicht op de skatebaan en hij staat ook best stoer.§Je noemt niet de echte reden: de helm beschermt je hoofd als je valt.|Omdat mijn moeder dat zegt, en anders mag ik niet meer gaan skaten.§Dat is geen reden waarom een helm nodig is. Noem wat de helm doet.|Het antwoord geeft de echte reden (bescherming).;Een volledig antwoord is een hele zin met uitleg.;Een mening of een half antwoord is niet genoeg.',
- 'Je vraagt in een e-mail aan de bibliotheek of je een boek kunt verlengen.|Beste medewerker, ik heb het boek "De Gruffalo" geleend. Kan ik de uitleentermijn met twee weken verlengen? Met vriendelijke groet, Sem de Vries|Beste medewerker, kan ik mijn boek nog wat langer houden? Ik heb het nog niet uit, want ik had het erg druk. Met vriendelijke groet, Sem de Vries§Netjes geschreven, maar je noemt niet welk boek het is en hoelang je het wilt houden.|Hoi bieb, ik wil mijn boek nog even houden, want het is echt heel spannend en ik ben pas op bladzijde 20. Laat maar weten, Sem§Je spreekt de bibliotheek niet netjes aan en zegt niet welk boek het is.|Noem welk boek het is en wat je wilt.;Gebruik een nette aanhef en groet.;Schrijf correct, zonder afkortingen als mn of thx.',
+ 'Je vraagt in een e-mail aan de bibliotheek of je een boek kunt verlengen.|Beste medewerker, ik heb het boek "De Gruffalo" geleend. Kan ik de uitleentermijn met twee weken verlengen? Met vriendelijke groet, Sem de Vries|Beste medewerker, kan ik mijn boek nog wat langer houden? Ik heb het nog niet uit, want ik had het erg druk. Met vriendelijke groet, Sem de Vries§Netjes geschreven, maar welk boek is het? En hoelang wil je het houden?|Hoi bieb, ik wil mijn boek nog even houden. Het is echt heel spannend en ik ben pas op bladzijde 20. Laat maar weten, Sem§Je spreekt de bibliotheek niet netjes aan en zegt niet welk boek het is.|Noem welk boek het is en wat je wilt.;Gebruik een nette aanhef en groet.;Schrijf correct, zonder afkortingen als mn of thx.',
  'Vat in één zin samen: de zandloper is een oude manier om tijd te meten. Het zand loopt in een vaste tijd van boven naar beneden. Daarna draai je hem om.|Een zandloper meet tijd doordat zand in een vaste tijd naar beneden loopt.|Een zandloper is een oude klok die je na gebruik weer moet omdraaien.§Je noemt een detail (omdraaien), maar niet hoe een zandloper tijd meet.|Je kunt een zandloper omdraaien als je wilt en dat is leuk.|Een samenvatting noemt de hoofdzaak.;Kort, maar de kern moet erin staan.;Laat details en je eigen mening weg.',
  'Vraag: waarom vliegen sommige vogels in de winter naar het zuiden?|In de winter is er hier te weinig eten, daarom vliegen ze naar warmere landen.|Sommige vogels vliegen in de winter naar het zuiden, naar de warme landen.§Je herhaalt de vraag, maar je geeft geen reden: er is te weinig eten.|Omdat ze dat altijd doen, elk jaar weer, dat weet toch iedereen wel.§Dat is geen echte reden. Noem waarom ze weggaan.|Het antwoord geeft een reden.;Schrijf een hele zin.;Herhaal niet alleen de vraag.',
  'Je schrijft een briefje aan de buren, omdat je zaterdag een feestje geeft.|Beste buren, zaterdag geef ik een feestje tot 22.00 uur. Het kan wat drukker zijn. Sorry voor de overlast! Groeten, Sara (nummer 6)|Beste buren, zaterdag geef ik een feestje. Het kan wat drukker zijn dan normaal. Dank voor uw begrip! Groeten, Sara (nummer 6)§Netjes, maar je zegt niet tot hoe laat het feest duurt.|Hoi, zaterdag is er een feest bij ons, dus het wordt lawaai. Jammer dan, het is maar één keer per jaar. Sara§Dat is onbeleefd: je houdt geen rekening met de buren.|Noem wanneer en tot hoe laat.;Wees beleefd en houd rekening met de lezer.;Zet je naam en adres erbij.',
  'Vraag: wat is het verschil tussen een meer en een zee?|Een meer ligt midden in het land en heeft zoet water; een zee is zout.|Een meer en een zee zijn allebei grote plassen water waar je in kunt zwemmen.§Je noemt een overeenkomst, maar de vraag gaat over het verschil.|Een meer vind ik leuker dan de zee, want daar zijn geen hoge golven.§Je geeft je mening, maar je legt het verschil niet uit.|Beantwoord precies de vraag: het verschil.;Noem een duidelijk verschil.;Schrijf een hele zin.',
- 'Je vraagt in een e-mail aan je trainer of je een keer mag missen.|Beste Mark, volgende week dinsdag kan ik niet trainen, omdat mijn opa jarig is. Is dat goed? Groetjes, Jayden|Beste Mark, volgende week kan ik misschien een keer niet komen trainen. Is dat goed? Groetjes, Jayden§Je noemt niet welke dag en ook niet waarom je niet kunt.|Mark, ik kom dinsdag niet, ik heb gewoon geen zin, laat maar weten of het erg is. Jayden§Geen goede reden en geen nette aanhef. Zo vraag je het niet aan je trainer.|Noem welke dag en waarom.;Stel een duidelijke vraag.;Gebruik een aanhef en een groet.',
+ 'Je vraagt in een e-mail aan je trainer of je een keer mag missen.|Beste Mark, volgende week dinsdag kan ik niet trainen, omdat mijn opa jarig is. Is dat goed? Groetjes, Jayden|Beste Mark, volgende week kan ik misschien een keer niet komen trainen. Is dat goed? Groetjes, Jayden§Je noemt niet welke dag en ook niet waarom je niet kunt.|Mark, ik kom dinsdag niet, ik heb gewoon geen zin. Laat maar weten of het erg is. Jayden§Geen goede reden en geen nette aanhef. Zo vraag je het niet aan je trainer.|Noem welke dag en waarom.;Stel een duidelijke vraag.;Gebruik een aanhef en een groet.',
  'Vat in één zin samen: egels houden een winterslaap. Ze zoeken een warm plekje onder bladeren. Hun hart klopt dan heel langzaam. In het voorjaar worden ze weer wakker.|Egels slapen de hele winter op een warm plekje en worden in het voorjaar wakker.|Egels zoeken in de winter een warm plekje onder een flinke berg bladeren.§Je noemt een detail, maar niet de hoofdzaak: de winterslaap.|Ik vind egels heel schattig, vooral als ze door de tuin scharrelen.§Dat is je mening, geen samenvatting.|Noem de hoofdzaak.;Gebruik één zin.;Laat je mening weg.',
  'Vraag: hoe kun je thuis water besparen? Noem twee manieren.|Je kunt korter douchen en de kraan dichtdoen tijdens het tandenpoetsen.|Je kunt water besparen door korter te douchen, dat scheelt al heel veel water.§Je noemt maar één manier; de vraag vraagt om twee.|Water is heel belangrijk en we moeten er allemaal zuinig mee omgaan.§Dat klopt, maar je noemt geen manieren.|Geef precies wat de vraag vraagt: twee manieren.;Wees concreet.;Schrijf een hele zin.']);
 
@@ -4871,13 +4873,13 @@ VG(Z_('Z6.alinea',6,'schrijven','Een alinea opbouwen','Een goede alinea begint m
 V3(Z_('Z6.schrijven',6,'schrijven','Schrijven voor een lezer','Denk bij schrijven aan je lezer: weet die alles wat nodig is? Is de toon passend? Is het correct geschreven?'),[
  'Je schrijft een advertentie voor je oude fiets.|Te koop: blauwe kinderfiets (24 inch), 3 versnellingen, goede staat. Prijs: 60 euro. Bel 06-12345678.|Te koop: mijn mooie blauwe fiets, nog in goede staat en hij rijdt heel fijn. Hij is te klein geworden.§Je noemt geen prijs en niet hoe iemand je kan bereiken.|Ik verkoop mijn fiets want ik heb een nieuwe en die is veel mooier.|Noem alles wat een koper wil weten: wat, hoe, prijs, contact.;Kort en zakelijk.;Je eigen verhaal is niet nodig.',
  'Je legt uit hoe je thee zet.|Kook water. Doe een theezakje in een kopje. Giet het hete water erop en laat het drie minuten trekken. Haal het zakje eruit.|Doe een theezakje in een kopje en giet er water op. Haal het zakje er na een tijdje weer uit en drink je thee.§Je vergeet dat het water eerst moet koken en hoelang de thee moet trekken.|Thee is lekker en gezond, vooral met suiker. Er zijn heel veel soorten, zoals groene thee en muntthee.§Je legt niet uit hoe je thee zet.|Een instructie noemt alle stappen in de goede volgorde.;Gebruik korte zinnen die met een werkwoord beginnen.;Geen mening.',
- 'Vat het verhaal samen: Roodkapje gaat naar oma. In het bos ontmoet ze de wolf. De wolf eet oma op en doet zich voor als oma. Een jager redt Roodkapje en oma.|Roodkapje en haar oma worden door een wolf bedrogen en opgegeten, maar een jager redt ze.|Roodkapje gaat door het bos naar haar oma en onderweg komt ze een wolf tegen.§Je vertelt alleen het begin. Hoe het afloopt, ontbreekt.|Roodkapje heeft een rood kapje en een mandje met eten en wijn.|De samenvatting vertelt het hele verhaal in het kort.;Begin, probleem en afloop moeten erin.;Details zijn niet belangrijk.',
+ 'Vat het verhaal samen: Roodkapje gaat naar oma. In het bos ontmoet ze de wolf. De wolf eet oma op en doet zich voor als oma. Een jager redt Roodkapje en oma.|Een wolf bedriegt Roodkapje en oma en eet ze op. Een jager redt ze.|Roodkapje gaat door het bos naar haar oma en onderweg komt ze een wolf tegen.§Je vertelt alleen het begin. Hoe het afloopt, ontbreekt.|Roodkapje heeft een rood kapje en een mandje met eten en wijn.|De samenvatting vertelt het hele verhaal in het kort.;Begin, probleem en afloop moeten erin.;Details zijn niet belangrijk.',
  'Je schrijft een berichtje voor de schoolkrant over de sportdag.|Op vrijdag 14 juni was de sportdag op het veld achter school. Groep 8 won het touwtrekken en iedereen kreeg een ijsje. Volgend jaar willen we er ook een estafette bij!|De sportdag was heel leuk. We deden allemaal spelletjes en er waren ook ijsjes. Ik vond het touwtrekken het leukst, want daar wonnen wij.§Je schrijft vooral wat jij leuk vond. De lezer weet niet wanneer en waar de sportdag was.|sportdag was vet!!! groep 8 de beste|Noem wat, waar en wanneer, zodat een lezer die er niet was het begrijpt.;Geef een paar concrete details.;Schrijf hele zinnen zonder spreektaal.',
- 'Je legt een nieuwe klasgenoot uit hoe het overblijven werkt.|Om 12 uur eet je met je klas in het lokaal. Daarna mag je tot kwart over 12 buiten spelen op het grote plein. Als het regent, blijf je binnen.|Je eet eerst je brood op en daarna ga je buiten spelen. Dat doen we elke dag, behalve op woensdag, want dan zijn we om 12 uur vrij.§Je zegt niet waar je eet, hoelang je buiten speelt en wat je doet als het regent.|gewoon net als iedereen doen|Denk aan wat de nieuwe leerling nog niet weet.;Geef tijden en plaatsen.;Een antwoord als "gewoon doen" helpt de lezer niet.',
- 'Je vraagt de directeur om een extra fietsenrek.|Beste meneer De Boer, bij school is te weinig plek voor fietsen: elke ochtend staan er fietsen op de stoep. Zou er een extra fietsenrek kunnen komen? Met vriendelijke groet, groep 8|Beste meneer De Boer, wij willen graag een extra fietsenrek bij school. Kunt u daarvoor zorgen? Dan zijn we heel blij. Met vriendelijke groet, groep 8§Netjes geschreven, maar je legt niet uit waarom het rek nodig is.|we willen meer fietsenrekken want dat is handig|Geef het probleem en je vraag.;Spreek de lezer netjes aan.;Leg uit waarom het nodig is.',
- 'Je schrijft een bericht voor de klassenapp: de gymles van morgen gaat niet door.|Let op: de gymles van morgen (dinsdag) gaat niet door. We hebben dan gewoon les in de klas.|Let op: de gymles gaat niet door! We hebben dan gewoon les in ons eigen lokaal, net als anders.§Je zegt niet wanneer: welke gymles gaat niet door?|Gym is morgen niet, jammer hè, ik had er echt zin in, nou ja, volgende keer beter dan.§Het is rommelig en je zegt niet wat er in plaats daarvan gebeurt.|Zet het belangrijkste vooraan.;Noem wanneer.;Vertel ook wat er in plaats daarvan gebeurt.',
- 'Je legt een jonger kind uit wat een woordenboek is.|Een woordenboek is een boek met heel veel woorden. Bij elk woord staat wat het betekent.|Een woordenboek is een naslagwerk met lemma\'s in alfabetische volgorde en hun definities.§Dat klopt, maar de woorden zijn te moeilijk voor een jong kind.|Een woordenboek is gewoon een heel dik boek, dat heeft bijna iedereen wel ergens in de kast.§Je zegt niet waarvoor je een woordenboek gebruikt.|Gebruik woorden die de lezer kent.;Leg uit waarvoor het dient.;Houd het kort.',
- 'Je schrijft een bedankje aan de verkeersbrigadier die elke ochtend bij school staat.|Beste meneer Pieters, dank u wel dat u ons elke ochtend veilig laat oversteken, ook als het regent!|Beste meneer Pieters, dank u wel voor alles wat u voor ons doet. Hartelijke groeten van groep 8.§Aardig, maar het is niet concreet: waarvoor bedank je hem precies?|Hoi Pieters, thanks voor het oversteken enzo, je bent echt een toppertje hoor. Groetjes, groep 8§Te los en met Engelse woorden. Spreek hem netjes aan.|Zeg concreet waarvoor je bedankt.;Spreek de lezer netjes aan.;Houd het kort en vriendelijk.',
+ 'Je legt een nieuwe klasgenoot uit hoe het overblijven werkt.|Om 12 uur eet je met je klas in het lokaal. Daarna mag je tot kwart over 12 buiten spelen op het grote plein. Als het regent, blijf je binnen.|Je eet eerst je brood op en daarna ga je buiten spelen. Dat doen we elke dag, behalve op woensdag. Dan zijn we om 12 uur vrij.§Waar eet je? Hoelang speel je buiten? En wat doe je als het regent?|gewoon net als iedereen doen|Denk aan wat de nieuwe leerling nog niet weet.;Geef tijden en plaatsen.;Een antwoord als "gewoon doen" helpt de lezer niet.',
+ 'Je vraagt de directeur om een extra fietsenrek.|Beste meneer De Boer, bij school is te weinig plek voor fietsen. Elke ochtend staan er fietsen op de stoep. Zou er een extra fietsenrek kunnen komen? Met vriendelijke groet, groep 8|Beste meneer De Boer, wij willen graag een extra fietsenrek bij school. Kunt u daarvoor zorgen? Dan zijn we heel blij. Met vriendelijke groet, groep 8§Netjes geschreven, maar je legt niet uit waarom het rek nodig is.|we willen meer fietsenrekken want dat is handig|Geef het probleem en je vraag.;Spreek de lezer netjes aan.;Leg uit waarom het nodig is.',
+ 'Je schrijft een bericht voor de klassenapp: de gymles van morgen gaat niet door.|Let op: de gymles van morgen (dinsdag) gaat niet door. We hebben dan gewoon les in de klas.|Let op: de gymles gaat niet door! We hebben dan gewoon les in ons eigen lokaal, net als anders.§Je zegt niet wanneer: welke gymles gaat niet door?|Gym is morgen niet, jammer hè, ik had er echt zin in. Nou ja, volgende keer beter dan.§Het is rommelig en je zegt niet wat er in plaats daarvan gebeurt.|Zet het belangrijkste vooraan.;Noem wanneer.;Vertel ook wat er in plaats daarvan gebeurt.',
+ 'Je legt een jonger kind uit wat een woordenboek is.|Een woordenboek is een boek met heel veel woorden. Bij elk woord staat wat het betekent.|Een woordenboek is een naslagwerk met lemma\'s in alfabetische volgorde en hun definities.§Dat klopt, maar de woorden zijn te moeilijk voor een jong kind.|Een woordenboek is gewoon een heel dik boek. Bijna iedereen heeft er wel een in de kast.§Je zegt niet waarvoor je een woordenboek gebruikt.|Gebruik woorden die de lezer kent.;Leg uit waarvoor het dient.;Houd het kort.',
+ 'Je schrijft een bedankje aan de verkeersbrigadier die elke ochtend bij school staat.|Beste meneer Pieters, dank u wel! U laat ons elke ochtend veilig oversteken, ook als het regent.|Beste meneer Pieters, dank u wel voor alles wat u voor ons doet. Hartelijke groeten van groep 8.§Aardig, maar het is niet concreet: waarvoor bedank je hem precies?|Hoi Pieters, thanks voor het oversteken enzo, je bent echt een toppertje hoor. Groetjes, groep 8§Te los en met Engelse woorden. Spreek hem netjes aan.|Zeg concreet waarvoor je bedankt.;Spreek de lezer netjes aan.;Houd het kort en vriendelijk.',
  'Je bedenkt een kop boven een bericht in de schoolkrant over de nieuwe moestuin.|Groep 8 oogst eerste tomaten uit nieuwe moestuin|Er is iets nieuws op onze school en het gaat over de tuin§De kop is vaag: de lezer weet nog niet wat er nieuw is.|Moestuin: lees hieronder alles over de moestuin§De kop herhaalt zichzelf en zegt niet wat er gebeurd is.|Een kop is kort en concreet.;Hij maakt nieuwsgierig.;Hij zegt waar het bericht over gaat.']);
 
 // ---------- Niveau 7 (vwo 1 / 2F) ----------
@@ -5083,7 +5085,7 @@ V3(Z_('Z12.schrijven',12,'schrijven','Essay en betoog op 4F-niveau','Op 4F-nivea
 // Elke vraag heeft een kort fragment, zodat de leerling het begrip in een echte tekst toepast in plaats van een definitie te stampen.
 const FRAG = (t) => `<span class="fragment"><i>${t}</i></span><br>`;
 P({id:'L1.fictie',niv:1,dom:'L',sub:'fictie',naam:'Wie is er in het verhaal?',flits:true,
-  uitleg:'In een verhaal gaat het over iemand: de hoofdpersoon. Lees goed over wie het gaat en wat die doet.'},[
+  uitleg:'Een verhaal gaat over de hoofdpersoon. Over wie gaat het? Wat doet die?'},[
  FRAG('Sam zit in de zandbak. Hij bouwt een hoge toren.')+'Wie zit in de zandbak?|Sam|de juf§De juf staat er niet in.|een hond§Er staat geen hond in het verhaal.',
  FRAG('Mia heeft een rode bal. Ze gooit de bal naar Bo.')+'Wie heeft de bal?|Mia|Bo§Bo krijgt de bal, maar Mia heeft hem.|mama§Mama staat er niet in.',
  FRAG('De kat is op het dak. Opa haalt een ladder.')+'Wie haalt de ladder?|opa|de kat§De kat zit op het dak.|oma§Oma staat er niet in.',
@@ -5094,15 +5096,15 @@ P({id:'L1.fictie',niv:1,dom:'L',sub:'fictie',naam:'Wie is er in het verhaal?',fl
  FRAG('Nina en Jet spelen op het plein. Nina valt.')+'Wie valt er?|Nina|Jet§Jet speelt mee, maar valt niet.|het plein§Een plein kan niet vallen.',
 ]);
 P({id:'L2.fictie',niv:2,dom:'L',sub:'fictie',naam:'Waar en wanneer speelt het verhaal?',flits:true,
-  uitleg:'Een verhaal speelt ergens (de plaats) en op een bepaald moment (de tijd). Zoek woorden als: in, op, bij, \'s ochtends, in de winter.'},[
+  uitleg:'Een verhaal speelt op een plaats. En op een bepaalde tijd. Zoek woorden als in, op of \'s ochtends.'},[
  FRAG('Het sneeuwt. Kim maakt een sneeuwpop in de tuin.')+'Waar is Kim?|in de tuin|op school§School staat er niet.|in bed§Kim is buiten.',
  FRAG('Het sneeuwt. Kim maakt een sneeuwpop in de tuin.')+'Wanneer speelt het verhaal?|in de winter|in de zomer§In de zomer sneeuwt het niet.|op een feest§Er is geen feest.',
- FRAG('\'s Avonds laat hoort Ruben een geluid op zolder.')+'Wanneer hoort Ruben het geluid?|\'s avonds|\'s ochtends§Er staat: \'s avonds laat.|tussen de middag',
+ FRAG('\'s Avonds hoort Ruben een geluid op zolder.')+'Wanneer hoort Ruben het geluid?|\'s avonds|\'s ochtends§Er staat: \'s avonds laat.|tussen de middag',
  FRAG('Op het strand bouwt Fien een kasteel. De zon schijnt.')+'Waar is Fien?|op het strand|in het donkere bos|in de klas op school',
  FRAG('In de klas is het stil. De juf deelt de toets uit.')+'Waar speelt dit verhaal?|in de klas|thuis|in de winkel',
  FRAG('Het is de eerste dag van de vakantie. Daan pakt zijn koffer.')+'Wanneer speelt dit?|aan het begin van de vakantie|op de allerlaatste schooldag§Het is al vakantie.|op zijn eigen verjaardag',
  FRAG('In de dierentuin kijkt Sara naar de apen. Het is zaterdag.')+'Waar is Sara?|in de dierentuin|in het bos§De apen zitten in de dierentuin.|op de boerderij',
- FRAG('Lang geleden woonde er een koning in een groot kasteel.')+'Wanneer speelt dit verhaal?|lang geleden|deze week§"Lang geleden" betekent: vroeger.|volgend jaar',
+ FRAG('Lang geleden woonde een koning in een kasteel.')+'Wanneer speelt dit verhaal?|lang geleden|deze week§"Lang geleden" betekent: vroeger.|volgend jaar',
 ]);
 P({id:'L3.fictie',niv:3,dom:'L',sub:'fictie',naam:'Hoe voelt de hoofdpersoon zich?',
   uitleg:'Hoe iemand zich voelt, staat er vaak niet letterlijk. Kijk naar wat de persoon doet en zegt: huilen, lachen, trillen, stampen.'},[
@@ -5111,31 +5113,31 @@ P({id:'L3.fictie',niv:3,dom:'L',sub:'fictie',naam:'Hoe voelt de hoofdpersoon zic
  FRAG('Met trillende knieën stapt Bram het podium op.')+'Hoe voelt Bram zich?|zenuwachtig|boos|verveeld§Trillende knieën passen bij spanning, niet bij verveling.',
  FRAG('Toen de hamster dood was, wilde Lieke niet meer eten.')+'Hoe voelt Lieke zich?|verdrietig|vrolijk|nieuwsgierig',
  FRAG('Max kijkt steeds naar de klok. Hij gaapt en zucht.')+'Hoe voelt Max zich?|verveeld|bang§Gapen en zuchten passen bij verveling.|trots',
- FRAG('"Kijk, dat heb ik helemaal zelf gemaakt!" zegt Yara en ze houdt de taart omhoog.')+'Hoe voelt Yara zich?|trots|jaloers|boos',
+ FRAG('"Kijk, dat heb ik helemaal zelf gemaakt!" zegt Yara. Ze houdt de taart omhoog.')+'Hoe voelt Yara zich?|trots|jaloers|boos',
  FRAG('Ties kijkt naar de nieuwe fiets van zijn buurjongen. "Die wil ik ook", moppert hij.')+'Hoe voelt Ties zich?|jaloers|trots§Hij is niet trots, hij wil iets wat een ander heeft.|blij',
  FRAG('In het donkere bos hoort Ilse takken kraken. Ze houdt haar adem in.')+'Hoe voelt Ilse zich?|bang|vrolijk|verveeld',
 ]);
 P({id:'L4.fictie',niv:4,dom:'L',sub:'fictie',naam:'Soorten verhalen: sprookje, fabel, gedicht',
   uitleg:'Een sprookje begint vaak met "Er was eens" en heeft toverij. Een fabel heeft dieren die praten en een les. Een gedicht heeft korte regels, vaak met rijm. Een informatieve tekst vertelt feiten.'},[
- FRAG('Er was eens een arme molenaar die een slimme kat had. De kat kon praten en droeg laarzen.')+'Wat voor tekst is dit?|een sprookje|een fabel§In een fabel praten dieren ook, maar "Er was eens" en toverlaarzen horen bij een sprookje.|een nieuwsbericht',
+ FRAG('Er was eens een arme molenaar die een slimme kat had. De kat kon praten en droeg laarzen.')+'Wat voor tekst is dit?|een sprookje|een fabel§In een fabel praten dieren ook. Maar "Er was eens" en toverlaarzen horen bij een sprookje.|een nieuwsbericht',
  FRAG('De haas lachte de schildpad uit. Maar de schildpad won de wedstrijd. Wie langzaam en volhoudend werkt, komt ook aan.')+'Wat voor tekst is dit?|een fabel|een sprookje§Er is geen toverij, wel een les met dieren: een fabel.|een gedicht',
  FRAG('De regen tikt / op het dak / ik lig in bed / en lach')+'Wat voor tekst is dit?|een gedicht|een verhaal§De korte regels laten zien dat het een gedicht is.|een recept',
  FRAG('Een egel heeft ongeveer 6000 stekels. Hij houdt een winterslaap van november tot maart.')+'Wat voor tekst is dit?|een informatieve tekst|een fabel over een egel§De egel praat niet en er is geen les; het zijn feiten.|een sprookje over een egel',
- FRAG('De vos zei tegen de raaf: "Wat zing je mooi!" De raaf opende zijn snavel en liet de kaas vallen. Pas op voor vleiers.')+'Wat is de les van deze fabel?|pas op voor mensen die je alleen maar complimentjes geven|raven kunnen heel erg mooi zingen als ze dat willen§Dat zegt de vos alleen om de kaas te krijgen.|vossen houden meer van kaas dan van zingen',
+ FRAG('De vos zei tegen de raaf: "Wat zing je mooi!" De raaf zong en liet de kaas vallen. Pas op voor vleiers.')+'Wat is de les van deze fabel?|pas op voor mensen die je alleen maar complimentjes geven|raven kunnen heel erg mooi zingen als ze dat willen§Dat zegt de vos alleen om de kaas te krijgen.|vossen houden meer van kaas dan van zingen',
  FRAG('Het was een donkere nacht. Lisa hoorde voetstappen op de trap. Wie kon dat zijn?')+'Wat voor verhaal is dit waarschijnlijk?|een spannend verhaal|een grappig verhaal|een sprookje§Er is geen "Er was eens" of toverij.',
  FRAG('Hoe maak je een vlieger? Pak twee stokjes en leg ze in een kruis.')+'Wat voor tekst is dit?|een instructie|een gedicht over vliegers|een fabel',
- FRAG('In een land hier ver vandaan woonde een prinses die alles in goud veranderde wat ze aanraakte.')+'Waaraan zie je dat dit een sprookje is?|er is toverij en het speelt in een verzonnen land|er staan echte feiten in over een prinses§Goud maken door aanraken is geen feit.|er praten dieren met elkaar, net als mensen',
+ FRAG('Ver hier vandaan woonde een prinses. Alles wat ze aanraakte, werd goud.')+'Waaraan zie je dat dit een sprookje is?|er is toverij en het speelt in een verzonnen land|er staan echte feiten in over een prinses§Goud maken door aanraken is geen feit.|er praten dieren met elkaar, net als mensen',
 ]);
 P({id:'L5.fictie',niv:5,dom:'L',sub:'fictie',naam:'Opbouw van een verhaal: begin, probleem, oplossing',
-  uitleg:'Een verhaal heeft meestal een begin (wie, waar, wanneer), een probleem of conflict, een spannend hoogtepunt en een oplossing of afloop. Zoek eerst het probleem: daar draait het verhaal om.'},[
- FRAG('Noor wil heel graag meedoen aan de musical, maar ze is bang om te zingen waar anderen bij zijn.')+'Wat is het probleem in dit verhaal?|Noor durft niet te zingen voor publiek|Noor kan niet dansen in de musical§Daar staat niets over.|er is helemaal geen musical op school',
+  uitleg:'Een verhaal heeft meestal een begin: wie, waar, wanneer. Dan komt een probleem of conflict. Na het spannende hoogtepunt volgt de afloop. Zoek eerst het probleem: daar draait het verhaal om.'},[
+ FRAG('Noor wil graag meedoen aan de musical. Maar ze durft niet te zingen waar anderen bij zijn.')+'Wat is het probleem in dit verhaal?|Noor durft niet te zingen voor publiek|Noor kan niet dansen in de musical§Daar staat niets over.|er is helemaal geen musical op school',
  FRAG('Tijdens het kamp raakt Jesse de groep kwijt in het bos. Het wordt donker.')+'Welk deel van het verhaal is dit?|het probleem|de oplossing§Er is nog niets opgelost.|het einde',
  FRAG('Uiteindelijk vindt de hond de weg naar huis, en het hele gezin rent naar buiten.')+'Welk deel van het verhaal is dit?|de afloop|het begin§Het probleem is al opgelost: dit is het einde.|het probleem',
  FRAG('In een klein dorp aan zee woonde de twaalfjarige Ilias met zijn moeder.')+'Welk deel van het verhaal is dit?|het begin|het hoogtepunt|de afloop§Er wordt pas iemand voorgesteld.',
  FRAG('De bal rolt naar de rand van het dak. Nog één centimeter en hij valt naar beneden...')+'Welk deel van het verhaal is dit waarschijnlijk?|het spannende hoogtepunt|het rustige begin van het verhaal§We zitten midden in de spanning.|de afloop: alles komt goed',
  FRAG('Femke krijgt ruzie met haar beste vriendin. Op het eind maken ze het weer goed.')+'Wat is de oplossing in dit verhaal?|ze maken het weer goed|ze krijgen ruzie§Dat is het probleem, niet de oplossing.|Femke zoekt een nieuwe vriendin',
  FRAG('Het verhaal stopt als Kai op het punt staat de deur te openen. Wat erachter zit, lees je niet.')+'Hoe noem je zo\'n einde?|een open einde|een gesloten einde§Bij een gesloten einde weet je hoe het afloopt.|een begin',
- FRAG('Aan het eind van het boek is de schat gevonden, zijn de vrienden verzoend en gaat iedereen tevreden naar huis.')+'Hoe noem je zo\'n einde?|een gesloten einde|een open einde§Alles is opgelost: dat is een gesloten einde.|een spannend hoogtepunt',
+ FRAG('Aan het eind is de schat gevonden en zijn de vrienden verzoend. Iedereen gaat tevreden naar huis.')+'Hoe noem je zo\'n einde?|een gesloten einde|een open einde§Alles is opgelost: dat is een gesloten einde.|een spannend hoogtepunt',
 ]);
 P({id:'L6.fictie',niv:6,dom:'L',sub:'fictie',naam:'Wie vertelt het verhaal?',
   uitleg:'In een ik-verhaal vertelt een personage zelf ("ik"); je weet alleen wat die persoon weet. In een hij/zij-verhaal vertelt iemand buiten het verhaal. Let op: de verteller is niet hetzelfde als de schrijver.'},[
@@ -5273,28 +5275,28 @@ P({id:'L12.argumentatie',niv:12,dom:'L',sub:'kritisch',naam:'Argumentatiestructu
 
 // ---------------- Woordenschat ----------------
 P({id:'W1.groep',niv:1,dom:'W',sub:'relaties',naam:'Welk woord hoort er niet bij?',flits:true,
-  uitleg:'Kijk wat de woorden samen hebben. Zijn het dieren, kleuren, eten of dingen om te spelen? Het woord dat niet in die groep past, hoort er niet bij.'},[
- 'Welk woord hoort er niet bij: appel, peer, banaan, stoel?|stoel|appel§Appel, peer en banaan zijn fruit.|peer§Peer is fruit, net als appel en banaan.|banaan§Banaan is fruit, net als appel en peer.',
- 'Welk woord hoort er niet bij: rood, blauw, geel, hond?|hond|rood§Rood, blauw en geel zijn kleuren.|blauw§Blauw is een kleur, net als rood en geel.|geel§Geel is een kleur, net als rood en blauw.',
- 'Welk woord hoort er niet bij: koe, varken, schaap, fiets?|fiets|koe§Koe, varken en schaap zijn dieren op de boerderij.|schaap§Een schaap is een boerderijdier, net als koe en varken.|varken§Een varken is een boerderijdier, net als koe en schaap.',
- 'Welk woord hoort er niet bij: broek, jas, trui, lepel?|lepel|broek§Broek, jas en trui zijn kleren.|jas§Een jas is kleding, net als broek en trui.|trui§Een trui is kleding, net als broek en jas.',
- 'Welk woord hoort er niet bij: auto, bus, trein, boom?|boom|auto§Auto, bus en trein zijn voertuigen.|bus§Een bus is een vervoermiddel, net als auto en trein.|trein§Een trein is een vervoermiddel, net als auto en bus.',
- 'Welk woord hoort er niet bij: oog, neus, mond, tafel?|tafel|oog§Oog, neus en mond zitten in je gezicht.|neus§De neus is een deel van je gezicht, net als oog en mond.|mond§De mond is een deel van je gezicht, net als oog en neus.',
- 'Welk woord hoort er niet bij: bal, pop, blokken, brood?|brood|bal§Bal, pop en blokken zijn speelgoed.|pop§Een pop is speelgoed, net als bal en blokken.|blokken§Blokken zijn speelgoed, net als bal en pop.',
- 'Welk woord hoort er niet bij: zon, maan, ster, schoen?|schoen|zon§Zon, maan en sterren zie je aan de hemel.|maan§De maan zie je aan de hemel, net als zon en sterren.|ster§Een ster zie je aan de hemel, net als zon en maan.',
+  uitleg:'Kijk wat de woorden samen hebben. Zijn het dieren, kleuren, eten of speelgoed? Welk woord past niet in die groep?'},[
+ 'Wat hoort er niet bij? Appel, peer, banaan, stoel.|stoel|appel§Appel, peer en banaan zijn fruit.|peer§Peer is fruit, net als appel en banaan.|banaan§Banaan is fruit, net als appel en peer.',
+ 'Wat hoort er niet bij? Rood, blauw, geel, hond.|hond|rood§Rood, blauw en geel zijn kleuren.|blauw§Blauw is ook een kleur.|geel§Geel is ook een kleur.',
+ 'Wat hoort er niet bij? Koe, varken, schaap, fiets.|fiets|koe§Koe, varken en schaap wonen op de boerderij.|schaap§Een schaap is ook een boerderijdier.|varken§Een varken is ook een boerderijdier.',
+ 'Wat hoort er niet bij? Broek, jas, trui, lepel.|lepel|broek§Broek, jas en trui zijn kleren.|jas§Een jas is ook kleding.|trui§Een trui is ook kleding.',
+ 'Wat hoort er niet bij? Auto, bus, trein, boom.|boom|auto§Auto, bus en trein zijn voertuigen.|bus§Een bus is ook een vervoermiddel.|trein§Een trein is ook een vervoermiddel.',
+ 'Wat hoort er niet bij? Oog, neus, mond, tafel.|tafel|oog§Oog, neus en mond zitten in je gezicht.|neus§De neus zit ook in je gezicht.|mond§De mond zit ook in je gezicht.',
+ 'Wat hoort er niet bij? Bal, pop, blokken, brood.|brood|bal§Bal, pop en blokken zijn speelgoed.|pop§Een pop is ook speelgoed.|blokken§Blokken zijn speelgoed, net als bal en pop.',
+ 'Wat hoort er niet bij? Zon, maan, ster, schoen.|schoen|zon§Zon, maan en sterren staan aan de hemel.|maan§De maan zie je aan de hemel.|ster§Een ster zie je aan de hemel.',
 ]);
 P({id:'W2.groep',niv:2,dom:'W',sub:'relaties',naam:'Het woord voor de hele groep',flits:true,
-  uitleg:'Sommige woorden zijn een naam voor een hele groep. Appel, peer en kers zijn allemaal fruit. "Fruit" is het groepswoord.'},[
- 'Hamer, zaag en schroevendraaier zijn allemaal …|gereedschap|speelgoed§Met speelgoed speel je; hiermee maak je iets.|keukenspullen§In de keuken gebruik je pannen en lepels, geen zaag.|meubels§Meubels zijn bijvoorbeeld stoelen en kasten.',
- 'Tulp, roos en zonnebloem zijn allemaal …|bloemen|bomen§Een boom is veel groter en heeft een stam.|groenten§Groenten eet je, zoals sla en wortel. Een tulp eet je niet.|dieren§Dieren leven en bewegen. Een roos is een plant.',
- 'Mus, merel en duif zijn allemaal …|vogels|vissen§Vissen zwemmen; deze dieren vliegen.|insecten§Insecten hebben zes poten, zoals een mier of bij.|huisdieren§Huisdieren wonen bij mensen in huis, zoals een hond of kat.',
- 'Stoel, kast en bank zijn allemaal …|meubels|gereedschap§Gereedschap gebruik je om te klussen, zoals een hamer.|kleren§Kleren trek je aan, zoals een broek of trui.|speelgoed§Met speelgoed speel je, zoals een bal of pop.',
- 'Viool, trommel en gitaar zijn allemaal …|muziekinstrumenten|speelgoed voor kinderen§Je kunt ermee spelen, maar ze maken muziek.|gereedschap om te klussen§Gereedschap gebruik je om te klussen, zoals een hamer.|sporten§Sporten zijn bijvoorbeeld voetbal en tennis.',
- 'Wortel, sla en spinazie zijn allemaal …|groenten|fruit§Fruit is zoet, zoals een appel; dit zijn groenten.|bloemen§Bloemen zijn planten die mooi bloeien, zoals een tulp.|snoep§Snoep is zoet, zoals drop en chocola.',
- 'Voetbal, hockey en tennis zijn allemaal …|sporten|spelletjes op de computer§Spelletjes op de computer speel je op een scherm. Deze sporten doe je buiten of in een zaal.|vakken op school§Vakken op school zijn bijvoorbeeld rekenen en taal.|feesten§Feesten zijn bijvoorbeeld een verjaardag of Sinterklaas.',
+  uitleg:'Sommige woorden noemen een hele groep. Appel, peer en kers zijn allemaal fruit. "Fruit" is het groepswoord.'},[
+ 'Hamer, zaag en schroevendraaier zijn allemaal …|gereedschap|speelgoed§Met speelgoed speel je; hiermee maak je iets.|keukenspullen§In de keuken gebruik je pannen en lepels.|meubels§Meubels zijn bijvoorbeeld stoelen en kasten.',
+ 'Tulp, roos en zonnebloem zijn allemaal …|bloemen|bomen§Een boom is groter en heeft een stam.|groenten§Groenten eet je, zoals sla en wortel. Een tulp eet je niet.|dieren§Dieren leven en bewegen. Een roos is een plant.',
+ 'Mus, merel en duif zijn allemaal …|vogels|vissen§Vissen zwemmen; deze dieren vliegen.|insecten§Insecten hebben zes poten, zoals een mier.|huisdieren§Huisdieren wonen bij mensen. Denk aan een hond.',
+ 'Stoel, kast en bank zijn allemaal …|meubels|gereedschap§Met gereedschap klus je, zoals met een hamer.|kleren§Kleren trek je aan, zoals een broek.|speelgoed§Met speelgoed speel je, zoals met een bal.',
+ 'Viool, trommel en gitaar zijn allemaal …|muziekinstrumenten|speelgoed voor kinderen§Je kunt ermee spelen, maar ze maken muziek.|gereedschap om te klussen§Met gereedschap klus je, zoals met een hamer.|sporten§Sporten zijn bijvoorbeeld voetbal en tennis.',
+ 'Wortel, sla en spinazie zijn allemaal …|groenten|fruit§Fruit is zoet, zoals een appel. Dit zijn groenten.|bloemen§Bloemen bloeien mooi, zoals een tulp.|snoep§Snoep is zoet, zoals drop en chocola.',
+ 'Voetbal, hockey en tennis zijn allemaal …|sporten|spelletjes op de computer§Computerspelletjes speel je op een scherm. Deze sporten doe je buiten of binnen.|vakken op school§Vakken op school zijn bijvoorbeeld rekenen en taal.|feesten§Feesten zijn bijvoorbeeld een verjaardag of Sinterklaas.',
  'Maandag, woensdag en zondag zijn allemaal …|dagen|maanden§Maanden zijn januari, februari enzovoort.|seizoenen§De seizoenen zijn lente, zomer, herfst en winter.|feestdagen§Feestdagen zijn bijvoorbeeld Kerstmis en Koningsdag.',
- 'Rood, blauw en geel zijn allemaal …|kleuren|vormen§Een vorm is bijvoorbeeld een cirkel of een vierkant.|dieren§Dieren leven en bewegen, zoals een hond.|letters§Letters zijn a, b, c enzovoort.',
- 'Broek, trui en jas zijn allemaal …|kleren|meubels§Meubels zijn bijvoorbeeld een stoel en een kast.|eten§Eten stop je in je mond, zoals brood.|speelgoed§Met speelgoed speel je, zoals een bal of pop.',
+ 'Rood, blauw en geel zijn allemaal …|kleuren|vormen§Een cirkel en een vierkant zijn vormen.|dieren§Dieren leven en bewegen, zoals een hond.|letters§Letters zijn a, b, c enzovoort.',
+ 'Broek, trui en jas zijn allemaal …|kleren|meubels§Meubels zijn bijvoorbeeld een stoel en een kast.|eten§Eten stop je in je mond, zoals brood.|speelgoed§Met speelgoed speel je, zoals met een bal.',
  'Hond, kat en konijn zijn allemaal …|huisdieren|wilde dieren§Wilde dieren wonen niet bij mensen in huis.|vogels§Vogels hebben veren en vleugels, zoals een mus.|vissen§Vissen leven in het water.',
  'Januari, mei en oktober zijn allemaal …|maanden|dagen§Dagen zijn maandag, dinsdag enzovoort.|seizoenen§De seizoenen zijn lente, zomer, herfst en winter.|feestdagen§Feestdagen zijn bijvoorbeeld Kerstmis en Koningsdag.',
 ]);
@@ -5306,7 +5308,7 @@ P({id:'W3.verwar',niv:3,dom:'W',sub:'context',naam:'Verwarwoorden: leren of lene
  'Kies het goede woord: "De kat ___ in de zon."|ligt|legt§De kat doet niets neer; hij is plat: liggen.|ligd§Hij ligt eindigt op een t: stam lig + t.',
  'Kies het goede woord: "Wil jij de borden op tafel ___?"|zetten|zitten§Borden kunnen niet zitten; je plaatst ze: zetten.|zitte§Zitte bestaat niet. Iets neerzetten is zetten.',
  'Kies het goede woord: "Ik ga op de bank ___."|zitten|zetten§Jij zelf gaat zitten. Iets anders neerplaatsen is zetten.|zet§Zet gebruik je als je iets neerzet. Zelf op de bank gaan is zitten.',
- 'Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."|lenen|leren§Leren is kennis opdoen; een pen krijg je tijdelijk: lenen.|leenen§Lenen schrijf je met één e: le-nen, want de e staat aan het eind van de klankgroep.',
+ 'Kies het goede woord: "Kan ik je pen ___? Ik ben de mijne vergeten."|lenen|leren§Leren is kennis opdoen; een pen krijg je tijdelijk: lenen.|leenen§Lenen schrijf je met één e: le-nen. De e staat aan het eind van de klankgroep.',
  'Kies het goede woord: "Mijn sleutels ___ op het kastje."|liggen|leggen§Ze worden niet neergelegd; ze zijn daar al: liggen.|liggen gaan§Liggen gaan zeg je niet. Sleutels liggen gewoon ergens: ze liggen.',
 ]);
 P({id:'W4.verwar',niv:4,dom:'W',sub:'context',naam:'Verwarwoorden: kennen of kunnen, als of dan',
@@ -5332,7 +5334,7 @@ P({id:'W5.gevoel',niv:5,dom:'W',sub:'betekenis',naam:'Woorden voor gevoel en kar
  'Je verheugt je erg op een feest. Je bent …|enthousiast|onverschillig§Onverschillig: het kan je niets schelen.|teleurgesteld§Teleurgesteld ben je als iets tegenvalt.|bezorgd§Bezorgd ben je als je je zorgen maakt.',
 ]);
 P({id:'W6.verwar',niv:6,dom:'W',sub:'context',naam:'Verwarwoorden: dankzij of door, ondanks, enkel',
-  uitleg:'Dankzij gebruik je bij iets positiefs (dankzij jouw hulp), door bij iets negatiefs of neutraals (door de regen). Ondanks = hoewel er iets in de weg zat. Enkel = alleen. Enige = er is er maar één. Sommige = een paar.'},[
+  uitleg:'Dankzij gebruik je bij iets positiefs (dankzij jouw hulp). Door gebruik je bij iets negatiefs of neutraals (door de regen). Ondanks = hoewel er iets in de weg zat. Enkel = alleen. Enige = er is er maar één. Sommige = een paar.'},[
  'Kies het goede woord: "___ de file kwam ik te laat."|Door|Dankzij§Een file is niet positief; gebruik "door".|Ondanks§De file hield je juist op.',
  'Kies het goede woord: "___ jouw hulp is het gelukt!"|Dankzij|Door§"Door" mag ook, maar bij iets positiefs past "dankzij" beter.|Ondanks§Ondanks betekent: hoewel er iets tegen was.',
  'Kies het goede woord: "___ de regen gingen we toch naar het strand."|Ondanks|Dankzij§We gingen hoewel het regende: ondanks.|Door§Door betekent dat de regen de oorzaak is. Hier gingen ze juist toch, dus ondanks.',
@@ -5411,34 +5413,34 @@ P({id:'W12.literair',niv:12,dom:'W',sub:'schooltaal',naam:'Literaire en retorisc
 
 // ---------------- Spelling ----------------
 PO({id:'S1.beginklank',niv:1,dom:'S',sub:'klanken',naam:'Welke klank hoor je vooraan?',flits:true,tag:'klank',
-  uitleg:'Zeg het woord langzaam en luister naar de eerste klank: m-aan. De eerste klank is /m/.'},[
- 'Met welke letter begint <b>maan</b>?|m|n§Luister goed: m-aan, je lippen gaan op elkaar.|w§Bij de w tuiten je lippen. Bij maan druk je je lippen op elkaar: mmm.',
+  uitleg:'Zeg het woord langzaam. Hoor je de eerste klank? m-aan. De eerste klank is /m/.'},[
+ 'Met welke letter begint <b>maan</b>?|m|n§Luister goed: m-aan, je lippen gaan op elkaar.|w§Bij de w tuiten je lippen. Bij maan sluit je je lippen: mmm.',
  'Met welke letter begint <b>vis</b>?|v|f§Bij vis gebruik je de v.|w§Bij vis raken je tanden je onderlip: vvv. Bij de w doe je dat zachter.',
- 'Met welke letter begint <b>zon</b>?|z|s§Bij zon schrijf je een z.|n§Bij het woord zon zoem je met je tong achter je tanden: zzz.',
+ 'Met welke letter begint <b>zon</b>?|z|s§Bij zon schrijf je een z.|n§Bij zon zoem je: zzz.',
  'Met welke letter begint <b>boom</b>?|b|d§Bij de b gaan je lippen op elkaar.|p§Bij boom bromt je keel mee: b. Bij de p blaas je alleen lucht.',
  'Met welke letter begint <b>kat</b>?|k|t§Kat begint achter in je mond: k. De t maak je voor in je mond.|g§De g klinkt als schrapen. Kat begint met een korte k.',
- 'Met welke letter begint <b>dak</b>?|d|b§De d maak je met je tong achter je tanden.|t§Bij dak bromt je keel mee: d. Bij de t blaas je alleen lucht.',
+ 'Met welke letter begint <b>dak</b>?|d|b§De d maak je met je tong.|t§Bij dak bromt je keel mee: d. Bij de t blaas je alleen lucht.',
  'Met welke letter begint <b>roos</b>?|r|l§Bij de l blijft je tong omhoog. Bij roos rolt of schraapt de r.|w§Bij de w tuiten je lippen. Roos begint met de r.',
  'Met welke letter begint <b>huis</b>?|h|g§De g klinkt schraperig. Huis begint met een zachte zucht: h.|j§De j hoor je in jas. Huis begint met h.',
 ]);
 PO({id:'S2.v-f-z-s',niv:2,dom:'S',sub:'klanken',naam:'v of f, z of s',tag:'klank',
-  uitleg:'Aan het begin van een woord hoor je v en f, z en s soms bijna hetzelfde. Aan het eind van een woord schrijf je altijd f of s (lief, huis). Wordt het woord langer, dan komt de v of z vaak terug: lieve, huizen.'},[
- 'Hoe schrijf je het? "Ik heb een ___ (lie?) konijn."|lief|liev§Aan het eind van een woord schrijf je nooit een v.|lieff§Aan het eind van een woord staat nooit ff. Je schrijft lief met één f.',
- 'Hoe schrijf je het? "Mijn ___ (hui?) is groot."|huis|huiz§Aan het eind schrijf je s, ook al is het meervoud huizen.|huiss§Aan het eind van een woord staat nooit ss. Je schrijft huis met één s.',
+  uitleg:'Vooraan klinken v en f soms bijna hetzelfde. Dat geldt ook voor z en s. Achteraan schrijf je f of s: lief, huis. Maak je het langer? Dan komt de v of z terug: huizen.'},[
+ 'Hoe schrijf je het? "Ik heb een ___ (lie?) konijn."|lief|liev§Achteraan schrijf je nooit een v.|lieff§Achteraan staat nooit ff. Je schrijft lief met één f.',
+ 'Hoe schrijf je het? "Mijn ___ (hui?) is groot."|huis|huiz§Achteraan schrijf je s: huis, maar huizen.|huiss§Achteraan staat nooit ss. Je schrijft huis met één s.',
  'Hoe schrijf je het? "Twee grote ___ (hui-en)."|huizen|huisen§In het meervoud komt de z terug.|huizzen§Na ui hoort één medeklinker: hui-zen.',
- 'Hoe schrijf je het? "De ___ (?ogel) zingt."|vogel|fogel§Vogel begint met een v.|vogul§Vogel spreek je uit als vo-gel, met een e in de tweede klankgroep.',
- 'Hoe schrijf je het? "Ik drink een glas ___ (?ap)."|sap|zapp§Sap begint met een s.|sapp§Na een korte klank aan het eind staat één p: sap.',
- 'Hoe schrijf je het? "Wat een ___ (?ware) tas!"|zware|sware§Zwaar begint met zw.|zwaare§Zwa-re: de a staat aan het eind van de klankgroep, dus één a.',
- 'Hoe schrijf je het? "Onze hond is heel ___ (bra?)."|braaf|braav§Aan het eind schrijf je een f.|braf§Braf heeft een korte a. Braaf heeft een lange aa, dus twee keer a.',
- 'Hoe schrijf je het? "Twee ___ (bra-e) honden."|brave|brafe§Als het woord langer wordt, komt de v terug: brave.|braave§Bra-ve: de a staat aan het eind van de klankgroep, dus één a.',
- 'Hoe schrijf je het? "De ___ (?ee) is groot."|zee|see§Zee begint met een z.|zeee§Zee schrijf je met twee e\'s, niet drie.',
+ 'Hoe schrijf je het? "De ___ (?ogel) zingt."|vogel|fogel§Vogel begint met een v.|vogul§Je klapt vo-gel. In gel staat een e.',
+ 'Hoe schrijf je het? "Ik drink een glas ___ (?ap)."|sap|zapp§Sap begint met een s.|sapp§Achteraan staat één p: sap.',
+ 'Hoe schrijf je het? "Wat een ___ (?ware) tas!"|zware|sware§Zwaar begint met zw.|zwaare§Zwa-re: de a staat achteraan, dus één a.',
+ 'Hoe schrijf je het? "Onze hond is heel ___ (bra?)."|braaf|braav§Aan het eind schrijf je een f.|braf§Braf heeft een korte a. Braaf heeft een lange aa: twee keer a.',
+ 'Hoe schrijf je het? "Twee ___ (bra-e) honden."|brave|brafe§Langer gemaakt komt de v terug: brave.|braave§Bra-ve: de a staat achteraan, dus één a.',
+ 'Hoe schrijf je het? "De ___ (?ee) is groot."|zee|see§Zee begint met een z.|zeee§Zee schrijf je met twee e\'s.',
  'Hoe schrijf je het? "Ik ga op de ___ (?iets)."|fiets|viets§Fiets begint met een f.|fietz§Aan het eind schrijf je een s.',
- 'Hoe schrijf je het? "Mijn ___ (nee?) is verkouden."|neef|neev§Aan het eind van een woord schrijf je nooit een v.|neeff§Aan het eind van een woord staat nooit ff. Je schrijft neef met één f.',
- 'Hoe schrijf je het? "Ik heb twee ___ (nee-en)."|neven|nefen§Als het woord langer wordt, komt de v terug: ne-ven.|neeven§Ne-ven: de e staat aan het eind van de klankgroep, dus één e.',
+ 'Hoe schrijf je het? "Mijn ___ (nee?) is verkouden."|neef|neev§Achteraan schrijf je nooit een v.|neeff§Achteraan staat nooit ff. Je schrijft neef met één f.',
+ 'Hoe schrijf je het? "Ik heb twee ___ (nee-en)."|neven|nefen§Langer gemaakt komt de v terug: ne-ven.|neeven§Ne-ven: de e staat achteraan, dus één e.',
  'Hoe schrijf je het? "Wij ___ (?ingen) een lied."|zingen|singen§Zingen begint met een z.|zinngen§Zingen heeft één n voor de g: zin-gen.',
 ]);
 PO({id:'S3.toonloos',niv:3,dom:'S',sub:'regels',naam:'De zwakke e: -el, -er, -en, be-, ge-, ver-',tag:'klankgroep',
-  uitleg:'In veel woorden hoor je een zwakke /u/ die je met een e schrijft: lep-el, bak-ker, be-zoek, ge-zin, ver-haal. Op het eind: -el, -er of -en, niet -ul of -ur.'},[
+  uitleg:'In veel woorden hoor je een zwakke /u/. Die schrijf je met een e: lep-el, bak-ker, be-zoek, ge-zin, ver-haal. Op het eind: -el, -er of -en, niet -ul of -ur.'},[
  'Hoe schrijf je het? "Ik eet met een ___ (lepul?)."|lepel|lepul§De zwakke klank schrijf je met een e.|leppel§Le-pel: de e staat aan het eind van de klankgroep. Daarom één p.',
  'Hoe schrijf je het? "De ___ (bakkur?) bakt brood."|bakker|bakkur§Je hoort uh aan het eind, maar je schrijft -er: bakker.|bakkar§Na een korte klank: kk. De zwakke klank: -er.',
  'Hoe schrijf je het? "We gaan op ___ (bu-zoek) bij oma."|bezoek|buzoek§Be- schrijf je met een e.|bizoek§Je hoort uh, maar je schrijft be-: bezoek.',
@@ -5449,7 +5451,7 @@ PO({id:'S3.toonloos',niv:3,dom:'S',sub:'regels',naam:'De zwakke e: -el, -er, -en
  'Hoe schrijf je het? "Ik ga ___ (wandulen)."|wandelen|wandulen§Je hoort uh, maar je schrijft -el-: wandelen.|wanndelen§Wandelen heeft één n: wan-de-len.',
 ]);
 PO({id:'S4.tie',niv:4,dom:'S',sub:'regels',naam:'Woorden met -tie, -sie en -cie',tag:'klank',
-  uitleg:'Aan het eind van veel woorden hoor je /sie/, maar je schrijft -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emulsie. Na een dubbele s: -ssie (discussie, commissie). Twijfel? Zoek het op.'},[
+  uitleg:'Aan het eind hoor je vaak /sie/. Je schrijft dan -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emulsie. Na een dubbele s: -ssie (discussie, commissie). Twijfel? Zoek het op.'},[
  'Hoe schrijf je het? "We gaan op ___ naar Frankrijk."|vakantie|vakansie§Je hoort /sie/, maar je schrijft -tie.|vakancie§De klank tsie aan het eind schrijf je als -tie: vakantie.',
  'Hoe schrijf je het? "De ___ regelt het verkeer."|politie|polisie§De klank tsie aan het eind schrijf je als -tie: politie.|policie§De klank tsie aan het eind schrijf je als -tie: politie.',
  'Hoe schrijf je het? "Op de website staat veel ___."|informatie|informasie§De klank tsie aan het eind schrijf je als -tie: informatie.|informacie§De klank tsie aan het eind schrijf je als -tie: informatie.',
@@ -5460,7 +5462,7 @@ PO({id:'S4.tie',niv:4,dom:'S',sub:'regels',naam:'Woorden met -tie, -sie en -cie'
  'Hoe schrijf je het? "Mijn ___ is dat het lukt."|intuïtie|intuïsie§De klank tsie aan het eind schrijf je als -tie: intuïtie.|intuitie§Let op het trema: intu-ï-tie.',
 ]);
 P({id:'S5.meervoud',niv:5,dom:'S',sub:'leenwoorden',naam:'Meervoud: -s, -\'s of -en',tag:'tussenn',
-  uitleg:'Meervoud met -en (boeken, katten) of -s (tafels, jongens). Eindigt het woord op a, i, o, u of y, dan apostrof + s, zodat de klank lang blijft: auto\'s, menu\'s, baby\'s. Eindigt het op ee, dan -ën met trema: zeeën, ideeën.'},[
+  uitleg:'Meervoud met -en (boeken, katten) of -s (tafels, jongens). Eindigt het woord op a, i, o, u of y? Dan schrijf je apostrof + s. Zo blijft de klank lang: auto\'s, menu\'s, baby\'s. Eindigt het op ee, dan -ën met trema: zeeën, ideeën.'},[
  'Wat is het meervoud van <b>auto</b>?|auto\'s|autos§Na een o aan het eind: \'s.|autoos§Na een lange klank aan het eind komt \'s: auto\'s.',
  'Wat is het meervoud van <b>menu</b>?|menu\'s|menus§Zonder apostrof lees je me-nus. Daarom menu\'s.|menuen§Menuen bestaat niet. Na een u aan het eind komt \'s.',
  'Wat is het meervoud van <b>zee</b>?|zeeën|zees§Woorden op -ee krijgen -ën: zeeën.|zee\'s§Na ee: -ën met trema.',
@@ -5471,7 +5473,7 @@ P({id:'S5.meervoud',niv:5,dom:'S',sub:'leenwoorden',naam:'Meervoud: -s, -\'s of 
  'Wat is het meervoud van <b>pyjama</b>?|pyjama\'s|pyjamas§Zonder apostrof lees je de a kort. Daarom pyjama\'s.|pyjamaas§Pyjamaas bestaat niet. Na een a aan het eind komt \'s.',
 ]);
 PO({id:'S6.getallen',niv:6,dom:'S',sub:'regels',naam:'Getallen in woorden schrijven',tag:'klankgroep',
-  uitleg:'Getallen tot en met duizend schrijf je aan elkaar: honderdvijftig, tweehonderddrieëntwintig. Komen twee klinkers tegen elkaar die apart klinken, dan krijgt de tweede een trema: tweeëntwintig, drieëndertig. Na duizend volgt een spatie: tweeduizend vijfhonderd.'},[
+  uitleg:'Getallen tot en met duizend schrijf je aan elkaar: honderdvijftig, tweehonderddrieëntwintig. Komen twee klinkers tegen elkaar en klinken ze apart? Dan krijgt de tweede een trema: tweeëntwintig, drieëndertig. Na duizend volgt een spatie: tweeduizend vijfhonderd.'},[
  'Schrijf in letters: 22|tweeëntwintig|tweeentwintig§De e van "en" botst met "twee": trema op de e.|twee en twintig§Getallen onder de honderd schrijf je aan elkaar: tweeëntwintig.',
  'Schrijf in letters: 33|drieëndertig|drieendertig§Trema: drie-ën-dertig.|drie en dertig§Getallen onder de honderd schrijf je aan elkaar: drieëndertig.',
  'Schrijf in letters: 150|honderdvijftig|honderd vijftig§Tot duizend schrijf je aan elkaar.|honderd-vijftig§Honderdvijftig schrijf je aan elkaar, zonder streepje.',
@@ -5551,30 +5553,30 @@ P({id:'S12.afleiding',niv:12,dom:'S',sub:'leestekens',naam:'Hoofdletters bij afl
 
 // ---------------- Grammatica en schrijven ----------------
 P({id:'Z1.vraagzin',niv:1,dom:'Z',sub:'zinsbouw',naam:'Vraag of vertelzin?',flits:true,
-  uitleg:'Een vraag eindigt met een vraagteken (?). Een vertelzin eindigt met een punt (.). Bij een vraag staat het werkwoord vaak vooraan: "Ga jij mee?"'},[
+  uitleg:'Een vraag eindigt met een vraagteken (?). Een vertelzin eindigt met een punt (.). In een vraag staat het werkwoord vaak vooraan: "Ga jij mee?"'},[
  'Wat moet er aan het eind: "Ga jij mee naar buiten"|?|.§Je vraagt iets: vraagteken.|!§Een uitroepteken zet je bij een uitroep. Hier stel je een vraag.',
- 'Wat moet er aan het eind: "Ik heb een rode fiets"|.|?§Je vertelt iets: punt.|,§Een komma staat midden in een zin, niet aan het eind.',
+ 'Wat moet er aan het eind: "Ik heb een rode fiets"|.|?§Je vertelt iets: punt.|,§Een komma staat midden in een zin.',
  'Wat moet er aan het eind: "Waar is mijn jas"|?|.§Het begint met "waar": een vraag.|!§Een uitroepteken zet je bij een uitroep. Waar is een vraagwoord.',
- 'Wat moet er aan het eind: "De hond slaapt in zijn mand"|.|?§Het is geen vraag, dus geen vraagteken.|,§Een komma staat midden in een zin, niet aan het eind.',
- 'Wat moet er aan het eind: "Heb jij mijn pen gezien"|?|.§Het is een vraag, dus een vraagteken.|,§Een komma staat midden in een zin, niet aan het eind.',
- 'Wat moet er aan het eind: "Wie wil er een koekje"|?|.§Wie is een vraagwoord, dus een vraagteken.|,§Een komma staat midden in een zin, niet aan het eind.',
- 'Wat moet er aan het eind: "Het regent buiten"|.|?§Je vertelt iets, je vraagt niets.|,§Een komma staat midden in een zin, niet aan het eind.',
- 'Wat moet er aan het eind: "Hoe laat is het"|?|.§Hoe is een vraagwoord, dus een vraagteken.|,§Een komma staat midden in een zin, niet aan het eind.',
+ 'Wat moet er aan het eind: "De hond slaapt in zijn mand"|.|?§Het is geen vraag, dus geen vraagteken.|,§Een komma staat midden in een zin.',
+ 'Wat moet er aan het eind: "Heb jij mijn pen gezien"|?|.§Het is een vraag, dus een vraagteken.|,§Een komma staat midden in een zin.',
+ 'Wat moet er aan het eind: "Wie wil er een koekje"|?|.§Wie is een vraagwoord, dus een vraagteken.|,§Een komma staat midden in een zin.',
+ 'Wat moet er aan het eind: "Het regent buiten"|.|?§Je vertelt iets, je vraagt niets.|,§Een komma staat midden in een zin.',
+ 'Wat moet er aan het eind: "Hoe laat is het"|?|.§Hoe is een vraagwoord, dus een vraagteken.|,§Een komma staat midden in een zin.',
 ]);
 P({id:'Z2.meervoud',niv:2,dom:'Z',sub:'woordsoorten',naam:'Eén of meer: enkelvoud en meervoud',flits:true,
   uitleg:'Eén ding is enkelvoud: één boom. Meer dingen is meervoud: twee bomen. Het meervoud krijgt vaak -en of -s.'},[
- 'Eén boom, twee …|bomen|boommen§Bij een lange klank verdubbel je de m niet: bo-men.|booms§Een meervoud krijgt hier -en: bo-men.',
- 'Eén kat, drie …|katten|kats§Een meervoud krijgt hier -en, en de t wordt dubbel: katten.|katen§Na een korte klank verdubbel je de t.',
+ 'Eén boom, twee …|bomen|boommen§Een lange klank: geen dubbele m. Dus bo-men.|booms§Een meervoud krijgt hier -en: bo-men.',
+ 'Eén kat, drie …|katten|kats§Het meervoud krijgt -en. De t wordt dubbel: katten.|katen§Na een korte klank verdubbel je de t.',
  'Eén tafel, vier …|tafels|tafel\'s§Geen apostrof na een l.|tafelz§Na -el komt een s, geen z: tafels.',
- 'Eén bal, twee …|ballen|balle§Je schrijft -en, met een n aan het eind: ballen.|bal\'s§Geen apostrof na een l.',
+ 'Eén bal, twee …|ballen|balle§Je schrijft -en met een n: ballen.|bal\'s§Geen apostrof na een l.',
  'Eén kind, veel …|kinderen|kinden§Kind wordt kinderen, met -eren.|kindes§Kind wordt kinderen, met -eren.',
  'Eén ei, zes …|eieren|eiers§Ei wordt eieren, met -eren.|eien§Ei wordt eieren, met -eren.',
  'Eén muis, drie …|muizen|muisen§In het meervoud komt de z terug.|muizes§Muis krijgt -en, niet -es: muizen.',
  'Eén stad, twee …|steden|stadden§Stad wordt steden: de a wordt een e.|staden§Stad wordt steden: de a wordt een e.',
  'Eén vis, drie …|vissen|visen§Na een korte klank verdubbel je de s.|viss§Een meervoud krijgt hier -en: vis-sen.',
- 'Eén schaap, drie …|schapen|schaapen§Aan het eind van een klankgroep schrijf je één a: scha-pen.|schaaps§Een meervoud krijgt hier -en: scha-pen.',
- 'Eén brief, twee …|brieven|brieffen§In het meervoud komt de v terug: brie-ven.|briefs§Brief krijgt -en, en de f wordt een v: brieven.',
- 'Eén auto, twee …|auto\'s|autos§Na een o aan het eind komt \'s.|autoen§Na een o aan het eind komt \'s: auto\'s.',
+ 'Eén schaap, drie …|schapen|schaapen§Achteraan in een klankgroep: één a. Dus scha-pen.|schaaps§Een meervoud krijgt hier -en: scha-pen.',
+ 'Eén brief, twee …|brieven|brieffen§In het meervoud komt de v terug: brie-ven.|briefs§Brief krijgt -en. De f wordt een v: brieven.',
+ 'Eén auto, twee …|auto\'s|autos§Na een o aan het eind komt \'s.|autoen§Na een o achteraan komt \'s: auto\'s.',
  'Eén lepel, vier …|lepels|lepel\'s§Geen apostrof na een l.|lepelz§Na -el komt een s, geen z: lepels.',
 ]);
 P({id:'Z3.tijd',niv:3,dom:'Z',sub:'woordsoorten',naam:'Nu, vroeger of later?',
@@ -5589,7 +5591,7 @@ P({id:'Z3.tijd',niv:3,dom:'Z',sub:'woordsoorten',naam:'Nu, vroeger of later?',
  'Maak de zin verleden tijd: "Wij lopen naar huis."|Wij liepen naar huis.|Wij loopten naar huis.§Lopen is een sterk werkwoord: liepen.|Wij gaan naar huis lopen.§Gaan lopen is later. Verleden tijd is liepen.',
 ]);
 P({id:'Z4.vergelijken',niv:4,dom:'Z',sub:'woordsoorten',naam:'Groot, groter, grootst: trappen van vergelijking',tag:'woordsoort',
-  uitleg:'Stellende trap: groot. Vergrotende trap: groter (dan). Overtreffende trap: grootst. Sommige woorden zijn onregelmatig: goed, beter, best; veel, meer, meest; weinig, minder, minst. Bij lange woorden kan ook: meer bijzonder of het meest bijzonder.'},[
+  uitleg:'Stellende trap: groot. Vergrotende trap: groter (dan). Overtreffende trap: grootst. Sommige woorden zijn onregelmatig. Denk aan goed, beter, best. En veel, meer, meest. En weinig, minder, minst. Bij lange woorden kan ook: meer bijzonder of het meest bijzonder.'},[
  'Vul in: "Mijn tas is ___ dan jouw tas." (zwaar)|zwaarder|zwaarst§Je vergelijkt twee dingen: vergrotende trap.|meer zwaar§Meer zwaar zeg je niet. Je zegt zwaarder.',
  'Vul in: "Dit is de ___ berg van Europa." (hoog)|hoogste|hoger§Je kiest de hoogste van allemaal: overtreffende trap.|meest hoge§Meest hoge zeg je niet. Je zegt hoogste.',
  'Vul in: "Ik zwem ___ dan vorig jaar." (goed)|beter|goeder§Goed is onregelmatig: goed, beter, best.|best§Best is de overtreffende trap. Na dan komt beter.',
@@ -5694,7 +5696,7 @@ P({id:'Z12.publiek',niv:12,dom:'Z',sub:'formuleren',naam:'Register en publiek: d
 
 // ---------------- Luisteren ----------------
 const LUISTERUITLEG={
-  laag:'Luister goed naar het hele stukje. Denk tijdens het luisteren: wie, wat, waar en wanneer? Weet je het niet zeker, druk dan op "Luister nog een keer".',
+  laag:'Luister goed naar het hele stukje. Denk bij het luisteren: wie, wat, waar, wanneer? Twijfel je? Druk op "Luister nog een keer".',
   midden:'Lees eerst de vraag, luister daarna gericht. Let op signaalwoorden die je hoort (maar, want, daarom, ten eerste). Die vertellen hoe de spreker zijn verhaal opbouwt.',
   hoog:'Luister naar de opbouw: wat is het standpunt, welke argumenten noemt de spreker en waar zit een tegenargument? Let ook op toon en woordkeus: wil de spreker informeren, overtuigen of amuseren?'
 };
@@ -5711,7 +5713,7 @@ function LUISTER(niv,naam,fragmenten){
 }
 LUISTER(1,'Luisteren naar een kort verhaal',[
  {titel:'De zoekgeraakte knuffel',soort:'verhaal',tekst:'Mila heeft een knuffel. Het is een konijn met lange oren. Op een dag is het konijn weg. Mila zoekt onder haar bed en in de kast. Dan blaft de hond. Het konijn ligt in de mand van de hond!',vragen:[
-  'Wat voor knuffel heeft Mila?|een konijn|een hond§De hond blaft, maar de knuffel is iets anders.|een beer|een kat',
+  'Wat voor knuffel heeft Mila?|een konijn|een hond§De hond blaft. De knuffel is iets anders.|een beer|een kat',
   'Waar zoekt Mila eerst?|onder haar bed|in de tuin|in de keuken|in de mand',
   'Waar ligt de knuffel?|in de hondenmand|in de kast§Daar zocht Mila, maar daar lag hij niet.|onder het bed|op de bank',
   'Hoe weet Mila waar de knuffel is?|De hond blaft.|Mama zegt het.|Ze ziet de oren.|De kat miauwt.']},
@@ -5726,7 +5728,7 @@ LUISTER(2,'Luisteren naar uitleg en een verhaal',[
   'Waar begint een kikker?|als eitje in het water|als kikkervisje op het land|in een nest|onder de grond',
   'Wat krijgt het kikkervisje eerst?|achterpootjes|voorpootjes§De voorpootjes komen daarna.|een staart|vleugels',
   'Wat gebeurt er met de staart?|Hij wordt steeds korter.|Hij wordt langer.|Hij valt in één keer af.|Hij blijft even lang.',
-  'Hoe lang duurt het tot het een echte kikker is?|een paar maanden|een paar dagen|een jaar|een week']},
+  'Wanneer is het een echte kikker?|een paar maanden|een paar dagen|een jaar|een week']},
  {titel:'De nieuwe fiets',soort:'verhaal',tekst:'Noor krijgt een nieuwe fiets. Hij is groen met een bel. Ze wil meteen naar school fietsen. Maar het regent hard. Papa zegt: we gaan vandaag lopen, dan blijft je fiets mooi. Noor is een beetje teleurgesteld. Morgen is het droog, zegt papa.',vragen:[
   'Welke kleur heeft de fiets?|groen|rood|blauw|geel',
   'Waarom fietst Noor vandaag niet?|Het regent hard.|De band is lek.§Dat hoor je niet in het verhaal.|Ze is ziek.|De school is dicht.',
@@ -5747,7 +5749,7 @@ LUISTER(3,'Luisteren naar een mededeling en een verhaal',[
 ]);
 LUISTER(4,'Luisteren naar een uitleg en een interview',[
  {titel:'Waarom bomen hun bladeren verliezen',soort:'uitleg',tekst:'In de herfst kleuren de bladeren geel, oranje en rood. Daarna vallen ze. Waarom gebeurt dat? In de winter is er weinig licht en het water in de grond kan bevriezen. Een boom met bladeren verliest dan te veel water. Daarom laat hij zijn bladeren vallen. Zo spaart hij water en energie tot de lente. Naaldbomen houden hun naalden wel, want die hebben een dikke waslaag.',vragen:[
-  'Waarom laat een boom zijn bladeren vallen?|om water en energie te sparen|omdat de bladeren te zwaar worden|omdat de wind ze eraf blaast§Dat gebeurt ook, maar het is niet de reden die de spreker noemt.|omdat dieren ze opeten',
+  'Waarom laat een boom zijn bladeren vallen?|om water en energie te sparen|omdat de bladeren te zwaar worden|omdat de wind ze eraf blaast§Dat gebeurt ook, maar die reden noemt de spreker niet.|omdat dieren ze opeten',
   'Welk signaalwoord hoorde je voor het gevolg?|daarom|maar|bijvoorbeeld|eerst',
   'Waarom houden naaldbomen hun naalden?|Ze hebben een dikke waslaag.|Ze staan in de schaduw.|Ze zijn kleiner.|Ze hebben geen water nodig.',
   'Wat is het onderwerp van deze uitleg?|waarom bomen in de herfst hun bladeren verliezen|de mooie kleuren van de bladeren in de herfst§Die worden genoemd, maar daar gaat het niet vooral over.|naaldbomen die in de winter groen blijven|het weer in de winter en de eerste sneeuw']},
@@ -5855,7 +5857,7 @@ LUISTER(12,'Luisteren naar een beschouwing op 4F-niveau',[
 ]);
 
 // ---------------- Schematische teksten: tabellen, roosters, grafieken, formulieren ----------------
-const SCHEMAUITLEG='Lees eerst de titel en de kopjes van de kolommen en rijen. Zoek dan gericht: in welke rij en welke kolom staat wat je zoekt? Bij een grafiek: kijk wat er op de assen staat en wat de eenheid is. Trek alleen een conclusie die je met de cijfers kunt bewijzen.';
+const SCHEMAUITLEG='Lees eerst de titel en de kopjes. Zoek dan gericht. In welke rij en kolom staat het? Bij een grafiek: kijk naar de assen. Wat is de eenheid? Trek alleen een conclusie die de cijfers bewijzen.';
 const tabel=(kop,rijen,bijschrift)=>`<table><thead><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${rijen.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>${bijschrift?`<p class="bijschrift">${bijschrift}</p>`:''}`;
 const staven=(titel,data,eenheid,max)=>`<p><b>${titel}</b></p>${data.map(([n,w])=>`<div class="staaf"><span>${n}</span><i style="width:${Math.round(w/max*60)}%"></i><b>${w}${eenheid}</b></div>`).join('')}`;
 function SCHEMA(niv,naam,schemas){
@@ -5864,7 +5866,7 @@ function SCHEMA(niv,naam,schemas){
     gen:r=>{ const p=r.pick(pool); return {si:schemas.indexOf(p.s),q:p.q} },
     tekst:v=>`<h4>${esc(schemas[v.si].titel)}</h4>${schemas[v.si].html}`,
     vraag:v=>v.q.vraag,
-    opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'Zoek de goede rij en kolom nog eens op.',f[2]||'schema'])),
+    opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'Zoek de rij en kolom nog eens op.',f[2]||'schema'])),
     goedUitleg:v=>v.q.uitleg,pool});
 }
 SCHEMA(2,'Een lijstje en een rooster lezen',[
@@ -5956,21 +5958,21 @@ SCHEMA(12,'Tabellen en grafieken in wetenschappelijke teksten',[
 
 // ---------------- Spreken en gesprekken (domein Grammatica, schrijven en spreken) ----------------
 const MONDUITLEG={
-  spreek:'Een spreekbeurt heeft een begin (waar gaat het over?), een middenstuk en een slot (kort samenvatten en vragen beantwoorden). Gebruik een spiekbriefje met steekwoorden, kijk naar je publiek en praat rustig en duidelijk.',
-  laag:'Bij een gesprek luister je naar elkaar en wacht je op je beurt. Kijk de ander aan, vraag door als je iets niet snapt en reageer op wat de ander zegt.',
-  midden:'Een goede presentatie heeft een inleiding (onderwerp en opbouw), een kern en een slot (samenvatting of conclusie). In een gesprek of discussie reageer je op de ander: geef gelijk waar het kan, en noem dan je eigen argument.',
+  spreek:'Een spreekbeurt heeft een begin: waar gaat het over? Dan komt het middenstuk. In het slot vat je kort samen en beantwoord je vragen. Gebruik een spiekbriefje met steekwoorden. Kijk naar je publiek en praat rustig.',
+  laag:'In een gesprek luister je naar elkaar. Je wacht op je beurt. Kijk de ander aan. Snap je iets niet? Vraag dan door. Reageer op wat de ander zegt.',
+  midden:'Een goede presentatie heeft een inleiding met onderwerp en opbouw. Dan volgen de kern en een slot met een samenvatting of conclusie. In een discussie reageer je op de ander. Geef gelijk waar het kan. Noem dan je eigen argument.',
   hoog:'In een debat of formeel gesprek gebruik je het juiste register, onderbouw je je standpunt, vat je de ander correct samen voordat je reageert en houd je rekening met doel en publiek.'
 };
 const MOND=(id,niv,naam,regels)=>P(Z_(id,niv,'mondeling',naam,id==='Z4.spreekbeurt'?MONDUITLEG.spreek:niv<=4?MONDUITLEG.laag:niv<=8?MONDUITLEG.midden:MONDUITLEG.hoog,{tag:'mondeling'}),regels);
 MOND('Z2.gesprek',2,'Samen praten: luisteren en je beurt',[
  'Jouw vriend vertelt over zijn weekend. Wat doe je?|Je luistert en vraagt: wat was het leukste?|Je begint meteen over jouw weekend.§Dan luister je niet naar hem.|Je kijkt de andere kant op.§Wegkijken laat zien dat je niet luistert.|Je loopt weg.§Weglopen is onaardig: je vriend wil iets vertellen.',
- 'In de kring wil je iets zeggen, maar Sara praat nog. Wat doe je?|Je wacht tot Sara klaar is en steekt je vinger op.|Je praat er meteen doorheen, want jij weet het beter.§Door iemand heen praten is onbeleefd. Wacht je beurt af.|Je roept heel hard, dan hoort iedereen jou ook.§Hard roepen stoort de kring. Steek je vinger op.|Je zegt niets meer en kijkt de rest van de tijd weg.§Je mag best iets zeggen. Wacht tot Sara klaar is.',
- 'Je snapt niet wat de juf bedoelt. Wat zeg je?|Juf, wilt u het nog een keer uitleggen?|Ik snap er helemaal niks van, dit is stom!§Dat is onbeleefd.|Niets, je wacht af tot het vanzelf duidelijk wordt.§Als je niets zegt, snap je het straks nog niet.|Wat? Wat zei u nou allemaal?§"Wat?" klinkt bot. Vraag het beleefd.',
- 'Hoe laat je zien dat je luistert?|Je kijkt de ander aan en knikt.|Je speelt ondertussen met je pen.§Met je pen spelen lijkt alsof je niet luistert.|Je praat zachtjes met je buurman.§Als je met je buurman praat, luister je niet.|Je kijkt de hele tijd naar buiten.§Naar buiten kijken lijkt alsof je niet luistert.',
- 'Je vriendin is verdrietig omdat haar hamster dood is. Wat zeg je?|Wat naar voor je. Wil je erover praten?|Koop toch gewoon een nieuwe hamster.§Dat helpt haar niet echt.|Mijn hamster leeft nog, hoor, hij is al vier.§Zo praat je over jezelf. Je vriendin is verdrietig.|Doe niet zo raar, het is maar een dier.§Dat is gemeen. Je vriendin is echt verdrietig.',
- 'Je vertelt iets aan de groep. Hoe praat je?|Rustig en duidelijk, zodat iedereen het hoort.|Heel zacht, terwijl je naar de grond kijkt.§Zacht praten en naar de grond kijken: dan hoort niemand je.|Heel snel, dan ben je er maar vlug vanaf.§Te snel praten is lastig te volgen.|Met je hand voor je mond, dan durf je meer.§Met je hand voor je mond hoort niemand je goed.',
+ 'In de kring wil je iets zeggen. Sara praat nog. Wat doe je?|Je wacht en steekt je vinger op.|Je praat er meteen doorheen.§Door iemand heen praten is onbeleefd. Wacht je beurt af.|Je roept heel hard. Dan hoort iedereen je.§Hard roepen stoort de kring. Steek je vinger op.|Je zegt niets meer en kijkt weg.§Je mag best iets zeggen. Wacht tot Sara klaar is.',
+ 'Je snapt niet wat de juf bedoelt. Wat zeg je?|Juf, wilt u het nog een keer uitleggen?|Ik snap er niks van. Dit is stom!§Dat is onbeleefd.|Niets. Je wacht tot het duidelijk wordt.§Zeg je niets? Dan snap je het straks nog niet.|Wat? Wat zei u nou allemaal?§"Wat?" klinkt bot. Vraag het beleefd.',
+ 'Hoe laat je zien dat je luistert?|Je kijkt de ander aan en knikt.|Je speelt ondertussen met je pen.§Met je pen spelen lijkt niet luisteren.|Je praat zachtjes met je buurman.§Praat je met je buurman? Dan luister je niet.|Je kijkt de hele tijd naar buiten.§Naar buiten kijken lijkt alsof je niet luistert.',
+ 'Je vriendin is verdrietig. Haar hamster is dood. Wat zeg je?|Wat naar voor je. Wil je erover praten?|Koop toch gewoon een nieuwe hamster.§Dat helpt haar niet echt.|Mijn hamster leeft nog. Hij is al vier.§Zo praat je over jezelf. Je vriendin is verdrietig.|Doe niet zo raar. Het is maar een dier.§Dat is gemeen. Je vriendin is echt verdrietig.',
+ 'Je vertelt iets aan de groep. Hoe praat je?|Rustig en duidelijk, zodat iedereen het hoort.|Heel zacht, terwijl je naar de grond kijkt.§Zacht praten en naar de grond kijken.|Heel snel, dan ben je er vlug vanaf.§Te snel praten is lastig te volgen.|Hand voor je mond: dan durf je meer.§Hand voor je mond: dan hoor je slecht.',
  'Je wilt meespelen met kinderen op het plein. Wat vraag je?|Mag ik ook meedoen?|Ik doe mee!§Vragen is vriendelijker.|Jullie spelen stom.§Dat is onaardig. Dan mag je vast niet meedoen.|Niets, je gaat er gewoon tussen staan.§Zomaar tussen gaan staan is niet netjes. Vraag het eerst.',
- 'Je bent het niet eens met je klasgenoot. Wat zeg je?|Ik denk er anders over, want …|Jij hebt het fout, sukkel.§Schelden is nooit goed. Zeg rustig wat jij denkt.|Ik zeg niks.§Je mag best zeggen dat je het anders ziet.|Jij bent stom.§Schelden is nooit goed. Geef liever een reden.'
+ 'Je bent het niet eens met je klasgenoot. Wat zeg je?|Ik denk er anders over, want …|Jij hebt het fout, sukkel.§Schelden is nooit goed. Zeg rustig wat jij denkt.|Ik zeg niks.§Je mag zeggen dat je het anders ziet.|Jij bent stom.§Schelden is nooit goed. Geef liever een reden.'
 ]);
 MOND('Z4.spreekbeurt',4,'Een spreekbeurt of boekbespreking houden',[
  'Hoe begin je een spreekbeurt goed?|Je vertelt waar je spreekbeurt over gaat.|Je begint meteen met het moeilijkste stuk.§Begin makkelijk: vertel eerst waar het over gaat.|Je zegt: ik heb geen zin.§Zo begin je niet: je publiek haakt meteen af.|Je leest het hele blad voor.§Voorlezen is saai. Vertel het in je eigen woorden.',
@@ -6029,18 +6031,18 @@ MOND('Z12.mondeling',12,'Formeel spreken op 4F-niveau',[
 // vragen over hoofdzaak, verbanden en kritisch lezen.
 
 // ---------------- Zinsbouw ----------------
-P(Z_('Z3.zinsbouw',3,'zinsbouw','Twee zinnen aan elkaar: en, maar, want, omdat','Met en, maar en want plak je twee zinnen aan elkaar zonder dat de volgorde verandert. Na omdat schuift het werkwoord naar achteren: "Ik blijf thuis, omdat ik ziek <b>ben</b>."',{tag:'zinsbouw'}),[
+P(Z_('Z3.zinsbouw',3,'zinsbouw','Twee zinnen aan elkaar: en, maar, want, omdat','Met en, maar en want plak je twee zinnen aan elkaar. De volgorde blijft hetzelfde. Na omdat schuift het werkwoord naar achteren: "Ik blijf thuis, omdat ik ziek <b>ben</b>."',{tag:'zinsbouw'}),[
  'Welke zin is goed?|Ik blijf thuis, omdat ik ziek ben.|Ik blijf thuis, omdat ik ben ziek.§Na omdat komt het werkwoord achteraan.|Ik blijf thuis, omdat ben ik ziek.§Na omdat komt het werkwoord helemaal achteraan, niet vlak na omdat.|Ik blijf thuis, omdat ziek ik ben.§Na omdat staat eerst het onderwerp (ik), het werkwoord komt achteraan.',
  'Welke zin is goed?|We gaan naar buiten, want de zon schijnt.|We gaan naar buiten, want de zon schijnen.§Het onderwerp is de zon (één), dus schijnt, niet schijnen.|We gaan naar buiten, want schijnt de zon.§Na want blijft de volgorde gewoon.|We gaan naar buiten, want de zon schijnt het.§Het woord "het" is hier te veel: de zon schijnt.',
  'Welke zin is goed?|Ik wil buiten spelen, maar het regent.|Ik wil buiten spelen, maar regent het.§Na maar blijft de volgorde gewoon.|Ik wil buiten spelen, maar het regenen.§Het onderwerp is "het": het regent, niet het regenen.|Ik wil buiten spelen, maar het regent niet regent.§Regent staat er twee keer en "niet" maakt de zin onzin.',
- 'Welk woord past? <i>Sam is moe, ___ hij heeft slecht geslapen.</i>|want|maar§Er is geen tegenstelling.|en§En plakt twee dingen aan elkaar, maar hier geef je een reden: want.|of§Of gebruik je bij een keuze. Hier geef je een reden: want.',
+ 'Welk woord past? <i>Sam is moe, ___ hij heeft slecht geslapen.</i>|want|maar§Er is geen tegenstelling.|en§En plakt twee dingen aan elkaar. Hier geef je een reden: want.|of§Of gebruik je bij een keuze. Hier geef je een reden: want.',
  'Welk woord past? <i>Ik wil buiten spelen, ___ het regent.</i>|maar|want§Regen is geen reden om buiten te willen spelen.|omdat§Na omdat moet je een reden geven. Regen is geen reden om buiten te willen spelen.|dus§Dus geeft een gevolg. Hier is het een tegenstelling: maar.',
  'Welke zin is goed?|Ze lacht, omdat de clown valt.|Ze lacht, omdat valt de clown.§Na omdat komt het werkwoord achteraan: omdat de clown valt.|Ze lacht, omdat de clown vallen.§Het onderwerp is de clown (één), dus valt, niet vallen.|Ze lacht, omdat de clown valt hij.§Hij is hier te veel: de clown is al het onderwerp.',
- 'Welk woord past? <i>Ik ga naar bed, ___ het is al laat.</i>|want|maar§Maar geeft een tegenstelling. Hier geef je een reden: want het is al laat.|of§Of gebruik je bij een keuze. Hier geef je een reden.|en toch§En toch past niet: laat zijn is juist een reden om naar bed te gaan.',
+ 'Welk woord past? <i>Ik ga naar bed, ___ het is al laat.</i>|want|maar§Maar geeft een tegenstelling. Hier geef je een reden: want het is al laat.|of§Of gebruik je bij een keuze. Hier geef je een reden.|en toch§En toch past niet. Laat zijn is juist een reden om te slapen.',
  'Welke zin is goed?|Tom komt niet, omdat hij op vakantie is.|Tom komt niet, omdat hij is op vakantie.§Na omdat: werkwoord achteraan.|Tom komt niet, omdat is hij op vakantie.§Na omdat komt eerst het onderwerp (hij), het werkwoord komt achteraan.|Tom komt niet, omdat op vakantie hij is.§Na omdat staat eerst het onderwerp: omdat hij op vakantie is.'
 ]);
-P(Z_('Z5.zinsbouw',5,'zinsbouw','De persoonsvorm op de tweede plaats','In een gewone zin staat de persoonsvorm op de tweede plaats. Begin je met iets anders dan het onderwerp (bijvoorbeeld een tijd of plaats), dan komt het onderwerp ná de persoonsvorm: "Morgen <b>gaan</b> wij zwemmen." Dat heet inversie.',{tag:'zinsbouw'}),[
- 'Welke zin is goed?|Morgen gaan wij naar het museum.|Morgen wij gaan naar het museum.§Begin je met morgen, dan komt de persoonsvorm direct daarna.|Wij morgen gaan naar het museum.§In een gewone zin staat de persoonsvorm op de tweede plaats: wij gaan, of morgen gaan wij.|Morgen naar het museum wij gaan.§De persoonsvorm (gaan) moet op de tweede plaats, direct na morgen.',
+P(Z_('Z5.zinsbouw',5,'zinsbouw','De persoonsvorm op de tweede plaats','In een gewone zin staat de persoonsvorm op de tweede plaats. Begin je met iets anders dan het onderwerp, zoals een tijd? Dan komt het onderwerp ná de persoonsvorm: "Morgen <b>gaan</b> wij zwemmen." Dat heet inversie.',{tag:'zinsbouw'}),[
+ 'Welke zin is goed?|Morgen gaan wij naar het museum.|Morgen wij gaan naar het museum.§Begin je met morgen, dan komt de persoonsvorm direct daarna.|Wij morgen gaan naar het museum.§In een gewone zin staat de persoonsvorm op de tweede plaats. Zoals: wij gaan, of morgen gaan wij.|Morgen naar het museum wij gaan.§De persoonsvorm (gaan) moet op de tweede plaats, direct na morgen.',
  'Welke zin is goed?|In de zomer zwemmen we vaak in het meer.|In de zomer we zwemmen vaak in het meer.§Begin je met "in de zomer", dan komt de persoonsvorm direct daarna: zwemmen we.|In de zomer vaak we zwemmen in het meer.§De persoonsvorm (zwemmen) moet direct na "in de zomer" komen.|We in de zomer zwemmen vaak in het meer.§De persoonsvorm moet op de tweede plaats: we zwemmen in de zomer vaak.',
  'Welke zin is goed?|Gisteren heb ik een boek gelezen.|Gisteren ik heb een boek gelezen.§Begin je met gisteren, dan komt de persoonsvorm direct daarna: heb ik.|Gisteren heb gelezen ik een boek.§Gelezen hoort achteraan, en ik komt direct na heb.|Ik gisteren heb een boek gelezen.§De persoonsvorm moet op de tweede plaats: ik heb gisteren.',
  'Welke zin is goed?|Na school speel ik met Ali.|Na school ik speel met Ali.§Begin je met "na school", dan komt de persoonsvorm direct daarna: speel ik.|Na school met Ali ik speel.§De persoonsvorm (speel) moet direct na "na school" komen.|Na school speel met Ali ik.§Het onderwerp (ik) komt direct na de persoonsvorm: speel ik.',
@@ -6146,7 +6148,7 @@ P(Z_('Z12.zinsdelen',12,'zinsdelen','Volledige redekundige ontleding','Ontleed i
 
 // ---------------- Spellingregels ----------------
 PO({id:'S5.regels',niv:5,dom:'S',sub:'regels',naam:'Meervoud: één of twee medeklinkers?',tag:'regel',
-  uitleg:'Hoor je in het meervoud een korte klank (bom → bommen), dan verdubbel je de medeklinker, zodat de klank kort blijft. Hoor je een lange klank (boom → bomen), dan schrijf je in het meervoud maar één klinker, want de klank staat aan het eind van een klankgroep: bo-men.'},[
+  uitleg:'Hoor je in het meervoud een korte klank (bom → bommen)? Dan verdubbel je de medeklinker. Zo blijft de klank kort. Hoor je een lange klank (boom → bomen)? Dan schrijf je in het meervoud één klinker. De klank staat aan het eind van een klankgroep: bo-men.'},[
  'Eén bom, twee …|bommen|bomm§Het meervoud krijgt -en: bom-men.|bomme§Bom heeft een korte o: verdubbel de m en schrijf -en: bom-men.|bommmen§Drie m\'s schrijf je nooit. Het is bom-men.',
  'Eén boom, twee …|bomen|boomen§Aan het eind van een klankgroep schrijf je één o: bo-men.|boommen§Boom heeft een lange klank: je verdubbelt de m niet. Bo-men.|boomes§Het meervoud krijgt -en, niet -es: bomen.',
  'Eén pet, twee …|petten|pette§Het meervoud krijgt -en: pet-ten.|petts§Pet krijgt in het meervoud -en: petten.|pettten§Drie t\'s schrijf je nooit. Het is pet-ten.',
@@ -6172,28 +6174,28 @@ PO({id:'S10.regels',niv:10,dom:'S',sub:'regels',naam:'Bastaardwoorden: -isch, -i
 
 // ---------------- Extra leesteksten ----------------
 TEKST(2,{titel:'Het vogelhuisje',tekst:['Opa en Jesse maken een vogelhuisje. Eerst zagen ze de planken. Daarna timmeren ze alles vast. Jesse verft het huisje groen.','Ze zetten het huisje vast in de boom. Na een week komt er een mees. Hij brengt takjes en veertjes mee naar binnen.'],vragen:[
- ['hoofdzaak','Waar gaat dit verhaal vooral over?','Opa en Jesse maken een vogelhuisje en er komt een mees.','Jesse verft iets groen.§Dat is maar een klein stukje.','Opa zaagt planken.','Een mees eet zaadjes.'],
+ ['hoofdzaak','Waar gaat dit verhaal vooral over?','Opa en Jesse maken een vogelhuisje. Er komt een mees.','Jesse verft iets groen.§Dat is maar een klein stukje.','Opa zaagt planken.','Een mees eet zaadjes.'],
  ['verbanden','Wat doen ze ná het zagen?','Ze timmeren alles vast.','Ze verven het huisje.§Dat komt nog later.','Ze zetten het in de boom.','Ze kopen planken.'],
- ['verbanden','"Hij brengt takjes en veertjes mee naar binnen." Wie is hij?','de mees','opa§Kijk naar de zin ervoor.','Jesse','de boom'],
+ ['verbanden','"Hij brengt takjes mee." Wie is hij?','de mees','opa§Kijk naar de zin ervoor.','Jesse','de boom'],
  ['letterlijk','Welke kleur krijgt het huisje?','groen','rood','blauw','geel'],
  ['afleiden','Waarom brengt de mees takjes mee?','Hij gaat een nest bouwen.','Hij wil spelen.','Hij heeft honger.','Hij is bang.']]});
 TEKST(2,{titel:'Een dag op de boerderij',tekst:['De klas van juf Ans gaat naar de boerderij. Daar wonen koeien, varkens en kippen. De boer laat zien hoe hij de koeien melkt. Dat doet hij met een machine.','Daarna mogen de kinderen de kalfjes eten geven. De kalfjes zijn nog klein. Ze drinken melk uit een grote fles. Aan het eind krijgt iedereen een beker verse melk.'],vragen:[
- ['hoofdzaak','Wat is een goede titel voor het tweede stukje?','De kalfjes eten geven','De koeien melken§Dat staat in het eerste stukje.','De bus naar huis','Juf Ans'],
+ ['hoofdzaak','Welke titel past bij het tweede stukje?','De kalfjes eten geven','De koeien melken§Dat staat in het eerste stukje.','De bus naar huis','Juf Ans'],
  ['hoofdzaak','Waar gaat de tekst over?','een uitje van de klas naar de boerderij','hoe je melk maakt§Dat is een klein stukje.','kippen','juf Ans'],
  ['verbanden','"Dat doet hij met een machine." Wat doet hij met een machine?','de koeien melken','de kippen voeren','de kalfjes eten geven','de klas ophalen'],
  ['verbanden','Wat gebeurt er aan het eind?','Iedereen krijgt een beker verse melk.','De kalfjes drinken uit een fles.','De boer melkt de koeien.','De kinderen gaan zwemmen.'],
- ['afleiden','Waarom drinken de kalfjes uit een fles?','Ze zijn nog te klein om zelf te eten.','Ze hebben dorst van het spelen.§Daar staat niets over in de tekst.','De boer heeft geen emmer.','Ze houden niet van gras.']]});
+ ['afleiden','Waarom drinken de kalfjes uit een fles?','Ze zijn te klein om zelf te eten.','Ze hebben dorst van het spelen.§Daar staat niets over in de tekst.','De boer heeft geen emmer.','Ze houden niet van gras.']]});
 TEKST(2,{titel:'De verloren knuffel',tekst:['Noor heeft een knuffel. Het is een bruine beer. Hij heet Bram. Noor neemt Bram overal mee naartoe.','Op een dag gaan ze naar het park. Noor speelt op de schommel. Bram zit op het bankje. Als Noor naar huis gaat, is ze hem vergeten.','Thuis zoekt Noor overal. Ze begint te huilen. Dan gaat de bel. De buurvrouw staat voor de deur. Ze heeft Bram in haar hand!'],vragen:[
- ['hoofdzaak','Waar gaat dit verhaal vooral over?','Noor is haar knuffel kwijt en krijgt hem terug.','Noor speelt op de schommel.§Dat is maar een klein stukje.','De buurvrouw gaat naar het park.','Noor krijgt een nieuwe beer.'],
+ ['hoofdzaak','Waar gaat dit verhaal vooral over?','Noor is haar knuffel kwijt. Ze krijgt hem terug.','Noor speelt op de schommel.§Dat is maar een klein stukje.','De buurvrouw gaat naar het park.','Noor krijgt een nieuwe beer.'],
  ['letterlijk','Hoe heet de knuffel?','Bram','Noor','Beer','Bruin'],
- ['verbanden','"Ze heeft Bram in haar hand!" Wie is ze?','de buurvrouw','Noor§Kijk naar de zin ervoor.','de juf','mama'],
+ ['verbanden','"Ze heeft Bram vast!" Wie is ze?','de buurvrouw','Noor§Kijk naar de zin ervoor.','de juf','mama'],
  ['verbanden','Wat gebeurt er nadat Noor begint te huilen?','De bel gaat.','Noor gaat naar het park.§Dat gebeurde eerder.','Noor speelt op de schommel.','Bram zit op het bankje.'],
  ['afleiden','Waarom huilt Noor?','Ze is Bram kwijt.','Ze is gevallen.§Daar staat niets over in de tekst.','Ze wil naar het park.','Ze is moe.'],
  ['afleiden','Waar heeft de buurvrouw Bram waarschijnlijk gevonden?','in het park, op het bankje','in de tuin van Noor','in de winkel','op school']]});
 TEKST(2,{titel:'Een taart voor papa',tekst:['Papa is vandaag jarig. Lotte en Sem willen een taart voor hem bakken. Mama helpt mee.','Eerst doen ze meel, suiker en eieren in een kom. Sem roert alles goed door elkaar. Daarna doet mama het beslag in een vorm. De vorm gaat in de oven. Na een half uur is de taart klaar.','Lotte versiert de taart met aardbeien. Als papa thuiskomt, zingen ze een liedje. Papa lacht en geeft iedereen een dikke knuffel.'],vragen:[
  ['hoofdzaak','Waar gaat de tekst vooral over?','Lotte en Sem bakken een taart voor papa.','Sem roert in een kom.§Dat is maar een klein stukje.','Papa koopt aardbeien.','Mama is jarig.'],
  ['letterlijk','Waarmee versiert Lotte de taart?','met aardbeien','met kaarsjes','met slagroom','met chocolade'],
- ['verbanden','Wat doen ze eerst?','Ze doen meel, suiker en eieren in een kom.','Ze zetten de vorm in de oven.§Dat gebeurt daarna.','Ze zingen een liedje.','Lotte versiert de taart.'],
+ ['verbanden','Wat doen ze eerst?','Meel, suiker en eieren gaan in de kom.','Ze zetten de vorm in de oven.§Dat gebeurt daarna.','Ze zingen een liedje.','Lotte versiert de taart.'],
  ['verbanden','Hoe lang staat de taart in de oven?','een half uur','een uur','een dag','vijf minuten'],
  ['afleiden','Hoe voelt papa zich als hij thuiskomt?','blij','boos§Papa lacht.','verdrietig','bang']]});
 TEKST(2,{titel:'De huisjesslak',tekst:['Een huisjesslak heeft een huisje op zijn rug. Als hij bang is, kruipt hij erin. Zo is hij veilig.','Een slak heeft geen poten. Hij glijdt op zijn buik over de grond. Daarbij maakt hij slijm. Daardoor gaat het glijden makkelijker.','Slakken houden van nat weer. Na een regenbui zie je er vaak veel. Als het warm en droog is, blijven ze in hun huisje.'],vragen:[
@@ -6213,7 +6215,7 @@ TEKST(3,{titel:'Een brief aan de burgemeester',tekst:['Beste burgemeester,','Wij
  ['kritisch','Wat is het doel van deze brief?','De burgemeester overhalen om een speeltuin te bouwen.','De burgemeester iets leren over auto’s.','Een grappig verhaal vertellen.','De burgemeester bedanken.'],
  ['verbanden','Welk woord geeft een reden?','want','Ook','Daarom§Daarom geeft een gevolg of conclusie.','Nu'],
  ['hoofdzaak','Wat is de belangrijkste zin van de brief?','Wilt u een speeltuin met een voetbalveldje bouwen?','Wij zijn de kinderen van groep 5.','Beste burgemeester,','Met vriendelijke groet.'],
- ['kritisch','Welke twee argumenten geven de kinderen?','Op straat spelen is gevaarlijk en er is geen plek om te voetballen.','Ze vinden de burgemeester aardig en ze zitten in groep 5.','Er zijn veel auto’s en de school heet De Linde.','Ze willen een speeltuin en een voetbalveldje.'],
+ ['kritisch','Welke twee argumenten geven de kinderen?','Op straat spelen is gevaarlijk. En er is geen plek om te voetballen.','Ze vinden de burgemeester aardig en ze zitten in groep 5.','Er zijn veel auto’s en de school heet De Linde.','Ze willen een speeltuin en een voetbalveldje.'],
  ['verbanden','"Dat is gevaarlijk." Wat is gevaarlijk?','op straat spelen','een speeltuin bouwen','voetballen','een brief schrijven']]});
 TEKST(4,{titel:'Moeten huisdieren in de klas?',tekst:['In sommige klassen woont een huisdier, zoals een cavia of een vis. Is dat een goed idee?','Voorstanders zeggen dat kinderen ervan leren. Ze leren voor een dier zorgen en worden er rustig van. Ook vinden veel kinderen het gezellig.','Tegenstanders zeggen dat het niet goed is voor het dier. In het weekend en in de vakantie is er niemand. Ook is het in een klas vaak druk en lawaaierig. Sommige kinderen zijn bovendien allergisch.','Ik vind dat een vis in de klas wel kan, maar een cavia niet. Een vis heeft minder last van drukte.'],vragen:[
  ['kritisch','Wat is de mening van de schrijver?','Een vis in de klas kan wel, een cavia niet.','Huisdieren horen nooit in de klas.§Kijk naar de laatste alinea.','Alle huisdieren mogen in de klas.','Kinderen moeten zelf kiezen.'],
@@ -6222,7 +6224,7 @@ TEKST(4,{titel:'Moeten huisdieren in de klas?',tekst:['In sommige klassen woont 
  ['hoofdzaak','Hoe is de tekst opgebouwd?','vraag, voorstanders, tegenstanders, mening','verhaal met een probleem en een oplossing','alleen argumenten voor','uitleg over cavia’s'],
  ['verbanden','Wat laat het woord "bovendien" zien?','Er komt nog een argument bij.','Er komt een tegenstelling.','Er komt een voorbeeld.','Er komt een conclusie.']]});
 TEKST(5,{titel:'De opmars van de wolf',tekst:['Meer dan honderd jaar was de wolf verdwenen uit Nederland. Sinds 2015 is hij terug. Inmiddels leven er meerdere roedels, vooral op de Veluwe.','Natuurbeschermers zijn blij. De wolf jaagt op herten en wilde zwijnen en houdt zo de natuur in evenwicht. Bovendien laten wolven zieke en zwakke dieren niet lang leven, waardoor ziektes zich minder verspreiden.','Schapenhouders zijn minder enthousiast. Wolven doden ook schapen. De overheid betaalt de schade terug en geeft subsidie voor hogere hekken. Toch vinden veel boeren dat niet genoeg.','De komende jaren zal blijken of mens en wolf samen kunnen leven in een dichtbevolkt land als het onze.'],vragen:[
- ['hoofdzaak','Wat is de hoofdgedachte?','De terugkeer van de wolf heeft voor- en nadelen; het is de vraag of mens en wolf samen kunnen leven.','De wolf is na lange tijd weer terug op de Veluwe.§Dat is een feit uit de eerste alinea, niet de hoofdgedachte.','Wolven doden schapen, en daarom moeten ze weer weg uit Nederland.','De overheid geeft boeren subsidie voor stevige hekken.'],
+ ['hoofdzaak','Wat is de hoofdgedachte?','De terugkeer van de wolf heeft voor- en nadelen. Kunnen mens en wolf samenleven?','De wolf is na lange tijd weer terug op de Veluwe.§Dat is een feit uit de eerste alinea, niet de hoofdgedachte.','Wolven doden schapen, en daarom moeten ze weer weg uit Nederland.','De overheid geeft boeren subsidie voor stevige hekken.'],
  ['hoofdzaak','Welke functie heeft de laatste alinea?','een afsluitende vooruitblik','een nieuw argument voor de wolf','een voorbeeld uit de praktijk','een tegenargument van boeren'],
  ['hoofdzaak','Welke kopjes passen bij alinea 2 en 3?','Voordelen voor de natuur – Problemen voor boeren','Geschiedenis van de wolf – Toekomst','Herten en zwijnen – Wolven','Subsidie – Hekken voor boeren'],
  ['verbanden','Wat drukt "Toch" in de derde alinea uit?','een tegenstelling met de vorige zin','een oorzaak','een opsomming','een tijd'],
@@ -6247,7 +6249,7 @@ TEKST(12,{titel:'Over de waarde van twijfel',tekst:['In het publieke debat lijkt
  ['kritisch','Welk stijlmiddel gebruikt de schrijver in "De eerste vorm verrijkt het debat; de tweede vergiftigt het"?','een antithese (tegenstelling) met beeldspraak','een retorische vraag','een opsomming','een understatement']]});
 
 // ---------------- Laatste gaten uit de dekkingscontrole ----------------
-P(Z_('Z4.zinsbouw',4,'zinsbouw','Een vraagzin, een gebiedende zin of een mededeling?','Een mededelende zin vertelt iets en eindigt met een punt. Een vraagzin begint vaak met de persoonsvorm of een vraagwoord (wie, wat, waar) en eindigt met een vraagteken. Een gebiedende zin geeft een opdracht en begint met het werkwoord: "Pak je jas."',{tag:'zinsbouw'}),[
+P(Z_('Z4.zinsbouw',4,'zinsbouw','Een vraagzin, een gebiedende zin of een mededeling?','Een mededelende zin vertelt iets en eindigt met een punt. Een vraagzin begint vaak met de persoonsvorm. Of met een vraagwoord: wie, wat, waar. Achteraan staat een vraagteken. Een gebiedende zin geeft een opdracht en begint met het werkwoord: "Pak je jas."',{tag:'zinsbouw'}),[
  'Wat voor zin is dit? <i>Doe de deur dicht.</i>|gebiedende zin|vraagzin§Er staat geen vraagteken en geen vraag in.|mededelende zin§Je vertelt niets: je geeft een opdracht.|uitroep§Een uitroep laat een gevoel horen. Hier geef je een opdracht.',
  'Wat voor zin is dit? <i>Ga je mee naar het park?</i>|vraagzin|gebiedende zin§Een vraagteken en de persoonsvorm vooraan: een vraag.|mededelende zin§Een mededelende zin eindigt met een punt. Hier staat een vraagteken.|uitroep§Een uitroep eindigt met een uitroepteken.',
  'Wat voor zin is dit? <i>Mijn broer speelt gitaar.</i>|mededelende zin|vraagzin§Er staat geen vraagteken.|gebiedende zin§Er wordt geen opdracht gegeven.|uitroep§Een uitroep eindigt met een uitroepteken.',
@@ -6257,7 +6259,7 @@ P(Z_('Z4.zinsbouw',4,'zinsbouw','Een vraagzin, een gebiedende zin of een mededel
  'Welke zin is een gebiedende zin?|Lees de tekst twee keer.|Lees jij de tekst twee keer?§Dit is een vraag, geen opdracht.|Ik lees de tekst twee keer.§Dit is een mededeling.|Wie leest de tekst?§Dit is een vraag.',
  'Hoe begint een gebiedende zin meestal?|met het werkwoord|met het onderwerp§Een gebiedende zin heeft meestal geen onderwerp.|met een vraagwoord§Met een vraagwoord begint een vraagzin.|met een lidwoord§Een opdracht begint met het werkwoord, niet met de of het.'
 ]);
-P(Z_('Z6.zinsbouw',6,'zinsbouw','Zinnen combineren en variëren','Een tekst leest prettiger als niet elke zin hetzelfde begint. Je kunt zinnen combineren met een voegwoord (en, maar, omdat, toen) of een zin met iets anders beginnen dan het onderwerp (tijd, plaats). Let op: de persoonsvorm blijft dan op de tweede plaats.',{tag:'stijl'}),[
+P(Z_('Z6.zinsbouw',6,'zinsbouw','Zinnen combineren en variëren','Een tekst leest prettiger als niet elke zin hetzelfde begint. Je kunt zinnen combineren met een voegwoord: en, maar, omdat, toen. Of je begint een zin met iets anders dan het onderwerp, zoals een tijd. Let op: de persoonsvorm blijft dan op de tweede plaats.',{tag:'stijl'}),[
  'Welke combinatie is het best? <i>Ik ging naar huis. Ik had hoofdpijn.</i>|Ik ging naar huis, omdat ik hoofdpijn had.|Ik ging naar huis, omdat ik had hoofdpijn.§Na omdat komt de persoonsvorm achteraan.|Ik ging naar huis, maar ik had hoofdpijn.§Maar geeft een tegenstelling.|Ik had hoofdpijn, dus ging naar huis.§Na dus moet het onderwerp er weer bij: dus ging ik naar huis.',
  'Welke combinatie is het best? <i>De wekker ging. Ik stond meteen op.</i>|Toen de wekker ging, stond ik meteen op.|Toen de wekker ging, ik stond meteen op.§Na de bijzin komt eerst de persoonsvorm: stond ik.|De wekker ging, want ik stond meteen op.§Want geeft een reden; hier is het een tijdsvolgorde.|De wekker ging, hoewel ik meteen opstond.§Hoewel geeft een tegenstelling, maar die is er niet.',
  'Hoe maak je deze tekst gevarieerder? <i>Ik ging naar de stad. Ik kocht een broek. Ik dronk een milkshake.</i>|Ik ging naar de stad. Daar kocht ik een broek en daarna dronk ik een milkshake.|Ik ging naar de stad. Ik kocht een broek. Ik dronk ook een milkshake.§Nog steeds begint elke zin met ik.|Ik, ik ging naar de stad, kocht broek, milkshake.§Deze zin klopt niet: er ontbreken woorden.|Naar de stad ik ging en kocht een broek.§De volgorde klopt niet: ik ging naar de stad.',
@@ -6354,21 +6356,21 @@ TEKST(1,{titel:'Bas wil mee',tekst:['Bas is een hond. Hij is groot en bruin. Tim
 TEKST(2,{titel:'De egel slaapt',tekst:['Het is herfst. De egel eet veel slakken en wormen. Zo wordt hij dik. Dan zoekt hij een warm plekje onder een berg bladeren. Daar valt hij in slaap. Hij slaapt de hele winter. In de lente wordt hij weer wakker. Dan heeft hij grote honger.'],vragen:[
  ['letterlijk','Wat eet de egel in de herfst?','slakken en wormen','appels en peren§Lees de tweede zin nog eens.','gras en bloemen§Dat staat niet in de tekst.','brood en kaas§Dat staat niet in de tekst.'],
  ['letterlijk','Waar slaapt de egel?','onder een berg bladeren','hoog in een boom in het bos§Zoek het woord plekje in de tekst.','in een warm huis bij mensen§Dat staat niet in de tekst.','in het water van de sloot§Dat staat niet in de tekst.'],
- ['afleiden','Waarom eet de egel in de herfst zo veel?','Hij moet de hele winter slapen zonder eten.','Hij vindt slakken lekker.§Dat kan, maar de tekst geeft een andere reden: hij slaapt de hele winter.','Hij moet groot worden voor de lente.§Hij wordt dik om de winter door te komen.','Hij heeft geen honger.§Juist niet: hij eet veel.'],
+ ['afleiden','Waarom eet de egel in de herfst veel?','Hij moet de hele winter slapen zonder eten.','Hij vindt slakken lekker.§De tekst geeft een andere reden. Hij slaapt de hele winter.','Hij moet groot worden voor de lente.§Hij wordt dik voor de lange winter.','Hij heeft geen honger.§Juist niet: hij eet veel.'],
  ['hoofdzaak','Waar gaat de tekst over?','hoe een egel de winter doorkomt','hoe je een egel kunt vangen§Daar staat niets over in de tekst.','wat een slak graag eet§De slak wordt alleen genoemd als eten.','wat er in de lente gebeurt§De lente komt pas aan het eind.']]});
-TEKST(2,{titel:'De eekhoorn verstopt nootjes',tekst:['Een eekhoorn slaapt niet de hele winter. In de herfst verzamelt hij nootjes. Hij verstopt ze in de grond. Soms verstopt hij er wel honderd! In de winter zoekt hij ze weer op. Niet alle nootjes vindt hij terug. Uit een vergeten nootje kan een nieuwe boom groeien.'],vragen:[
+TEKST(2,{titel:'De eekhoorn verstopt nootjes',tekst:['Een eekhoorn slaapt niet de hele winter. In de herfst verzamelt hij nootjes. Hij verstopt ze in de grond. Soms verstopt hij er wel honderd! In de winter zoekt hij ze weer op. Niet alle nootjes vindt hij terug. Uit een vergeten nootje groeit soms een boom.'],vragen:[
  ['letterlijk','Waar verstopt de eekhoorn de nootjes?','in de grond','in een boom§Lees de derde zin nog eens.','in zijn nest§Dat staat niet in de tekst.','onder het water§Dat staat niet in de tekst.'],
  ['letterlijk','Wat kan er groeien uit een vergeten nootje?','een nieuwe boom','een bloem§Lees de laatste zin nog eens.','een paddenstoel§Dat staat niet in de tekst.','gras§Dat staat niet in de tekst.'],
- ['afleiden','Waarom verzamelt de eekhoorn nootjes?','Zo heeft hij eten in de winter.','Hij wil bomen planten.§Dat gebeurt per ongeluk, niet expres.','Hij speelt graag met nootjes.§Daar staat niets over in de tekst.','Hij slaapt de hele winter.§Juist niet: de eekhoorn slaapt niet de hele winter.'],
+ ['afleiden','Waarom verzamelt de eekhoorn nootjes?','Zo heeft hij eten in de winter.','Hij wil bomen planten.§Dat gebeurt per ongeluk, niet expres.','Hij speelt graag met nootjes.§Daar staat niets over in de tekst.','Hij slaapt de hele winter.§Juist niet. De eekhoorn slaapt niet de hele winter.'],
  ['hoofdzaak','Wat is het belangrijkste van de tekst?','De eekhoorn bewaart eten voor de winter.','Eekhoorns zijn rood.§Daar staat niets over in de tekst.','Bomen groeien snel.§Dat is een klein stukje, niet het belangrijkste.','De eekhoorn slaapt de hele winter.§Dat staat er juist niet.']]});
-TEKST(2,{titel:'Vogels voeren',tekst:['In de winter is er weinig eten voor vogels. Er zijn geen bessen en de grond is hard. Lotte doet een vetbol in de boom. Ze zet ook een bakje water neer. Al snel komt er een koolmees. Daarna komt een roodborstje. Lotte kijkt door het raam. Ze is blij.'],vragen:[
+TEKST(2,{titel:'Vogels voeren',tekst:['In de winter is er weinig eten voor vogels. Er zijn geen bessen. De grond is hard. Lotte doet een vetbol in de boom. Ze zet ook een bakje water neer. Al snel komt er een koolmees. Daarna komt een roodborstje. Lotte kijkt door het raam. Ze is blij.'],vragen:[
  ['letterlijk','Wat doet Lotte in de boom?','een vetbol','een vogelhuisje§Lees de derde zin nog eens.','een bel§Dat staat niet in de tekst.','een lamp§Dat staat niet in de tekst.'],
  ['letterlijk','Welke vogel komt als eerste?','een koolmees','een roodborstje§Het roodborstje komt daarna.','een merel§Die staat niet in de tekst.','een duif§Die staat niet in de tekst.'],
  ['afleiden','Waarom is Lotte blij?','Er komen vogels eten in haar tuin.','Het sneeuwt de hele dag in haar tuin.§Daar staat niets over in de tekst.','Ze krijgt een cadeau van haar opa.§Daar staat niets over in de tekst.','De vogels vliegen weg naar het zuiden.§Juist niet: de vogels komen.'],
  ['hoofdzaak','Waar gaat de tekst over?','Lotte helpt vogels in de winter.','Lotte gaat elke dag naar school.§Daar staat niets over in de tekst.','Vogels bouwen een nest in de boom.§Daar staat niets over in de tekst.','Het is zomer in de tuin van Lotte.§Het is winter.']]});
-TEKST(2,{titel:'De koe geeft melk',tekst:['Op de boerderij van boer Jan staan zestig koeien. Elke ochtend en elke avond worden ze gemolken. Dat gaat met een machine. De melk gaat in een grote tank. Een vrachtwagen haalt de melk op. In de fabriek maken ze er kaas en yoghurt van.'],vragen:[
+TEKST(2,{titel:'De koe geeft melk',tekst:['Op de boerderij van boer Jan staan zestig koeien. Elke ochtend en elke avond worden ze gemolken. Dat gaat met een machine. De melk gaat in een grote tank. Een vrachtwagen haalt de melk op. In de fabriek maken ze kaas en yoghurt.'],vragen:[
  ['letterlijk','Hoeveel koeien heeft boer Jan?','zestig','zes§Lees de eerste zin nog eens: zestig.','honderd§Dat staat niet in de tekst.','twintig§Dat staat niet in de tekst.'],
- ['letterlijk','Wat maken ze in de fabriek van de melk?','kaas en yoghurt','brood en koek§Lees de laatste zin nog eens.','sap en limonade§Dat staat niet in de tekst.','ijs en chocola§Dat staat niet in de tekst.'],
+ ['letterlijk','Wat maakt de fabriek van de melk?','kaas en yoghurt','brood en koek§Lees de laatste zin nog eens.','sap en limonade§Dat staat niet in de tekst.','ijs en chocola§Dat staat niet in de tekst.'],
  ['afleiden','Hoe vaak per dag worden de koeien gemolken?','twee keer','één keer§Er staat: elke ochtend en elke avond.','drie keer§Er staat: elke ochtend en elke avond.','nooit§Ze worden elke dag gemolken.'],
  ['hoofdzaak','Waar gaat de tekst over?','hoe melk bij de fabriek komt','hoe je een koe moet tekenen§Daar staat niets over in de tekst.','wat boer Jan elke dag eet§Daar staat niets over in de tekst.','hoe groot een vrachtwagen is§De vrachtwagen wordt alleen kort genoemd.']]});
 TEKST(2,{titel:'Eieren rapen',tekst:['Sara logeert bij opa op de boerderij. Opa heeft twaalf kippen. "Kom je mee eieren rapen?" vraagt opa. Sara pakt een mandje. In het kippenhok kijkt ze in elk nest. Ze vindt negen eieren. Eén ei is nog warm. "Dat is net gelegd", zegt opa.'],vragen:[
@@ -6379,7 +6381,7 @@ TEKST(2,{titel:'Eieren rapen',tekst:['Sara logeert bij opa op de boerderij. Opa 
 TEKST(2,{titel:'De trekker',tekst:['Boer Ali rijdt op een grote trekker. De wielen zijn hoger dan Tim. Met de trekker ploegt Ali het land. Dan kan hij er aardappels poten. In de zomer groeien de aardappels onder de grond. In de herfst haalt Ali ze eruit. Tim mag dan helpen.'],vragen:[
  ['letterlijk','Wat poot boer Ali?','aardappels','bloemen§Lees de vierde zin nog eens.','bomen§Dat staat niet in de tekst.','mais§Dat staat niet in de tekst.'],
  ['letterlijk','Wanneer haalt Ali de aardappels uit de grond?','in de herfst','in de zomer§In de zomer groeien ze nog.','in de lente§Dat staat niet in de tekst.','in de winter§Dat staat niet in de tekst.'],
- ['afleiden','Wat zegt de tekst over de wielen van de trekker?','Ze zijn heel groot.','Ze zijn kapot en kunnen niet meer.§Daar staat niets over in de tekst.','Ze zijn klein en passen in je hand.§Ze zijn hoger dan Tim.','Ze zijn rood en vallen meteen op.§Daar staat niets over in de tekst.'],
+ ['afleiden','Wat staat er over de wielen?','Ze zijn heel groot.','Ze zijn kapot en kunnen niet meer.§Daar staat niets over in de tekst.','Ze zijn klein en passen in je hand.§Ze zijn hoger dan Tim.','Ze zijn rood en vallen meteen op.§Daar staat niets over in de tekst.'],
  ['hoofdzaak','Waar gaat de tekst over?','hoe boer Ali aardappels verbouwt','hoe Tim leert fietsen§Daar staat niets over in de tekst.','hoe snel een trekker rijdt§Daar staat niets over in de tekst.','wat Tim eet§Daar staat niets over in de tekst.']]});
 
 // ---------- Niveau 3 (groep 5) · thema's: water, uitvindingen ----------
@@ -6391,20 +6393,20 @@ TEKST(3,{titel:'Waar komt regen vandaan?',tekst:['Als de zon schijnt, wordt het 
  ['afleiden','Waarom zegt de tekst: "Zo begint alles opnieuw"?','Het water gaat steeds rond.','Het stopt met regenen en blijft droog.§Het gaat juist steeds door.','De zon gaat onder en het wordt donker.§Daar gaat het niet over.','Er komt steeds nieuw water bij in zee.§Het is steeds hetzelfde water.'],
  ['hoofdzaak','Wat is de hoofdgedachte?','Water gaat steeds rond tussen zee, lucht en land.','Wolken zijn wit en drijven hoog in de lucht.§Daar staat niets over in de tekst.','De zon is heel heet en staat heel ver weg.§De zon is een klein stukje van het verhaal.','Rivieren zijn lang en stromen allemaal naar zee.§Rivieren worden alleen kort genoemd.']]});
 TEKST(3,{titel:'De dijk',tekst:['Een groot deel van Nederland ligt lager dan de zee. Toch blijven onze voeten droog. Dat komt door de dijken. Een dijk is een lange, hoge wal van zand en klei. Er groeit gras op, zodat de dijk stevig blijft. Schapen eten dat gras kort. Mensen controleren de dijken vaak. Want als er een gat in komt, kan het land onder water lopen.'],vragen:[
- ['kritisch','Is "Een groot deel van Nederland ligt lager dan de zee" een feit of een mening?','een feit','een mening§Dit kun je nagaan: het is een feit.','een vraag§Er staat geen vraagteken.','een grap§Het is serieuze informatie.'],
+ ['kritisch','"Een groot deel van Nederland ligt lager dan de zee." Is dat een feit of een mening?','een feit','een mening§Dit kun je nagaan: het is een feit.','een vraag§Er staat geen vraagteken.','een grap§Het is serieuze informatie.'],
  ['letterlijk','Waarvan is een dijk gemaakt?','zand en klei','stenen en hout§Lees de vierde zin nog eens.','beton en ijzer§Dat staat niet in de tekst.','gras en water§Gras groeit erop, maar de dijk is van zand en klei.'],
  ['letterlijk','Wie eten het gras op de dijk kort?','schapen','koeien§Lees de tekst nog eens.','paarden§Dat staat niet in de tekst.','konijnen§Dat staat niet in de tekst.'],
  ['verbanden','"Toch blijven onze voeten droog." Wat betekent <b>toch</b> hier?','Je zou het niet verwachten, maar het is zo.','Daarom: het is een reden.§Toch geeft een tegenstelling, geen reden.','Daarna: het komt erna.§Toch zegt niets over de tijd.','Bijvoorbeeld: het is een voorbeeld.§Toch geeft geen voorbeeld.'],
  ['afleiden','Waarom controleren mensen de dijken vaak?','Een gat in een dijk is gevaarlijk.','Ze tellen de schapen op de dijk.§De laatste zin geeft de reden.','Ze maaien het gras voor de koeien.§Dat doen de schapen.','Ze willen er graag lekker wandelen.§Daar staat niets over in de tekst.'],
  ['hoofdzaak','Waar gaat de tekst over?','hoe dijken ons droog houden','schapen op de boerderij§Schapen zijn een klein stukje van de tekst.','een vakantie aan zee§Daar staat niets over in de tekst.','hoe je zelf klei maakt§Daar staat niets over in de tekst.']]});
-TEKST(3,{titel:'Water uit de kraan',tekst:['Als je de kraan opendraait, komt er schoon water uit. Maar hoe komt dat water daar? Het drinkwaterbedrijf haalt water uit de grond of uit een rivier. Dat water is nog niet schoon. Daarom wordt het gezuiverd. Zand en kleine beestjes worden eruit gehaald. Daarna gaat het water door lange buizen onder de straat naar jouw huis. In Nederland kun je het water uit de kraan gewoon drinken.'],vragen:[
+TEKST(3,{titel:'Water uit de kraan',tekst:['Als je de kraan opendraait, komt er schoon water uit. Maar hoe komt dat water daar? Het drinkwaterbedrijf haalt water uit de grond of uit een rivier. Dat water is nog niet schoon. Daarom wordt het gezuiverd. Zand en kleine beestjes worden eruit gehaald. Daarna gaat het water door lange buizen naar jouw huis. In Nederland kun je het water uit de kraan gewoon drinken.'],vragen:[
  ['kritisch','Waarom staat er "Maar hoe komt dat water daar?" in de tekst?','om je nieuwsgierig te maken','omdat de schrijver het zelf niet weet§Hij legt het juist uit.','omdat je moet antwoorden in de les§Het is geen opdracht.','om te zeggen dat kraanwater vies is§De tekst zegt dat het schoon is.'],
  ['letterlijk','Waar haalt het drinkwaterbedrijf het water vandaan?','uit de grond of uit een rivier','uit de zee bij het strand§Lees de derde zin nog eens.','uit de regenton in de tuin§Dat staat niet in de tekst.','uit de winkel in de stad§Dat staat niet in de tekst.'],
  ['letterlijk','Hoe komt het water bij jouw huis?','door buizen onder de straat','met een grote vrachtwagen§Lees de op een na laatste zin.','met de regen uit de lucht§Dat staat niet in de tekst.','in flessen uit de winkel§Dat staat niet in de tekst.'],
  ['verbanden','"Daarom wordt het gezuiverd." Waarom?','Omdat het water nog niet schoon is.','Omdat het water koud is.§Lees de zin ervoor.','Omdat het water uit de kraan komt.§Daarom verwijst naar de zin ervoor.','Omdat het water lekker is.§Lees de zin ervoor.'],
  ['afleiden','Wat betekent <b>zuiveren</b> in deze tekst?','schoonmaken','warm maken§Er worden zand en beestjes uit gehaald.','opdrinken§Dat gebeurt pas later.','verkopen§Daar staat niets over in de tekst.'],
- ['hoofdzaak','Wat is de hoofdgedachte?','Water uit de kraan wordt schoongemaakt en komt via buizen naar je huis.','Rivieren in Nederland zijn vies, dus je mag er niet uit drinken.§Dat is maar een klein stukje.','Je moet altijd zuinig zijn met water uit de kraan.§Daar staat niets over in de tekst.','In Nederland regent het zo veel dat we genoeg water hebben.§Daar staat niets over in de tekst.']]});
-TEKST(3,{titel:'De eerste fiets',tekst:['De eerste fiets had geen trappers. Hij werd in 1817 bedacht door Karl Drais uit Duitsland. Hij was van hout. Je zat erop en duwde jezelf vooruit met je voeten, net als op een loopfiets. Later kwamen er trappers bij. Nog later kreeg de fiets een ketting en banden met lucht. Nu zijn er in Nederland meer fietsen dan mensen.'],vragen:[
+ ['hoofdzaak','Wat is de hoofdgedachte?','Kraanwater wordt schoongemaakt en komt via buizen naar je huis.','Rivieren in Nederland zijn vies, dus je mag er niet uit drinken.§Dat is maar een klein stukje.','Je moet altijd zuinig zijn met water uit de kraan.§Daar staat niets over in de tekst.','In Nederland regent het zo veel dat we genoeg water hebben.§Daar staat niets over in de tekst.']]});
+TEKST(3,{titel:'De eerste fiets',tekst:['De eerste fiets had geen trappers. Hij werd in 1817 bedacht door Karl Drais uit Duitsland. Hij was van hout. Je zat erop en duwde jezelf vooruit met je voeten. Net als op een loopfiets. Later kwamen er trappers bij. Nog later kreeg de fiets een ketting en banden met lucht. Nu zijn er in Nederland meer fietsen dan mensen.'],vragen:[
  ['kritisch','Welke zin is een mening?','Een fiets met trappers is het fijnst.','De eerste fiets was van hout.§Dat is een feit: je kunt het nagaan.','Karl Drais kwam uit Duitsland.§Dat is een feit: je kunt het nagaan.','Later kwamen er trappers bij.§Dat is een feit: je kunt het nagaan.'],
  ['letterlijk','Waarvan was de eerste fiets gemaakt?','van hout','van ijzer§Lees de derde zin nog eens.','van plastic§Dat staat niet in de tekst.','van glas§Dat staat niet in de tekst.'],
  ['letterlijk','Hoe kwam je vooruit op de eerste fiets?','door te duwen met je voeten','door te trappen op pedalen§De eerste fiets had nog geen trappers.','met een kleine motor erop§Dat staat niet in de tekst.','met een ketting aan het wiel§De ketting kwam pas later.'],
@@ -6427,7 +6429,7 @@ TEKST(3,{titel:'De rits',tekst:['Kijk eens naar je jas. Grote kans dat er een ri
  ['hoofdzaak','Waar gaat de tekst over?','hoe een rits werkt','hoe je een jas het best wast§Daar staat niets over in de tekst.','waar knopen vandaan komen§Knopen worden alleen even genoemd.','wat je in de winter aantrekt§Daar gaat de tekst niet over.']]});
 
 // ---------- Niveau 4 (groep 6) · thema's: de ruimte, gezond eten ----------
-TEKST(4,{titel:'De maan',tekst:['De maan draait om de aarde. Hij doet er ongeveer een maand over om één rondje te maken. De maan geeft zelf geen licht. Wat wij zien, is zonlicht dat op de maan schijnt.','Daarom lijkt de maan steeds van vorm te veranderen. Soms zie je een dun sikkeltje, soms een volle, ronde maan. De maan zelf blijft natuurlijk gewoon rond.','In 1969 liepen er voor het eerst mensen op de maan. Hun voetstappen staan er nog steeds, want op de maan waait geen wind.'],vragen:[
+TEKST(4,{titel:'De maan',tekst:['De maan draait om de aarde. Hij doet er ongeveer een maand over om één rondje te maken. De maan geeft zelf geen licht. Wat wij zien, is zonlicht dat op de maan schijnt.','Daarom lijkt de maan steeds van vorm te veranderen. Soms zie je een dun sikkeltje, soms een volle, ronde maan. De maan zelf blijft natuurlijk gewoon rond.','In 1969 liepen er voor het eerst mensen op de maan. Hun voetstappen staan er nog steeds. Op de maan waait geen wind.'],vragen:[
  ['letterlijk','Hoe lang doet de maan over één rondje om de aarde?','ongeveer een maand','ongeveer een dag§Lees de tweede zin.','ongeveer een jaar§Dat staat niet in de tekst.','ongeveer een week§Dat staat niet in de tekst.'],
  ['letterlijk','Wanneer liepen er voor het eerst mensen op de maan?','in 1969','in 1869§Lees de laatste alinea nog eens.','in 1996§Lees het jaartal precies.','in 2001§Dat staat niet in de tekst.'],
  ['verbanden','"Daarom lijkt de maan steeds van vorm te veranderen." Waarom?','We zien alleen het deel dat door de zon wordt beschenen.','De maan wordt elke nacht echt een stukje kleiner.§De maan blijft rond.','Er waait veel wind over de maan heen.§Er waait juist geen wind.','Mensen hebben in 1969 op de maan gelopen.§Dat heeft niets met de vorm te maken.'],
@@ -6442,16 +6444,16 @@ TEKST(4,{titel:'André Kuipers in de ruimte',tekst:['André Kuipers is een Neder
 TEKST(4,{titel:'Planeten',tekst:['Om de zon draaien acht planeten. Mercurius staat het dichtst bij de zon. Daar is het overdag gloeiend heet. Neptunus staat het verst weg. Daar is het ijskoud.','De aarde is de derde planeet vanaf de zon. Het is niet te warm en niet te koud. Er is vloeibaar water. Daardoor kan er leven zijn.','Jupiter is de grootste planeet. Je zou er meer dan duizend aardes in kunnen stoppen. Toch kun je er niet op staan: Jupiter bestaat vooral uit gas.'],vragen:[
  ['letterlijk','Welke planeet staat het dichtst bij de zon?','Mercurius','Neptunus§Neptunus staat het verst weg.','de aarde§De aarde is de derde.','Jupiter§Jupiter is de grootste.'],
  ['letterlijk','Waarom kun je niet op Jupiter staan?','Jupiter bestaat vooral uit gas.','Jupiter is veel te heet om op te staan.§Lees de laatste zin.','Jupiter is te klein om op te staan.§Jupiter is juist de grootste.','Er is op Jupiter helemaal geen water.§Lees de laatste zin.'],
- ['verbanden','"Daardoor kan er leven zijn." Waardoor?','doordat er vloeibaar water is en het niet te warm of te koud is','doordat de aarde de derde planeet vanaf de zon is§Dat alleen is niet genoeg; lees de zinnen ervoor.','doordat Jupiter zo groot is en de aarde beschermt§Dat gaat over Jupiter.','doordat het op Mercurius veel te heet is om te wonen§Dat gaat over Mercurius.'],
+ ['verbanden','"Daardoor kan er leven zijn." Waardoor?','doordat er vloeibaar water is en het niet te heet is','doordat de aarde de derde planeet vanaf de zon is§Dat alleen is niet genoeg; lees de zinnen ervoor.','doordat Jupiter zo groot is en de aarde beschermt§Dat gaat over Jupiter.','doordat het op Mercurius veel te heet is om te wonen§Dat gaat over Mercurius.'],
  ['afleiden','Waar is het waarschijnlijk kouder: op Mercurius of op Neptunus?','op Neptunus, want die staat het verst van de zon','op Mercurius, want die is het kleinst§Mercurius is juist gloeiend heet.','overal even koud, want de ruimte is koud§De tekst noemt verschillen.','dat kun je met deze tekst niet weten§De tekst noemt het: ijskoud op Neptunus.'],
  ['kritisch','Wat wil de schrijver met deze tekst?','informeren over planeten','overtuigen dat je naar Jupiter moet§De schrijver geeft geen mening.','amuseren met een grappig verhaal§Het is een tekst met informatie.','uitleggen hoe je een telescoop bouwt§Daar staat niets over in de tekst.']]});
-TEKST(4,{titel:'De Schijf van Vijf',tekst:['Het Voedingscentrum heeft de Schijf van Vijf gemaakt. Dat is een cirkel met vijf vakken. Elk vak staat voor een soort eten dat je elke dag nodig hebt.','In de vakken staan bijvoorbeeld groente en fruit, brood en aardappels, en zuivel zoals melk en kaas. Er is ook een vak voor smeer- en kookvetten. Het vijfde vak is voor drinken, vooral water.','Snoep, chips en frisdrank staan niet in de schijf. Die mag je af en toe eten of drinken, maar je hebt ze niet nodig om gezond te blijven.'],vragen:[
+TEKST(4,{titel:'De Schijf van Vijf',tekst:['Het Voedingscentrum heeft de Schijf van Vijf gemaakt. Dat is een cirkel met vijf vakken. Elk vak staat voor een soort eten dat je elke dag nodig hebt.','In de vakken staan bijvoorbeeld groente, fruit, brood en aardappels. Ook zuivel zoals melk en kaas. Er is ook een vak voor smeer- en kookvetten. Het vijfde vak is voor drinken, vooral water.','Snoep, chips en frisdrank staan niet in de schijf. Die mag je af en toe eten of drinken. Je hebt ze niet nodig om gezond te blijven.'],vragen:[
  ['letterlijk','Wie heeft de Schijf van Vijf gemaakt?','het Voedingscentrum','de dokter bij jou in de buurt§Lees de eerste zin.','de supermarkt om de hoek§Dat staat niet in de tekst.','de school waar je op zit§Dat staat niet in de tekst.'],
  ['letterlijk','Wat staat er in het vijfde vak?','drinken, vooral water','snoep en koek§Snoep staat juist niet in de schijf.','vlees en vis§Lees alinea 2 nog eens.','chips en zoute pinda\'s§Chips staan niet in de schijf.'],
- ['verbanden','"Die mag je af en toe eten of drinken." Waar verwijst <b>die</b> naar?','snoep, chips en frisdrank','de vijf vakken in de schijf§Lees de zin ervoor.','groente en fruit§Die eet je elke dag.','het Voedingscentrum§Lees de zin ervoor.'],
+ ['verbanden','"Die mag je af en toe eten." Waar verwijst <b>die</b> naar?','snoep, chips en frisdrank','de vijf vakken in de schijf§Lees de zin ervoor.','groente en fruit§Die eet je elke dag.','het Voedingscentrum§Lees de zin ervoor.'],
  ['afleiden','Wat past het best bij de Schijf van Vijf?','een boterham met kaas en een appel','een grote zak chips§Chips staan niet in de schijf.','een blikje frisdrank met prik§Frisdrank staat niet in de schijf.','een reep melkchocola§Snoep staat niet in de schijf.'],
  ['kritisch','Is "Snoep is lekker" een feit of een mening?','een mening','een feit§Niet iedereen vindt dat; je kunt het niet controleren.','het staat in de tekst§Die zin staat niet in de tekst.','een regel van het Voedingscentrum§Het Voedingscentrum zegt niets over lekker.']]});
-TEKST(4,{titel:'Verstopte suiker',tekst:['In veel eten zit suiker, ook als het niet zoet smaakt. Er zit bijvoorbeeld suiker in ketchup, in sommige soorten brood en in pakjes soep.','Op de verpakking staat wat erin zit. Maar suiker heeft soms een andere naam, zoals glucosestroop of dextrose. Daardoor zie je het niet meteen.','Te veel suiker is slecht voor je tanden. Ook kun je er te zwaar van worden. Daarom is het slim om op het etiket te kijken.'],vragen:[
+TEKST(4,{titel:'Verstopte suiker',tekst:['In veel eten zit suiker, ook als het niet zoet smaakt. Er zit bijvoorbeeld suiker in ketchup, in brood en in pakjes soep.','Op de verpakking staat wat erin zit. Maar suiker heeft soms een andere naam, zoals glucosestroop of dextrose. Daardoor zie je het niet meteen.','Te veel suiker is slecht voor je tanden. Ook kun je er te zwaar van worden. Daarom is het slim om op het etiket te kijken.'],vragen:[
  ['letterlijk','In welk eten zit volgens de tekst ook suiker?','ketchup','komkommer§Dat staat niet in de tekst.','water§Dat staat niet in de tekst.','eieren§Dat staat niet in de tekst.'],
  ['letterlijk','Welke andere naam voor suiker noemt de tekst?','glucosestroop','keukenzout§Zout is geen suiker.','aardappelzetmeel§Dat staat niet in de tekst.','vitaminepil§Dat staat niet in de tekst.'],
  ['verbanden','"Daardoor zie je het niet meteen." Waardoor?','doordat suiker soms een andere naam heeft','doordat de verpakking erg klein is§Lees de zin ervoor.','doordat ketchup rood is en geen wit§Lees de zin ervoor.','doordat suiker altijd wit van kleur is§Lees de zin ervoor.'],
@@ -6460,7 +6462,7 @@ TEKST(4,{titel:'Verstopte suiker',tekst:['In veel eten zit suiker, ook als het n
 TEKST(4,{titel:'Waarom ontbijten?',tekst:['Na een nacht slapen heeft je lichaam al uren niets gegeten. Een ontbijt geeft je weer energie voor de ochtend.','Kinderen die ontbijten, kunnen zich vaak beter concentreren op school. Ze hebben ook minder snel trek in snoep tussendoor.','Een goed ontbijt hoeft niet ingewikkeld te zijn. Een volkorenboterham met kaas en een glas melk is al prima. Heb je weinig tijd? Neem dan een banaan mee voor onderweg.'],vragen:[
  ['letterlijk','Wat is volgens de tekst een prima ontbijt?','een volkorenboterham met kaas en een glas melk','een grote zak chips met een blikje cola§Dat staat niet in de tekst.','een stuk taart met slagroom§Dat staat niet in de tekst.','niets eten en alleen thee drinken§De tekst raadt ontbijten juist aan.'],
  ['letterlijk','Wat kun je meenemen als je weinig tijd hebt?','een banaan','een koekje§Lees de laatste zin.','een appel§Lees de laatste zin precies.','een broodje kaas§Lees de laatste zin.'],
- ['verbanden','Welk woord in alinea 2 laat zien dat er nog een voordeel komt?','ook','na§Lees alinea 2 nog eens.','maar§Maar geeft een tegenstelling.','toch§Toch geeft een tegenstelling.'],
+ ['verbanden','Welk woord in alinea 2 laat een extra voordeel zien?','ook','na§Lees alinea 2 nog eens.','maar§Maar geeft een tegenstelling.','toch§Toch geeft een tegenstelling.'],
  ['afleiden','Waarom heb je \'s ochtends energie nodig?','Je hebt de hele nacht niets gegeten.','Je hebt gisteravond veel gesnoept.§Daar staat niets over in de tekst.','Je moet vroeg naar bed om te slapen.§Daar gaat de tekst niet over.','De ochtend is altijd heel erg kort.§Lees alinea 1 nog eens.'],
  ['kritisch','Wat is het standpunt van de schrijver?','Ontbijten is belangrijk.','Ontbijten is niet nodig.§De schrijver vindt het juist belangrijk.','Bananen zijn het lekkerst.§Dat zegt de schrijver niet.','Je moet altijd melk drinken.§Dat zegt de schrijver niet.']]});
 
@@ -6471,7 +6473,7 @@ TEKST(5,{titel:'De watersnoodramp',tekst:['In de nacht van 31 januari op 1 febru
  ['verbanden','"Zo begon de bouw van de Deltawerken." Wat is het verband met de zin ervoor?','gevolg','tegenstelling§Er staat geen tegenstelling.','voorbeeld§De Deltawerken zijn geen voorbeeld van de ramp.','opsomming§Er wordt niets opgesomd.'],
  ['afleiden','Waarom waren de gevolgen \'s nachts extra erg?','Veel mensen sliepen en konden niet op tijd vluchten.','\'s Nachts is het water veel kouder dan overdag.§Daar staat niets over in de tekst.','\'s Nachts waren er nog helemaal geen dijken.§De dijken waren er wel, maar braken door.','\'s Nachts was het springtij al lang voorbij.§Het was juist springtij.'],
  ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','Na de ramp van 1953 kwamen de Deltawerken.','Zeeland is een mooie provincie met veel water.§Daar gaat de tekst niet over.','Springtij komt ongeveer twee keer per maand voor.§Daar staat niets over in de tekst.','Veel dieren konden in 1953 niet goed zwemmen.§Dat staat niet in de tekst.']]});
-TEKST(5,{titel:'De Deltawerken',tekst:['Na de watersnoodramp van 1953 begon Nederland aan de Deltawerken. Dat is een reeks dammen, sluizen en stormvloedkeringen in Zeeland en Zuid-Holland.','Een bekend deel is de Oosterscheldekering. Normaal staan de schuiven open. Zo kan het zeewater in en uit stromen en blijft de natuur in de Oosterschelde bestaan. Alleen bij zware storm gaan de schuiven dicht.','Het laatste grote deel was de Maeslantkering bij Rotterdam. Die was in 1997 klaar. De twee armen zijn elk ongeveer zo lang als de Eiffeltoren hoog is.'],vragen:[
+TEKST(5,{titel:'De Deltawerken',tekst:['Na de watersnoodramp van 1953 begon Nederland aan de Deltawerken. Dat is een reeks dammen, sluizen en stormvloedkeringen in Zeeland en Zuid-Holland.','Een bekend deel is de Oosterscheldekering. Normaal staan de schuiven open. Zo kan het zeewater in en uit stromen. Zo blijft de natuur in de Oosterschelde bestaan. Alleen bij zware storm gaan de schuiven dicht.','Het laatste grote deel was de Maeslantkering bij Rotterdam. Die was in 1997 klaar. De twee armen zijn elk ongeveer zo lang als de Eiffeltoren hoog is.'],vragen:[
  ['letterlijk','Wanneer gaan de schuiven van de Oosterscheldekering dicht?','bij zware storm','elke nacht als het donker is§Lees alinea 2 nog eens.','in de winter als het koud is§Dat staat niet in de tekst.','nooit, ze blijven altijd open§Bij zware storm gaan ze wel dicht.'],
  ['letterlijk','Waar ligt de Maeslantkering?','bij Rotterdam','bij Amsterdam§Lees alinea 3.','in de Oosterschelde§Daar ligt de Oosterscheldekering.','bij Parijs§De Eiffeltoren is alleen een vergelijking.'],
  ['verbanden','"Zo kan het zeewater in en uit stromen." Waar verwijst <b>zo</b> naar?','dat de schuiven normaal openstaan','dat er storm is§Bij storm gaan de schuiven juist dicht.','dat de ramp in 1953 was§Lees de zin ervoor.','dat de kering in Zeeland ligt§Lees de zin ervoor.'],
@@ -6483,7 +6485,7 @@ TEKST(5,{titel:'De Afsluitdijk',tekst:['Vroeger lag midden in Nederland een binn
  ['verbanden','"Daardoor verdwenen zoutwatervissen." Waardoor?','doordat het water zoet werd','doordat er een snelweg kwam§Lees de zin ervoor.','doordat het stormde§Lees de zin ervoor.','doordat er een fietspad is§Lees de zin ervoor.'],
  ['afleiden','Waarom werd de Afsluitdijk gebouwd?','om het land tegen overstromingen te beschermen','om een nieuwe snelweg aan te leggen§De weg is er, maar de eerste alinea noemt het echte probleem.','om er langs het water te kunnen fietsen§Dat is niet de reden.','om meer vis te kunnen vangen in zee§Daar staat niets over in de tekst.'],
  ['hoofdzaak','Welke titel past ook bij de tekst?','Van zoute zee naar zoet meer','Fietsen in Friesland§Het fietspad is maar een klein stukje.','Vissen vangen voor beginners§Daar gaat de tekst niet over.','De Waddenzee§Die wordt alleen genoemd.']]});
-TEKST(5,{titel:'Plasticsoep',tekst:['Elk jaar komt er veel plastic in zee terecht. Het waait uit vuilnisbakken, wordt weggegooid op straat of spoelt mee met rivieren. In de oceaan drijft het plastic soms samen op grote plekken. Mensen noemen dat plasticsoep.','Plastic vergaat bijna niet. Het valt wel in steeds kleinere stukjes uiteen: microplastics. Vissen en vogels zien die stukjes aan voor eten. Ze krijgen er een volle maag van, maar geen voeding.','Je kunt zelf helpen door minder plastic te gebruiken en je afval in de goede bak te gooien.'],vragen:[
+TEKST(5,{titel:'Plasticsoep',tekst:['Elk jaar komt er veel plastic in zee terecht. Het waait uit vuilnisbakken, wordt weggegooid op straat of spoelt mee met rivieren. In de oceaan drijft het plastic soms samen op grote plekken. Mensen noemen dat plasticsoep.','Plastic vergaat bijna niet. Het valt wel in steeds kleinere stukjes uiteen: microplastics. Vissen en vogels zien die stukjes aan voor eten. Ze krijgen er een volle maag van, maar geen voeding.','Je kunt zelf helpen. Gebruik minder plastic en gooi je afval in de goede bak.'],vragen:[
  ['letterlijk','Wat zijn microplastics?','heel kleine stukjes plastic','vissen die plastic eten§Lees alinea 2 nog eens.','nieuwe flessen§Dat staat niet in de tekst.','plastic dat snel vergaat§Plastic vergaat juist bijna niet.'],
  ['letterlijk','Hoe komt plastic in zee? Noem wat de tekst zegt.','het waait of spoelt erin','vissen nemen het van het strand mee§Lees alinea 1 nog eens.','schepen gooien het er expres in§Dat staat niet in de tekst.','het groeit vanzelf in zee§Plastic groeit niet.'],
  ['verbanden','"Ze krijgen er een volle maag van, maar geen voeding." Wat laat <b>maar</b> zien?','een tegenstelling','een reden voor iets§Maar geeft geen reden.','een voorbeeld ervan§Maar geeft geen voorbeeld.','een gevolg ervan§Maar geeft een tegenstelling.'],
@@ -6514,7 +6516,7 @@ TEKST(6,{titel:'Reclame van influencers',tekst:['Veel jongeren volgen influencer
  ['verbanden','"Toch gebeurt dat niet altijd." Wat laat <b>toch</b> zien?','Het gebeurt niet altijd, terwijl het wel moet.','Het is de reden waarom de regel er is.§Toch geeft een tegenstelling.','Het is een voorbeeld van een goede reclame.§Toch geeft een tegenstelling.','Het is de conclusie van de hele tekst.§Toch geeft een tegenstelling.'],
  ['afleiden','Waarom is reclame van influencers lastig te herkennen?','Het voelt als een gewoon gesprek met een vriend.','Het filmpje is altijd heel erg kort.§Daar staat niets over in de tekst.','Het filmpje is meestal in het Engels.§Daar staat niets over in de tekst.','Influencers liegen eigenlijk altijd tegen je.§Dat zegt de tekst niet.'],
  ['hoofdzaak','Wat is de hoofdgedachte?','Influencers maken vaak reclame, en dat is niet altijd goed te zien.','Influencers verdienen veel geld met filmpjes op internet.§Dat is een detail.','TikTok is een populaire app onder jongeren in Nederland.§Dat is een detail.','Je moet nooit influencers volgen, want ze zijn niet eerlijk.§Dat zegt de schrijver niet.'],
- ['kritisch','Is "Een filmpje voelt als een gewoon gesprek met een vriend" een feit of een mening?','een mening','een feit§Of iets zo voelt, kun je niet controleren.','een regel§Het is geen regel.','een reclame§Het is een uitspraak van de schrijver.']]});
+ ['kritisch','"Een filmpje voelt als een gewoon gesprek met een vriend." Is dat een feit of een mening?','een mening','een feit§Of iets zo voelt, kun je niet controleren.','een regel§Het is geen regel.','een reclame§Het is een uitspraak van de schrijver.']]});
 TEKST(6,{titel:'Schermen en slaap',tekst:['Veel kinderen kijken vlak voor het slapengaan nog op hun telefoon of tablet. Dat lijkt onschuldig, maar het kan je slaap verstoren.','Een scherm geeft blauw licht. Dat licht lijkt op daglicht. Je hersenen denken daardoor dat het nog dag is, en je wordt later moe. Bovendien houden spannende filmpjes of berichten je hoofd bezig.','Slaapdeskundigen raden daarom aan om een uur voor het slapen geen scherm meer te gebruiken. Lees liever een boek of luister naar rustige muziek.'],vragen:[
  ['letterlijk','Hoe lang voor het slapen raden deskundigen aan om geen scherm meer te gebruiken?','een uur','tien minuten§Lees alinea 3.','twee uur§Lees alinea 3.','de hele avond§Lees alinea 3.'],
  ['verbanden','Welk woord in alinea 2 geeft aan dat er een tweede reden komt?','bovendien','daardoor§Daardoor geeft een gevolg.','maar§Maar geeft een tegenstelling.','dat§Dat is een verwijswoord.'],
@@ -6767,6 +6769,11 @@ TEKST(9,{titel:'De verhuizing van oma',tekst:['Oma had zestig jaar in het huis a
 // BEWIJS(niv, titel, [[vraag, stukje uit de goede zin, uitleg bij fout (mag leeg)], …])
 // Het stukje moet in precies één zin van die tekst staan (controleer.js en de opbouw hieronder bewaken dat).
 const BEWIJSVRAGEN=[];
+function bewijsVraag(q){
+  let m=q.match(/^Klik op de zin waaruit blijkt (.*?)\.?$/); if(m) return 'Waaruit blijkt '+m[1]+'?';
+  m=q.match(/^Klik op de zin die (uitlegt|zegt|verklaart|laat zien|onderbouwt|noemt) (.*?)\.?$/); if(m) return 'Welke zin '+(m[1]==='uitlegt'?'legt uit':m[1])+' '+m[2]+'?';
+  return q.replace(/^Klik op de zin/,'Klik op de zin') }
+const bewijsZin=q0=>{ const q=bewijsVraag(q0); return /^Klik/.test(q)?q:'Zoek het bewijs in de tekst. '+q };
 function BEWIJS(niv,titel,vragen){ vragen.forEach(q=>BEWIJSVRAGEN.push({niv,titel,vraag:q[0],stuk:q[1],uitleg:q[2]||''})) }
 function bewijsZinnen(a){ return String(a).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').split(/(?<=[.!?…]["”’']?)\s+(?=["“‘'(]?[A-Z0-9ÉÜ])/).map(z=>z.trim()).filter(Boolean) }
 function bewijsLeerdoelen(){
@@ -6781,32 +6788,33 @@ function bewijsLeerdoelen(){
     });
     if(pool.length<3) continue;
     L({id:`L${niv}.bewijs`,niv,dom:'L',sub:'bewijs',naam:'Bewijs zoeken in de tekst',ctx:true,
-      uitleg:'Lees eerst de vraag. Zoek dan in de tekst de zin die het antwoord bewijst. Lees die zin nog eens: staat het er echt? Klik dan op die zin.',
+      uitleg:'Lees eerst de vraag. Zoek dan de zin met het bewijs. Lees die zin nog eens. Staat het er echt? Klik dan op die zin.',
       gen:r=>Object.assign({},r.pick(pool)),
-      vraag:v=>v.vraag.replace(/^Klik op de zin/,'Zoek de zin')+' Welke zin is het?',
+      // korte zinnen (leesnorm): "Zoek het bewijs in de tekst." + een directe vraag
+      vraag:v=>bewijsZin(v.vraag),
       tekst:v=>{ const t=TEKSTEN.find(x=>x.niv===niv&&x.titel===v.titel); return tekstHtml(t,niv>=5) },
       // meerkeuze (voor toetsen): de goede zin en drie andere zinnen uit dezelfde tekst, het dichtst erbij
       opties:v=>{ const g=v.goed[0]; const ander=v.woorden.map((z,i)=>i).filter(i=>i!==g&&v.woorden[i].length>=12).sort((a,b)=>Math.abs(a-g)-Math.abs(b-g)||a-b).slice(0,3);
-        return [[esc(v.woorden[g]),true]].concat(ander.map(i=>[esc(v.woorden[i]),false,'Deze zin bewijst dat niet. Lees de vraag nog eens en zoek het bewijs in de tekst.','letterlijk'])) },
-      tik:v=>({vraag:v.vraag,titel:v.titel,woorden:v.woorden,alineas:v.alineas,goed:v.goed,tag:'letterlijk',
+        return [[esc(v.woorden[g]),true]].concat(ander.map(i=>[esc(v.woorden[i]),false,'Deze zin bewijst dat niet. Lees de vraag nog eens. Zoek het bewijs.','letterlijk'])) },
+      tik:v=>({vraag:bewijsZin(v.vraag),titel:v.titel,woorden:v.woorden,alineas:v.alineas,goed:v.goed,tag:'letterlijk',
         uitleg:'Zoek het bewijs in de tekst. '+(v.uitleg||'De goede zin is nu groen: lees hem nog eens.')}),
       goedUitleg:v=>'Goed gezocht: in deze zin staat het bewijs.'});
   }
 }
 
 // ---------- niveau 2 (groep 4) ----------
-BEWIJS(2,'Het nest',[['Klik op de zin waaruit blijkt hoeveel eitjes er in het nest liggen.','vier blauwe eitjes'],['Klik op de zin waaruit blijkt waarom de jonkies piepen.','want ze hebben honger']]);
+BEWIJS(2,'Het nest',[['Klik op de zin waaruit blijkt hoeveel eitjes er zijn.','vier blauwe eitjes'],['Klik op de zin waaruit blijkt waarom de jonkies piepen.','want ze hebben honger']]);
 BEWIJS(2,'Daan is ziek',[['Klik op de zin waaruit blijkt dat Daan zich verveelt.','Daan vindt het saai']]);
 BEWIJS(2,'Hoe maak je limonade?',[['Klik op de zin die zegt wat je als eerste doet.','Pers eerst de citroen']]);
 BEWIJS(2,'Het vogelhuisje',[['Klik op de zin waaruit blijkt welke kleur het huisje krijgt.','verft het huisje groen']]);
 BEWIJS(2,'Een dag op de boerderij',[['Klik op de zin waaruit blijkt hoe de boer de koeien melkt.','met een machine']]);
 BEWIJS(2,'De verloren knuffel',[['Klik op de zin waaruit blijkt dat Noor verdrietig is.','Ze begint te huilen'],['Klik op de zin waaruit blijkt wie de knuffel terugbrengt.','De buurvrouw staat']]);
-BEWIJS(2,'Een taart voor papa',[['Klik op de zin waaruit blijkt hoelang de taart in de oven moet.','Na een half uur']]);
-BEWIJS(2,'De huisjesslak',[['Klik op de zin waaruit blijkt wat een slak doet als hij bang is.','Als hij bang is'],['Klik op de zin waaruit blijkt wanneer je veel slakken ziet.','Na een regenbui']]);
+BEWIJS(2,'Een taart voor papa',[['Klik op de zin waaruit blijkt hoelang de taart bakt.','Na een half uur']]);
+BEWIJS(2,'De huisjesslak',[['Klik op de zin waaruit blijkt wat een bange slak doet.','Als hij bang is'],['Klik op de zin waaruit blijkt wanneer je veel slakken ziet.','Na een regenbui']]);
 BEWIJS(2,'De egel slaapt',[['Klik op de zin waaruit blijkt waar de egel gaat slapen.','onder een berg bladeren']]);
-BEWIJS(2,'De eekhoorn verstopt nootjes',[['Klik op de zin waaruit blijkt hoe er een nieuwe boom kan groeien.','vergeten nootje']]);
-BEWIJS(2,'Vogels voeren',[['Klik op de zin waaruit blijkt welke vogel als eerste komt.','koolmees'],['Klik op de zin waaruit blijkt waarom vogels in de winter weinig eten hebben.','geen bessen']]);
-BEWIJS(2,'De koe geeft melk',[['Klik op de zin waaruit blijkt wat ze in de fabriek van de melk maken.','kaas en yoghurt']]);
+BEWIJS(2,'De eekhoorn verstopt nootjes',[['Klik op de zin waaruit blijkt hoe een boom groeit.','vergeten nootje']]);
+BEWIJS(2,'Vogels voeren',[['Klik op de zin waaruit blijkt welke vogel als eerste komt.','koolmees'],['Klik op de zin waaruit blijkt waarom vogels honger hebben.','geen bessen']]);
+BEWIJS(2,'De koe geeft melk',[['Klik op de zin waaruit blijkt wat de fabriek maakt.','kaas en yoghurt']]);
 BEWIJS(2,'Eieren rapen',[['Klik op de zin waaruit blijkt hoeveel eieren Sara vindt.','negen eieren'],['Klik op de zin waaruit blijkt dat een ei net gelegd is.','nog warm']]);
 BEWIJS(2,'De trekker',[['Klik op de zin waaruit blijkt hoe groot de trekker is.','hoger dan Tim']]);
 
@@ -6828,12 +6836,12 @@ BEWIJS(4,'Vulkanen',[['Klik op de zin die uitlegt waarom een vulkaan steeds hoge
 BEWIJS(4,'Het geheim van de zolder',[['Klik op de zin waaruit blijkt dat Mees bang is.','Zijn hart bonsde'],['Klik op de zin waaruit blijkt waarom Mees het nog niet vertelt.','niet weg zouden worden gejaagd']]);
 BEWIJS(4,'Moet het schoolplein groener?',[['Klik op de zin waarin de schrijver zijn mening geeft.','Ik vind dat er meer groen'],['Klik op de zin waarin de schrijver een tegenargument weerlegt.','kleren kun je wassen']]);
 BEWIJS(4,'De bibliotheekbus',[['Klik op de zin waaruit blijkt wat het kost als je te laat bent.','tien cent'],['Klik op de zin waaruit blijkt wat Joke het leukst vindt aan haar werk.','Het mooiste vind ik']]);
-BEWIJS(4,'Moeten huisdieren in de klas?',[['Klik op de zin die zegt waarom een vis beter in de klas past dan een cavia.','minder last van drukte'],['Klik op de zin waaruit blijkt dat er in de vakantie niemand voor het dier zorgt.','niemand']]);
+BEWIJS(4,'Moeten huisdieren in de klas?',[['Klik op de zin die zegt waarom een vis beter past.','minder last van drukte'],['Klik op de zin waaruit blijkt dat er in de vakantie niemand voor het dier zorgt.','niemand']]);
 BEWIJS(4,'De maan',[['Klik op de zin die uitlegt waarom de voetstappen er nog staan.','geen wind'],['Klik op de zin waaruit blijkt dat de maan zelf geen licht maakt.','geeft zelf geen licht']]);
 BEWIJS(4,'André Kuipers in de ruimte',[['Klik op de zin die uitlegt waarom de slaapzak vastzit.','Anders drijf je weg'],['Klik op de zin waaruit blijkt hoelang Kuipers de tweede keer in de ruimte was.','ruim een half jaar']]);
 BEWIJS(4,'Planeten',[['Klik op de zin die uitlegt waarom je niet op Jupiter kunt staan.','vooral uit gas'],['Klik op de zin waaruit blijkt waarom er op aarde leven kan zijn.','Daardoor kan er leven zijn']]);
 BEWIJS(4,'De Schijf van Vijf',[['Klik op de zin waaruit blijkt dat je snoep niet nodig hebt.','niet nodig om gezond'],['Klik op de zin waaruit blijkt wat er in het vijfde vak staat.','Het vijfde vak']]);
-BEWIJS(4,'Verstopte suiker',[['Klik op de zin die uitlegt waarom je suiker niet altijd meteen ziet op de verpakking.','andere naam'],['Klik op de zin waaruit blijkt dat ook hartig eten suiker kan bevatten.','ketchup']]);
+BEWIJS(4,'Verstopte suiker',[['Klik op de zin die uitlegt waarom je suiker niet meteen ziet.','andere naam'],['Klik op de zin waaruit blijkt dat ook hartig eten suiker kan bevatten.','ketchup']]);
 BEWIJS(4,'Waarom ontbijten?',[['Klik op de zin waaruit blijkt dat ontbijten helpt bij het opletten in de klas.','beter concentreren'],['Klik op de zin met een tip voor als je haast hebt.','banaan']]);
 
 // ---------- niveau 5 (groep 7) ----------
@@ -6853,7 +6861,7 @@ BEWIJS(6,'Lichtvervuiling',[['Klik op de zin die uitlegt waarom trekvogels de we
 BEWIJS(6,'De wedstrijd',[['Klik op de zin waaruit blijkt dat Isa zich helemaal concentreert.','alsof ze onder water zat'],['Klik op de zin waaruit blijkt dat de misser van vorige week Isa niet losliet.','twintig keer opnieuw'],['Klik op de zin waaruit blijkt hoe Isa de keeper misleidt.','Ze keek naar de linkerhoek']]);
 BEWIJS(6,'Brief aan de gemeente',[['Klik op de zin waarin Yara laat zien dat ze de gemeente ook begrijpt.','Ik begrijp dat het zwembad oud is'],['Klik op de zin met Yara’s eigen oplossing.','geld inzamelen'],['Klik op de zin die uitlegt waarom het andere zwembad voor ouders een probleem is.','te ver']]);
 BEWIJS(6,'Zo werkt een sluis',[['Klik op de zin waaruit blijkt wanneer de voorste deuren opengaan.','even hoog staat'],['Klik op de zin die zegt hoelang het schutten duurt.','tien tot twintig minuten']]);
-BEWIJS(6,'Nepnieuws herkennen',[['Klik op de zin met het advies als je niet zeker weet of een bericht klopt.','Deel het bericht dan niet'],['Klik op de zin die zegt waarom mensen nepnieuws verzinnen.','boos of bang']]);
+BEWIJS(6,'Nepnieuws herkennen',[['Klik op de zin met het advies voor een twijfelachtig bericht.','Deel het bericht dan niet'],['Klik op de zin die zegt waarom mensen nepnieuws verzinnen.','boos of bang']]);
 BEWIJS(6,'Reclame van influencers',[['Klik op de zin die uitlegt waarom je reclame van een influencer moeilijk herkent.','gewoon gesprek met een vriend'],['Klik op de zin waaruit blijkt dat influencers de regels niet altijd volgen.','Toch gebeurt dat niet altijd']]);
 BEWIJS(6,'Schermen en slaap',[['Klik op de zin die uitlegt waarom je door een scherm later moe wordt.','nog dag is'],['Klik op de zin met het advies van slaapdeskundigen.','een uur voor het slapen']]);
 BEWIJS(6,'Wilde bijen',[['Klik op de zin waaruit blijkt waar wilde bijen wonen.','holletje in de grond'],['Klik op de zin die uitlegt waarom het slecht gaat met wilde bijen.','minder plekken om te nestelen']]);
@@ -6986,14 +6994,14 @@ TEKST(1,{titel:'De slak',tekst:['Een slak is in de tuin. Hij is heel traag. Hij 
  ['letterlijk','Wat eet de slak?','een blad','een appel§Lees nog eens: hij eet een …','een vis§Lees nog eens: hij eet een …','een koek§Lees nog eens: hij eet een …'],
  ['afleiden','Gaat de slak snel?','nee','ja§Er staat: hij is heel traag.','heel snel§Traag is het tegenovergestelde van snel.','soms§Er staat: hij is heel traag.'],
  ['afleiden','Waar woont de slak in?','in het huis op zijn rug','in de schuur§Lees de laatste zin nog eens.','in een boom§Lees de laatste zin nog eens.','in een plas§Lees de laatste zin nog eens.']]});
-TEKST(1,{titel:'Koud',tekst:['Het is koud. Tim doet zijn muts op. Hij trekt ook zijn jas aan. Dan gaat hij naar buiten. Hij maakt een pop van sneeuw.'],vragen:[
- ['letterlijk','Wat doet Tim op zijn hoofd?','zijn muts','zijn jas§Een jas trek je aan, die gaat niet op je hoofd.','zijn bril§Lees nog eens: Tim doet zijn … op.','zijn pet§Lees nog eens: Tim doet zijn … op.'],
- ['afleiden','Wat voor weer is het?','Het sneeuwt.','Het is warm.§Er staat: het is koud.','De zon schijnt fel.§Tim maakt een pop van sneeuw.','Het waait niet.§Daar staat niets over.'],
- ['afleiden','Waarom doet Tim een muts op?','Het is koud.','Hij gaat slapen.§Hij gaat naar buiten.','Hij is jarig.§Daar staat niets over.','Hij is ziek.§Daar staat niets over.']]});
-TEKST(1,{titel:'Een kip en een ei',tekst:['Op de boerderij is een kip. De kip legt een ei. Saar pakt het ei. Ze legt het in een mand.'],vragen:[
+TEKST(1,{titel:'Koud',tekst:['Het sneeuwt. Tim doet zijn muts op. Hij trekt ook zijn jas aan. Dan gaat hij naar buiten. Hij maakt een pop van sneeuw.'],vragen:[
+ ['letterlijk','Wat doet Tim op zijn hoofd?','zijn muts','zijn jas§Een jas trek je aan.','zijn bril§Lees nog eens: Tim doet zijn … op.','zijn pet§Lees nog eens: Tim doet zijn … op.'],
+ ['afleiden','Welk seizoen is het?','de winter','de zomer§Het sneeuwt: dat is in de winter.','de lente§Het sneeuwt: dat is in de winter.'],
+ ['afleiden','Waarom doet Tim een muts op?','Het is koud.','Hij gaat slapen.§Hij gaat naar buiten in de sneeuw.','Hij is jarig.§Daar staat niets over.','Hij is ziek.§Daar staat niets over.']]});
+TEKST(1,{titel:'Een kip en een ei',tekst:['Saar is bij de koeien en de varkens. Daar woont ook een kip. De kip legt een ei. Saar pakt het ei. Ze legt het in een mand.'],vragen:[
  ['letterlijk','Wat legt de kip?','een ei','een mand§Saar legt het ei in een mand.','een veer§Lees nog eens: de kip legt een …','een steen§Lees nog eens: de kip legt een …'],
  ['letterlijk','Waar legt Saar het ei in?','in een mand','in een pan§Lees de laatste zin nog eens.','in de wei§Lees de laatste zin nog eens.','in de kast§Lees de laatste zin nog eens.'],
- ['afleiden','Waar woont de kip?','op de boerderij','in de stad§Lees de eerste zin nog eens.','in een huis§Lees de eerste zin nog eens.','in het bos§Lees de eerste zin nog eens.']]});
+ ['afleiden','Waar woont de kip?','op de boerderij','in de stad§Er zijn koeien en varkens. Waar is dat?','in een huis§Er zijn koeien en varkens. Waar is dat?','in het bos§Er zijn koeien en varkens. Waar is dat?']]});
 TEKST(1,{titel:'Jarig',tekst:['Sem is jarig. Hij is zes. Er zijn veel ballonnen. Oma geeft hem een boek. Sem roept: Wat leuk!'],vragen:[
  ['letterlijk','Hoe oud is Sem?','zes','vijf§Lees de tweede zin nog eens.','zeven§Lees de tweede zin nog eens.','tien§Lees de tweede zin nog eens.'],
  ['afleiden','Vindt Sem het boek leuk?','ja','nee§Sem roept: Wat leuk!','een beetje§Sem roept: Wat leuk!','dat staat er niet§Sem roept: Wat leuk!'],
@@ -7006,20 +7014,20 @@ WL(2,['Welk woord hoort bij 🧦?|sokken|socken§Lees goed: kk.|sokker|zokken',
  'Welke zin hoort bij 🍦☀️?|Het is warm, dus ik eet een ijsje.|Het is koud, dus ik eet een ijsje.§Kijk naar de zon: het is warm.|Het is warm, dus ik eet soep.|Het ijsje eet mij op.']);
 TEKST(2,{titel:'De mol',tekst:['Een mol woont onder de grond. Hij graaft lange gangen. Met zijn sterke voorpoten schuift hij de aarde opzij. Die aarde duwt hij naar boven. Zo zie je in het gras hoopjes aarde: molshopen. Een mol ziet bijna niets. Maar hij ruikt en voelt heel goed. Zo vindt hij wormen.'],vragen:[
  ['letterlijk','Waar woont een mol?','onder de grond','in een boom§Lees de eerste zin nog eens.','in de sloot§Lees de eerste zin nog eens.','in een hok§Lees de eerste zin nog eens.'],
- ['afleiden','Hoe weet je dat er een mol in het gras woont?','Je ziet hoopjes aarde.','Je hoort hem piepen.§Daar staat niets over.','Je ziet hem rennen.§Een mol woont onder de grond.','Het gras is geel.§Daar staat niets over.'],
+ ['afleiden','Hoe weet je dat er een mol woont?','Je ziet hoopjes aarde.','Je hoort hem piepen.§Daar staat niets over.','Je ziet hem rennen.§Een mol woont onder de grond.','Het gras is geel.§Daar staat niets over.'],
  ['afleiden','Waarom heeft een mol sterke voorpoten nodig?','om te graven','om hard te rennen§Hij graaft gangen.','om te zwemmen§Hij graaft gangen.','om in bomen te klimmen§Hij woont onder de grond.']]});
 TEKST(2,{titel:'Pannenkoeken',tekst:['Fleur en papa bakken pannenkoeken. Eerst doen ze meel in een kom. Dan doen ze er melk en een ei bij. Fleur roert tot er geen klontjes meer in zitten. Papa bakt de pannenkoeken in de pan. Fleur doet er stroop op. Ze eet er drie!'],vragen:[
  ['letterlijk','Wat doen ze eerst in de kom?','meel','melk§Die komt er pas daarna bij.','stroop§Die doet Fleur er aan het eind op.','een ei§Dat komt er pas daarna bij.'],
- ['afleiden','Vindt Fleur de pannenkoeken lekker?','ja','nee§Ze eet er drie!','dat weet je niet§Ze eet er drie, dus ze vindt ze lekker.','alleen zonder stroop§Ze doet er juist stroop op.'],
+ ['afleiden','Vindt Fleur de pannenkoeken lekker?','ja','nee§Ze eet er drie!','dat weet je niet§Ze eet er drie. Ze vindt ze lekker.','alleen zonder stroop§Ze doet er juist stroop op.'],
  ['afleiden','Waarom roert Fleur zo lang?','Er mogen geen klontjes in zitten.','Ze vindt roeren saai.§Dan zou ze juist snel stoppen.','De pan is te heet.§Papa bakt; Fleur roert.','Papa wil dat ze stil is.§Daar staat niets over.']]});
 TEKST(2,{titel:'Naar de tandarts',tekst:['Vandaag moet Noah naar de tandarts. Hij is een beetje bang. Mama zegt: Het doet geen pijn. De tandarts kijkt in zijn mond met een klein spiegeltje. Alle tanden zijn goed! Noah krijgt een sticker. Op weg naar huis huppelt hij.'],vragen:[
  ['letterlijk','Waarmee kijkt de tandarts in de mond?','met een spiegeltje','met een lamp§Lees nog eens: met een klein …','met een tang§Lees nog eens: met een klein …','met een borstel§Lees nog eens: met een klein …'],
  ['afleiden','Hoe voelt Noah zich op weg naar huis?','blij','bang§Dat was hij eerst. Nu huppelt hij.','boos§Hij huppelt: dan ben je blij.','moe§Hij huppelt: dan ben je blij.'],
  ['afleiden','Waarom krijgt Noah een sticker?','Alle tanden zijn goed.','Hij heeft gehuild.§Daar staat niets over.','Hij is jarig.§Daar staat niets over.','Mama wil dat.§De tandarts geeft de sticker na het kijken.']]});
-TEKST(2,{titel:'Het nest',tekst:['In de lente bouwt een merel een nest in de heg. Ze gebruikt takjes, gras en wat modder. Daarna legt ze vier blauwe eitjes. Ze zit er twee weken op om ze warm te houden. Dan komen de jongen uit het ei. Ze piepen hard, want ze hebben honger.'],vragen:[
+TEKST(2,{titel:'Het nest',tekst:['In de lente bouwt een merel een nest in de heg. Ze gebruikt takjes, gras en wat modder. Daarna legt ze vier blauwe eitjes. Ze zit er twee weken op. Dan komen de jongen uit het ei. Ze piepen hard en doen hun snavel wijd open.'],vragen:[
  ['letterlijk','Hoeveel eitjes legt de merel?','vier','twee§Twee weken zit ze erop. Hoeveel eitjes zijn het?','drie§Lees de derde zin nog eens.','vijf§Lees de derde zin nog eens.'],
- ['afleiden','Waarom zit de merel op de eitjes?','om ze warm te houden','om uit te rusten§Lees de vierde zin nog eens.','om te slapen§Lees de vierde zin nog eens.','om ze te verstoppen voor de kat§Daar staat niets over.'],
- ['afleiden','Waarom piepen de jongen?','Ze hebben honger.','Ze zijn bang.§Lees de laatste zin: daar staat de reden.','Ze hebben het koud.§Lees de laatste zin: daar staat de reden.','Ze willen slapen.§Lees de laatste zin: daar staat de reden.']]});
+ ['afleiden','Waarom zit de merel op de eitjes?','om ze warm te houden','om uit te rusten§Eitjes moeten warm blijven.','om te slapen§Eitjes moeten warm blijven.','om ze te verstoppen voor de kat§Daar staat niets over.'],
+ ['afleiden','Waarom piepen de jongen?','Ze hebben honger.','Ze zijn bang.§Ze doen hun snavel open: ze willen eten.','Ze hebben het koud.§Ze doen hun snavel open: ze willen eten.','Ze willen slapen.§Ze doen hun snavel open: ze willen eten.']]});
 
 // ---------- Niveau 3 (groep 5) ----------
 WL(3,['Welk woord staat er? <b>ver-jaar-dag</b>|verjaardag|vergadering§Lees elk stukje: ver-jaar-dag.|verjaren|jaardag',
@@ -7030,8 +7038,8 @@ WL(3,['Welk woord staat er? <b>ver-jaar-dag</b>|verjaardag|vergadering§Lees elk
  'Welk woord staat er? <b>schoen-ma-ker</b>|schoenmaker|schoenveter§Lees elk stukje: schoen-ma-ker.|maker|schoenen']);
 TEKST(3,{titel:'Vliegen als een vogel',tekst:['Lang geleden wilden mensen al vliegen. Ze maakten vleugels van veren en hout. Daarmee sprongen ze van een toren. Dat ging bijna altijd mis.','In 1903 lukte het twee broers uit Amerika: Wilbur en Orville Wright. Hun vliegtuig had een motor. De eerste vlucht duurde maar twaalf seconden. Toch was het een wereldnieuws.'],vragen:[
  ['afleiden','Waarom ging springen met vleugels van veren bijna altijd mis?','Zulke vleugels konden een mens niet dragen.','De torens waren te laag.§Daar staat niets over.','Het waaide te hard.§Daar staat niets over.','Ze hadden te weinig veren.§De tekst noemt geen aantal.'],
- ['afleiden','Wat had het vliegtuig van de broers Wright wat de vleugels van veren niet hadden?','een motor','veren§Die hadden de vleugels van vroeger juist wel.','een toren§Daar sprongen de mensen vroeger van.','twee piloten§Daar staat niets over.'],
- ['kritisch','Is "De eerste vlucht duurde maar twaalf seconden" een feit of een mening?','een feit','een mening§Je kunt het nagaan. Dan is het een feit.','een vraag§Er staat geen vraagteken.','een grap§Het is echte informatie.'],
+ ['afleiden','Wat had het vliegtuig van de broers Wright? De vleugels van veren hadden dat niet.','een motor','veren§Die hadden de vleugels van vroeger juist wel.','een toren§Daar sprongen de mensen vroeger van.','twee piloten§Daar staat niets over.'],
+ ['kritisch','"De eerste vlucht duurde maar twaalf seconden." Feit of mening?','een feit','een mening§Je kunt het nagaan. Dan is het een feit.','een vraag§Er staat geen vraagteken.','een grap§Het is echte informatie.'],
  ['kritisch','Waarom schreef de schrijver deze tekst?','om je iets te leren over de eerste vlucht','om je een vliegreis te verkopen§Er wordt niets verkocht.','om je aan het lachen te maken§Het is een informatieve tekst.','om je bang te maken voor vliegen§Daar gaat de tekst niet over.']]});
 TEKST(3,{titel:'De nieuwe buurvrouw',tekst:['Naast ons is een nieuwe buurvrouw komen wonen. Ze heet mevrouw Bakker. Ze is al heel oud en loopt met een stok.','Gisteren zag ik dat ze zware tassen met boodschappen had. Ik heb ze naar haar voordeur gedragen. Ze gaf me een koekje en zei: Wat een lieve jongen ben jij. Vandaag ga ik vragen of ik haar hond mag uitlaten.'],vragen:[
  ['afleiden','Waarom helpt de jongen mevrouw Bakker?','De tassen zijn zwaar en ze loopt met een stok.','Hij wil een koekje.§Dat kreeg hij pas na het helpen.','Zijn moeder zegt dat hij moet helpen.§Daar staat niets over.','Hij kent haar al heel lang.§Ze is nieuw in de straat.'],
@@ -7137,7 +7145,7 @@ leesLeerdoelen();
 
   // ---------- W1.vorming: twee woorden worden één woord ----------
   const SAMEN=[['regen','jas'],['boom','hut'],['zon','bril'],['ijs','beer'],['school','tas'],['brood','trommel'],['vuur','toren'],['kerst','boom'],['sneeuw','pop'],['hand','doek'],['bad','kamer'],['fiets','bel'],['tuin','hek'],['vis','kom'],['melk','fles'],['deur','bel'],['appel','taart'],['speel','tuin'],['boek','winkel'],['zand','kasteel'],['hoofd','pijn'],['dak','goot'],['kaas','plank'],['vlinder','net']];
-  erbij('W1.vorming',SAMEN.map(([a,b])=>`Welk woord maak je van <b>${a}</b> + <b>${b}</b>?|${a}${b}|${b}${a}§Het eerste stukje komt vooraan: ${a} + ${b}.|${a} ${b}§Van twee woorden maak je één woord: je schrijft ze aan elkaar.|${a}§Er hoort nog ${b} bij: ${a} + ${b}.`));
+  erbij('W1.vorming',SAMEN.map(([a,b])=>`Welk woord maak je van <b>${a}</b> + <b>${b}</b>?|${a}${b}|${b}${a}§Het eerste stukje komt vooraan: ${a} + ${b}.|${a} ${b}§Van twee woorden maak je één woord. Je schrijft het aan elkaar.|${a}§Er hoort nog ${b} bij: ${a} + ${b}.`));
 
   // ---------- W4.vorming: -baar, -loos, -heid ----------
   const BAAR=[['drinkbaar','drinken'],['leesbaar','lezen'],['draagbaar','dragen'],['wasbaar','wassen'],['breekbaar','breken'],['buigbaar','buigen'],['hoorbaar','horen'],['betaalbaar','betalen'],['opvouwbaar','opvouwen'],['afsluitbaar','afsluiten'],['verplaatsbaar','verplaatsen'],['herkenbaar','herkennen'],['voorspelbaar','voorspellen'],['oplaadbaar','opladen']];
@@ -7160,7 +7168,7 @@ leesLeerdoelen();
   const S1=[['Ik zie een vis.',''],['De bal is rood.',''],['Tim heeft een kat.',''],['Wij gaan naar het bos.',''],['Papa kookt soep.',''],['De zon is warm.',''],['Ik ben zes jaar.',''],['Oma woont in Utrecht.','Utrecht'],['Mijn hond heet Max.','Max'],['De boom is hoog.',''],['Ik eet een peer.',''],['Lies speelt met Bas.','Bas'],['De maan is wit.',''],['Wij zingen een lied.',''],['Ik heb een rode jas.',''],['De koe geeft melk.',''],['Noor gaat naar school.',''],['De vis zwemt in de sloot.',''],['Ik woon in Heiloo.','Heiloo'],['De muis is klein.',''],['Kim leest een boek.',''],['Ik drink thee.',''],['Het paard rent hard.',''],['Opa heeft een boot.','']];
   erbij('S1.leestekens',S1.map(([z,n])=>{ const klein=z.charAt(0).toLowerCase()+z.slice(1), geenPunt=z.slice(0,-1);
     const derde=n?`|${z.replace(n,n.toLowerCase())}§${n} is een naam. Een naam krijgt altijd een hoofdletter.`:'';
-    return `Welke zin is goed geschreven?|${z}|${klein}§Een zin begint met een hoofdletter.|${geenPunt}§Aan het eind van een zin staat een punt.${derde}` }));
+    return `Welke zin is goed geschreven?|${z}|${klein}§Een zin begint met een hoofdletter.|${geenPunt}§Achter een zin staat een punt.${derde}` }));
 
   // ---------- S3.leestekens: punt, vraagteken, uitroepteken ----------
   const VRAAG=['Waar woon jij','Hoe laat is het','Ga je mee naar buiten','Heb jij mijn pen gezien','Wanneer ben je jarig','Wat eet jij het liefst','Kun je me helpen','Waarom huil je'];
@@ -7178,7 +7186,7 @@ leesLeerdoelen();
   // [begin, a, b, c, slot]
   const OPS=[['In mijn tas zitten','boeken','een etui','een appel',''],['Op de boerderij wonen','koeien','geiten','kippen',''],['Wij spelen','voetbal','tikkertje','verstoppertje',''],['Mijn lievelingskleuren zijn','blauw','groen','geel',''],['Op het strand vind je','schelpen','zand','kwallen',''],['In de klas staan','tafels','stoelen','kasten',''],['Voor de taart heb je','meel','suiker','eieren','nodig'],['Oma breit','sjaals','mutsen','wanten',''],['In de zomer eten we','ijs','aardbeien','meloen',''],['Ik ga met','Sam','Lisa','Mo','naar de film'],['We zagen','leeuwen','olifanten','apen','in de dierentuin'],['In het bos groeien','eiken','beuken','dennen',''],['Bij het ontbijt eet ik','brood','yoghurt','fruit',''],['Noor speelt','piano','gitaar','drums',''],['Ik neem','een handdoek','zonnebrand','een boek','mee'],['In de zee zwemmen','vissen','krabben','zeehonden',''],['We gaan naar','Parijs','Rome','Berlijn','']];
   erbij('S4.leestekens',OPS.map(([v,a,b,c,s])=>{ const st=s?' '+s:''; const w=v.split(' ').pop();
-    return `Welke zin is goed?|${v} ${a}, ${b} en ${c}${st}.|${v} ${a} ${b} en ${c}${st}.§Bij een opsomming komt er een komma tussen de dingen die je opsomt.|${v}, ${a} ${b} en ${c}${st}.§Na ${w} komt geen komma. De komma staat tussen de dingen die je opsomt.` }));
+    return `Welke zin is goed?|${v} ${a}, ${b} en ${c}${st}.|${v} ${a} ${b} en ${c}${st}.§Bij een opsomming komt een komma tussen de dingen.|${v}, ${a} ${b} en ${c}${st}.§Na ${w} komt geen komma. De komma staat tussen de dingen die je opsomt.` }));
 
   // ---------- Z1.woordsoort: tik het ding of dier aan ----------
   erbij('Z1.woordsoort',[
@@ -7226,8 +7234,8 @@ leesLeerdoelen();
     `Wat betekent: "De koe bij de horens vatten"?|een probleem flink aanpakken|een koe vangen op de boerderij§${LET}|heel bang zijn voor koeien§Het gaat niet over bang zijn, maar over iets aanpakken.|een probleem uit de weg gaan§Dat is het omgekeerde: je pakt het juist aan.`,
     `Wat betekent: "Iemand de wind van voren geven"?|iemand flink de les lezen|iemand een compliment geven§Dat is het omgekeerde: je bent juist streng.|iemand helpen met fietsen§${LET}|iemand een waaier geven§${LET}`,
     `Wat betekent: "Een oogje in het zeil houden"?|goed opletten|een gat in een zeil maken§${LET}|met één oog dicht kijken§${LET}|gaan zeilen op een meer§${LET}`,
-    `Wat betekent: "Tussen de regels door lezen"?|snappen wat er niet letterlijk staat|alleen de witte stukjes lezen§${LET}|een tekst heel snel lezen§Het gaat niet over snel lezen, maar over wat er niet letterlijk staat.|een paar regels overslaan§${LET}`,
-    `Wat betekent: "Iemand een loer draaien"?|iemand een gemene streek leveren|iemand een rondje laten draaien§${LET}|iemand stiekem bekijken§Loeren is kijken, maar iemand een loer draaien is iemand een streek leveren.|iemand helpen met een klusje§Dat is het omgekeerde: je doet iemand juist iets gemeens.`,
+    `Wat betekent: "Tussen de regels door lezen"?|snappen wat er niet letterlijk staat|alleen de witte stukjes lezen§${LET}|een tekst heel snel lezen§Het gaat over wat er niet letterlijk staat.|een paar regels overslaan§${LET}`,
+    `Wat betekent: "Iemand een loer draaien"?|iemand een gemene streek leveren|iemand een rondje laten draaien§${LET}|iemand stiekem bekijken§Loeren is kijken. Iemand een loer draaien is iemand een streek leveren.|iemand helpen met een klusje§Dat is het omgekeerde: je doet iemand juist iets gemeens.`,
     `Wat betekent: "In de wolken zijn"?|heel blij zijn|in een vliegtuig zitten§${LET}|heel verdrietig zijn§Dat is het omgekeerde: je bent juist heel blij.|hoog in een boom zitten§${LET}`,
     `Wat betekent: "Op rolletjes lopen"?|heel goed en vlot gaan|op rolschaatsen lopen§${LET}|heel langzaam gaan§Dat is het omgekeerde: het gaat juist vlot.|helemaal mislukken§Dat is het omgekeerde: het gaat juist goed.`,
   ]);
@@ -7247,7 +7255,7 @@ leesLeerdoelen();
     `Het grote plan "loopt met een sisser af". Wat betekent dat?|er komt uiteindelijk weinig van|het wordt een heel groot succes§Dat is het omgekeerde: er komt juist weinig van.|het eindigt met een vuurwerkshow§${LET}|het wordt steeds spannender en luider§Een sisser maakt maar een klein geluidje: er komt weinig van.`,
     `De burgemeester "neemt geen blad voor de mond". Wat betekent dat?|hij zegt eerlijk wat hij vindt|hij eet geen sla tijdens de lunch§${LET}|hij praat heel zacht en voorzichtig§Dat is het omgekeerde: hij zegt het juist recht voor zijn raap.|hij houdt zijn mening voor zich§Dat is het omgekeerde: hij zegt juist wat hij vindt.`,
     `De gestolen schilderijen "komen boven water". Wat betekent dat?|ze worden teruggevonden|ze dobberen in een rivier§${LET}|ze worden opnieuw gestolen§Dat is het omgekeerde: ze worden juist gevonden.|ze worden nat van de regen§${LET}`,
-    `De voetbalclub "komt met de schrik vrij". Wat betekent dat?|het liep net goed af|de spelers waren bang voor de tegenstander§Het gaat niet over bang zijn voor iemand, maar over een gevaar dat net goed afloopt.|ze kregen een boete voor hun gedrag§Het is het omgekeerde: ze kwamen er juist zonder straf van af.|ze verloren met heel veel doelpunten§Het liep juist net goed af.`,
+    `De voetbalclub "komt met de schrik vrij". Wat betekent dat?|het liep net goed af|de spelers waren bang voor de tegenstander§Het gaat om een gevaar dat net goed afloopt.|ze kregen een boete voor hun gedrag§Het is het omgekeerde: ze kwamen er juist zonder straf van af.|ze verloren met heel veel doelpunten§Het liep juist net goed af.`,
   ]);
 
   // ---------- Schooltaal: woorden in opdrachten en vaktaal bij teksten ----------
@@ -7294,15 +7302,15 @@ leesLeerdoelen();
     FRAG('Na het eten gaat Jip in bad.')+'Wanneer gaat Jip in bad?|na het eten|voor het ontbijt§Er staat: na het eten.|in de pauze',
     FRAG('Op de boerderij voert Liv de kalfjes. Het is lente.')+'Wanneer speelt dit verhaal?|in de lente|in de herfst§Er staat: het is lente.|in de nacht',
     FRAG('Op de boerderij voert Liv de kalfjes. Het is lente.')+'Waar is Liv?|op de boerderij|in de dierentuin§Er staat: op de boerderij.|in het zwembad',
-    FRAG('Op zondagochtend gaan Mats en opa vissen bij de rivier.')+'Waar gaan ze vissen?|bij de rivier|bij de zee§Er staat: bij de rivier.|in de sloot',
-    FRAG('Op zondagochtend gaan Mats en opa vissen bij de rivier.')+'Wanneer gaan ze vissen?|op zondagochtend|op zaterdagavond§Er staat: zondagochtend.|op maandag na school',
+    FRAG('Mats en opa vissen bij de rivier.')+'Waar gaan ze vissen?|bij de rivier|bij de zee§Er staat: bij de rivier.|in de sloot',
+    FRAG('Op zondagochtend gaan Mats en opa vissen.')+'Wanneer gaan ze vissen?|op zondagochtend|op zaterdagavond§Er staat: zondagochtend.|op maandag na school',
     FRAG('Het is donker buiten. De maan schijnt. Lina kan niet slapen.')+'Wanneer speelt dit verhaal?|\'s nachts|\'s middags§Het is donker en de maan schijnt.|in de ochtend',
   ]);
   erbij('L3.fictie',[
     FRAG('Bas kijkt uit het raam. Het regent al de hele dag. Hij zucht diep.')+'Hoe voelt Bas zich?|verveeld|blij§Wie blij is, zucht meestal niet diep.|boos',
     FRAG('Als Noor het cadeau openmaakt, roept ze: "Wauw, precies wat ik wilde!"')+'Hoe voelt Noor zich?|blij|bang|jaloers§Ze krijgt zelf wat ze wilde, dus ze is niet jaloers.',
     FRAG('Met een rood hoofd kijkt Daan naar de grond. Iedereen heeft gezien dat hij viel.')+'Hoe voelt Daan zich?|beschaamd|trots§Een rood hoofd en naar de grond kijken passen bij schaamte.|verveeld',
-    FRAG('Lena gluurt om de hoek. Wat zit er in die grote doos?')+'Hoe voelt Lena zich?|nieuwsgierig|verdrietig|boos§Ze is niet boos: ze wil weten wat er in de doos zit.',
+    FRAG('Lena gluurt om de hoek. Wat zit er in die grote doos?')+'Hoe voelt Lena zich?|nieuwsgierig|verdrietig|boos§Ze is niet boos. Ze wil weten wat er in de doos zit.',
     FRAG('"Het is niet eerlijk!" roept Mo. Hij balt zijn vuisten.')+'Hoe voelt Mo zich?|boos|blij|moe§Wie moe is, balt geen vuisten.',
     FRAG('Fleur heeft haar beste vriendin al een week niet gezien. Ze mist haar erg.')+'Hoe voelt Fleur zich?|verdrietig|trots|bang§Ze is niet bang: ze mist haar vriendin.',
     FRAG('Na de lange wandeling ploft Jesse op de bank. Zijn ogen vallen bijna dicht.')+'Hoe voelt Jesse zich?|moe|boos|nieuwsgierig',
@@ -7313,7 +7321,7 @@ leesLeerdoelen();
     FRAG('Neem 200 gram bloem. Doe er twee eieren bij en roer het goed.')+'Wat voor tekst is dit?|een recept|een sprookje|een gedicht',
     FRAG('Ik zag een kat / zo zwart als roet / hij liep heel stil / op zachte voet')+'Wat voor tekst is dit?|een gedicht|een fabel§Er zijn korte regels met rijm: roet en voet.|een recept',
     FRAG('Gisteren is in onze stad een nieuwe brug geopend. De brug is 80 meter lang.')+'Wat voor tekst is dit?|een nieuwsbericht|een sprookje§Er is geen toverij: het gaat over iets wat echt gebeurd is.|een gedicht',
-    FRAG('De wolf zei tegen het lam: "Jij maakt mijn water vies!" Het lam stond verder stroomafwaarts, maar de wolf luisterde niet. Wie sterk is, zoekt altijd een reden.')+'Waaraan zie je dat dit een fabel is?|dieren praten en er zit een les in|het begint met "Er was eens"§Dat staat er niet, en het hoort bij een sprookje.|er staan feiten over wolven in§Het zijn geen feiten: echte dieren praten niet.',
+    FRAG('De wolf zei tegen het lam: "Jij maakt mijn water vies!" Het lam stond verder stroomafwaarts. Maar de wolf luisterde niet. Wie sterk is, zoekt altijd een reden.')+'Waaraan zie je dat dit een fabel is?|dieren praten en er zit een les in|het begint met "Er was eens"§Dat staat er niet, en het hoort bij een sprookje.|er staan feiten over wolven in§Het zijn geen feiten: echte dieren praten niet.',
     FRAG('Wat is het verschil tussen een kikker en een pad? Een pad heeft een droge, bobbelige huid. Een kikker is gladder en natter.')+'Wat voor tekst is dit?|een informatieve tekst|een fabel over een kikker§De dieren praten niet en er is geen les: het zijn feiten.|een gedicht over een pad',
   ]);
   erbij('L5.fictie',[
@@ -7419,7 +7427,7 @@ leesLeerdoelen();
     'Welke zin is helemaal af?|Wij gaan naar huis.|Wij naar huis.§Hier mist het werkwoord gaan.|gaan naar huis§Wie gaan er naar huis?|Wij gaan naar huis en§Deze zin is niet af. Na en moet nog iets komen.',
     'Welke zin is helemaal af?|De vis zwemt.|De vis.§Wat doet de vis? Er ontbreekt iets.|zwemt snel§Wie zwemt er?|De vis zwemt en§Deze zin is niet af. Na en moet nog iets komen.',
     'Welke zin is helemaal af?|Ik pak mijn tas.|Ik mijn tas.§Hier mist het werkwoord pak.|pak mijn tas§Wie pakt de tas?|Ik pak mijn tas en§Deze zin is niet af. Na en moet nog iets komen.',
-    'Welke zin is helemaal af?|Het regent hard.|Het hard.§Hier mist het werkwoord regent.|regent hard§Een zin begint met een hoofdletter en zegt wie of wat iets doet.|Het regent hard, want§Deze zin is niet af. Na want moet nog iets komen.',
+    'Welke zin is helemaal af?|Het regent hard.|Het hard.§Hier mist het werkwoord regent.|regent hard§Een zin begint met een hoofdletter. Hij zegt wie iets doet.|Het regent hard, want§Deze zin is niet af. Na want moet nog iets komen.',
     'Welke zin is helemaal af?|De juf leest voor.|De juf voor.§Hier mist het werkwoord leest.|leest voor§Wie leest er voor?|De juf leest voor en§Deze zin is niet af. Na en moet nog iets komen.',
     'Welke zin is helemaal af?|Opa drinkt koffie.|Opa koffie.§Hier mist het werkwoord drinkt.|drinkt koffie§Wie drinkt er koffie?|Opa drinkt koffie en§Deze zin is niet af. Na en moet nog iets komen.',
     'Welke zin is helemaal af?|De baby huilt.|De baby.§Wat doet de baby? Er ontbreekt iets.|huilt hard§Wie huilt er?|De baby huilt, want§Deze zin is niet af. Na want moet nog iets komen.',
@@ -7659,7 +7667,7 @@ leesLeerdoelen();
   // ---------- Meerkeuze ----------
   erbij('Z2.verbinden',[
     'Welk woord past? <i>Ik eet mijn bord leeg, ___ ik heb honger.</i>|want|maar§Je hebt honger: dat is de reden. Dan gebruik je want.|en§Er komt een reden: ik heb honger. Dan gebruik je want.',
-    'Welk woord past? <i>Tim wil mee naar het zwembad, ___ hij is ziek.</i>|maar|want§Ziek zijn is geen reden om mee te willen.|en§Er komt een tegenstelling: hij wil mee, maar hij is ziek. Dan gebruik je maar.',
+    'Welk woord past? <i>Tim wil zwemmen, ___ hij is ziek.</i>|maar|want§Ziek zijn is geen reden om te gaan.|en§Tegenstelling: hij wil mee, maar is ziek. Dan gebruik je maar.',
     'Welk woord past? <i>In de tuin staan een appelboom ___ een perenboom.</i>|en|want§Er komt geen reden. Je noemt twee bomen. Dan gebruik je en.|maar§Er is geen tegenstelling. Je noemt twee bomen: en.'
   ]);
   erbij('Z10.samenhang',[
@@ -7715,7 +7723,7 @@ leesLeerdoelen();
   { const r=RNG(8081), regels=[];
     for(let i=0;i<16;i++){ const [,zin,ws]=GROEP[i%GROEP.length], ander=GROEP[(i+3)%GROEP.length];
       const drie=r.shuffle(ws).slice(0,3), odd=r.pick(ander[2]), rij=r.shuffle(drie.concat([odd]));
-      regels.push(`Welk woord hoort er niet bij: ${rij.join(', ')}?|${odd}|`+drie.map(w=>`${w}§${HOOFD(w)} ${zin}, net als de andere twee. ${HOOFD(odd)} hoort er niet bij.`).join('|')) }
+      regels.push(`Wat hoort er niet bij? ${HOOFD(rij.join(', '))}.|${odd}|`+drie.map(w=>`${w}§Ook ${w} ${zin}. ${HOOFD(odd)} hoort er niet bij.`).join('|')) }
     erbij('W1.groep',regels); }
 
   // ---------- Z1.vraagzin: punt of vraagteken ----------
@@ -7723,14 +7731,14 @@ leesLeerdoelen();
   const PUNT=['Mijn zus is zeven jaar','We gaan morgen naar opa','De kat zit op het dak','Ik lust geen spruitjes'];
   erbij('Z1.vraagzin',[
     ...VRAAG.map(z=>`Wat moet er aan het eind: "${z}"|?|.§Je vraagt iets: vraagteken.|!§Een uitroepteken zet je bij een uitroep. Hier stel je een vraag.`),
-    ...PUNT.map(z=>`Wat moet er aan het eind: "${z}"|.|?§Je vertelt iets en je vraagt niets: punt.|!§Een uitroepteken zet je bij een uitroep, zoals "Pas op!". Hier vertel je gewoon iets.`)]);
+    ...PUNT.map(z=>`Wat moet er aan het eind: "${z}"|.|?§Je vertelt iets en je vraagt niets: punt.|!§Bij een uitroep zet je een uitroepteken: "Pas op!" Hier vertel je gewoon iets.`)]);
 
   // ---------- Z2.gesprek ----------
   erbij('Z2.gesprek',[
-    'Je wilt iets lenen van een klasgenoot. Wat zeg je?|Mag ik je gum even lenen?|Geef me je gum.§Dat is niet beleefd. Je vraagt het netjes.|Ik pak je gum, hoor.§Je pakt niet zomaar iets van een ander. Je vraagt het eerst.|Gum!§Met één woord weet de ander niet wat je wilt. Stel een hele vraag.',
+    'Je wilt iets lenen van een klasgenoot. Wat zeg je?|Mag ik je gum even lenen?|Geef me je gum.§Dat is niet beleefd. Je vraagt het netjes.|Ik pak je gum, hoor.§Je pakt niet zomaar iets van een ander. Je vraagt het eerst.|Gum!§Eén woord zegt niet wat je wilt. Stel een hele vraag.',
     'Je botst per ongeluk tegen een klasgenoot aan. Wat zeg je?|Sorry, dat was per ongeluk. Gaat het?|Kijk dan ook uit!§Jij botste tegen de ander aan. Dan zeg je sorry.|Niets, je loopt gewoon door.§Laat merken dat het je spijt: zeg sorry.|Haha, je viel bijna!§Uitlachen is onaardig. Zeg sorry en vraag of het gaat.',
-    'De juf vraagt hoe je weekend was. Wat is een goed antwoord?|Leuk! Ik ben met mijn opa gaan vissen.|Gewoon.§Met één woord vertel je bijna niets. Vertel wat je deed.|Weet ik niet meer.§Denk even na en vertel één ding dat je deed.|Waarom wilt u dat weten?§De juf is benieuwd. Vertel kort wat je deed.',
-    'Een klasgenoot vertelt een grap die jij al kent. Wat doe je?|Je luistert en lacht mee, of je zegt vriendelijk dat je hem al kent.|Je roept: "Saai, die ken ik al!"§Dat is niet aardig. Je kunt het vriendelijk zeggen.|Je vertelt snel zelf het einde van de grap.§Dan bederf je de grap voor de anderen.|Je gaat iets anders doen.§Dan luister je niet naar je klasgenoot.'
+    'De juf vraagt hoe je weekend was. Wat is een goed antwoord?|Leuk! Ik ben met mijn opa gaan vissen.|Gewoon.§Met één woord vertel je bijna niets. Vertel wat je deed.|Weet ik niet meer.§Denk na. Vertel één ding dat je deed.|Waarom wilt u dat weten?§De juf is benieuwd. Vertel kort wat je deed.',
+    'Een klasgenoot vertelt een grap. Jij kent hem al. Wat doe je?|Je luistert en lacht vriendelijk mee.|Je roept: "Saai, die ken ik al!"§Dat is niet aardig. Je kunt het vriendelijk zeggen.|Je vertelt snel zelf het einde.§Dan bederf je de grap voor de anderen.|Je gaat iets anders doen.§Dan luister je niet naar je klasgenoot.'
   ]);
 
   // ---------- Z3.tijd ----------
@@ -7776,7 +7784,7 @@ leesLeerdoelen();
     'Je publiek kijkt verveeld. Wat doe je?|Je stelt een vraag aan het publiek of je laat een voorbeeld zien.|Je gaat sneller praten, dan ben je eerder klaar.§Dan begrijpt het publiek nog minder.|Je zegt dat ze beter moeten opletten.§Dat maakt het niet boeiender. Betrek je publiek erbij.',
     'Hoe sluit je een presentatie goed af?|Je vat de belangrijkste punten samen en bedankt het publiek.|Je zegt "Dat was het" en gaat zitten.§Zo mist je publiek een duidelijk slot.|Je begint aan een nieuw onderwerp.§Een nieuw onderwerp aan het eind verwart je publiek.',
     'In een discussie ben je het niet eens met Lotte. Wat zeg je?|Ik begrijp je punt, maar ik denk er anders over, omdat …|Wat jij zegt, slaat nergens op.§Dat is onbeleefd en het is geen argument.|Ik heb gewoon gelijk.§Je geeft geen reden. Leg uit waarom je het anders ziet.',
-    'Waarom kijk je je publiek aan tijdens een presentatie?|Zo voelt je publiek zich aangesproken en houd je de aandacht vast.|Zo zie je wie er niet oplet en kun je die persoon aanspreken.§Je kijkt je publiek aan om het erbij te houden, niet om mensen aan te spreken.|Dat hoeft niet; je kunt beter naar je dia kijken.§Als je naar je dia kijkt, verlies je het contact met je publiek.'
+    'Waarom kijk je je publiek aan tijdens een presentatie?|Zo voelt je publiek zich aangesproken en houd je de aandacht vast.|Zo zie je wie er niet oplet en kun je die persoon aanspreken.§Je kijkt je publiek aan om de aandacht vast te houden.|Dat hoeft niet; je kunt beter naar je dia kijken.§Als je naar je dia kijkt, verlies je het contact met je publiek.'
   ]);
 
   // ---------- Z6.zinsbouw ----------
@@ -7802,7 +7810,7 @@ LUISTER_ERBIJ(1,[
   'Welke kleur heeft de bal?|rood|blauw|geel|groen',
   'Waar rolt de bal in?|de sloot|de tuin|de kast|de schuur§De bal rolt in het water.',
   'Wie helpt Sam?|een eend|een hond|zijn mama|een vis',
-  'Hoe voelt Sam zich aan het eind?|blij|boos§Eerst is Sam boos, maar aan het eind lacht hij.|bang|moe']},
+  'Hoe voelt Sam zich aan het eind?|blij|boos§Eerst is Sam boos. Aan het eind lacht hij.|bang|moe']},
  {titel:'Taart bakken',soort:'verhaal',tekst:'Lot bakt een taart met papa. Eerst doen ze meel in een kom. Dan doen ze er eieren en suiker bij. Lot mag roeren. De taart gaat in de oven. Na een uur is hij klaar. Hij ruikt heel lekker.',vragen:[
   'Met wie bakt Lot een taart?|met papa|met mama|met oma|met haar zus',
   'Wat doen ze eerst in de kom?|meel|eieren§Die komen er pas daarna bij.|suiker|melk',
@@ -7823,7 +7831,7 @@ LUISTER_ERBIJ(1,[
 LUISTER_ERBIJ(2,[
  {titel:'De verloren want',soort:'verhaal',tekst:'Het sneeuwt. Jesse speelt buiten met zijn zus Fien. Ze maken een sneeuwpop. Als ze naar binnen gaan, mist Jesse een want. Fien zoekt mee. Ze vinden de want op het hoofd van de sneeuwpop. Fien had hem daar als muts neergelegd!',vragen:[
   'Wat maken Jesse en Fien?|een sneeuwpop|een iglo|een glijbaan|een sneeuwbal',
-  'Wat mist Jesse?|een want|een muts§Fien legde de want als muts op de sneeuwpop. Jesse mist dus een want.|een sjaal|een laars',
+  'Wat mist Jesse?|een want|een muts§Fien legde de want op de sneeuwpop. Jesse mist dus een want.|een sjaal|een laars',
   'Waar ligt de want?|op het hoofd van de sneeuwpop|in de gang|onder de sneeuw|in de jaszak',
   'Wie had de want daar neergelegd?|Fien|Jesse|mama|de buurjongen']},
  {titel:'Hoe groeit een zonnebloem?',soort:'uitleg',tekst:'Een zonnebloem begint als een klein zaadje. Je stopt het zaadje in de aarde. Je geeft het water. Na een week zie je een klein groen sprietje. De plant groeit elke dag een stukje. Na een paar maanden is de zonnebloem soms wel twee meter hoog. De bloem draait mee met de zon.',vragen:[
@@ -8283,10 +8291,10 @@ LUISTER_ERBIJ(12,[
     return ld };
 
   TV(3,'Woorden uit andere talen',
-    'Veel Nederlandse woorden komen uit een andere taal. Die noem je leenwoorden. Pizza komt uit het Italiaans, sushi uit het Japans en cadeau uit het Frans. Vaak zie je het nog aan de spelling of de klank.',
+    'Veel Nederlandse woorden komen uit een andere taal. Die noem je leenwoorden. Pizza komt uit het Italiaans en sushi uit het Japans. Cadeau komt uit het Frans. Vaak zie je het nog aan de spelling of de klank.',
     {vraag:'Koppel elk woord aan de taal waar het vandaan komt.',paren:[['pizza','Italiaans'],['sushi','Japans'],['cadeau','Frans'],['computer','Engels'],['spaghetti','Italiaans'],['karaoke','Japans'],['trottoir','Frans'],['weekend','Engels']]},[
     'uitleg:Een leenwoord is een woord dat het Nederlands uit een andere taal heeft overgenomen.',
-    'Uit welke taal komt het woord <b>pizza</b>?|Italiaans|Engels§Pizza komt uit Italië en uit het Italiaans.|Frans§In het Frans zeggen ze ook pizza, maar het woord komt uit het Italiaans.|Spaans§Pizza is een Italiaans gerecht met een Italiaanse naam.',
+    'Uit welke taal komt het woord <b>pizza</b>?|Italiaans|Engels§Pizza komt uit Italië en uit het Italiaans.|Frans§In het Frans zeggen ze ook pizza. Maar het woord komt uit het Italiaans.|Spaans§Pizza is een Italiaans gerecht met een Italiaanse naam.',
     'Uit welke taal komt het woord <b>sushi</b>?|Japans|Chinees§Sushi is een Japans gerecht met een Japans woord.|Engels§Het Engels heeft sushi ook geleend, uit het Japans.|Italiaans§Italiaanse woorden zijn bijvoorbeeld pizza en pasta.',
     'Uit welke taal komt het woord <b>cadeau</b>?|Frans|Engels§In het Engels heet een cadeau a present of a gift.|Duits§In het Duits heet een cadeau ein Geschenk.|Italiaans§Cadeau is Frans: je ziet het aan de letters -eau.',
     'Uit welke taal komt het woord <b>computer</b>?|Engels|Frans§In het Frans zeggen ze ordinateur.|Duits§Het Duits leende computer ook uit het Engels.|Italiaans§Computer komt van het Engelse to compute: rekenen.',
@@ -8296,7 +8304,7 @@ LUISTER_ERBIJ(12,[
     'Uit welke taal komt het woord <b>karaoke</b>?|Japans|Engels§Karaoke komt uit Japan. Het Engels leende het woord.|Spaans§Karaoke is een Japans woord.|Italiaans§Italiaanse woorden eindigen vaak op -i of -a, maar karaoke is Japans.',
     'Uit welke taal komt het woord <b>paraplu</b>?|Frans|Engels§In het Engels heet een paraplu an umbrella.|Italiaans§In het Italiaans heet het ombrello.|Duits§In het Duits heet het Regenschirm.',
     'Uit welke taal komt het woord <b>tsunami</b>?|Japans|Engels§Tsunami is een Japans woord: een grote golf bij de haven.|Grieks§Tsunami komt uit Japan, waar veel aardbevingen zijn.|Spaans§Tsunami is Japans.',
-    'Welk woord is een leenwoord uit het Engels?|team|tafel§Tafel zit al heel lang in het Nederlands en komt niet uit het Engels.|fiets§Fiets is een Nederlands woord.|boterham§Boterham is een echt Nederlands woord.',
+    'Welk woord is een leenwoord uit het Engels?|team|tafel§Tafel zit al heel lang in het Nederlands. Het komt niet uit het Engels.|fiets§Fiets is een Nederlands woord.|boterham§Boterham is een echt Nederlands woord.',
     'Welk woord is een leenwoord uit het Frans?|bureau|deur§Deur is een oud Nederlands woord, niet uit het Frans.|stoel§Stoel is een oud Nederlands woord, niet uit het Frans.|bed§Bed is een oud Nederlands woord, niet uit het Frans.',
     'Welk woord is een leenwoord uit het Italiaans?|piano|trommel§Trommel komt niet uit het Italiaans.|fluit§Fluit komt niet uit het Italiaans.|toeter§Toeter is een Nederlands woord: het klinkt als het geluid.',
     'Wat is een leenwoord?|een woord dat we uit een andere taal hebben|een woord dat je van een vriend leent§Lenen gaat hier over talen, niet over vrienden.|een woord dat je niet mag gebruiken§Leenwoorden mag je gewoon gebruiken.|een woord dat heel oud is§Een leenwoord kan oud of nieuw zijn.',
@@ -8310,7 +8318,7 @@ LUISTER_ERBIJ(12,[
   ]);
 
   TV(4,'Formeel en informeel: je of u',
-    'Je praat niet tegen iedereen op dezelfde manier. Tegen vrienden praat je informeel: hoi, je, groetjes. Tegen iemand die je niet kent of in een officiële brief praat je formeel: beste of geachte, u, met vriendelijke groet. Allebei is goed, op de juiste plek.',
+    'Je praat niet tegen iedereen op dezelfde manier. Tegen vrienden praat je informeel: hoi, je, groetjes. Ken je iemand niet, of schrijf je een officiële brief? Dan praat je formeel. Je schrijft: beste of geachte, u, met vriendelijke groet. Allebei is goed, op de juiste plek.',
     {vraag:'Koppel het informele woord aan het formele woord.',paren:[['hoi','goedendag'],['je','u'],['groetjes','met vriendelijke groet'],['ff','even'],['oké','akkoord'],['gaaf','uitstekend'],['doei','tot ziens']]},[
     'uitleg:Formeel taalgebruik gebruik je tegen onbekenden, ouderen en in officiële teksten. Informeel taalgebruik gebruik je tegen vrienden en familie.',
     'Je schrijft een e-mail aan de directeur van een museum. Hoe begin je?|Geachte heer De Wit,|Hoi meneer, alles goed?§Hoi is te informeel voor iemand die je niet kent.|Yo meneer De Wit,§Yo is straattaal en past niet in een officiële mail.|Hallo lieve allemaal,§Je schrijft aan één persoon.',
@@ -8323,7 +8331,7 @@ LUISTER_ERBIJ(12,[
     'Welke afsluiting past bij een sollicitatiebrief?|Met vriendelijke groet,|Doei en tot snel!§Doei is te informeel.|Dikke kus en een knuffel,§Dat zet je onder een berichtje aan een vriend.|Tot snel, groetjes!§Dat past niet in een officiële brief.',
     'Is informeel taalgebruik fout?|Nee, het past alleen niet overal.|Ja, je moet altijd formeel praten.§Tegen vrienden is formeel juist vreemd.|Ja, het staat niet in het woordenboek.§Veel informele woorden staan wel in het woordenboek.|Nee, het mag altijd en overal.§In een officiële brief past het niet.',
     'Je belt de huisarts. Welke zin past het best?|Goedemorgen, ik wil graag een afspraak maken.|Hé, ik moet ff langskomen bij jullie.§Dat is te informeel voor de assistent.|Yo, wanneer kan ik nou eens komen?§Yo past niet in een telefoongesprek met de huisarts.|Doei, ik kom morgen wel even langs.§Doei is een afscheid en informeel.',
-    'Welke zin past in een berichtje aan je opa, die graag informeel praat?|Hoi opa, kom je zaterdag?|Geachte grootvader,§Dat is heel formeel en vreemd tegen je opa.|Hoogachtend, uw kleinkind§Dat is voor officiële brieven.|Zeer geachte heer,§Dat zeg je niet tegen je opa.',
+    'Je opa praat graag informeel. Welke zin past in zijn berichtje?|Hoi opa, kom je zaterdag?|Geachte grootvader,§Dat is heel formeel en vreemd tegen je opa.|Hoogachtend, uw kleinkind§Dat is voor officiële brieven.|Zeer geachte heer,§Dat zeg je niet tegen je opa.',
     'Welke vraag stel je formeel aan een onbekende?|Mag ik u iets vragen?|Mag ik je ff wat vragen?§Ff en je zijn informeel.|Hé, effe een vraagje?§Hé en effe zijn informeel.|Yo, vraagje?§Yo is straattaal.',
     'Welk woord past in een zakelijke e-mail?|graag|chill (ontspannen)§Chill is informeel.|vet§Vet is informeel voor gaaf.|top§Top is informeel.',
     'Waarom schrijf je in een klacht aan een bedrijf <b>u</b>?|Het is beleefd tegen iemand die je niet kent.|U is korter en sneller te typen dan je.§Dat is niet de reden.|Je mag in een e-mail nooit je schrijven.§Je mag wel je schrijven, maar u is hier beleefder.|Het bedrijf wil dat je boos klinkt.§U klinkt juist rustig en beleefd.',
@@ -8344,7 +8352,7 @@ LUISTER_ERBIJ(12,[
     'Waar wordt Limburgs vooral gesproken?|in Limburg|in Friesland§Daar spreken veel mensen Fries.|in Zeeland§In Zeeland spreken mensen Zeeuws.|in Groningen§In Groningen spreken mensen Gronings.',
     'Wat is een dialect?|de manier van praten in een bepaalde streek|een taal die je op school leert§Op school leer je vooral standaardtaal.|een fout in je zinnen of in je spelling§Een dialect is geen fout, het is een andere manier van praten.|een taal uit het buitenland§Een dialect hoort bij een streek in je eigen land.',
     'Is praten in een dialect fout?|Nee, het is een andere manier van praten.|Ja, alleen Nederlands is goed.§Een dialect is niet fout, alleen anders.|Ja, behalve als je op vakantie bent.§Een dialect is nooit fout.|Nee, maar alleen voor ouderen.§Ook kinderen spreken dialect.',
-    'Hoe noem je het Nederlands dat je op school, op het journaal en in boeken gebruikt?|standaardtaal|streektaal§Een streektaal hoort bij een bepaalde streek.|omgangstaal§Omgangstaal is de gewone taal van alledag, vaak informeel.|straattaal§Straattaal is informele taal van vooral jongeren.',
+    'Op school, op het journaal en in boeken gebruik je één soort Nederlands. Hoe heet dat?|standaardtaal|streektaal§Een streektaal hoort bij een bepaalde streek.|omgangstaal§Omgangstaal is de gewone taal van alledag, vaak informeel.|straattaal§Straattaal is informele taal van vooral jongeren.',
     'Wat is de Nederlandse Gebarentaal?|een taal met gebaren van handen en gezicht|een geheimtaal die je bij spelletjes gebruikt§Gebarentaal is een echte taal.|een soort morsecode met lichtjes en piepjes§Morsecode bestaat uit puntjes en streepjes.|een manier om op muziek te dansen§Gebarentaal is een taal om mee te praten.',
     'Wie gebruiken de Nederlandse Gebarentaal vooral?|doven en slechthorenden|alleen kleuters in groep 1 en 2§Mensen van alle leeftijden gebruiken gebarentaal.|alleen leraren op de basisschool§Leraren gebruiken het niet vaker dan anderen.|piloten in de cockpit§Piloten praten via de radio.',
     'Welke taal is een erkende streektaal in het oosten en noorden van Nederland?|Nedersaksisch|Fries§Fries is een officiële taal in Friesland.|Surinaams Nederlands§Dat is het Nederlands zoals het in Suriname gesproken wordt.|Frans§Frans is de taal van Frankrijk.',
@@ -8506,7 +8514,7 @@ P({id:'L8.argumentkracht',niv:8,dom:'L',sub:'kritisch',naam:'Argumenten wegen: w
 // Gesprekken zijn verzonnen, met verzonnen namen. Vorm: vraag|goed|fout§waarom|fout§waarom|fout§waarom.
 
 P({id:'Z4.samendenken',niv:4,dom:'Z',sub:'mondeling',naam:'Samen denken in een gesprek',kdExtra:['4B'],
-  uitleg:'In een groepje los je samen iets op. Dan is het belangrijk dat iedereen zijn idee zegt en uitlegt waarom. Je luistert naar elkaar, je vraagt door en je kiest samen de beste aanpak.'},[
+  uitleg:'In een groepje los je samen iets op. Dan is het belangrijk dat iedereen zijn idee zegt en uitlegt waarom. Je luistert naar elkaar en vraagt door. Samen kies je de beste aanpak.'},[
  'uitleg:Samen denken doe je zo: zeg je idee, leg uit waarom, luister naar de ander en kies samen.',
  'Je groepje moet een poster maken. Wat doe je eerst?|samen bespreken wat er op de poster komt|meteen gaan tekenen§Dan weet niemand wat de anderen willen.|alleen je eigen plan uitvoeren zonder iets te vragen§Een poster maak je samen, dus je overlegt eerst.|wachten tot de juf het zegt§Je groepje kan zelf beginnen met overleggen.',
  'Sam zegt: "Ik denk dat we beter klein kunnen beginnen." Wat is een goede reactie?|Waarom denk je dat?|Nee, dat is dom.§Zo stop je het gesprek. Vraag liever door.|Ik wil iets anders.§Je zegt niet waarom, en je luistert niet naar Sam.|Oké, maakt niet uit.§Dan denk je niet echt mee.',
@@ -8517,7 +8525,7 @@ P({id:'Z4.samendenken',niv:4,dom:'Z',sub:'mondeling',naam:'Samen denken in een g
  'Lisa zegt niets in het groepje. Wat kun je doen?|haar vragen wat zij ervan denkt|haar negeren§Dan mis je misschien een goed idee.|zeggen dat ze stil moet blijven§Dan durft ze helemaal niets meer te zeggen.|zelf alles beslissen§Dan denkt niet iedereen mee.',
  'Wat is een goede afspraak voor een groepsgesprek?|om de beurt praten|zo hard mogelijk praten§Dan hoort niemand elkaar.|alleen de leider mag praten§Iedereen mag meedenken.|niet reageren op elkaar§Dan is het geen gesprek.',
  'Jullie zijn het niet eens. Welke zin helpt het gesprek verder?|Wat zou er gebeuren als we jouw idee proberen?|Dan doe ik niet meer mee.§Zo stopt het gesprek.|Jij hebt het altijd mis, dus we doen het op mijn manier.§Dat is niet aardig en helpt niet.|Laten we er niet meer over praten.§Dan los je het niet op.',
- 'Wat doe je als je van mening verandert door wat een ander zegt?|je zegt dat je anders bent gaan denken|je doet alsof je het altijd al vond§Eerlijk zeggen helpt het groepje juist.|je zegt niets en praat niet meer mee§Je mag gewoon laten weten dat je het nu anders ziet.|je blijft toch bij je oude mening§Van mening veranderen door een goed argument is slim.',
+ 'Een ander zegt iets en jij verandert van mening. Wat doe je?|je zegt dat je anders bent gaan denken|je doet alsof je het altijd al vond§Eerlijk zeggen helpt het groepje juist.|je zegt niets en praat niet meer mee§Je mag gewoon laten weten dat je het nu anders ziet.|je blijft toch bij je oude mening§Van mening veranderen door een goed argument is slim.',
  'Welke zin is een goede vraag om samen verder te denken?|Hoe zouden we dit kunnen testen?|Wie is de baas?§Dat gaat niet over de opdracht.|Is het al pauze?§Dat helpt niet bij het denken.|Waarom ben jij zo langzaam?§Dat is niet aardig en helpt niet.',
  'Het groepje moet kiezen hoe ze een proefje aanpakken. Wat is de beste aanpak?|eerst ideeën verzamelen, dan samen kiezen|meteen het eerste idee doen§Misschien is een ander idee beter.|iedereen doet iets anders§Dan werk je niet samen.|stemmen zonder te praten§Eerst bespreken helpt om goed te kiezen.',
  'Wat betekent <i>samenvatten</i> in een gesprek?|kort zeggen wat er al besproken is|het gesprek stoppen§Samenvatten helpt juist om verder te gaan.|een nieuw onderwerp beginnen§Je vertelt wat er al gezegd is.|alleen je eigen idee herhalen§Je noemt ook de ideeën van de anderen.',
@@ -8717,7 +8725,7 @@ P({id:'L8.literatuurcontext',niv:8,dom:'L',sub:'fictie',naam:'Literatuur in haar
       if(v.e.syn&&!syn.has(v.e.w)) syn.set(v.e.w,v.e.syn); if(v.e.teg&&!teg.has(v.e.w)) teg.set(v.e.w,v.e.teg) }
     const uniek=m=>{ const r=new Set(), out=[]; m.forEach((b,w)=>{ const k=b.toLowerCase(); if(!r.has(k)&&!m.has(b)){ r.add(k); out.push([esc(w),esc(b)]) } }); return out };
     const ps=uniek(syn), pt=uniek(teg);
-    if(ps.length>=5) ld.koppel=(v,r)=>({vraag:'Koppel elk woord aan een woord dat (bijna) hetzelfde betekent.',paren:r.shuffle(ps).slice(0,4)});
+    if(ps.length>=5) ld.koppel=(v,r)=>({vraag:'Koppel woorden die hetzelfde betekenen.',paren:r.shuffle(ps).slice(0,4)});
     else if(pt.length>=5) ld.koppel=(v,r)=>({vraag:'Koppel elk woord aan het tegenovergestelde.',paren:r.shuffle(pt).slice(0,4)});
     if(ld.koppel) kp++ }
   if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__vormenExtra={open,verbeter:verb,koppel:kp};
@@ -8735,7 +8743,7 @@ P({id:'L8.literatuurcontext',niv:8,dom:'L',sub:'fictie',naam:'Literatuur in haar
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').trim();
   const PATRONEN=[
     { re:/^Wat (?:is|betekent) (?:een |de |het )?(.{2,40}?)(?: letterlijk| bij een onderzoek| in een onderzoek)?\?$/, vraag:'Koppel elk begrip aan wat het betekent.', links:m=>m[1] },
-    { re:/^(.{5,70}) zijn allemaal …$/, vraag:'Koppel elk rijtje aan het woord voor de hele groep.', links:m=>m[1] },
+    { re:/^(.{5,70}) zijn allemaal …$/, vraag:'Koppel elk rijtje aan zijn groep.', links:m=>m[1] },
     { re:/^((?:Iemand die .{5,90}|.{5,90}\. Je (?:bent|voelt je))) …$/, vraag:'Koppel elke beschrijving aan het goede woord.', links:m=>m[1].replace(/,? (?:is|Je bent|Je voelt je)$/,'').replace(/\.$/,'') + ' …' },
     { re:/^Welk soort voornaamwoord is (\S+)\? (.{5,80})$/, vraag:'Koppel elk vet gedrukt woord aan de soort voornaamwoord.', links:m=>`<b>${esc(m[1])}</b> in: ${esc(m[2])}`, html:true },
     { re:/^Welke woordsoort is (\S+)(?: in: "(.{5,80})"\?|\? (.{5,80}))$/, vraag:'Koppel elk vet gedrukt woord aan de woordsoort.', links:m=>`<b>${esc(m[1])}</b> in: ${esc(m[2]||m[3])}`, html:true },
@@ -8926,7 +8934,7 @@ P({id:'L8.literatuurcontext',niv:8,dom:'L',sub:'fictie',naam:'Literatuur in haar
       if(!b) return null;
       const wa=a.slice(0,-1).split(' '), wb=b.slice(0,-1).split(' ');
       const woorden=wa.map((x,j)=>j===0||x==='Sem'?x:x.toLowerCase()).concat(wb.map(x=>x.toLowerCase()));
-      return {vraag:'Hier staan twee zinnen, maar de punt is weg. Tik het laatste woord van de eerste zin.',woorden,goed:[wa.length-1],tag:'zin',
+      return {vraag:'Hier staan twee zinnen. De punt is weg. Tik het laatste woord van de eerste zin.',woorden,goed:[wa.length-1],tag:'zin',
         uitleg:`De eerste zin is: "${a}" Daarna begint een nieuwe zin: "${b}" Na het laatste woord van een zin komt een punt.`} };
     ld.tik=v=>maak(v)||LEEG_TIK; tikOk['Z1.zin']=v=>!!maak(v);
   } }
@@ -8997,7 +9005,7 @@ P({id:'L8.literatuurcontext',niv:8,dom:'L',sub:'fictie',naam:'Literatuur in haar
     if(goed.length!==1) return null;
     // een foute keuze die ook in die zin staat, maakt aanwijzen dubbelzinnig
     if(v.q.fout.some(f=>{ const n=norm(f[0]); return n.length>=4&&norm(o.woorden[goed[0]]).includes(n) })) return null;
-    return {vraag:`${esc(kaal(v.q.vraag))} <b>Tik in de tekst op de zin waarin het antwoord staat.</b>`,titel:o.titel,woorden:o.woorden,alineas:o.alineas,goed,tag:'letterlijk',
+    return {vraag:`${esc(kaal(v.q.vraag))} <b>Tik op de zin met het antwoord.</b>`,titel:o.titel,woorden:o.woorden,alineas:o.alineas,goed,tag:'letterlijk',
       uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}. De zin waarin dat staat, is nu groen.`} };
   const LEEG={vraag:'',woorden:['-'],goed:[0]};
   const ok={};
@@ -10693,6 +10701,8 @@ function voorleesTekst(){
     kloon.querySelectorAll('.zelflezen').forEach(x=>x.remove());
     kloon.querySelectorAll('.optie,.kp,.vstap').forEach(o=>{ const z=[...o.querySelectorAll('span[style*="clip"]')].map(s=>s.textContent.trim()).join(' '); if(z) o.textContent=z; else o.remove() });
   }
+  // vóór de keuzes "Kies een antwoord.": anders klinkt de eerste keuze als het antwoord op de vraag (zelfde als Rekenen, 14-12)
+  kloon.querySelectorAll('.opties').forEach(x=>{ if(x.querySelector('.optie')) x.prepend(document.createTextNode(' Kies een antwoord. ')) });
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
   kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/[.?!]?$/,'. ') });

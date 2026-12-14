@@ -9,7 +9,7 @@
 
 // ---------------- Luisteren ----------------
 const LUISTERUITLEG={
-  laag:'Luister goed naar het hele stukje. Denk tijdens het luisteren: wie, wat, waar en wanneer? Weet je het niet zeker, druk dan op "Luister nog een keer".',
+  laag:'Luister goed naar het hele stukje. Denk bij het luisteren: wie, wat, waar, wanneer? Twijfel je? Druk op "Luister nog een keer".',
   midden:'Lees eerst de vraag, luister daarna gericht. Let op signaalwoorden die je hoort (maar, want, daarom, ten eerste). Die vertellen hoe de spreker zijn verhaal opbouwt.',
   hoog:'Luister naar de opbouw: wat is het standpunt, welke argumenten noemt de spreker en waar zit een tegenargument? Let ook op toon en woordkeus: wil de spreker informeren, overtuigen of amuseren?'
 };
@@ -26,7 +26,7 @@ function LUISTER(niv,naam,fragmenten){
 }
 LUISTER(1,'Luisteren naar een kort verhaal',[
  {titel:'De zoekgeraakte knuffel',soort:'verhaal',tekst:'Mila heeft een knuffel. Het is een konijn met lange oren. Op een dag is het konijn weg. Mila zoekt onder haar bed en in de kast. Dan blaft de hond. Het konijn ligt in de mand van de hond!',vragen:[
-  'Wat voor knuffel heeft Mila?|een konijn|een hond§De hond blaft, maar de knuffel is iets anders.|een beer|een kat',
+  'Wat voor knuffel heeft Mila?|een konijn|een hond§De hond blaft. De knuffel is iets anders.|een beer|een kat',
   'Waar zoekt Mila eerst?|onder haar bed|in de tuin|in de keuken|in de mand',
   'Waar ligt de knuffel?|in de hondenmand|in de kast§Daar zocht Mila, maar daar lag hij niet.|onder het bed|op de bank',
   'Hoe weet Mila waar de knuffel is?|De hond blaft.|Mama zegt het.|Ze ziet de oren.|De kat miauwt.']},
@@ -41,7 +41,7 @@ LUISTER(2,'Luisteren naar uitleg en een verhaal',[
   'Waar begint een kikker?|als eitje in het water|als kikkervisje op het land|in een nest|onder de grond',
   'Wat krijgt het kikkervisje eerst?|achterpootjes|voorpootjes§De voorpootjes komen daarna.|een staart|vleugels',
   'Wat gebeurt er met de staart?|Hij wordt steeds korter.|Hij wordt langer.|Hij valt in één keer af.|Hij blijft even lang.',
-  'Hoe lang duurt het tot het een echte kikker is?|een paar maanden|een paar dagen|een jaar|een week']},
+  'Wanneer is het een echte kikker?|een paar maanden|een paar dagen|een jaar|een week']},
  {titel:'De nieuwe fiets',soort:'verhaal',tekst:'Noor krijgt een nieuwe fiets. Hij is groen met een bel. Ze wil meteen naar school fietsen. Maar het regent hard. Papa zegt: we gaan vandaag lopen, dan blijft je fiets mooi. Noor is een beetje teleurgesteld. Morgen is het droog, zegt papa.',vragen:[
   'Welke kleur heeft de fiets?|groen|rood|blauw|geel',
   'Waarom fietst Noor vandaag niet?|Het regent hard.|De band is lek.§Dat hoor je niet in het verhaal.|Ze is ziek.|De school is dicht.',
@@ -62,7 +62,7 @@ LUISTER(3,'Luisteren naar een mededeling en een verhaal',[
 ]);
 LUISTER(4,'Luisteren naar een uitleg en een interview',[
  {titel:'Waarom bomen hun bladeren verliezen',soort:'uitleg',tekst:'In de herfst kleuren de bladeren geel, oranje en rood. Daarna vallen ze. Waarom gebeurt dat? In de winter is er weinig licht en het water in de grond kan bevriezen. Een boom met bladeren verliest dan te veel water. Daarom laat hij zijn bladeren vallen. Zo spaart hij water en energie tot de lente. Naaldbomen houden hun naalden wel, want die hebben een dikke waslaag.',vragen:[
-  'Waarom laat een boom zijn bladeren vallen?|om water en energie te sparen|omdat de bladeren te zwaar worden|omdat de wind ze eraf blaast§Dat gebeurt ook, maar het is niet de reden die de spreker noemt.|omdat dieren ze opeten',
+  'Waarom laat een boom zijn bladeren vallen?|om water en energie te sparen|omdat de bladeren te zwaar worden|omdat de wind ze eraf blaast§Dat gebeurt ook, maar die reden noemt de spreker niet.|omdat dieren ze opeten',
   'Welk signaalwoord hoorde je voor het gevolg?|daarom|maar|bijvoorbeeld|eerst',
   'Waarom houden naaldbomen hun naalden?|Ze hebben een dikke waslaag.|Ze staan in de schaduw.|Ze zijn kleiner.|Ze hebben geen water nodig.',
   'Wat is het onderwerp van deze uitleg?|waarom bomen in de herfst hun bladeren verliezen|de mooie kleuren van de bladeren in de herfst§Die worden genoemd, maar daar gaat het niet vooral over.|naaldbomen die in de winter groen blijven|het weer in de winter en de eerste sneeuw']},
@@ -170,7 +170,7 @@ LUISTER(12,'Luisteren naar een beschouwing op 4F-niveau',[
 ]);
 
 // ---------------- Schematische teksten: tabellen, roosters, grafieken, formulieren ----------------
-const SCHEMAUITLEG='Lees eerst de titel en de kopjes van de kolommen en rijen. Zoek dan gericht: in welke rij en welke kolom staat wat je zoekt? Bij een grafiek: kijk wat er op de assen staat en wat de eenheid is. Trek alleen een conclusie die je met de cijfers kunt bewijzen.';
+const SCHEMAUITLEG='Lees eerst de titel en de kopjes. Zoek dan gericht. In welke rij en kolom staat het? Bij een grafiek: kijk naar de assen. Wat is de eenheid? Trek alleen een conclusie die de cijfers bewijzen.';
 const tabel=(kop,rijen,bijschrift)=>`<table><thead><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${rijen.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>${bijschrift?`<p class="bijschrift">${bijschrift}</p>`:''}`;
 const staven=(titel,data,eenheid,max)=>`<p><b>${titel}</b></p>${data.map(([n,w])=>`<div class="staaf"><span>${n}</span><i style="width:${Math.round(w/max*60)}%"></i><b>${w}${eenheid}</b></div>`).join('')}`;
 function SCHEMA(niv,naam,schemas){
@@ -179,7 +179,7 @@ function SCHEMA(niv,naam,schemas){
     gen:r=>{ const p=r.pick(pool); return {si:schemas.indexOf(p.s),q:p.q} },
     tekst:v=>`<h4>${esc(schemas[v.si].titel)}</h4>${schemas[v.si].html}`,
     vraag:v=>v.q.vraag,
-    opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'Zoek de goede rij en kolom nog eens op.',f[2]||'schema'])),
+    opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'Zoek de rij en kolom nog eens op.',f[2]||'schema'])),
     goedUitleg:v=>v.q.uitleg,pool});
 }
 SCHEMA(2,'Een lijstje en een rooster lezen',[
@@ -271,21 +271,21 @@ SCHEMA(12,'Tabellen en grafieken in wetenschappelijke teksten',[
 
 // ---------------- Spreken en gesprekken (domein Grammatica, schrijven en spreken) ----------------
 const MONDUITLEG={
-  spreek:'Een spreekbeurt heeft een begin (waar gaat het over?), een middenstuk en een slot (kort samenvatten en vragen beantwoorden). Gebruik een spiekbriefje met steekwoorden, kijk naar je publiek en praat rustig en duidelijk.',
-  laag:'Bij een gesprek luister je naar elkaar en wacht je op je beurt. Kijk de ander aan, vraag door als je iets niet snapt en reageer op wat de ander zegt.',
-  midden:'Een goede presentatie heeft een inleiding (onderwerp en opbouw), een kern en een slot (samenvatting of conclusie). In een gesprek of discussie reageer je op de ander: geef gelijk waar het kan, en noem dan je eigen argument.',
+  spreek:'Een spreekbeurt heeft een begin: waar gaat het over? Dan komt het middenstuk. In het slot vat je kort samen en beantwoord je vragen. Gebruik een spiekbriefje met steekwoorden. Kijk naar je publiek en praat rustig.',
+  laag:'In een gesprek luister je naar elkaar. Je wacht op je beurt. Kijk de ander aan. Snap je iets niet? Vraag dan door. Reageer op wat de ander zegt.',
+  midden:'Een goede presentatie heeft een inleiding met onderwerp en opbouw. Dan volgen de kern en een slot met een samenvatting of conclusie. In een discussie reageer je op de ander. Geef gelijk waar het kan. Noem dan je eigen argument.',
   hoog:'In een debat of formeel gesprek gebruik je het juiste register, onderbouw je je standpunt, vat je de ander correct samen voordat je reageert en houd je rekening met doel en publiek.'
 };
 const MOND=(id,niv,naam,regels)=>P(Z_(id,niv,'mondeling',naam,id==='Z4.spreekbeurt'?MONDUITLEG.spreek:niv<=4?MONDUITLEG.laag:niv<=8?MONDUITLEG.midden:MONDUITLEG.hoog,{tag:'mondeling'}),regels);
 MOND('Z2.gesprek',2,'Samen praten: luisteren en je beurt',[
  'Jouw vriend vertelt over zijn weekend. Wat doe je?|Je luistert en vraagt: wat was het leukste?|Je begint meteen over jouw weekend.§Dan luister je niet naar hem.|Je kijkt de andere kant op.§Wegkijken laat zien dat je niet luistert.|Je loopt weg.§Weglopen is onaardig: je vriend wil iets vertellen.',
- 'In de kring wil je iets zeggen, maar Sara praat nog. Wat doe je?|Je wacht tot Sara klaar is en steekt je vinger op.|Je praat er meteen doorheen, want jij weet het beter.§Door iemand heen praten is onbeleefd. Wacht je beurt af.|Je roept heel hard, dan hoort iedereen jou ook.§Hard roepen stoort de kring. Steek je vinger op.|Je zegt niets meer en kijkt de rest van de tijd weg.§Je mag best iets zeggen. Wacht tot Sara klaar is.',
- 'Je snapt niet wat de juf bedoelt. Wat zeg je?|Juf, wilt u het nog een keer uitleggen?|Ik snap er helemaal niks van, dit is stom!§Dat is onbeleefd.|Niets, je wacht af tot het vanzelf duidelijk wordt.§Als je niets zegt, snap je het straks nog niet.|Wat? Wat zei u nou allemaal?§"Wat?" klinkt bot. Vraag het beleefd.',
- 'Hoe laat je zien dat je luistert?|Je kijkt de ander aan en knikt.|Je speelt ondertussen met je pen.§Met je pen spelen lijkt alsof je niet luistert.|Je praat zachtjes met je buurman.§Als je met je buurman praat, luister je niet.|Je kijkt de hele tijd naar buiten.§Naar buiten kijken lijkt alsof je niet luistert.',
- 'Je vriendin is verdrietig omdat haar hamster dood is. Wat zeg je?|Wat naar voor je. Wil je erover praten?|Koop toch gewoon een nieuwe hamster.§Dat helpt haar niet echt.|Mijn hamster leeft nog, hoor, hij is al vier.§Zo praat je over jezelf. Je vriendin is verdrietig.|Doe niet zo raar, het is maar een dier.§Dat is gemeen. Je vriendin is echt verdrietig.',
- 'Je vertelt iets aan de groep. Hoe praat je?|Rustig en duidelijk, zodat iedereen het hoort.|Heel zacht, terwijl je naar de grond kijkt.§Zacht praten en naar de grond kijken: dan hoort niemand je.|Heel snel, dan ben je er maar vlug vanaf.§Te snel praten is lastig te volgen.|Met je hand voor je mond, dan durf je meer.§Met je hand voor je mond hoort niemand je goed.',
+ 'In de kring wil je iets zeggen. Sara praat nog. Wat doe je?|Je wacht en steekt je vinger op.|Je praat er meteen doorheen.§Door iemand heen praten is onbeleefd. Wacht je beurt af.|Je roept heel hard. Dan hoort iedereen je.§Hard roepen stoort de kring. Steek je vinger op.|Je zegt niets meer en kijkt weg.§Je mag best iets zeggen. Wacht tot Sara klaar is.',
+ 'Je snapt niet wat de juf bedoelt. Wat zeg je?|Juf, wilt u het nog een keer uitleggen?|Ik snap er niks van. Dit is stom!§Dat is onbeleefd.|Niets. Je wacht tot het duidelijk wordt.§Zeg je niets? Dan snap je het straks nog niet.|Wat? Wat zei u nou allemaal?§"Wat?" klinkt bot. Vraag het beleefd.',
+ 'Hoe laat je zien dat je luistert?|Je kijkt de ander aan en knikt.|Je speelt ondertussen met je pen.§Met je pen spelen lijkt niet luisteren.|Je praat zachtjes met je buurman.§Praat je met je buurman? Dan luister je niet.|Je kijkt de hele tijd naar buiten.§Naar buiten kijken lijkt alsof je niet luistert.',
+ 'Je vriendin is verdrietig. Haar hamster is dood. Wat zeg je?|Wat naar voor je. Wil je erover praten?|Koop toch gewoon een nieuwe hamster.§Dat helpt haar niet echt.|Mijn hamster leeft nog. Hij is al vier.§Zo praat je over jezelf. Je vriendin is verdrietig.|Doe niet zo raar. Het is maar een dier.§Dat is gemeen. Je vriendin is echt verdrietig.',
+ 'Je vertelt iets aan de groep. Hoe praat je?|Rustig en duidelijk, zodat iedereen het hoort.|Heel zacht, terwijl je naar de grond kijkt.§Zacht praten en naar de grond kijken.|Heel snel, dan ben je er vlug vanaf.§Te snel praten is lastig te volgen.|Hand voor je mond: dan durf je meer.§Hand voor je mond: dan hoor je slecht.',
  'Je wilt meespelen met kinderen op het plein. Wat vraag je?|Mag ik ook meedoen?|Ik doe mee!§Vragen is vriendelijker.|Jullie spelen stom.§Dat is onaardig. Dan mag je vast niet meedoen.|Niets, je gaat er gewoon tussen staan.§Zomaar tussen gaan staan is niet netjes. Vraag het eerst.',
- 'Je bent het niet eens met je klasgenoot. Wat zeg je?|Ik denk er anders over, want …|Jij hebt het fout, sukkel.§Schelden is nooit goed. Zeg rustig wat jij denkt.|Ik zeg niks.§Je mag best zeggen dat je het anders ziet.|Jij bent stom.§Schelden is nooit goed. Geef liever een reden.'
+ 'Je bent het niet eens met je klasgenoot. Wat zeg je?|Ik denk er anders over, want …|Jij hebt het fout, sukkel.§Schelden is nooit goed. Zeg rustig wat jij denkt.|Ik zeg niks.§Je mag zeggen dat je het anders ziet.|Jij bent stom.§Schelden is nooit goed. Geef liever een reden.'
 ]);
 MOND('Z4.spreekbeurt',4,'Een spreekbeurt of boekbespreking houden',[
  'Hoe begin je een spreekbeurt goed?|Je vertelt waar je spreekbeurt over gaat.|Je begint meteen met het moeilijkste stuk.§Begin makkelijk: vertel eerst waar het over gaat.|Je zegt: ik heb geen zin.§Zo begin je niet: je publiek haakt meteen af.|Je leest het hele blad voor.§Voorlezen is saai. Vertel het in je eigen woorden.',

@@ -57,7 +57,7 @@
   // ---------- Meerkeuze ----------
   erbij('Z2.verbinden',[
     'Welk woord past? <i>Ik eet mijn bord leeg, ___ ik heb honger.</i>|want|maar§Je hebt honger: dat is de reden. Dan gebruik je want.|en§Er komt een reden: ik heb honger. Dan gebruik je want.',
-    'Welk woord past? <i>Tim wil mee naar het zwembad, ___ hij is ziek.</i>|maar|want§Ziek zijn is geen reden om mee te willen.|en§Er komt een tegenstelling: hij wil mee, maar hij is ziek. Dan gebruik je maar.',
+    'Welk woord past? <i>Tim wil zwemmen, ___ hij is ziek.</i>|maar|want§Ziek zijn is geen reden om te gaan.|en§Tegenstelling: hij wil mee, maar is ziek. Dan gebruik je maar.',
     'Welk woord past? <i>In de tuin staan een appelboom ___ een perenboom.</i>|en|want§Er komt geen reden. Je noemt twee bomen. Dan gebruik je en.|maar§Er is geen tegenstelling. Je noemt twee bomen: en.'
   ]);
   erbij('Z10.samenhang',[

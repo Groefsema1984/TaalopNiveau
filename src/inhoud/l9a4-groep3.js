@@ -8,7 +8,7 @@
     'Welke zin is helemaal af?|Wij gaan naar huis.|Wij naar huis.§Hier mist het werkwoord gaan.|gaan naar huis§Wie gaan er naar huis?|Wij gaan naar huis en§Deze zin is niet af. Na en moet nog iets komen.',
     'Welke zin is helemaal af?|De vis zwemt.|De vis.§Wat doet de vis? Er ontbreekt iets.|zwemt snel§Wie zwemt er?|De vis zwemt en§Deze zin is niet af. Na en moet nog iets komen.',
     'Welke zin is helemaal af?|Ik pak mijn tas.|Ik mijn tas.§Hier mist het werkwoord pak.|pak mijn tas§Wie pakt de tas?|Ik pak mijn tas en§Deze zin is niet af. Na en moet nog iets komen.',
-    'Welke zin is helemaal af?|Het regent hard.|Het hard.§Hier mist het werkwoord regent.|regent hard§Een zin begint met een hoofdletter en zegt wie of wat iets doet.|Het regent hard, want§Deze zin is niet af. Na want moet nog iets komen.',
+    'Welke zin is helemaal af?|Het regent hard.|Het hard.§Hier mist het werkwoord regent.|regent hard§Een zin begint met een hoofdletter. Hij zegt wie iets doet.|Het regent hard, want§Deze zin is niet af. Na want moet nog iets komen.',
     'Welke zin is helemaal af?|De juf leest voor.|De juf voor.§Hier mist het werkwoord leest.|leest voor§Wie leest er voor?|De juf leest voor en§Deze zin is niet af. Na en moet nog iets komen.',
     'Welke zin is helemaal af?|Opa drinkt koffie.|Opa koffie.§Hier mist het werkwoord drinkt.|drinkt koffie§Wie drinkt er koffie?|Opa drinkt koffie en§Deze zin is niet af. Na en moet nog iets komen.',
     'Welke zin is helemaal af?|De baby huilt.|De baby.§Wat doet de baby? Er ontbreekt iets.|huilt hard§Wie huilt er?|De baby huilt, want§Deze zin is niet af. Na want moet nog iets komen.',

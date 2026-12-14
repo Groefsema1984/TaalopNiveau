@@ -12,7 +12,7 @@ LUISTER_ERBIJ(1,[
   'Welke kleur heeft de bal?|rood|blauw|geel|groen',
   'Waar rolt de bal in?|de sloot|de tuin|de kast|de schuur§De bal rolt in het water.',
   'Wie helpt Sam?|een eend|een hond|zijn mama|een vis',
-  'Hoe voelt Sam zich aan het eind?|blij|boos§Eerst is Sam boos, maar aan het eind lacht hij.|bang|moe']},
+  'Hoe voelt Sam zich aan het eind?|blij|boos§Eerst is Sam boos. Aan het eind lacht hij.|bang|moe']},
  {titel:'Taart bakken',soort:'verhaal',tekst:'Lot bakt een taart met papa. Eerst doen ze meel in een kom. Dan doen ze er eieren en suiker bij. Lot mag roeren. De taart gaat in de oven. Na een uur is hij klaar. Hij ruikt heel lekker.',vragen:[
   'Met wie bakt Lot een taart?|met papa|met mama|met oma|met haar zus',
   'Wat doen ze eerst in de kom?|meel|eieren§Die komen er pas daarna bij.|suiker|melk',
@@ -33,7 +33,7 @@ LUISTER_ERBIJ(1,[
 LUISTER_ERBIJ(2,[
  {titel:'De verloren want',soort:'verhaal',tekst:'Het sneeuwt. Jesse speelt buiten met zijn zus Fien. Ze maken een sneeuwpop. Als ze naar binnen gaan, mist Jesse een want. Fien zoekt mee. Ze vinden de want op het hoofd van de sneeuwpop. Fien had hem daar als muts neergelegd!',vragen:[
   'Wat maken Jesse en Fien?|een sneeuwpop|een iglo|een glijbaan|een sneeuwbal',
-  'Wat mist Jesse?|een want|een muts§Fien legde de want als muts op de sneeuwpop. Jesse mist dus een want.|een sjaal|een laars',
+  'Wat mist Jesse?|een want|een muts§Fien legde de want op de sneeuwpop. Jesse mist dus een want.|een sjaal|een laars',
   'Waar ligt de want?|op het hoofd van de sneeuwpop|in de gang|onder de sneeuw|in de jaszak',
   'Wie had de want daar neergelegd?|Fien|Jesse|mama|de buurjongen']},
  {titel:'Hoe groeit een zonnebloem?',soort:'uitleg',tekst:'Een zonnebloem begint als een klein zaadje. Je stopt het zaadje in de aarde. Je geeft het water. Na een week zie je een klein groen sprietje. De plant groeit elke dag een stukje. Na een paar maanden is de zonnebloem soms wel twee meter hoog. De bloem draait mee met de zon.',vragen:[

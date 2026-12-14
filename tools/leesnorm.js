@@ -15,10 +15,10 @@ vm.createContext(ctx);
 const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'inhoud')).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,'inhoud',f)));
 vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;',ctx,{filename:'alles.js'});
 const {LDS,maakItem}=ctx;
-const NORM={1:8,2:8,3:12,4:12,5:15,6:15}, N=40, basisPad=path.join(__dirname,'leesnorm-basis.txt');
+const NORM={1:8,2:8,3:12,4:12,5:15,6:15}, N=+(process.env.LEESNORM_N||300), basisPad=path.join(__dirname,'leesnorm-basis.txt');
 const txt=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&[a-z#0-9]+;/g,'x').replace(/\s+/g,' ').trim();
 // zinnen: knip na . ! ? ; ook na : als daarna een hoofdletter komt (dan is het een nieuwe zin)
-const zinnen=s=>String(s||'').replace(/<\/(div|p|li|h\d)>|<br\s*\/?>/gi,'\n').split('\n').map(txt).join('\n').split(/\n+|(?<=[.!?…])\s+|(?<=:)\s+(?=[A-Z])/).map(z=>z.trim()).filter(Boolean);
+const zinnen=s=>String(s||'').replace(/<\/(div|p|li|h\d)>|<br\s*\/?>/gi,'\n').split('\n').map(txt).join('\n').split(/\n+|\s\/\s|(?<=[.!?…]["”]?)\s+|(?<=:)\s+(?=[A-Z"„“])/).map(z=>z.trim()).filter(Boolean);
 const woorden=z=>z.replace(/[„"“”'‘’()…]/g,' ').split(/\s+/).filter(w=>/[A-Za-zÀ-ÿ0-9]/.test(w)).length;
 const basis={}; if(fs.existsSync(basisPad)) fs.readFileSync(basisPad,'utf8').split('\n').forEach(r=>{ const m=r.match(/^(\S+)\s+(\d+)/); if(m) basis[m[1]]=+m[2] });
 const uit={}, perNiv={}, verklapt=[];
@@ -27,8 +27,8 @@ for(const ld of LDS){ const norm=NORM[ld.niv]; if(!norm) continue;
   const kijk=(s,doel)=>{ for(const z of zinnen(s)){ const w=woorden(z); if(w>norm) doel.set(z,w) } };
   kijk(ld.uitleg,te);
   for(let i=0;i<N;i++){ let it; try{ it=maakItem(ld.id,{seed:11+i*7919,trede:3+(i%2?0:-1)}) }catch(e){ continue } if(!it) continue;
-    kijk(it.vraag,te); kijk(it.vvraag,te); kijk(it.kvraag,te);
-    (it.opties||[]).forEach(o=>{ kijk(o.t,te); kijk(o.fb,te) });
+    kijk(it.vraag,te); kijk(it.vvraag,te); kijk(it.kvraag,te); if(it.tik) kijk(it.tik.vraag,te); if(it.sab) kijk(it.sab.vraag,te); if(it.check) kijk(it.check.vraag,te);
+    (it.opties||[]).forEach(o=>{ if(ld.sub!=='bewijs') kijk(o.t,te); kijk(o.fb,te) }); // bij bewijs zijn de keuzes zinnen uit de leestekst
     if(it.tekst) kijk(it.tekst,tt);
     // de laatste stap is de conclusie van het voorbeeld: daarvoor staan de eerdere stappen er juist
     if(it.vorm==='faded2'&&it.stappen&&it.leeg!=null&&it.leeg<it.stappen.length-1){ const a=txt(it.stappen[it.leeg][1]).toLowerCase();

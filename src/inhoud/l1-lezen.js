@@ -27,16 +27,16 @@ TEKST(1,{titel:'Mijn kat Tijger',tekst:['Ik heb een kat. Hij heet Tijger. Tijger
  ['letterlijk','Hoe heet de kat?','Tijger','Rood§Rood is de kleur van de kat. Zoek terug: hoe heet hij?','Poes','Wit'],
  ['letterlijk','Waar slaapt Tijger graag?','op het bed','bij de deur§Lees nog eens: waar slaapt hij?','in de tuin','op de bank'],
  ['letterlijk','Welke kleur hebben de poten?','wit','rood§Rood is de rest van de kat.','zwart','grijs'],
- ['afleiden','Waarom loopt Tijger naar de deur?','Hij is blij met het kind.','Hij wil graag naar buiten.§Er staat dat hij naar de deur loopt als het kind thuiskomt.','Hij is bang voor de deur.','Hij wil lekker slapen.']]});
+ ['afleiden','Waarom loopt Tijger naar de deur?','Hij is blij met het kind.','Hij wil graag naar buiten.§Komt het kind thuis? Dan loopt hij naar de deur.','Hij is bang voor de deur.','Hij wil lekker slapen.']]});
 TEKST(1,{titel:'Naar het strand',tekst:['Het is warm. Sam en papa gaan naar het strand. Sam bouwt een zandkasteel. Papa zwemt in de zee. Dan eten ze een ijsje.'],vragen:[
  ['letterlijk','Wie gaan er naar het strand?','Sam en papa','Sam en mama§Lees nog eens wie er gaan.','Sam alleen','papa alleen'],
  ['letterlijk','Wat bouwt Sam?','een zandkasteel','een grote hut','een boot van zand§Zoek terug: wat bouwt Sam?','een hoge toren'],
  ['letterlijk','Wat doen ze aan het eind?','Ze eten een ijsje.','Ze gaan zwemmen.','Ze gaan slapen.','Ze bouwen een kasteel.'],
- ['afleiden','Welk seizoen is het waarschijnlijk?','zomer','winter§Het is warm en ze gaan naar het strand.','herfst','het staat er niet']]});
-TEKST(1,{titel:'De verjaardag',tekst:['Lisa is jarig. Ze wordt zeven. Oma geeft haar een pop. Opa geeft een boek. Lisa is heel blij.'],vragen:[
+ ['afleiden','Welk seizoen is het waarschijnlijk?','zomer','winter§Het is warm. Ze gaan naar het strand.','herfst','het staat er niet']]});
+TEKST(1,{titel:'De verjaardag',tekst:['Lisa is jarig. Ze wordt zeven. Oma geeft haar een pop. Opa geeft een boek. Lisa lacht en danst door de kamer.'],vragen:[
  ['letterlijk','Hoe oud wordt Lisa?','zeven','zes§Lees nog eens: ze wordt …','acht','vijf'],
  ['letterlijk','Wat geeft opa?','een boek','een pop§De pop is van oma.','een bal','een fiets'],
- ['afleiden','Hoe voelt Lisa zich?','blij','boos§Er staat: Lisa is heel blij.','moe','bang'],
+ ['afleiden','Hoe voelt Lisa zich?','blij','boos§Lisa lacht en danst: dan ben je blij.','moe','bang'],
  ['afleiden','Wat is er vandaag bij Lisa?','een feestje','een toets§Lisa is jarig: dan is er feest.','een zieke dag','de eerste schooldag']]});
 
 // ---------- Niveau 2 ----------
@@ -46,14 +46,14 @@ TEKST(2,{titel:'Het nest',tekst:['In de lente bouwt een merel een nest in onze h
  ['letterlijk','Waarom gaat de merel op de eitjes zitten?','om ze warm te houden','om te slapen§Zoek het woord "om".','om ze te verstoppen','omdat ze moe is'],
  ['verbanden','Waarom piepen de jonkies?','Ze hebben honger.','Ze zijn bang.§Na "want" staat de reden.','Ze hebben het koud.','Ze willen vliegen.'],
  ['hoofdzaak','Waar gaat de tekst vooral over?','hoe jonge merels geboren worden','hoe je een heg moet snoeien§Kijk naar alle zinnen: waar gaan ze over?','wat merels het liefst eten','wanneer de lente begint'],
- ['afleiden','In welk seizoen komen de jonkies uit?','in de lente','in de winter§De merel bouwt in de lente en twee weken later komen ze uit.','in de herfst','dat kun je niet weten']]});
+ ['afleiden','In welk seizoen komen de jonkies uit?','in de lente','in de winter§De merel bouwt in de lente. Twee weken later komen ze uit.','in de herfst','dat kun je niet weten']]});
 TEKST(2,{titel:'Daan is ziek',tekst:['Daan heeft koorts. Hij moet in bed blijven. Mama brengt hem thee met honing. Daan vindt het saai, want zijn vrienden spelen buiten. Dan belt zijn vriend Ali. "Ik kom je straks een strip brengen", zegt Ali. Daan moet lachen.'],vragen:[
  ['letterlijk','Wat brengt mama?','thee met honing','een kom warme soep§Lees nog eens: wat brengt mama?','een nieuw stripboek','een ijsje met slagroom'],
  ['letterlijk','Wie belt Daan op?','Ali','mama','de dokter§Zoek de naam van de beller.','oma'],
  ['verbanden','Waarom vindt Daan het saai?','Zijn vrienden spelen buiten zonder hem.','Hij heeft geen warme thee meer.§Lees wat er na "want" staat.','Hij heeft geen nieuwe strip om te lezen.','Mama is de hele dag naar haar werk.'],
  ['afleiden','Waarom moet Daan aan het eind lachen?','Ali komt iets brengen.','Ali vertelt een grap.§Daar staat niets over. Wat zegt Ali?','Hij is weer beter.','Mama doet gek.'],
- ['hoofdzaak','Wat is de beste titel voor dit verhaal?','Een vriend maakt Daan blij','Thee met honing als je ziek bent§Dat is maar een klein stukje van het verhaal.','Buiten spelen met je vrienden','De dokter komt op bezoek'],
- ['verbanden','"Ik kom je straks een strip brengen." Wie is "je"?','Daan','Ali§Ali praat tegen iemand. Tegen wie?','mama','de vrienden']]});
+ ['hoofdzaak','Wat is de beste titel voor dit verhaal?','Een vriend maakt Daan blij','Thee met honing als je ziek bent§Dat is maar een klein stukje.','Buiten spelen met je vrienden','De dokter komt op bezoek'],
+ ['verbanden','"Ik breng je een strip." Wie is "je"?','Daan','Ali§Ali praat tegen iemand. Tegen wie?','mama','de vrienden']]});
 TEKST(2,{titel:'Hoe maak je limonade?',tekst:['Je hebt nodig: een citroen, water, suiker en een kan. Pers eerst de citroen uit. Doe het sap in de kan. Doe er twee lepels suiker bij. Vul de kan met koud water en roer goed. Klaar is je limonade!'],vragen:[
  ['letterlijk','Wat doe je eerst?','de citroen uitpersen','water in de kan doen§Zoek het woord "eerst".','roeren','suiker toevoegen'],
  ['letterlijk','Hoeveel lepels suiker gaan erin?','twee','een','drie§Lees nog eens goed.','vier'],
@@ -131,7 +131,7 @@ TEKST(5,{titel:'Elke dag fruit op school?',tekst:['Op veel basisscholen eten kin
 // ---------- Niveau 6 (2F) ----------
 TEKST(6,{titel:'Lichtvervuiling',tekst:['Wie in een Nederlandse stad naar de nachtelijke hemel kijkt, ziet hooguit een paar sterren. Dat komt door lichtvervuiling: kunstlicht van straatlantaarns, kassen en reclameborden dat de hemel oplicht. Nederland is een van de meest verlichte landen ter wereld.','Lichtvervuiling is niet alleen jammer voor sterrenkijkers. Ook dieren hebben er last van. Trekvogels raken de weg kwijt, omdat ze zich in het donker oriënteren op de sterren. Vleermuizen durven niet te jagen in verlichte gebieden, en nachtvlinders vliegen zich dood rond lampen.','Ook mensen slapen slechter door te veel licht. Ons lichaam maakt het slaaphormoon melatonine pas aan als het donker wordt. Brandt er \'s nachts licht in de slaapkamer, dan wordt er minder van dit hormoon gemaakt.','Gelukkig is het probleem eenvoudig op te lossen. Gemeenten kunnen lampen gebruiken die alleen naar beneden schijnen, of verlichting op rustige wegen \'s nachts dimmen. Op de Waddeneilanden is dat al gebeurd; daar is de sterrenhemel nu weer goed te zien.'],vragen:[
  ['letterlijk','Waardoor raken trekvogels de weg kwijt?','Ze zien de sterren slecht door kunstlicht.','Ze vliegen zich dood rond felle lampen.§Dat gebeurt met nachtvlinders.','Ze durven \'s nachts niet meer te jagen.','Ze slapen slechter door het licht.'],
- ['verbanden','Welk verband is er tussen de zinnen "Trekvogels raken de weg kwijt" en "ze oriënteren zich op de sterren"?','oorzaak-gevolg','tegenstelling§Kijk naar het signaalwoord "omdat".','opsomming','vergelijking'],
+ ['verbanden','Kijk naar twee zinnen: "Trekvogels raken de weg kwijt" en "ze oriënteren zich op de sterren". Welk verband is er?','oorzaak-gevolg','tegenstelling§Kijk naar het signaalwoord "omdat".','opsomming','vergelijking'],
  ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','Lichtvervuiling is schadelijk, maar op te lossen.','In Nederland zie je \'s nachts weinig sterren.§Dat is maar het begin van de tekst.','Vleermuizen jagen niet in verlichte gebieden.','Op de Waddeneilanden is de sterrenhemel mooi.'],
  ['hoofdzaak','Welke functie heeft alinea 4?','Ze geeft oplossingen voor het probleem.','Ze noemt gevolgen voor dieren.§Dat is alinea 2.','Ze legt uit wat lichtvervuiling is.','Ze geeft een tegenargument.'],
  ['afleiden','Wat kun je afleiden uit alinea 3?','Een donkere slaapkamer helpt bij slapen.','Melatonine maakt je juist klaarwakker.§Melatonine is juist het slaaphormoon.','Kunstlicht in je kamer is heel gezond.','Mensen hebben eigenlijk geen last van licht.'],

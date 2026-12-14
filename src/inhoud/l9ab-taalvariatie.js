@@ -11,10 +11,10 @@
     return ld };
 
   TV(3,'Woorden uit andere talen',
-    'Veel Nederlandse woorden komen uit een andere taal. Die noem je leenwoorden. Pizza komt uit het Italiaans, sushi uit het Japans en cadeau uit het Frans. Vaak zie je het nog aan de spelling of de klank.',
+    'Veel Nederlandse woorden komen uit een andere taal. Die noem je leenwoorden. Pizza komt uit het Italiaans en sushi uit het Japans. Cadeau komt uit het Frans. Vaak zie je het nog aan de spelling of de klank.',
     {vraag:'Koppel elk woord aan de taal waar het vandaan komt.',paren:[['pizza','Italiaans'],['sushi','Japans'],['cadeau','Frans'],['computer','Engels'],['spaghetti','Italiaans'],['karaoke','Japans'],['trottoir','Frans'],['weekend','Engels']]},[
     'uitleg:Een leenwoord is een woord dat het Nederlands uit een andere taal heeft overgenomen.',
-    'Uit welke taal komt het woord <b>pizza</b>?|Italiaans|Engels§Pizza komt uit Italië en uit het Italiaans.|Frans§In het Frans zeggen ze ook pizza, maar het woord komt uit het Italiaans.|Spaans§Pizza is een Italiaans gerecht met een Italiaanse naam.',
+    'Uit welke taal komt het woord <b>pizza</b>?|Italiaans|Engels§Pizza komt uit Italië en uit het Italiaans.|Frans§In het Frans zeggen ze ook pizza. Maar het woord komt uit het Italiaans.|Spaans§Pizza is een Italiaans gerecht met een Italiaanse naam.',
     'Uit welke taal komt het woord <b>sushi</b>?|Japans|Chinees§Sushi is een Japans gerecht met een Japans woord.|Engels§Het Engels heeft sushi ook geleend, uit het Japans.|Italiaans§Italiaanse woorden zijn bijvoorbeeld pizza en pasta.',
     'Uit welke taal komt het woord <b>cadeau</b>?|Frans|Engels§In het Engels heet een cadeau a present of a gift.|Duits§In het Duits heet een cadeau ein Geschenk.|Italiaans§Cadeau is Frans: je ziet het aan de letters -eau.',
     'Uit welke taal komt het woord <b>computer</b>?|Engels|Frans§In het Frans zeggen ze ordinateur.|Duits§Het Duits leende computer ook uit het Engels.|Italiaans§Computer komt van het Engelse to compute: rekenen.',
@@ -24,7 +24,7 @@
     'Uit welke taal komt het woord <b>karaoke</b>?|Japans|Engels§Karaoke komt uit Japan. Het Engels leende het woord.|Spaans§Karaoke is een Japans woord.|Italiaans§Italiaanse woorden eindigen vaak op -i of -a, maar karaoke is Japans.',
     'Uit welke taal komt het woord <b>paraplu</b>?|Frans|Engels§In het Engels heet een paraplu an umbrella.|Italiaans§In het Italiaans heet het ombrello.|Duits§In het Duits heet het Regenschirm.',
     'Uit welke taal komt het woord <b>tsunami</b>?|Japans|Engels§Tsunami is een Japans woord: een grote golf bij de haven.|Grieks§Tsunami komt uit Japan, waar veel aardbevingen zijn.|Spaans§Tsunami is Japans.',
-    'Welk woord is een leenwoord uit het Engels?|team|tafel§Tafel zit al heel lang in het Nederlands en komt niet uit het Engels.|fiets§Fiets is een Nederlands woord.|boterham§Boterham is een echt Nederlands woord.',
+    'Welk woord is een leenwoord uit het Engels?|team|tafel§Tafel zit al heel lang in het Nederlands. Het komt niet uit het Engels.|fiets§Fiets is een Nederlands woord.|boterham§Boterham is een echt Nederlands woord.',
     'Welk woord is een leenwoord uit het Frans?|bureau|deur§Deur is een oud Nederlands woord, niet uit het Frans.|stoel§Stoel is een oud Nederlands woord, niet uit het Frans.|bed§Bed is een oud Nederlands woord, niet uit het Frans.',
     'Welk woord is een leenwoord uit het Italiaans?|piano|trommel§Trommel komt niet uit het Italiaans.|fluit§Fluit komt niet uit het Italiaans.|toeter§Toeter is een Nederlands woord: het klinkt als het geluid.',
     'Wat is een leenwoord?|een woord dat we uit een andere taal hebben|een woord dat je van een vriend leent§Lenen gaat hier over talen, niet over vrienden.|een woord dat je niet mag gebruiken§Leenwoorden mag je gewoon gebruiken.|een woord dat heel oud is§Een leenwoord kan oud of nieuw zijn.',
@@ -38,7 +38,7 @@
   ]);
 
   TV(4,'Formeel en informeel: je of u',
-    'Je praat niet tegen iedereen op dezelfde manier. Tegen vrienden praat je informeel: hoi, je, groetjes. Tegen iemand die je niet kent of in een officiële brief praat je formeel: beste of geachte, u, met vriendelijke groet. Allebei is goed, op de juiste plek.',
+    'Je praat niet tegen iedereen op dezelfde manier. Tegen vrienden praat je informeel: hoi, je, groetjes. Ken je iemand niet, of schrijf je een officiële brief? Dan praat je formeel. Je schrijft: beste of geachte, u, met vriendelijke groet. Allebei is goed, op de juiste plek.',
     {vraag:'Koppel het informele woord aan het formele woord.',paren:[['hoi','goedendag'],['je','u'],['groetjes','met vriendelijke groet'],['ff','even'],['oké','akkoord'],['gaaf','uitstekend'],['doei','tot ziens']]},[
     'uitleg:Formeel taalgebruik gebruik je tegen onbekenden, ouderen en in officiële teksten. Informeel taalgebruik gebruik je tegen vrienden en familie.',
     'Je schrijft een e-mail aan de directeur van een museum. Hoe begin je?|Geachte heer De Wit,|Hoi meneer, alles goed?§Hoi is te informeel voor iemand die je niet kent.|Yo meneer De Wit,§Yo is straattaal en past niet in een officiële mail.|Hallo lieve allemaal,§Je schrijft aan één persoon.',
@@ -51,7 +51,7 @@
     'Welke afsluiting past bij een sollicitatiebrief?|Met vriendelijke groet,|Doei en tot snel!§Doei is te informeel.|Dikke kus en een knuffel,§Dat zet je onder een berichtje aan een vriend.|Tot snel, groetjes!§Dat past niet in een officiële brief.',
     'Is informeel taalgebruik fout?|Nee, het past alleen niet overal.|Ja, je moet altijd formeel praten.§Tegen vrienden is formeel juist vreemd.|Ja, het staat niet in het woordenboek.§Veel informele woorden staan wel in het woordenboek.|Nee, het mag altijd en overal.§In een officiële brief past het niet.',
     'Je belt de huisarts. Welke zin past het best?|Goedemorgen, ik wil graag een afspraak maken.|Hé, ik moet ff langskomen bij jullie.§Dat is te informeel voor de assistent.|Yo, wanneer kan ik nou eens komen?§Yo past niet in een telefoongesprek met de huisarts.|Doei, ik kom morgen wel even langs.§Doei is een afscheid en informeel.',
-    'Welke zin past in een berichtje aan je opa, die graag informeel praat?|Hoi opa, kom je zaterdag?|Geachte grootvader,§Dat is heel formeel en vreemd tegen je opa.|Hoogachtend, uw kleinkind§Dat is voor officiële brieven.|Zeer geachte heer,§Dat zeg je niet tegen je opa.',
+    'Je opa praat graag informeel. Welke zin past in zijn berichtje?|Hoi opa, kom je zaterdag?|Geachte grootvader,§Dat is heel formeel en vreemd tegen je opa.|Hoogachtend, uw kleinkind§Dat is voor officiële brieven.|Zeer geachte heer,§Dat zeg je niet tegen je opa.',
     'Welke vraag stel je formeel aan een onbekende?|Mag ik u iets vragen?|Mag ik je ff wat vragen?§Ff en je zijn informeel.|Hé, effe een vraagje?§Hé en effe zijn informeel.|Yo, vraagje?§Yo is straattaal.',
     'Welk woord past in een zakelijke e-mail?|graag|chill (ontspannen)§Chill is informeel.|vet§Vet is informeel voor gaaf.|top§Top is informeel.',
     'Waarom schrijf je in een klacht aan een bedrijf <b>u</b>?|Het is beleefd tegen iemand die je niet kent.|U is korter en sneller te typen dan je.§Dat is niet de reden.|Je mag in een e-mail nooit je schrijven.§Je mag wel je schrijven, maar u is hier beleefder.|Het bedrijf wil dat je boos klinkt.§U klinkt juist rustig en beleefd.',
@@ -72,7 +72,7 @@
     'Waar wordt Limburgs vooral gesproken?|in Limburg|in Friesland§Daar spreken veel mensen Fries.|in Zeeland§In Zeeland spreken mensen Zeeuws.|in Groningen§In Groningen spreken mensen Gronings.',
     'Wat is een dialect?|de manier van praten in een bepaalde streek|een taal die je op school leert§Op school leer je vooral standaardtaal.|een fout in je zinnen of in je spelling§Een dialect is geen fout, het is een andere manier van praten.|een taal uit het buitenland§Een dialect hoort bij een streek in je eigen land.',
     'Is praten in een dialect fout?|Nee, het is een andere manier van praten.|Ja, alleen Nederlands is goed.§Een dialect is niet fout, alleen anders.|Ja, behalve als je op vakantie bent.§Een dialect is nooit fout.|Nee, maar alleen voor ouderen.§Ook kinderen spreken dialect.',
-    'Hoe noem je het Nederlands dat je op school, op het journaal en in boeken gebruikt?|standaardtaal|streektaal§Een streektaal hoort bij een bepaalde streek.|omgangstaal§Omgangstaal is de gewone taal van alledag, vaak informeel.|straattaal§Straattaal is informele taal van vooral jongeren.',
+    'Op school, op het journaal en in boeken gebruik je één soort Nederlands. Hoe heet dat?|standaardtaal|streektaal§Een streektaal hoort bij een bepaalde streek.|omgangstaal§Omgangstaal is de gewone taal van alledag, vaak informeel.|straattaal§Straattaal is informele taal van vooral jongeren.',
     'Wat is de Nederlandse Gebarentaal?|een taal met gebaren van handen en gezicht|een geheimtaal die je bij spelletjes gebruikt§Gebarentaal is een echte taal.|een soort morsecode met lichtjes en piepjes§Morsecode bestaat uit puntjes en streepjes.|een manier om op muziek te dansen§Gebarentaal is een taal om mee te praten.',
     'Wie gebruiken de Nederlandse Gebarentaal vooral?|doven en slechthorenden|alleen kleuters in groep 1 en 2§Mensen van alle leeftijden gebruiken gebarentaal.|alleen leraren op de basisschool§Leraren gebruiken het niet vaker dan anderen.|piloten in de cockpit§Piloten praten via de radio.',
     'Welke taal is een erkende streektaal in het oosten en noorden van Nederland?|Nedersaksisch|Fries§Fries is een officiële taal in Friesland.|Surinaams Nederlands§Dat is het Nederlands zoals het in Suriname gesproken wordt.|Frans§Frans is de taal van Frankrijk.',
