@@ -9,7 +9,7 @@ const NIEUW_OPDR_LDS = LDS.length;
 const OPDR_TAKEN={};
 function OPDRACHT(def,taken){
   OPDR_TAKEN[def.id]=taken;
-  return L(Object.assign({dom:'Z',oefen:true,opdrachtLd:true,
+  return L(Object.assign({dom:'Z',oefen:true,opdrachtLd:true,kdExtra:['5A'],   // 5A: terugkijken op je eigen tekst (stap 4)
     gen:r=>{ const t=r.pick(OPDR_TAKEN[def.id]); return {t,q:parseMC(t.mc)} },
     vraag:v=>v.q.vraag,
     opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'',def.tag||'formuleren'])),
@@ -33,12 +33,12 @@ itemHtml=function(it){
   if(it.vorm!=='opdracht') return _itemHtmlOpdr(it);
   const o=it.opdr, spreek=o.soort==='spreek';
   return `<div class="vraag">${o.taak}</div>
-    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld</summary><div class="leestekst">${o.voorbeeld}</div></details>
+    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld.</summary><div class="leestekst">${o.voorbeeld}</div></details>
     <div class="opdrstap"><b>Stap 1 · Plan.</b> ${spreek?'Bedenk wat je gaat zeggen':'Bedenk wat je gaat schrijven'}: voor wie is het, wat wil je vertellen (twee of drie punten) en in welke volgorde?
       <textarea id="plan" rows="2" placeholder="Mijn plan in steekwoorden (mag ook leeg)…" aria-label="Mijn plan"></textarea></div>
-    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Schrijf nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
+    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Typ nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
     <textarea id="eigen" rows="${spreek?3:6}" placeholder="${spreek?'Mijn steekwoorden…':'Mijn tekst…'}" autocapitalize="sentences" oninput="opdrTel()"></textarea>
-    ${spreek?'':'<p class="klein zacht" id="opdrTel">0 woorden</p>'}
+    ${spreek?'':'<p class="klein zacht" id="opdrTel" aria-hidden="true">0 woorden</p>'}
     <p class="klein zacht">Je plan en je tekst blijven op dit scherm. We bewaren ze niet en sturen ze nergens heen.</p>
     <div id="opdrCheck" hidden><div id="opdrApp"></div><label class="label"><b>Stap 3 · Kijk na.</b> Kijk je eigen ${spreek?'verhaal':'tekst'} na. Vink aan wat je goed hebt gedaan.</label>${o.check.map((c,i)=>`<label class="checkrij"><input type="checkbox" data-i="${i}"> ${c}</label>`).join('')}</div>`;
 };
@@ -73,8 +73,8 @@ function opdrAppCheck(tekst,o){
   const r=zcBeoordeel(tekst,{kern,min:o.min||0,max:o.max||0}); const zin=zcAdvies(r,{min:o.min,max:o.max},[]).filter(z=>!/^Sterk!/.test(z));
   const zinnen=String(tekst).split(/(?<=[.!?])\s+/).map(z=>z.trim()).filter(Boolean);
   const zonderHoofdletter=zinnen.filter(z=>/^[a-zà-ÿ]/.test(z)&&!/^'s /.test(z)).length, zonderPunt=/[.!?"”)]$/.test(String(tekst).trim())?0:1;
-  if(zonderHoofdletter) zin.push(zonderHoofdletter===1?'Eén zin begint niet met een hoofdletter.':`${zonderHoofdletter} zinnen beginnen niet met een hoofdletter.`);
-  if(zonderPunt) zin.push('Je laatste zin eindigt nog niet met een punt, vraagteken of uitroepteken.');
+  if(zonderHoofdletter&&!o.gedicht) zin.push(zonderHoofdletter===1?'Eén zin begint niet met een hoofdletter.':`${zonderHoofdletter} zinnen beginnen niet met een hoofdletter.`);
+  if(zonderPunt&&!o.gedicht) zin.push('Je laatste zin eindigt nog niet met een punt, vraagteken of uitroepteken.');
   const tekstje=zin.length?zin.slice(0,3).map(z=>`<li>${zcEsc(z.replace(/^Je noemde (.*) nog niet\.$/,'Je gebruikte nog geen woord als $1.').replace(/"([^"|]+)"/g,'"$1"'))}</li>`).join(''):'<li>De app ziet geen punten om te verbeteren. Kijk nu zelf na met de lijst.</li>';
   return `<div class="fb hint opdrapp"><b>Check van de app</b> <span class="klein zacht">(telt niet mee)</span><ul>${tekstje}</ul></div>`;
 }
@@ -88,8 +88,24 @@ function opdrachtAf(){
   onthoudBegin(it); verwerk(it,res); SES.res.push(res.goed); SES.recent.push(it.ld);
   const mist=o.check.filter((c,i)=>!vink[i].checked);
   $('#qfb').innerHTML=`<div class="fb ${alles?'goed':'hint'}"><b>${alles?(beter?'Goed verbeterd! Je tekst voldoet nu aan de hele checklist.':'Goed gedaan! Je tekst voldoet aan de hele checklist.'):(beter?'Goed dat je een punt hebt verbeterd. Dit kun je de volgende keer nog oefenen:':'Dit kun je de volgende keer nog oefenen:')}</b>${mist.length?`<ul>${mist.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}<p class="klein">Tip: lees het voorbeeld nog een keer en vergelijk het met jouw ${o.soort==='spreek'?'verhaal':'tekst'}.</p></div>`;
+  $('#qfb').insertAdjacentHTML('beforeend',opdrTerugblikHtml(o,vink));
   $('#qknoppen').innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
 }
+
+// Stap 4 (kerndoel 5A): terugkijken. Eén ding dat goed ging en één ding voor de volgende keer.
+// Blijft alleen op dit scherm: niets wordt bewaard of verstuurd.
+function opdrTerugblikHtml(o,vink){
+  const goed=o.check.filter((c,i)=>vink[i]&&vink[i].checked), mist=o.check.filter((c,i)=>!vink[i]||!vink[i].checked);
+  const tips=(mist.length?mist:['een sterk begin','een duidelijk slot','precieze woorden']).slice(0,3);
+  const kort=c=>String(c).replace(/<[^>]+>/g,'').replace(/[.!?]$/,'');
+  return `<div class="kaart terugblik" id="terugblik"><b>Stap 4 · Kijk terug.</b>
+   ${goed.length?`<p class="klein">Dit ging goed: <b>${kort(goed[0])}</b>${goed.length>1?` en nog ${goed.length-1} punt${goed.length>2?'en':''}`:''}.</p>`:''}
+   <label class="label" for="tbVolgende">Volgende keer let ik op …</label>
+   <input type="text" id="tbVolgende" maxlength="120" autocomplete="off" placeholder="Kies hieronder of typ zelf">
+   <div class="tbkeuze">${tips.map(c=>`<button type="button" class="knop zacht klein" onclick="opdrTerugblik(this)">${esc(kort(c))}</button>`).join(' ')}</div>
+   <p class="klein zacht">Dit blijft op dit scherm. We bewaren het niet en sturen het nergens heen.</p></div>`;
+}
+function opdrTerugblik(btn){ const i=$('#tbVolgende'); if(i){ i.value=btn.textContent; i.focus() } }
 
 // ---------- schrijfopdrachten ----------
 const OPS=(taak,voorbeeld,check,min,mc)=>({soort:'schrijf',taak,voorbeeld,check,min,mc});

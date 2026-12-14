@@ -20,13 +20,14 @@ const KD={};for(const [k,v] of Object.entries(DOEL)){KD['PO-'+k]=v;KD['VO-'+k]=v
 const SUB={woordlezen:[3],luisteren:[3],letterlijk:[3],hoofdzaak:[3],afleiden:[4],bewijs:[3,4],verbanden:[4],schema:[4,7],kritisch:[4,8],fictie:[18,19],
  klanken:[13,12],leestekens:[13],regels:[13],werkwoorden:[13],leenwoorden:[13,15],
  betekenis:[12],context:[12],relaties:[12],vorming:[12],figuurlijk:[12],schooltaal:[12,2],
- zinsbouw:[12,13],woordsoorten:[12],zinsdelen:[12],schrijven:[5,13],formuleren:[5,13],mondeling:[9]};
+ zinsbouw:[12,13],woordsoorten:[12],zinsdelen:[12],schrijven:[5,13],formuleren:[5,13],mondeling:[9],taalvariatie:[14,15]};
+// extra kerndoelen per leerdoel (ld.kdExtra, codes uit het besluit; 6C/6D alleen vo): taalvariatie, creatief schrijven, terugkijken
 (async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto(URL);await p.waitForTimeout(1500);
- const r=await p.evaluate(()=>({lds:LDS.map(l=>({id:l.id,sub:l.sub,niv:l.niv})),niv:NIVEAUS.map(n=>[n.n,n.ref])}));await b.close();
+ const r=await p.evaluate(()=>({lds:LDS.map(l=>({id:l.id,sub:l.sub,niv:l.niv,kx:l.kdExtra||[]})),niv:NIVEAUS.map(n=>[n.n,n.ref])}));await b.close();
  const REF=Object.fromEntries(r.niv.map(([n,ref])=>[n,/^Groep/.test(ref)?'op weg naar 1F':ref]));
  const out={versie:'2026',vak:'nederlands',bron:'Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)',
   toelichting:'Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen.',leerdoelen:{},kerndoelen:KD};
  const mis=[];for(const l of r.lds){const s=SUB[l.sub];if(!s&&l.niv<=8)mis.push(l.id);
-  const kd=l.niv<=6?[...new Set((s||[]).map(n=>'PO-'+BES[n]))]:l.niv<=8?[...new Set((s||[]).map(n=>'VO-'+BES[n]))]:[];out.leerdoelen[l.id]={kd,ref:REF[l.niv]||''}}
+  const kd=l.niv<=6?[...new Set((s||[]).map(n=>'PO-'+BES[n]).concat(l.kx.filter(k=>!/^6[CD]$/.test(k)).map(k=>'PO-'+k)))]:l.niv<=8?[...new Set((s||[]).map(n=>'VO-'+BES[n]).concat(l.kx.map(k=>'VO-'+k)))]:[];out.leerdoelen[l.id]={kd,ref:REF[l.niv]||''}}
  fs.writeFileSync('kerndoelen/koppeling.json',JSON.stringify(out,null,1)+'\n');
  console.log(r.lds.length+' leerdoelen, zonder koppeling (po/vo): '+mis.length+(mis.length?' '+mis.join(' '):''));if(mis.length)process.exit(1)})();

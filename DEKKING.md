@@ -1,6 +1,6 @@
 # Dekking van het Referentiekader taal
 
-Automatisch gemaakt met `node tools/dekking.js`. **405 leerdoelen**, 155 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
+Automatisch gemaakt met `node tools/dekking.js`. **419 leerdoelen**, 155 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
 
 ## Leerdoelen per niveau en domein
 
@@ -8,12 +8,12 @@ Automatisch gemaakt met `node tools/dekking.js`. **405 leerdoelen**, 155 leestek
 |---|---|---|---|---|---|---|
 | 1 | Groep 3 | 24 | 6 | 7 | 5 | 42 |
 | 2 | Groep 4 | 10 | 5 | 10 | 6 | 31 |
-| 3 | Groep 5 | 11 | 8 | 6 | 8 | 33 |
-| 4 | Groep 6 | 10 | 9 | 6 | 9 | 34 |
-| 5 | 1F | 9 | 9 | 8 | 9 | 35 |
-| 6 | 2F | 9 | 9 | 7 | 9 | 34 |
-| 7 | 2F | 9 | 9 | 7 | 8 | 33 |
-| 8 | 2F | 9 | 9 | 7 | 9 | 34 |
+| 3 | Groep 5 | 11 | 9 | 6 | 9 | 35 |
+| 4 | Groep 6 | 10 | 10 | 6 | 10 | 36 |
+| 5 | 1F | 9 | 10 | 8 | 10 | 37 |
+| 6 | 2F | 9 | 10 | 7 | 10 | 36 |
+| 7 | 2F | 10 | 10 | 7 | 9 | 36 |
+| 8 | 2F | 10 | 10 | 7 | 10 | 37 |
 | 9 | 2F → 3F | 10 | 9 | 5 | 8 | 32 |
 | 10 | 3F | 9 | 9 | 6 | 8 | 32 |
 | 11 | 3F | 9 | 9 | 6 | 8 | 32 |
@@ -31,7 +31,7 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Lezen: Bewijs zoeken in de tekst | 2.1 Lezen: informatie terugvinden en onderbouwen met de tekst |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Hoofdzaak en structuur | 2.1 Lezen van zakelijke teksten |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Verwijs- en signaalwoorden | 2.1 Lezen van zakelijke teksten |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| Lezen: Doel, mening en argumenten | 2.1 Lezen van zakelijke teksten |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 |
+| Lezen: Doel, mening en argumenten | 2.1 Lezen van zakelijke teksten |  |  | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 2 |
 | Lezen: Schema's, tabellen en grafieken | 2.1 Lezen van zakelijke teksten (schematische teksten) |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Luisteren | 1.2 Mondelinge taalvaardigheid: luisteren | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Fictie en literatuur | 2.2 Lezen van fictionele, narratieve en literaire teksten | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
@@ -41,6 +41,7 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Woorden: Woordvorming | Woordenschat: woordvorming | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Woorden: Uitdrukkingen | Woordenschat: figuurlijk taalgebruik |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 1 |
 | Woorden: Schooltaal en vaktaal | Woordenschat: schooltaal en vaktaal (4 Begrippenlijst) |  |  | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 4 |
+| Woorden: Taal en taalvariatie | ? | – | – | 1 | 1 | 1 | 1 | 1 | 1 | – | – | – | – |
 | Spelling: Klanken en letters | 4 Taalverzorging: spelling (klank-tekenkoppeling) | 6 | 8 | 1 | 1 |  |  |  |  |  |  |  |  |
 | Spelling: Spellingregels | 4 Taalverzorging: spellingregels |  | 1 | 3 | 2 | 1 | 2 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Spelling: Werkwoordspelling | 4 Taalverzorging: werkwoordspelling |  |  | 1 | 2 | 4 | 3 | 3 | 3 | 2 | 2 | 2 | 2 |
@@ -50,10 +51,10 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Zinnen: Woordsoorten | 4 Begrippenlijst: woordsoorten | 1 | 3 | 2 | 2 | 2 | 1 | 1 | 1 | 2 | 1 | 1 | 1 |
 | Zinnen: Zinsdelen | 4 Begrippenlijst: zinsdelen |  |  | 1 | 2 | 2 | 1 | 2 | 2 | 1 | 1 | 1 | 1 |
 | Zinnen: Formuleren en stijl | 3 Schrijven: formuleren en stijl |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 3 |
-| Zinnen: Tekst schrijven | 3 Schrijfvaardigheid |  | 1 | 2 | 2 | 2 | 4 | 2 | 3 | 2 | 3 | 3 | 2 |
+| Zinnen: Tekst schrijven | 3 Schrijfvaardigheid |  | 1 | 3 | 3 | 3 | 5 | 3 | 4 | 2 | 3 | 3 | 2 |
 | Zinnen: Spreken en gesprekken | 1.1/1.3 Mondelinge taalvaardigheid: gesprekken en spreken (om de twee niveaus) |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
-Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op een hoger niveau terug in een breder leerdoel (bijvoorbeeld zinsdelen in "Zinsdelen benoemen" of klanken in de spellingleerdoelen).
+Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op een hoger niveau terug in een breder leerdoel (bijvoorbeeld zinsdelen in "Zinsdelen benoemen" of klanken in de spellingleerdoelen).
 
 ## Niveau 1 · Groep 3 · Leren lezen en schrijven
 
@@ -182,6 +183,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Voorvoegsels: on-, ver-, be-, her- _(Woordvorming)_
 - Uitdrukkingen (1) _(Uitdrukkingen)_
 - Verwarwoorden: leren of lenen, liggen of leggen _(Woord in de zin)_
+- Woorden uit andere talen _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -196,6 +198,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 - 🎧 Zelf schrijven: een kort verslag of bericht _(Tekst schrijven)_
 - 🎧 Zelf spreken: iets vertellen of uitleggen _(Spreken en gesprekken)_
+- 🎧 Creatief schrijven: elfje, gesprek en een ander einde _(Tekst schrijven)_
 - Een verhaal in de goede volgorde _(Tekst schrijven)_
 - Tik het bijvoeglijk naamwoord aan _(Woordsoorten)_
 - De persoonsvorm vinden _(Zinsdelen)_
@@ -229,6 +232,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Uitdrukkingen (2) _(Uitdrukkingen)_
 - Woorden in opdrachten (1) _(Schooltaal en vaktaal)_
 - Verwarwoorden: kennen of kunnen, als of dan _(Woord in de zin)_
+- Formeel en informeel: je of u _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -242,6 +246,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 **Grammatica en schrijven**
 
 - 🎧 Zelf schrijven: uitnodiging en uitleg _(Tekst schrijven)_
+- 🎧 Creatief schrijven: naamgedicht, ik-verhaal en spanning _(Tekst schrijven)_
 - Persoonsvorm in langere zinnen _(Zinsdelen)_
 - Het onderwerp vinden _(Zinsdelen)_
 - Lidwoord, zelfstandig naamwoord of bijvoeglijk naamwoord _(Woordsoorten)_
@@ -276,6 +281,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Spreekwoorden _(Uitdrukkingen)_
 - Woorden in opdrachten (2) _(Schooltaal en vaktaal)_
 - Woorden voor gevoel en karakter _(Woordbetekenis)_
+- Talen en streektalen in Nederland _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -292,6 +298,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 - 🎧 Zelf schrijven: e-mail, uitleg en mening _(Tekst schrijven)_
 - 🎧 Zelf spreken: presenteren en je mening geven _(Spreken en gesprekken)_
+- 🎧 Creatief schrijven: beeldspraak, gesprek en een ander einde _(Tekst schrijven)_
 - Onderwerp in lastige zinnen _(Zinsdelen)_
 - Het werkwoordelijk gezegde _(Zinsdelen)_
 - Persoonlijke en bezittelijke voornaamwoorden _(Woordsoorten)_
@@ -325,6 +332,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Uitdrukkingen in de krant _(Uitdrukkingen)_
 - Vaktaal bij teksten _(Schooltaal en vaktaal)_
 - Verwarwoorden: dankzij of door, ondanks, enkel _(Woord in de zin)_
+- Taal verandert: nieuwe en oude woorden _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -339,6 +347,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 **Grammatica en schrijven**
 
 - 🎧 Zelf schrijven: samenvatten en een brief _(Tekst schrijven)_
+- 🎧 Creatief schrijven: haiku, dagboek en een ander perspectief _(Tekst schrijven)_
 - Het lijdend voorwerp _(Zinsdelen)_
 - Voorzetsels, voegwoorden en telwoorden _(Woordsoorten)_
 - Zoek de zin die niet goed loopt _(Formuleren en stijl)_
@@ -361,6 +370,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
 - Tekstdoel, feit en mening, argumenten _(Doel, mening en argumenten)_
+- Zakelijke teksten: welke tekstsoort? _(Doel, mening en argumenten)_
 
 **Woordenschat**
 
@@ -373,6 +383,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Uitdrukkingen en beeldspraak _(Uitdrukkingen)_
 - Woorden uit zaakvakken _(Schooltaal en vaktaal)_
 - Verwarwoorden: bijna of zowat, irriteren, nauwelijks _(Woord in de zin)_
+- Jongerentaal, straattaal en register _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -388,6 +399,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 
 - 🎧 Zelf schrijven: zakelijke e-mail en betogende alinea _(Tekst schrijven)_
 - 🎧 Zelf spreken: presentatie en overleg _(Spreken en gesprekken)_
+- 🎧 Creatief schrijven: metaforen, laten zien en twee kanten _(Tekst schrijven)_
 - Het meewerkend voorwerp _(Zinsdelen)_
 - Bijwoordelijke bepalingen _(Zinsdelen)_
 - Hun, hen of zij; die of dat _(Formuleren en stijl)_
@@ -408,6 +420,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
 - Tekstdoel, feit en mening, argumenten _(Doel, mening en argumenten)_
+- Argumenten wegen: wat overtuigt het meest? _(Doel, mening en argumenten)_
 
 **Woordenschat**
 
@@ -420,6 +433,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Vaste combinaties en uitdrukkingen _(Uitdrukkingen)_
 - Woorden voor tekstanalyse _(Schooltaal en vaktaal)_
 - Formeel of informeel: het goede register _(Woordbetekenis)_
+- Nederlands in Vlaanderen en taal en identiteit _(Taal en taalvariatie)_
 
 **Spelling**
 
@@ -434,6 +448,7 @@ Aantal gaten: 0. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 **Grammatica en schrijven**
 
 - 🎧 Zelf schrijven: samenvatting, klacht en betoog _(Tekst schrijven)_
+- 🎧 Creatief schrijven: column, gedicht en een verrassende wending _(Tekst schrijven)_
 - Naamwoordelijk gezegde _(Zinsdelen)_
 - Voorzetselvoorwerp _(Zinsdelen)_
 - Stijlfouten: contaminatie, pleonasme en verkeerde verwijzing _(Formuleren en stijl)_

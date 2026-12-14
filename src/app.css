@@ -120,6 +120,7 @@ body.th-nacht{--ring:#2b323d;--ring-leeg:#232a33}
 .vstap:disabled{opacity:.3}
 .koppelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .koppelgrid>div{display:grid;gap:8px;align-content:start}
+.kopkop{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--zacht,#5b6475)}
 .kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 28px;font-size:16px;min-height:54px}
 .kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:10px;height:10px;border-radius:50%;transform:translateY(-50%)}
 .kp.goed{background:color-mix(in srgb,var(--goed) 9%,var(--kaart))}.kp.fout{background:color-mix(in srgb,var(--fout) 8%,var(--kaart))}
@@ -170,7 +171,6 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 .brontab th{font-size:.85em;color:#666;font-weight:600;background:#faf9f7}
 .bronvoet{font-size:.88em;color:#555}
 .bronvoet .actie{background:#F08A09;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700}
-@media (prefers-color-scheme:dark){.bron{background:transparent}}
 /* Taalflits */
 .fitbalk{height:8px;background:#e9e6e0;border-radius:6px;overflow:hidden;margin:6px 0 18px}
 .fitbalk i{display:block;height:100%;background:#F08A09;width:100%;transition:width .25s linear}
@@ -562,7 +562,25 @@ details.voorbeeld .leestekst{margin-top:8px}
 .flitswoord.weg{color:var(--zacht);font-size:22px;font-weight:400}
 .opties.flitswacht{visibility:hidden}
 .flitsopnieuw{margin:-6px 0 12px}
+/* uitlegfilmpjes (films.js) */
+.filmkaart{margin-top:12px;padding:12px 16px;border-radius:8px;background:color-mix(in srgb,var(--acc) 8%,var(--kaart))}
+.filmkaart p{margin:6px 0}
+.filmlaag{position:fixed;inset:0;z-index:1000;background:rgba(10,20,40,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.filmvak{background:var(--kaart);border-radius:12px;padding:16px;width:min(760px,100%);max-height:100%;overflow:auto}
+.filmvak h2{margin:0 0 10px;font-size:20px}
+.filmvak video{width:100%;border-radius:8px;background:#000;display:block}
+.filmvak .knoppen{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+body.filmopen{overflow:hidden}
+.filmrij{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:10px}
+.filmtegel{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--lijn,#ddd);border-radius:8px;background:var(--kaart);cursor:pointer;overflow:hidden;font:inherit;color:inherit}
+.filmtegel img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#eee}
+.filmtegel span{padding:8px 10px}
+.filmtegel small{display:block;color:var(--goed,#2a7);margin-top:2px}
+.filmtegel:focus-visible,.filmtegel:hover{outline:2px solid var(--knop)}
 /* schrijfopdracht in stappen: plannen, schrijven, nakijken (ronde 9) */
 .opdrstap{margin:10px 0;font-size:16px}
 .opdrstap textarea{margin-top:6px}
+.terugblik{margin-top:14px;padding:12px 14px;border:2px solid var(--lijn);border-radius:12px}
+.terugblik input{width:100%;margin-top:6px}
+.tbkeuze{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .opdrapp ul{margin:6px 0 0 18px;padding:0}
