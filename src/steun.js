@@ -67,12 +67,15 @@ function voorleesTekst(){
   // vóór de keuzes "Kies een antwoord.": anders klinkt de eerste keuze als het antwoord op de vraag (zelfde als Rekenen, 14-12)
   kloon.querySelectorAll('.opties').forEach(x=>{ if(x.querySelector('.optie')) x.prepend(document.createTextNode(' Kies een antwoord. ')) });
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin
+  kloon.querySelectorAll('tr,h2,h3,h4,caption').forEach(e=>e.append('. '));   // tabel per rij en titel als eigen zin voorlezen, niet als één lange zin (zoals BL)
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
   kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/[.?!]?$/,'. ') });
   // plaatjes (emoji) niet voorlezen: de stem zegt anders de naam van het plaatje én het woord erbij ("kip, kip")
   // bij een leestekenvraag is "puntje puntje puntje" zelf een leesteken (beletselteken): zeg daar "open plek"
   const gat=/leesteken/i.test(kloon.textContent)?' open plek ':' puntje puntje puntje ';
-  return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}|(?<=\s|^|["“„])~(?=\s|$|["”.,:])/g,gat).replace(/\s+([.?!,:])/g,'$1').replace(/([.?!:])(?:\s*\.)+/g,'$1').replace(/\s+/g,' ').trim();
+  // telefoonnummer cijfer voor cijfer (anders "zes miljoen ..."); schuine streep in een gedicht of rijtje = pauze
+  const telefoon=t=>t.replace(/\b(0\d{1,3})-(\d{6,8})\b/g,(m,a,b)=>[...a].join(' ')+', '+[...b].join(' '));
+  return telefoon(kloon.textContent).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}|(?<=\s|^|["“„])~(?=\s|$|["”.,:])/g,gat).replace(/\s\/\s/g,', ').replace(/\s+([.?!,:])/g,'$1').replace(/([.?!:])(?:\s*\.)+/g,'$1').replace(/\s+/g,' ').trim();
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);

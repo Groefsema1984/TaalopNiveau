@@ -15,6 +15,12 @@ const {chromium}=require('playwright');
         if(opt.some(o=>/^[^\p{L}\p{N}\s]{1,3}$/u.test(o))&&/Kies een antwoord\.\s*[^\p{L}\s]/u.test(t)) fout.push(ld.id+' leesteken zonder naam: '+t.slice(-80));
         const k=opt.map(o=>o.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&new Set(k).size<k.length&&/Kies een antwoord/.test(t)) fout.push(ld.id+' keuzes klinken gelijk: '+t.slice(-80));
       }catch(e){} }
+    // losse gevallen (thread 20 en 16, 14-12): tabel per rij, telefoonnummer, schuine streep in een gedicht
+    const los=(html)=>{ document.getElementById('qbody')?.remove(); document.body.insertAdjacentHTML('beforeend','<div id="qbody">'+html+'</div>'); window.Q={it:{dom:'L',niv:5}}; const t=voorleesTekst(); document.getElementById('qbody').remove(); return t };
+    let t=los('<h4>Films</h4><table><tr><th>Film</th><th>Duurt</th></tr><tr><td>De Kat</td><td>2 uur</td></tr><tr><td>Het Slot</td><td>1 uur</td></tr></table>');
+    if(!/Films\. Film Duurt\. De Kat 2 uur\. Het Slot 1 uur\./.test(t)) fout.push('tabel niet per rij: '+t);
+    t=los('<p>Bel 06-12345678.</p>'); if(/12345678/.test(t)) fout.push('telefoonnummer als getal: '+t);
+    t=los('<p>Ik zag een kat / zo zwart als roet</p>'); if(/\//.test(t)) fout.push('schuine streep: '+t);
     return {n,fout} });
   console.log(r.fout.slice(0,15).join('\n'));
   const ok=!r.fout.length&&!errs.length&&r.n>1500;

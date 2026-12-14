@@ -231,7 +231,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '23729b9062';
+const BOUW = 'b311afbdee';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -5923,8 +5923,8 @@ SCHEMA(4,'Dienstregelingen en tabellen',[
   'Hoeveel bladzijden las Femke op woensdag?|10|15|12|20','Wie las elke dag evenveel?|Joris|Femke|Noah|niemand','Hoeveel bladzijden las Joris in totaal?|32|8|40|24','Op welke dag las Noah niets?|maandag|dinsdag|woensdag|donderdag']},
  {titel:'Het weer deze week',html:tabel(['Dag','Weer','Temperatuur'],[['maandag','zon','18 °C'],['dinsdag','regen','12 °C'],['woensdag','bewolkt','14 °C'],['donderdag','zon','20 °C'],['vrijdag','onweer','16 °C']]),vragen:[
   'Welke dag wordt het warmst?|donderdag|maandag|vrijdag|woensdag','Op welke dag heb je een paraplu nodig?|dinsdag|maandag|woensdag|donderdag','Hoeveel graden is het op donderdag warmer dan op dinsdag?|8 graden|6 graden|2 graden|32 graden§32 krijg je als je optelt.','Op hoeveel dagen schijnt de zon?|twee|één|drie|vijf']},
- {titel:'Films in de bioscoop op zaterdag',html:tabel(['Film','Begint om','Duurt','Leeftijd'],[['De Ruimtekat','13.00','1 uur en 30 min','AL'],['Het Spookslot','15.30','1 uur en 45 min','9 jaar'],['Voetbalhelden','16.00','2 uur','6 jaar'],['Het Spookslot','19.00','1 uur en 45 min','9 jaar']],'AL = voor alle leeftijden.'),vragen:[
-  'Hoe laat is De Ruimtekat afgelopen?|14.30|13.30|14.00|15.00','Welke film mag een kind van 7 niet zien?|Het Spookslot|De Ruimtekat§Die is voor alle leeftijden.|Voetbalhelden§Die is vanaf 6 jaar.|alle films mag hij zien§Het Spookslot is vanaf 9 jaar.','Hoe vaak draait Het Spookslot op zaterdag?|twee keer|één keer|drie keer|vier keer','Welke film duurt het langst?|Voetbalhelden|Het Spookslot|De Ruimtekat|ze duren allemaal even lang']}
+ {titel:'Films in de bioscoop op zaterdag',html:tabel(['Film','Begint om','Duurt','Leeftijd'],[['De Ruimtekat','13.00','1 uur en 30 min','alle leeftijden'],['Het Spookslot','15.30','1 uur en 45 min','9 jaar'],['Voetbalhelden','16.00','2 uur','6 jaar'],['Het Spookslot','19.00','1 uur en 45 min','9 jaar']],''),vragen:[
+  'Hoe laat is De Ruimtekat afgelopen?|14.30|13.30|14.00|15.00','Welke film mag een kind van 7 niet zien?|Het Spookslot|De Ruimtekat§Die is voor alle leeftijden.|Voetbalhelden§Die is vanaf 6 jaar.|alle films mag het kind zien§Het Spookslot is vanaf 9 jaar.','Hoe vaak draait Het Spookslot op zaterdag?|twee keer|één keer|drie keer|vier keer','Welke film duurt het langst?|Voetbalhelden|Het Spookslot|De Ruimtekat|ze duren allemaal even lang']}
 ]);
 SCHEMA(5,'Grafieken en tabellen vergelijken',[
  {titel:'Hoe komen leerlingen naar school?',html:staven('Leerlingen van groep 7 en 8 (totaal 60)',[['fiets',33],['lopend',15],['auto',9],['bus',3]],'',33),vragen:[
@@ -10748,12 +10748,15 @@ function voorleesTekst(){
   // vóór de keuzes "Kies een antwoord.": anders klinkt de eerste keuze als het antwoord op de vraag (zelfde als Rekenen, 14-12)
   kloon.querySelectorAll('.opties').forEach(x=>{ if(x.querySelector('.optie')) x.prepend(document.createTextNode(' Kies een antwoord. ')) });
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin
+  kloon.querySelectorAll('tr,h2,h3,h4,caption').forEach(e=>e.append('. '));   // tabel per rij en titel als eigen zin voorlezen, niet als één lange zin (zoals BL)
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
   kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/[.?!]?$/,'. ') });
   // plaatjes (emoji) niet voorlezen: de stem zegt anders de naam van het plaatje én het woord erbij ("kip, kip")
   // bij een leestekenvraag is "puntje puntje puntje" zelf een leesteken (beletselteken): zeg daar "open plek"
   const gat=/leesteken/i.test(kloon.textContent)?' open plek ':' puntje puntje puntje ';
-  return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}|(?<=\s|^|["“„])~(?=\s|$|["”.,:])/g,gat).replace(/\s+([.?!,:])/g,'$1').replace(/([.?!:])(?:\s*\.)+/g,'$1').replace(/\s+/g,' ').trim();
+  // telefoonnummer cijfer voor cijfer (anders "zes miljoen ..."); schuine streep in een gedicht of rijtje = pauze
+  const telefoon=t=>t.replace(/\b(0\d{1,3})-(\d{6,8})\b/g,(m,a,b)=>[...a].join(' ')+', '+[...b].join(' '));
+  return telefoon(kloon.textContent).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}|(?<=\s|^|["“„])~(?=\s|$|["”.,:])/g,gat).replace(/\s\/\s/g,', ').replace(/\s+([.?!,:])/g,'$1').replace(/([.?!:])(?:\s*\.)+/g,'$1').replace(/\s+/g,' ').trim();
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
