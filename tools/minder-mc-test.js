@@ -30,7 +30,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // koppelen op de telefoon: kopjes boven de twee rijtjes
   for(let i=0;i<40;i++){ await p.evaluate(()=>{ startOefen({modus:'ld',niv:8,ld:'Z8.discussie'}) }); await p.waitForTimeout(60); if(await p.evaluate(()=>Q&&Q.it&&Q.it.vorm==='koppel')) break }
   const kk=await p.evaluate(()=>[...document.querySelectorAll('.kopkop')].map(x=>x.textContent));
-  ok(kk.join('|')==='Vragen|Antwoorden','koppelvraag heeft de kopjes Vragen en Antwoorden ('+kk.join('|')+')');
+  ok(kk.join('|')==='Begrippen|Uitleg','koppelvraag met begrippen heeft de kopjes Begrippen en Uitleg ('+kk.join('|')+')');
+  ok(await p.evaluate(()=>!/Begrippen|Uitleg/.test(voorleesTekst())),'Lees voor slaat de kopjes over');
   ok(await p.evaluate(()=>[...document.querySelectorAll('.kp.rechts')].every(b=>/^[A-Z]/.test(b.textContent)||b.textContent.trim().split(/\s+/).length<3)),'antwoorden die een zin zijn, beginnen met een hoofdletter');
   let kop=false;
   for(let i=0;i<40&&!kop;i++){ await p.evaluate(()=>{ startOefen({modus:'ld',niv:12,ld:'L12.fictie'}) }); await p.waitForTimeout(60); kop=await p.evaluate(()=>Q&&Q.it&&Q.it.vorm==='koppel') }

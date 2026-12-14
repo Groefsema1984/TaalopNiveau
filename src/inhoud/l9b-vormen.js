@@ -8,6 +8,10 @@
 // 3) Koppelen: leerdoelen waarin elke vraag één woord of uitdrukking uitlicht en het antwoord een korte betekenis is.
 // Meerkeuze blijft bestaan; de app wisselt af. Spelling telt bij typen gewoon mee (geen tikfout-coulance in Taal).
 (function(){
+  // kopjes boven de rijtjes bij "Koppel wat bij elkaar hoort" (ronde 12): per leerdoel, anders per subdomein
+  const KOP_L9B={vorming:['Woorden','Betekenissen'],schooltaal:['Woorden','Betekenissen'],figuurlijk:['Uitdrukkingen','Betekenissen'],
+    'W7.vorming':['Woorddelen','Betekenissen'],'W8.vorming':['Woorddelen','Betekenissen'],'W9.figuurlijk':['Zinnen','Stijlfiguren'],'W12.literair':['Zinnen','Stijlfiguren'],
+    'S8.afkort':['Woorden','Afkortingen'],'Z3.tijd':['Nu','Verleden tijd'],'Z7.bijzin':['Zinnen','Bijzinnen'],'W12.schooltaal':['Woorden','Betekenissen']};
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').trim();
   // vraag waarin duidelijk is wat er moet komen: het hele werkwoord of grondwoord staat erbij, of het is een vaste opdracht
   const OPEN_VRAAG=/___[^(]*\([a-zë .…]+\)|\(([a-zë ]+)\)\s*$|meervoud van|verkleinwoord van|maak je van|zelfstandig naamwoord hoort bij|^Eén [^,]+, (twee|drie|vier|zes|veel) …$/i;
@@ -66,7 +70,7 @@
     const paren=[], links=new Set(), rechts=new Set();
     pool.forEach(q=>{ const t=term(q), g=kaal(q.goed); if(!t||!g||g.length>60||/___|~/.test(q.vraag)||!(vaak.includes(patroon(q))||BETEKENIS.test(kaal(q.vraag)))) return;
       const lk=t.toLowerCase(), rk=g.toLowerCase(); if(links.has(lk)||rechts.has(rk)) return; links.add(lk); rechts.add(rk); paren.push([esc(t),esc(g)]) });
-    if(paren.length>=5){ ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:r.shuffle(paren).slice(0,4)}); kp++ }
+    if(paren.length>=5){ const kop=KOP_L9B[ld.id]||KOP_L9B[ld.sub]||null; ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:r.shuffle(paren).slice(0,4),kop}); kp++ }
   }
   // 4) leerdoelen die al zelf schrijven hadden (meerkeuze én typen): een vraag die alleen met de keuzes te beantwoorden is
   //    ("Welke spelling is goed?", "Hoe schrijf je het?" zonder het woord of een hint erbij) blijft meerkeuze
