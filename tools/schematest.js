@@ -67,6 +67,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.fill('#eigen',(await p.inputValue('#eigen'))+' Ik heb nog een zin toegevoegd.'); await vk.nth(await vk.count()-1).check();
   await p.locator('#kCheck').click(); await p.waitForTimeout(200);
   ok(/Goed verbeterd/.test(await p.locator('#qfb').innerText())&&await p.evaluate(()=>Q.klaar),'na het verbeteren: opnieuw nagekeken, goed verbeterd');
+  // stap 4 terugkijken (kerndoel 5A): één punt voor de volgende keer, alleen op dit scherm
+  ok(await p.locator('#terugblik').count()===1&&/Dit ging goed/.test(await p.locator('#terugblik').innerText()),'stap 4: terugkijken met wat goed ging');
+  await p.locator('.tbkeuze button').first().click(); await p.fill('#tbVolgende','GEHEIMTEKST terugblik');
+  ok(await p.evaluate(()=>!JSON.stringify(S).includes('GEHEIMTEKST')&&!Object.keys(localStorage).some(k=>String(localStorage.getItem(k)).includes('GEHEIMTEKST'))),'terugblik wordt niet bewaard');
   ok(await p.evaluate(()=>maakItem('Z5.schrijfopdracht',{trede:3,vorm:'opdracht',bron:'toets'}).vorm)==='mc','in een toets wordt de opdracht een meerkeuzevraag');
   // letters groep 3 in de volgorde van school: eerst i k m s p, dan aa r e v n, ...
   ok(await p.evaluate(()=>LEESBLOKKEN[0].nieuw.join(' ')==='i k m s p'&&LEESBLOKKEN[1].nieuw.join(' ')==='aa r e v n'),'letterblokken in de schoolvolgorde');

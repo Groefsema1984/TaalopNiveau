@@ -66,9 +66,12 @@ EE | ee | Zeg het woord langzaam: b - ee - n. In het midden hoor je ee, niet i.
 EE | ee | Zeg het woord langzaam: b - ee - n. In het midden hoor je ee, niet oo.
 EE | ee | Zeg het woord langzaam: b - ij. Aan het eind hoor je ij, niet ee.
 EE | ee | Zeg het woord langzaam: b - oo - m. In het midden hoor je oo, niet ee.
+EFFE | Effe | Effe is spreektaal, ook informeel.
+EFFE | effe | Hé en effe zijn informeel.
 EIGENNAMEN_HOOFDLETTER | Tweede wereldoorlog | Mijn opa werd geboren na de Tweede wereldoorlog.
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+FF | Ff | Ff en je zijn informeel.
 FRIES | fries | een fries paard
 HEBT_ZONDER_U_JE | hebt | Het gaat er vooral om dat jíj het goed hebt begrepen.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
@@ -361,10 +364,12 @@ MORFOLOGIK_RULE_NL_NL | Op-ge-ge-ten | Op-ge-ge-ten: één e en één t.
 MORFOLOGIK_RULE_NL_NL | Ostrom | Ostrom liet juist zien dat het ook anders kan.
 MORFOLOGIK_RULE_NL_NL | Ostrom | Wat zou Ostrom zeggen over een dorp dat samen een visvijver beheert?
 MORFOLOGIK_RULE_NL_NL | Personaal | Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. 
+MORFOLOGIK_RULE_NL_NL | Regenschirm | In het Duits heet het Regenschirm.
 MORFOLOGIK_RULE_NL_NL | Ruimtekat | De Ruimtekat
 MORFOLOGIK_RULE_NL_NL | Ruimtekat | Hoe laat is De Ruimtekat afgelopen?
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
+MORFOLOGIK_RULE_NL_NL | Skeer | Skeer gaat over geld.
 MORFOLOGIK_RULE_NL_NL | Spanjereis | Afleidingen van aardrijkskundige namen houden de hoofdletter: Amsterdams, Fries, Nederlandse. Bij een voorvoegsel voor een naam komt er een koppelteken en houdt
 MORFOLOGIK_RULE_NL_NL | Tenminsten | Tenminsten bestaat niet. Je schrijft ten minste.
 MORFOLOGIK_RULE_NL_NL | Thermo | Thermo betekent warmte, niet afstand.
@@ -389,6 +394,7 @@ MORFOLOGIK_RULE_NL_NL | a- | Zonder is a-.
 MORFOLOGIK_RULE_NL_NL | acc | Accommodatie begint met acc.
 MORFOLOGIK_RULE_NL_NL | afkoel-verklaring | Zoek de zin met het bewijs dat past bij de afkoel-verklaring. Welke zin is het?
 MORFOLOGIK_RULE_NL_NL | amsterdammer | Mijn oom is een echte amsterdammer.
+MORFOLOGIK_RULE_NL_NL | an | In het Engels heet een paraplu an umbrella.
 MORFOLOGIK_RULE_NL_NL | ap | Hoe schrijf je het? "Ik drink een glas ___ (?ap)."
 MORFOLOGIK_RULE_NL_NL | apdeet | Update spreek je uit als ‘apdeet’, maar je schrijft het Engels: updatete.
 MORFOLOGIK_RULE_NL_NL | aria-hidden | [hidden],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]
@@ -595,6 +601,7 @@ MORFOLOGIK_RULE_NL_NL | oan | De Elfstedentocht is een schaatstocht van bijna tw
 MORFOLOGIK_RULE_NL_NL | oan | Wat betekent "It giet oan?" ongeveer?
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ogel | Hoe schrijf je het? "De ___ (?ogel) zingt."
+MORFOLOGIK_RULE_NL_NL | ombrello | In het Italiaans heet het ombrello.
 MORFOLOGIK_RULE_NL_NL | on-be-leefd | Welk woord staat er? on-be-leefd
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | oo | Bomen is het meervoud van boom (lange oo).
@@ -602,6 +609,7 @@ MORFOLOGIK_RULE_NL_NL | oo | Eén hokje klopt niet. Zeg het woord langzaam: b - 
 MORFOLOGIK_RULE_NL_NL | oo | Eén hokje klopt niet. Zeg het woord langzaam: b - oo - t. Kijk dan naar elk hokje.
 MORFOLOGIK_RULE_NL_NL | oo | Eén hokje klopt niet. Zeg het woord langzaam: k - r - oo - n. Kijk dan naar elk hokje.
 MORFOLOGIK_RULE_NL_NL | oo | Eén hokje klopt niet. Zeg het woord langzaam: r - oo - s. Kijk dan naar elk hokje.
+MORFOLOGIK_RULE_NL_NL | oo | Googelen houdt de oo van Google.
 MORFOLOGIK_RULE_NL_NL | oo | Hoor je oo of o?
 MORFOLOGIK_RULE_NL_NL | oo | In blok 1 lees je woorden met de letters m, aa, r, i, s, v, p, e. Elke klank heeft een eigen hokje. De klanken aa, oo en oe schrijf je met twee letters, dus ze 
 MORFOLOGIK_RULE_NL_NL | oo | In blok 2 lees je woorden met de letters k, n, t, oo en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. De klanken aa en oo schrijf je met t
@@ -715,6 +723,7 @@ MORFOLOGIK_RULE_NL_NL | sj-klank | Chauffeur komt uit het Frans. De sj-klank sch
 MORFOLOGIK_RULE_NL_NL | sj-klank | De sj-klank is ch en je schrijft i: machine.
 MORFOLOGIK_RULE_NL_NL | sj-klank | De sj-klank schrijf je hier als ch: douche.
 MORFOLOGIK_RULE_NL_NL | sj-klank | Machine komt uit het Frans. De sj-klank schrijf je met ch.
+MORFOLOGIK_RULE_NL_NL | skeer | Wat betekent skeer in straattaal?
 MORFOLOGIK_RULE_NL_NL | sleutul | Hoe schrijf je het? "De ___ (sleutul) ligt op tafel."
 MORFOLOGIK_RULE_NL_NL | sp | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
 MORFOLOGIK_RULE_NL_NL | spel-le-tjes | Lees elk stukje: spel-le-tjes.
@@ -749,6 +758,7 @@ MORFOLOGIK_RULE_NL_NL | ue | Na ff komt eu, niet ue: chauffeur.
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | uitgestelt | 1 Het concert dat gepland stond voor zaterdag, is uitgestelt.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
+MORFOLOGIK_RULE_NL_NL | umbrella | In het Engels heet een paraplu an umbrella.
 MORFOLOGIK_RULE_NL_NL | url | Citeren: letterlijk overnemen, tussen aanhalingstekens, met bron. Parafraseren: in eigen woorden weergeven, ook met bron. Zonder bronvermelding is het plagiaat.
 MORFOLOGIK_RULE_NL_NL | uu | Eén hokje klopt niet. Zeg het woord langzaam: m - uu - r. Kijk dan naar elk hokje.
 MORFOLOGIK_RULE_NL_NL | uu | Eén hokje klopt niet. Zeg het woord langzaam: v - uu - r. Kijk dan naar elk hokje.
@@ -825,6 +835,7 @@ NL_SIMPLE_REPLACE_EN_T | en t | Hoor je aan het eind een t, maar twijfel je tuss
 NL_SIMPLE_REPLACE_FF | ff | Aan het eind van een woord staat nooit ff. Je schrijft lief met één f.
 NL_SIMPLE_REPLACE_FF | ff | Aan het eind van een woord staat nooit ff. Je schrijft neef met één f.
 NL_SIMPLE_REPLACE_FF | ff | Na ff komt eu, niet ue: chauffeur.
+NL_SIMPLE_REPLACE_FF | ff | Wat is het formele woord voor ff?
 NL_SIMPLE_REPLACE_HIJ_VIND | Hij vind | 1F Welke zin is goed? A. Hij vind het leuk. B. Hij vindt het leuk.
 NL_SIMPLE_REPLACE_IS_GEBEURT | is gebeurt | 1 Wat er gisteren in de klas is gebeurt, weet niemand precies.
 NL_SIMPLE_REPLACE_IS_MAKEN | is maken | Het werkwoord is maken. De zin staat in de tegenwoordige tijd.
@@ -858,6 +869,7 @@ NL_SIMPLE_REPLACE_OVT | ovt | Dat is ovt.
 NL_SIMPLE_REPLACE_OVT | ovt | Vertrok is ovt. De vvt is was vertrokken.
 NL_SIMPLE_REPLACE_OVT | ovt | Werkwoordstijden: ott, ovt, vtt, vvt
 NL_SIMPLE_REPLACE_OVT | ovt | ott (onvoltooid tegenwoordig): ik werk. ovt (onvoltooid verleden): ik werkte. vtt (voltooid tegenwoordig): ik heb gewerkt. vvt (voltooid verleden): ik had gewer
+NL_SIMPLE_REPLACE_PLEZANT | plezant | Wat betekent plezant?
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_SAMEN_MET_ELKAAR | samen met elkaar | Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.
 NL_SIMPLE_REPLACE_SIE | sie | Aan het eind van veel woorden hoor je /sie/, maar je schrijft -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emul
