@@ -119,7 +119,7 @@ function maakItem(ldId,opt={}){
     it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
   if(vorm==='sab') it.sab=ld.sab(v);
   if(vorm==='tik') it.tik=ld.tik(v);
-  if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
+  if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; if(k.kop) it.kop=k.kop; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
   if(vorm==='schema') it.schema=ld.schema(v).map(x=>{ const o=x.opties.map(o=>({t:o[0],goed:!!o[1],fb:o[2]||''})); return {vraag:x.vraag,opties:x.vast?o:it.r.shuffle(o)} });
   return it;
@@ -140,6 +140,18 @@ function leeropdrachtHtml(it){
   }catch(e){ vb='' }
   return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
 }
+// koppelen: kopjes boven de twee rijtjes, passend bij wat erin staat (ronde 12). Een koppel-definitie mag zelf kop:[links,rechts] meegeven.
+const KOP_TITELS=[[/elke vraag/i,'Vragen','Antwoorden'],[/begrip/i,'Begrippen','Uitleg'],[/hetzelfde betekent/i,'Woorden','Bijna hetzelfde'],
+ [/tegenovergestelde/i,'Woorden','Tegenovergesteld'],[/plaatje aan de klank/i,'Plaatjes','Klanken'],[/aan het goede plaatje/i,'Woorden','Plaatjes'],
+ [/rijmen/i,'Woorden','Rijmt op'],[/vaste verbinding/i,'Verbindingen','Werkwoorden'],[/zinsdeel/i,'Vet gedrukt','Zinsdelen'],
+ [/woordsoort|soort voornaamwoord/i,'Vet gedrukt','Woordsoorten'],[/stijlmiddel/i,'Fragmenten','Stijlmiddelen'],[/periode|stroming/i,'Beschrijvingen','Periodes'],
+ [/type argument/i,'Uitspraken','Soort argument'],[/drogreden/i,'Uitspraken','Drogredenen'],[/rijtje/i,'Rijtjes','Groepen'],
+ [/beschrijving aan het goede woord/i,'Beschrijvingen','Woorden'],[/vandaan komt/i,'Woorden','Talen'],[/informele/i,'Informeel','Formeel'],
+ [/taal aan wat/i,'Talen','Wat erbij past'],[/oude woord/i,'Oud woord','Nu'],[/straattaal/i,'Straattaal','Betekenis'],[/Vlaamse/i,'Vlaams','In Nederland'],
+ [/betekenis|betekent/i,'Woorden','Betekenissen']];
+function kopTitels(it){ if(it.kop) return it.kop; const v=String(it.kvraag||''); for(const [re,l,r] of KOP_TITELS) if(re.test(v)) return [l,r];
+  const p=it.paren||[]; const t=x=>String(x).replace(/<[^>]*>/g,'').trim(); if(p.length&&p.every(x=>/\?$/.test(t(x[0])))) return ['Vragen','Antwoorden'];
+  return ['Kies eerst','Hoort erbij'] }
 // koppelen: een antwoord dat een hele zin is (3 woorden of meer) begint met een hoofdletter; losse woorden blijven zoals ze zijn
 function kopZin(t){ const s=String(t); return /^[a-zà-ÿ]/.test(s)&&s.replace(/<[^>]*>/g,'').trim().split(/\s+/).length>=3?s[0].toUpperCase()+s.slice(1):s }
 const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan',schema:'Stap voor stap met het schema'};
@@ -194,7 +206,7 @@ function itemHtml(it){
       h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Nog een keer tikken = weghalen.':'Tik het woord aan. Nog een keer tikken = weghalen.'}</p>`;
       break;
     case 'koppel':
-      h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik eerst een vraag aan en daarna het antwoord dat erbij hoort.</p><div class="koppelgrid"><div><div class="kopkop">Vragen</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">Antwoorden</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${kopZin(it.paren[i][1])}</button>`).join('')}</div></div>`;
+      h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik eerst iets uit het eerste rijtje aan en daarna wat erbij hoort.</p><div class="koppelgrid"><div><div class="kopkop">${kopTitels(it)[0]}</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">${kopTitels(it)[1]}</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${kopZin(it.paren[i][1])}</button>`).join('')}</div></div>`;
       break;
     case 'schema':
       h=vraag+`<div class="wwschema"><p class="zacht klein">Werk het schema stap voor stap af. Tik bij elke stap het goede antwoord aan.</p>${it.schema.map((x,s)=>`<div class="wwstap" data-s="${s}" ${s?'hidden':''}><p class="label"><span class="nr">${s+1}</span> ${x.vraag}</p><div class="opties">${x.opties.map((o,i)=>`<button type="button" class="optie sopt" data-i="${i}" onclick="tikSchema(${s},${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div><p class="wwfb klein" hidden></p></div>`).join('')}<div class="wwstap" id="wwslot" hidden><p class="label"><span class="nr">${it.schema.length+1}</span> Schrijf nu het woord op.</p>${invoerVak('antw')}</div></div>`;
