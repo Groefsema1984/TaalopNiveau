@@ -42,7 +42,7 @@
     regels['S8.ww-zin'].push(`${ev} ___ (${inf}) ${aanv}.|${hij}|${fA.join('|')}`);
     // B. meervoud, met een enkelvoud vlak voor de persoonsvorm
     const mv=MV[i%MV.length];
-    regels['S8.ww-zin'].push(`${mv} ___ (${inf}) ${aanv}.|${inf}|${hij}§Het onderwerp is ${mv.split(' ').slice(0,2).join(' ').toLowerCase()}: meervoud. Bij meervoud gebruik je het hele werkwoord: ${inf}.|${tEind(w)?stam.replace(/t$/,'d'):stam}§Het onderwerp is meervoud: ${inf}.|${vtm}§De zin staat in de tegenwoordige tijd: ${inf}.`);
+    regels['S8.ww-zin'].push(`${mv} ___ (${inf}) ${aanv}.|${inf}|${hij}§Het onderwerp is ${mv.split(' ').slice(0,2).join(' ').toLowerCase()}: meervoud. Bij meervoud gebruik je het hele werkwoord: ${inf}.|${tEind(w)?stam.replace(/t$/,'d'):stam}§Het onderwerp is meervoud: ${inf}.`);   // geen verleden tijd als foute keuze: zonder tijdwoord is die ook goed (nachtcontrole 14-12)
     // D. verleden tijd met een bijzin ertussen
     const sterk=!vte.startsWith(stam);
     const fD=[`${vtm}§Het onderwerp is ${k}: enkelvoud. Dus ${vte}.`,`${hij}§De zin gaat over vroeger (toen): verleden tijd, ${vte}.`];

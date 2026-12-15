@@ -10,9 +10,9 @@ const S_=(id,niv,sub,naam,uitleg,extra={})=>{ if(uitleg&&typeof uitleg==='object
 const KAT={
   KLANK:{uitleg:'Zeg het woord langzaam. Luister naar elke klank. Voor elke klank schrijf je de letter(s). Een korte klank: één letter (kat, vis). Een lange klank: twee letters (kaas, boom).',
     fb:(v,x)=>`Luister nog eens goed: ${v.w}. Hoor je een korte of een lange klank?`,tag:'klank'},
-  GROEP:{uitleg:'Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu, ei, ij. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?',
+  GROEP:{uitleg:'Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu. Of ei, ij en ou. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?',
     fb:(v,x)=>`In ${v.w} hoor je de klank ${v.extra}. Die schrijf je als ${v.extra}.`,tag:'klank'},
-  CLUSTER:{uitleg:'Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Of aan aai, ooi, oei, eeuw en ieuw.',
+  CLUSTER:{uitleg:'Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Ook aai, ooi en oei. En eeuw, ieuw en uw.',
     fb:(v,x)=>`Luister naar de klank. In ${v.w} schrijf je ${v.extra}.`,tag:'klank'},
   VERDUBBEL:{uitleg:'Klap het woord in klankgroepen. Eindigt een klankgroep op een <b>korte</b> klank? Dan verdubbel je de medeklinker: bom-men, kat-ten. Eindigt een klankgroep op een <b>lange</b> klank? Dan schrijf je één letter: bo-men, ra-men.',
     fb:(v,x)=>`Klap het woord: ${v.extra}. ${/(.)\1/.test(v.w.replace(/aa|ee|oo|uu/g,''))?'De eerste klankgroep heeft een korte klank, dus een dubbele medeklinker.':'De eerste klankgroep eindigt op een lange klank, dus één letter.'}`,tag:'klankgroep',
@@ -63,9 +63,9 @@ sp('S2.clusters',2,'klanken','sch, ng, nk en cht',KAT.CLUSTER,[
  'schaap|Het ~ zegt mèèh.|sgaap,schaab|sch','koning|De ~ woont in een paleis.|konink,konieng|ng','denken|Ik moet even ~.|dengen,dinken|nk','nacht|In de ~ slaap ik.|nagt,nach|cht',
  'slang|De ~ kruipt door het gras.|slangg,slangk|ng','schrijven|Ik kan al ~.|sgrijven,schreiven|sch']);
 sp('S2.klankgroepen',2,'klanken','aai, ooi, oei, eeuw, ieuw en uw',KAT.CLUSTER,[
- 'haai|Een ~ heeft scherpe tanden.|haay,haaj|aai','mooi|Wat een ~ tekening!|moi,mooj|ooi','groei|Die plant ~t snel.|groi,groej|oei','sneeuw|In de winter valt er ~.|sneuw,sneew|eeuw',
+ 'haai|Een ~ heeft scherpe tanden.|haay,haaj|aai','mooi|Wat een ~ tekening!|moi,mooj|ooi','roei|Ik ~ met de boot over het meer.|roi,roej|oei','sneeuw|In de winter valt er ~.|sneuw,sneew|eeuw',
  'nieuw|Ik heb een ~e fiets.|niew,nuw|ieuw','duw|Geef me geen ~.|duuw,du|uw','draai|Ik maak een ~ op de wip.|drai,dray|aai','kooi|De vogel zit in een ~.|koy,kooj|ooi',
- 'leeuw|De ~ is de koning van de dieren.|leuw,leew|eeuw','koei|Ik heb een ~ op mijn arm.|koeij,koej|oei','zaaien|We gaan zaadjes ~.|zaien,zajen|aai','ruw|Het hout is ~.|ruuw,ru|uw']);
+ 'leeuw|De ~ is de koning van de dieren.|leuw,leew|eeuw','boei|In de haven drijft een rode ~.|boeij,boej|oei','zaaien|We gaan zaadjes ~.|zaien,zajen|aai','ruw|Het hout is ~.|ruuw,ru|uw']);
 P(S_('S2.hoofdletters',2,'leestekens','Vraagteken, uitroepteken en namen','Een vraag eindigt met een vraagteken: Kom je spelen? Roep je een zin hard? Dan komt er een uitroepteken: Pas op! Namen krijgen een hoofdletter. Denk aan mensen, dieren, plaatsen en straten.',{flits:true,tag:'hoofdletter'}),[
  'Welk teken hoort aan het eind? <i>Kom je bij mij spelen</i>|?|.§Het is een vraag: vraagteken.|!§Je stelt een vraag, dus een vraagteken.|,§Een komma staat nooit aan het eind.',
  'Welk teken hoort aan het eind? <i>Pas op, de pan is heet</i>|!|?§Het is geen vraag.|,§Een komma staat nooit aan het eind.|:§Een dubbele punt komt voor een opsomming.',
@@ -142,9 +142,9 @@ WWT(S_('S4.ww-tt',4,'werkwoorden','Werkwoord tegenwoordige tijd: alle personen')
  'zwemmen|zwem|zwom|gezwommen|h|in het meer|','schrijven|schrijf|schreef|geschreven|h|een brief|','lezen|lees|las|gelezen|h|een boek|','kijken|kijk|keek|gekeken|h|naar de film|',
  'bellen|bel|belde|gebeld|h|naar opa|','dansen|dans|danste|gedanst|h|op het feest|','leren|leer|leerde|geleerd|h|voor de toets|','helpen|help|hielp|geholpen|h|de juf|']);
 WWT(S_('S4.ww-d',4,'werkwoorden','Werkwoorden met een d in de stam: ik word, hij wordt',{verwar:['S4.ww-tt']}),[
- 'worden|word|werd|geworden|z|later piloot|','vinden|vind|vond|gevonden|h|een euro|','houden|houd|hield|gehouden|h|van pannenkoeken|','rijden|rijd|reed|gereden|h|op een paard|',
+ 'worden|word|werd|geworden|z|snel moe|','vinden|vind|vond|gevonden|h|een euro|','houden|houd|hield|gehouden|h|de deur open|','rijden|rijd|reed|gereden|h|op een paard|',
  'antwoorden|antwoord|antwoordde|geantwoord|h|op de vraag|','branden|brand|brandde|gebrand|h|een kaarsje|','zenden|zend|zond|gezonden|h|een bericht|','snijden|snijd|sneed|gesneden|h|het brood|',
- 'wenden|wend|wendde|gewend|h|de boot|','melden|meld|meldde|gemeld|h|zich bij de juf|']);
+ 'wenden|wend|wendde|gewend|h|de boot|','melden|meld|meldde|gemeld|h|een fout|']);
 P(S_('S4.leestekens',4,'leestekens','Komma bij een opsomming en aanhalingstekens','Bij een opsomming zet je komma\'s tussen de dingen. Voor het laatste woord staat "en" of "of", zonder komma. Wat iemand letterlijk zegt, staat tussen aanhalingstekens: Juf zegt: "Pak je boek."',{tag:'hoofdletter'}),[
  'Welke zin is goed?|Ik koop appels, peren en bananen.|Ik koop appels peren en bananen.§Bij een opsomming komt er een komma tussen.|Ik koop appels, peren, en bananen.§Voor "en" komt geen komma.|Ik koop, appels, peren en bananen.§Na koop komt geen komma. De komma\'s staan tussen de dingen die je opsomt.',
  'Welke zin is goed?|Juf zegt: "Pak je boek."|Juf zegt "Pak je boek."§Voor de aanhalingstekens staat een dubbele punt.|Juf zegt: Pak je boek.§Wat juf zegt, staat tussen aanhalingstekens.|Juf zegt: "pak je boek."§Na de dubbele punt begint het gezegde met een hoofdletter.',
@@ -170,8 +170,8 @@ const zwakZonder=(...uit)=>WW_ZWAK.filter(x=>!uit.includes(x.split('|')[0]));
 WWV(S_('S5.ww-vt',5,'werkwoorden',"Verleden tijd: 't kofschip (-te of -de)"),zwakZonder('praten','wachten','zetten'));
 WWD(S_('S5.ww-vd',5,'werkwoorden','Voltooid deelwoord: d of t?',{verwar:['S5.ww-vt']}),zwakZonder('praten','wachten','zetten','fietsen','verbazen'));
 WWT(S_('S5.ww-jij',5,'werkwoorden','Jij en je: vóór of achter de persoonsvorm',{verwar:['S4.ww-tt']}),[
- 'worden|word|werd|geworden|z|later piloot|','vinden|vind|vond|gevonden|h|het leuk|','lopen|loop|liep|gelopen|h|naar huis|','werken|werk|werkte|gewerkt|h|in de tuin|',
- 'houden|houd|hield|gehouden|h|van spruitjes|','spelen|speel|speelde|gespeeld|h|op het plein|','rijden|rijd|reed|gereden|h|op een paard|','schrijven|schrijf|schreef|geschreven|h|een brief|',
+ 'worden|word|werd|geworden|z|snel moe|','vinden|vind|vond|gevonden|h|het leuk|','lopen|loop|liep|gelopen|h|naar huis|','werken|werk|werkte|gewerkt|h|in de tuin|',
+ 'houden|houd|hield|gehouden|h|de deur open|','spelen|speel|speelde|gespeeld|h|op het plein|','rijden|rijd|reed|gereden|h|op een paard|','schrijven|schrijf|schreef|geschreven|h|een brief|',
  'antwoorden|antwoord|antwoordde|geantwoord|h|op de vraag|','zwemmen|zwem|zwom|gezwommen|h|in het meer|'],
  PERS.filter(x=>['jij','hij','ik'].includes(x.p)));
 sp('S5.leenwoorden',5,'leenwoorden','Leenwoorden: c, x, y, eau en ou',KAT.LEEN,[
@@ -202,7 +202,7 @@ SB(S_('S5.saboteur',5,'werkwoorden','Zoek de spelfout in de tekst','Lees elke zi
 // ---------- Niveau 6 (groep 8) ----------
 WWB(S_('S6.ww-bn',6,'werkwoorden','Bijvoeglijk gebruikt voltooid deelwoord of verleden tijd',{verwar:['S5.ww-vd','S5.ww-vt']}),WW_ZWAK.filter(x=>x.split('|')[6]));
 WWT(S_('S6.ww-mix',6,'werkwoorden','Werkwoordspelling gemengd: d, t of dt',{verwar:['S5.ww-jij','S4.ww-d']}),[
- 'worden|word|werd|geworden|z|later piloot|','vinden|vind|vond|gevonden|h|het leuk|','houden|houd|hield|gehouden|h|van spruitjes|','rijden|rijd|reed|gereden|h|op een paard|',
+ 'worden|word|werd|geworden|z|snel moe|','vinden|vind|vond|gevonden|h|het leuk|','houden|houd|hield|gehouden|h|de deur open|','rijden|rijd|reed|gereden|h|op een paard|',
  'antwoorden|antwoord|antwoordde|geantwoord|h|op de vraag|','branden|brand|brandde|gebrand|h|een kaarsje|','verbranden|verbrand|verbrandde|verbrand|h|het oude papier|','raden|raad|raadde|geraden|h|het antwoord|',
  'werken|werk|werkte|gewerkt|h|in de tuin|','beantwoorden|beantwoord|beantwoordde|beantwoord|h|de vraag|','verhuizen|verhuis|verhuisde|verhuisd|z|naar Groningen|','leven|leef|leefde|geleefd|h|gezond|']);
 sp('S6.tussen-n',6,'regels','Samenstellingen: met of zonder tussen-n',KAT.TUSSEN,[

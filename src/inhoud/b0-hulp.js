@@ -177,7 +177,8 @@ function woordenschat(niv,regels){
     gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w')} },
     vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}`,
     opties:v=>[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${w}" past hier niet. Kijk naar de betekenis van de hele zin.`,'woord'])),
-    antw:v=>v.e.w, fouten:v=>v.f.map(w=>[w,`"${w}" past hier niet. Het goede woord betekent: ${HB(v.e.bet)}.`,'woord']),
+    antw:v=>v.e.w, alt:v=>[v.e.syn].concat(v.e.niet).filter(x=>x&&x[0]===v.e.w[0]&&!/\s/.test(x)),   // ander goed woord met dezelfde beginletter (tijdperk/tijdvak) telt ook goed
+    fouten:v=>v.f.map(w=>[w,`"${w}" past hier niet. Het goede woord betekent: ${HB(v.e.bet)}.`,'woord']),
     goedUitleg:v=>`${esc(v.e.w)}: ${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(rel.length>=4) L({id:`W${niv}.relaties`,niv,dom:'W',sub:'relaties',naam:'Hetzelfde of juist het tegenovergestelde',flits:true,

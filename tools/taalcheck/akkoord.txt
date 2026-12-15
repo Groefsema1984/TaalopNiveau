@@ -104,6 +104,7 @@ IE | ie | Nieuwe letters: ie, l, ou, uu en g. Kijk naar het plaatje. Zeg het woo
 IE | ie | Nieuwe letters: ie, l, ou, uu, g. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Samen in één hokje: ie, uu, ou.
 IE | ie | Sommige klanken schrijf je met twee letters samen: oe, ie, ui, eu, ei, ij, ou, au. Die letters horen bij elkaar. Zeg het woord en luister welke klank je hoort.
 IE | ie | Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu, ei, ij. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?
+IE | ie | Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu. Of ei, ij en ou. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 IE | ie | Zeg het woord heel langzaam en hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe, ie, ui en ei zijn één klank.
 IE | ie | Zeg het woord heel langzaam. Hak het in stukjes: v-i-s. Steek bij elke klank een vinger op. Let op: aa, oo, ee, oe: één klank. Ook ie, ui en ei.
@@ -328,6 +329,7 @@ MORFOLOGIK_RULE_NL_NL | -sie | Woorden met -ig, -lijk en -isch, woorden met -tie
 MORFOLOGIK_RULE_NL_NL | -sie | Woorden met -tie, -sie en -cie
 MORFOLOGIK_RULE_NL_NL | -ssie | Aan het eind hoor je vaak /sie/. Je schrijft dan -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emulsie. Na een d
 MORFOLOGIK_RULE_NL_NL | -ssie | Aan het eind van veel woorden hoor je /sie/, maar je schrijft -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emul
+MORFOLOGIK_RULE_NL_NL | -ssie | Je schrijft discussie met ss: -ssie, net als commissie.
 MORFOLOGIK_RULE_NL_NL | -ssie | Na een dubbele s: -ssie.
 MORFOLOGIK_RULE_NL_NL | -t | De stam eindigt op de klank s: 't kofschip, -t, + e.
 MORFOLOGIK_RULE_NL_NL | -te | 't kofschip: k → -te.
@@ -413,6 +415,7 @@ MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Op-ge-ge-ten | Op-ge-ge-ten: de e staat aan het eind van de klankgroep, dus één e.
 MORFOLOGIK_RULE_NL_NL | Op-ge-ge-ten | Op-ge-ge-ten: één e en één t.
+MORFOLOGIK_RULE_NL_NL | Opdanken | Opdanken bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Ostrom | Ostrom liet juist zien dat het ook anders kan.
 MORFOLOGIK_RULE_NL_NL | Ostrom | Wat zou Ostrom zeggen over een dorp dat samen een visvijver beheert?
 MORFOLOGIK_RULE_NL_NL | Personaal | Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. 
@@ -524,6 +527,7 @@ MORFOLOGIK_RULE_NL_NL | cht | Luister naar de klank. In lucht schrijf je cht.
 MORFOLOGIK_RULE_NL_NL | cht | Luister naar de klank: in licht schrijf je cht.
 MORFOLOGIK_RULE_NL_NL | cht | Luister naar de klank: in lucht schrijf je cht.
 MORFOLOGIK_RULE_NL_NL | cht | Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Of aan aai, ooi, oei, eeuw en ieuw.
+MORFOLOGIK_RULE_NL_NL | cht | Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Ook aai, ooi en oei. En eeuw, ieuw en uw.
 MORFOLOGIK_RULE_NL_NL | cht | sch, ng, nk en cht
 MORFOLOGIK_RULE_NL_NL | co-ö-pe-ra-tie | Zonder trema lees je coo als één klank. Het trema laat zien: co-ö-pe-ra-tie.
 MORFOLOGIK_RULE_NL_NL | con- | Meer voorvoegsels: de- (weg, ont-), re- (opnieuw, terug), co-/con- (samen), sub- (onder), super- (boven), trans- (over, door), multi- (veel), mono- (één), poly-
@@ -553,6 +557,7 @@ MORFOLOGIK_RULE_NL_NL | eu | Nieuwe letters: o, a, u, j en eu. Kijk naar het pla
 MORFOLOGIK_RULE_NL_NL | eu | Nieuwe letters: o, a, u, j, eu. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Samen in één hokje: ee, oe, eu.
 MORFOLOGIK_RULE_NL_NL | eu | Sommige klanken schrijf je met twee letters samen: oe, ie, ui, eu, ei, ij, ou, au. Die letters horen bij elkaar. Zeg het woord en luister welke klank je hoort.
 MORFOLOGIK_RULE_NL_NL | eu | Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu, ei, ij. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?
+MORFOLOGIK_RULE_NL_NL | eu | Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu. Of ei, ij en ou. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?
 MORFOLOGIK_RULE_NL_NL | eu | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
 MORFOLOGIK_RULE_NL_NL | eu | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: b - u - s. In het midden hoor je u, niet eu.
@@ -593,6 +598,7 @@ MORFOLOGIK_RULE_NL_NL | ieuw | Let op klanken die je met meer letters schrijft: 
 MORFOLOGIK_RULE_NL_NL | ieuw | Luister naar de klank. In nieuw schrijf je ieuw.
 MORFOLOGIK_RULE_NL_NL | ieuw | Luister naar de klank: in nieuw schrijf je ieuw.
 MORFOLOGIK_RULE_NL_NL | ieuw | Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Of aan aai, ooi, oei, eeuw en ieuw.
+MORFOLOGIK_RULE_NL_NL | ieuw | Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Ook aai, ooi en oei. En eeuw, ieuw en uw.
 MORFOLOGIK_RULE_NL_NL | ieuw | aai, ooi, oei, eeuw, ieuw en uw
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
@@ -651,6 +657,7 @@ MORFOLOGIK_RULE_NL_NL | ng | Nieuwe letters: ch, sch, ng en nk. Kijk naar het pl
 MORFOLOGIK_RULE_NL_NL | ng | Nieuwe letters: ch, sch, ng en nk. Kijk naar het plaatje. Zeg het woord langzaam. Welke klank hoor je? Tik op de letter van die klank. Samen in één hokje: ch, s
 MORFOLOGIK_RULE_NL_NL | ng | Nieuwe letters: ch, sch, ng, nk. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Samen in één hokje: nk, sch, ch.
 MORFOLOGIK_RULE_NL_NL | ng | Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Of aan aai, ooi, oei, eeuw en ieuw.
+MORFOLOGIK_RULE_NL_NL | ng | Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Ook aai, ooi en oei. En eeuw, ieuw en uw.
 MORFOLOGIK_RULE_NL_NL | ng | Zeg het woord langzaam: b - a - nk. Aan het eind hoor je nk, niet ng.
 MORFOLOGIK_RULE_NL_NL | ng | Zeg het woord langzaam: r - i - ng. Aan het eind hoor je ng, niet nk.
 MORFOLOGIK_RULE_NL_NL | ng | Zeg het woord langzaam: r - i - ng. Aan het eind hoor je ng, niet v.
@@ -671,6 +678,7 @@ MORFOLOGIK_RULE_NL_NL | nk | Nieuwe letters: ch, sch, ng en nk. Kijk naar het pl
 MORFOLOGIK_RULE_NL_NL | nk | Nieuwe letters: ch, sch, ng en nk. Kijk naar het plaatje. Zeg het woord langzaam. Welke klank hoor je? Tik op de letter van die klank. Samen in één hokje: ch, s
 MORFOLOGIK_RULE_NL_NL | nk | Nieuwe letters: ch, sch, ng, nk. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Samen in één hokje: nk, sch, ch.
 MORFOLOGIK_RULE_NL_NL | nk | Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Of aan aai, ooi, oei, eeuw en ieuw.
+MORFOLOGIK_RULE_NL_NL | nk | Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Ook aai, ooi en oei. En eeuw, ieuw en uw.
 MORFOLOGIK_RULE_NL_NL | nk | Zeg bank langzaam. Aan het eind hoor je een k. Dan schrijf je nk.
 MORFOLOGIK_RULE_NL_NL | nk | Zeg het woord langzaam: b - a - nk. Aan het eind hoor je nk, niet ng.
 MORFOLOGIK_RULE_NL_NL | nk | Zeg het woord langzaam: b - a - nk. Aan het eind hoor je nk, niet z.
@@ -728,6 +736,7 @@ MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - oo - m. In het midden h
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: b - u - s. In het midden hoor je u, niet oo.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: k - a - t. In het midden hoor je a, niet oo.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: k - oe. Aan het eind hoor je oe, niet oo.
+MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: p - au - w. In het midden hoor je au, niet oo.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: r - oo - s. Aan het begin hoor je r, niet d.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: r - oo - s. Aan het begin hoor je r, niet m.
 MORFOLOGIK_RULE_NL_NL | oo | Zeg het woord langzaam: r - oo - s. Aan het begin hoor je r, niet n.
@@ -766,6 +775,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Nieuwe letters: ie, l, ou, uu en g. Kijk naar het p
 MORFOLOGIK_RULE_NL_NL | ou | Nieuwe letters: ie, l, ou, uu, g. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Samen in één hokje: ie, uu, ou.
 MORFOLOGIK_RULE_NL_NL | ou | Pauw schrijf je met au. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.
 MORFOLOGIK_RULE_NL_NL | ou | Sommige klanken schrijf je met twee letters samen: oe, ie, ui, eu, ei, ij, ou, au. Die letters horen bij elkaar. Zeg het woord en luister welke klank je hoort.
+MORFOLOGIK_RULE_NL_NL | ou | Sommige klanken schrijf je met twee letters. Bijvoorbeeld: oe, ie, ui, eu. Of ei, ij en ou. Die letters horen bij elkaar. Zeg het woord. Welke klank hoor je?
 MORFOLOGIK_RULE_NL_NL | ou | Touw schrijf je met ou. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.
 MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | ou | Vrouw schrijf je met ou. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.
@@ -823,6 +833,7 @@ MORFOLOGIK_RULE_NL_NL | sch | Nieuwe letters: ch, sch, ng en nk. Kijk naar het p
 MORFOLOGIK_RULE_NL_NL | sch | Nieuwe letters: ch, sch, ng en nk. Kijk naar het plaatje. Zeg het woord langzaam. Welke klank hoor je? Tik op de letter van die klank. Samen in één hokje: ch, s
 MORFOLOGIK_RULE_NL_NL | sch | Nieuwe letters: ch, sch, ng, nk. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Samen in één hokje: nk, sch, ch.
 MORFOLOGIK_RULE_NL_NL | sch | Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Of aan aai, ooi, oei, eeuw en ieuw.
+MORFOLOGIK_RULE_NL_NL | sch | Sommige klanken schrijf je met meer letters. Denk aan sch (schoen) en ng (zingen). En aan nk (bank) en cht (lucht). Ook aai, ooi en oei. En eeuw, ieuw en uw.
 MORFOLOGIK_RULE_NL_NL | sch | Woorden op -isch schrijf je met sch: logisch, logische.
 MORFOLOGIK_RULE_NL_NL | sch | Zeg het woord langzaam: a - ch - t. In het midden hoor je ch, niet sch.
 MORFOLOGIK_RULE_NL_NL | sch | Zeg het woord langzaam: sch - aa - p. Aan het begin hoor je sch, niet n.
@@ -840,6 +851,7 @@ MORFOLOGIK_RULE_NL_NL | sp | Nieuw in blok 9: twee medeklinkers vooraan. Zoals s
 MORFOLOGIK_RULE_NL_NL | spel-le-tjes | Lees elk stukje: spel-le-tjes.
 MORFOLOGIK_RULE_NL_NL | spel-le-tjes | Welk woord staat er? spel-le-tjes
 MORFOLOGIK_RULE_NL_NL | ss | Discussie schrijf je met sc en ss.
+MORFOLOGIK_RULE_NL_NL | ss | Je schrijft discussie met ss: -ssie, net als commissie.
 MORFOLOGIK_RULE_NL_NL | ss | Na -isch komt sch, niet ss: elektrische.
 MORFOLOGIK_RULE_NL_NL | ss | Na -isch komt sch, niet ss: logische.
 MORFOLOGIK_RULE_NL_NL | st | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
@@ -919,6 +931,9 @@ NL_AFGEBROKEN_WOORD | Be- schrijf | Be- schrijf je met een e.
 NL_AFGEBROKEN_WOORD | ver- schrijf | Het begin ver- schrijf je met een v: verhaal.
 NL_CHECKCASE_CHRISTENDOM | Christendom | De islam en het Christendom zijn wereldgodsdiensten.
 NL_CHECKCASE_KERSTMIS | kerstmis | Met kerstmis eten we bij oma.
+NL_CHECKCASE_MAMA | Mama | Er stond: "Mama bakt een taart". Jij koos: "Mama at een taart". Kijk nog eens goed.
+NL_CHECKCASE_MAMA | Mama | Er stond: "Mama bakt een taart". Jij koos: "Mama bakt een koek". Kijk nog eens goed.
+NL_CHECKCASE_MAMA | Mama | Er stond: "Mama bakt een taart". Jij koos: "Papa bakt een taart". Kijk nog eens goed.
 NL_CHECKCASE_MAMA | Mama | Er stond: Mama bakt een taart.. Kijk nog eens goed: Mama at een taart. is net anders.
 NL_CHECKCASE_MAMA | Mama | Er stond: Mama bakt een taart.. Kijk nog eens goed: Mama bakt een koek. is net anders.
 NL_CHECKCASE_MAMA | Mama | Er stond: Mama bakt een taart.. Kijk nog eens goed: Papa bakt een taart. is net anders.
@@ -926,6 +941,7 @@ NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | In de Middeleeuwen was goed en kwaad 
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | In de Middeleeuwen werden veel kastelen gebouwd.
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Ridders, engelen en een religieuze opdracht passen bij de Middeleeuwen.
 NL_CHECKCASE_OPA | Opa | Elke zaterdag fietste ik met opa naar zijn volkstuin aan de rand van de stad. Ik vond het vreselijk. Terwijl mijn vrienden gameden, stond ik met mijn handen in 
+NL_CHECKCASE_PAPA | Papa | Er stond: "Mama bakt een taart". Jij koos: "Papa bakt een taart". Kijk nog eens goed.
 NL_CHECKCASE_PAPA | Papa | Er stond: Mama bakt een taart.. Kijk nog eens goed: Papa bakt een taart. is net anders.
 NL_CHECKCASE_SOCIALE_MEDIA | Sociale media | Nuanceer de bewering: "Sociale media maken jongeren ongelukkig." Welk antwoord is het best?
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | 4Het internet zoals de meeste mensen het kennen, met websites en links, kwam pas in 1991. Toen maakte de Britse onderzoeker Tim Berners-Lee het World Wide Web o

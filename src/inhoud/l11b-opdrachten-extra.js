@@ -75,7 +75,7 @@ EXTRA_OPDR('Z5.schrijfopdracht',[
  OPS(`Je bal is in de tuin van de buurman gevallen en heeft een plant kapotgemaakt. Schrijf een excuusbriefje.`,
   `Beste meneer Bakker,<br><br>Gisteren speelde ik met mijn vrienden voetbal in de straat. Mijn bal vloog over de schutting en viel in uw tuin. Daardoor is uw tomatenplant geknakt. Het spijt me echt.<br><br>Ik wil het graag goedmaken. Ik kan een nieuwe plant kopen van mijn zakgeld, of u helpen in de tuin. Wat vindt u het beste?<br><br>Met vriendelijke groet,<br>Thijs van nummer 14`,
   [`Ik vertel eerlijk wat er is gebeurd.`,`Ik zeg duidelijk dat het me spijt.`,`Ik bied aan om het goed te maken.`,`Ik schrijf beleefd, met "u".`],40,
-  `Wat maakt een excuus echt goed?|dat je eerlijk bent en het wilt goedmaken|dat je zegt dat het de schuld van je vrienden was§Dan schuif je de schuld door. Dat is geen goed excuus.|dat je de brief zo kort mogelijk maakt§Kort mag, maar eerlijk en vriendelijk is belangrijker.|dat je niet vertelt wat er kapot is§De buurman wil juist weten wat er gebeurd is.`)
+  `Wat maakt een excuusbrief echt goed?|dat je eerlijk bent en het wilt goedmaken|dat je zegt dat het de schuld van je vrienden was§Dan schuif je de schuld door. Dat is geen goed excuus.|dat je de brief zo kort mogelijk maakt§Kort mag, maar eerlijk en vriendelijk is belangrijker.|dat je niet vertelt wat er kapot is§De buurman wil juist weten wat er gebeurd is.`)
 ]);
 
 EXTRA_OPDR('Z6.schrijfopdracht',[
@@ -92,7 +92,7 @@ EXTRA_OPDR('Z6.schrijfopdracht',[
   [`Mijn tekst heeft een titel en twee tussenkopjes.`,`Onder elk kopje staat informatie die bij dat kopje past.`,`Ik schrijf feiten, geen mening.`,`Ik gebruik mijn eigen woorden, niet zinnen die ik letterlijk heb overgenomen.`],50,
   `Waarvoor gebruik je tussenkopjes in een werkstuk?|om de tekst in duidelijke stukken te verdelen|om de tekst langer en moeilijker te maken§Tussenkopjes maken de tekst niet langer, wel overzichtelijker.|om je mening te geven§In een kopje staat waar het stuk over gaat, niet je mening.|om de bronnen te noemen§Bronnen zet je in een bronnenlijst.`),
  OPS(`Lees je liever op papier of op een tablet? Vergelijk de twee: noem een overeenkomst en minstens twee verschillen.`,
-  `Op papier en op een tablet kun je allebei verhalen en informatie lezen. Toch zijn er verschillen. Een tablet is licht en er passen honderden boeken op. Een papieren boek heeft juist geen batterij nodig en het licht van het scherm vermoeit je ogen niet. Ook onthouden veel mensen beter wat ze op papier hebben gelezen. Ik lees zelf het liefst op papier.`,
+  `Op papier en op een tablet kun je allebei verhalen en informatie lezen. Toch zijn er verschillen. Een tablet is licht en er passen honderden boeken op. Een papieren boek heeft juist geen batterij nodig. Je ogen worden er ook minder snel moe van. Ook onthouden veel mensen beter wat ze op papier hebben gelezen. Ik lees zelf het liefst op papier.`,
   [`Ik noem minstens één overeenkomst.`,`Ik noem minstens twee verschillen.`,`Ik gebruik signaalwoorden, zoals allebei, toch, juist en ook.`,`Ik eindig met mijn eigen keuze.`],50,
   `Welk signaalwoord laat een verschil zien?|toch|ook§Ook gebruik je voor een opsomming.|allebei§Allebei laat juist een overeenkomst zien.|bijvoorbeeld§Daarmee geef je een voorbeeld.`),
  OPS(`Schrijf een kort verhaal vanuit een voorwerp, bijvoorbeeld je schooltas. Het voorwerp vertelt in de ik-vorm.`,

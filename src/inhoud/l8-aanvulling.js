@@ -147,8 +147,8 @@ PO({id:'S10.regels',niv:10,dom:'S',sub:'regels',naam:'Bastaardwoorden: -isch, -i
 
 // ---------------- Extra leesteksten ----------------
 TEKST(2,{titel:'Het vogelhuisje',tekst:['Opa en Jesse maken een vogelhuisje. Eerst zagen ze de planken. Daarna timmeren ze alles vast. Jesse verft het huisje groen.','Ze zetten het huisje vast in de boom. Na een week komt er een mees. Hij brengt takjes en veertjes mee naar binnen.'],vragen:[
- ['hoofdzaak','Waar gaat dit verhaal vooral over?','Opa en Jesse maken een vogelhuisje. Er komt een mees.','Jesse verft iets groen.§Dat is maar een klein stukje.','Opa zaagt planken.','Een mees eet zaadjes.'],
- ['verbanden','Wat doen ze ná het zagen?','Ze timmeren alles vast.','Ze verven het huisje.§Dat komt nog later.','Ze zetten het in de boom.','Ze kopen planken.'],
+ ['hoofdzaak','Waar gaat dit verhaal vooral over?','Ze maken een vogelhuisje voor een mees.','Jesse verft iets groen.§Dat is maar een klein stukje.','Opa zaagt de planken.§Dat is maar een klein stukje.','Een mees eet zaadjes.§Dat staat niet in het verhaal.'],
+ ['verbanden','Wat doen ze meteen na het zagen?','Ze timmeren alles vast.','Ze verven het huisje.§Eerst timmeren ze. Daarna verven ze.','Ze zetten het in de boom.§Dat doen ze pas aan het eind.','Ze kopen planken.§Dat staat niet in het verhaal.'],
  ['verbanden','"Hij brengt takjes mee." Wie is hij?','de mees','opa§Kijk naar de zin ervoor.','Jesse','de boom'],
  ['letterlijk','Welke kleur krijgt het huisje?','groen','rood','blauw','geel'],
  ['afleiden','Waarom brengt de mees takjes mee?','Hij gaat een nest bouwen.','Hij wil spelen.','Hij heeft honger.','Hij is bang.']]});
