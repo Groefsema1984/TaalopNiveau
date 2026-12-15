@@ -22,7 +22,7 @@
    OPS(`Je knuffel is op vakantie. Schrijf de kaart die je knuffel naar jou stuurt.`,
     `Hoi!<br>Ik ben in Spanje. Het is hier heel warm. Ik lig de hele dag op een handdoek op het strand. Gisteren viel ik bijna in de zee! Ik mis jou en je bed. Tot snel,<br>Beer`,
     [`Ik schrijf alsof mijn knuffel de kaart schrijft.`,`Ik vertel waar de knuffel is en wat hij doet.`,`Mijn kaart begint met een groet en eindigt met een naam.`,`Elke zin begint met een hoofdletter en eindigt met een punt.`],25,
-    `Wie schrijft de kaart in deze opdracht?|je knuffel|jij zelf§Je doet alsof je knuffel de kaart schrijft.|de juf§De juf komt niet in deze kaart voor.|de postbode§De postbode brengt de kaart alleen.`)
+    `Je knuffel stuurt een kaart naar jou. Wie zet er zijn naam onder?|je knuffel|jij§De kaart is naar jou. De knuffel zet zijn naam eronder.|de juf§De juf komt niet in deze kaart voor.|de postbode§De postbode brengt de kaart alleen.`)
   ]);
 
   ERBIJ(4,[
