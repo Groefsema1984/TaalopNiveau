@@ -11,7 +11,7 @@ const VP = {
   basis: 'https://op-niveau.nl/',
   doelgroep: 'groep 3 tot en met 6 vwo',
   kop: 'Taal oefenen op precies het goede niveau',
-  intro: 'Taal op Niveau groeit met uw kind mee, van groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het begrijpend lezen, woordenschat, spelling en grammatica op het eigen niveau: uitdagend, maar nooit te moeilijk. Met uitleg bij elke fout en slim herhalen, zodat uw kind blijvend onthoudt wat het leert.',
+  intro: 'Taal op Niveau groeit met uw kind mee, van groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het begrijpend lezen, woordenschat, spelling en grammatica op het eigen niveau: uitdagend, maar niet te moeilijk. Met uitleg bij elke fout en slim herhalen, zodat uw kind blijvend onthoudt wat het leert.',
   usp: ['Groeit mee', 'Leren van fouten', 'Blijvend onthouden', 'Teksten worden voorgelezen'],
   film: { src: 'demo/uitleg-taal.mp4', poster: 'demo/poster-taal-v2.jpg', tekst: 'Zo werkt Taal op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
   onderdelen: [

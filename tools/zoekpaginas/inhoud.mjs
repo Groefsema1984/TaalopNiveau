@@ -12,7 +12,7 @@ export const SITE = {
   knoppen: (p, onder) => `<a class="knop oranje" href="${B}account.html?aanmelden=1">Probeer 7 dagen gratis</a><a class="knop demo" href="${B}demo/?vak=taal">Probeer een paar vragen</a>${onder ? '' : '<a class="knop rand" href="../#filmpje">Bekijk het filmpje</a>'}`,
   helptKop: 'Zo helpt Taal op Niveau',
   helpt: [
-    ['Op het eigen niveau', 'Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het precies wat nog lastig is: uitdagend, maar nooit te moeilijk.'],
+    ['Op het eigen niveau', 'Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het precies wat nog lastig is: uitdagend, maar niet te moeilijk.'],
     ['Leren van fouten', 'Na een fout krijgt uw kind eerst een hint en nog een kans. Daarna ziet het waarom het fout was en welke regel erbij hoort.'],
     ['Blijvend onthouden', 'Wat uw kind beheerst, komt terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Fouten komen later opnieuw.'],
     ['Teksten worden voorgelezen', 'Elke leestekst kan worden voorgelezen. Zo oefent uw kind begrijpend lezen, ook als het technisch lezen nog moeite kost.']
