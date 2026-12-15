@@ -231,7 +231,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'edaf93c218';
+const BOUW = '6fb015ef40';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -11614,7 +11614,7 @@ const VP = {
   basis: 'https://op-niveau.nl/',
   doelgroep: 'groep 3 tot en met 6 vwo',
   kop: 'Taal oefenen op precies het goede niveau',
-  intro: 'Taal op Niveau groeit met uw kind mee, van groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het begrijpend lezen, woordenschat, spelling en grammatica op het eigen niveau: uitdagend, maar nooit te moeilijk. Met uitleg bij elke fout en slim herhalen, zodat uw kind blijvend onthoudt wat het leert.',
+  intro: 'Taal op Niveau groeit met uw kind mee, van groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het begrijpend lezen, woordenschat, spelling en grammatica op het eigen niveau: uitdagend, maar niet te moeilijk. Met uitleg bij elke fout en slim herhalen, zodat uw kind blijvend onthoudt wat het leert.',
   usp: ['Groeit mee', 'Leren van fouten', 'Blijvend onthouden', 'Teksten worden voorgelezen'],
   film: { src: 'demo/uitleg-taal.mp4', poster: 'demo/poster-taal-v2.jpg', tekst: 'Zo werkt Taal op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
   onderdelen: [
