@@ -2,6 +2,8 @@
 
 Kwaliteit staat op één. Elke vraag, elk antwoord, elke uitleg en elke knop moet kloppen: inhoudelijk, didactisch en in correct Nederlands (bij Engels: correct Brits Engels). Dit document geldt voor elke Op Niveau-app, nu en in de toekomst. Een nieuwe app krijgt deze map en dit bestand vanaf de eerste versie.
 
+**Kwaliteitspoort (vaste regel sinds 15-12-2026):** nieuw materiaal gaat pas live na een groene keuring door thread 16 (Onderwijskwaliteit). De normen staan in `onderwijskwaliteit/KWALITEITSNORMEN-NIEUW.md` in de gedeelde projectmap (kwaliteitsstandaard: https://claude.ai/artifact/VFbXAe7w18rXYb81kNCZzm). De monitor meet elke maandag om 05:05.
+
 ## 1. Automatische taalcheck (bij elke wijziging)
 
 `node tools/taalcheck/taalcheck.mjs` haalt alle zichtbare teksten uit de app: vragen, antwoordopties, feedback, uitleg, knoppen en pagina's. Het controleert die teksten met **LanguageTool** op spelling en grammatica. Voor de spelling gebruikt LanguageTool de OpenTaal-woordenlijst, dezelfde basis als het Groene Boekje.
