@@ -51,7 +51,7 @@ T(Z_('Z1.woordsoort',1,'woordsoorten','Tik het ding of dier aan','Een mens, dier
  'Tik het dier aan.|Het *paard* rent hard.|Een paard is een dier.','Tik het ding aan.|De *fiets* is nieuw.|Een fiets is een ding.']);
 
 // ---------- Niveau 2 (groep 4) ----------
-VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees alle zinnen eerst. Wat gebeurt er eerst? Woorden als eerst, toen en daarna helpen je.'),[
+VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees eerst alle stukjes. Wat komt eerst? Bij zinnen helpen eerst, toen en daarna.'),[
  'Zet de zinnen in de goede volgorde.|Eerst pak ik mijn tandenborstel. # Dan doe ik er tandpasta op. # Daarna poets ik mijn tanden. # Ten slotte spoel ik mijn mond.',
  'Zet de zinnen in de goede volgorde.|Lisa plant een zaadje. # Ze geeft het elke dag water. # Er komt een klein plantje. # Na een maand is er een bloem.',
  'Zet de zinnen in de goede volgorde.|Tom trekt zijn jas aan. # Hij loopt naar buiten. # Hij stapt op zijn fiets. # Hij fietst naar school.',
@@ -66,7 +66,7 @@ VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees alle zinnen
  'Zet de zinnen in de goede volgorde.|Het begint te regenen. # Daan pakt zijn paraplu. # Hij loopt naar buiten. # Hij blijft lekker droog.',
  'Zet de zinnen in de goede volgorde.|Ella koopt een kaartje. # Ze stapt in de trein. # De trein rijdt weg. # Ze komt aan bij oma.',
  'Zet de zinnen in de goede volgorde.|De rups eet veel blaadjes. # Hij wordt dik. # Hij maakt een cocon. # Er komt een vlinder uit.',
- 'Zet de woorden in de goede volgorde.|Ik # fiets # elke # dag # naar # school.',
+ 'Zet de woorden in de goede volgorde.|Ik # fiets # naar # school.',
  'Zet de woorden in de goede volgorde.|Wanneer # ben # jij # jarig?',
  'Zet de woorden in de goede volgorde.|Vandaag # eten # we # pannenkoeken.',
  'Zet de woorden in de goede volgorde.|De # hond # rent # door # het # park.',

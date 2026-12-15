@@ -231,7 +231,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '3da8180fd2';
+const BOUW = 'edaf93c218';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1388,7 +1388,8 @@ function woordenschat(niv,regels){
     gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w')} },
     vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}`,
     opties:v=>[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${w}" past hier niet. Kijk naar de betekenis van de hele zin.`,'woord'])),
-    antw:v=>v.e.w, fouten:v=>v.f.map(w=>[w,`"${w}" past hier niet. Het goede woord betekent: ${HB(v.e.bet)}.`,'woord']),
+    antw:v=>v.e.w, alt:v=>[v.e.syn].concat(v.e.niet).filter(x=>x&&x[0]===v.e.w[0]&&!/\s/.test(x)),   // ander goed woord met dezelfde beginletter (tijdperk/tijdvak) telt ook goed
+    fouten:v=>v.f.map(w=>[w,`"${w}" past hier niet. Het goede woord betekent: ${HB(v.e.bet)}.`,'woord']),
     goedUitleg:v=>`${esc(v.e.w)}: ${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(rel.length>=4) L({id:`W${niv}.relaties`,niv,dom:'W',sub:'relaties',naam:'Hetzelfde of juist het tegenovergestelde',flits:true,
@@ -3662,7 +3663,7 @@ woordenschat(5,[
  'verschil|waarin twee dingen niet hetzelfde zijn|Zie jij het ~ tussen de twee tekeningen?||overeenkomst',
  'overeenkomst|waarin twee dingen hetzelfde zijn|Een ~: een kat en een leeuw hebben allebei snorharen.||verschil',
  'zelfstandig|zonder hulp van anderen|Mijn zusje kan al ~ fietsen.||',
- 'vermoeden|een idee dat iets zo is, zonder dat je het zeker weet|De politie heeft een ~ wie de dader is.||',
+ 'vermoeden|een idee dat iets zo is, zonder dat je het zeker weet|De politie heeft een ~ wie de dader is.|||veronderstelling',
  'inwoner|iemand die in een plaats of land woont|Elke ~ van het dorp kreeg een uitnodiging.||',
  'opmerkelijk|zo bijzonder dat het opvalt|Het is ~ dat hij nooit ziek is.|opvallend|gewoon',
  'samenwerking|het samen werken aan iets|Door goede ~ won ons team.||',
@@ -3684,7 +3685,7 @@ woordenschat(6,[
  'waarschijnlijk|goed mogelijk, maar niet zeker|Het wordt morgen ~ droog.|vermoedelijk|onwaarschijnlijk',
  'ervaring|wat je hebt meegemaakt en waarvan je hebt geleerd|Met veel ~ los je een probleem sneller op.||',
  'bezorgd|ongerust omdat er misschien iets mis is|Mijn moeder is ~ als ik laat thuiskom.|ongerust|gerust',
- 'tijdperk|een lange periode in de geschiedenis|In het ~ van de ridders bestonden er nog geen auto\'s.||',
+ 'tijdperk|een lange periode in de geschiedenis|In het ~ van de ridders bestonden er nog geen auto\'s.|||tijdvak',
  'verspreiden|over een groot gebied of onder veel mensen laten komen|Het nieuws begon zich snel te ~.||',
  'noodzakelijk|het moet echt, je kunt niet zonder|Water is ~ om te leven.|nodig|overbodig',
  'kritiek|wat iemand niet goed vindt aan iets|De schrijver kreeg veel ~ op zijn nieuwe boek.||lof',
@@ -4722,7 +4723,7 @@ T(Z_('Z1.woordsoort',1,'woordsoorten','Tik het ding of dier aan','Een mens, dier
  'Tik het dier aan.|Het *paard* rent hard.|Een paard is een dier.','Tik het ding aan.|De *fiets* is nieuw.|Een fiets is een ding.']);
 
 // ---------- Niveau 2 (groep 4) ----------
-VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees alle zinnen eerst. Wat gebeurt er eerst? Woorden als eerst, toen en daarna helpen je.'),[
+VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees eerst alle stukjes. Wat komt eerst? Bij zinnen helpen eerst, toen en daarna.'),[
  'Zet de zinnen in de goede volgorde.|Eerst pak ik mijn tandenborstel. # Dan doe ik er tandpasta op. # Daarna poets ik mijn tanden. # Ten slotte spoel ik mijn mond.',
  'Zet de zinnen in de goede volgorde.|Lisa plant een zaadje. # Ze geeft het elke dag water. # Er komt een klein plantje. # Na een maand is er een bloem.',
  'Zet de zinnen in de goede volgorde.|Tom trekt zijn jas aan. # Hij loopt naar buiten. # Hij stapt op zijn fiets. # Hij fietst naar school.',
@@ -4737,7 +4738,7 @@ VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees alle zinnen
  'Zet de zinnen in de goede volgorde.|Het begint te regenen. # Daan pakt zijn paraplu. # Hij loopt naar buiten. # Hij blijft lekker droog.',
  'Zet de zinnen in de goede volgorde.|Ella koopt een kaartje. # Ze stapt in de trein. # De trein rijdt weg. # Ze komt aan bij oma.',
  'Zet de zinnen in de goede volgorde.|De rups eet veel blaadjes. # Hij wordt dik. # Hij maakt een cocon. # Er komt een vlinder uit.',
- 'Zet de woorden in de goede volgorde.|Ik # fiets # elke # dag # naar # school.',
+ 'Zet de woorden in de goede volgorde.|Ik # fiets # naar # school.',
  'Zet de woorden in de goede volgorde.|Wanneer # ben # jij # jarig?',
  'Zet de woorden in de goede volgorde.|Vandaag # eten # we # pannenkoeken.',
  'Zet de woorden in de goede volgorde.|De # hond # rent # door # het # park.',
