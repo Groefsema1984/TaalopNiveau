@@ -231,7 +231,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '6fb015ef40';
+const BOUW = '5d6711843f';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -10746,7 +10746,7 @@ function voorleesTekst(){
   const LTNAAM={'.':'punt',',':'komma',':':'dubbele punt',';':'puntkomma','?':'vraagteken','!':'uitroepteken','"':'aanhalingstekens','\'':'apostrof','-':'streepje','(':'haakje','…':'puntje puntje puntje'};
   kloon.querySelectorAll('.optie').forEach(o=>{ const t=o.textContent.trim(); if(/^[^\p{L}\p{N}\s]{1,3}$/u.test(t)) o.textContent=[...t].map(c=>LTNAAM[c]||'').join(' ').trim()||t });
   // keuzes die hetzelfde klinken (kg / kg. / KG, enz / enz.): voorlezen helpt dan niet en verwart. Lees alleen de vraag.
-  kloon.querySelectorAll('.opties').forEach(x=>{ const k=[...x.querySelectorAll('.optie')].map(o=>o.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&new Set(k).size<k.length) x.replaceWith(document.createTextNode(' Kijk goed naar de hoofdletters en leestekens. Tik het goede antwoord aan. ')) });
+  kloon.querySelectorAll('.opties').forEach(x=>{ const k=[...x.querySelectorAll('.optie')].map(o=>o.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&k.every(w=>w)&&new Set(k).size<k.length) x.replaceWith(document.createTextNode(' Kijk goed naar de hoofdletters en leestekens. Tik het goede antwoord aan. ')) });
   // vóór de keuzes "Kies een antwoord.": anders klinkt de eerste keuze als het antwoord op de vraag (zelfde als Rekenen, 14-12)
   kloon.querySelectorAll('.opties').forEach(x=>{ if(x.querySelector('.optie')) x.prepend(document.createTextNode(' Kies een antwoord. ')) });
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin

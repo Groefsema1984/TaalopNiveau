@@ -64,7 +64,7 @@ function voorleesTekst(){
   const LTNAAM={'.':'punt',',':'komma',':':'dubbele punt',';':'puntkomma','?':'vraagteken','!':'uitroepteken','"':'aanhalingstekens','\'':'apostrof','-':'streepje','(':'haakje','…':'puntje puntje puntje'};
   kloon.querySelectorAll('.optie').forEach(o=>{ const t=o.textContent.trim(); if(/^[^\p{L}\p{N}\s]{1,3}$/u.test(t)) o.textContent=[...t].map(c=>LTNAAM[c]||'').join(' ').trim()||t });
   // keuzes die hetzelfde klinken (kg / kg. / KG, enz / enz.): voorlezen helpt dan niet en verwart. Lees alleen de vraag.
-  kloon.querySelectorAll('.opties').forEach(x=>{ const k=[...x.querySelectorAll('.optie')].map(o=>o.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&new Set(k).size<k.length) x.replaceWith(document.createTextNode(' Kijk goed naar de hoofdletters en leestekens. Tik het goede antwoord aan. ')) });
+  kloon.querySelectorAll('.opties').forEach(x=>{ const k=[...x.querySelectorAll('.optie')].map(o=>o.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&k.every(w=>w)&&new Set(k).size<k.length) x.replaceWith(document.createTextNode(' Kijk goed naar de hoofdletters en leestekens. Tik het goede antwoord aan. ')) });
   // vóór de keuzes "Kies een antwoord.": anders klinkt de eerste keuze als het antwoord op de vraag (zelfde als Rekenen, 14-12)
   kloon.querySelectorAll('.opties').forEach(x=>{ if(x.querySelector('.optie')) x.prepend(document.createTextNode(' Kies een antwoord. ')) });
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin
