@@ -174,7 +174,7 @@ function woordenschat(niv,regels){
     goedUitleg:v=>`Bijvoorbeeld: ${esc(v.e.zin.replace('~',v.e.w))}`});
   L({id:`W${niv}.context`,niv,dom:'W',sub:'context',naam:'Het goede woord in de zin',
     uitleg:'Lees de hele zin. Welk woord past in de zin? De eerste letter staat er al.',
-    gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w')} },
+    gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w',99).filter(w=>w[0].toLowerCase()!==e.w[0].toLowerCase()).slice(0,3)} },   // geen afleider met dezelfde beginletter: die kan ook passen (vol/vies)
     vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}`,
     opties:v=>[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${w}" past hier niet. Kijk naar de betekenis van de hele zin.`,'woord'])),
     antw:v=>v.e.w, alt:v=>[v.e.syn].concat(v.e.niet).filter(x=>x&&x[0]===v.e.w[0]&&!/\s/.test(x)),   // ander goed woord met dezelfde beginletter (tijdperk/tijdvak) telt ook goed

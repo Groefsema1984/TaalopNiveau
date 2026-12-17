@@ -231,7 +231,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '65ab962e2d';
+const BOUW = '0efc7fbc26';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1385,7 +1385,7 @@ function woordenschat(niv,regels){
     goedUitleg:v=>`Bijvoorbeeld: ${esc(v.e.zin.replace('~',v.e.w))}`});
   L({id:`W${niv}.context`,niv,dom:'W',sub:'context',naam:'Het goede woord in de zin',
     uitleg:'Lees de hele zin. Welk woord past in de zin? De eerste letter staat er al.',
-    gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w')} },
+    gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w',99).filter(w=>w[0].toLowerCase()!==e.w[0].toLowerCase()).slice(0,3)} },   // geen afleider met dezelfde beginletter: die kan ook passen (vol/vies)
     vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}`,
     opties:v=>[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${w}" past hier niet. Kijk naar de betekenis van de hele zin.`,'woord'])),
     antw:v=>v.e.w, alt:v=>[v.e.syn].concat(v.e.niet).filter(x=>x&&x[0]===v.e.w[0]&&!/\s/.test(x)),   // ander goed woord met dezelfde beginletter (tijdperk/tijdvak) telt ook goed
@@ -4953,7 +4953,6 @@ P(Z_('Z8.stijlfouten',8,'formuleren','Stijlfouten: contaminatie, pleonasme en ve
  'Welke zin is goed?|Dat heeft geen zin.|Dat heeft geen nut zin.§Nut en zin staan er allebei. Kies één woord.|Dat heeft geen zin van nut.§Contaminatie van: dat heeft geen zin + dat is van geen nut.|Dat heeft geen zin niet.§Dubbele ontkenning: geen + niet.',
  'Welke zin is goed?|We moeten nu beslissen.|We moeten nu een beslissing beslissen.§Dubbelop.|We moeten een besluit nemen beslissen.§Een besluit nemen en beslissen zeggen hetzelfde. Dat is dubbelop.|We moeten nu beslissen besluiten.§Beslissen en besluiten zeggen hetzelfde. Dat is dubbelop.',
  'Welke zin is goed?|De school heeft haar regels aangepast.|De school hebben hun regels aangepast.§De school is één, dus heeft en haar.|De school heeft hun regels aangepast.§De school is enkelvoud en een de-woord: haar.|De school heeft zijn regels aangepast nu.§Nu staat er los achteraan, en bij de school past haar beter.',
- 'Welke zin is goed?|Hij keerde terug naar huis.|Hij keerde terug naar huis terug.§Terug staat er twee keer.|Hij keerde weer terug naar huis.§Weer en terug: dubbelop.|Hij keerde naar huis weer.§Weer is hier niet nodig, en terugkeren zeg je met terug.',
  'Welke zin is goed?|Ondanks de regen gingen we wandelen.|Ondanks de regen gingen we wandelen, hoewel het regende.§Ondanks en hoewel zeggen hier twee keer hetzelfde: dubbelop.|Ondanks dat de regen gingen we wandelen.§Ondanks dat de regen is geen goede zin. Ondanks de regen is genoeg.|Ondanks het regen gingen we wandelen.§Regen is een de-woord: de regen.',
  'uitleg:Voorkom dubbelop, haal geen uitdrukkingen door elkaar en laat verwijswoorden kloppen in getal en geslacht.']);
 V3(Z_('Z8.samenvatten',8,'schrijven','Samenvatten en parafraseren','Een goede samenvatting is kort, bevat de hoofdgedachte en de belangrijkste punten in je eigen woorden, en laat details, voorbeelden en je mening weg.'),[
@@ -8200,7 +8199,7 @@ LUISTER_ERBIJ(12,[
     'Wat voor werkwoord is <b>blijft</b>? <i>Het weer blijft mooi.</i>|koppelwerkwoord|hulpwerkwoord§Er staat geen ander werkwoord. Blijft koppelt het weer aan mooi.|zelfstandig werkwoord§Blijft koppelt hier een eigenschap (mooi) aan het onderwerp.|voltooid deelwoord§Blijft is een persoonsvorm, geen voltooid deelwoord.',
     'Wat voor werkwoord is <b>moet</b>? <i>Je moet je kamer opruimen.</i>|hulpwerkwoord|koppelwerkwoord§Moet koppelt geen eigenschap. Het helpt opruimen.|zelfstandig werkwoord§Het belangrijkste werkwoord is opruimen.|infinitief§Moet is de persoonsvorm; opruimen is de infinitief.',
     'Wat voor werkwoord is <b>heb</b>? <i>Ik heb een nieuwe fiets.</i>|zelfstandig werkwoord|hulpwerkwoord§Er staat geen ander werkwoord om te helpen. Heb is hier het belangrijkste werkwoord.|koppelwerkwoord§Heb koppelt geen eigenschap aan ik.|voltooid deelwoord§Heb is een persoonsvorm.',
-    'Wat voor werkwoord is <b>blijft</b>? <i>Hij blijft rustig.</i>|koppelwerkwoord|hulpwerkwoord§Er staat geen ander werkwoord. Blijft koppelt hij aan rustig.|zelfstandig werkwoord§Hij blijft hier niet ergens. Blijft koppelt hij aan rustig.|bijvoeglijk naamwoord§Blijft is een werkwoord.'
+    'Wat voor werkwoord is <b>blijkt</b>? <i>Het antwoord blijkt fout.</i>|koppelwerkwoord|hulpwerkwoord§Er staat geen ander werkwoord. Blijkt koppelt het antwoord aan fout.|zelfstandig werkwoord§Blijkt koppelt hier het antwoord aan fout: dat is een koppelwerkwoord.|bijvoeglijk naamwoord§Blijkt is een werkwoord.',
   ]);
   erbij('Z8.discussie',[
     'Iemand zegt: "Dat is gewoon onzin." Wat is een betere manier om het oneens te zijn?|"Ik zie dat anders, omdat …"|"Jij snapt er niks van."§Dan val je de persoon aan, niet het argument.|"Laten we het over iets anders hebben."§Dan ga je de discussie uit de weg.|"Daar zeg ik maar niks over."§Dan geef je geen argument.',
