@@ -66,7 +66,7 @@ P({id:'W5.gevoel',niv:5,dom:'W',sub:'betekenis',naam:'Woorden voor gevoel en kar
 P({id:'W6.verwar',niv:6,dom:'W',sub:'context',naam:'Verwarwoorden: dankzij of door, ondanks, enkel',
   uitleg:'Dankzij gebruik je bij iets positiefs (dankzij jouw hulp). Door gebruik je bij iets negatiefs of neutraals (door de regen). Ondanks = hoewel er iets in de weg zat. Enkel = alleen. Enige = er is er maar één. Sommige = een paar.'},[
  'Kies het goede woord: "___ de file kwam ik te laat."|Door|Dankzij§Een file is niet positief; gebruik "door".|Ondanks§De file hield je juist op.',
- 'Kies het goede woord: "___ jouw hulp is het gelukt!"|Dankzij|Door§"Door" mag ook, maar bij iets positiefs past "dankzij" beter.|Ondanks§Ondanks betekent: hoewel er iets tegen was.',
+ 'Kies het goede woord: "___ jouw hulp is het gelukt!"|Dankzij|Ondanks§Ondanks betekent: hoewel er iets tegen was.|Omdat§Na omdat komt een hele zin met een werkwoord.',
  'Kies het goede woord: "___ de regen gingen we toch naar het strand."|Ondanks|Dankzij§We gingen hoewel het regende: ondanks.|Door§Door betekent dat de regen de oorzaak is. Hier gingen ze juist toch, dus ondanks.',
  'Kies het goede woord: "Ik heb ___ een broodje gegeten, verder niets."|enkel|enig§Enkel = alleen.|enkele§Enkele = een paar.',
  'Kies het goede woord: "Hij is het ___ kind in zijn gezin."|enige|enkele§Er is er maar één: enige.|sommige§Sommige betekent een paar. Hier gaat het om één kind: het enige.',
@@ -119,7 +119,7 @@ P({id:'W10.verwar',niv:10,dom:'W',sub:'context',naam:'Verwarwoorden op 3F-niveau
  'Kies het goede woord: "Je kunt ___ een extra opdracht maken als je tijd over hebt."|eventueel|uiteindelijk§Uiteindelijk = ten slotte.|evident§Evident betekent duidelijk. Als je tijd hebt, dus misschien, is eventueel.',
 ]);
 P({id:'W11.framing',niv:11,dom:'W',sub:'figuurlijk',naam:'Framing en eufemismen',
-  uitleg:'Framing: een onderwerp in een bepaald kader plaatsen met woordkeus, zodat de lezer het op een bepaalde manier ziet ("belastingverlichting" suggereert dat belasting een last is). Eufemisme: een verzachtende omschrijving (heengaan voor sterven). Dysfemisme: juist een grover woord (de pijp uit gaan).'},[
+  uitleg:'Framing: een onderwerp in een bepaald kader plaatsen met woordkeus, zodat de lezer het op een bepaalde manier ziet ("belastingverlichting" suggereert dat belasting een last is). Eufemisme: een verzachtende omschrijving (heengaan voor sterven). Dysfemisme: juist een grover woord (de pijp uitgaan).'},[
  '"Belastingverlichting" in plaats van "belastingverlaging". Welk frame wordt gebruikt?|belasting is een last die verlicht moet worden|belasting is een investering in de samenleving§Het woord "verlichting" suggereert juist dat het een last is.|belasting is een neutraal bedrag dat je betaalt§Het woord verlichting is niet neutraal: het laat belasting voelen als een last.',
  'Welk woord is een <b>eufemisme</b> voor "ontslaan"?|laten afvloeien|eruit gooien§Dat is juist grover (dysfemisme).|ontslaan§Ontslaan is het gewone woord, geen verzachting.|op straat zetten§Op straat zetten maakt het juist harder.',
  'Een bedrijf spreekt van "negatieve groei". Wat doet het?|het gebruikt een eufemisme voor krimp|het beschrijft groei§Negatieve groei betekent krimp, dus het bedrijf wordt kleiner.|het geeft een feit zonder kleur§De woordkeus verzacht slecht nieuws.',

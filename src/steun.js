@@ -11,7 +11,7 @@ const WOORDEN = {
   'bijwoordelijke bepaling':'Een zinsdeel dat zegt waar, wanneer, hoe of waarom iets gebeurt.',
   'zelfstandig naamwoord':'Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.',
   'bijvoeglijk naamwoord':'Een woord dat iets zegt over een zelfstandig naamwoord: de grote hond.',
-  'stam':'Het hele werkwoord min -en: lopen → loop, fietsen → fiets, verhuizen → verhuis.',
+  'stam':'De ik-vorm van het werkwoord: ik loop, ik fiets, ik verhuis.',
   'voltooid deelwoord':'De vorm van het werkwoord na hebben of zijn: ik heb gefietst, het is gebeurd.',
   'hoofdzin':'Een zin die alleen kan staan.',
   'bijzin':'Een zin die niet alleen kan staan. Begint vaak met een voegwoord (omdat, als, dat) en de persoonsvorm staat achteraan.',
@@ -50,7 +50,8 @@ let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorag
 function voorleesTekst(){
   const el=document.querySelector('#qbody'); if(!el) return '';
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,.flitswoord,.flitsopnieuw,.kopkop,button[onclick^="wisVolg"]').forEach(x=>x.remove());
-  kloon.querySelectorAll('.gat').forEach(g=>{ const l=g.textContent.replace(/[….\s]/g,''); g.textContent=l?` … , begint met de letter ${l}, `:' … ' });   // open plek in een zin: zeg de plek, niet de beginletter als losse letter
+  const hint=[]; kloon.querySelectorAll('.gat').forEach(g=>{ const l=g.textContent.replace(/[….\s]/g,''); if(l) hint.push(l); g.textContent=' … ' });   // open plek als plek; de beginletter apart aan het eind
+  if(hint.length===1) kloon.append(` Het woord begint met de letter ${hint[0]}. `);   // open plek in een zin: zeg de plek, niet de beginletter als losse letter
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]').forEach(x=>x.remove());   // verborgen stappen (schema, nakijklijst) niet voorlezen: dat verklapt het antwoord
   if(el.querySelector('.flitswoord')) kloon.querySelectorAll('.opties').forEach(x=>x.remove());   // vloeiend lezen: zelf lezen is de oefening
   if(Q&&Q.it&&Q.it.dom==='L'&&Q.it.niv<=2) kloon.querySelectorAll('.leestekst').forEach(x=>x.remove());   // zelf lezen is hier de oefening
@@ -64,7 +65,7 @@ function voorleesTekst(){
   const LTNAAM={'.':'punt',',':'komma',':':'dubbele punt',';':'puntkomma','?':'vraagteken','!':'uitroepteken','"':'aanhalingstekens','\'':'apostrof','-':'streepje','(':'haakje','…':'puntje puntje puntje'};
   kloon.querySelectorAll('.optie').forEach(o=>{ const t=o.textContent.trim(); if(/^[^\p{L}\p{N}\s]{1,3}$/u.test(t)) o.textContent=[...t].map(c=>LTNAAM[c]||'').join(' ').trim()||t });
   // keuzes die hetzelfde klinken (kg / kg. / KG, enz / enz.): voorlezen helpt dan niet en verwart. Lees alleen de vraag.
-  kloon.querySelectorAll('.opties').forEach(x=>{ const k=[...x.querySelectorAll('.optie')].map(o=>o.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&new Set(k).size<k.length) x.replaceWith(document.createTextNode(' Kijk goed naar de hoofdletters en leestekens. Tik het goede antwoord aan. ')) });
+  kloon.querySelectorAll('.opties').forEach(x=>{ const k=[...x.querySelectorAll('.optie')].map(o=>o.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&k.every(Boolean)&&new Set(k).size<k.length) x.replaceWith(document.createTextNode(' Kijk goed hoe elke keuze geschreven is. Tik het goede antwoord aan. ')) });
   // vóór de keuzes "Kies een antwoord.": anders klinkt de eerste keuze als het antwoord op de vraag (zelfde als Rekenen, 14-12)
   kloon.querySelectorAll('.opties').forEach(x=>{ if(x.querySelector('.optie')) x.prepend(document.createTextNode(' Kies een antwoord. ')) });
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin

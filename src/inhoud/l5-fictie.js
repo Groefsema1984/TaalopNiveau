@@ -72,7 +72,7 @@ P({id:'L6.fictie',niv:6,dom:'L',sub:'fictie',naam:'Wie vertelt het verhaal?',
 P({id:'L7.fictie',niv:7,dom:'L',sub:'fictie',naam:'Genres: thriller, fantasy, historische roman en meer',
   uitleg:'Een genre is een soort verhaal met vaste kenmerken. Thriller: spanning en gevaar. Fantasy: een magische wereld. Sciencefiction: de toekomst en techniek. Historische roman: speelt in het verleden met echte geschiedenis. Detective: een misdaad die wordt opgelost.'},[
  FRAG('In het jaar 2190 ontdekt een ruimteschip een planeet waar de lucht ademend lijkt te leven.')+'Bij welk genre past dit?|sciencefiction|fantasy§Fantasy heeft magie; hier gaat het om toekomst en ruimtevaart.|historische roman',
- FRAG('Amsterdam, 1943. Elf-jarige Hanna moet onderduiken op een zolder in de Jordaan.')+'Bij welk genre past dit?|historische roman|sciencefiction|detective',
+ FRAG('Amsterdam, 1943. De elfjarige Hanna moet onderduiken op een zolder in de Jordaan.')+'Bij welk genre past dit?|historische roman|sciencefiction|detective',
  FRAG('Met een zwaai van zijn staf liet de elfenprins de rivier stilstaan.')+'Bij welk genre past dit?|fantasy|sciencefiction§Een toverstaf en elfen zijn magie, geen techniek.|thriller',
  FRAG('Inspecteur De Wit bekeek de voetafdrukken bij het raam. De dader moest linkshandig zijn.')+'Bij welk genre past dit?|detective|fantasy|historische roman',
  FRAG('Ze hoorde de sleutel in het slot draaien. Niemand anders had een sleutel. Ze greep haar telefoon: geen bereik.')+'Bij welk genre past dit?|thriller|sprookje|sciencefiction',
