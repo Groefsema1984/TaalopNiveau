@@ -199,6 +199,7 @@ MORFOLOGIK_RULE_NL_NL | -ens | De goede spelling is trouwens. Met -ens.
 MORFOLOGIK_RULE_NL_NL | -er | Een ding om mee te schrijven is een pen. -er wijst hier op een persoon.
 MORFOLOGIK_RULE_NL_NL | -er | Een schrijfboek is een schrift. -er wijst hier op een persoon.
 MORFOLOGIK_RULE_NL_NL | -eren | Kind wordt kinderen, met -eren.
+MORFOLOGIK_RULE_NL_NL | -etje | Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Lange klank en m? Dan -pje: boompje. Korte klank en m? Dan 
 MORFOLOGIK_RULE_NL_NL | -etje | Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Na een m komt -pje. Dus boompje en raampje.
 MORFOLOGIK_RULE_NL_NL | -etje | Een verkleinwoord krijgt -je, -tje, -pje of -etje. Zoals huisje, boompje en balletje. Meervoud is meer dan één: boeken, auto's.
 MORFOLOGIK_RULE_NL_NL | -etje | Een verkleinwoord maak je met -je (huisje), -tje (stoeltje), -pje (boompje) of -etje (balletje). Na een m komt -pje: boom → boompje, raam → raampje.
@@ -256,6 +257,7 @@ MORFOLOGIK_RULE_NL_NL | -isch | Na -isch komt sch, niet ss: elektrische.
 MORFOLOGIK_RULE_NL_NL | -isch | Na -isch komt sch, niet ss: logische.
 MORFOLOGIK_RULE_NL_NL | -isch | Woorden met -ig, -lijk en -isch, woorden met -tie, -sie en -cie, en de eerste werkwoordspelling.
 MORFOLOGIK_RULE_NL_NL | -isch | Woorden op -isch schrijf je met sch: logisch, logische.
+MORFOLOGIK_RULE_NL_NL | -je | Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Lange klank en m? Dan -pje: boompje. Korte klank en m? Dan 
 MORFOLOGIK_RULE_NL_NL | -je | Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Na een m komt -pje. Dus boompje en raampje.
 MORFOLOGIK_RULE_NL_NL | -je | Een verkleinwoord krijgt -je, -tje, -pje of -etje. Zoals huisje, boompje en balletje. Meervoud is meer dan één: boeken, auto's.
 MORFOLOGIK_RULE_NL_NL | -je | Een verkleinwoord maak je met -je (huisje), -tje (stoeltje), -pje (boompje) of -etje (balletje). Na een m komt -pje: boom → boompje, raam → raampje.
@@ -296,11 +298,14 @@ MORFOLOGIK_RULE_NL_NL | -luhk | Je hoort -uh, maar schrijft het anders. Aan het 
 MORFOLOGIK_RULE_NL_NL | -luhk | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig). Je hoort -luhk bij -lijk (vrolijk). En -isch klinkt als -ies (logisch). Een
 MORFOLOGIK_RULE_NL_NL | -meter | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -pje | Bekijk het antwoord boompje. Na een m komt vaak -pje: boompje, bloempje.
+MORFOLOGIK_RULE_NL_NL | -pje | Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Lange klank en m? Dan -pje: boompje. Korte klank en m? Dan 
 MORFOLOGIK_RULE_NL_NL | -pje | Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Na een m komt -pje. Dus boompje en raampje.
 MORFOLOGIK_RULE_NL_NL | -pje | Een verkleinwoord krijgt -je, -tje, -pje of -etje. Zoals huisje, boompje en balletje. Meervoud is meer dan één: boeken, auto's.
 MORFOLOGIK_RULE_NL_NL | -pje | Een verkleinwoord maak je met -je (huisje), -tje (stoeltje), -pje (boompje) of -etje (balletje). Na een m komt -pje: boom → boompje, raam → raampje.
 MORFOLOGIK_RULE_NL_NL | -pje | Een verkleinwoord maak je met -je, -tje, -pje of -etje: huis → huisje, boom → boompje, bal → balletje. Meervoud is meer dan één: boek → boeken, auto → auto's.
 MORFOLOGIK_RULE_NL_NL | -pje | Klanken en letters, korte en lange klanken, en woorden met -je, -tje en -pje.
+MORFOLOGIK_RULE_NL_NL | -pje | Lange klank en m: -pje.
+MORFOLOGIK_RULE_NL_NL | -pje | Lange klank en m: -pje. Dus boompje.
 MORFOLOGIK_RULE_NL_NL | -pje | Na de r komt -tje, niet -pje.
 MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt -pje.
 MORFOLOGIK_RULE_NL_NL | -pje | Na een m komt -pje: bloempje.
@@ -1286,6 +1291,7 @@ XXXYJE | hier -tje | Na de l komt hier -tje.
 XXXYJE | komt -tje | Na de l met een lange klank komt -tje.
 XXXYJE | komt -tje | Na de r komt -tje, niet -pje.
 XXXYJE | komt -tje | Na de r komt -tje.
+XXXYJE | of -tje | Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Lange klank en m? Dan -pje: boompje. Korte klank en m? Dan 
 XXXYJE | of -tje | Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Na een m komt -pje. Dus boompje en raampje.
 ZON_ZO_N | zon | Bij het woord zon zoem je met je tong achter je tanden: zzz.
 ZON_ZO_N | zon | Bij zon zoem je: zzz.

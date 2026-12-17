@@ -30,7 +30,7 @@
     'Wat voor werkwoord is <b>blijft</b>? <i>Het weer blijft mooi.</i>|koppelwerkwoord|hulpwerkwoord§Er staat geen ander werkwoord. Blijft koppelt het weer aan mooi.|zelfstandig werkwoord§Blijft koppelt hier een eigenschap (mooi) aan het onderwerp.|voltooid deelwoord§Blijft is een persoonsvorm, geen voltooid deelwoord.',
     'Wat voor werkwoord is <b>moet</b>? <i>Je moet je kamer opruimen.</i>|hulpwerkwoord|koppelwerkwoord§Moet koppelt geen eigenschap. Het helpt opruimen.|zelfstandig werkwoord§Het belangrijkste werkwoord is opruimen.|infinitief§Moet is de persoonsvorm; opruimen is de infinitief.',
     'Wat voor werkwoord is <b>heb</b>? <i>Ik heb een nieuwe fiets.</i>|zelfstandig werkwoord|hulpwerkwoord§Er staat geen ander werkwoord om te helpen. Heb is hier het belangrijkste werkwoord.|koppelwerkwoord§Heb koppelt geen eigenschap aan ik.|voltooid deelwoord§Heb is een persoonsvorm.',
-    'Wat voor werkwoord is <b>schijnt</b>? <i>Hij schijnt ziek te zijn.</i>|koppelwerkwoord|hulpwerkwoord§Schijnt koppelt hij aan ziek, samen met te zijn.|zelfstandig werkwoord§Schijnt betekent hier niet "licht geven".|bijvoeglijk naamwoord§Schijnt is een werkwoord.'
+    'Wat voor werkwoord is <b>lijkt</b>? <i>Hij lijkt ziek.</i>|koppelwerkwoord|hulpwerkwoord§Lijkt koppelt hij aan ziek.|zelfstandig werkwoord§Schijnt betekent hier niet "licht geven".|bijvoeglijk naamwoord§Schijnt is een werkwoord.'
   ]);
   erbij('Z8.discussie',[
     'Iemand zegt: "Dat is gewoon onzin." Wat is een betere manier om het oneens te zijn?|"Ik zie dat anders, omdat …"|"Jij snapt er niks van."§Dan val je de persoon aan, niet het argument.|"Laten we het over iets anders hebben."§Dan ga je de discussie uit de weg.|"Daar zeg ik maar niks over."§Dan geef je geen argument.',
@@ -114,7 +114,7 @@
     'Welk woord is <b>negatief</b>? Iemand die veel praat, is …|een kletskous|spraakzaam§Spraakzaam is neutraal tot positief.|welbespraakt§Welbespraakt is positief.|communicatief§Communicatief is positief.',
     'Welk woord is <b>positief</b>? Iemand die voorzichtig is met nieuwe dingen, is …|behoedzaam|bangelijk§Bangelijk is negatief.|laf§Laf is negatief.|schijterig§Schijterig is negatief en informeel.',
     'Welk woord is <b>neutraal</b>?|woning|krot§Krot is negatief.|paleis§Paleis klinkt positief, juist groots.|hok§Hok klinkt negatief voor een woning.',
-    'Welk woord is <b>negatief</b>? Iemand die veel wil bereiken, is …|een streber|ambitieus§Ambitieus is positief.|gedreven§Gedreven is positief.|doelgericht§Doelgericht is positief.'
+    'Welk woord is <b>negatief</b>? Iemand die veel wil bereiken, is …|een streber|een doorzetter§Een doorzetter is positief.|een harde werker§Een harde werker is positief.|een kanjer§Een kanjer is positief.'
   ]);
   erbij('W10.figuurlijk',[
     'Het regent hard. Iemand zegt: "Lekker weertje, hè?" Wat is dit?|ironie|een compliment§Bij hard regenen bedoelt hij het niet echt.|een feit§Het weer is juist niet lekker.|een vraag om informatie§Hij verwacht geen echt antwoord.',
