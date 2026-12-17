@@ -206,7 +206,7 @@ woordenschat(10,[
  'interpretatie|de manier waarop je iets uitlegt of opvat|Over de ~ van het gedicht verschillen we van mening.|uitleg|',
  'relativeren|iets minder zwaar maken door het in verhouding te zien|Je moet je slechte cijfer een beetje ~.||',
  'dilemma|een moeilijke keuze tussen twee dingen die allebei nadelen hebben|Ze stond voor een ~: oefenen of naar het feest.||',
- 'pragmatisch|praktisch, gericht op wat werkt|Ze pakt problemen altijd ~ aan.|praktisch|',
+ 'pragmatisch|praktisch, gericht op wat werkt|Ze kiest niet de mooiste oplossing, maar de oplossing die werkt. Ze is heel ~.|praktisch|',
  'consensus|overeenstemming, iedereen is het eens|Na lang overleg was er ~ over het plan.|overeenstemming|onenigheid',
  'anticiperen|alvast rekening houden met iets wat gaat gebeuren|Een goede verdediger kan ~ op de pass.||',
  'subsidie|geld van de overheid om iets te steunen|Het theater krijgt ~ van de gemeente.||',
@@ -220,7 +220,7 @@ woordenschat(10,[
  'retoriek|de kunst van overtuigend spreken of schrijven|De politicus gebruikte veel ~ in zijn toespraak.||',
  'evident|overduidelijk|Het is ~ dat de oplossing niet werkt.|duidelijk|twijfelachtig',
  'compromis|een oplossing waarbij beide partijen iets toegeven|Na lang praten sloten ze een ~.||',
- 'tolerant|verdraagzaam, anderen in hun waarde laten|Een ~e samenleving accepteert verschillen.|verdraagzaam|intolerant',
+ 'tolerant|verdraagzaam, anderen in hun waarde laten|Een samenleving die ~ is, accepteert verschillen.|verdraagzaam|intolerant',
  'prognose|een voorspelling op basis van gegevens|De ~ voor het weekend is zonnig.|voorspelling|',
 ]);
 woordenschat(11,[
@@ -239,7 +239,7 @@ woordenschat(11,[
  'inherent|wezenlijk erbij horend|Risico is ~ aan ondernemen.|wezenlijk|',
  'paradigma|een denkkader of algemeen aanvaard model|De ontdekking leidde tot een nieuw ~ in de natuurkunde.|denkkader|',
  'sanctie|een straf of maatregel bij het overtreden van een regel|Op spijbelen staat een ~.|straf|beloning',
- 'opportunistisch|alleen gericht op eigen voordeel van het moment|Zijn keuze was nogal ~.||principieel',
+ 'opportunistisch|alleen gericht op eigen voordeel van het moment|Hij koos steeds de kant die hem het meeste opleverde. Hij was erg ~.||principieel',
  'ideologie|een samenhangend geheel van ideeën over hoe de samenleving moet zijn|Het liberalisme is een ~.||',
  'cohesie|samenhang, het bij elkaar horen|De ~ in de klas is groot.|samenhang|verdeeldheid',
  'legitimeren|rechtvaardigen, als terecht laten zien|Hij probeerde zijn gedrag te ~.|rechtvaardigen|',

@@ -10,6 +10,7 @@ BETEKENT_HEEFT | is heeft | Wat voor werkwoord is heeft? Zij heeft een taart geb
 BETEKENT_HEEFT | is wordt | Wat voor werkwoord is wordt? Het huis wordt verbouwd.
 BETEKENT_HEEFT | werd verdaagt | 1 Het debat over de klimaatwet werd verdaagt.
 BETEKENT_HEEFT | worden helpt | Boos worden helpt je standpunt niet.
+BETEKENT_HEEFT | zijn doet | Ondanks zijn doet hij mee aan de marathon.
 CODERINGSFOUT | g?t | Kijk naar het plaatje: 🐐 g?t
 CODERINGSFOUT | k?s | Kijk naar het plaatje: 🧦 k?s
 CODERINGSFOUT | li?t | Kijk naar het plaatje: 💡 li?t
@@ -1065,7 +1066,9 @@ NL_SIMPLE_REPLACE___ | …. | Een vijver is een klein e….
 NL_SIMPLE_REPLACE___ | …. | Het Nationaal Holocaustmuseum in Amsterdam vertelt over de H….
 NL_SIMPLE_REPLACE___ | …. | Het verschil is m….
 NL_SIMPLE_REPLACE___ | …. | Hij gebruikt de cijfers erg s….
+NL_SIMPLE_REPLACE___ | …. | Hij koos steeds de kant die hem het meeste opleverde. Hij was erg o….
 NL_SIMPLE_REPLACE___ | …. | In de Gouden Eeuw verdiende Amsterdam veel geld met h….
+NL_SIMPLE_REPLACE___ | …. | In de Tweede Wereldoorlog vermoordden de nazi's miljoenen Joden. Die genocide heet de H….
 NL_SIMPLE_REPLACE___ | …. | In de zon gaat het water uit de plas langzaam v….
 NL_SIMPLE_REPLACE___ | …. | In het leger is een strenge h….
 NL_SIMPLE_REPLACE___ | …. | In het oude Athene ontstond een vroege vorm van d….
