@@ -66,7 +66,7 @@ P({id:'W5.gevoel',niv:5,dom:'W',sub:'betekenis',naam:'Woorden voor gevoel en kar
 P({id:'W6.verwar',niv:6,dom:'W',sub:'context',naam:'Verwarwoorden: dankzij of door, ondanks, enkel',
   uitleg:'Dankzij gebruik je bij iets positiefs (dankzij jouw hulp). Door gebruik je bij iets negatiefs of neutraals (door de regen). Ondanks = hoewel er iets in de weg zat. Enkel = alleen. Enige = er is er maar één. Sommige = een paar.'},[
  'Kies het goede woord: "___ de file kwam ik te laat."|Door|Dankzij§Een file is niet positief; gebruik "door".|Ondanks§De file hield je juist op.',
- 'Kies het goede woord: "___ jouw hulp is het gelukt!"|Dankzij|Ondanks§Ondanks betekent: hoewel er iets tegen was.|Zonder§Zonder hulp was het juist niet gelukt.',
+ 'Kies het goede woord: "___ jouw hulp is het gelukt!"|Dankzij|Ondanks§Ondanks betekent: hoewel er iets tegen was.|Omdat§Na omdat komt een hele zin met een werkwoord.',
  'Kies het goede woord: "___ de regen gingen we toch naar het strand."|Ondanks|Dankzij§We gingen hoewel het regende: ondanks.|Door§Door betekent dat de regen de oorzaak is. Hier gingen ze juist toch, dus ondanks.',
  'Kies het goede woord: "Ik heb ___ een broodje gegeten, verder niets."|enkel|enig§Enkel = alleen.|enkele§Enkele = een paar.',
  'Kies het goede woord: "Hij is het ___ kind in zijn gezin."|enige|enkele§Er is er maar één: enige.|sommige§Sommige betekent een paar. Hier gaat het om één kind: het enige.',

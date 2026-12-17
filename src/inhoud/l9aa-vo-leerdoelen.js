@@ -30,7 +30,7 @@
     'Wat voor werkwoord is <b>blijft</b>? <i>Het weer blijft mooi.</i>|koppelwerkwoord|hulpwerkwoord§Er staat geen ander werkwoord. Blijft koppelt het weer aan mooi.|zelfstandig werkwoord§Blijft koppelt hier een eigenschap (mooi) aan het onderwerp.|voltooid deelwoord§Blijft is een persoonsvorm, geen voltooid deelwoord.',
     'Wat voor werkwoord is <b>moet</b>? <i>Je moet je kamer opruimen.</i>|hulpwerkwoord|koppelwerkwoord§Moet koppelt geen eigenschap. Het helpt opruimen.|zelfstandig werkwoord§Het belangrijkste werkwoord is opruimen.|infinitief§Moet is de persoonsvorm; opruimen is de infinitief.',
     'Wat voor werkwoord is <b>heb</b>? <i>Ik heb een nieuwe fiets.</i>|zelfstandig werkwoord|hulpwerkwoord§Er staat geen ander werkwoord om te helpen. Heb is hier het belangrijkste werkwoord.|koppelwerkwoord§Heb koppelt geen eigenschap aan ik.|voltooid deelwoord§Heb is een persoonsvorm.',
-    'Wat voor werkwoord is <b>lijkt</b>? <i>Hij lijkt ziek.</i>|koppelwerkwoord|hulpwerkwoord§Lijkt koppelt hij aan ziek.|zelfstandig werkwoord§Schijnt betekent hier niet "licht geven".|bijvoeglijk naamwoord§Schijnt is een werkwoord.'
+    'Wat voor werkwoord is <b>blijft</b>? <i>Hij blijft rustig.</i>|koppelwerkwoord|hulpwerkwoord§Er staat geen ander werkwoord. Blijft koppelt hij aan rustig.|zelfstandig werkwoord§Hij blijft hier niet ergens. Blijft koppelt hij aan rustig.|bijvoeglijk naamwoord§Blijft is een werkwoord.'
   ]);
   erbij('Z8.discussie',[
     'Iemand zegt: "Dat is gewoon onzin." Wat is een betere manier om het oneens te zijn?|"Ik zie dat anders, omdat …"|"Jij snapt er niks van."§Dan val je de persoon aan, niet het argument.|"Laten we het over iets anders hebben."§Dan ga je de discussie uit de weg.|"Daar zeg ik maar niks over."§Dan geef je geen argument.',

@@ -231,7 +231,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd408d1d9f6';
+const BOUW = '65ab962e2d';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1422,7 +1422,7 @@ function SP(def,cat,regels){
 // in de flits en bij meerkeuze is de vraag: welk woord past in de zin en is goed geschreven? (dictee alleen bij open)
 // Afleiders zijn bij voorkeur geen bestaande woorden; is een afleider wel een woord (bomen/bommen), dan mag het niet in de zin passen.
 const _maakItemSp=maakItem;
-maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.dom==='W'&&/\.context$/.test(id)&&it.opties&&it.opties.length>1&&typeof it.vraag==='string') it.vraag=it.vraag.replace(/<span class="gat">[^<]*<\/span>/,'<span class="gat"></span>'); if(ld&&ld.lijst&&ld.dictee&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord past en is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
+maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord past en is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
 // losse woorden in de goede volgorde: geen meerkeuze maar zelf de zin maken door de woorden aan te tikken (ook in de toetsen; niet in de flits)
 const _maakItemVg=maakItem;
 maakItem=function(id,opt={}){ let it=_maakItemVg(id,opt); const ld=LD[id];
@@ -2115,7 +2115,7 @@ function WOORDENLIJN(niv,soort,regels){
       ?'Schooltaalwoorden kom je in elk vak tegen, in opdrachten en in teksten. Lees de zin en zoek het woord dat precies past. Elk woord komt later nog een paar keer terug. Zo onthoud je het.'
       :'Vaktaal zijn de woorden van een vak, zoals aardrijkskunde, geschiedenis of natuur. Lees de zin en de betekenis goed. Elk woord komt later nog een paar keer terug. Zo onthoud je het.',
     gen:r=>{ const e=wlKies(lijst,r); const modus=r.ja()?'zin':'bet'; const n=modus==='zin'?'w':'bet';
-      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e)).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).map(x=>x[n]))].slice(0,3); return {e,modus,f} },   // afleiders bij voorkeur uit hetzelfde vak
+      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).map(x=>x[n]))].slice(0,3); return {e,modus,f} },   // afleiders bij voorkeur uit hetzelfde vak
     vraag:v=>v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(v.e.zin.replace('~',v.e.w))}</i>`,
     opties:v=>v.modus==='zin'
       ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Zoek het woord met deze betekenis. ${esc(v.e.bet.charAt(0).toUpperCase()+v.e.bet.slice(1))}.`,'woord']))
@@ -2123,7 +2123,7 @@ function WOORDENLIJN(niv,soort,regels){
     antw:v=>v.e.w,
     alt:v=>zonderAccent(v.e.w)!==v.e.w?[zonderAccent(v.e.w)]:[],
     fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${HB(x.bet)}. Hier past een woord met deze betekenis: ${HB(v.e.bet)}.`,'woord']),
-    koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:[v.e].concat(r.shuffle(lijst.filter(x=>x!==v.e)).slice(0,3)).map(x=>[esc(x.w),esc(x.bet)])}),
+    koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:[v.e].concat(r.shuffle(lijst.filter(x=>x!==v.e&&(v.e.vak==='geschiedenis'||!/Holocaust/.test(x.w)))).slice(0,3)).map(x=>[esc(x.w),esc(x.bet)])}),
     goedUitleg:v=>`<b>${esc(v.e.w)}</b>: ${esc(v.e.bet)}. ${wlWanneer(v.e.w)}`});
 }
 // open vraag: altijd de zin met de open plek (bij 'wat betekent' kun je niet typen)
@@ -2361,7 +2361,7 @@ WOORDENLIJN(10,'vaktaal',[
  'trias politica|de verdeling van de macht over een wetgevende, een uitvoerende en een rechterlijke macht|Door de ~ heeft niemand alle macht in handen.|maatschappij',
  'annexatie|het inlijven van een gebied door een staat|De ~ van de Krim door Rusland in 2014 werd door veel landen veroordeeld.|geschiedenis',
  'Holocaust|de moord op zes miljoen Joden door nazi-Duitsland|In de Tweede Wereldoorlog vermoordden de nazi\'s miljoenen Joden. Die genocide heet de ~.|geschiedenis',
- 'mitose|de celdeling waarbij twee cellen met dezelfde chromosomen ontstaan|Bij ~ ontstaan uit één cel twee gelijke cellen.|biologie',
+ 'mitose|de celdeling waarbij twee cellen met dezelfde chromosomen ontstaan|Als je huid een wondje heeft, groeit het dicht door ~.|biologie',
  'evolutie|de geleidelijke verandering van soorten over heel veel generaties|Darwin schreef over ~ door natuurlijke selectie.|biologie',
  'oxidatie|een reactie van een stof met zuurstof|Roest ontstaat door ~ van ijzer.|scheikunde',
  'vermogen|de hoeveelheid energie per seconde, gemeten in watt|Een waterkoker met een groot ~ kookt het water snel.|natuurkunde',
@@ -3740,7 +3740,7 @@ woordenschat(9,[
  'onderbouwen|met argumenten of bewijzen laten zien dat iets klopt|Je moet je mening wel ~.|staven|',
  'nuance|een klein verschil of een kanttekening|Er zit een belangrijke ~ in zijn verhaal.||',
  'controversieel|zo dat mensen het er sterk over oneens zijn|Het is een ~ onderwerp.|omstreden|',
- 'impliciet|niet letterlijk gezegd, maar wel bedoeld|De kritiek stond er niet letterlijk, maar was ~.||expliciet',
+ 'impliciet|niet letterlijk gezegd, maar wel bedoeld|De kritiek stond er niet letterlijk in, maar was ~.||expliciet|indirect',
  'expliciet|duidelijk en letterlijk gezegd|De regels staan ~ in het reglement.||impliciet',
  'tendens|een ontwikkeling of richting die je ziet|Er is een ~ dat jongeren minder boeken lezen.|trend|',
  'ambigu|op meer manieren uit te leggen|De zin is ~: wie had de verrekijker?|dubbelzinnig|eenduidig',
@@ -4577,8 +4577,8 @@ P(S_('S11.ww',11,'werkwoorden','Werkwoordspelling en congruentie in complexe zin
  'Wat ___ (betekenen) deze resultaten voor het beleid?|betekenen|betekent§Het onderwerp is deze resultaten (meervoud), dat staat achter de persoonsvorm.|betekend§Deze resultaten zijn meervoud: betekenen.|beteken§Deze resultaten zijn meervoud: betekenen.',
  'Er ___ (zijn) de afgelopen jaren veel onderzoek gedaan.|is|zijn§Onderzoek is enkelvoud.|ben§Ben hoort bij ik. Hier hoort is bij onderzoek.|waren§Het onderwerp onderzoek is enkelvoud, en de zin staat in de voltooide tijd.',
  'Wat ___ (vinden) u van ons voorstel?|vindt|vind§Bij u altijd stam + t, ook na de persoonsvorm.|vinden§Bij u kan het werkwoord stam + t krijgen: vindt.|vint§De stam is vind, met een d.',
- 'Het aantal klachten ___ (stijgen) elke week.|stijgt|stijgen§Het hoofdwoord is aantal: enkelvoud. Het aantal stijgt.|stijgd§De stam is stijg. Stijg + t = stijgt.|stijgdt§De stam is stijg, zonder d. Stijg + t = stijgt.',
- 'uitleg:Zoek het hoofdwoord van het onderwerp: aantal, merendeel en ieder zijn enkelvoud. Bij u altijd stam + t.']);
+ 'Het aantal klachten ___ (stijgen) nu elke week.|stijgt|stijgen§Het hoofdwoord is aantal: enkelvoud. Het aantal stijgt.|stijgd§De stam is stijg. Stijg + t = stijgt.|stijgdt§De stam is stijg, zonder d. Stijg + t = stijgt.',
+ 'uitleg:Zoek het hoofdwoord van het onderwerp: het aantal en ieder zijn enkelvoud. Bij u altijd stam + t.']);
 P(S_('S11.hoofdletters',11,'leestekens','Hoofdletters en afkortingen in formele teksten','Instellingen, wetten en documenten met een eigen naam krijgen een hoofdletter (de Eerste Kamer, de Grondwet). Een functie niet (de minister, de burgemeester). Kamerlid krijgt wel een hoofdletter, omdat het naar de Kamer verwijst. Afkortingen: zonder punten als je ze als letters uitspreekt (EU, NS, vwo), met punten bij verkorte woorden (bijv., d.w.z., o.a.).',{tag:'hoofdletter'}),[
  'Welke zin is goed?|Het wetsvoorstel ligt bij de Eerste Kamer.|Het wetsvoorstel ligt bij de eerste kamer.§De Eerste Kamer is een instelling met een eigen naam.|Het Wetsvoorstel ligt bij de Eerste Kamer.§Wetsvoorstel is een gewoon woord, geen naam.|Het wetsvoorstel ligt bij de Eerste kamer.§De Eerste Kamer is een naam: beide woorden met een hoofdletter.',
  'Welke zin is goed?|Een Kamerlid stelde vragen aan de minister.|Een Kamerlid stelde vragen aan de Minister.§Minister is een functie zonder naam: kleine letter.|Een kamerlid stelde vragen aan de minister.§Kamerlid schrijf je met een hoofdletter, omdat het naar de Kamer verwijst.|Een kamerlid stelde vragen aan de Minister.§Kamerlid krijgt een hoofdletter, minister niet.',
@@ -4948,7 +4948,7 @@ ZD(Z_('Z8.vv',8,'zinsdelen','Voorzetselvoorwerp',ZINSDEEL_UITLEG.vv,{verwar:['Z7
  '[o:Hij] [pv:twijfelt] [vv:aan zijn antwoord].','[o:Zij] [pv:rekent] [vv:op jouw hulp].','[o:Ik] [pv:heb] [bb:lang] [vv:naar dit moment] [wg:uitgekeken].','[o:De burgemeester] [pv:sprak] [vv:over de plannen].']);
 P(Z_('Z8.stijlfouten',8,'formuleren','Stijlfouten: contaminatie, pleonasme en verkeerde verwijzing','Contaminatie: twee uitdrukkingen door elkaar (volgens mij + naar mijn mening → "volgens mijn mening"). Pleonasme: dubbelop (een ronde cirkel). Verwijswoorden moeten kloppen: het team → het/zijn, de leerlingen → zij/hun.',{tag:'stijl'}),[
  'Welke zin is goed?|Dat zegt veel over hem.|Dat zegt veel van hem.§Iets zegt veel over iemand (contaminatie met: dat zegt veel van zijn karakter).|Dat zegt over hem veel van.§Van staat er te veel en de volgorde klopt niet.|Dat zegt veel voor hem.§Iets zegt veel over iemand, niet voor iemand.',
- 'Welke zin is goed?|Hij keerde gisteren terug naar huis.|Hij keerde gisteren terug naar huis terug.§Terug staat er twee keer.|Hij keerde gisteren weer terug naar huis.§Weer en terug zeggen hier hetzelfde: dat is dubbelop.|Hij keerde gisteren terug naar huis toe.§Naar en toe samen is dubbelop.',
+ 'Welke zin is goed?|Hij keerde gisteren terug naar huis.|Hij keerde gisteren terug naar huis terug.§Terug staat er twee keer.|Hij keerde gisteren terug naar zijn eigen huis van hem.§Zijn en van hem zeggen hetzelfde: dubbelop.|Hij keerde gisteren terug naar huis, want hij ging naar huis.§De tweede helft zegt hetzelfde nog een keer: dubbelop.',
  'Welke zin is goed?|Het team heeft zijn eerste wedstrijd gewonnen.|Het team heeft hun eerste wedstrijd gewonnen.§Het team is enkelvoud en een het-woord: zijn.|Het team hebben hun eerste wedstrijd gewonnen.§Het team is enkelvoud: heeft.|Het team heeft haar eerste wedstrijd gewonnen.§Team is een het-woord: zijn.',
  'Welke zin is goed?|Dat heeft geen zin.|Dat heeft geen nut zin.§Nut en zin staan er allebei. Kies één woord.|Dat heeft geen zin van nut.§Contaminatie van: dat heeft geen zin + dat is van geen nut.|Dat heeft geen zin niet.§Dubbele ontkenning: geen + niet.',
  'Welke zin is goed?|We moeten nu beslissen.|We moeten nu een beslissing beslissen.§Dubbelop.|We moeten een besluit nemen beslissen.§Een besluit nemen en beslissen zeggen hetzelfde. Dat is dubbelop.|We moeten nu beslissen besluiten.§Beslissen en besluiten zeggen hetzelfde. Dat is dubbelop.',
@@ -4980,7 +4980,7 @@ P(Z_('Z9.zinsdelen',9,'zinsdelen','Zinsdelen benoemen','Ontleed in vaste volgord
  'uitleg:Ontleed altijd in de vaste volgorde. Koppelwerkwoord → naamwoordelijk gezegde; vast voorzetsel → voorzetselvoorwerp.']);
 SB(Z_('Z9.formuleren',9,'formuleren','Formuleringsfouten in een tekst','Controleer congruentie (persoonsvorm past bij onderwerp), verwijswoorden (die/dat, hun/hen, zijn/haar), dubbelop en zinnen die niet lopen.',{tag:'stijl',vrij:true}),[
  'Lees het fragment.|De gemeente wil meer groen in de stad. # {Zij hebben→Zij heeft} daarom een plan gemaakt. # Er komen bomen en geveltuinen. # Bewoners mogen meedenken.|De gemeente is enkelvoud: zij heeft.|stijl',
- 'Lees het fragment.|Het onderzoek naar schermtijd leverde verrassende resultaten op. # Jongeren die veel gamen, slapen niet per se slechter. # {Het enige wat wel uitmaakte,→Het enige wat wel uitmaakte,} was het tijdstip. # {Gamen vlak voor het slapengaan, verstoorde hun nachtrust→Gamen vlak voor het slapengaan verstoorde hun nachtrust}.|Tussen onderwerp en persoonsvorm komt geen komma.|hoofdletter',
+ 'Lees het fragment.|Het onderzoek naar schermtijd leverde verrassende resultaten op. # Jongeren die veel gamen, slapen niet per se slechter. # {Het enige wat wel uitmaakte,→Het enige wat wel uitmaakte,} was het tijdstip. # {Gamen vlak voor het slapengaan, verstoorde hun nachtrust→Gamen vlak voor het slapengaan verstoorde hun nachtrust}.|Tussen onderwerp en persoonsvorm komt geen komma, behalve als er twee persoonsvormen naast elkaar staan.|hoofdletter',
  'Lees het fragment.|Veel leerlingen vinden de nieuwe regel oneerlijk. # {Hen vinden→Zij vinden} dat ze te weinig inspraak hadden. # De schoolleiding wil nu met ze in gesprek. # Dat lijkt een goed idee.|Het onderwerp is zij, niet hen.|stijl',
  'Lees het fragment.|Het museum trekt elk jaar meer bezoekers. # {Het populairste schilderij, wat er te zien is, is De Nachtwacht→Het populairste schilderij dat er te zien is, is De Nachtwacht}. # Daarvoor staan soms lange rijen. # Toch vindt men het wachten de moeite waard.|Na een het-woord (schilderij) gebruik je dat.|stijl',
  'Lees het fragment.|Door de hittegolf {is het waterpeil gezakt en zijn er een verbod op sproeien→is het waterpeil gezakt en is er een verbod op sproeien}. # Boeren maken zich zorgen. # Ze vrezen voor hun oogst. # De overheid zoekt naar oplossingen.|Er is een verbod (enkelvoud), dus is.|stijl'].map(x=>x.replace(/\{([^}→]*)→\1\}/g,'$1')));
@@ -5364,7 +5364,7 @@ P({id:'W5.gevoel',niv:5,dom:'W',sub:'betekenis',naam:'Woorden voor gevoel en kar
 P({id:'W6.verwar',niv:6,dom:'W',sub:'context',naam:'Verwarwoorden: dankzij of door, ondanks, enkel',
   uitleg:'Dankzij gebruik je bij iets positiefs (dankzij jouw hulp). Door gebruik je bij iets negatiefs of neutraals (door de regen). Ondanks = hoewel er iets in de weg zat. Enkel = alleen. Enige = er is er maar één. Sommige = een paar.'},[
  'Kies het goede woord: "___ de file kwam ik te laat."|Door|Dankzij§Een file is niet positief; gebruik "door".|Ondanks§De file hield je juist op.',
- 'Kies het goede woord: "___ jouw hulp is het gelukt!"|Dankzij|Ondanks§Ondanks betekent: hoewel er iets tegen was.|Zonder§Zonder hulp was het juist niet gelukt.',
+ 'Kies het goede woord: "___ jouw hulp is het gelukt!"|Dankzij|Ondanks§Ondanks betekent: hoewel er iets tegen was.|Omdat§Na omdat komt een hele zin met een werkwoord.',
  'Kies het goede woord: "___ de regen gingen we toch naar het strand."|Ondanks|Dankzij§We gingen hoewel het regende: ondanks.|Door§Door betekent dat de regen de oorzaak is. Hier gingen ze juist toch, dus ondanks.',
  'Kies het goede woord: "Ik heb ___ een broodje gegeten, verder niets."|enkel|enig§Enkel = alleen.|enkele§Enkele = een paar.',
  'Kies het goede woord: "Hij is het ___ kind in zijn gezin."|enige|enkele§Er is er maar één: enige.|sommige§Sommige betekent een paar. Hier gaat het om één kind: het enige.',
@@ -5807,7 +5807,7 @@ LUISTER(6,'Luisteren naar een podcast en instructie',[
   'Hoe begint de spreker?|met een veelgehoorde mening die hij daarna nuanceert|met een persoonlijk verhaal over zijn eigen jeugd|met een vraag aan de luisteraars in de zaal|met een grap om het publiek op te warmen']},
  {titel:'Instructie: een noodtas inpakken',soort:'instructie',tekst:'Zo pak je een noodtas in. Stap één: pak een stevige rugzak. Stap twee: doe er water in, drie liter per persoon per dag. Stap drie: voeg eten toe dat lang goed blijft, zoals crackers en noten. Stap vier: stop er een zaklamp, een radio op batterijen en extra batterijen in. Stap vijf: vergeet een kopie van je paspoort niet. Zet de tas op een plek waar je hem snel kunt pakken.',vragen:[
   'Wat doe je bij stap twee?|water erin doen|eten toevoegen|een zaklamp erin doen|een rugzak pakken',
-  'Hoeveel water per persoon?|minstens twee liter|één liter|vijf liter|dat wordt niet gezegd',
+  'Hoeveel water per persoon per dag?|drie liter|één liter|vijf liter|dat wordt niet gezegd',
   'Waarom crackers en noten?|Ze blijven lang goed.|Ze zijn gezond.|Ze zijn licht.§Misschien waar, maar de spreker noemt een andere reden.|Iedereen vindt ze lekker.',
   'Wat voor tekst is dit?|een instructie|een betoog|een verhaal|een nieuwsbericht']}
 ]);
@@ -8200,7 +8200,7 @@ LUISTER_ERBIJ(12,[
     'Wat voor werkwoord is <b>blijft</b>? <i>Het weer blijft mooi.</i>|koppelwerkwoord|hulpwerkwoord§Er staat geen ander werkwoord. Blijft koppelt het weer aan mooi.|zelfstandig werkwoord§Blijft koppelt hier een eigenschap (mooi) aan het onderwerp.|voltooid deelwoord§Blijft is een persoonsvorm, geen voltooid deelwoord.',
     'Wat voor werkwoord is <b>moet</b>? <i>Je moet je kamer opruimen.</i>|hulpwerkwoord|koppelwerkwoord§Moet koppelt geen eigenschap. Het helpt opruimen.|zelfstandig werkwoord§Het belangrijkste werkwoord is opruimen.|infinitief§Moet is de persoonsvorm; opruimen is de infinitief.',
     'Wat voor werkwoord is <b>heb</b>? <i>Ik heb een nieuwe fiets.</i>|zelfstandig werkwoord|hulpwerkwoord§Er staat geen ander werkwoord om te helpen. Heb is hier het belangrijkste werkwoord.|koppelwerkwoord§Heb koppelt geen eigenschap aan ik.|voltooid deelwoord§Heb is een persoonsvorm.',
-    'Wat voor werkwoord is <b>lijkt</b>? <i>Hij lijkt ziek.</i>|koppelwerkwoord|hulpwerkwoord§Lijkt koppelt hij aan ziek.|zelfstandig werkwoord§Schijnt betekent hier niet "licht geven".|bijvoeglijk naamwoord§Schijnt is een werkwoord.'
+    'Wat voor werkwoord is <b>blijft</b>? <i>Hij blijft rustig.</i>|koppelwerkwoord|hulpwerkwoord§Er staat geen ander werkwoord. Blijft koppelt hij aan rustig.|zelfstandig werkwoord§Hij blijft hier niet ergens. Blijft koppelt hij aan rustig.|bijvoeglijk naamwoord§Blijft is een werkwoord.'
   ]);
   erbij('Z8.discussie',[
     'Iemand zegt: "Dat is gewoon onzin." Wat is een betere manier om het oneens te zijn?|"Ik zie dat anders, omdat …"|"Jij snapt er niks van."§Dan val je de persoon aan, niet het argument.|"Laten we het over iets anders hebben."§Dan ga je de discussie uit de weg.|"Daar zeg ik maar niks over."§Dan geef je geen argument.',
@@ -8818,11 +8818,12 @@ P({id:'L8.literatuurcontext',niv:8,dom:'L',sub:'fictie',naam:'Literatuur in haar
   }
   // zelf typen bij "Welk woord past?" (één woord als antwoord)
   const TYPEN=['W10.schooltaal','W12.vorming','Z10.verwijzen'];
+  const OOK_GOED={derhalve:['daardoor','daarom','dus']};
   const eenWoord=v=>/^Welk woord past\?/.test(kaal(v.vraag))&&/^[a-zà-ÿ]{3,20}$/i.test(kaal(v.goed));
   let ty=0;
   for(const id of TYPEN){ const ld=LD[id]; if(!ld||ld.antw||!ld.pool) continue;
     if(ld.pool.filter(eenWoord).length<4) continue;
-    ld.antw=v=>kaal(v.goed); ld.openOk=eenWoord; ld.typHint=true;
+    ld.antw=v=>kaal(v.goed); ld.openOk=eenWoord; ld.typHint=true; ld.alt=v=>(OOK_GOED[kaal(v.goed).toLowerCase()]||[]);   // ander woord dat in de open vorm ook past
     ld.fouten=v=>v.fout.map(f=>[kaal(f[0]),f[1]||'',f[2]||ld.tag||'']); ty++ }
   const _vormenHoog=vormen;
   vormen=function(ld){ const v=_vormenHoog(ld); if(ld.koppelHoog) v.push('koppel'); return v };

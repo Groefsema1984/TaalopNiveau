@@ -184,7 +184,7 @@ woordenschat(9,[
  'onderbouwen|met argumenten of bewijzen laten zien dat iets klopt|Je moet je mening wel ~.|staven|',
  'nuance|een klein verschil of een kanttekening|Er zit een belangrijke ~ in zijn verhaal.||',
  'controversieel|zo dat mensen het er sterk over oneens zijn|Het is een ~ onderwerp.|omstreden|',
- 'impliciet|niet letterlijk gezegd, maar wel bedoeld|De kritiek stond er niet letterlijk, maar was ~.||expliciet',
+ 'impliciet|niet letterlijk gezegd, maar wel bedoeld|De kritiek stond er niet letterlijk in, maar was ~.||expliciet|indirect',
  'expliciet|duidelijk en letterlijk gezegd|De regels staan ~ in het reglement.||impliciet',
  'tendens|een ontwikkeling of richting die je ziet|Er is een ~ dat jongeren minder boeken lezen.|trend|',
  'ambigu|op meer manieren uit te leggen|De zin is ~: wie had de verrekijker?|dubbelzinnig|eenduidig',

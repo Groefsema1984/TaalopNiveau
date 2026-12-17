@@ -24,11 +24,12 @@
   }
   // zelf typen bij "Welk woord past?" (één woord als antwoord)
   const TYPEN=['W10.schooltaal','W12.vorming','Z10.verwijzen'];
+  const OOK_GOED={derhalve:['daardoor','daarom','dus']};
   const eenWoord=v=>/^Welk woord past\?/.test(kaal(v.vraag))&&/^[a-zà-ÿ]{3,20}$/i.test(kaal(v.goed));
   let ty=0;
   for(const id of TYPEN){ const ld=LD[id]; if(!ld||ld.antw||!ld.pool) continue;
     if(ld.pool.filter(eenWoord).length<4) continue;
-    ld.antw=v=>kaal(v.goed); ld.openOk=eenWoord; ld.typHint=true;
+    ld.antw=v=>kaal(v.goed); ld.openOk=eenWoord; ld.typHint=true; ld.alt=v=>(OOK_GOED[kaal(v.goed).toLowerCase()]||[]);   // ander woord dat in de open vorm ook past
     ld.fouten=v=>v.fout.map(f=>[kaal(f[0]),f[1]||'',f[2]||ld.tag||'']); ty++ }
   const _vormenHoog=vormen;
   vormen=function(ld){ const v=_vormenHoog(ld); if(ld.koppelHoog) v.push('koppel'); return v };
