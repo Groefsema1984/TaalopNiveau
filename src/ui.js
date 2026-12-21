@@ -293,7 +293,7 @@ function indienen(zeker){
   const it=Q.it;
   if(it.vorm==='v3') return v3Stap();
   if(it.vorm==='opdracht') return opdrachtStap();
-  if(!heeftAntwoord()){ melding('Vul eerst je antwoord in.'); return }
+  if(!heeftAntwoord()){ melding(leegMelding()); return }
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
