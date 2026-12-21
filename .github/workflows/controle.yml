@@ -68,6 +68,7 @@ jobs:
           node tools/noodremtest.js
           node tools/filmtest.js
           node tools/tweelingtest.js 8765
+          node tools/aantalkiezentest.js 8765
           node tools/schoolkaartjetest.js
           node tools/itemtest.js
           node tools/schematest.js
