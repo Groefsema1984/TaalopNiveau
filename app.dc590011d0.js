@@ -243,7 +243,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'f4d5ac174b';
+const BOUW = 'dc590011d0';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1166,8 +1166,10 @@ function checkNiveauOmlaag(){
 // ---------- badges ----------
 const BADGES = [
   {id:'start',e:'🚀',naam:'Gestart',uit:'Instaptoets gemaakt',test:()=>!!S.plaatsing},
-  {id:'o100',e:'💯',naam:'100 opgaven',uit:'100 opgaven gemaakt',test:()=>S.aantal>=100},
-  {id:'o500',e:'🏋️',naam:'500 opgaven',uit:'500 opgaven gemaakt',test:()=>S.aantal>=500},
+  // badges voor leergedrag, niet voor het aantal vragen (rapport 22-12 punt 4.9, Li, Ma & Shi 2023)
+  {id:'h10',e:'🔁',naam:'Herhaler',uit:'10 herhalingsmomenten goed onthouden',test:()=>Object.values(S.ld||{}).reduce((t,x)=>t+(x.hg||0),0)>=10},
+  {id:'h50',e:'🧠',naam:'Sterk geheugen',uit:'50 herhalingsmomenten goed onthouden',test:()=>Object.values(S.ld||{}).reduce((t,x)=>t+(x.hg||0),0)>=50},
+  {id:'zf5',e:'💡',naam:'Denkfout gevonden',uit:'5 fouten opgelost waarbij je eerst zeker was',test:()=>Object.values(S.fb||{}).filter(f=>f.opgelost&&f.zf).length>=5},
   {id:'sab',e:'🕵️',naam:'Saboteur-jager',uit:'10 Saboteurs ontmaskerd (fout in een tekst gevonden en verbeterd)',test:()=>(S.sabGoed||0)>=10},
   {id:'fb10',e:'🧹',naam:'Opruimer',uit:'10 fouten uit je foutenbank opgelost',test:()=>Object.values(S.fb).filter(f=>f.opgelost).length>=10},
   {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle vier de domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
@@ -10519,7 +10521,7 @@ const DAG = 864e5;
 function onderhoudBij(it,res,x){
   if(it.trede!==3||it.bron==='spiegel'||it.bron==='instap') return;
   const nu=Date.now();
-  if(it.bron==='onderhoud'){ x.h=res.goed?Math.min((x.h||0)+1,HERHAAL_DAGEN.length-1):0; x.hd=nu+HERHAAL_DAGEN[x.h]*DAG; x.hk=(x.hk||0)+1; return }
+  if(it.bron==='onderhoud'){ x.h=res.goed?Math.min((x.h||0)+1,HERHAAL_DAGEN.length-1):0; x.hd=nu+HERHAAL_DAGEN[x.h]*DAG; x.hk=(x.hk||0)+1; if(res.goed) x.hg=(x.hg||0)+1; return }
   if(x.b>=DREMPEL&&!x.hd){ x.h=0; x.hd=nu+HERHAAL_DAGEN[0]*DAG }
 }
 const onderhoudDue = () => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=Date.now()&&!(S.fb[k]&&!S.fb[k].opgelost)).sort((a,b)=>a[1].hd-b[1].hd);
