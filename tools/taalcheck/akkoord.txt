@@ -453,6 +453,7 @@ MORFOLOGIK_RULE_NL_NL | Whanganui | 1In 2017 kende een rechtbank in India de riv
 MORFOLOGIK_RULE_NL_NL | Whanganui | In 2017 kende een rechtbank in India de rivieren Ganges en Yamuna rechtspersoonlijkheid toe. Nieuw-Zeeland deed hetzelfde met de rivier de Whanganui. Het idee d
 MORFOLOGIK_RULE_NL_NL | Yamuna | 1In 2017 kende een rechtbank in India de rivieren Ganges en Yamuna rechtspersoonlijkheid toe. Nieuw-Zeeland deed hetzelfde met de rivier de Whanganui. Het idee 
 MORFOLOGIK_RULE_NL_NL | Yamuna | In 2017 kende een rechtbank in India de rivieren Ganges en Yamuna rechtspersoonlijkheid toe. Nieuw-Zeeland deed hetzelfde met de rivier de Whanganui. Het idee d
+MORFOLOGIK_RULE_NL_NL | Zeker-fout | Zeker-fout nog één keer
 MORFOLOGIK_RULE_NL_NL | Zitte | Zitte bestaat niet. Iets neerzetten is zetten.
 MORFOLOGIK_RULE_NL_NL | Zoals st | Nieuw in blok 9: twee medeklinkers vooraan. Zoals st, sl, sp, br, kr, dr, zw. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Twe
 MORFOLOGIK_RULE_NL_NL | a- | Zonder is a-.
