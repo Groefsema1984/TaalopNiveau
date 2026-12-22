@@ -32,17 +32,28 @@ function wlWanneer(w){
 }
 function WOORDENLIJN(niv,soort,regels){
   const lijst=regels.map(x=>{ const [w,bet,zin,vak]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,vak} });
-  const gat=e=>esc(e.zin).replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
+  const gat=(e,z)=>esc(z||e.zin).replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
+  // drie zinnen per woord (l10b-woorden-context.js): de vraag kiest er één, zodat het woord in steeds een andere zin terugkomt
+  const ctx=e=>(typeof WL_CONTEXT!=='undefined'&&WL_CONTEXT[e.w])||null;
+  const zinnen=e=>[e.zin].concat(ctx(e)?ctx(e).zinnen:[]);
+  const vol=(z,w)=>z.replace('~',w);
   const vakTekst=e=>e.vak&&WL_VAK[e.vak]?` <span class="zacht klein">(${WL_VAK[e.vak]})</span>`:'';
   return L({id:`W${niv}.woordenlijn-${soort}`,niv,dom:'W',sub:'schooltaal',woordenlijn:true,lijst,
     naam:soort==='schooltaal'?'Woordenschat die blijft: schooltaalwoorden':'Woordenschat die blijft: vaktaal uit de zaakvakken',
     uitleg:soort==='schooltaal'
       ?'Schooltaalwoorden kom je in elk vak tegen, in opdrachten en in teksten. Lees de zin en zoek het woord dat precies past. Elk woord komt later nog een paar keer terug. Zo onthoud je het.'
       :'Vaktaal zijn de woorden van een vak, zoals aardrijkskunde, geschiedenis of natuur. Lees de zin en de betekenis goed. Elk woord komt later nog een paar keer terug. Zo onthoud je het.',
-    gen:r=>{ const e=wlKies(lijst,r); const modus=r.ja()?'zin':'bet'; const n=modus==='zin'?'w':'bet';
-      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).map(x=>x[n]))].slice(0,3); return {e,modus,f} },   // afleiders bij voorkeur uit hetzelfde vak
-    vraag:v=>v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(v.e.zin.replace('~',v.e.w))}</i>`,
-    opties:v=>v.modus==='zin'
+    gen:r=>{ const e=wlKies(lijst,r); const zs=zinnen(e); const z=r.pick(zs);
+      // "gebruik het woord": kies de zin waarin het woord goed past (Beck, McKeown & Kucan); alleen als er foute zinnen zijn
+      const modus=ctx(e)&&r.f()<1/3?'gebruik':(r.ja()?'zin':'bet');
+      if(modus==='gebruik') return {e,modus,z,goedZin:vol(r.pick(zs),e.w),f:ctx(e).fout.slice()};
+      const n=modus==='zin'?'w':'bet';
+      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders bij voorkeur uit hetzelfde vak
+    vraag:v=>v.modus==='gebruik'?`In welke zin is <b>${esc(v.e.w)}</b> goed gebruikt?${vakTekst(v.e)}`
+      :v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e,v.z)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(vol(v.z||v.e.zin,v.e.w))}</i>`,
+    opties:v=>v.modus==='gebruik'
+      ?[[esc(v.goedZin),true]].concat(v.f.map(z=>[esc(z),false,`In deze zin klopt "${esc(v.e.w)}" niet. Het woord betekent: ${esc(v.e.bet)}.`,'woord']))
+      :v.modus==='zin'
       ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Zoek het woord met deze betekenis. ${esc(v.e.bet.charAt(0).toUpperCase()+v.e.bet.slice(1))}.`,'woord']))
       :[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'])),
     antw:v=>v.e.w,
@@ -54,7 +65,7 @@ function WOORDENLIJN(niv,soort,regels){
 // open vraag: altijd de zin met de open plek (bij 'wat betekent' kun je niet typen)
 const _maakItemWl=maakItem;
 maakItem=function(id,opt={}){ const it=_maakItemWl(id,opt); const ld=LD[id];
-  if(ld&&ld.woordenlijn&&it.vorm==='open'&&it.v.modus!=='zin'){ it.v=Object.assign({},it.v,{modus:'zin'}); it.vraag=ld.vraag(it.v) }
+  if(ld&&ld.woordenlijn&&it.vorm==='open'&&it.v.modus!=='zin'){ it.v=Object.assign({},it.v,{modus:'zin'}); if(!it.v.z) it.v.z=it.v.e.zin; it.vraag=ld.vraag(it.v) }
   return it };
 // na elk antwoord: de planning van dit woord bijwerken (niet bij koppelen: daar zitten vier woorden in)
 const _verwerkWl=verwerk;

@@ -41,6 +41,8 @@ jobs:
         run: node tools/zelfchecktest.js
       - name: Begrippenlijst taal (vorm en lengte uitleg)
         run: node tools/begrippencheck.js
+      - name: Woordenschat in drie zinnen
+        run: node tools/woordcontexttest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Leesnorm per zin (groep 3-8) en invulstap verklapt niets
