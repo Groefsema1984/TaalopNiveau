@@ -152,7 +152,7 @@ function apparaatStem(t,tempo){
 }
 async function stemSleutel(t){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('roos|'+t)); return [...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('') }
 async function stemRoos(t){
-  if(STEM.uit||!serverModus()||t.length>400||!window.crypto||!crypto.subtle) return false;
+  if(STEM.uit||!DATA_ENDPOINT_URL||t.length>400||!window.crypto||!crypto.subtle) return false;
   try{
     const k=await stemSleutel(t), url='https://stem.taal-op-niveau.local/'+k; let blob=null, cache=null;
     try{ cache=await caches.open('ton-stem'); const hit=await cache.match(url); if(hit) blob=await hit.blob() }catch(e){}
@@ -172,7 +172,7 @@ async function stemRoos(t){
 async function docStem(aan){
   if(DOC.data&&DOC.data.lokaal){ melding('Dit werkt alleen met de server.'); return }
   try{ DOC.stem=await api('steminstelling',Object.assign({docentcode:DOC.code},aan===undefined?{}:{aan})); if(aan!==undefined){ STEM.uit=!aan } go('docentStem') }
-  catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+  catch(e){ melding(/Onbekende actie/i.test(e.message)?'De server kent dit nog niet. Meld het via info@op-niveau.nl.':esc(e.message)) }
 }
 SCHERMEN.docentStem=function(){
   const s=DOC.stem||{}; const pct=s.max?Math.round(100*s.gebruikt/s.max):0;

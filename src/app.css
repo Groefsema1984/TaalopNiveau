@@ -590,3 +590,9 @@ body.filmopen{overflow:hidden}
 #vglWaarom .label{width:100%;margin:0}
 .tbkeuze{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .opdrapp ul{margin:6px 0 0 18px;padding:0}
+/* Lees mee (groep 3-5): de zin die je hoort licht op */
+.lmzin{border-radius:6px;transition:background .2s}
+.lmzin.aan{background:#fff3b0;box-shadow:0 0 0 3px #fff3b0;color:#171c24;text-decoration:underline;text-decoration-thickness:2px}
+.lmgoed{font-weight:700}
+.lmstap{margin:10px 0}
+.lmknoppen{margin:6px 0 10px}

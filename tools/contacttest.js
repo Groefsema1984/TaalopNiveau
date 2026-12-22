@@ -9,6 +9,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1180,height:820}}); const p=await c.newPage();
   const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   let serverAan=true;
+  await c.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/TEST/exec' });   // bootst de oude server na (alleen test)
   await c.route(/script\.google\.com/,async r=>{ if(!serverAan) return r.abort(); const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
   await c.route(/unsplash/,r=>r.abort());
   await p.goto(APP); await p.waitForTimeout(400);
