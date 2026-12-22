@@ -240,7 +240,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1ffa838f07';
+const BOUW = 'aa99aa8592';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -11646,6 +11646,7 @@ const VP = {
   doelgroep: 'groep 3 tot en met 6 vwo',
   kop: 'Taal oefenen op precies het goede niveau',
   intro: 'Taal op Niveau groeit met uw kind mee, van groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het begrijpend lezen, woordenschat, spelling en grammatica op het eigen niveau: uitdagend, maar niet te moeilijk. Met uitleg bij elke fout en slim herhalen, zodat uw kind blijvend onthoudt wat het leert.',
+  verschil: 'Het verschil met Begrijpend Lezen: Taal oefent spelling, woordenschat, zinnen en schrijven, met korte teksten. Begrijpend Lezen oefent langere teksten, verhalen en gedichten, kennisreeksen en examentraining.',
   usp: ['Groeit mee', 'Leren van fouten', 'Blijvend onthouden', 'Teksten worden voorgelezen'],
   film: { src: 'demo/uitleg-taal.mp4', poster: 'demo/poster-taal-v2.jpg', tekst: 'Zo werkt Taal op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
   onderdelen: [
@@ -11722,6 +11723,7 @@ SCHERMEN.welkom = function () {
     <span class="eyebrow">${esc(VP.app)} · ${esc(VP.doelgroep)}</span>
     <h1>${esc(VP.kop)}</h1>
     <p>${esc(VP.intro)}</p>
+    ${VP.verschil ? `<p class="vpverschil">${esc(VP.verschil)}</p>` : ''}
     <div class="heldknoppen"><a class="knop groot vpactie" href="${B}account.html?aanmelden=1">Probeer 7 dagen gratis</a><a class="knop groot demoknop" href="https://op-niveau.nl/demo/?vak=${VP.vak}">Probeer een paar vragen</a>${VP.film ? `<button class="knop groot filmknop paarsknop" type="button" onclick="vpNaar('filmpje')">▶ Bekijk het filmpje</button>` : ''}</div>
     <ul class="usp">${VP.usp.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div></div></section>
    <main class="vp">
