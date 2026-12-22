@@ -584,3 +584,6 @@ body.filmopen{overflow:hidden}
 .terugblik input{width:100%;margin-top:6px}
 .tbkeuze{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .opdrapp ul{margin:6px 0 0 18px;padding:0}
+
+/* Kleine tekst minstens 4,5:1 contrast (WCAG 1.4.3, adviesrapport 22-12) */
+.vpslimey{color:#A8520F}
