@@ -240,7 +240,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '4c1f643fba';
+const BOUW = 'cd9c7ceafa';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -8696,7 +8696,7 @@ const LEESMEE_POOL={};
 (function(){
   for(let niv=1;niv<=3;niv++){
     const pool=[];
-    TEKSTEN.filter(t=>t.niv===niv&&t.tekst.length).forEach(t=>t.vragen.filter(q=>q[0]==='letterlijk').forEach(q=>pool.push({t,q:parseMC(q.slice(1).join('|'))})));
+    TEKSTEN.filter(t=>t.niv===niv&&t.tekst.length&&!(niv===1&&t.titel==='Jarig')).forEach(t=>t.vragen.filter(q=>q[0]==='letterlijk').forEach(q=>pool.push({t,q:parseMC(q.slice(1).join('|'))})));
     if(pool.length<6) throw new Error('Lees mee: te weinig teksten op niveau '+niv);
     LEESMEE_POOL[niv]=pool;
     L({id:`L${niv}.leesmee`,niv,dom:'L',sub:'vloeiend',naam:'Lees mee: eerst luisteren, dan zelf hardop lezen',ctx:true,
@@ -8704,7 +8704,7 @@ const LEESMEE_POOL={};
       gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
       tekst:v=>leesMeeTekst(TEKSTEN.find(x=>x.id===v.tid)),
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'Dat staat niet in de tekst. Lees het stukje nog eens.',f[2]||'letterlijk'])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'Lees het stukje nog eens. Zoek de zin met het antwoord.',f[2]||'letterlijk'])),
       goedUitleg:v=>v.q.uitleg});
   }
 })();
@@ -8713,7 +8713,9 @@ function leesMeeZinnen(t){ return t.tekst.map(a=>String(a).replace(/([.!?])\s+(?
 function leesMeeTekst(t){
   return `<h4>${esc(t.titel)}</h4>`+leesMeeZinnen(t).map(a=>`<p>${a.map(z=>`<span class="lmzin">${z}</span>`).join(' ')}</p>`).join('');
 }
-const LEESMEE={beurt:0};
+const LEESMEE={beurt:0,mislukt:false};
+// Lukt de stem niet (geen internet, dagrem), dan meldt aoede.js "Voorlezen lukt nu even niet". Dan stopt ook het oplichten.
+if(typeof melding==='function'){ const _meldingLm=melding; melding=function(t){ if(/Voorlezen lukt nu even niet/.test(String(t))) LEESMEE.mislukt=true; return _meldingLm.apply(this,arguments) } }
 const leesMeeStappen=it=>!!(it&&/^L[1-3]\.leesmee$/.test(it.ld)&&it.vorm==='mc'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen');
 if(typeof itemHtml==='function'){
   const _itemHtmlLm=itemHtml;
@@ -8721,7 +8723,7 @@ if(typeof itemHtml==='function'){
     const h=_itemHtmlLm(it);
     if(!leesMeeStappen(it)) return h;
     const i=h.indexOf('<div class="vraag">'); if(i<0) return h;
-    const blok=`<div class="kaart lmstap" id="lmStap"><p class="klein"><b>Lees mee:</b> eerst luisteren, dan zelf hardop lezen. Daarna komt de vraag.</p>
+    const blok=`<div class="kaart lmstap" id="lmStap"><p><b>Lees mee:</b> eerst luisteren, dan zelf hardop lezen. Daarna komt de vraag.</p>
       <p><b>1 · Luister en lees mee.</b> De zin die je hoort, licht op.</p>
       <div class="lmknoppen"><button type="button" class="knop zacht" id="lmLuister" onclick="leesMeeLuister()">▶ Luister en lees mee</button></div>
       <p><b>2 · Lees nu zelf hardop.</b> Niemand neemt iets op. Ben je klaar? Tik dan op de knop.</p>
@@ -8733,11 +8735,12 @@ async function leesMeeLuister(){
   const t=TEKSTEN.find(x=>x.id===Q.it.v.tid); if(!t) return;
   const beurt=++LEESMEE.beurt, spans=$$('#qbody .lmzin'), zinnen=leesMeeZinnen(t).flat();
   const knop=$('#lmLuister'); if(knop){ knop.disabled=true; knop.textContent='Luisteren…' }
+  LEESMEE.mislukt=false;
   for(let k=0;k<zinnen.length;k++){
     if(beurt!==LEESMEE.beurt||!document.body.contains(spans[k]||document.body)) break;
     spans.forEach((s,j)=>s.classList.toggle('aan',j===k));
     await aoedeLees([{taal:'nl',t:zonderHtml(zinnen[k])}],{tempo:leesTempo(),aoedeTempo:roosTempo(),stem:()=>_stem||besteStem()});
-    if(typeof AOEDE!=='undefined'&&!AOEDE.bezig&&AOEDE.beurt&&beurt!==LEESMEE.beurt) break;
+    if(LEESMEE.mislukt||beurt!==LEESMEE.beurt) break;
   }
   if(beurt!==LEESMEE.beurt) return;
   spans.forEach(s=>s.classList.remove('aan'));
@@ -8748,7 +8751,8 @@ function leesMeeKlaar(){
   $$('#qbody .lmzin').forEach(s=>s.classList.remove('aan'));
   const rest=$('#lmRest'); if(rest) rest.hidden=false;
   $$('.zekerknop,.gokknop').forEach(b=>b.style.display='');
-  const k=$('#lmKlaar'); if(k){ k.disabled=true; k.textContent='Goed gedaan! Beantwoord nu de vraag.' }
+  const k=$('#lmKlaar'); if(k){ const p=document.createElement('p'); p.className='lmgoed'; p.textContent='Goed gedaan! Beantwoord nu de vraag.'; k.replaceWith(p) }
+  const v=$('#lmRest .vraag'); if(v){ v.setAttribute('tabindex','-1'); try{ v.focus() }catch(e){} }
 }
 // Zeker en Gok verschijnen pas na het hardop lezen. naRender staat in ui.js (verderop in de bundel; ontbreekt in de controletools).
 const _naRenderLm=typeof naRender==='function'?naRender:null;

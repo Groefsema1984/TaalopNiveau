@@ -43,7 +43,18 @@ for(const niv of [1,2,3]){
       aoedeLees=async()=>{ gezien.push($$('#qbody .lmzin').findIndex(s=>s.classList.contains('aan'))) };
       await leesMeeLuister(); aoedeLees=echt; return {gezien,n:$$('#qbody .lmzin').length,uit:$$('#qbody .lmzin.aan').length} });
     ok(licht.n>1&&licht.gezien.length===licht.n&&licht.gezien.every((x,i)=>x===i)&&licht.uit===0,`luisteren: elke zin licht om de beurt op (${licht.gezien.join(',')} van ${licht.n})`);
+    // stem faalt (geen internet, dagrem): het oplichten stopt na de eerste zin
+    const faal=await p.evaluate(async()=>{ const gezien=[]; const echt=aoedeLees;
+      aoedeLees=async()=>{ gezien.push($$('#qbody .lmzin').findIndex(s=>s.classList.contains('aan'))); melding('Voorlezen lukt nu even niet. Probeer het zo nog eens.',10) };
+      await leesMeeLuister(); aoedeLees=echt; return {gezien,uit:$$('#qbody .lmzin.aan').length} });
+    ok(faal.gezien.length===1&&faal.uit===0,`stem faalt: oplichten stopt (${faal.gezien.length} zin, ${faal.uit} nog aan)`);
+    // stem met wachttijd: per zin blijft dezelfde zin aan tot de stem klaar is
+    const traag=await p.evaluate(async()=>{ const goed=[]; const echt=aoedeLees;
+      aoedeLees=async()=>{ const k=$$('#qbody .lmzin').findIndex(s=>s.classList.contains('aan')); await new Promise(r=>setTimeout(r,200)); goed.push($$('#qbody .lmzin').findIndex(s=>s.classList.contains('aan'))===k) };
+      await leesMeeLuister(); aoedeLees=echt; return goed });
+    ok(traag.length>1&&traag.every(Boolean),'stem met 200 ms per zin: de goede zin blijft aan');
     await p.locator('#lmKlaar').click(); await p.waitForTimeout(100);
+    ok(await p.locator('.lmgoed').isVisible(),'na hardop lezen: "Goed gedaan" als gewone tekst');
     ok(await p.locator('#lmRest').isVisible()&&await p.locator('.zekerknop').isVisible(),'na "Ik heb het hardop gelezen" verschijnen de vraag en Zeker/Gok');
     const v=await p.evaluate(()=>voorleesTekst());
     ok(v.length>20,'voorlezen werkt bij deze vraag');
