@@ -58,7 +58,7 @@
     [`Mijn bericht heeft een korte, duidelijke kop.`,`Ik vertel wie, wat, waar en wanneer.`,`Ik schrijf zakelijk, zoals in een krant.`,`De belangrijkste informatie staat in de eerste zin.`],40,
     `Welke vragen beantwoordt een nieuwsbericht?|wie, wat, waar en wanneer|welke kleur en welke vorm§Dat zijn geen vragen voor een nieuwsbericht.|alleen: wat vind jij ervan§Je mening hoort niet in een nieuwsbericht.|hoe heet de schrijver§De schrijver is niet het nieuws.`),
    OPS(`Schrijf een verhaal waarin de hoofdpersoon een moeilijke keuze moet maken.`,
-    `Mila vond een portemonnee op straat. Er zat twintig euro in. Daar kon ze de nieuwe stripboeken van kopen. Maar in de portemonnee zat ook een foto van een oude man met zijn kleinkind. Zou die man zijn foto missen? dacht Mila. Toen liep ze naar het politiebureau.`,
+    `Mila vond een portemonnee op straat. Er zat twintig euro in. Daar kon ze de nieuwe stripboeken van kopen. Maar in de portemonnee zat ook een foto van een oude man met zijn kleinkind. "Zou die man zijn foto missen?" dacht Mila. Toen liep ze naar het politiebureau.`,
     [`Mijn hoofdpersoon moet kiezen tussen twee dingen.`,`Ik laat zien waarom de keuze moeilijk is.`,`Ik vertel wat de hoofdpersoon denkt.`,`Aan het eind kiest de hoofdpersoon.`],45,
     `Wanneer is een keuze spannend voor de lezer?|als beide kanten iets goeds hebben|als de keuze heel makkelijk is§Dan hoeft de hoofdpersoon niet na te denken.|als er maar één mogelijkheid is§Dan valt er niets te kiezen.|als de lezer het einde al weet§Dan is het niet meer spannend.`)
   ]);
