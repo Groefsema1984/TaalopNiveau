@@ -12,6 +12,7 @@ const VP = {
   doelgroep: 'groep 3 tot en met 6 vwo',
   kop: 'Taal oefenen op precies het goede niveau',
   intro: 'Taal op Niveau groeit met uw kind mee, van groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het begrijpend lezen, woordenschat, spelling en grammatica op het eigen niveau: uitdagend, maar niet te moeilijk. Met uitleg bij elke fout en slim herhalen, zodat uw kind blijvend onthoudt wat het leert.',
+  verschil: 'Het verschil met Begrijpend Lezen: Taal oefent spelling, woordenschat, zinnen en schrijven, met korte teksten. Begrijpend Lezen oefent langere teksten, verhalen en gedichten, kennisreeksen en examentraining.',
   usp: ['Groeit mee', 'Leren van fouten', 'Blijvend onthouden', 'Teksten worden voorgelezen'],
   film: { src: 'demo/uitleg-taal.mp4', poster: 'demo/poster-taal-v2.jpg', tekst: 'Zo werkt Taal op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
   onderdelen: [
@@ -88,6 +89,7 @@ SCHERMEN.welkom = function () {
     <span class="eyebrow">${esc(VP.app)} · ${esc(VP.doelgroep)}</span>
     <h1>${esc(VP.kop)}</h1>
     <p>${esc(VP.intro)}</p>
+    ${VP.verschil ? `<p class="vpverschil">${esc(VP.verschil)}</p>` : ''}
     <div class="heldknoppen"><a class="knop groot vpactie" href="${B}account.html?aanmelden=1">Probeer 7 dagen gratis</a><a class="knop groot demoknop" href="https://op-niveau.nl/demo/?vak=${VP.vak}">Probeer een paar vragen</a>${VP.film ? `<button class="knop groot filmknop paarsknop" type="button" onclick="vpNaar('filmpje')">▶ Bekijk het filmpje</button>` : ''}</div>
     <ul class="usp">${VP.usp.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div></div></section>
    <main class="vp">
