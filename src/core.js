@@ -2,8 +2,11 @@
 // ===== Taal op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 // Zusje van Rekenen op Niveau: dezelfde opbouw (12 niveaus, 4 domeinen, instaptoets, adaptief oefenen, taaltoets),
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
-const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
-const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
+// De oude Google Apps Script-server (Google Sheet) is uit: anoniem door ontwerp. Leerlingen gaan via het schoolkaartje
+// (scholenplatform, school.js) of het ouderaccount (gezin.js); beide staan in S.srv.
+// Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
+const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
+const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
 const BOUW = '/*BOUW*/';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
@@ -42,7 +45,7 @@ const NIVEAUS = [
 ];
 // subdomeinen (onderdelen): het wiel op de domeinpagina heeft per onderdeel een ring per niveau
 const SUBDOMEINEN = {
-  L:[{id:'woordlezen',naam:'Woorden en zinnen lezen'},{id:'letterlijk',naam:'Letterlijk begrijpen'},{id:'afleiden',naam:'Tussen de regels'},{id:'bewijs',naam:'Bewijs zoeken in de tekst'},{id:'hoofdzaak',naam:'Hoofdzaak en structuur'},{id:'verbanden',naam:'Verwijs- en signaalwoorden'},{id:'kritisch',naam:'Doel, mening en argumenten'},{id:'schema',naam:'Schema\'s, tabellen en grafieken'},{id:'luisteren',naam:'Luisteren'},{id:'fictie',naam:'Fictie en literatuur'}],
+  L:[{id:'woordlezen',naam:'Woorden en zinnen lezen'},{id:'vloeiend',naam:'Vloeiend lezen'},{id:'letterlijk',naam:'Letterlijk begrijpen'},{id:'afleiden',naam:'Tussen de regels'},{id:'bewijs',naam:'Bewijs zoeken in de tekst'},{id:'hoofdzaak',naam:'Hoofdzaak en structuur'},{id:'verbanden',naam:'Verwijs- en signaalwoorden'},{id:'kritisch',naam:'Doel, mening en argumenten'},{id:'schema',naam:'Schema\'s, tabellen en grafieken'},{id:'luisteren',naam:'Luisteren'},{id:'fictie',naam:'Fictie en literatuur'}],
   W:[{id:'betekenis',naam:'Woordbetekenis'},{id:'context',naam:'Woord in de zin'},{id:'relaties',naam:'Synoniemen en tegenstellingen'},{id:'vorming',naam:'Woordvorming'},{id:'figuurlijk',naam:'Uitdrukkingen'},{id:'schooltaal',naam:'Schooltaal en vaktaal'},{id:'taalvariatie',naam:'Taal en taalvariatie'}],
   S:[{id:'klanken',naam:'Klanken en letters'},{id:'regels',naam:'Spellingregels'},{id:'werkwoorden',naam:'Werkwoordspelling'},{id:'leestekens',naam:'Hoofdletters en leestekens'},{id:'leenwoorden',naam:'Leenwoorden en lastige woorden'}],
   Z:[{id:'zinsbouw',naam:'Zinsbouw'},{id:'woordsoorten',naam:'Woordsoorten'},{id:'zinsdelen',naam:'Zinsdelen'},{id:'formuleren',naam:'Formuleren en stijl'},{id:'schrijven',naam:'Tekst schrijven'},{id:'mondeling',naam:'Spreken en gesprekken'}]
@@ -169,17 +172,20 @@ function zetOutbox(l){ try{ localStorage.setItem(OUTBOX,JSON.stringify(l.slice(-
 function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.tijd=ev.tijd||Date.now(); const l=outbox(); l.push(ev); zetOutbox(l); planSync(4000,ev.t==='toets') }
 
 // ---------- server ----------
-const serverModus = ()=>!!DATA_ENDPOINT_URL||!!(S&&S.srv);   // S.srv: thuis met ouderaccount (gezin.js)
+const serverModus = ()=>OPN_ONLINE||!!DATA_ENDPOINT_URL||!!(S&&S.srv);
+// heeft dit account (of deze docent) een server om naar op te slaan? Een oud account van de Google-server niet meer: dat blijft op dit apparaat.
+const heeftServer = data => !!serverUrl(data);   // S.srv: thuis met ouderaccount (gezin.js)
 let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV, syncPoging=0, syncMislukt=0, serverVersie=0;
 // De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
 const SERVER_MIN = 3;
 // welke server: docentacties altijd naar de eigen server, leerlingacties naar die van het ouderaccount als dat gekoppeld is
 function serverUrl(data){ if(data&&data.docentcode!==undefined) return DATA_ENDPOINT_URL; return (S&&S.srv)||DATA_ENDPOINT_URL }
 async function api(actie,data,url){
-  let r; try{ r=await fetch(url||serverUrl(data),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
+  const doel=url||serverUrl(data); if(!doel) throw new Error('Dit account staat alleen op dit apparaat. Op school log je in met het kaartje van je leerkracht.');
+  let r; try{ r=await fetch(doel,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
-  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
+  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Probeer het later opnieuw: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
   serverVersie=j.sv||1; if(!j.ok){ const f=new Error(j.fout||'Serverfout'); f.status=r.status; throw f }
   // docentenscherm: gegevens die (deels) door leerlingen zijn ingevuld, kunnen nooit HTML of script worden
   return data&&data.docentcode!==undefined?ontsmet(j):j;
@@ -191,7 +197,7 @@ const SYNC_MIN_MS = 45000;
 const SYNC_KEY = KEY+'-sync';
 let syncGepland=0, syncNietVoor=0;
 function planSync(ms=4000,dringend=false){
-  if(!serverModus()||!S||!S.id||demoModus||S.demo) return;
+  if(!serverModus()||!heeftServer()||!S||!S.id||demoModus||S.demo) return;
   const nu=Date.now(); let wacht=ms; if(!dringend) wacht=Math.max(ms,SYNC_MIN_MS-(nu-syncPoging));
   wacht=Math.max(wacht,syncNietVoor-nu)+Math.floor(Math.random()*(dringend?800:3000));   // na een fout: eerst even wachten
   if(syncTimer&&syncGepland>nu&&syncGepland<=nu+wacht) return;                           // er staat al een eerdere opslag gepland
@@ -199,7 +205,7 @@ function planSync(ms=4000,dringend=false){
 }
 function laatstVerstuurd(){ try{ return +localStorage.getItem(SYNC_KEY)||0 }catch(e){ return 0 } }
 async function sync(){
-  if(!serverModus()||!S||!S.id||bezig||demoModus||S.demo) return;
+  if(!serverModus()||!heeftServer()||!S||!S.id||bezig||demoModus||S.demo) return;
   if(typeof navigator!=='undefined'&&navigator.onLine===false){ syncStatus='offline'; toonSync(); return }
   bezig=true; syncStatus='bezig'; syncPoging=Date.now(); toonSync();
   const alle=outbox(), evs=alle.slice(0,300); evs.forEach(e=>{ e.n=(e.n||0)+1 }); zetOutbox(alle);   // n > 1: al eens verstuurd
@@ -234,6 +240,7 @@ function toonSync(){ const el=$('#syncStatus'); if(el) el.innerHTML=syncLabel() 
 function oudsteNietVerstuurd(){ const l=outbox(); return l.length?Math.min(...l.map(e=>e.tijd||Date.now())):0 }
 function syncLabel(){
   if(!serverModus()) return '<span class="sync">Testmodus: alleen op dit apparaat</span>';
+  if(!heeftServer()) return '<span class="sync">Alleen op dit apparaat</span>';
   const n=outbox().length, oud=oudsteNietVerstuurd(), dag=oud&&Date.now()-oud>864e5;
   if(dag) return `<span class="sync fout" title="Maak verbinding met internet zodat je docent je werk ziet.">⚠ Werk sinds ${datumKort(oud)} nog niet verstuurd</span>`;
   if(syncStatus==='offline'||(typeof navigator!=='undefined'&&navigator.onLine===false)) return `<span class="sync offline" title="Alles wordt op deze iPad bewaard en verstuurd zodra er weer internet is.">Offline · je werk is veilig${n?` (${n} wacht)`:''}</span>`;

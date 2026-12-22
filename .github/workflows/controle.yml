@@ -79,6 +79,7 @@ jobs:
           node tools/vloeiendtest.js
           node tools/bewijstest.js
           node tools/tweedevormtest.js
+          node tools/leesmeetest.js
           node tools/minder-mc-test.js
           node tools/steuntest.js
           node tools/voorleesraartest.js
@@ -89,6 +90,7 @@ jobs:
           node tools/terugtest.js
           node tools/winkelapptest.js
           node tools/demoopnieuwtest.js
+          node tools/googleuittest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
