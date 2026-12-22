@@ -895,6 +895,9 @@ body.filmopen{overflow:hidden}
 .lmstap{margin:10px 0}
 .lmknoppen{margin:6px 0 10px}
 
+/* Kleine tekst minstens 4,5:1 contrast (WCAG 1.4.3, adviesrapport 22-12) */
+.vpslimey{color:#A8520F}
+
 /* zelfcheck.js: open opdracht zelf nakijken (gedeeld, in elk vak gelijk; kleuren via de variabelen van het vak) */
 .zelfcheck textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.5;padding:12px;border:2px solid var(--lijn);border-radius:var(--r,10px);background:var(--kaart);color:var(--ink)}
 .zelfcheck textarea:focus{outline:none;border-color:var(--knop)}
@@ -916,7 +919,7 @@ body.filmopen{overflow:hidden}
   --acc:#F28C28;--knop:#B4570F;--vak:#C8651A;--vakbanner:#F28C28;
   --kop:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;--tekst:"Lexend",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --raster:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%)}
-body[data-vak=taal]{--vak:#127F76;--vakbanner:#22B8A7;--acc:#22B8A7;--knop:#127F76}
+body[data-vak=taal]{--vak:#127F76;--vakbanner:#22B8A7;--acc:#22B8A7;--knop:#0E6F67}
 body.th-nacht{--bg:#0E1530;--kaart:#151E3D;--ink:#E8EBF3;--zacht:#A3ABC0;--lijn:#26304D;--donker:#0A1330;--knop:#F28C28;--vak:var(--vakbanner)}
 body.th-nacht[data-vak=taal]{--knop:#22B8A7}
 html,body{font-family:var(--tekst)}
@@ -991,7 +994,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.628f4be5e8.js"></script>
+<script src="app.624456b8e5.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
