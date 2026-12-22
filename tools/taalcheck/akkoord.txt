@@ -120,6 +120,8 @@ IE | ie | oe, ie, ui, eu, ei en ou
 IRRITEERT_ZICH | irriteer me aan | Let op woorden die vaak verkeerd gebruikt worden. Irriteren = ergeren: dat geluid irriteert me, ik irriteer me aan dat geluid, ik erger me aan dat geluid. Het v
 JOU_JOUW | is | Het onderwerp is jouw ouders: meervoud.
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
+KOMMA_AANHALING | ," | Tekst A Sara hield de oude foto vast. Ineens was ze weer zes. Ze stond op het strand en haar opa liet haar zien hoe je een krab vangt. "Rustig," had hij gefluis
+KOMMA_AANHALING | ," | Tekst B Sara hield de oude foto vast. Ineens was ze weer zes. Ze stond op het strand en haar opa liet haar zien hoe je een krab vangt. "Rustig," had hij gefluis
 KOMMA_MAAR | dat maar | Het onderwerp is waar de hele tekst over gaat (een paar woorden). De hoofdgedachte is het belangrijkste wat de schrijver erover zegt (een zin). Kijk naar de tit
 KOMMA_MAAR | hoofdletter maar | Een begint hier met een hoofdletter maar zegt niet welk huis.
 KOMMA_MAAR | klemt maar | 3Hij haalde adem, scheurde de envelop open en las de eerste vraag. Niet naar je voeten kijken. Langzaam, als een deur die klemt maar toch opengaat, kwam het ant
@@ -949,6 +951,7 @@ NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Ridders, engelen en een religieuze op
 NL_CHECKCASE_OPA | Opa | Elke zaterdag fietste ik met opa naar zijn volkstuin aan de rand van de stad. Ik vond het vreselijk. Terwijl mijn vrienden gameden, stond ik met mijn handen in 
 NL_CHECKCASE_PAPA | Papa | Er stond: "Mama bakt een taart". Jij koos: "Papa bakt een taart". Kijk nog eens goed.
 NL_CHECKCASE_PAPA | Papa | Er stond: Mama bakt een taart.. Kijk nog eens goed: Papa bakt een taart. is net anders.
+NL_CHECKCASE_SOCIALE_MEDIA | Sociale media | De opdracht: Schrijf de inleiding van een essay met de these: "Sociale media maken de democratie zwakker."
 NL_CHECKCASE_SOCIALE_MEDIA | Sociale media | Nuanceer de bewering: "Sociale media maken jongeren ongelukkig." Welk antwoord is het best?
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | 4Het internet zoals de meeste mensen het kennen, met websites en links, kwam pas in 1991. Toen maakte de Britse onderzoeker Tim Berners-Lee het World Wide Web o
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | Op de vraag wie het internet heeft uitgevonden, bestaat geen kort antwoord. Het internet is niet het werk van één uitvinder, maar het resultaat van tientallen j
@@ -1105,6 +1108,7 @@ N_PERSOONS | twee persoonsvormen | Je zet een komma tussen twee persoonsvormen d
 SPATIES_OM_KOPPEL | -el, -er en be- | Eén of twee medeklinkers, d of t aan het eind (verlengen) en de zwakke e, zoals in -el, -er en be-.
 STAM_ZONDER_IK | ben | 2Ik ben in vijf groepsapps tegelijk. Klas, voetbal, familie, de vriendengroep en "Verjaardag oma". Die laatste is van 2022. Niemand durft hem op te heffen. Elke
 STAM_ZONDER_IK | ben | 4Ik ben ook uitgenodigd.
+STAM_ZONDER_IK | ben | Na "ben" volgt hier een voltooid deelwoord: het verhuisde gezin, met een d.
 STAM_ZONDER_IK | is houd | De stam van houden is houd, met een d.
 STAM_ZONDER_IK | is rijd | De stam van rijden is rijd, met een d. Die d blijft staan, en daar komt een t achter: rijdt.
 STAM_ZONDER_IK | is rijd | De stam van rijden is rijd, met een d. Die d blijft staan.
@@ -1176,6 +1180,7 @@ T | t | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam.
 T | t | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam. Het onderwerp is enkelvoud: dus niet het hele werkwoord.
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
+T | t | Verhuisd is een voltooid deelwoord. Er komt geen t achter.
 T | t | Verleden tijd van een zwak werkwoord: neem de stam. De medeklinkers van 't kofschip zijn t, k, f, s, ch, p. Zit de laatste letter van de stam daarin? Dan stam +
 T | t | Verleng het woord: de gedanste … (je hoort een t). Of gebruik 't kofschip: s zit wél in 't kofschip.
 T | t | Verleng het woord: de gekookte … (je hoort een t). Of gebruik 't kofschip: k zit wél in 't kofschip.

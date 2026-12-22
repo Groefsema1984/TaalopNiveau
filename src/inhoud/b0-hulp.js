@@ -282,14 +282,15 @@ function wwSchemaBN(v){
     {vraag:`Wat is het voltooid deelwoord van <b>${esc(v.w.inf)}</b>?`,opties:[[esc(v.w.vd),true]].concat(f.map(x=>[esc(x),false,`Het voltooid deelwoord is de vorm na hebben of zijn: ik heb ${esc(v.w.vd)}.`]))},
     {vraag:'Het woord staat vóór een zelfstandig naamwoord. Wat komt erachter?',vast:true,opties:[[v.goed===v.w.vd+'e'?'Er komt een -e achter':'Er komt een -e achter, en de laatste letter wordt dubbel (korte klank)',true],['Er komt niets achter',false,'Vóór een zelfstandig naamwoord komt er meestal een -e achter: de geverfde deur.']]}];
 }
+function wwTTFouten(v){ const f=ttFouten(v.w,v.ps,v.z.inv,v.goed.toLowerCase()); return v.z.tekst.startsWith('___')?f.map(x=>[Cap(x[0])].concat(x.slice(1))).filter(x=>x[0]!==v.goed):f }
 function WWT(def,regels,personen=PERS){
   const lijst=regels.map(parseWW);
   return L(Object.assign({sub:'werkwoorden',schema:wwSchemaTT,flits:true,
     uitleg:'Tegenwoordige tijd: zoek het onderwerp. Bij <b>ik</b> schrijf je de stam. Bij <b>hij, zij, het, u</b> en een naam: stam + t. Ook bij <b>jij/je</b> vóór de persoonsvorm. Staat <b>jij/je</b> áchter de persoonsvorm: alleen de stam. Meervoud: het hele werkwoord.',
-    gen:r=>{ const w=r.pick(lijst), ps=r.pick(personen), z=zinTT(w,ps,r); return {w,ps,z,goed:vormTT(w,ps.p,z.inv)} },
+    gen:r=>{ const w=r.pick(lijst), ps=r.pick(personen), z=zinTT(w,ps,r), g=vormTT(w,ps.p,z.inv); return {w,ps,z,goed:z.tekst.startsWith('___')?Cap(g):g} }, // aan het begin van de zin met een hoofdletter (nakijken is niet hoofdlettergevoelig)
     vraag:v=>`Schrijf de goede vorm van het werkwoord.<br><i>${esc(v.z.tekst)}</i>`,
-    antw:v=>v.goed, fouten:v=>ttFouten(v.w,v.ps,v.z.inv,v.goed),
-    opties:v=>[[v.goed,true]].concat(ttFouten(v.w,v.ps,v.z.inv,v.goed).slice(0,3).map(f=>[f[0],false,f[1],f[2]])),
+    antw:v=>v.goed, fouten:v=>wwTTFouten(v),
+    opties:v=>[[v.goed,true]].concat(wwTTFouten(v).slice(0,3).map(f=>[f[0],false,f[1],f[2]])),
     stappen:v=>[st(`Het werkwoord is <b>${esc(v.w.inf)}</b>. De zin staat in de tegenwoordige tijd.`),st(`Het onderwerp is <b>${esc(v.ps.s)}</b>${v.z.inv&&v.ps.p==='jij'?', en dat staat áchter de persoonsvorm':''}.`),st(`De stam is de ik-vorm: ik {?}`,v.w.stam),
       st(v.ps.p==='ik'?'Bij ik: alleen de stam.':v.ps.p==='mv'?'Meervoud: het hele werkwoord.':v.ps.p==='jij'&&v.z.inv?'jij of je áchter de persoonsvorm: geen t.':`Bij ${esc(v.ps.s)}: stam + t${/t$/.test(v.w.stam)?' (de stam eindigt al op t, dus geen extra t)':''}.`),st('Dus: {?}',v.goed)],
     waarom:{vraag:'Hoe vind je de stam van een werkwoord?',opties:['De ik-vorm: ik loop, ik word, ik zwem.','Je schrijft op wat je hoort.','Je zet altijd een t achter het werkwoord.']},

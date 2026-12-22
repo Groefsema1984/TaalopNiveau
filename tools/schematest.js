@@ -48,7 +48,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>{ const w=LD['W5.woordenlijn-schooltaal'].lijst[0].w; S.wl={[w]:{s:1,d:0,n:2}}; let n=0; for(let i=0;i<20;i++){ const it=maakItem('W5.woordenlijn-schooltaal',{trede:3,vorm:'mc'}); if(it.v.e.w===w) n++ } return n>=8 }),'een woord dat aan de beurt is, komt vaker terug');
   // schrijfopdracht: voorbeeld, zelf schrijven, nakijken met de checklist
   await p.evaluate(()=>{ S.ld={}; S.lo={'Z5.schrijfopdracht':1}; startOefen({modus:'ld',niv:5,ld:'Z5.schrijfopdracht'}); if(Q.it.vorm!=='opdracht') toonItem(maakItem('Z5.schrijfopdracht',{trede:3,vorm:'opdracht',bron:'oefen'})) }); await p.waitForTimeout(300);
-  ok(await p.locator('details.voorbeeld').count()===1&&await p.locator('#eigen').isVisible(),'schrijfopdracht: eerst een voorbeeld, dan een schrijfvak');
+  // schrijfaanpak (22-12): eerst twee teksten vergelijken; het open voorbeeld vervalt, plannen/schrijven/Controleer komen daarna
+  ok(await p.locator('#vglStap').isVisible()&&!(await p.locator('#eigen').isVisible())&&!(await p.locator('#kCheck').isVisible()),'schrijfopdracht: eerst vergelijken, schrijfvak en Controleer nog verborgen');
+  await p.evaluate(()=>{ vglKies(vglLetter(Q.it.v,true)); vglPunt(Q.it.opdr.zwakMist) }); await p.waitForTimeout(100);
+  ok(await p.locator('#eigen').isVisible()&&await p.locator('#kCheck').isVisible(),'schrijfopdracht: na het vergelijken een schrijfvak en Controleer');
   await p.locator('#kCheck').click(); await p.waitForTimeout(100);
   ok(await p.locator('#opdrCheck').isHidden(),'te korte tekst: nog geen checklist');
   await p.fill('#eigen','Ik vind dat er een dag zonder huiswerk moet komen, want dan heb je tijd om te sporten. Bovendien ben je dan uitgerust. Toch kan huiswerk soms helpen. Daarom vind ik één dag zonder huiswerk goed. Ook kun je dan afspreken met vrienden of muziek maken. Natuurlijk moet je wel blijven oefenen voor toetsen, maar dat kan op de andere dagen. Zo blijft er genoeg tijd over voor andere dingen.');

@@ -39,7 +39,7 @@ for(const ld of LDS){
         gezien.add(tekst(it.vraag)+'|'+t.sort().join('|')) }
       if(vorm==='schema'&&it.vorm==='schema'){ let m='';
         it.schema.forEach((x,i)=>{ const t=x.opties.map(o=>tekst(o.t).trim()); if(t.length<2) m=m||`stap ${i+1} heeft maar ${t.length} keuze`; if(new Set(t).size!==t.length) m=m||`stap ${i+1} dubbele keuzes: ${t.join(' | ')}`; if(x.opties.filter(o=>o.goed).length!==1) m=m||`stap ${i+1} niet precies 1 goed`;
-          const g=tekst(x.opties.find(o=>o.goed)?.t||''), a=String(it.antw);
+          const g=tekst(x.opties.find(o=>o.goed)?.t||''), a=String(it.antw).toLowerCase(); // antwoord aan zinsbegin heeft een hoofdletter
           const kof=g.match(/stam \+ (te|de)(n?)$/); if(kof&&a!==it.v.w.stam+kof[1]+kof[2]) m=m||`schema zegt stam + ${kof[1]+kof[2]}, maar het antwoord is ${a}`;
           if(/^t: /.test(g)&&!/t$/.test(a)) m=m||`schema zegt t, antwoord ${a}`; if(/^d: /.test(g)&&!/d$/.test(a)) m=m||`schema zegt d, antwoord ${a}`;
           if(/^Ja: er komt ge-/.test(g)&&!/^ge/.test(a)) m=m||`schema zegt ge-, antwoord ${a}`;
