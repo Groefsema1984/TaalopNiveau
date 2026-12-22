@@ -231,7 +231,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'cb9ab7a538';
+const BOUW = 'ef76c24963';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -565,6 +565,11 @@ function winkelKnoppen() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vul); else vul();
 })();
 
+// Oude Safari (iPad/iPhone onder iOS 16.4) kent geen lookbehind in regexen: de hele app start dan niet.
+// knipNa(s,voor,sep): knip s bij sep (met vlag g), alleen waar de tekst ervóór op voor eindigt (zoals split met lookbehind).
+function knipNa(s,voor,sep){ s=String(s); const uit=[]; let laatst=0, m; sep.lastIndex=0;
+  while((m=sep.exec(s))){ if(!m[0]){ sep.lastIndex++; continue } if(voor.test(s.slice(Math.max(0,m.index-40),m.index))){ uit.push(s.slice(laatst,m.index)); laatst=m.index+m[0].length } }
+  uit.push(s.slice(laatst)); return uit }
 // ===== Leerdoelen, opgaven maken, tonen en nakijken (taal) =====
 // Een leerdoel heeft een generator gen(r) die met een seed een opgave kiest uit een vragenbank (woordenlijst,
 // zinnen, teksten) of hem opbouwt met een regel (werkwoordspelling). Elke opgave, spiegelvraag en toetsvraag
@@ -2515,7 +2520,7 @@ const OPDR_KERN=[[/volgordewoorden|eerst, dan|eerst, daarna|tot slot/i,'eerst|da
 function opdrAppCheck(tekst,o){
   const kern=[]; OPDR_KERN.forEach(([re,k])=>{ if(o.check.some(c=>re.test(c))&&!kern.includes(k)) kern.push(k) });
   const r=zcBeoordeel(tekst,{kern,min:o.min||0,max:o.max||0}); const zin=zcAdvies(r,{min:o.min,max:o.max},[]).filter(z=>!/^Sterk!/.test(z));
-  const zinnen=String(tekst).split(/(?<=[.!?])\s+/).map(z=>z.trim()).filter(Boolean);
+  const zinnen=knipNa(tekst,/[.!?]$/,/\s+/g).map(z=>z.trim()).filter(Boolean);
   const zonderHoofdletter=zinnen.filter(z=>/^[a-zà-ÿ]/.test(z)&&!/^'s /.test(z)).length, zonderPunt=/[.!?"”)]$/.test(String(tekst).trim())?0:1;
   if(zonderHoofdletter&&!o.gedicht) zin.push(zonderHoofdletter===1?'Eén zin begint niet met een hoofdletter.':`${zonderHoofdletter} zinnen beginnen niet met een hoofdletter.`);
   if(zonderPunt&&!o.gedicht) zin.push('Je laatste zin eindigt nog niet met een punt, vraagteken of uitroepteken.');
@@ -6816,7 +6821,7 @@ function bewijsVraag(q){
   return q.replace(/^Klik op de zin/,'Klik op de zin') }
 const bewijsZin=q0=>{ const q=bewijsVraag(q0); return /^Klik/.test(q)?q:'Zoek het bewijs in de tekst. '+q };
 function BEWIJS(niv,titel,vragen){ vragen.forEach(q=>BEWIJSVRAGEN.push({niv,titel,vraag:q[0],stuk:q[1],uitleg:q[2]||''})) }
-function bewijsZinnen(a){ return String(a).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').split(/(?<=[.!?…]["”’']?)\s+(?=["“‘'(]?[A-Z0-9ÉÜ])/).map(z=>z.trim()).filter(Boolean) }
+function bewijsZinnen(a){ return knipNa(String(a).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),/[.!?…]["”’']?$/,/\s+(?=["“‘'(]?[A-Z0-9ÉÜ])/g).map(z=>z.trim()).filter(Boolean) }
 function bewijsLeerdoelen(){
   for(let niv=1;niv<=12;niv++){
     const pool=[];
@@ -10775,7 +10780,7 @@ function voorleesTekst(){
   const gat=/leesteken/i.test(kloon.textContent)?' open plek ':' puntje puntje puntje ';
   // telefoonnummer cijfer voor cijfer (anders "zes miljoen ..."); schuine streep in een gedicht of rijtje = pauze
   const telefoon=t=>t.replace(/\b(0\d{1,3})-(\d{6,8})\b/g,(m,a,b)=>[...a].join(' ')+', '+[...b].join(' '));
-  return telefoon(kloon.textContent).replace(/bij\s*(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*\?/gu,'bij het plaatje?').replace(/\b(\d+) min\b/g,'$1 minuten').replace(/\b(\d+) u\b(?= \d)/g,'$1 uur').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}|(?<=\s|^|["“„])~(?=\s|$|["”.,:])/g,gat).replace(/\s\/\s/g,', ').replace(/\s+([.?!,:])/g,'$1').replace(/([.?!:])(?:\s*\.)+/g,'$1').replace(/\s+/g,' ').trim();
+  return telefoon(kloon.textContent).replace(/bij\s*(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*\?/gu,'bij het plaatje?').replace(/\b(\d+) min\b/g,'$1 minuten').replace(/\b(\d+) u\b(?= \d)/g,'$1 uur').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}|~(?=\s|$|["”.,:])/g,(m,i,s)=>m!=='~'||/(?:^|[\s"“„])$/.test(s.slice(Math.max(0,i-1),i))?gat:m).replace(/\s\/\s/g,', ').replace(/\s+([.?!,:])/g,'$1').replace(/([.?!:])(?:\s*\.)+/g,'$1').replace(/\s+/g,' ').trim();
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);

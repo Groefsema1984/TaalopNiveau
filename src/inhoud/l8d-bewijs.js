@@ -9,7 +9,7 @@ function bewijsVraag(q){
   return q.replace(/^Klik op de zin/,'Klik op de zin') }
 const bewijsZin=q0=>{ const q=bewijsVraag(q0); return /^Klik/.test(q)?q:'Zoek het bewijs in de tekst. '+q };
 function BEWIJS(niv,titel,vragen){ vragen.forEach(q=>BEWIJSVRAGEN.push({niv,titel,vraag:q[0],stuk:q[1],uitleg:q[2]||''})) }
-function bewijsZinnen(a){ return String(a).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').split(/(?<=[.!?…]["”’']?)\s+(?=["“‘'(]?[A-Z0-9ÉÜ])/).map(z=>z.trim()).filter(Boolean) }
+function bewijsZinnen(a){ return knipNa(String(a).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),/[.!?…]["”’']?$/,/\s+(?=["“‘'(]?[A-Z0-9ÉÜ])/g).map(z=>z.trim()).filter(Boolean) }
 function bewijsLeerdoelen(){
   for(let niv=1;niv<=12;niv++){
     const pool=[];

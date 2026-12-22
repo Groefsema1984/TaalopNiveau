@@ -1,3 +1,8 @@
+// Oude Safari (iPad/iPhone onder iOS 16.4) kent geen lookbehind in regexen: de hele app start dan niet.
+// knipNa(s,voor,sep): knip s bij sep (met vlag g), alleen waar de tekst ervóór op voor eindigt (zoals split met lookbehind).
+function knipNa(s,voor,sep){ s=String(s); const uit=[]; let laatst=0, m; sep.lastIndex=0;
+  while((m=sep.exec(s))){ if(!m[0]){ sep.lastIndex++; continue } if(voor.test(s.slice(Math.max(0,m.index-40),m.index))){ uit.push(s.slice(laatst,m.index)); laatst=m.index+m[0].length } }
+  uit.push(s.slice(laatst)); return uit }
 // ===== Leerdoelen, opgaven maken, tonen en nakijken (taal) =====
 // Een leerdoel heeft een generator gen(r) die met een seed een opgave kiest uit een vragenbank (woordenlijst,
 // zinnen, teksten) of hem opbouwt met een regel (werkwoordspelling). Elke opgave, spiegelvraag en toetsvraag
