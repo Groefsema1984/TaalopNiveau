@@ -243,7 +243,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '62b916032f';
+const BOUW = '330eae45fa';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1708,11 +1708,11 @@ const NIEUW_BLOK_LDS=LDS.length;
 // Sleutelplaatjes die twee namen kunnen hebben (🌹 roos/bloem, 🕸️ web/spinnenweb, 🐈 kat/poes) zijn vervangen: bij klankvragen telt het woord dat het kind zelf bedenkt.
 const LEESBLOKKEN=[
   {nr:1,nieuw:['i','k','m','s','p'],letters:'i, k, m, s, p',woorden:[]},
-  {nr:2,nieuw:['aa','r','e','v','n'],letters:'aa, r, e, v, n',woorden:[['raam',['r','aa','m'],'🪟'],['vis',['v','i','s'],'🐟'],['vaas',['v','aa','s'],'🏺'],['mes',['m','e','s'],'🔪'],['kip',['k','i','p'],'🐔'],['pen',['p','e','n'],'🖊️'],['kaas',['k','aa','s'],'🧀'],['maan',['m','aa','n'],'🌙'],['spin',['s','p','i','n'],'🕷️']]},
+  {nr:2,nieuw:['aa','r','e','v','n'],letters:'aa, r, e, v, n',woorden:[['kers',['k','e','r','s'],'🍒'],['vis',['v','i','s'],'🐟'],['vaas',['v','aa','s'],'🏺'],['mes',['m','e','s'],'🔪'],['kip',['k','i','p'],'🐔'],['pen',['p','e','n'],'🖊️'],['kaas',['k','aa','s'],'🧀'],['maan',['m','aa','n'],'🌙'],['spin',['s','p','i','n'],'🕷️']]},
   {nr:3,nieuw:['t','ee','b','oo','d'],letters:'t, ee, b, oo, d',woorden:[['pet',['p','e','t'],'🧢'],['boom',['b','oo','m'],'🌳'],['boot',['b','oo','t'],'⛵'],['bed',['b','e','d'],'🛏️'],['been',['b','ee','n'],'🦵'],['peer',['p','ee','r'],'🍐'],['beer',['b','ee','r'],'🐻'],['kroon',['k','r','oo','n'],'👑']]},
   {nr:4,nieuw:['oe','z','ij','h','w'],letters:'oe, z, ij, h, w',woorden:[['boek',['b','oe','k'],'📖'],['voet',['v','oe','t'],'🦶'],['hoed',['h','oe','d'],'🎩'],['zeep',['z','ee','p'],'🧼'],['web',['w','e','b'],'🕸️'],['zwaan',['z','w','aa','n'],'🦢']]},
   {nr:5,nieuw:['o','a','u','j','eu'],letters:'o, a, u, j, eu',woorden:[['kat',['k','a','t'],'🐈'],['bad',['b','a','d'],'🛁'],['jas',['j','a','s'],'🧥'],['bus',['b','u','s'],'🚌'],['sok',['s','o','k'],'🧦'],['vos',['v','o','s'],'🦊'],['zon',['z','o','n'],'☀️'],['neus',['n','eu','s'],'👃'],['deur',['d','eu','r'],'🚪'],['hond',['h','o','n','d'],'🐕']]},
-  {nr:6,nieuw:['ie','l','ou','uu','g'],letters:'ie, l, ou, uu, g',woorden:[['mier',['m','ie','r'],'🐜'],['bal',['b','a','l'],'⚽'],['lamp',['l','a','m','p'],'💡'],['muur',['m','uu','r'],'🧱'],['vuur',['v','uu','r'],'🔥'],['wiel',['w','ie','l'],'🛞'],['hout',['h','ou','t'],'🪵']]},
+  {nr:6,nieuw:['ie','l','ou','uu','g'],letters:'ie, l, ou, uu, g',woorden:[['mier',['m','ie','r'],'🐜'],['bal',['b','a','l'],'⚽'],['lamp',['l','a','m','p'],'💡'],['muur',['m','uu','r'],'🧱'],['vuur',['v','uu','r'],'🔥'],['kous',['k','ou','s'],'🧦']]},
   {nr:7,nieuw:['au','ui','f','ei'],letters:'au, ui, f, ei',woorden:[['huis',['h','ui','s'],'🏠'],['muis',['m','ui','s'],'🐭'],['duim',['d','ui','m'],'👍'],['geit',['g','ei','t'],'🐐'],['trein',['t','r','ei','n'],'🚆'],['fiets',['f','ie','t','s'],'🚲'],['pauw',['p','au','w'],'🦚'],['fles',['f','l','e','s'],'🍾']]},
   {nr:8,nieuw:['ch','sch','ng','nk'],letters:'ch, sch, ng, nk',woorden:[['ring',['r','i','ng'],'💍'],['bank',['b','a','nk'],'🛋️'],['slang',['s','l','a','ng'],'🐍'],['schaap',['sch','aa','p'],'🐑'],['schoen',['sch','oe','n'],'👟'],['licht',['l','i','ch','t'],'🚦']]},
   {nr:9,letters:'twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw',woorden:[['stoel',['s','t','oe','l'],'🪑'],['brief',['b','r','ie','f'],'✉️'],['slak',['s','l','a','k'],'🐌'],['kroon',['k','r','oo','n'],'👑'],['draak',['d','r','aa','k'],'🐉'],['spin',['s','p','i','n'],'🕷️'],['zwaan',['z','w','aa','n'],'🦢']]},
@@ -1744,11 +1744,11 @@ LDS.slice(NIEUW_BLOK_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,12) });
 // Bij elke letter hoort een woord met een plaatje waarin je die klank duidelijk hoort. Het kind luistert (🔊) en tikt de letter.
 // Blok 1 t/m 7 = de letters tot het letterfeest; blok 8 (ch, sch, ng, nk) komt daarna.
 const SLEUTEL={i:['vis','🐟',['v','i','s'],'midden'],k:['kip','🐔',['k','i','p'],'begin'],m:['maan','🌙',['m','aa','n'],'begin'],s:['sok','🧦',['s','o','k'],'begin'],p:['pen','🖊️',['p','e','n'],'begin'],
-  aa:['kaas','🧀',['k','aa','s'],'midden'],r:['raam','🪟',['r','aa','m'],'begin'],e:['bed','🛏️',['b','e','d'],'midden'],v:['vos','🦊',['v','o','s'],'begin'],n:['neus','👃',['n','eu','s'],'begin'],
+  aa:['kaas','🧀',['k','aa','s'],'midden'],r:['rups','🐛',['r','u','p','s'],'begin'],e:['bed','🛏️',['b','e','d'],'midden'],v:['vos','🦊',['v','o','s'],'begin'],n:['neus','👃',['n','eu','s'],'begin'],
   t:['tent','⛺',['t','e','n','t'],'begin'],ee:['been','🦵',['b','ee','n'],'midden'],b:['bal','⚽',['b','a','l'],'begin'],oo:['boom','🌳',['b','oo','m'],'midden'],d:['deur','🚪',['d','eu','r'],'begin'],
   oe:['koe','🐄',['k','oe'],'eind'],z:['zon','☀️',['z','o','n'],'begin'],ij:['bij','🐝',['b','ij'],'eind'],h:['hoed','🎩',['h','oe','d'],'begin'],w:['wolk','☁️',['w','o','l','k'],'begin'],
   o:['sok','🧦',['s','o','k'],'midden'],a:['bal','⚽',['b','a','l'],'midden'],u:['bus','🚌',['b','u','s'],'midden'],j:['jas','🧥',['j','a','s'],'begin'],eu:['neus','👃',['n','eu','s'],'midden'],
-  ie:['mier','🐜',['m','ie','r'],'midden'],l:['lamp','💡',['l','a','m','p'],'begin'],ou:['hout','🪵',['h','ou','t'],'midden'],uu:['vuur','🔥',['v','uu','r'],'midden'],g:['geit','🐐',['g','ei','t'],'begin'],
+  ie:['mier','🐜',['m','ie','r'],'midden'],l:['lamp','💡',['l','a','m','p'],'begin'],ou:['kous','🧦',['k','ou','s'],'midden'],uu:['vuur','🔥',['v','uu','r'],'midden'],g:['geit','🐐',['g','ei','t'],'begin'],
   au:['pauw','🦚',['p','au','w'],'midden'],ui:['huis','🏠',['h','ui','s'],'midden'],f:['fiets','🚲',['f','ie','t','s'],'begin'],ei:['geit','🐐',['g','ei','t'],'midden']};
 Object.assign(SLEUTEL,{ch:['acht','8️⃣',['a','ch','t'],'midden'],sch:['schaap','🐑',['sch','aa','p'],'begin'],ng:['ring','💍',['r','i','ng'],'eind'],nk:['bank','🛋️',['b','a','nk'],'eind']});
 const KLINKER=new Set(['i','e','a','o','u','aa','ee','oo','uu','oe','ie','ij','ei','ui','eu','ou','au']);
@@ -1828,7 +1828,7 @@ WL(2,['Welke zin hoort bij 🐶⚽?|De hond speelt met een bal.|De hond eet een 
  'Welk woord hoort bij 🐸?|kikker|kokker|kakker|kieken']);
 WL(3,['Welk woord staat er? <b>on-be-leefd</b>|onbeleefd|onbekend|beleefd§Lees het hele woord, ook het eerste stukje on-.|onbelangrijk',
  'Welk woord staat er? <b>ver-jaar-dag</b>|verjaardag|verjaard|verdag|jaardag','Welk woord staat er? <b>sneeuw-pop-pen</b>|sneeuwpoppen|sneeuwpop§Er staat een meervoud.|sneeuwballen|poppenhuis',
- 'Welke zin hoort bij 🧑‍🍳🥞?|De kok bakt pannenkoeken in de keuken.|De kok bakt koekjes in de oven.|De kok eet pannenkoeken in de tuin.§Lees het werkwoord goed: bakt.|De kok koopt pannenkoeken in de winkel.',
+ 'Welke zin hoort bij 👨‍🍳🥞?|De kok bakt pannenkoeken in de keuken.|De kok bakt koekjes in de oven.|De kok eet pannenkoeken in de tuin.§Lees het werkwoord goed: bakt.|De kok koopt pannenkoeken in de winkel.',
  'Welk woord staat er? <b>ge-heim-zin-nig</b>|geheimzinnig|geheim|zinnig|gezellig','Welk woord staat er? <b>re-gen-boog</b>|regenboog|regenjas|boogschutter|regenen']);
 
 // ---------- Niveau 1 ----------
@@ -4922,7 +4922,7 @@ const HOKJES4=[
   {id:'S2.auou',naam:'au of ou? Dat moet je onthouden',keuze:['au','ou','oe','ui','aou','ow'],
     uitleg:'Au en ou klinken hetzelfde. Onthoud het: au in auto, ou in hout.',
     fb:(w,k,goed)=>`${HOOFD4(w)} schrijf je met ${goed}. Au en ou klinken hetzelfde. Onthoud dit woord.`,
-    woorden:[['auto',['au','t','o'],'🚗',0],['hout',['h','ou','t'],'🪵',1],['pauw',['p','au','w'],'🦚',1],['touw',['t','ou','w'],'🪢',1],['saus',['s','au','s'],'🥫',1],['goud',['g','ou','d'],'🥇',1],['kous',['k','ou','s'],'🧦',1]]},
+    woorden:[['auto',['au','t','o'],'🚗',0],['pauw',['p','au','w'],'🦚',1],['saus',['s','au','s'],'🥫',1],['goud',['g','ou','d'],'🥇',1],['kous',['k','ou','s'],'🧦',1]]},
   {id:'S2.dteind',naam:'d of t aan het eind? Maak het woord langer',keuze:['d','t','dt','tt','dd'],verleng:true,
     uitleg:'Aan het eind hoor je altijd een t. Maak het woord langer: hond wordt honden. Hoor je dan een d? Dan schrijf je d. Hoor je een t, zoals in voeten? Dan schrijf je t.',
     fb:(w,k,goed,lang)=>`Maak het woord langer: ${lang}. Daarin hoor je een ${goed}. Dus schrijf je ${w}.`,
@@ -4930,7 +4930,7 @@ const HOKJES4=[
   {id:'S2.gcheind',naam:'g of ch aan het eind? Maak het woord langer',keuze:['g','ch','k','gg','sch','kh'],verleng:true,
     uitleg:'Aan het eind klinken g en ch hetzelfde. Maak het woord langer: vlag wordt vlaggen. Hoor je dan een g? Dan schrijf je g. Blijft het ch, zoals in lichten? Dan schrijf je ch.',
     fb:(w,k,goed,lang)=>`Maak het woord langer: ${lang}. Daarin hoor je ${goed==='g'?'een g':'ch'}. Dus schrijf je ${w}.`,
-    woorden:[['vlag',['v','l','a','g'],'🚩',3,'vlaggen'],['zaag',['z','aa','g'],'🪚',2,'zagen'],['berg',['b','e','r','g'],'⛰️',3,'bergen'],['licht',['l','i','ch','t'],'💡',2,'lichten'],['nacht',['n','a','ch','t'],'🌃',2,'nachten'],['oog',['oo','g'],'👁️',1,'ogen'],['weg',['w','e','g'],'🛣️',2,'wegen'],['big',['b','i','g'],'🐖',2,'biggen']]}
+    woorden:[['vlag',['v','l','a','g'],'🚩',3,'vlaggen'],['berg',['b','e','r','g'],'⛰️',3,'bergen'],['licht',['l','i','ch','t'],'💡',2,'lichten'],['nacht',['n','a','ch','t'],'🌃',2,'nachten'],['oog',['oo','g'],'👁️',1,'ogen'],['weg',['w','e','g'],'🛣️',2,'wegen'],['big',['b','i','g'],'🐖',2,'biggen']]}
 ];
 HOKJES4.forEach(c=>{
   L({id:c.id,niv:2,dom:'S',sub:'klanken',naam:c.naam,
