@@ -33,7 +33,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok((await p.locator('.topnav .vpinlogknop').innerText()).trim()==='Aanmelden'&&(await p.locator('.topnav .vpinlogknop').getAttribute('href'))==='https://op-niveau.nl/account.html?aanmelden=1','knop Aanmelden rechtsboven (naar op-niveau.nl)');
   await p.evaluate(()=>{location.hash='#school'; location.reload()}); await p.waitForTimeout(800);
   ok(await p.evaluate(()=>scherm==='inloggen'),'#school opent de volledige inlogpagina');
-  ok(await p.locator('#hId').count()===1&&await p.locator('#wNaam').count()===1,'inlogpagina (#school): herstellen en nieuw account');
+  ok(await p.locator('#hId').count()===1&&await p.locator('#wNaam').count()===0&&await p.locator('#wCode').count()===0,'inlogpagina (#school): herstellen, maar geen nieuw account met naam (oude route dicht)');
   ok(await p.locator('text=Bekijk de demo').count()===0&&await p.locator('text=Probeer de demo').count()===0,'geen vrije demo zonder account of koppelcode');
   await p.evaluate(()=>demoStart()); await p.waitForTimeout(400);
   ok(await p.evaluate(()=>S&&S.demo&&S.demoTot>Date.now()&&scherm==='instapIntro'),'demo (alleen voor een presentatie) geldt maar een uur');
