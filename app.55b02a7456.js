@@ -243,7 +243,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '5c51a3a071';
+const BOUW = '55b02a7456';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -9897,7 +9897,7 @@ function gezinBeginschermUitleg(){
 async function gezinStart(){
   const sl=GEZIN_SLEUTEL, code=sl?'':$('#gzCode').value.trim();
   if(!sl&&code.replace(/[^A-Za-z0-9]/g,'').length!==8){ melding('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
-  if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder.'+(heeftServer(S)?'':' Let op: je oude voortgang staat alleen op dit apparaat. Na inloggen is die voorgoed weg.')+' Doorgaan?')) return;
+  if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder.'+(heeftServer(S)?'':' Let op: je oude voortgang staat alleen op dit apparaat. Na het koppelen is die voorgoed weg.')+' Doorgaan?')) return;
   const btn=$('#gzStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     const demo=!!j.demo||j.naam==='Demo', leeg=demo&&GEZIN_OPNIEUW;   // schooldemo opnieuw: de oude stand van de server niet terugzetten
