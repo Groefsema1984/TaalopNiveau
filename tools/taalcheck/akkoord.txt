@@ -865,8 +865,11 @@ MORFOLOGIK_RULE_NL_NL | staa | Deze zin is goed. Staan: stam staa → staat. Je 
 MORFOLOGIK_RULE_NL_NL | staa | Deze zin is goed. Tip voor de foute zin: Staan: stam staa → staat. Je schrijft geen d.
 MORFOLOGIK_RULE_NL_NL | staad | 3 In de tuin staad een hut.
 MORFOLOGIK_RULE_NL_NL | studeerd | 1 Mijn zus studeerd geneeskunde in Leiden.
+MORFOLOGIK_RULE_NL_NL | subargument | Bij enkelvoudige argumentatie steunt één argument het standpunt. Bij meervoudige (nevenschikkende) argumentatie steunen twee of meer argumenten elk los het stan
 MORFOLOGIK_RULE_NL_NL | subargument | Enkelvoudige argumentatie: één argument. Meervoudige (nevenschikkende) argumentatie: meerdere argumenten die elk los het standpunt steunen. Onderschikkende argu
+MORFOLOGIK_RULE_NL_NL | subargument | Er staan twee argumenten en een subargument.
 MORFOLOGIK_RULE_NL_NL | subargument | Wat is een subargument?
+MORFOLOGIK_RULE_NL_NL | subargument | Welk signaalwoord wijst vaak op een subargument?
 MORFOLOGIK_RULE_NL_NL | ta | Kijk naar het plaatje: 🔧 ta?
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | tele | Wat betekent tele in "telescoop"?

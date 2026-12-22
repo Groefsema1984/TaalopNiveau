@@ -2426,6 +2426,30 @@
     "VO-9D"
    ],
    "ref": "2F"
+  },
+  "L7.standpunt": {
+   "kd": [
+    "VO-2B",
+    "VO-2C",
+    "VO-6D"
+   ],
+   "ref": "2F"
+  },
+  "L8.tekstsoort": {
+   "kd": [
+    "VO-2B",
+    "VO-2C",
+    "VO-6C"
+   ],
+   "ref": "2F"
+  },
+  "L8.argumentatieschema": {
+   "kd": [
+    "VO-2B",
+    "VO-2C",
+    "VO-6D"
+   ],
+   "ref": "2F"
   }
  },
  "kerndoelen": {
