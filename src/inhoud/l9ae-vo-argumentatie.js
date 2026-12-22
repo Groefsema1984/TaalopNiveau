@@ -5,7 +5,7 @@
 // Alleen verzonnen fragmenten, geen echte personen of scholen.
 // Vorm: vraag|goed|fout§waarom|fout§waarom|fout§waarom.
 P({id:'L7.standpunt',niv:7,dom:'L',sub:'kritisch',naam:'Standpunt en argument herkennen',kdExtra:['6D'],tag:'mening',
-  uitleg:'Een standpunt is een mening waarvan de schrijver je wil overtuigen. Een argument is een reden die het standpunt steunt. Na "want" en "omdat" volgt vaak een argument. Na "dus", "daarom" en "kortom" volgt vaak het standpunt of de conclusie. "Bovendien" en "ook" kondigen nog een argument aan.'},[
+  uitleg:'Een standpunt is een mening waarvan de schrijver je wil overtuigen. Een argument is een reden die het standpunt steunt. Na "want" en "omdat" volgt vaak een argument. Na "dus", "daarom" en "kortom" volgt vaak het standpunt of de conclusie. "Bovendien" en "ook" kondigen nog een argument aan. Een tegenargument is een reden tegen het standpunt. De schrijver kan het weerleggen: laten zien dat het niet klopt.'},[
  'uitleg:Zoek eerst de mening van de schrijver. Vraag je dan af: welke reden geeft hij daarvoor?',
  'Wat is het standpunt? <i>Er moet meer groen op het schoolplein, want kinderen spelen dan rustiger.</i>|Er moet meer groen op het schoolplein.|Kinderen spelen dan rustiger.§Dat is het argument: het staat na "want".|Kinderen spelen elke pauze op het schoolplein.§Dat staat er zo niet. Zoek de mening van de schrijver.|Het schoolplein is te klein.§Dat staat niet in de zin.',
  'Wat is het argument? <i>Ik vind dat iedereen moet leren koken, omdat je dan gezonder eet.</i>|Je eet dan gezonder.|Iedereen moet leren koken.§Dat is het standpunt: de mening van de schrijver.|Koken is best moeilijk.§Dat staat niet in de zin.|Ik eet graag samen.§Dat staat niet in de zin.',
@@ -51,8 +51,8 @@ P({id:'L8.argumentatieschema',niv:8,dom:'L',sub:'kritisch',naam:'Argumentatie: e
  'uitleg:Teken het standpunt bovenaan. Zet argumenten die los het standpunt steunen naast elkaar, en een subargument onder het argument dat het onderbouwt.',
  'Welke opbouw heeft deze argumentatie? <i>We moeten met de trein op vakantie, want de trein is beter voor het milieu.</i>|enkelvoudig|meervoudig§Er staat maar één argument.|onderschikkend§Het argument wordt niet zelf onderbouwd.|er staat geen argument in§Na "want" volgt een argument.',
  'Welke opbouw heeft deze argumentatie? <i>We moeten met de trein op vakantie. De trein is beter voor het milieu. Bovendien kun je onderweg lezen.</i>|meervoudig|enkelvoudig§Er staan twee argumenten: "bovendien" kondigt het tweede aan.|onderschikkend§Het tweede argument onderbouwt het eerste niet. Beide steunen los het standpunt.|er staat geen argument in§Er staan twee redenen.',
- 'Welke opbouw heeft deze argumentatie? <i>De school moet een fietsenstalling met een dak krijgen, want fietsen roesten in de regen. Nat metaal gaat namelijk sneller roesten dan droog metaal.</i>|onderschikkend|meervoudig§De laatste zin steunt niet het standpunt, maar het eerste argument.|enkelvoudig§Het argument wordt nog onderbouwd, dus er zijn twee lagen.|er staat geen argument in§Na "want" volgt een argument.',
- 'Wat betekent meervoudige argumentatie?|Meerdere argumenten steunen elk los het standpunt.|Eén argument steunt het standpunt.§Dat is enkelvoudige argumentatie.|De schrijver geeft een voorbeeld.§Een voorbeeld is geen opbouw met losse argumenten.|De schrijver noemt een tegenargument.§Dat is een tegenargument, geen opbouw.',
+ 'Welke opbouw heeft deze argumentatie? <i>Er moet een bankje bij de bushalte komen, want veel ouderen kunnen niet lang staan. Wie slecht ter been is, krijgt namelijk snel pijn in de benen.</i>|onderschikkend|meervoudig§De laatste zin steunt niet het standpunt, maar het eerste argument.|enkelvoudig§Het argument wordt nog onderbouwd, dus er zijn twee lagen.|er staat geen argument in§Na "want" volgt een argument.',
+ 'Wat betekent meervoudige argumentatie?|Meerdere argumenten steunen elk los het standpunt.|Eén argument steunt het standpunt.§Dat is enkelvoudige argumentatie.|De schrijver geeft een voorbeeld.§Een voorbeeld is geen opbouw met losse argumenten.|De schrijver noemt een tegenargument.§Een tegenargument is geen argument vóór het standpunt.',
  'Wat betekent onderschikkende argumentatie?|Een argument wordt zelf weer onderbouwd.|Er staan drie argumenten naast elkaar.§Dat is meervoudige argumentatie.|Er staat maar één argument.§Dat is enkelvoudige argumentatie.|De schrijver herhaalt het standpunt.§Een herhaling is geen onderbouwing.',
  'Welk signaalwoord wijst op meervoudige argumentatie?|ten tweede|namelijk§Namelijk onderbouwt vaak een argument: onderschikkend.|daarom§Daarom leidt het standpunt of een conclusie in.|maar§Maar geeft een tegenstelling.',
  'Welk signaalwoord wijst vaak op een subargument?|namelijk|ook§Ook kondigt meestal een extra argument aan: meervoudig.|ten slotte§Ten slotte kondigt het laatste van meerdere argumenten aan.|kortom§Kortom leidt een conclusie in.',
@@ -70,30 +70,32 @@ P({id:'L8.argumentatieschema',niv:8,dom:'L',sub:'kritisch',naam:'Argumentatie: e
 // Tweede vorm naast meerkeuze: koppelen met vaste, met de hand gekozen sets (zoals l9db-koppel-89.js).
 // Binnen een set heeft elke linkerkant precies één goede partner. De zinnen komen niet als meerkeuzevraag voor.
 (function(){
-  const SETS={
-    'L7.standpunt':{vraag:'Wat volgt er na dit signaalwoord? Koppel ze.',sets:[
-      [['want','een argument'],['kortom','een conclusie'],['maar','een tegenstelling'],['bijvoorbeeld','een voorbeeld']],
-      [['omdat','een argument'],['ten slotte','het laatste argument'],['toch','een tegenstelling'],['zoals','een voorbeeld']]]},
-    'L8.tekstsoort':{vraag:'Uit welke tekstsoort komt dit stukje? Koppel ze.',sets:[
-      [['Een kiezel wordt rond doordat water hem jarenlang langs andere stenen schuurt.','uiteenzetting'],
-       ['De gemeente moet de bibliotheek in het weekend openen. Veel kinderen hebben alleen dan tijd.','betoog'],
-       ['Sommigen willen meer parkeerplekken, anderen juist meer groen. Er is voor allebei iets te zeggen.','beschouwing'],
-       ['Het nieuwe album klinkt fris, maar de teksten zijn soms wat flauw.','recensie']],
-      [['Een bij vertelt met een dansje aan andere bijen waar bloemen staan.','uiteenzetting'],
-       ['Elke klas moet een plant krijgen, want planten maken de lucht frisser.','betoog'],
-       ['Een uniform op school heeft voordelen, zoals gelijkheid, en nadelen, zoals kosten. Wat weegt zwaarder?','beschouwing'],
-       ['Het pretpark is groot, maar de wachtrijen zijn veel te lang. Een aanrader voor doordeweeks.','recensie']]]},
-    'L8.argumentatieschema':{vraag:'Welke opbouw heeft deze argumentatie? Koppel ze.',sets:[
-      [['Kom naar de markt, want er is veel te zien.','enkelvoudig'],
-       ['Kom naar de markt: er is veel te zien en het eten is lekker.','meervoudig'],
-       ['Kom naar de markt, want er is veel te zien. Er staan namelijk honderd kraampjes.','onderschikkend'],
-       ['Kom naar de markt. Sommigen vinden het er te druk, maar \'s ochtends is het rustig.','tegenargument weerlegd']],
-      [['Lees elke dag even, want lezen maakt je woordenschat groter.','enkelvoudig'],
-       ['Lees elke dag even. Je leert er nieuwe woorden van. Ook ontspan je ervan.','meervoudig'],
-       ['Lees elke dag even, want je leert nieuwe woorden. In boeken staan namelijk woorden die je in gesprekken weinig hoort.','onderschikkend'],
-       ['Lees elke dag even. Je denkt misschien dat je geen tijd hebt, maar tien minuten is al genoeg.','tegenargument weerlegd']]]}
+  // Per leerdoel vier soorten, met per soort vier zinnen. Elke koppelvraag kiest per soort één zin,
+  // en bij voorkeur een zin die het kind kort geleden niet heeft gezien. Zo komt dezelfde set niet terug in één ronde.
+  // De signaalwoorden bij L7.standpunt komen niet in de meerkeuzevragen voor.
+  const SOORTEN={
+    'L7.standpunt':{vraag:'Wat volgt er na dit signaalwoord? Koppel ze.',soorten:{
+      'een argument':['immers','aangezien','vanwege','gezien'],
+      'een conclusie':['samengevat','concluderend','al met al','alles bij elkaar'],
+      'een tegenstelling':['echter','toch','daarentegen','desondanks'],
+      'een voorbeeld':['zoals','denk maar aan','onder meer','ter illustratie']}},
+    'L8.tekstsoort':{vraag:'Uit welke tekstsoort komt dit stukje? Koppel ze.',soorten:{
+      'uiteenzetting':['Een kiezel wordt rond doordat water hem jarenlang langs andere stenen schuurt.','Een bij vertelt met een dansje aan andere bijen waar bloemen staan.','Een egel rolt zich op tot een bal als hij schrikt. Zijn stekels beschermen hem dan.','Een maan draait rond een planeet, zoals onze maan rond de aarde draait.'],
+      'betoog':['De gemeente moet de bibliotheek in het weekend openen. Veel kinderen hebben alleen dan tijd.','Elke klas moet een plant krijgen, want planten maken de lucht frisser.','Scholen moeten later beginnen, want tieners worden \'s ochtends moeilijk wakker.','Supermarkten moeten stoppen met plastic tasjes, want die komen vaak in zee terecht.'],
+      'beschouwing':['Sommigen willen meer parkeerplekken, anderen juist meer groen. Er is voor allebei iets te zeggen.','Een uniform op school heeft voordelen, zoals gelijkheid, en nadelen, zoals kosten. Wat weegt zwaarder?','Een huisdier geeft plezier, maar kost ook tijd en geld. Er zijn voor- en nadelen.','Thuiswerken scheelt reistijd, maar je ziet je collega\'s minder. Het heeft twee kanten.'],
+      'recensie':['Het nieuwe album klinkt fris, maar de teksten zijn soms wat flauw.','Het pretpark is groot, maar de wachtrijen zijn veel te lang. Een aanrader voor doordeweeks.','Vijf sterren voor deze strip: spannend en mooi getekend.','Een saaie film: na tien minuten keek ik al op mijn telefoon. Twee sterren.']}},
+    'L8.argumentatieschema':{vraag:'Wat zie je in deze argumentatie? Koppel ze.',soorten:{
+      'enkelvoudig':['Kom naar de markt, want er is veel te zien.','Lees elke dag even, want lezen maakt je woordenschat groter.','Neem een fles water mee, want het wordt vandaag warm.','Ga op de fiets naar school, want dan ben je er sneller.'],
+      'meervoudig':['Kom naar de markt: er is veel te zien en het eten is lekker.','Lees elke dag even. Je leert er nieuwe woorden van. Ook ontspan je ervan.','Neem een fles water mee. Het wordt warm. Ook is water onderweg duur.','Ga op de fiets naar school. Je bent er dan sneller. Bovendien beweeg je meer.'],
+      'onderschikkend':['Kom naar de markt, want er is veel te zien. Er staan namelijk honderd kraampjes.','Lees elke dag even, want je leert nieuwe woorden. In boeken staan namelijk woorden die je in gesprekken weinig hoort.','Neem een fles water mee, want het wordt warm. De weerman voorspelt namelijk dertig graden.','Ga op de fiets naar school, want je beweegt dan meer. Je fietst namelijk elke dag een halfuur.'],
+      'tegenargument weerlegd':['Kom naar de markt. Sommigen vinden het er te druk, maar \'s ochtends is het rustig.','Lees elke dag even. Je denkt misschien dat je geen tijd hebt, maar tien minuten is al genoeg.','Neem een fles water mee. Je vindt het misschien zwaar, maar een kleine fles weegt bijna niets.','Ga op de fiets naar school. Sommigen vinden het te ver, maar het is maar tien minuten.']}}
   };
-  for(const [id,k] of Object.entries(SETS)){ const ld=LD[id]; if(!ld) continue;
-    const sets=k.sets.map(st=>st.map(p=>[esc(p[0]),esc(p[1])]));
-    ld.koppel=(v,rng)=>({vraag:k.vraag,paren:rng.shuffle(rng.pick(sets).slice())}); ld.koppelParen=[].concat(...sets); ld.koppelHoog=true }
+  const recent={};   // per leerdoel: de zinnen van de laatste koppelvragen
+  for(const [id,k] of Object.entries(SOORTEN)){ const ld=LD[id]; if(!ld) continue;
+    const soorten=Object.entries(k.soorten);
+    ld.koppel=(v,rng)=>{ const r=recent[id]||(recent[id]=[]);
+      const paren=soorten.map(([rechts,links])=>{ const vers=links.filter(z=>!r.includes(z)); const z=rng.pick(vers.length?vers:links); return [z,rechts] });
+      paren.forEach(p=>{ r.push(p[0]) }); while(r.length>12) r.shift();
+      return {vraag:k.vraag,paren:rng.shuffle(paren.map(p=>[esc(p[0]),esc(p[1])]))} };
+    ld.koppelParen=[].concat(...soorten.map(([rechts,links])=>links.map(z=>[esc(z),esc(rechts)]))) }
 })();
