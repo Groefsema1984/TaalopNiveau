@@ -243,7 +243,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '3f7a5560f5';
+const BOUW = 'c5eb2e1eb6';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -281,7 +281,7 @@ const NIVEAUS = [
 ];
 // subdomeinen (onderdelen): het wiel op de domeinpagina heeft per onderdeel een ring per niveau
 const SUBDOMEINEN = {
-  L:[{id:'woordlezen',naam:'Woorden en zinnen lezen'},{id:'letterlijk',naam:'Letterlijk begrijpen'},{id:'afleiden',naam:'Tussen de regels'},{id:'bewijs',naam:'Bewijs zoeken in de tekst'},{id:'hoofdzaak',naam:'Hoofdzaak en structuur'},{id:'verbanden',naam:'Verwijs- en signaalwoorden'},{id:'kritisch',naam:'Doel, mening en argumenten'},{id:'schema',naam:'Schema\'s, tabellen en grafieken'},{id:'luisteren',naam:'Luisteren'},{id:'fictie',naam:'Fictie en literatuur'}],
+  L:[{id:'woordlezen',naam:'Woorden en zinnen lezen'},{id:'vloeiend',naam:'Vloeiend lezen'},{id:'letterlijk',naam:'Letterlijk begrijpen'},{id:'afleiden',naam:'Tussen de regels'},{id:'bewijs',naam:'Bewijs zoeken in de tekst'},{id:'hoofdzaak',naam:'Hoofdzaak en structuur'},{id:'verbanden',naam:'Verwijs- en signaalwoorden'},{id:'kritisch',naam:'Doel, mening en argumenten'},{id:'schema',naam:'Schema\'s, tabellen en grafieken'},{id:'luisteren',naam:'Luisteren'},{id:'fictie',naam:'Fictie en literatuur'}],
   W:[{id:'betekenis',naam:'Woordbetekenis'},{id:'context',naam:'Woord in de zin'},{id:'relaties',naam:'Synoniemen en tegenstellingen'},{id:'vorming',naam:'Woordvorming'},{id:'figuurlijk',naam:'Uitdrukkingen'},{id:'schooltaal',naam:'Schooltaal en vaktaal'},{id:'taalvariatie',naam:'Taal en taalvariatie'}],
   S:[{id:'klanken',naam:'Klanken en letters'},{id:'regels',naam:'Spellingregels'},{id:'werkwoorden',naam:'Werkwoordspelling'},{id:'leestekens',naam:'Hoofdletters en leestekens'},{id:'leenwoorden',naam:'Leenwoorden en lastige woorden'}],
   Z:[{id:'zinsbouw',naam:'Zinsbouw'},{id:'woordsoorten',naam:'Woordsoorten'},{id:'zinsdelen',naam:'Zinsdelen'},{id:'formuleren',naam:'Formuleren en stijl'},{id:'schrijven',naam:'Tekst schrijven'},{id:'mondeling',naam:'Spreken en gesprekken'}]
@@ -8770,13 +8770,13 @@ P({id:'L8.argumentatieschema',niv:8,dom:'L',sub:'kritisch',naam:'Argumentatie: e
   const SOORTEN={
     'L7.standpunt':{vraag:'Wat volgt er na dit signaalwoord? Koppel ze.',soorten:{
       'een argument':['immers','aangezien','vanwege','gezien','per slot van rekening','dat komt doordat','namelijk','ten eerste'],
-      'een conclusie':['samengevat','concluderend','al met al','alles bij elkaar','daaruit volgt','tot slot','dat betekent','om die reden'],
+      'een conclusie':['samengevat','concluderend','al met al','alles bij elkaar','daaruit volgt','alles overziend','dat betekent','om die reden'],
       'een tegenstelling':['echter','toch','daarentegen','desondanks','niettemin','hoewel','integendeel','in tegenstelling tot'],
       'een voorbeeld':['zoals','denk maar aan','onder meer','ter illustratie','zo is er','om een voorbeeld te geven','een voorbeeld hiervan is','bij wijze van voorbeeld']}},
     'L8.tekstsoort':{vraag:'Uit welke tekstsoort komt dit stukje? Koppel ze.',soorten:{
       'uiteenzetting':['Een kiezel wordt rond doordat water hem jarenlang langs andere stenen schuurt.','Een bij vertelt met een dansje aan andere bijen waar bloemen staan.','Een egel rolt zich op tot een bal als hij schrikt. Zijn stekels beschermen hem dan.','Een maan draait rond een planeet, zoals onze maan rond de aarde draait.','Onweer ontstaat als er in een wolk veel elektrische lading ontstaat. De bliksem is een grote vonk.','Mieren leggen een geurspoor. Andere mieren volgen dat spoor naar het eten.','Een kameel kan lang zonder water. Hij haalt vocht uit zijn eten.','Eb en vloed ontstaan doordat de maan aan het water van de zee trekt.'],
       'betoog':['De gemeente moet de bibliotheek in het weekend openen. Veel kinderen hebben alleen dan tijd.','Elke klas moet een plant krijgen, want planten maken de lucht frisser.','Scholen moeten later beginnen, want tieners worden \'s ochtends moeilijk wakker.','Supermarkten moeten stoppen met plastic tasjes, want die komen vaak in zee terecht.','Elke school moet een moestuin hebben. Kinderen leren daar waar hun eten vandaan komt.',"Fietsers moeten 's avonds altijd licht voeren, want anders ziet niemand ze.",'De stad moet meer bankjes plaatsen, want ouderen willen onderweg kunnen rusten.','Snoep hoort niet in de schoolkantine. Het is slecht voor je tanden.'],
-      'beschouwing':['Sommigen willen meer parkeerplekken, anderen juist meer groen. Er is voor allebei iets te zeggen.','Een uniform op school heeft voordelen, zoals gelijkheid, en nadelen, zoals kosten. Wat weegt zwaarder?','Een huisdier geeft plezier, maar kost ook tijd en geld. Er zijn voor- en nadelen.','Thuiswerken scheelt reistijd, maar je ziet je collega\'s minder. Het heeft twee kanten.','Een telefoon op school kan handig zijn, maar hij leidt ook af. Wat is wijsheid?','Een hond in de klas is gezellig, maar niet iedereen durft. Er zijn twee kanten.','Een groot feest is gezellig, maar het kost veel geld. Daar denkt niet iedereen hetzelfde over.','Sommigen vinden huiswerk nuttig, anderen vinden het te veel. Er zijn goede redenen voor allebei.'],
+      'beschouwing':['Sommigen willen meer parkeerplekken, anderen juist meer groen. Er is voor allebei iets te zeggen.','Een uniform op school heeft voordelen, zoals gelijkheid, en nadelen, zoals kosten. Wat weegt zwaarder?','Een huisdier geeft plezier, maar kost ook tijd en geld. Er zijn voor- en nadelen.','Thuiswerken scheelt reistijd, maar je ziet je collega\'s minder. Het heeft twee kanten.','Een schoolreis naar het buitenland is spannend, maar ook duur. Wat is wijsheid?','Een hond in de klas is gezellig, maar niet iedereen durft. Er zijn twee kanten.','Een groot feest is gezellig, maar het kost veel geld. Daar denkt niet iedereen hetzelfde over.','Sommigen vinden huiswerk nuttig, anderen vinden het te veel. Er zijn goede redenen voor allebei.'],
       'recensie':['Het nieuwe album klinkt fris, maar de teksten zijn soms wat flauw.','Het pretpark is groot, maar de wachtrijen zijn veel te lang. Een aanrader voor doordeweeks.','Vijf sterren voor deze strip: spannend en mooi getekend.','Een saaie film: na tien minuten keek ik al op mijn telefoon. Twee sterren.','Het museum heeft mooie zalen, maar de uitleg bij de schilderijen is te kort. Toch de moeite waard.','Deze game ziet er prachtig uit, alleen zijn de levels te kort.','Drie sterren voor dit restaurant: lekker eten, maar wel erg luidruchtig.','Deze podcast is leuk om naar te luisteren: de makers praten vrolijk en weten veel. Vier sterren.']}},
     'L8.argumentatieschema':{vraag:'Wat zie je in deze argumentatie? Koppel ze.',soorten:{
       'enkelvoudig':['Kom naar de markt, want er is veel te zien.','Lees elke dag even, want lezen maakt je woordenschat groter.','Neem een fles water mee, want het wordt vandaag warm.','Ga op de fiets naar school, want dan ben je er sneller.','Doe je jas aan, want het regent.','Ga vroeg slapen, want morgen is de toets.','Kom op tijd, want de bus wacht niet.','Eet een appel, want fruit is gezond.'],
@@ -8805,6 +8805,85 @@ P({id:'L8.argumentatieschema',niv:8,dom:'L',sub:'kritisch',naam:'Argumentatie: e
   vormen=function(ld){ const v=_vormenKp(ld); const t=SOORTEN[ld.id]&&telVoor();
     if(t&&SES.soort==='oefen'&&(t[ld.id]||0)>=2) return v.filter(x=>x!=='koppel'); return v };
 })();
+
+// ===== Lees mee: vloeiend lezen in groep 3-5 (niveau 1-3) — grote ronde 22-12-2026, advies Taal 4.5 / Top 5 punt 5 =====
+// Herhaald lezen helpt bij vloeiend lezen (Therrien 2004, meta-analyse). Werkwijze bij oefenen:
+//   1. Luister en lees mee: de stem leest de tekst zin voor zin voor, de zin die je hoort licht op.
+//   2. Lees zelf hardop. De app neemt NIETS op en bewaart niets (anoniem door ontwerp).
+//   3. Daarna één vraag over de tekst. Alleen die vraag telt mee, want "het lukte" kan de app niet controleren.
+// In een toets of instaptoets is het een gewone leesvraag: tekst en vraag, zonder de stappen.
+// Teksten en vragen komen uit de bestaande leesteksten van niveau 1-3 (soort letterlijk): al nagekeken en gekeurd.
+const LEESMEE_POOL={};
+(function(){
+  for(let niv=1;niv<=3;niv++){
+    const pool=[];
+    TEKSTEN.filter(t=>t.niv===niv&&t.tekst.length&&!(niv===1&&t.titel==='Jarig')).forEach(t=>t.vragen.filter(q=>q[0]==='letterlijk').forEach(q=>pool.push({t,q:parseMC(q.slice(1).join('|'))})));
+    if(pool.length<6) throw new Error('Lees mee: te weinig teksten op niveau '+niv);
+    LEESMEE_POOL[niv]=pool;
+    L({id:`L${niv}.leesmee`,niv,dom:'L',sub:'vloeiend',naam:'Lees mee: eerst luisteren, dan zelf hardop lezen',ctx:true,
+      uitleg:'Luister eerst naar de tekst. Lees in je hoofd mee. Lees de tekst daarna zelf hardop. Lees rustig, zin voor zin. De tweede keer gaat het al vlotter.',
+      gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
+      tekst:v=>leesMeeTekst(TEKSTEN.find(x=>x.id===v.tid)),
+      vraag:v=>v.q.vraag,
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'Lees het stukje nog eens. Zoek de zin met het antwoord.',f[2]||'letterlijk'])),
+      goedUitleg:v=>v.q.uitleg});
+  }
+})();
+// de tekst in losse zinnen, zodat de zin die je hoort kan oplichten
+function leesMeeZinnen(t){ return t.tekst.map(a=>String(a).replace(/([.!?])\s+(?=[A-Z"'“])/g,'$1\u0001').split('\u0001')) }
+function leesMeeTekst(t){
+  return `<h4>${esc(t.titel)}</h4>`+leesMeeZinnen(t).map(a=>`<p>${a.map(z=>`<span class="lmzin">${z}</span>`).join(' ')}</p>`).join('');
+}
+const LEESMEE={beurt:0,mislukt:false};
+// Lukt de stem niet (geen internet, dagrem), dan meldt aoede.js "Voorlezen lukt nu even niet". Dan stopt ook het oplichten.
+if(typeof melding==='function'){ const _meldingLm=melding; melding=function(t){ if(/Voorlezen lukt nu even niet/.test(String(t))) LEESMEE.mislukt=true; return _meldingLm.apply(this,arguments) } }
+const leesMeeStappen=it=>!!(it&&/^L[1-3]\.leesmee$/.test(it.ld)&&it.vorm==='mc'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen');
+if(typeof itemHtml==='function'){
+  const _itemHtmlLm=itemHtml;
+  itemHtml=function(it){
+    const h=_itemHtmlLm(it);
+    if(!leesMeeStappen(it)) return h;
+    const i=h.indexOf('<div class="vraag">'); if(i<0) return h;
+    const blok=`<div class="kaart lmstap" id="lmStap"><p><b>Lees mee:</b> eerst luisteren, dan zelf hardop lezen. Daarna komt de vraag.</p>
+      <p><b>1 · Luister en lees mee.</b> De zin die je hoort, licht op.</p>
+      <div class="lmknoppen"><button type="button" class="knop zacht" id="lmLuister" onclick="leesMeeLuister()">▶ Luister en lees mee</button></div>
+      <p><b>2 · Lees nu zelf hardop.</b> Niemand neemt iets op. Ben je klaar? Tik dan op de knop.</p>
+      <div class="lmknoppen"><button type="button" class="knop" id="lmKlaar" onclick="leesMeeKlaar()">Ik heb het hardop gelezen</button></div></div>`;
+    return h.slice(0,i)+blok+'<div id="lmRest" hidden>'+h.slice(i)+'</div>';
+  };
+}
+async function leesMeeLuister(){
+  const t=TEKSTEN.find(x=>x.id===Q.it.v.tid); if(!t) return;
+  const beurt=++LEESMEE.beurt, spans=$$('#qbody .lmzin'), zinnen=leesMeeZinnen(t).flat();
+  const knop=$('#lmLuister'); if(knop){ knop.disabled=true; knop.textContent='Luisteren…' }
+  LEESMEE.mislukt=false;
+  for(let k=0;k<zinnen.length;k++){
+    if(beurt!==LEESMEE.beurt||!document.body.contains(spans[k]||document.body)) break;
+    spans.forEach((s,j)=>s.classList.toggle('aan',j===k));
+    await aoedeLees([{taal:'nl',t:zonderHtml(zinnen[k])}],{tempo:leesTempo(),aoedeTempo:roosTempo(),stem:()=>_stem||besteStem()});
+    if(LEESMEE.mislukt||beurt!==LEESMEE.beurt) break;
+  }
+  if(beurt!==LEESMEE.beurt) return;
+  spans.forEach(s=>s.classList.remove('aan'));
+  if(knop&&document.body.contains(knop)){ knop.disabled=false; knop.textContent='▶ Nog een keer luisteren' }
+}
+function leesMeeKlaar(){
+  LEESMEE.beurt++; try{ stopVoorlezen() }catch(e){}
+  $$('#qbody .lmzin').forEach(s=>s.classList.remove('aan'));
+  const rest=$('#lmRest'); if(rest) rest.hidden=false;
+  $$('.zekerknop,.gokknop').forEach(b=>b.style.display='');
+  const k=$('#lmKlaar'); if(k){ const p=document.createElement('p'); p.className='lmgoed'; p.textContent='Goed gedaan! Beantwoord nu de vraag.'; k.replaceWith(p) }
+  const v=$('#lmRest .vraag'); if(v){ v.setAttribute('tabindex','-1'); try{ v.focus() }catch(e){} }
+}
+// Zeker en Gok verschijnen pas na het hardop lezen. naRender staat in ui.js (verderop in de bundel; ontbreekt in de controletools).
+const _naRenderLm=typeof naRender==='function'?naRender:null;
+if(_naRenderLm) naRender=function(){ const r=_naRenderLm.apply(this,arguments); const rest=$('#lmRest'); if(rest&&rest.hidden) $$('.zekerknop,.gokknop').forEach(b=>b.style.display='none'); return r };
+// Het vangnet in ui.js (rendertGoed) kijkt of de keuzes zichtbaar zijn. Bij Lees mee staan ze nog verborgen tot na het hardop lezen:
+// dan is de opgave goed in beeld als de stappen en de tekst te zien zijn.
+const _rendertGoedLm=typeof rendertGoed==='function'?rendertGoed:null;
+if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmStap');
+  if(rest&&rest.hidden&&stap){ const z=e=>!!e&&e.getClientRects().length>0; return z(stap)&&z($('#lmKlaar'))&&$$('#qbody .lmzin').length>0&&$$('#lmRest .optie').length>=2 }
+  return _rendertGoedLm.apply(this,arguments) };
 
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven

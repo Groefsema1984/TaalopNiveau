@@ -2450,6 +2450,24 @@
     "VO-6D"
    ],
    "ref": "2F"
+  },
+  "L1.leesmee": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L2.leesmee": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L3.leesmee": {
+   "kd": [
+    "PO-2A"
+   ],
+   "ref": "op weg naar 1F"
   }
  },
  "kerndoelen": {
