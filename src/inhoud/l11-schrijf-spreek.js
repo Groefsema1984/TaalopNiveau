@@ -113,7 +113,7 @@ const OPP=(taak,voorbeeld,check,mc)=>({soort:'spreek',taak,voorbeeld,check,min:0
 OPDRACHT({id:'Z3.schrijfopdracht',niv:3,sub:'schrijven',naam:'Zelf schrijven: een kort verslag of bericht',
   uitleg:'Bedenk eerst wat je wilt vertellen. Schrijf dan in een paar zinnen: wie, wat, waar en wanneer. Begin elke zin met een hoofdletter en eindig met een punt.'},[
  OPS('Schrijf aan je oma wat je vorige week op school hebt gedaan. Vertel over één ding.',
-  'Lieve oma,<br>Vorige week hebben we in de klas een vogelhuisje gemaakt. Ik heb het hout geschuurd en mijn vriend Ali heeft de spijkers erin getikt. Nu zit het huisje aan een boom in de tuin van school. Er woont al een koolmees in!<br>Groetjes, Sam',
+  'Lieve oma,<br>Vorige week hebben we in de klas een vogelhuisje gemaakt. Ik heb het hout geschuurd. Mijn vriend Ali heeft de spijkers erin getikt. Nu zit het huisje aan een boom in de tuin van school. Er woont al een koolmees in!<br>Groetjes, Sam',
   ['Ik begin met een aanhef, zoals "Lieve oma,".','Ik vertel over één ding: wat, wie en waar.','Elke zin begint met een hoofdletter en eindigt met een punt.','Ik sluit af met een groet en mijn naam.'],20,
   'Waarmee begin je een bericht aan je oma?|met een aanhef, zoals "Lieve oma,"|met je naam§Je naam zet je aan het eind, onder de groet.|met "Doei!"§Doei zeg je aan het eind. Het is ook wat kort.|met een vraag over het weer bij jullie§Dat kan in het bericht, maar je begint met een aanhef.'),
  OPS('Schrijf hoe je een boterham met kaas maakt. Gebruik woorden als eerst, dan en daarna.',
