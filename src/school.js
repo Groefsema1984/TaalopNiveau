@@ -11,7 +11,7 @@ const schoolUrl = ()=>SCHOOL_AAN&&GEZIN.url?GEZIN.url.replace(/\/$/,'')+'/functi
 async function schoolInloggen(){
   const code=$('#sCode').value.trim();
   if(code.replace(/[^A-Za-z0-9]/g,'').length<10){ melding('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.'); return }
-  if(S&&S.id&&!S.school&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door je schoolaccount. Doorgaan?')) return;
+  if(S&&S.id&&!S.school&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door je schoolaccount.'+(heeftServer(S)?'':' Let op: je oude voortgang staat alleen op dit apparaat. Na inloggen is die voorgoed weg.')+' Doorgaan?')) return;
   const btn=$('#sStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const url=schoolUrl(), j=await api('activeer',{code},url);
     const eigenNaam=S&&S.school&&S.id===j.id&&S.eigenNaam?S.eigenNaam:'';

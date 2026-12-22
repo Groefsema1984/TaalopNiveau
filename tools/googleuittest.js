@@ -35,6 +35,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>!!S&&S.id==='K1-K7QM'),'uitloggen geannuleerd: voortgang blijft staan');
   await p.evaluate(()=>go('account')); await p.waitForTimeout(300);
   ok(!/Herstelcode/.test(await p.locator('#app').innerText())&&/alleen op dit apparaat/.test(await p.locator('#app').innerText()),'accountscherm: geen herstelcode, wel "alleen op dit apparaat"');
+  ok(!/Nu opslaan/.test(await p.locator('#app').innerText()),'accountscherm: geen knop "Nu opslaan" zonder server');
+  // 4b. inloggen met een kaartje of koppellink over een oud account: de waarschuwing zegt dat de oude voortgang weg is
+  for(const [scherm,veld,code,fn] of [['school','#sCode','ABCDE-FGHJK','schoolInloggen'],['gezinKoppel','#gzCode','ABCD-EFGH','gezinStart']]){
+    vragen.length=0; await p.evaluate(s=>{ if(s==='school') document.querySelector('#app').innerHTML=schoolKaartHtml(); else go(s) },scherm); await p.waitForTimeout(300);
+    if(await p.locator(veld).count()) { await p.fill(veld,code); await p.evaluate(f=>window[f](),fn); await p.waitForTimeout(300) }
+    ok(vragen.length===1&&/alleen op dit apparaat/.test(vragen[0])&&/voorgoed weg/.test(vragen[0]),fn+': waarschuwt dat de oude voortgang voorgoed weg is'+(vragen[0]?'':' (geen vraag)'));
+    ok(await p.evaluate(()=>!!S&&S.id==='K1-K7QM'),fn+' geannuleerd: oude voortgang blijft staan');
+  }
   // 5. contact: zonder formulierserver gaat het bericht via het mailprogramma naar info@ (productiepad)
   await p.evaluate(()=>{ window._mails=[]; openMail=u=>window._mails.push(u); go('contact') }); await p.waitForTimeout(300);
   ok(await p.locator('#cMail').count()===0&&/Open mijn mailprogramma/.test(await p.locator('#cKnop').innerText()),'contactformulier: geen e-mailveld, knop opent het mailprogramma');
