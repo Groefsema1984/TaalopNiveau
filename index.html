@@ -31,7 +31,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Startscherm van Taal op Niveau">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://op-niveau.nl/#organisatie", "name": "Op Niveau", "url": "https://op-niveau.nl/", "logo": "https://rekenenopniveau.nl/icon-512.png", "email": "info@op-niveau.nl", "sameAs": ["https://rekenenopniveau.nl/", "https://taal-op-niveau.nl/", "https://topoopniveau.nl/", "https://typenopniveau.nl/"]}, {"@type": "WebSite", "@id": "https://taal-op-niveau.nl/#website", "url": "https://taal-op-niveau.nl/", "name": "Taal op Niveau", "inLanguage": "nl-NL", "publisher": {"@id": "https://op-niveau.nl/#organisatie"}}, {"@type": "WebApplication", "@id": "https://taal-op-niveau.nl/#app", "name": "Taal op Niveau", "url": "https://taal-op-niveau.nl/", "description": "Begrijpend lezen, spelling, woordenschat en grammatica oefenen op het eigen niveau, groep 3 tot en met 6 vwo. Met voorleesknop, uitleg bij elke fout en slim herhalen.", "applicationCategory": "EducationalApplication", "operatingSystem": "Alle (werkt in de browser, ook op Chromebook en iPad)", "inLanguage": "nl-NL", "educationalLevel": "Groep 3 tot en met 6 vwo (referentieniveaus 1F tot en met 4F)", "about": "Nederlands: begrijpend lezen, woordenschat, spelling, grammatica en zinsbouw", "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "parent"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}], "image": "https://taal-op-niveau.nl/og-afbeelding.jpg", "publisher": {"@id": "https://op-niveau.nl/#organisatie"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://op-niveau.nl/#organisatie", "name": "Op Niveau", "url": "https://op-niveau.nl/", "logo": "https://rekenenopniveau.nl/icon-512.png", "email": "info@op-niveau.nl", "sameAs": ["https://rekenenopniveau.nl/", "https://topoopniveau.nl/", "https://typenopniveau.nl/", "https://engelsopniveau.nl/", "https://geschiedenisopniveau.nl/", "https://natuurentechniekopniveau.nl/", "https://burgerschapopniveau.nl/", "https://verkeeropniveau.nl/"]}, {"@type": "WebSite", "@id": "https://taal-op-niveau.nl/#website", "url": "https://taal-op-niveau.nl/", "name": "Taal op Niveau", "inLanguage": "nl-NL", "publisher": {"@id": "https://op-niveau.nl/#organisatie"}}, {"@type": "WebApplication", "@id": "https://taal-op-niveau.nl/#app", "name": "Taal op Niveau", "url": "https://taal-op-niveau.nl/", "description": "Begrijpend lezen, spelling, woordenschat en grammatica oefenen op het eigen niveau, groep 3 tot en met 6 vwo. Met voorleesknop, uitleg bij elke fout en slim herhalen.", "applicationCategory": "EducationalApplication", "operatingSystem": "Alle (werkt in de browser, ook op Chromebook en iPad)", "inLanguage": "nl-NL", "educationalLevel": "Groep 3 tot en met 6 vwo (referentieniveaus 1F tot en met 4F)", "about": "Nederlands: begrijpend lezen, woordenschat, spelling, grammatica en zinsbouw", "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "parent"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}], "image": "https://taal-op-niveau.nl/og-afbeelding.jpg", "publisher": {"@id": "https://op-niveau.nl/#organisatie"}}]}</script>
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <style>
 /* Raleway staat in de app zelf (fonts/), zodat de letter ook offline en zonder wachten op Google werkt. Licentie: SIL Open Font License. */
@@ -886,6 +886,12 @@ body.filmopen{overflow:hidden}
 .opdrstap textarea{margin-top:6px}
 .terugblik{margin-top:14px;padding:12px 14px;border:2px solid var(--lijn);border-radius:12px}
 .terugblik input{width:100%;margin-top:6px}
+.vglstap{margin:8px 0 14px;padding:12px 14px;border:2px solid var(--lijn);border-radius:12px}
+.vgl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0}
+.vgltekst{border:1px solid var(--lijn);border-radius:10px;padding:8px 10px}
+.vgltekst .leestekst{margin-top:4px}
+.vglknoppen,#vglWaarom:not([hidden]){margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+#vglWaarom .label{width:100%;margin:0}
 .tbkeuze{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .opdrapp ul{margin:6px 0 0 18px;padding:0}
 /* Lees mee (groep 3-5): de zin die je hoort licht op */
@@ -894,6 +900,9 @@ body.filmopen{overflow:hidden}
 .lmgoed{font-weight:700}
 .lmstap{margin:10px 0}
 .lmknoppen{margin:6px 0 10px}
+
+/* Kleine tekst minstens 4,5:1 contrast (WCAG 1.4.3, adviesrapport 22-12) */
+.vpslimey{color:#A8520F}
 
 /* zelfcheck.js: open opdracht zelf nakijken (gedeeld, in elk vak gelijk; kleuren via de variabelen van het vak) */
 .zelfcheck textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.5;padding:12px;border:2px solid var(--lijn);border-radius:var(--r,10px);background:var(--kaart);color:var(--ink)}
@@ -916,7 +925,7 @@ body.filmopen{overflow:hidden}
   --acc:#F28C28;--knop:#B4570F;--vak:#C8651A;--vakbanner:#F28C28;
   --kop:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;--tekst:"Lexend",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --raster:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%)}
-body[data-vak=taal]{--vak:#127F76;--vakbanner:#22B8A7;--acc:#22B8A7;--knop:#127F76}
+body[data-vak=taal]{--vak:#127F76;--vakbanner:#22B8A7;--acc:#22B8A7;--knop:#0E6F67}
 body.th-nacht{--bg:#0E1530;--kaart:#151E3D;--ink:#E8EBF3;--zacht:#A3ABC0;--lijn:#26304D;--donker:#0A1330;--knop:#F28C28;--vak:var(--vakbanner)}
 body.th-nacht[data-vak=taal]{--knop:#22B8A7}
 html,body{font-family:var(--tekst)}
@@ -990,8 +999,8 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <nav class="opmenu" id="opmenu" aria-label="Hoofdmenu"></nav>
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
-<div id="app"></div>
-<script src="app.c5eb2e1eb6.js"></script>
+<div id="app"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Taal oefenen op het eigen niveau, van groep 3 tot en met 6 vwo</h1><p>Taal op Niveau helpt uw kind beter te lezen, te spellen en te schrijven: van de eerste letters in groep 3 tot het eindexamen. Uw kind oefent op het eigen niveau. Begint het aan iets nieuws, dan krijgt het eerst een korte uitleg met een voorbeeld en probeert het daarna meteen zelf.</p><h2>Wat oefent uw kind?</h2><ul><li><b>Lezen</b>: korte teksten met vragen, en het antwoord terugzoeken in de tekst.</li><li><b>Woordenschat</b>: woorden uit de schooltaal en de vaktaal, en uitdrukkingen.</li><li><b>Spelling</b>: van klankzuivere woorden tot werkwoordspelling met een stappenschema.</li><li><b>Zinnen</b>: zinsdelen, woordsoorten en leestekens.</li></ul><h2>Zo werkt het</h2><p>Bij elke fout ziet uw kind waarom het antwoord niet klopt. De vragen wisselen van vorm: typen, aantikken, koppelen en luisteren. Er komen nooit drie keuzevragen achter elkaar. Bij werkwoordspelling loopt uw kind stap voor stap een schema door, zodat het leert redeneren in plaats van gokken. Wat het al kan, komt later nog eens terug.</p><p><a href="https://taal-op-niveau.nl/uitleg/">Zo werkt Taal op Niveau</a> · <a href="https://taal-op-niveau.nl/werkwoordspelling-oefenen/">Werkwoordspelling oefenen</a> · <a href="https://taal-op-niveau.nl/spelling-oefenen/">Spelling oefenen</a> · <a href="https://taal-op-niveau.nl/woordenschat-oefenen/">Woordenschat oefenen</a> · <a href="https://taal-op-niveau.nl/begrijpend-lezen-oefenen/">Begrijpend lezen oefenen</a></p><p>Voorbeeldvragen per groep: <a href="https://op-niveau.nl/taal/groep-3/">groep 3</a>, <a href="https://op-niveau.nl/taal/groep-4/">groep 4</a>, <a href="https://op-niveau.nl/taal/groep-5/">groep 5</a>, <a href="https://op-niveau.nl/taal/groep-6/">groep 6</a>, <a href="https://op-niveau.nl/taal/groep-7/">groep 7</a>, <a href="https://op-niveau.nl/taal/groep-8/">groep 8</a>, <a href="https://op-niveau.nl/taal/brugklas/">brugklas</a>.</p><p>Taal op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>: oefenen op het eigen niveau, met tien vakken in één account. Probeer het zonder account in de <a href="https://op-niveau.nl/demo/">demo</a>. Gemaakt door een docent en vader. Uw kind blijft anoniem: er wordt geen naam gevraagd.</p></section><!--/vindtekst--></div>
+<script src="app.56defdfffe.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

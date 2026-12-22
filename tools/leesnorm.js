@@ -27,7 +27,9 @@ for(const ld of LDS){ const norm=NORM[ld.niv]; if(!norm) continue;
   const kijk=(s,doel)=>{ for(const z of zinnen(s)){ const w=woorden(z); if(w>norm) doel.set(z,w) } };
   kijk(ld.uitleg,te);
   for(let i=0;i<N;i++){ let it; try{ it=maakItem(ld.id,{seed:11+i*7919,trede:3+(i%2?0:-1)}) }catch(e){ continue } if(!it) continue;
-    kijk(it.vraag,te); kijk(it.vvraag,te); kijk(it.kvraag,te); if(it.tik) kijk(it.tik.vraag,te); if(it.sab) kijk(it.sab.vraag,te); if(it.check) kijk(it.check.vraag,te);
+    // een leestekst in de vraag (bijvoorbeeld de twee teksten bij een vergelijkvraag) telt als leestekst, niet als vraagzin
+    const lt=String(it.vraag||'').match(/<div class="leestekst">[\s\S]*?<\/div>/g)||[]; lt.forEach(x=>kijk(x,tt));
+    kijk(lt.reduce((v,x)=>v.replace(x,' '),String(it.vraag||'')),te); kijk(it.vvraag,te); kijk(it.kvraag,te); if(it.tik) kijk(it.tik.vraag,te); if(it.sab) kijk(it.sab.vraag,te); if(it.check) kijk(it.check.vraag,te);
     (it.opties||[]).forEach(o=>{ if(ld.sub!=='bewijs') kijk(o.t,te); kijk(o.fb,te) }); // bij bewijs zijn de keuzes zinnen uit de leestekst
     if(it.tekst) kijk(it.tekst,tt);
     // de laatste stap is de conclusie van het voorbeeld: daarvoor staan de eerdere stappen er juist
@@ -37,7 +39,7 @@ for(const ld of LDS){ const norm=NORM[ld.niv]; if(!norm) continue;
   uit[ld.id]={niv:ld.niv,n:te.size,nt:tt.size,vb:[...te].sort((a,b)=>b[1]-a[1]),vt:[...tt].sort((a,b)=>b[1]-a[1])};
   const p=perNiv[ld.niv]||(perNiv[ld.niv]={ld:0,te:0,tt:0}); p.ld++; if(te.size) p.te++; if(tt.size) p.tt++ }
 if(process.argv.includes('--basis')){ fs.writeFileSync(basisPad,'# Leerdoelen (niveau 1-6) met zinnen boven de leesnorm; getal = aantal te lange zinnen (mag niet stijgen). Wordt per ronde kleiner.\n'+Object.entries(uit).filter(([k,v])=>v.n).map(([k,v])=>k+' '+v.n).join('\n')+'\n') }
-if(process.argv.includes('--lijst')) for(const [k,v] of Object.entries(uit)){ if(!v.n&&!v.nt) continue; console.log(`${k} (niv ${v.niv}, norm ${NORM[v.niv]}): ${v.n} zinnen te lang`+(v.nt?`, ${v.nt} in leestekst`:''));
+if(process.argv.includes("--lijst")) for(const [k,v] of Object.entries(uit)){ if(!v.n&&!v.nt) continue; console.log(`${k} (niv ${v.niv}, norm ${NORM[v.niv]}): ${v.n} zinnen te lang`+(v.nt?`, ${v.nt} in leestekst`:''));
   v.vb.forEach(([z,w])=>console.log(`    ${w}w  ${z}`)); v.vt.slice(0,3).forEach(([z,w])=>console.log(`    tekst ${w}w  ${z}`)) }
 let fout=0; if(process.argv.includes('--check')) for(const [k,v] of Object.entries(uit)){ const b=basis[k]||0; if(v.n>b){ console.log('✗',k,v.n+' zinnen boven de leesnorm (basis '+b+')'); fout++ } }
 verklapt.forEach(x=>console.log('✗ invulstap verklapt het antwoord:',x)); fout+=verklapt.length;
