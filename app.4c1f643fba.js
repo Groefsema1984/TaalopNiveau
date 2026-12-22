@@ -240,7 +240,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '30c5209264';
+const BOUW = '4c1f643fba';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -8709,7 +8709,7 @@ const LEESMEE_POOL={};
   }
 })();
 // de tekst in losse zinnen, zodat de zin die je hoort kan oplichten
-function leesMeeZinnen(t){ return t.tekst.map(a=>String(a).split(/(?<=[.!?])\s+(?=[A-Z"'“])/)) }
+function leesMeeZinnen(t){ return t.tekst.map(a=>String(a).replace(/([.!?])\s+(?=[A-Z"'“])/g,'$1\u0001').split('\u0001')) }
 function leesMeeTekst(t){
   return `<h4>${esc(t.titel)}</h4>`+leesMeeZinnen(t).map(a=>`<p>${a.map(z=>`<span class="lmzin">${z}</span>`).join(' ')}</p>`).join('');
 }

@@ -22,7 +22,7 @@ const LEESMEE_POOL={};
   }
 })();
 // de tekst in losse zinnen, zodat de zin die je hoort kan oplichten
-function leesMeeZinnen(t){ return t.tekst.map(a=>String(a).split(/(?<=[.!?])\s+(?=[A-Z"'“])/)) }
+function leesMeeZinnen(t){ return t.tekst.map(a=>String(a).replace(/([.!?])\s+(?=[A-Z"'“])/g,'$1\u0001').split('\u0001')) }
 function leesMeeTekst(t){
   return `<h4>${esc(t.titel)}</h4>`+leesMeeZinnen(t).map(a=>`<p>${a.map(z=>`<span class="lmzin">${z}</span>`).join(' ')}</p>`).join('');
 }
