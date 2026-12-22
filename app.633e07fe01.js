@@ -243,7 +243,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '62b916032f';
+const BOUW = '633e07fe01';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -726,7 +726,7 @@ function leeropdrachtHtml(it){
       const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`:'';
       vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is: ${ld.antw?esc(goed):goed}</b></p>`:''}` }
   }catch(e){ vb='' }
-  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${ld.leestip}</p>`:''}${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
 }
 // koppelen: kopjes boven de twee rijtjes, passend bij wat erin staat (ronde 12). Een koppel-definitie mag zelf kop:[links,rechts] meegeven.
 const KOP_TITELS=[[/elke vraag/i,'Vragen','Antwoorden'],[/begrip/i,'Begrippen','Uitleg'],[/hetzelfde betekent/i,'Woorden','Bijna hetzelfde'],
@@ -772,7 +772,7 @@ function itemHtml(it){
       h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABCDEF'[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
       break;
     case 'faded1':
-      h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p></div>`+vraag+
+      h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${ld.leestip}</p>`:''}</div>`+vraag+
         `<ol class="stappen">${it.stappen.map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`+contrastHtml(it)+
         `<div class="checkvraag"><b>Checkvraag:</b> ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
@@ -5569,6 +5569,28 @@ P({id:'L12.argumentatie',niv:12,dom:'L',sub:'kritisch',naam:'Argumentatiestructu
  'Een betoog noemt drie argumenten voor, en eindigt met: "Natuurlijk zijn er ook bezwaren, maar die wegen niet op tegen de voordelen." Wat ontbreekt er voor een sterke afweging?|de bezwaren worden niet genoemd of weerlegd|er worden veel te veel argumenten genoemd§Drie argumenten is prima.|er staat nergens een duidelijk standpunt§Er staat wel een standpunt. De bezwaren worden alleen niet uitgelegd.',
  'Wat is het verschil tussen een <b>pragmatisch</b> en een <b>principieel</b> argument?|pragmatisch: gevolgen of nut; principieel: waarden of rechten|pragmatisch is altijd sterker dan principieel, want het is concreet§Geen van beide is altijd sterker.|principieel is een drogreden, want waarden kun je niet bewijzen§Een principieel argument is geen drogreden. Het beroept zich op waarden.',
 ]);
+
+// Literaire reeks samen met Begrijpend Lezen (grote ronde 22-12, Top 5 punt 2).
+// Begrijpend Lezen heeft de lange verhalen en gedichten (thema "verhalen" en "literatuur").
+// Taal oefent de begrippen en noemt bij elk fictie-leerdoel één passend verhaal uit die reeks.
+// Alleen tekst, geen link: in de app staan geen links naar buiten.
+(function(){
+  const TIP={
+    'L1.fictie':'Lees ook "Waar is Knuf?" bij Begrijpend Lezen.',
+    'L2.fictie':'Bij Begrijpend Lezen staat "De kist op zolder".',
+    'L3.fictie':'Lees ook "Een broertje" bij Begrijpend Lezen. Hoe voelt de ik zich?',
+    'L4.fictie':'Lees ook "De schelp" bij Begrijpend Lezen. Dat verhaal heeft een les. Lees ook het gedicht "De stad gaat slapen".',
+    'L5.fictie':'Lees ook "De brug" bij Begrijpend Lezen. Zoek het begin, het probleem en de oplossing.',
+    'L6.fictie':'Lees ook "Omgekeerde dag" bij Begrijpend Lezen. Wie vertelt dat verhaal?',
+    'L7.fictie':'Lees ook "Invaller" bij Begrijpend Lezen. Bij welk genre past het, denk je?',
+    'L8.fictie':'Lees ook "Het kraslot" bij Begrijpend Lezen. Waarom doen de personages wat ze doen?',
+    'L9.fictie':'Lees ook "Twee stemmen" bij Begrijpend Lezen. Let op wie er vertelt en wanneer.',
+    'L10.fictie':'Lees ook het gedicht "November" bij Begrijpend Lezen. Wat is het thema?',
+    'L11.fictie':'Lees ook het gedicht "Moedertaal" bij Begrijpend Lezen. Let op de beeldspraak.',
+    'L12.fictie':'Lees ook het gedicht "Morgen ben ik achttien" bij Begrijpend Lezen. Let op de vorm.'
+  };
+  for(const [id,t] of Object.entries(TIP)) if(LD[id]) LD[id].leestip=t;
+})();
 
 // ===== Uitbreiding: extra leerdoelen woordenschat, spelling en grammatica/schrijven =====
 // Gekozen op basis van de referentieniveaus (1F–4F) en de doorstroomtoets: onderdelen die in de kerndoelen en toetsen terugkomen
