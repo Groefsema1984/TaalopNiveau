@@ -102,11 +102,11 @@ P({id:'L8.argumentatieschema',niv:8,dom:'L',sub:'kritisch',naam:'Argumentatie: e
   const telRonde=new WeakMap(), ontEsc=h=>String(h).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
   const telVoor=()=>{ if(typeof SES==='undefined'||!SES) return null; let t=telRonde.get(SES); if(!t){ t={}; telRonde.set(SES,t) } return t };
   if(typeof itemHtml==='function'){ const _itemHtmlKp=itemHtml;
-    itemHtml=function(it){ const h=_itemHtmlKp.apply(this,arguments);
+    itemHtml=function(it){
       if(it&&it.vorm==='koppel'&&SOORTEN[it.ld]&&!it._kpGeteld){ it._kpGeteld=true;
         const r=recent[it.ld]||(recent[it.ld]=[]); (it.paren||[]).forEach(p=>r.push(ontEsc(p[0]))); while(r.length>16) r.shift();
         const t=telVoor(); if(t) t[it.ld]=(t[it.ld]||0)+1 }
-      return h } }
+      return _itemHtmlKp.apply(this,arguments) } }
   const _vormenKp=vormen;
   vormen=function(ld){ const v=_vormenKp(ld); const t=SOORTEN[ld.id]&&telVoor();
     if(t&&SES.soort==='oefen'&&(t[ld.id]||0)>=2) return v.filter(x=>x!=='koppel'); return v };

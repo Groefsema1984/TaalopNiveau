@@ -238,9 +238,12 @@ if(/^#gsm=/.test(location.hash)){
 // ===== Taal op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 // Zusje van Rekenen op Niveau: dezelfde opbouw (12 niveaus, 4 domeinen, instaptoets, adaptief oefenen, taaltoets),
 // maar met eigen opslag-sleutels, zodat beide apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
-const TON_SERVER = "https://script.google.com/macros/s/AKfycbxNjvWWFi4xko4jLYir5TwT_I_bhh-DnLx7gWdl4HPxm6nqgyAD6_ZykpgL1HOnL67o/exec";   // de Google Apps Script web-app van Taal op Niveau (Sheet "Taal op Niveau – resultaten")
-const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '8520981709';
+// De oude Google Apps Script-server (Google Sheet) is uit: anoniem door ontwerp. Leerlingen gaan via het schoolkaartje
+// (scholenplatform, school.js) of het ouderaccount (gezin.js); beide staan in S.srv.
+// Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
+const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
+const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
+const BOUW = '8858df2bd1';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -405,17 +408,20 @@ function zetOutbox(l){ try{ localStorage.setItem(OUTBOX,JSON.stringify(l.slice(-
 function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.tijd=ev.tijd||Date.now(); const l=outbox(); l.push(ev); zetOutbox(l); planSync(4000,ev.t==='toets') }
 
 // ---------- server ----------
-const serverModus = ()=>!!DATA_ENDPOINT_URL||!!(S&&S.srv);   // S.srv: thuis met ouderaccount (gezin.js)
+const serverModus = ()=>OPN_ONLINE||!!DATA_ENDPOINT_URL||!!(S&&S.srv);
+// heeft dit account (of deze docent) een server om naar op te slaan? Een oud account van de Google-server niet meer: dat blijft op dit apparaat.
+const heeftServer = data => !!serverUrl(data);   // S.srv: thuis met ouderaccount (gezin.js)
 let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV, syncPoging=0, syncMislukt=0, serverVersie=0;
 // De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
 const SERVER_MIN = 3;
 // welke server: docentacties altijd naar de eigen server, leerlingacties naar die van het ouderaccount als dat gekoppeld is
 function serverUrl(data){ if(data&&data.docentcode!==undefined) return DATA_ENDPOINT_URL; return (S&&S.srv)||DATA_ENDPOINT_URL }
 async function api(actie,data,url){
-  let r; try{ r=await fetch(url||serverUrl(data),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
+  const doel=url||serverUrl(data); if(!doel) throw new Error('Dit account staat alleen op dit apparaat. Op school log je in met het kaartje van je leerkracht.');
+  let r; try{ r=await fetch(doel,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
-  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
+  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Probeer het later opnieuw: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
   serverVersie=j.sv||1; if(!j.ok){ const f=new Error(j.fout||'Serverfout'); f.status=r.status; throw f }
   // docentenscherm: gegevens die (deels) door leerlingen zijn ingevuld, kunnen nooit HTML of script worden
   return data&&data.docentcode!==undefined?ontsmet(j):j;
@@ -427,7 +433,7 @@ const SYNC_MIN_MS = 45000;
 const SYNC_KEY = KEY+'-sync';
 let syncGepland=0, syncNietVoor=0;
 function planSync(ms=4000,dringend=false){
-  if(!serverModus()||!S||!S.id||demoModus||S.demo) return;
+  if(!serverModus()||!heeftServer()||!S||!S.id||demoModus||S.demo) return;
   const nu=Date.now(); let wacht=ms; if(!dringend) wacht=Math.max(ms,SYNC_MIN_MS-(nu-syncPoging));
   wacht=Math.max(wacht,syncNietVoor-nu)+Math.floor(Math.random()*(dringend?800:3000));   // na een fout: eerst even wachten
   if(syncTimer&&syncGepland>nu&&syncGepland<=nu+wacht) return;                           // er staat al een eerdere opslag gepland
@@ -435,7 +441,7 @@ function planSync(ms=4000,dringend=false){
 }
 function laatstVerstuurd(){ try{ return +localStorage.getItem(SYNC_KEY)||0 }catch(e){ return 0 } }
 async function sync(){
-  if(!serverModus()||!S||!S.id||bezig||demoModus||S.demo) return;
+  if(!serverModus()||!heeftServer()||!S||!S.id||bezig||demoModus||S.demo) return;
   if(typeof navigator!=='undefined'&&navigator.onLine===false){ syncStatus='offline'; toonSync(); return }
   bezig=true; syncStatus='bezig'; syncPoging=Date.now(); toonSync();
   const alle=outbox(), evs=alle.slice(0,300); evs.forEach(e=>{ e.n=(e.n||0)+1 }); zetOutbox(alle);   // n > 1: al eens verstuurd
@@ -470,6 +476,7 @@ function toonSync(){ const el=$('#syncStatus'); if(el) el.innerHTML=syncLabel() 
 function oudsteNietVerstuurd(){ const l=outbox(); return l.length?Math.min(...l.map(e=>e.tijd||Date.now())):0 }
 function syncLabel(){
   if(!serverModus()) return '<span class="sync">Testmodus: alleen op dit apparaat</span>';
+  if(!heeftServer()) return '<span class="sync">Alleen op dit apparaat</span>';
   const n=outbox().length, oud=oudsteNietVerstuurd(), dag=oud&&Date.now()-oud>864e5;
   if(dag) return `<span class="sync fout" title="Maak verbinding met internet zodat je docent je werk ziet.">⚠ Werk sinds ${datumKort(oud)} nog niet verstuurd</span>`;
   if(syncStatus==='offline'||(typeof navigator!=='undefined'&&navigator.onLine===false)) return `<span class="sync offline" title="Alles wordt op deze iPad bewaard en verstuurd zodra er weer internet is.">Offline · je werk is veilig${n?` (${n} wacht)`:''}</span>`;
@@ -8758,33 +8765,45 @@ P({id:'L8.argumentatieschema',niv:8,dom:'L',sub:'kritisch',naam:'Argumentatie: e
 // Binnen een set heeft elke linkerkant precies één goede partner. De zinnen komen niet als meerkeuzevraag voor.
 (function(){
   // Per leerdoel vier soorten, met per soort vier zinnen. Elke koppelvraag kiest per soort één zin,
-  // en bij voorkeur een zin die het kind kort geleden niet heeft gezien. Zo komt dezelfde set niet terug in één ronde.
+  // en bij voorkeur een zin die het kind kort geleden niet heeft gezien (bijgehouden bij het tonen).
   // De signaalwoorden bij L7.standpunt komen niet in de meerkeuzevragen voor.
   const SOORTEN={
     'L7.standpunt':{vraag:'Wat volgt er na dit signaalwoord? Koppel ze.',soorten:{
-      'een argument':['immers','aangezien','vanwege','gezien'],
-      'een conclusie':['samengevat','concluderend','al met al','alles bij elkaar'],
-      'een tegenstelling':['echter','toch','daarentegen','desondanks'],
-      'een voorbeeld':['zoals','denk maar aan','onder meer','ter illustratie']}},
+      'een argument':['immers','aangezien','vanwege','gezien','omdat','want','namelijk','ten eerste'],
+      'een conclusie':['samengevat','concluderend','al met al','alles bij elkaar','dus','daarom','kortom','om die reden'],
+      'een tegenstelling':['echter','toch','daarentegen','desondanks','maar','hoewel','aan de andere kant','ondanks dat'],
+      'een voorbeeld':['zoals','denk maar aan','onder meer','ter illustratie','bijvoorbeeld','neem nou','een voorbeeld hiervan is','bij wijze van voorbeeld']}},
     'L8.tekstsoort':{vraag:'Uit welke tekstsoort komt dit stukje? Koppel ze.',soorten:{
-      'uiteenzetting':['Een kiezel wordt rond doordat water hem jarenlang langs andere stenen schuurt.','Een bij vertelt met een dansje aan andere bijen waar bloemen staan.','Een egel rolt zich op tot een bal als hij schrikt. Zijn stekels beschermen hem dan.','Een maan draait rond een planeet, zoals onze maan rond de aarde draait.'],
-      'betoog':['De gemeente moet de bibliotheek in het weekend openen. Veel kinderen hebben alleen dan tijd.','Elke klas moet een plant krijgen, want planten maken de lucht frisser.','Scholen moeten later beginnen, want tieners worden \'s ochtends moeilijk wakker.','Supermarkten moeten stoppen met plastic tasjes, want die komen vaak in zee terecht.'],
-      'beschouwing':['Sommigen willen meer parkeerplekken, anderen juist meer groen. Er is voor allebei iets te zeggen.','Een uniform op school heeft voordelen, zoals gelijkheid, en nadelen, zoals kosten. Wat weegt zwaarder?','Een huisdier geeft plezier, maar kost ook tijd en geld. Er zijn voor- en nadelen.','Thuiswerken scheelt reistijd, maar je ziet je collega\'s minder. Het heeft twee kanten.'],
-      'recensie':['Het nieuwe album klinkt fris, maar de teksten zijn soms wat flauw.','Het pretpark is groot, maar de wachtrijen zijn veel te lang. Een aanrader voor doordeweeks.','Vijf sterren voor deze strip: spannend en mooi getekend.','Een saaie film: na tien minuten keek ik al op mijn telefoon. Twee sterren.']}},
+      'uiteenzetting':['Een kiezel wordt rond doordat water hem jarenlang langs andere stenen schuurt.','Een bij vertelt met een dansje aan andere bijen waar bloemen staan.','Een egel rolt zich op tot een bal als hij schrikt. Zijn stekels beschermen hem dan.','Een maan draait rond een planeet, zoals onze maan rond de aarde draait.','Een regenboog ontstaat als zonlicht door regendruppels valt en in kleuren uiteenvalt.','Een vulkaan barst uit als hete, vloeibare steen uit de aarde omhoog wordt geperst.','Een kameel kan lang zonder water. Hij haalt vocht uit zijn eten.','Eb en vloed ontstaan doordat de maan aan het water van de zee trekt.'],
+      'betoog':['De gemeente moet de bibliotheek in het weekend openen. Veel kinderen hebben alleen dan tijd.','Elke klas moet een plant krijgen, want planten maken de lucht frisser.','Scholen moeten later beginnen, want tieners worden \'s ochtends moeilijk wakker.','Supermarkten moeten stoppen met plastic tasjes, want die komen vaak in zee terecht.','Elke school moet een moestuin hebben. Kinderen leren daar waar hun eten vandaan komt.',"Fietsers moeten 's avonds altijd licht voeren, want anders ziet niemand ze.",'De stad moet meer bankjes plaatsen, want ouderen willen onderweg kunnen rusten.','Snoep hoort niet in de schoolkantine. Het is slecht voor je tanden.'],
+      'beschouwing':['Sommigen willen meer parkeerplekken, anderen juist meer groen. Er is voor allebei iets te zeggen.','Een uniform op school heeft voordelen, zoals gelijkheid, en nadelen, zoals kosten. Wat weegt zwaarder?','Een huisdier geeft plezier, maar kost ook tijd en geld. Er zijn voor- en nadelen.','Thuiswerken scheelt reistijd, maar je ziet je collega\'s minder. Het heeft twee kanten.','Een telefoon op school kan handig zijn, maar hij leidt ook af. Wat is wijsheid?',"Thuiswerken scheelt reistijd, maar je mist je collega's. Beide kanten tellen mee.",'Een groot feest is gezellig, maar het kost veel geld. Daar denkt niet iedereen hetzelfde over.','Sommigen vinden huiswerk nuttig, anderen vinden het te veel. Er zijn goede redenen voor allebei.'],
+      'recensie':['Het nieuwe album klinkt fris, maar de teksten zijn soms wat flauw.','Het pretpark is groot, maar de wachtrijen zijn veel te lang. Een aanrader voor doordeweeks.','Vijf sterren voor deze strip: spannend en mooi getekend.','Een saaie film: na tien minuten keek ik al op mijn telefoon. Twee sterren.','Het boek begint traag, maar het einde is erg spannend. Zeker lezen!','Deze game ziet er prachtig uit, alleen zijn de levels te kort.','Drie sterren voor dit restaurant: lekker eten, maar wel erg luidruchtig.','De voorstelling was grappig en de acteurs speelden sterk. Echt een aanrader.']}},
     'L8.argumentatieschema':{vraag:'Wat zie je in deze argumentatie? Koppel ze.',soorten:{
-      'enkelvoudig':['Kom naar de markt, want er is veel te zien.','Lees elke dag even, want lezen maakt je woordenschat groter.','Neem een fles water mee, want het wordt vandaag warm.','Ga op de fiets naar school, want dan ben je er sneller.'],
-      'meervoudig':['Kom naar de markt: er is veel te zien en het eten is lekker.','Lees elke dag even. Je leert er nieuwe woorden van. Ook ontspan je ervan.','Neem een fles water mee. Het wordt warm. Ook is water onderweg duur.','Ga op de fiets naar school. Je bent er dan sneller. Bovendien beweeg je meer.'],
-      'onderschikkend':['Kom naar de markt, want er is veel te zien. Er staan namelijk honderd kraampjes.','Lees elke dag even, want je leert nieuwe woorden. In boeken staan namelijk woorden die je in gesprekken weinig hoort.','Neem een fles water mee, want het wordt warm. De weerman voorspelt namelijk dertig graden.','Ga op de fiets naar school, want je beweegt dan meer. Je fietst namelijk elke dag een halfuur.'],
-      'tegenargument weerlegd':['Kom naar de markt. Sommigen vinden het er te druk, maar \'s ochtends is het rustig.','Lees elke dag even. Je denkt misschien dat je geen tijd hebt, maar tien minuten is al genoeg.','Neem een fles water mee. Je vindt het misschien zwaar, maar een kleine fles weegt bijna niets.','Ga op de fiets naar school. Sommigen vinden het te ver, maar het is maar tien minuten.']}}
+      'enkelvoudig':['Kom naar de markt, want er is veel te zien.','Lees elke dag even, want lezen maakt je woordenschat groter.','Neem een fles water mee, want het wordt vandaag warm.','Ga op de fiets naar school, want dan ben je er sneller.','Doe je jas aan, want het regent.','Ga vroeg slapen, want morgen is de toets.','Kom op tijd, want de bus wacht niet.','Eet een appel, want fruit is gezond.'],
+      'meervoudig':['Kom naar de markt: er is veel te zien en het eten is lekker.','Lees elke dag even. Je leert er nieuwe woorden van. Ook ontspan je ervan.','Neem een fles water mee. Het wordt warm. Ook is water onderweg duur.','Ga op de fiets naar school. Je bent er dan sneller. Bovendien beweeg je meer.','Doe je jas aan. Het regent en het waait hard.','Ga vroeg slapen. Morgen is de toets. Ook moet je vroeg op.','Kom op tijd: de bus wacht niet en de eerste les is belangrijk.','Eet een appel. Fruit is gezond. Bovendien zit je er lang vol van.'],
+      'onderschikkend':['Kom naar de markt, want er is veel te zien. Er staan namelijk honderd kraampjes.','Lees elke dag even, want je leert nieuwe woorden. In boeken staan namelijk woorden die je in gesprekken weinig hoort.','Neem een fles water mee, want het wordt warm. De weerman voorspelt namelijk dertig graden.','Ga op de fiets naar school, want je beweegt dan meer. Je fietst namelijk elke dag een halfuur.','Doe je jas aan, want het regent. De weerman zei namelijk dat het de hele dag nat blijft.','Ga vroeg slapen, want morgen is de toets. Met genoeg slaap kun je namelijk beter nadenken.','Kom op tijd, want de bus wacht niet. De chauffeur moet namelijk een strak schema volgen.','Eet een appel, want fruit is gezond. Er zitten namelijk veel vitamines in.'],
+      'tegenargument weerlegd':['Kom naar de markt. Sommigen vinden het er te druk, maar \'s ochtends is het rustig.','Lees elke dag even. Je denkt misschien dat je geen tijd hebt, maar tien minuten is al genoeg.','Neem een fles water mee. Je vindt het misschien zwaar, maar een kleine fles weegt bijna niets.','Ga op de fiets naar school. Sommigen vinden het te ver, maar het is maar tien minuten.','Doe je jas aan. Je vindt hem misschien lelijk, maar je blijft er wel droog door.','Ga vroeg slapen. Je denkt misschien dat je nog niet moe bent, maar je slaapt sneller in dan je denkt.','Kom op tijd. Sommigen zeggen dat een paar minuten niet uitmaakt, maar de bus vertrekt precies op tijd.','Eet een appel. Je vindt snoep misschien lekkerder, maar een appel geeft je langer energie.']}}
   };
   const recent={};   // per leerdoel: de zinnen van de laatste koppelvragen
   for(const [id,k] of Object.entries(SOORTEN)){ const ld=LD[id]; if(!ld) continue;
     const soorten=Object.entries(k.soorten);
     ld.koppel=(v,rng)=>{ const r=recent[id]||(recent[id]=[]);
       const paren=soorten.map(([rechts,links])=>{ const vers=links.filter(z=>!r.includes(z)); const z=rng.pick(vers.length?vers:links); return [z,rechts] });
-      paren.forEach(p=>{ r.push(p[0]) }); while(r.length>12) r.shift();
       return {vraag:k.vraag,paren:rng.shuffle(paren.map(p=>[esc(p[0]),esc(p[1])]))} };
     ld.koppelParen=[].concat(...soorten.map(([rechts,links])=>links.map(z=>[esc(z),esc(rechts)]))) }
+  // Pas als de koppelvraag echt in beeld komt, telt hij mee: de zinnen gaan dan in "recent" en de ronde telt hem.
+  // Per oefenronde hoogstens 2 koppelvragen per leerdoel. Met 4 zinnen per soort zie je in één ronde dan nooit een zin twee keer.
+  const telRonde=new WeakMap(), ontEsc=h=>String(h).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  const telVoor=()=>{ if(typeof SES==='undefined'||!SES) return null; let t=telRonde.get(SES); if(!t){ t={}; telRonde.set(SES,t) } return t };
+  if(typeof itemHtml==='function'){ const _itemHtmlKp=itemHtml;
+    itemHtml=function(it){
+      if(it&&it.vorm==='koppel'&&SOORTEN[it.ld]&&!it._kpGeteld){ it._kpGeteld=true;
+        const r=recent[it.ld]||(recent[it.ld]=[]); (it.paren||[]).forEach(p=>r.push(ontEsc(p[0]))); while(r.length>16) r.shift();
+        const t=telVoor(); if(t) t[it.ld]=(t[it.ld]||0)+1 }
+      return _itemHtmlKp.apply(this,arguments) } }
+  const _vormenKp=vormen;
+  vormen=function(ld){ const v=_vormenKp(ld); const t=SOORTEN[ld.id]&&telVoor();
+    if(t&&SES.soort==='oefen'&&(t[ld.id]||0)>=2) return v.filter(x=>x!=='koppel'); return v };
 })();
 
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
@@ -9572,7 +9591,7 @@ async function herstelAccount(){
   catch(e){ melding(esc(e.message)) }
 }
 function kiesKlas(){ const k=$('#kKlas').value; if(!KLASSEN.includes(k)){ melding('Kies je groep of klas.'); return } S.klas=k; S.klasU=Date.now(); bewaar(); go(S.niv?'home':'instapIntro') }
-function uitloggen(){ if(!confirm(S&&S.school?'Weet je zeker dat je wilt uitloggen? Met de inlogcode van je kaartje kom je later weer binnen.':S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
+function uitloggen(){ if(!confirm(S&&S.school?'Weet je zeker dat je wilt uitloggen? Met de inlogcode van je kaartje kom je later weer binnen.':S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':!heeftServer()?'Let op: dit account staat alleen op dit apparaat. Na uitloggen is je voortgang weg en kun je die niet meer terughalen. Wil je toch uitloggen?':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
 
 const SCHERMEN = {
 // welkom (voorpagina) en inloggen staan in voorpagina.js
@@ -9678,10 +9697,10 @@ account(){
    ${S.gezin?`<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · thuis met ouderaccount</p>
    <p class="klein zacht">Naam en groep past je ouder aan op <a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">op-niveau.nl</a>.${S.toegang&&S.toegang.tot?' Abonnement loopt tot '+datumKort(S.toegang.tot)+'.':''}</p>`:
    `<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · <a href="#" onclick="go('klasKiezen');return false">groep of klas wijzigen</a></p>
-   <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
-   <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
+   ${heeftServer()?`<p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
+   <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`:`<p class="klein zacht">Dit account staat alleen op dit apparaat. Op school log je in met het kaartje van je leerkracht; thuis met de koppellink van je ouder.</p>`}`}
    <p>${syncLabel()}</p>${syncStatus==='fout'&&syncFout?`<p class="klein zacht">Reden: ${esc(syncFout)}</p>`:''}
-   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetRegelkaart(!S.regelkaart)">${S.regelkaart?'Regelkaart uitzetten':'Regelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${steunKaart()}${installLink()}</div>`;
+   <div class="voet" style="justify-content:flex-start">${heeftServer(S)?`<button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button>`:''}<button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetRegelkaart(!S.regelkaart)">${S.regelkaart?'Regelkaart uitzetten':'Regelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${steunKaart()}${installLink()}</div>`;
 },
 quiz(){ return quizHtml() },
 uitslag(p){ return p.html },
@@ -9984,7 +10003,7 @@ function gezinBeginschermUitleg(){
 async function gezinStart(){
   const sl=GEZIN_SLEUTEL, code=sl?'':$('#gzCode').value.trim();
   if(!sl&&code.replace(/[^A-Za-z0-9]/g,'').length!==8){ melding('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
-  if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder. Doorgaan?')) return;
+  if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder.'+(heeftServer(S)?'':' Let op: je oude voortgang staat alleen op dit apparaat. Na inloggen is die voorgoed weg.')+' Doorgaan?')) return;
   const btn=$('#gzStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     const demo=!!j.demo||j.naam==='Demo', leeg=demo&&GEZIN_OPNIEUW;   // schooldemo opnieuw: de oude stand van de server niet terugzetten
@@ -10038,7 +10057,7 @@ const schoolUrl = ()=>SCHOOL_AAN&&GEZIN.url?GEZIN.url.replace(/\/$/,'')+'/functi
 async function schoolInloggen(){
   const code=$('#sCode').value.trim();
   if(code.replace(/[^A-Za-z0-9]/g,'').length<10){ melding('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.'); return }
-  if(S&&S.id&&!S.school&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door je schoolaccount. Doorgaan?')) return;
+  if(S&&S.id&&!S.school&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door je schoolaccount.'+(heeftServer(S)?'':' Let op: je oude voortgang staat alleen op dit apparaat. Na inloggen is die voorgoed weg.')+' Doorgaan?')) return;
   const btn=$('#sStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const url=schoolUrl(), j=await api('activeer',{code},url);
     const eigenNaam=S&&S.school&&S.id===j.id&&S.eigenNaam?S.eigenNaam:'';
@@ -10966,7 +10985,7 @@ function apparaatStem(t,tempo){
 }
 async function stemSleutel(t){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('roos|'+t)); return [...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('') }
 async function stemRoos(t){
-  if(STEM.uit||!serverModus()||t.length>400||!window.crypto||!crypto.subtle) return false;
+  if(STEM.uit||!DATA_ENDPOINT_URL||t.length>400||!window.crypto||!crypto.subtle) return false;
   try{
     const k=await stemSleutel(t), url='https://stem.taal-op-niveau.local/'+k; let blob=null, cache=null;
     try{ cache=await caches.open('ton-stem'); const hit=await cache.match(url); if(hit) blob=await hit.blob() }catch(e){}
@@ -10986,7 +11005,7 @@ async function stemRoos(t){
 async function docStem(aan){
   if(DOC.data&&DOC.data.lokaal){ melding('Dit werkt alleen met de server.'); return }
   try{ DOC.stem=await api('steminstelling',Object.assign({docentcode:DOC.code},aan===undefined?{}:{aan})); if(aan!==undefined){ STEM.uit=!aan } go('docentStem') }
-  catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+  catch(e){ melding(/Onbekende actie/i.test(e.message)?'De server kent dit nog niet. Meld het via info@op-niveau.nl.':esc(e.message)) }
 }
 SCHERMEN.docentStem=function(){
   const s=DOC.stem||{}; const pct=s.max?Math.round(100*s.gebruikt/s.max):0;
@@ -11003,7 +11022,7 @@ let DOC={code:'',data:null,klas:''};
 function metStaat(st,f){ const oud=S; S=Object.assign(nieuweStaat(),st); try{ return f() } finally { S=oud } }
 
 SCHERMEN.docentLogin=function(){
-  if(gsMaster()&&serverModus()&&!DOC.data&&!DOC.masterBezig){ DOC.masterBezig=true; setTimeout(()=>masterIn(gsMasterCode(),true),0) }
+  if(gsMaster()&&DATA_ENDPOINT_URL&&!DOC.data&&!DOC.masterBezig){ DOC.masterBezig=true; setTimeout(()=>masterIn(gsMasterCode(),true),0) }
   return `<div class="wrap" style="max-width:520px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Docent</span><h2 style="margin:6px 0 10px">Docentendashboard</h2>
    ${serverModus()?`<label class="label">Docentcode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop vol" onclick="docentIn()">Inloggen</button></div>`:
    `<p class="zacht">Testmodus: er is nog geen server ingesteld. Je ziet alleen de leerling op dit apparaat.</p><div class="voet"><button class="knop vol" onclick="docentLokaal()">Bekijk leerling op dit apparaat</button></div>
@@ -11014,13 +11033,15 @@ async function docentIn(){
   const code=$('#dCode')?$('#dCode').value.trim():''; if(!code) return;
   if(/^demo$/i.test(code)) return docentDemo();
   if(await gsMasterIn(code)) return masterIn(gsMasterCode(),false);
+  // de oude Google-server is uit: het docentoverzicht van school komt via het scholendashboard van Op Niveau
+  if(!DATA_ENDPOINT_URL){ melding('Deze docentcode kennen we niet. Het overzicht van je klas staat in het dashboard voor scholen van Op Niveau.'); return }
   try{ const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; go('docent') }catch(e){ melding(esc(e.message)) }
 }
 // master-ontwikkelaarscode (master.js): ontwikkelaarsmodus aan en, als de server de code kent, het docentendashboard
 // auto = vanzelf ingelogd met de opgeslagen code: dan de ontwikkelaarsmodus niet opnieuw aanzetten
 async function masterIn(code,auto){
   if(!DEV&&!auto){ if(!devZetAan()){ melding('Opslaan lukt niet op dit apparaat.'); return } location.hash=serverModus()?'#docent':''; location.reload(); return }
-  if(!serverModus()) return go(DEV?'dev':'docentLogin');
+  if(!serverModus()||!DATA_ENDPOINT_URL) return go(DEV?'dev':'docentLogin');   // het masteroverzicht van de oude Google-server bestaat niet meer
   try{ const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; go('docent') }
   catch(e){ go(DEV?'dev':'docentLogin'); melding((DEV?'Ontwikkelaarsmodus staat aan. ':'')+'Docentendashboard: '+esc(e.message)+' (zet MASTER_CODE in de scripteigenschappen van de server).') }
 }
@@ -11139,7 +11160,7 @@ function analyseCsv(){ download('itemanalyse-'+vandaag()+'.csv',['leerdoel;nivea
 const VORMNAAM={open:'Zelf schrijven',mc:'Meerkeuze',sab:'Saboteur',tik:'Woorden aantikken',volgorde:'Volgorde',koppel:'Koppel',v3:'Drie antwoorden',faded1:'Voorbeeld (fase 1)',faded2:'Invuloefening (fase 2)'};
 function sjabloonHtml(){
   if(DOC.data&&DOC.data.lokaal) return '<div class="kaart"><p class="zacht">De automatische kwaliteitscontrole werkt met de gegevens van alle leerlingen in de Sheet. In de lokale test is die niet beschikbaar.</p></div>';
-  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Staat de nieuwste Code.gs in Apps Script (Implementeren › Nieuwe versie)?</p></div>';
+  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Probeer het later opnieuw of meld het via info@op-niveau.nl.</p></div>';
   const rang={Verdacht:0,Geblokkeerd:1,'Werkt goed':3,Actief:2,'Te weinig gegevens':4};
   const l=DOC.sj.filter(x=>x.Sjabloon).sort((a,b)=>(rang[a.Status]??4)-(rang[b.Status]??4)||(b.Pogingen||0)-(a.Pogingen||0));
   const tel=st=>l.filter(x=>x.Status===st).length;
@@ -11158,7 +11179,7 @@ async function zetSjabloon(sj,status){
 // Instructiegroepjes: leerlingen met dezelfde denkfout samen, plus per leerling de eigen denkfouten.
 function instructieGroepjesHtml(d){
   const m=(d.topmisc||[]).filter(t=>t.wie&&t.wie.length);
-  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra Code.gs is bijgewerkt (nieuwe versie implementeren).</p>':'';
+  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra de server is bijgewerkt.</p>':'';
   const groepen=m.filter(t=>t.wie.length>=2).slice(0,6);
   const perLl={}; m.forEach(t=>t.wie.forEach(w=>{ (perLl[w.id]=perLl[w.id]||{naam:w.naam,mis:[]}).mis.push({naam:t.naam,keer:w.keer}) }));
   const ll=Object.values(perLl).sort((a,b)=>String(a.naam).localeCompare(String(b.naam)));
@@ -11170,7 +11191,7 @@ function instructieGroepjesHtml(d){
 // ---------- terugblik van vandaag: de drie meest gemaakte denkfouten, met een uitlegopgave voor op het bord ----------
 function serverMeldingHtml(){
   if(!serverModus()||!serverVersie||serverVersie>=SERVER_MIN) return '';
-  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Plak de nieuwe <code>server/Code.gs</code> in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarna bij Projectinstellingen › Scripteigenschappen je docentcode als <code>DOCENT_CODE</code>, dan blijft die bij volgende updates staan. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
+  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Sommige onderdelen werken pas na een update van de server. Meld het via info@op-niveau.nl. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
 }
 function terugblikHtml(d){
   if(!d.topmiscVandaag) return '';   // oude server
@@ -11586,7 +11607,7 @@ SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<
 // ----- docent: rapportage -----
 async function docEffect(){
   if(DOC.data&&DOC.data.lokaal){ melding('De rapportage werkt alleen met de server.'); return }
-  try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+  try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'De server kent dit nog niet. Meld het via info@op-niveau.nl.':esc(e.message)) }
 }
 const METING_WEINIG = 15;   // onder zoveel leerlingen met beide metingen: voorzichtig met de groeimaat
 SCHERMEN.docentEffect=function(){
@@ -11662,8 +11683,8 @@ if(DEV){
 }
 
 // Taal op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
-// Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
-// server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
+// Contact: er is geen formulierserver meer (de oude Google-server is uit, anoniem door ontwerp). Het bericht gaat via het
+// eigen mailprogramma naar CONTACT_MAIL, met de tekst al ingevuld. Alleen tests (TON_ENDPOINT) gebruiken nog de oude server.
 // Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
 const CONTACT_APP = 'taal';
 const CONTACT_MAIL = 'info@op-niveau.nl';
@@ -11681,12 +11702,12 @@ SCHERMEN.contact = function(){
      <label class="label" for="cRol">Ik ben</label>
      <select id="cRol">${opt('','Kies…')}${opt('ouder','Ouder of verzorger')}${opt('leerkracht','Leerkracht of docent')}${opt('schoolleiding','Schoolleiding of bestuur')}${opt('leerling','Leerling')}${opt('anders','Iets anders')}</select>
      <label class="label" for="cNaam">Naam</label><input type="text" id="cNaam" autocomplete="name" maxlength="60" value="${S&&S.naam?esc(S.naam):''}">
-     <label class="label" for="cMail">E-mailadres <span class="zacht">(om u te antwoorden)</span></label><input type="email" id="cMail" autocomplete="email" maxlength="120" inputmode="email">
+     ${DATA_ENDPOINT_URL?`<label class="label" for="cMail">E-mailadres <span class="zacht">(om u te antwoorden)</span></label><input type="email" id="cMail" autocomplete="email" maxlength="120" inputmode="email">`:''}
      <label class="label" for="cOnderwerp">Onderwerp</label><input type="text" id="cOnderwerp" maxlength="120">
      <label class="label" for="cBericht">Bericht</label><textarea id="cBericht" rows="6" maxlength="3000"></textarea>
      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Laat dit leeg <input type="text" id="cWebsite" tabindex="-1" autocomplete="off"></label></div>
-     <p class="zacht klein" style="margin:12px 0 0">We gebruiken uw naam en e-mailadres alleen om dit bericht te beantwoorden. Na afhandeling worden ze binnen twaalf maanden gewist. Leerlingen: vraag het eerst aan je ouder of leerkracht.</p>
-     <div class="voet"><button class="knop vol" id="cKnop" type="submit">Verstuur bericht</button></div>
+     <p class="zacht klein" style="margin:12px 0 0">${DATA_ENDPOINT_URL?'We gebruiken uw naam en e-mailadres alleen om dit bericht te beantwoorden. Na afhandeling worden ze binnen twaalf maanden gewist.':'Uw bericht gaat via uw eigen mailprogramma naar '+CONTACT_MAIL+'. Wij slaan niets op in de app.'} Leerlingen: vraag het eerst aan je ouder of leerkracht.</p>
+     <div class="voet"><button class="knop vol" id="cKnop" type="submit">${DATA_ENDPOINT_URL?'Verstuur bericht':'Open mijn mailprogramma'}</button></div>
     </form></div>
     <p class="mid zacht klein" style="margin-top:16px">Liever mailen? <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a></p>
     <p class="mid"><a href="#" onclick="go(S&&S.niv?'home':'welkom');return false">← Terug</a></p></div>${VOET()}`;
@@ -11696,16 +11717,20 @@ function contactMailto(v){
   const tekst = `${v.bericht}\n\n${v.naam}${v.rol?' ('+v.rol+')':''}`;
   return `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(v.onderwerp||'Vraag over '+(CONTACT_APP==='taal'?'Taal':'Rekenen')+' op Niveau')}&body=${encodeURIComponent(tekst)}`;
 }
+function openMail(url){ location.href=url }   // los, zodat de test het kan nabootsen
 async function contactVerstuur(e){
   if(e) e.preventDefault();
-  const v = { rol:$('#cRol').value, naam:$('#cNaam').value.trim(), email:$('#cMail').value.trim(), onderwerp:$('#cOnderwerp').value.trim(), bericht:$('#cBericht').value.trim() };
+  const v = { rol:$('#cRol').value, naam:$('#cNaam').value.trim(), email:$('#cMail')?$('#cMail').value.trim():'', onderwerp:$('#cOnderwerp').value.trim(), bericht:$('#cBericht').value.trim() };
   if(!v.rol){ melding('Kies wie u bent.'); return }
   if(v.naam.length<2){ melding('Vul uw naam in.'); return }
-  if(!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v.email)){ melding('Vul een geldig e-mailadres in, dan kunnen we u antwoorden.'); return }
+  if(DATA_ENDPOINT_URL&&!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v.email)){ melding('Vul een geldig e-mailadres in, dan kunnen we u antwoorden.'); return }
   if(v.bericht.length<5){ melding('Vul uw bericht in.'); return }
   const knop=$('#cKnop'); knop.disabled=true; knop.textContent='Bezig met versturen…';
   try{
-    if(!DATA_ENDPOINT_URL) throw new Error('geen server');
+    if(!DATA_ENDPOINT_URL){   // geen formulierserver (anoniem door ontwerp): het bericht gaat via uw eigen mailprogramma naar info@
+      knop.disabled=false; knop.textContent='Open mijn mailprogramma'; openMail(contactMailto(v));
+      const oud=$('#mailHint'); if(oud) oud.remove();
+      $('#contactKaart').insertAdjacentHTML('beforeend',`<div class="fb hint" id="mailHint" style="margin-top:16px"><b>Uw mailprogramma gaat open.</b><p>Uw tekst staat er al in. Gaat het niet open? Mail dan naar <a href="${esc(contactMailto(v))}">${esc(CONTACT_MAIL)}</a>.</p></div>`); return }
     await api('contact', Object.assign({app:CONTACT_APP, website:$('#cWebsite').value, ms:Date.now()-contactStart}, v), DATA_ENDPOINT_URL);
     $('#contactKaart').innerHTML=`<div class="mid"><div class="groot">✉️</div><h2 style="margin-top:0">Bedankt voor uw bericht</h2>
       <p>We hebben het goed ontvangen en antwoorden zo snel mogelijk op <b>${esc(v.email)}</b>.</p>
@@ -11890,7 +11915,8 @@ SCHERMEN.inloggen = function () {
    <h1>Inloggen</h1><p class="zacht vplead">Kies hoe je wilt inloggen.</p>
    ${tegels.length ? `<div class="vptegels">${tegels.join('')}</div>` : ''}
    <div class="welkom-grid" id="aanmelden" style="margin-top:22px">
-   ${serverModus() ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
+   ${serverModus()&&!DATA_ENDPOINT_URL ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
+    <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuw apparaat, of de app opnieuw geopend? Log op school opnieuw in met het kaartje van je leerkracht. Thuis open je de koppellink van je ouder.</p></div>` : serverModus() ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
     <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuw apparaat, of de app opnieuw geopend? Vul je leerling-ID en herstelcode in. Je voortgang komt terug.</p>
     <label class="label" for="hId">Leerling-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. K1-K7QM">
     <label class="label" for="hCode">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6" onkeydown="if(event.key==='Enter')herstelAccount()">
