@@ -52,7 +52,7 @@ function WOORDENLIJN(niv,soort,regels){
     vraag:v=>v.modus==='gebruik'?`In welke zin is <b>${esc(v.e.w)}</b> goed gebruikt?${vakTekst(v.e)}`
       :v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e,v.z)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(vol(v.z||v.e.zin,v.e.w))}</i>`,
     opties:v=>v.modus==='gebruik'
-      ?[[esc(v.goedZin),true]].concat(v.f.map(z=>[esc(z),false,`In deze zin klopt "${esc(v.e.w)}" niet. Het woord betekent: ${esc(v.e.bet)}.`,'woord']))
+      ?[[esc(v.goedZin),true]].concat(v.f.map(z=>[esc(z),false,`In deze zin klopt "${esc(v.e.w)}" niet. Het woord betekent: ${esc(HB(v.e.bet))}.`,'woord']))
       :v.modus==='zin'
       ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Zoek het woord met deze betekenis. ${esc(v.e.bet.charAt(0).toUpperCase()+v.e.bet.slice(1))}.`,'woord']))
       :[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'])),
