@@ -590,3 +590,6 @@ body.filmopen{overflow:hidden}
 .lmgoed{font-weight:700}
 .lmstap{margin:10px 0}
 .lmknoppen{margin:6px 0 10px}
+
+/* Kleine tekst minstens 4,5:1 contrast (WCAG 1.4.3, adviesrapport 22-12) */
+.vpslimey{color:#A8520F}
