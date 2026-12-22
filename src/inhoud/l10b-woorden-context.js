@@ -87,7 +87,7 @@ WL_CTX([
  'interpreteren|Mama fronst. Hoe moet ik die blik ~?|Je kunt dit gedicht op twee manieren ~.|Ik ga mijn schoenen interpreteren.|De hond gaat in zijn mand interpreteren.',
  'motiveren|Kun je je keuze ~?|Bij een betoog moet je je standpunt ~.|Ik ga mijn boterham motiveren met kaas.|Motiveren betekent iets zeggen zonder reden.',
  'samenhang|In een goed verhaal is er ~ tussen begin, midden en eind.|In een tekst zonder ~ springt de schrijver van de hak op de tak.|Er is samenhang als elke zin over iets anders gaat.|Ik heb samenhang op mijn knie geplakt.',
- 'doelgroep|Een kinderboek heeft een andere ~ dan een krant.|Schrijf in woorden die bij je ~ passen.|De doelgroep van een boek is de schrijver zelf.|Ik scoor een doelgroep bij voetbal.',
+ 'doelgroep|Dit boek is voor kinderen van acht. Zij zijn de ~.|Schrijf in woorden die bij je ~ passen.|De doelgroep van een boek is het aantal bladzijden.|Ik scoor een doelgroep bij voetbal.',
  'tekstdoel|Een recept heeft als ~ dat je iets kunt maken.|Bepaal eerst het ~ van de tekst.|Het tekstdoel van een verhaal is het aantal bladzijden.|Ik eet een tekstdoel bij de lunch.',
  'objectief|Een nieuwsbericht moet ~ zijn.|Probeer ~ te vertellen wat er gebeurde.|Ik vind het objectief de mooiste film ooit.|De objectief rent over het schoolplein.',
  'relevant|Dit plaatje is niet ~ voor je werkstuk.|Een ~ voorbeeld past bij het onderwerp.|Mijn lievelingskleur is relevant voor een werkstuk over vulkanen.|Ik zet de relevant in de koelkast.',
