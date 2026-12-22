@@ -1266,6 +1266,7 @@ VINDT_IK | Staat | Tegenwoordige tijd: zoek het onderwerp. Bij ik schrijf je de 
 VTD_GEWORDEN | Aangepast geworden | Aangepast geworden klopt niet.
 WEEKDAGEN_MAANDEN | Maandag | Op Maandag ga ik zwemmen.
 WEEKDAGEN_MAANDEN | Mei | Mijn verjaardag is in Mei.
+WEEKDAGEN_MAANDEN | November | Lees ook de gedichten "November" en "Morgen ben ik achttien" bij Begrijpend Lezen. Zoek de personificaties in "November" en let op de vorm van "Morgen ben ik ac
 WEEKDAGEN_MAANDEN | November | Lees ook het gedicht "November" bij Begrijpend Lezen. Wat is het thema?
 WEEKDAGEN_MAANDEN | Zaterdag | 2 Zaterdag maakten ze de eerste lange rit.
 WERD_VERWAARLOOST | is gisteren bezorgt | 1 Het pakketje is gisteren bezorgt.

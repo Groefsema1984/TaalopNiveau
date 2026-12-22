@@ -243,7 +243,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '633e07fe01';
+const BOUW = 'fabe2ddc03';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -726,7 +726,7 @@ function leeropdrachtHtml(it){
       const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`:'';
       vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is: ${ld.antw?esc(goed):goed}</b></p>`:''}` }
   }catch(e){ vb='' }
-  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${ld.leestip}</p>`:''}${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${esc(ld.leestip)}</p>`:''}${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
 }
 // koppelen: kopjes boven de twee rijtjes, passend bij wat erin staat (ronde 12). Een koppel-definitie mag zelf kop:[links,rechts] meegeven.
 const KOP_TITELS=[[/elke vraag/i,'Vragen','Antwoorden'],[/begrip/i,'Begrippen','Uitleg'],[/hetzelfde betekent/i,'Woorden','Bijna hetzelfde'],
@@ -772,7 +772,7 @@ function itemHtml(it){
       h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABCDEF'[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
       break;
     case 'faded1':
-      h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${ld.leestip}</p>`:''}</div>`+vraag+
+      h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${esc(ld.leestip)}</p>`:''}</div>`+vraag+
         `<ol class="stappen">${it.stappen.map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`+contrastHtml(it)+
         `<div class="checkvraag"><b>Checkvraag:</b> ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
@@ -5574,20 +5574,19 @@ P({id:'L12.argumentatie',niv:12,dom:'L',sub:'kritisch',naam:'Argumentatiestructu
 // Begrijpend Lezen heeft de lange verhalen en gedichten (thema "verhalen" en "literatuur").
 // Taal oefent de begrippen en noemt bij elk fictie-leerdoel één passend verhaal uit die reeks.
 // Alleen tekst, geen link: in de app staan geen links naar buiten.
+// L7 (genres) en L12 (stromingen) krijgen geen tip: de reeks heeft daar geen passende tekst (keuring 16, 22-12).
 (function(){
   const TIP={
-    'L1.fictie':'Lees ook "Waar is Knuf?" bij Begrijpend Lezen.',
-    'L2.fictie':'Bij Begrijpend Lezen staat "De kist op zolder".',
-    'L3.fictie':'Lees ook "Een broertje" bij Begrijpend Lezen. Hoe voelt de ik zich?',
-    'L4.fictie':'Lees ook "De schelp" bij Begrijpend Lezen. Dat verhaal heeft een les. Lees ook het gedicht "De stad gaat slapen".',
+    'L1.fictie':'Lees ook "Waar is Knuf?" bij Begrijpend Lezen. Over wie gaat het?',
+    'L2.fictie':'Lees "De kist op zolder" bij Begrijpend Lezen. Waar speelt het?',
+    'L3.fictie':'Lees ook "Een broertje" bij Begrijpend Lezen. Hoe voelt Lotte zich?',
+    'L4.fictie':'Lees ook "De pauw en de mus" bij Begrijpend Lezen. Dat is een fabel. Lees ook het gedicht "De stad gaat slapen".',
     'L5.fictie':'Lees ook "De brug" bij Begrijpend Lezen. Zoek het begin, het probleem en de oplossing.',
     'L6.fictie':'Lees ook "Omgekeerde dag" bij Begrijpend Lezen. Wie vertelt dat verhaal?',
-    'L7.fictie':'Lees ook "Invaller" bij Begrijpend Lezen. Bij welk genre past het, denk je?',
     'L8.fictie':'Lees ook "Het kraslot" bij Begrijpend Lezen. Waarom doen de personages wat ze doen?',
     'L9.fictie':'Lees ook "Twee stemmen" bij Begrijpend Lezen. Let op wie er vertelt en wanneer.',
-    'L10.fictie':'Lees ook het gedicht "November" bij Begrijpend Lezen. Wat is het thema?',
-    'L11.fictie':'Lees ook het gedicht "Moedertaal" bij Begrijpend Lezen. Let op de beeldspraak.',
-    'L12.fictie':'Lees ook het gedicht "Morgen ben ik achttien" bij Begrijpend Lezen. Let op de vorm.'
+    'L10.fictie':'Lees ook "Moedertaal" bij Begrijpend Lezen. Wat zegt de titel over het thema?',
+    'L11.fictie':'Lees ook de gedichten "November" en "Morgen ben ik achttien" bij Begrijpend Lezen. Zoek de personificaties in "November" en let op de vorm van "Morgen ben ik achttien".',
   };
   for(const [id,t] of Object.entries(TIP)) if(LD[id]) LD[id].leestip=t;
 })();
