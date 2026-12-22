@@ -1108,6 +1108,7 @@ N_PERSOONS | twee persoonsvormen | Je zet een komma tussen twee persoonsvormen d
 SPATIES_OM_KOPPEL | -el, -er en be- | Eén of twee medeklinkers, d of t aan het eind (verlengen) en de zwakke e, zoals in -el, -er en be-.
 STAM_ZONDER_IK | ben | 2Ik ben in vijf groepsapps tegelijk. Klas, voetbal, familie, de vriendengroep en "Verjaardag oma". Die laatste is van 2022. Niemand durft hem op te heffen. Elke
 STAM_ZONDER_IK | ben | 4Ik ben ook uitgenodigd.
+STAM_ZONDER_IK | ben | Na "ben" volgt hier een voltooid deelwoord: het verhuisde gezin, met een d.
 STAM_ZONDER_IK | is houd | De stam van houden is houd, met een d.
 STAM_ZONDER_IK | is rijd | De stam van rijden is rijd, met een d. Die d blijft staan, en daar komt een t achter: rijdt.
 STAM_ZONDER_IK | is rijd | De stam van rijden is rijd, met een d. Die d blijft staan.
@@ -1179,6 +1180,7 @@ T | t | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam.
 T | t | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam. Het onderwerp is enkelvoud: dus niet het hele werkwoord.
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
+T | t | Verhuisd is een voltooid deelwoord. Er komt geen t achter.
 T | t | Verleden tijd van een zwak werkwoord: neem de stam. De medeklinkers van 't kofschip zijn t, k, f, s, ch, p. Zit de laatste letter van de stam daarin? Dan stam +
 T | t | Verleng het woord: de gedanste … (je hoort een t). Of gebruik 't kofschip: s zit wél in 't kofschip.
 T | t | Verleng het woord: de gekookte … (je hoort een t). Of gebruik 't kofschip: k zit wél in 't kofschip.
