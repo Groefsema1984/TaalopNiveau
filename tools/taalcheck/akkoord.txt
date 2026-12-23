@@ -16,6 +16,7 @@ CODERINGSFOUT | k?s | Kijk naar het plaatje: 🧦 k?s
 CODERINGSFOUT | li?t | Kijk naar het plaatje: 💡 li?t
 CODERINGSFOUT | p?l | Kijk naar het plaatje: 🏹 p?l
 CODERINGSFOUT | r?st | Kijk naar het plaatje: 🍚 r?st
+CODERINGSFOUT | z?t | Kijk naar het plaatje: 🧂 z?t
 DEN | den | Dat is Van den vos Reynaerde.
 DEN | den | Uit welke periode komt Van den vos Reynaerde?
 DEZE_WASMIDDEL | die | Meisje is een het-woord: dat meisje, niet die meisje.
@@ -54,6 +55,7 @@ DR | dr | Nieuw in blok 9: twee medeklinkers vooraan. Zoals st, sl, sp, br, kr, 
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Daans fiets was ook blauw.
+DUTCH_WRONG_WORD_IN_CONTEXT__RIJST__REIST | 🍚rijst | Kijk naar het plaatje: 🍚rijst. 🔊 Luister
 ECHTER | Echter betekent hetzelfde | Echter betekent hetzelfde als maar.
 EE | ee | Eén hokje klopt niet. Zeg het woord langzaam: b - ee - n. Kijk dan naar elk hokje.
 EE | ee | Eén hokje klopt niet. Zeg het woord langzaam: b - ee - r. Kijk dan naar elk hokje.
@@ -793,6 +795,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Zeg het woord langzaam: h - ou - t. In het midden h
 MORFOLOGIK_RULE_NL_NL | ou | Zeg het woord langzaam: h - ou - t. In het midden hoor je ou, niet oe.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg het woord langzaam: v - uu - r. In het midden hoor je uu, niet ou.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
+MORFOLOGIK_RULE_NL_NL | ou | Zout schrijf je met ou. Au en ou klinken hetzelfde. Onthoud dit woord.
 MORFOLOGIK_RULE_NL_NL | ou | au of ou? Dat moet je onthouden
 MORFOLOGIK_RULE_NL_NL | ou | ei en ij, au en ou, lange en korte klanken, vragen bij een tekst
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou
@@ -1156,6 +1159,7 @@ T | t | Eén d of t te veel: het voltooid deelwoord (verteld) + e.
 T | t | Eén d of t te veel: het voltooid deelwoord (verwacht) + e.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: au - t - o. Kijk dan naar elk hokje.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: f - ie - t - s. Kijk dan naar elk hokje.
+T | t | Eén hokje klopt niet. Zeg het woord langzaam: s - t - e - r. Kijk dan naar elk hokje.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: s - t - oe - l. Kijk dan naar elk hokje.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: t - r - ei - n. Kijk dan naar elk hokje.
 T | t | Eén of twee medeklinkers, d of t aan het eind (verlengen) en de zwakke e, zoals in -el, -er en be-.
@@ -1281,6 +1285,8 @@ VINDT_IK | Staat | Tegenwoordige tijd: zoek het onderwerp. Bij ik schrijf je de 
 VTD_GEWORDEN | Aangepast geworden | Aangepast geworden klopt niet.
 WEEKDAGEN_MAANDEN | Maandag | Op Maandag ga ik zwemmen.
 WEEKDAGEN_MAANDEN | Mei | Mijn verjaardag is in Mei.
+WEEKDAGEN_MAANDEN | November | Lees ook de gedichten "November" en "Morgen ben ik achttien" bij Begrijpend Lezen. Zoek de personificaties in "November" en let op de vorm van "Morgen ben ik ac
+WEEKDAGEN_MAANDEN | November | Lees ook het gedicht "November" bij Begrijpend Lezen. Wat is het thema?
 WEEKDAGEN_MAANDEN | Zaterdag | 2 Zaterdag maakten ze de eerste lange rit.
 WERD_VERWAARLOOST | is gisteren bezorgt | 1 Het pakketje is gisteren bezorgt.
 WIJ_LOOP | We is | Deze zin is goed. We is meervoud: bezichtigden.
