@@ -43,7 +43,7 @@ LDS.slice(NIEUW_BLOK_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,12) });
 // Bij elke letter hoort een woord met een plaatje waarin je die klank duidelijk hoort. Het kind luistert (🔊) en tikt de letter.
 // Blok 1 t/m 7 = de letters tot het letterfeest; blok 8 (ch, sch, ng, nk) komt daarna.
 const SLEUTEL={i:['vis','🐟',['v','i','s'],'midden'],k:['kip','🐔',['k','i','p'],'begin'],m:['maan','🌙',['m','aa','n'],'begin'],s:['sok','🧦',['s','o','k'],'begin'],p:['pen','🖊️',['p','e','n'],'begin'],
-  aa:['kaas','🧀',['k','aa','s'],'midden'],r:['raket','🚀',['r','a','k','e','t'],'begin'],e:['bed','🛏️',['b','e','d'],'midden'],v:['vos','🦊',['v','o','s'],'begin'],n:['neus','👃',['n','eu','s'],'begin'],
+  aa:['kaas','🧀',['k','aa','s'],'midden'],r:['roos','🌹',['r','oo','s'],'begin'],e:['bed','🛏️',['b','e','d'],'midden'],v:['vos','🦊',['v','o','s'],'begin'],n:['neus','👃',['n','eu','s'],'begin'],
   t:['tent','⛺',['t','e','n','t'],'begin'],ee:['been','🦵',['b','ee','n'],'midden'],b:['bal','⚽',['b','a','l'],'begin'],oo:['boom','🌳',['b','oo','m'],'midden'],d:['deur','🚪',['d','eu','r'],'begin'],
   oe:['koe','🐄',['k','oe'],'eind'],z:['zon','☀️',['z','o','n'],'begin'],ij:['bij','🐝',['b','ij'],'eind'],h:['hoed','🎩',['h','oe','d'],'begin'],w:['wolk','☁️',['w','o','l','k'],'begin'],
   o:['sok','🧦',['s','o','k'],'midden'],a:['bal','⚽',['b','a','l'],'midden'],u:['bus','🚌',['b','u','s'],'midden'],j:['jas','🧥',['j','a','s'],'begin'],eu:['neus','👃',['n','eu','s'],'midden'],
