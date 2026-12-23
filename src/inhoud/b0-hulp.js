@@ -404,11 +404,17 @@ function leesLeerdoelen(){
    soorten.forEach(s=>{
     const pool=pools[s];
     if(!pool.length) return;
+    // de standaarduitleg mag niet "staat niet in de tekst" zeggen als een woord uit de keuze er wel in staat (keuring 23-12 r4)
+    const LEESKLEIN=new Set('een het de van in op met voor naar aan bij uit dat die dit als maar ook niet geen zijn haar hij zij ze we wij je jij ik er is was heeft hebben gaan gaat door over tot nog wel heel veel meer'.split(' '));
+    const GETALW=new Set('één twee drie vier vijf zes zeven acht negen tien elf twaalf twintig dertig veertig vijftig honderd duizend miljoen helft kwart'.split(' '));
+    const woordInTekst=(v,k)=>{ const t=TEKSTEN.find(x=>x.id===v.tid); const tw=String(t?[].concat(t.tekst).join(' '):'').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+      const ws=String(k).toLowerCase().replace(/<[^>]+>/g,'').split(/[^\p{L}\p{N}]+/u).filter(w=>/\d/.test(w)||GETALW.has(w)||w.length>=4&&!LEESKLEIN.has(w));   // getallen tellen altijd mee; woorden als heel woord of als eind van een samenstelling
+      return ws.length>0&&ws.every(w=>tw.some(x=>x===w||w.length>=5&&x.endsWith(w))) };
     L({id:`L${niv}.${s}`,niv,dom:'L',sub:s,naam:LEESNAAM[s],uitleg:LEESUITLEG[s],ctx:true,
       gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
       tekst:v=>{ const t=TEKSTEN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtml(t,niv>=5):'' },
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(s,v.q,f[0])||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(s,v.q,f[0])||(s==='letterlijk'?(woordInTekst(v,f[0])?'Dat komt wel in de tekst voor. Maar het is niet het antwoord. Lees die zin nog eens.':'Dat staat niet in de tekst. Zoek terug.'):s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
       goedUitleg:v=>v.q.uitleg});
    });
   }

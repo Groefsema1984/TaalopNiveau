@@ -68,19 +68,26 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
   const fz=woorden((sb.stappen||[])[sb.fout]||''); const goedLijst=[sb.juist].concat(sb.alt||[]).map(woorden);
   if(goedLijst.some(g=>g.join(' ')===fz.join(' '))) return false;   // de fout zit in een leesteken: dan alleen de precieze zin
   const alleGoed=new Set([].concat(...goedLijst)); const foutDeel=fz.filter(w=>!alleGoed.has(w));
-  if(foutDeel.length&&foutDeel.every(w=>tw.includes(w))) return false;   // de fout staat er nog in
   const lcs=(a,b)=>{ const d=Array(b.length+1).fill(0); for(const x of a){ let vorig=0; for(let j=1;j<=b.length;j++){ const tmp=d[j]; d[j]=x===b[j-1]?vorig+1:Math.max(d[j],d[j-1]); vorig=tmp } } return d[b.length] };
   if(fz.length&&lcs(fz,tw)===fz.length&&!goedLijst.some(g=>lcs(fz,g)===fz.length)) return false;   // de hele foute zin staat er nog in (ook met iets erachter)
   const bijna=(a,b)=>{ if(a===b||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) };
   if(tw.some(w=>w.length>=4&&!alleGoed.has(w)&&!fz.includes(w)&&[...alleGoed].some(g=>g.length>=4&&bijna(w,g)))) return false;   // tikfout
-  // per goede zin (zak met woorden, volgorde vrij): elk woord dat de juiste zin nieuw heeft moet erin, bijna alle woorden van de
-  // juiste zin staan erin, en wat er extra staat komt uit de foute zin (hoogstens één woord, nooit niet/geen/nooit) (keuring 23-12)
+  // per goede zin (zak met woorden, volgorde vrij), keuring 23-12 r3/r4:
+  // - elk woord dat de juiste zin nieuw heeft (niet in de foute zin) moet erin;
+  // - hoogstens één woord van de juiste zin mag ontbreken, en alleen een klein woord (de, het, een, haar, om, te …);
+  // - hoogstens één woord extra: uit de foute zin of een klein woord (om, te, er …), maar nooit het foute woord zelf en nooit niet/geen/nooit;
+  // - vaste vervangingen tellen als goed: ze voor hen, wie voor iedereen die, en voor zowel … als, daarom voor omdat enz.
   const zak=a=>{ const m=new Map(); a.forEach(w=>m.set(w,(m.get(w)||0)+1)); return m };
-  return goedLijst.some(g=>{ if(!g.length) return false; const T=zak(tw), G=zak(g), Fz=zak(fz);
-    const nieuw=g.filter(w=>!fz.includes(w)); if(!nieuw.every(w=>T.has(w))) return false;
-    let raak=0; G.forEach((n,w)=>{ raak+=Math.min(n,T.get(w)||0) }); if(raak/g.length<.9||lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders (bijzin vooraan of achteraan), maar niet helemaal door elkaar
-    const extra=[]; T.forEach((n,w)=>{ const over=n-(G.get(w)||0); for(let i=0;i<over;i++) extra.push(w) });
-    return extra.length<=1&&extra.every(w=>Fz.has(w)&&!/^(niet|geen|nooit)$/.test(w)) }) }
+  const KLEIN=new Set(['de','het','een','haar','zijn','hun','mijn','om','te','er']), MAGEXTRA=new Set(['om','te','er','wel','dan','ook']);
+  const RUIL=[[['hen'],['ze']],[['iedereen','die'],['wie']],[['zowel','als'],['en']],[['omdat'],['daarom']],[['omdat'],['want']],[['omdat'],['dus']],[['doordat'],['daardoor']],[['hoewel'],['toch']],[['hoewel'],['maar']]];
+  const fout=new Set(foutDeel);
+  return goedLijst.some(g=>{ if(!g.length) return false; const T=zak(tw), G=zak(g);
+    if(lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders (bijzin vooraan of achteraan), maar niet helemaal door elkaar
+    let mist=[], extra=[]; G.forEach((n,w)=>{ for(let i=0;i<n-(T.get(w)||0);i++) mist.push(w) }); T.forEach((n,w)=>{ for(let i=0;i<n-(G.get(w)||0);i++) extra.push(w) });
+    for(const [m,e] of RUIL) if(m.every(w=>mist.includes(w))&&e.every(w=>extra.includes(w))){ m.forEach(w=>mist.splice(mist.indexOf(w),1)); e.forEach(w=>extra.splice(extra.indexOf(w),1)) }
+    if(mist.some(w=>!fz.includes(w))) return false;   // een nieuw woord van de juiste zin ontbreekt
+    if(mist.length>1||mist.some(w=>!KLEIN.has(w))) return false;
+    return extra.length<=1&&extra.every(w=>!fout.has(w)&&(fz.includes(w)||MAGEXTRA.has(w))&&!/^(niet|geen|nooit)$/.test(w)) }) }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind

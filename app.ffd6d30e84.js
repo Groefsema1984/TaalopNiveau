@@ -270,7 +270,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '2f0f61a3cf';
+const BOUW = 'ffd6d30e84';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -700,19 +700,26 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
   const fz=woorden((sb.stappen||[])[sb.fout]||''); const goedLijst=[sb.juist].concat(sb.alt||[]).map(woorden);
   if(goedLijst.some(g=>g.join(' ')===fz.join(' '))) return false;   // de fout zit in een leesteken: dan alleen de precieze zin
   const alleGoed=new Set([].concat(...goedLijst)); const foutDeel=fz.filter(w=>!alleGoed.has(w));
-  if(foutDeel.length&&foutDeel.every(w=>tw.includes(w))) return false;   // de fout staat er nog in
   const lcs=(a,b)=>{ const d=Array(b.length+1).fill(0); for(const x of a){ let vorig=0; for(let j=1;j<=b.length;j++){ const tmp=d[j]; d[j]=x===b[j-1]?vorig+1:Math.max(d[j],d[j-1]); vorig=tmp } } return d[b.length] };
   if(fz.length&&lcs(fz,tw)===fz.length&&!goedLijst.some(g=>lcs(fz,g)===fz.length)) return false;   // de hele foute zin staat er nog in (ook met iets erachter)
   const bijna=(a,b)=>{ if(a===b||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) };
   if(tw.some(w=>w.length>=4&&!alleGoed.has(w)&&!fz.includes(w)&&[...alleGoed].some(g=>g.length>=4&&bijna(w,g)))) return false;   // tikfout
-  // per goede zin (zak met woorden, volgorde vrij): elk woord dat de juiste zin nieuw heeft moet erin, bijna alle woorden van de
-  // juiste zin staan erin, en wat er extra staat komt uit de foute zin (hoogstens één woord, nooit niet/geen/nooit) (keuring 23-12)
+  // per goede zin (zak met woorden, volgorde vrij), keuring 23-12 r3/r4:
+  // - elk woord dat de juiste zin nieuw heeft (niet in de foute zin) moet erin;
+  // - hoogstens één woord van de juiste zin mag ontbreken, en alleen een klein woord (de, het, een, haar, om, te …);
+  // - hoogstens één woord extra: uit de foute zin of een klein woord (om, te, er …), maar nooit het foute woord zelf en nooit niet/geen/nooit;
+  // - vaste vervangingen tellen als goed: ze voor hen, wie voor iedereen die, en voor zowel … als, daarom voor omdat enz.
   const zak=a=>{ const m=new Map(); a.forEach(w=>m.set(w,(m.get(w)||0)+1)); return m };
-  return goedLijst.some(g=>{ if(!g.length) return false; const T=zak(tw), G=zak(g), Fz=zak(fz);
-    const nieuw=g.filter(w=>!fz.includes(w)); if(!nieuw.every(w=>T.has(w))) return false;
-    let raak=0; G.forEach((n,w)=>{ raak+=Math.min(n,T.get(w)||0) }); if(raak/g.length<.9||lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders (bijzin vooraan of achteraan), maar niet helemaal door elkaar
-    const extra=[]; T.forEach((n,w)=>{ const over=n-(G.get(w)||0); for(let i=0;i<over;i++) extra.push(w) });
-    return extra.length<=1&&extra.every(w=>Fz.has(w)&&!/^(niet|geen|nooit)$/.test(w)) }) }
+  const KLEIN=new Set(['de','het','een','haar','zijn','hun','mijn','om','te','er']), MAGEXTRA=new Set(['om','te','er','wel','dan','ook']);
+  const RUIL=[[['hen'],['ze']],[['iedereen','die'],['wie']],[['zowel','als'],['en']],[['omdat'],['daarom']],[['omdat'],['want']],[['omdat'],['dus']],[['doordat'],['daardoor']],[['hoewel'],['toch']],[['hoewel'],['maar']]];
+  const fout=new Set(foutDeel);
+  return goedLijst.some(g=>{ if(!g.length) return false; const T=zak(tw), G=zak(g);
+    if(lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders (bijzin vooraan of achteraan), maar niet helemaal door elkaar
+    let mist=[], extra=[]; G.forEach((n,w)=>{ for(let i=0;i<n-(T.get(w)||0);i++) mist.push(w) }); T.forEach((n,w)=>{ for(let i=0;i<n-(G.get(w)||0);i++) extra.push(w) });
+    for(const [m,e] of RUIL) if(m.every(w=>mist.includes(w))&&e.every(w=>extra.includes(w))){ m.forEach(w=>mist.splice(mist.indexOf(w),1)); e.forEach(w=>extra.splice(extra.indexOf(w),1)) }
+    if(mist.some(w=>!fz.includes(w))) return false;   // een nieuw woord van de juiste zin ontbreekt
+    if(mist.length>1||mist.some(w=>!KLEIN.has(w))) return false;
+    return extra.length<=1&&extra.every(w=>!fout.has(w)&&(fz.includes(w)||MAGEXTRA.has(w))&&!/^(niet|geen|nooit)$/.test(w)) }) }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
@@ -1736,11 +1743,17 @@ function leesLeerdoelen(){
    soorten.forEach(s=>{
     const pool=pools[s];
     if(!pool.length) return;
+    // de standaarduitleg mag niet "staat niet in de tekst" zeggen als een woord uit de keuze er wel in staat (keuring 23-12 r4)
+    const LEESKLEIN=new Set('een het de van in op met voor naar aan bij uit dat die dit als maar ook niet geen zijn haar hij zij ze we wij je jij ik er is was heeft hebben gaan gaat door over tot nog wel heel veel meer'.split(' '));
+    const GETALW=new Set('één twee drie vier vijf zes zeven acht negen tien elf twaalf twintig dertig veertig vijftig honderd duizend miljoen helft kwart'.split(' '));
+    const woordInTekst=(v,k)=>{ const t=TEKSTEN.find(x=>x.id===v.tid); const tw=String(t?[].concat(t.tekst).join(' '):'').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+      const ws=String(k).toLowerCase().replace(/<[^>]+>/g,'').split(/[^\p{L}\p{N}]+/u).filter(w=>/\d/.test(w)||GETALW.has(w)||w.length>=4&&!LEESKLEIN.has(w));   // getallen tellen altijd mee; woorden als heel woord of als eind van een samenstelling
+      return ws.length>0&&ws.every(w=>tw.some(x=>x===w||w.length>=5&&x.endsWith(w))) };
     L({id:`L${niv}.${s}`,niv,dom:'L',sub:s,naam:LEESNAAM[s],uitleg:LEESUITLEG[s],ctx:true,
       gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
       tekst:v=>{ const t=TEKSTEN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtml(t,niv>=5):'' },
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(s,v.q,f[0])||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(s,v.q,f[0])||(s==='letterlijk'?(woordInTekst(v,f[0])?'Dat komt wel in de tekst voor. Maar het is niet het antwoord. Lees die zin nog eens.':'Dat staat niet in de tekst. Zoek terug.'):s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
       goedUitleg:v=>v.q.uitleg});
    });
   }
@@ -1959,7 +1972,7 @@ TEKST(1,{titel:'Mijn kat Tijger',tekst:['Ik heb een kat. Hij heet Tijger. Tijger
 TEKST(1,{titel:'Naar het strand',tekst:['Het is warm. Sam en papa gaan naar het strand. Sam bouwt een zandkasteel. Papa zwemt in de zee. Dan eten ze een ijsje.'],vragen:[
  ['letterlijk','Wie gaan er naar het strand?','Sam en papa','Sam en mama§Lees nog eens wie er gaan.','Sam alleen','papa alleen'],
  ['letterlijk','Wat bouwt Sam?','een zandkasteel','een grote hut','een boot van zand§Zoek terug: wat bouwt Sam?','een hoge toren'],
- ['letterlijk','Wat doen ze aan het eind?','Ze eten een ijsje.','Ze gaan zwemmen.','Ze gaan slapen.','Ze bouwen een kasteel.'],
+ ['letterlijk','Wat doen ze aan het eind?','Ze eten een ijsje.','Ze gaan zwemmen.','Ze gaan slapen.','Ze bouwen een kasteel.§Sam bouwt een kasteel. Daarna eten ze nog iets.'],
  ['afleiden','Welk seizoen is het waarschijnlijk?','zomer','winter§Het is warm. Ze gaan naar het strand.','herfst','het staat er niet']]});
 TEKST(1,{titel:'De verjaardag',tekst:['Lisa is jarig. Ze wordt zeven. Oma geeft haar een pop. Opa geeft een boek. Lisa lacht en danst door de kamer.'],vragen:[
  ['letterlijk','Hoe oud wordt Lisa?','zeven','zes§Lees nog eens: ze wordt …','acht','vijf'],
@@ -1983,7 +1996,7 @@ TEKST(2,{titel:'Daan is ziek',tekst:['Daan heeft koorts. Hij moet in bed blijven
  ['hoofdzaak','Wat is de beste titel voor dit verhaal?','Een vriend maakt Daan blij','Thee met honing als je ziek bent§Dat is maar een klein stukje.','Buiten spelen met je vrienden§Daan speelt niet buiten. Hij ligt ziek.','De dokter komt op bezoek§Er komt geen dokter in het verhaal.','uitleg:Daan verveelt zich eerst. Dan belt zijn vriend Ali. Daan moet lachen.'],
  ['verbanden','"Ik breng je een strip." Wie is "je"?','Daan','Ali§Ali praat tegen iemand. Tegen wie?','mama§Ali belt niet met mama.','de vrienden§Ali praat tegen één jongen.','uitleg:De vriend praat tegen Daan. Je is dus Daan.']]});
 TEKST(2,{titel:'Hoe maak je limonade?',tekst:['Je hebt nodig: een citroen, water, suiker en een kan. Pers eerst de citroen uit. Doe het sap in de kan. Doe er twee lepels suiker bij. Vul de kan met koud water en roer goed. Klaar is je limonade!'],vragen:[
- ['letterlijk','Wat doe je eerst?','de citroen uitpersen','water in de kan doen§Zoek het woord "eerst".','roeren','suiker toevoegen'],
+ ['letterlijk','Wat doe je eerst?','de citroen uitpersen','water in de kan doen§Zoek het woord "eerst".','roeren§Roeren doe je pas aan het eind.','suiker toevoegen§De suiker komt na de citroen.'],
  ['letterlijk','Hoeveel lepels suiker gaan erin?','twee','een','drie§Lees nog eens goed.','vier'],
  ['kritisch','Wat voor tekst is dit?','Een tekst die uitlegt hoe je iets maakt.','Een verhaal over een kind dat iets maakt.§Er is geen hoofdpersoon; er staan stappen.','Een gedicht over het maken van iets.','Een brief aan een vriend over knutselen.'],
  ['hoofdzaak','Wat leer je van deze tekst?','hoe je limonade maakt','waar citroenen groeien§Over groeien staat niets.','waarom suiker zoet is§Suiker gaat erin. Meer staat er niet.','hoe je een kan schoonmaakt§De kan vul je. Je maakt hem niet schoon.','uitleg:De tekst zegt hoe je limonade maakt.']]});
@@ -2011,14 +2024,14 @@ TEKST(3,{titel:'Spelregels: Stoelendans',tekst:['Zet de stoelen in een kring, me
 
 // ---------- Niveau 4 ----------
 TEKST(4,{titel:'Vulkanen',tekst:['Diep onder de grond is het zo heet dat steen smelt. Dat gesmolten gesteente heet magma. Soms komt magma door een opening in de aardkorst naar boven. Zo ontstaat een vulkaan.','Als magma boven de grond komt, noemen we het lava. Lava is wel duizend graden heet. Het stroomt langzaam van de berg af en wordt dan hard. Daardoor wordt een vulkaan na elke uitbarsting een beetje hoger.','Er zijn ook slapende vulkanen. Die zijn al heel lang niet uitgebarsten, maar dat kan nog wel gebeuren. Wetenschappers houden ze daarom goed in de gaten.'],vragen:[
- ['letterlijk','Hoe heet gesmolten gesteente onder de grond?','magma','lava§Lava is gesmolten gesteente bóven de grond.','vulkaan','aardkorst'],
+ ['letterlijk','Hoe heet gesmolten gesteente onder de grond?','magma','lava§Lava is gesmolten gesteente bóven de grond.','vulkaan§Een vulkaan ontstaat als magma naar boven komt. Het is geen gesteente.','aardkorst§Door een opening in de aardkorst komt het gesmolten gesteente naar boven.'],
  ['verbanden','Waarom wordt een vulkaan steeds hoger?','De lava wordt hard en stapelt zich op.','De aardkorst groeit vanzelf omhoog.§Zoek het woord "daardoor": wat staat ervoor?','Wetenschappers bouwen de berg op.§Wetenschappers houden de vulkanen alleen in de gaten.','De vulkaan slaapt en wordt groter.§Een slapende vulkaan barst juist niet uit.','uitleg:Er staat: de lava wordt hard. Laag op laag wordt de berg hoger.'],
  ['afleiden','Waarom houden wetenschappers slapende vulkanen in de gaten?','Ze kunnen alsnog uitbarsten.','Ze zijn al uitgedoofd.§Dan zou in de gaten houden niet nodig zijn.','Ze worden steeds kleiner.','Er groeien bijzondere planten.'],
  ['hoofdzaak','Wat is het onderwerp van de tekst?','vulkanen','lava§Lava is maar een deel van de tekst.','wetenschappers§Wetenschappers staan er maar in één zin.','hitte§Hitte is maar een deel van de tekst.','uitleg:Elke alinea gaat over vulkanen. Dat is het onderwerp.'],
  ['hoofdzaak','Welke alinea gaat over vulkanen die lang niet zijn uitgebarsten?','alinea 3','alinea 1§Alinea 1 gaat over hoe een vulkaan ontstaat.','alinea 2§Alinea 2 gaat over lava.','geen enkele alinea§Lees de alinea\'s nog eens. Eén gaat erover.','uitleg:Lees alinea 3. Daar staan de slapende vulkanen.'],
  ['verbanden','"Die zijn al heel lang niet uitgebarsten." Waar verwijst "die" naar?','slapende vulkanen','wetenschappers§Wetenschappers barsten niet uit.','lavastromen§Lava stroomt. Lava barst niet uit.','de aardkorst§De aardkorst barst niet uit.','uitleg:Die wijst terug naar de zin ervoor: slapende vulkanen.']]});
 TEKST(4,{titel:'Het geheim van de zolder',tekst:['Al weken hoorde Mees \'s nachts gekras boven zijn kamer. "Dat is de wind", zei zijn moeder. Maar Mees geloofde het niet. Wind kraste niet in een ritme: tik-tik, kras, tik-tik.','Op zaterdag pakte hij een zaklamp en klom de trap naar de zolder op. Zijn hart bonsde. In de hoek, achter een oude koffer, zag hij twee glimmende oogjes. Het was een eekhoorn! Ze had een nest gebouwd van oude kranten, en er lagen drie piepkleine eekhoorntjes in.','Mees sloop weer naar beneden. Hij besloot het nog even niet te vertellen. Hij wilde eerst zelf een plan bedenken, zodat de eekhoorns niet weg zouden worden gejaagd.'],vragen:[
- ['letterlijk','Wat had de eekhoorn gebruikt voor het nest?','oude kranten','takjes en gras§Lees nog eens wat er in alinea 2 staat.','een oude koffer','kleren'],
+ ['letterlijk','Wat had de eekhoorn gebruikt voor het nest?','oude kranten','takjes en gras§Lees nog eens wat er in alinea 2 staat.','een oude koffer§Achter de koffer zag Mees de eekhoorn. Het nest is van iets anders.','kleren'],
  ['afleiden','Waarom geloofde Mees niet dat het de wind was?','Het geluid had een vast ritme.','Het waaide niet.§Daar staat niets over. Waarom twijfelde hij?','Zijn moeder lachte.','Hij had de eekhoorn al gezien.'],
  ['afleiden','Hoe voelde Mees zich toen hij de trap op klom?','gespannen','verveeld§Zijn hart bonsde: wat betekent dat?','boos','blij'],
  ['afleiden','Waarom vertelt Mees het nog niet aan zijn ouders?','Hij is bang dat de eekhoorns weggejaagd worden.','Hij wil de eekhoorns zelf houden als huisdier.§Dat staat er niet; lees de laatste zin.','Hij is het vergeten.','Hij denkt dat ze hem niet geloven.'],
@@ -2035,7 +2048,7 @@ TEKST(4,{titel:'Moet het schoolplein groener?',tekst:['Op onze school is het ple
 // ---------- Niveau 5 (1F) ----------
 TEKST(5,{titel:'Waarom gapen we?',tekst:['Iedereen gaapt, gemiddeld zo\'n vijf tot tien keer per dag. Toch weten wetenschappers nog steeds niet precies waarom. Lang dachten ze dat we gapen omdat we te weinig zuurstof hebben. Proeven lieten echter zien dat mensen met extra zuurstof net zo vaak gapen.','Een nieuwere verklaring is dat gapen je hersenen afkoelt. Als je gaapt, adem je diep in en stroomt er koel bloed naar je hoofd. Daardoor kun je weer beter opletten. Dat zou verklaren waarom we vaak gapen als we moe zijn of ons vervelen.','Gapen is ook besmettelijk. Zie je iemand gapen, dan is de kans groot dat je zelf ook gaat gapen. Zelfs als je over gapen leest! Onderzoekers denken dat dit te maken heeft met inleven: hoe beter je iemand kent, hoe sneller je zijn gaap overneemt.'],vragen:[
  ['letterlijk','Hoe vaak gaapt een mens gemiddeld per dag?','vijf tot tien keer','ongeveer twintig keer§Zoek het getal in alinea 1.','maar één keer','wel honderd keer'],
- ['letterlijk','Welke verklaring bleek niet te kloppen?','We gapen door te weinig zuurstof.','Gapen koelt de hersenen af.§Dat is de nieuwere verklaring.','Gapen is besmettelijk.','We gapen als we ons vervelen.'],
+ ['letterlijk','Welke verklaring bleek niet te kloppen?','We gapen door te weinig zuurstof.','Gapen koelt de hersenen af.§Dat is de nieuwere verklaring.','Gapen is besmettelijk.§Dat klopt wel: zie je iemand gapen, dan ga je zelf ook gapen.','We gapen als we ons vervelen.§Dat klopt wel. De nieuwere verklaring legt uit waarom.'],
  ['verbanden','Wat geeft het woord "echter" in alinea 1 aan?','een tegenstelling met de oude verklaring','een voorbeeld bij de oude verklaring§Echter betekent hetzelfde als maar.','een gevolg van de oude verklaring','een opsomming van alle verklaringen'],
  ['afleiden','Bij wie neem je volgens de tekst het snelst een gaap over?','bij je beste vriend','bij een onbekende§Lees de laatste zin: hoe beter je iemand kent …','bij een dier','bij iemand die niet moe is'],
  ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','Waarom we gapen is niet helemaal duidelijk.','Gapen is besmettelijk voor iedereen.§Dat gaat alleen over alinea 3.','Mensen gapen vijf tot tien keer per dag.','Zuurstof is belangrijk voor je hersenen.'],
@@ -2100,7 +2113,7 @@ TEKST(7,{titel:'Het briefje',tekst:['Toen Merel haar kluisje opende, viel er een
  ['afleiden','Wat betekent "brandde het briefje in haar broekzak"?','Merel was erg nieuwsgierig.','Het briefje was heet in haar hand.§Het is figuurlijk bedoeld.','Merel wilde het briefje weggooien.','Het briefje was nat geworden.'],
  ['afleiden','Waarom denkt Merel aan de meiden uit 3c?','Ze hebben haar eerder gepest.','Ze zitten bij haar in de klas.§Lees wat ze vorig jaar deden.','Ze schrijven mooie briefjes.','Ze zijn haar vriendinnen.'],
  ['afleiden','Waarom moest Merel om zichzelf lachen?','Ze had zich voor niets zo druk gemaakt.','Het briefje was grappig geschreven.§Wat stond er? Was dat grappig?','Ze had haar portemonnee terug.','Jonas had het briefje geschreven.'],
- ['letterlijk','Van wie was het briefje?','van mevrouw Prins','van Jonas§Merel dacht dat, maar klopt het?','van de conciërge','van de meiden uit 3c'],
+ ['letterlijk','Van wie was het briefje?','van mevrouw Prins','van Jonas§Merel dacht dat, maar klopt het?','van de conciërge§De portemonnee ging naar de conciërge. Het briefje is van iemand anders.','van de meiden uit 3c§Merel dacht dat, maar lees wie het briefje ondertekent.'],
  ['hoofdzaak','Welke titel past ook goed bij dit verhaal?','Veel ophef om niets','De Gouden Eeuw§Dat is een detail.','De verstopte fiets','Een liefdesbrief'],
  ['verbanden','Wat is de functie van alinea 2?','Ze laat de spanning en de twijfels van Merel zien.','Ze geeft de oplossing van het raadsel.§Die staat in alinea 3.','Ze beschrijft de les geschiedenis uitgebreid.','Ze introduceert mevrouw Prins.']]});
 

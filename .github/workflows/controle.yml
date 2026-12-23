@@ -120,6 +120,8 @@ jobs:
         run: node tools/foutuitlegmeting.js --min-keuze 98.5 --max-kaal 0 --max-weinig 3 --max-algemeen 1
       - name: Elke foute keuze een eigen uitleg binnen één vraag (schema, woorden lezen, L1-L4 op 0)
         run: node tools/gelijkeuitlegcheck.js
+      - name: Vrij herschrijven nakijken (goede vormen goed, andere betekenis fout)
+        run: node tools/herschrijftest.js
       - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
       - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
