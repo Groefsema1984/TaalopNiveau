@@ -270,7 +270,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '3a1204ac3d';
+const BOUW = 'e41ecca2f3';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -2528,7 +2528,7 @@ LDS.slice(NIEUW_WL_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,19) });
 // Robuuste woordenschatinstructie (Beck, McKeown & Kucan): een woord beklijft pas na herhaald, rijk gebruik in verschillende contexten.
 // Per woord twee extra zinnen (samen met de zin uit l10-woordenlijn.js zijn dat er drie) en twee zinnen waarin het woord
 // NIET goed gebruikt is. Nieuwe vraagsoort "gebruik het woord": kies de zin waarin het woord goed past.
-// Eerste deel: niveau 3-6 (groep 5-8). Leesnorm: niveau 3-4 hoogstens 12 en niveau 5-6 hoogstens 15 woorden per zin.
+// Eerste deel: niveau 3-6 (groep 5-8); niveau 7-12 staat in l10c-woorden-context-vo.js. Leesnorm: niveau 3-4 hoogstens 12 en niveau 5-6 hoogstens 15 woorden per zin.
 // Regel: 'woord|zin 2 met ~|zin 3 met ~|foute zin|foute zin'. In de foute zinnen staat het woord voluit.
 const WL_CONTEXT={};
 function WL_CTX(regels){ regels.forEach(x=>{ const [w,z2,z3,f1,f2]=x.split('|').map(y=>(y||'').trim()); WL_CONTEXT[w]={zinnen:[z2,z3],fout:[f1,f2]} }) }
@@ -2633,6 +2633,163 @@ WL_CTX([
  'energie|Een auto heeft ~ nodig om te rijden.|Na het eten heb ik weer ~.|Energie is een soort steen.|Ik draag mijn energie in een rugtas naar school.',
  'zwaartekracht|Door de ~ blijf je op de grond staan.|Op de maan is de ~ kleiner.|Door de zwaartekracht vliegt een bal vanzelf omhoog.|Ik eet zwaartekracht met een lepel.',
  'percentage|Het ~ leerlingen dat fietst, is 70 procent.|Een ~ van 25 is een kwart.|Een percentage van 100 is de helft.|Ik doe een percentage in mijn thee.'
+]);
+
+// ===== Woordenlijn voortgezet onderwijs: elk woord in drie zinnen + "gebruik het woord" (vervolg grote ronde 22-12-2026) =====
+// Tweede deel van l10b-woorden-context.js: niveau 7-12 (klas 1-6), 144 woorden (schooltaal + vaktaal).
+// Leesnorm VO: hoogstens 20 woorden per zin. Regel: 'woord|zin 2 met ~|zin 3 met ~|foute zin|foute zin'.
+// Bijvoeglijke naamwoorden staan in de open plek zonder buigings-e (bijvoorbeeld "is ~" of "een ~ oordeel"), zodat het woord letterlijk past.
+WL_CTX([
+ // ---------- niveau 7 (klas 1) ----------
+ 'aspect|Het financiële ~ van de keuze is belangrijk: wat kost het?|Bekijk elk ~ van het probleem voordat je beslist.|Het aspect van de tafel is van hout gemaakt.|Een aspect is een vraag die je aan een deskundige stelt.',
+ 'consequentie|Wie spiekt, moet de ~ dragen: de toets telt niet mee.|Denk na over de ~ van je keuze voordat je kiest.|De consequentie van de regen was de donkere wolk ervoor.|Uit consequentie voor haar moeder ruimde ze elke dag haar kamer op.',
+ 'relatie|De onderzoekers zochten de ~ tussen sporten en cijfers.|Mijn ~ met mijn buurjongen is goed: we zijn vrienden.|Een relatie is een soort fiets met drie wielen.|De relatie tussen de twee steden is honderd kilometer.',
+ 'functie|Wat is de ~ van dit knopje op de afstandsbediening?|De ~ van de wortels is water opnemen.|De functie van een fiets is dat hij blauw is.|Zij heeft de functie van de toets met een negen gehaald.',
+ 'structuur|Een duidelijke ~ maakt je tekst makkelijker te lezen.|De ~ van een blad zie je goed onder de microscoop.|De structuur van een tekst is het lettertype dat je kiest.|De structuur van het weer was vandaag zonnig en warm.',
+ 'variëren|De prijzen in de kantine ~ per dag.|Je kunt je zinnen laten ~ door ze anders te beginnen.|Elke dag is het precies hetzelfde: de dagen variëren.|Om het water te variëren, zette hij de waterkoker aan.',
+ 'betrouwbaar|Een vriend die ~ is, houdt zich aan zijn afspraken.|Een anonieme reactie op internet is niet altijd ~.|Hij liegt altijd, dus hij is erg betrouwbaar.|Het pakketje was zo betrouwbaar dat hij het niet kon optillen.',
+ 'concreet|Geef een ~ voorbeeld, dan begrijp ik het beter.|Een ~ doel is: elke dag tien minuten lezen.|Zijn plan was heel concreet: "Ik doe later wel iets."|Hij las het boek heel concreet: hij sloeg de helft van de bladzijden over.',
+ 'benadrukken|Met vet gedrukte woorden kun je iets ~.|De docent wilde ~ dat de toets morgen is.|Om iets te benadrukken, zeg je het zo zacht en snel mogelijk.|Ze wilde de knop benadrukken, dus ze drukte er twee keer op.',
+ 'context|Zonder ~ begrijp je een losse zin soms verkeerd.|In deze ~ betekent bank een plek om op te zitten.|De context van een woord is hoeveel letters het heeft.|Ik heb de context van mijn telefoon opgeladen.',
+ 'deelvraag|Elke ~ krijgt een eigen alinea in je verslag.|Begin je onderzoek met de eerste ~.|Een deelvraag is een vraag die je nooit hoeft te beantwoorden.|Bij de deelvraag van de pizza kreeg iedereen een stuk.',
+ 'tegenargument|Noem in je betoog ook een ~ en weerleg het.|Een sterk ~ maakt de discussie spannender.|Een tegenargument is een reden vóór je eigen standpunt.|Een tegenargument is het slot van een betoog, waarin je alles samenvat.',
+ 'landschap|Het ~ in Drenthe heeft veel bossen en heide.|Vanaf de dijk heb je een mooi uitzicht over het ~.|Het landschap van een stad is het aantal inwoners.|Het landschap is de wet die bepaalt waar je mag bouwen.',
+ 'verstedelijking|Door ~ is er minder ruimte voor boerenland.|De ~ in Nederland gaat al meer dan honderd jaar door.|Door verstedelijking gaan steeds meer mensen op het platteland wonen.|Door verstedelijking werd de oude straatlantaarn vervangen door een nieuwe.',
+ 'erosie|Bomen op een helling gaan ~ tegen.|Door ~ van de kust verdwijnt er elk jaar wat strand.|Erosie is het groeien van een berg door de regen.|Erosie is een ander woord voor een aardbeving.',
+ 'breedtegraad|Op een hoge ~ zijn de winters lang en koud.|Kijk in de atlas op welke ~ Madrid ligt.|De breedtegraad zegt hoe breed een rivier is.|De breedtegraad geeft aan hoe ver een plaats ten oosten of westen van Greenwich ligt.',
+ 'leenstelsel|In het ~ was de koning de hoogste heer.|Een leenman in het ~ beloofde zijn heer trouw.|In het leenstelsel leende je boeken uit de bibliotheek.|In het leenstelsel kreeg een ridder land zonder er iets voor terug te doen.',
+ 'farao|Een ~ werd na zijn dood gemummificeerd.|De Egyptenaren zagen de ~ als een god.|De farao was de koning van het oude Rome.|Een farao is een piramide waarin een koning begraven ligt.',
+ 'democratie|In een ~ mag je vrij je mening zeggen.|Bij een ~ horen eerlijke verkiezingen.|In een democratie beslist één koning alles alleen.|Democratie betekent dat alle mensen in een land precies even rijk zijn.',
+ 'Reformatie|Door de ~ ontstonden de protestantse kerken.|De ~ begon in 1517 in Duitsland.|De Reformatie was een oorlog tussen Egypte en Rome.|Na de Reformatie van de keuken was alles nieuw en schoon.',
+ 'cel|Onder de microscoop zie je in een ~ van het blad vaak een kern.|Een plant groeit onder andere doordat een ~ zich in tweeën deelt.|Een cel is zo groot als een voetbal.|Onder de microscoop zag ze één cel: een hele kikker.',
+ 'ecosysteem|Een bos is een ~ met bomen, dieren en schimmels.|Als één soort verdwijnt, verandert het hele ~.|Een ecosysteem is een computerprogramma voor school.|Mijn moeder heeft een nieuw ecosysteem voor de verwarming laten plaatsen.',
+ 'massa|De ~ van deze zak suiker is één kilogram.|Een olifant heeft een grote ~.|De massa van een voorwerp meet je in meters.|Op de maan is je massa zes keer zo klein als op aarde.',
+ 'verhouding|Op de kaart is de ~ één centimeter op één kilometer.|In deze klas is de ~ tussen jongens en meisjes één op één.|Een verhouding is het verschil tussen een appel en een fiets.|De verhouding van de klas begint om half negen.',
+ // ---------- niveau 8 (klas 2) ----------
+ 'hypothese|Na het experiment bleek de ~ niet te kloppen.|Schrijf eerst een ~ op en test die daarna.|Een hypothese is de uitkomst die al vaststaat na het onderzoek.|Mijn ouders sloten een hypothese af bij de bank om een huis te kopen.',
+ 'methode|Met deze ~ leer je woordjes sneller.|Beschrijf in je verslag welke ~ je hebt gebruikt.|De methode van een onderzoek is de uitslag aan het eind.|De methode van deze broek is dit jaar heel populair.',
+ 'resultaat|Het ~ van de wedstrijd was een gelijkspel: 2-2.|Na veel oefenen zag ze eindelijk ~.|Het resultaat van een onderzoek bedenk je voordat je begint.|Het resultaat van onze reis is Parijs: daar gaan we heen.',
+ 'evalueren|Na de werkweek ~ we samen met de mentor.|Het is slim om je planning elke week te ~.|Evalueren betekent dat je iets nooit meer bekijkt.|Bij brand moeten alle leerlingen snel het gebouw evalueren.',
+ 'formuleren|Het is lastig om je gevoel goed te ~.|Kun je de opdracht in je eigen woorden ~?|Formuleren is iets met je handen bouwen van klei.|Hij ging het formulier formuleren: hij vulde zijn naam en adres in.',
+ 'illustreren|Met een grafiek kun je de groei goed ~.|Ze gebruikte een foto om haar verhaal te ~.|Illustreren betekent dat je iets geheim houdt.|Na de ruzie ging hij illustreren: hij liep boos weg.',
+ 'impliciet|De boodschap is ~: je moet zelf tussen de regels lezen.|Ze zei niet dat ze boos was, maar haar korte antwoorden maakten het ~ duidelijk.|De regel is impliciet: hij staat letterlijk in het reglement.|Impliciet betekent dat iets heel belangrijk is.',
+ 'expliciet|De docent zei ~ dat telefoons in de tas moeten.|Hij zei ~ tegen haar: "Het is verboden om hier te filmen."|Hij zei het expliciet: hij liet het alleen merken met een blik.|Expliciet betekent dat iets heel lang duurt.',
+ 'nuanceren|Een goede schrijver kan zijn standpunt ~: hij schrijft "vaak" in plaats van "altijd".|Ze wilde haar harde woorden later ~.|Nuanceren is iets zo zwart-wit mogelijk zeggen.|Door de regen moesten we de schoolreis nuanceren.',
+ 'subjectief|Mijn mening over die film is ~: iemand anders vindt hem misschien saai.|Smaak is altijd ~: wat jij lekker vindt, vindt een ander vies.|Een thermometer geeft een subjectief getal dat voor iedereen hetzelfde is.|Subjectief is het onderwerp van de zin.',
+ 'toepassen|Kun je de formule ~ op deze nieuwe som?|Regels kennen is makkelijker dan ze ~.|Toepassen is iets leren en het daarna nooit gebruiken.|Hij ging de jas toepassen in de winkel, maar hij was te klein.',
+ 'prioriteit|Veiligheid heeft altijd ~.|De toets van morgen krijgt de hoogste ~.|Prioriteit krijgt de taak die het minst belangrijk is.|Bij de prioriteit na de wedstrijd kreeg de winnaar een beker.',
+ 'migratie|Door ~ spreken veel kinderen in Nederland thuis nog een andere taal.|Door ~ naar de stad wonen er minder mensen op het platteland.|Bij migratie blijven alle mensen precies waar ze geboren zijn.|Door migratie had hij elke ochtend vreselijke hoofdpijn.',
+ 'globalisering|Door ~ kun je in elke stad dezelfde winkels vinden.|Internet heeft de ~ versneld.|Door globalisering handelen landen steeds minder met elkaar.|Door globalisering werd de aardbol in de klas mooi rond.',
+ 'infrastructuur|Na de overstroming was de ~ zwaar beschadigd.|De gemeente investeert in ~ zoals fietspaden.|Infrastructuur zijn de dieren die in een gebied leven.|De infrastructuur van het verhaal was spannend en goed geschreven.',
+ 'aardplaat|Japan ligt op de rand van een ~.|Een ~ beweegt maar een paar centimeter per jaar.|Een aardplaat is een bord waar je van eet in de tuin.|Een aardplaat schuift elk jaar wel honderd kilometer op.',
+ 'Verlichting|Volgens de ~ moest je zelf nadenken in plaats van alles te geloven.|Tijdens de ~ schreef Montesquieu over de scheiding van machten.|De Verlichting was een periode zonder boeken en zonder wetenschap.|De Verlichting begon pas na de Tweede Wereldoorlog.',
+ 'revolutie|Na de ~ werd de koning afgezet.|De industriële ~ veranderde hoe mensen werkten.|Een revolutie is een kleine verandering die niemand merkt.|Op de revolutie van de bank staat hoeveel geld je hebt.',
+ 'imperialisme|Door het ~ breidde Groot-Brittannië rond 1900 zijn rijk sterk uit.|Kritiek op het ~ groeide in de twintigste eeuw.|Imperialisme is het vrijlaten van alle koloniën.|Imperialisme is het meten van lengtes in inches en voeten.',
+ 'propaganda|Tijdens de oorlog zag je in elke straat affiches met ~.|De ~ liet alleen de goede kant van de leider zien.|Propaganda is eerlijke informatie met alle kanten van een verhaal.|Ik schreef mijn huiswerk voor morgen in mijn propaganda.',
+ 'erfelijkheid|Bij ~ spelen genen een grote rol.|Door ~ hebben broers en zussen vaak dezelfde haarkleur.|Erfelijkheid is wat je leert op school.|Uit erfelijkheid vertelde hij altijd de waarheid.',
+ 'molecuul|Een ~ is te klein om met het blote oog te zien.|Elk ~ van een stof is opgebouwd uit atomen.|Een molecuul is zo groot als een voetbal.|Een molecuul water bestaat uit één waterstofatoom en twee zuurstofatomen.',
+ 'dichtheid|Goud heeft een veel grotere ~ dan aluminium.|De ~ van lood is erg groot.|De dichtheid van een voorwerp is hoe hard het kan rennen.|De dichtheid van de winkel was om zes uur: toen ging de deur op slot.',
+ 'variabele|In y = 4x + 1 kun je voor de ~ x elk getal invullen.|Geef de ~ een letter, bijvoorbeeld x.|Een variabele is een getal dat nooit kan veranderen.|In de formule a = 3 + 4 is 4 een variabele.',
+ // ---------- niveau 9 (klas 3) ----------
+ 'relativeren|Met humor kun je een tegenvaller beter ~.|Na een nacht slapen kon hij de ruzie ~.|Relativeren is iets kleins zo groot mogelijk maken.|Hij ging zijn familie relativeren: hij belde al zijn ooms en tantes.',
+ 'legitiem|Ziek zijn als reden om afwezig te zijn, is volkomen ~.|De rechter vond het protest ~.|Inbreken is legitiem als je geld nodig hebt.|Hij gebruikte een legitiem argument: hij had het zelf verzonnen en loog erover.',
+ 'empirisch|Voor ~ onderzoek ga je zelf meten en tellen.|Deze bewering is ~ getoetst met een experiment.|Een droom is een empirisch bewijs.|Het onderzoek was empirisch: ze hadden alleen nagedacht en niets gemeten.',
+ 'representatief|Om een ~ beeld te krijgen, vraag je leerlingen uit alle klassen.|De enquête was ~: alle leeftijden deden mee.|Als je alleen je vrienden vraagt, is je groep heel representatief voor heel Nederland.|Representatief betekent dat iets heel zeldzaam is.',
+ 'causaal|Tussen regen en natte straten is het verband ~.|Onderzoekers vonden geen ~ verband tussen gamen en slechte cijfers.|Er is een causaal verband: ijs eten veroorzaakt zonnig weer.|Ze waren causaal gekleed, in een spijkerbroek en een trui.',
+ 'correlatie|De onderzoekers vonden een sterke ~ tussen lengte en schoenmaat.|Een ~ betekent nog niet dat het ene het andere veroorzaakt.|Een correlatie bewijst altijd dat het ene het andere veroorzaakt.|Hij haalde een correlatie bij de bakker voor het ontbijt.',
+ 'premisse|Als de ~ niet klopt, staat de conclusie op losse schroeven.|Zijn redenering begon met een onjuiste ~.|De premisse is het laatste wat je zegt, na je conclusie.|De premisse van de wedstrijd was een beker en een medaille.',
+ 'weerleggen|Met cijfers kon ze zijn bewering ~: zijn getallen bleken helemaal niet te kloppen.|Het is lastig om een sterk argument te ~.|Weerleggen betekent dat je het argument van je tegenstander steunt.|Na het wassen ging hij de kleren weerleggen in de kast.',
+ 'paradox|"Minder is meer" is een ~.|Dat de kortste route soms de langste is, is een ~.|Een paradox is een zin die heel logisch en simpel is.|Het tropische eiland was een paradox: wit zand, palmbomen en blauwe zee.',
+ 'perspectief|Het verhaal wordt verteld vanuit het ~ van de hond.|Vanuit dat ~ is zijn boosheid best begrijpelijk.|Het perspectief van een boek is het aantal bladzijden.|Het perspectief van de film was om acht uur, dus we waren te laat.',
+ 'implicatie|De ~ van zijn opmerking was duidelijk: hij wilde dat we vertrokken.|Een ~ van de nieuwe regel is dat je eerder moet opstaan.|Een implicatie is iets wat er letterlijk in de tekst staat.|Hij kreeg een implicatie bij de dokter: een prik in zijn arm.',
+ 'generaliseren|Wie zegt dat alle tieners lui zijn, gaat ~.|Pas op met ~: niet elke hond bijt.|Generaliseren is heel precies naar één geval kijken.|De generaal ging generaliseren: hij gaf de soldaten bevelen.',
+ 'duurzaamheid|Wie aan ~ denkt, kiest liever een fiets dan een auto.|Het bedrijf investeert in ~ met zonnepanelen.|Bij duurzaamheid gooi je spullen zo snel mogelijk weg.|De duurzaamheid van de film was twee uur.',
+ 'demografie|De ~ laat zien dat er steeds minder kinderen worden geboren.|Gemeenten gebruiken ~ om te weten hoeveel scholen nodig zijn.|Demografie is de leer van gesteenten en bergen.|Volgens de demografie van de kaart ligt Utrecht in het midden.',
+ 'vergrijzing|Door ~ stijgen de kosten van de AOW.|In dorpen is de ~ vaak sterker dan in steden.|Door vergrijzing komen er steeds meer jonge mensen bij.|Vergrijzing is het verschil in inkomen tussen arm en rijk.',
+ 'broeikaseffect|Zonder ~ zou het op aarde ijskoud zijn.|Minder fossiele brandstoffen gebruiken remt het versterkte ~ af.|Het broeikaseffect zorgt ervoor dat de aarde steeds kouder wordt.|Het broeikaseffect ontstaat door een gat in de ozonlaag.',
+ 'dekolonisatie|Suriname werd in 1975 onafhankelijk, als deel van de ~.|Door de ~ kregen veel Afrikaanse landen een eigen regering.|Bij dekolonisatie verovert een land nieuwe koloniën.|Bij de dekolonisatie van het zomerkamp gingen alle kinderen weer naar huis.',
+ 'ideologie|Het liberalisme is een ~ die vrijheid belangrijk vindt.|Elke politieke partij heeft een eigen ~.|Een ideologie is een gebouw waar je kunt sporten.|Hij haalde een negen voor ideologie, het vak over gesteenten.',
+ 'totalitair|In een ~ land bepaalt de staat zelfs wat je leest.|Stalin leidde een ~ bewind.|In een totalitair land mag iedereen vrij zeggen wat hij wil.|Hij was het er totalitair mee eens: voor de volle honderd procent.',
+ 'emancipatie|Vakbonden speelden een grote rol in de ~ van arbeiders.|Door ~ mochten vrouwen ook studeren.|Bij emancipatie krijgt een groep juist minder rechten.|Hij kreeg emancipatie van de dokter: een briefje dat hij niet hoefde te gymmen.',
+ 'homeostase|Door ~ blijft je bloedsuiker op peil.|Als je het koud hebt, gaat je lichaam rillen voor de ~.|Homeostase is dat je lichaamstemperatuur steeds sterk verandert.|Homeostase is een ziekte waarbij je hoge koorts krijgt.',
+ 'enzym|Een ~ in je lichaam werkt meestal het best bij ongeveer 37 graden.|Zonder dit ~ kan je lichaam melksuiker niet goed verteren.|Een enzym is een bot in je arm.|Een enzym is een stof die een reactie in je lichaam vertraagt.',
+ 'atoom|In de kern van een ~ zitten protonen.|Het woord ~ komt van het Griekse woord voor ondeelbaar.|Een atoom is groter dan een molecuul.|Met een vergrootglas kun je een atoom goed zien.',
+ 'evenredig|Twee keer zo ver lopen kost twee keer zo veel tijd: afstand en tijd zijn ~.|Als de afstand ~ groeit met de tijd, rijd je met een vaste snelheid.|De prijs is evenredig: hoe meer appels, hoe goedkoper alles samen.|De bus en de trein rijden evenredig: ze vertrekken allebei om acht uur.',
+ // ---------- niveau 10 (klas 4) ----------
+ 'coherent|Een ~ verhaal heeft een duidelijke lijn van begin tot eind.|Met signaalwoorden maak je je tekst ~.|Zijn betoog was coherent: elke alinea ging over iets anders zonder verband.|Coherent betekent dat je heel hard praat.',
+ 'ambigu|De kop in de krant was ~, dus lezers begrepen hem verschillend.|In een contract mag geen enkele zin ~ zijn.|De zin was ambigu: hij kon maar op één manier worden uitgelegd.|Hij was ambigu: hij kon met zijn linker- en rechterhand schrijven.',
+ 'marginaal|De prijsstijging was ~: maar één cent.|Zijn rol in het project was ~: hij zette alleen zijn naam onder het verslag.|Het verschil was marginaal: de ene auto was twee keer zo snel.|Marginaal betekent dat iets precies in het midden ligt.',
+ 'substantieel|De subsidie was ~: de club kon er een heel nieuw veld van aanleggen.|Na de training was het verschil ~: ze zwom de 100 meter tien seconden sneller.|Het verschil was substantieel: je kon het nauwelijks zien.|Substantieel betekent dat iets van plastic is gemaakt.',
+ 'consensus|Na lang overleg bereikte de klas ~ over het uitje.|Er is geen ~: de helft is voor en de helft tegen.|Er was consensus, want iedereen was het met elkaar oneens.|Na de verkiezingen hield het bureau een consensus van alle stemmen.',
+ 'pragmatisch|Dit is een ~ plan: niet perfect, maar het werkt wel.|Ze koos ~ voor de bus, omdat die het snelst was.|Hij was pragmatisch: hij bleef dromen over het perfecte plan en deed niets.|Pragmatisch betekent dat iemand heel goed kan tekenen.',
+ 'retorisch|Een ~ middel als herhaling maakt een speech sterker.|De vraag "Wie wil er nou niet gezond zijn?" is ~.|Een vraag is retorisch als de spreker echt een antwoord wil.|Ze gaf een retorisch antwoord: ze schreef de som stap voor stap uit.',
+ 'reflecteren|Neem na elk project even de tijd om te ~ op je eigen rol.|Door te ~ zie je wat je de volgende keer anders kunt doen.|Reflecteren is iets doen zonder er ooit nog over na te denken.|Reflecteren is een ander woord voor repareren.',
+ 'legitimeren|De regering probeerde de belastingverhoging te ~ met cijfers.|Geweld kun je met geen enkel argument ~.|Legitimeren betekent iets verbieden.|Met dat onderzoek wilde de minister het besluit legitimeren: hij liet zien dat het onterecht was.',
+ 'selectief|De krant was ~: alleen het goede nieuws stond erin.|Wees ~ in wat je op sociale media deelt.|Hij las selectief: hij las werkelijk elk woord van het boek.|Het hele team ging selectief naar de film: iedereen ging samen.',
+ 'abstract|Zijn uitleg bleef te ~: geef eens een voorbeeld.|Een ~ schilderij laat geen echte dingen zien.|Een tafel is een abstract voorwerp dat je niet kunt aanraken.|Abstract betekent dat iets grappig en onzinnig is.',
+ 'anekdote|Opa vertelde een ~ over zijn eerste fiets.|Een ~ maakt een droge presentatie levendiger.|Een anekdote is een lang wetenschappelijk rapport.|Bij vergiftiging moet je snel de anekdote innemen.',
+ 'conjunctuur|Bij een gunstige ~ groeit de werkgelegenheid.|De ~ zit in een dal: bedrijven verkopen minder en ontslaan mensen.|De conjunctuur is het weerbericht voor morgen.|De conjunctuur van de zin is dat het werkwoord vooraan staat.',
+ 'inflatie|Door ~ wordt je spaargeld minder waard.|De centrale bank probeert de ~ laag te houden.|Bij inflatie dalen alle prijzen.|Inflatie is geld dat de overheid geeft om iets te stimuleren.',
+ 'subsidie|De gemeente gaf ~ voor de zonnepanelen.|Zonder ~ zou het theater moeten sluiten.|Een subsidie is een boete die je aan de overheid betaalt.|Hij kreeg subsidie van de bank en moet die met rente terugbetalen.',
+ 'soevereiniteit|Na de onafhankelijkheid kreeg het land ~.|Landen geven een deel van hun ~ af aan de Europese Unie.|Soevereiniteit is de naam van een rivier in Frankrijk.|Uit soevereiniteit liet het land een ander land al zijn wetten maken.',
+ 'trias politica|Volgens de ~ mag de rechter niet tegelijk minister zijn.|Montesquieu schreef over de ~.|Bij de trias politica heeft één persoon alle macht.|Volgens de trias politica mag de minister ook rechter zijn.',
+ 'annexatie|Na de ~ hoorde het gebied bij het buurland.|De ~ gebeurde zonder dat de inwoners iets te zeggen hadden.|Annexatie is het vrijgeven van een gebied aan de inwoners.|Na de annexatie had het huis een extra kamer aan de achterkant.',
+ 'Holocaust|Het dagboek van Anne Frank vertelt over de tijd van de ~.|Op 27 januari is de internationale herdenkingsdag van de ~.|De Holocaust vond plaats in de Middeleeuwen.|De Holocaust was het verdrag waarmee de Tweede Wereldoorlog eindigde.',
+ 'mitose|Bij ~ ontstaan twee identieke dochtercellen.|Groei van je haar komt door ~.|Bij mitose ontstaat één cel uit twee cellen.|Door mitose ontstaan geslachtscellen met de helft van de chromosomen.',
+ 'evolutie|Door ~ zijn walvissen uit landdieren ontstaan.|Fossielen geven bewijs voor ~.|Evolutie gaat razendsnel, binnen één week.|Evolutie is het idee dat alle soorten altijd precies zo zijn geweest.',
+ 'oxidatie|Een appel wordt bruin door ~.|Bij verbranding treedt ~ op.|Oxidatie is een reactie met water zonder zuurstof.|Door oxidatie wordt een roestige spijker weer glanzend nieuw.',
+ 'vermogen|Een lamp met een klein ~ verbruikt weinig stroom.|Het ~ van deze motor is 100 kilowatt.|Het vermogen van een lamp meet je in kilogram.|Het vermogen van de waterkoker is 1,7 liter.',
+ 'exponentieel|Een virus kan zich ~ verspreiden als niemand er immuun voor is.|Een ~ verband zie je als een steeds steilere lijn.|Exponentieel groeien betekent elke dag precies één erbij.|Een exponentieel verband zie je in een gewone grafiek als een rechte, dalende lijn.',
+ // ---------- niveau 11 (klas 5) ----------
+ 'paradigma|Het oude ~ zei dat de aarde het middelpunt was.|Een wetenschappelijke revolutie vervangt het ene ~ door het andere.|Een paradigma is een klein foutje in een berekening.|Hij schreef een paradigma van tien regels als gedicht voor oma.',
+ 'impliceren|Een hogere prijs hoeft niet te ~ dat de kwaliteit beter is.|Wat ~ deze cijfers voor de toekomst?|Impliceren betekent iets letterlijk en duidelijk zeggen.|Hij ging de nieuwe app impliceren op zijn telefoon.',
+ 'inherent|Fouten maken is ~ aan leren.|Het gevaar is ~ aan deze sport.|Regen is inherent aan een woestijn.|Zijn fiets was inherent: hij had hem van zijn opa geërfd.',
+ 'arbitrair|De keuze voor deze kleur was ~: het had ook blauw kunnen zijn.|Een ~ besluit zonder uitleg leidt tot boosheid.|Het besluit was arbitrair, want het was zorgvuldig onderbouwd met onderzoek.|Een arbitrair is iemand die scheidsrechter is bij een wedstrijd.',
+ 'evident|Zijn schuld was ~: hij stond op de camerabeelden.|De fout in de berekening was ~.|Het is evident, maar niemand kan het zien of bewijzen.|Ze vond het evident en vroeg daarom drie keer wat ik bedoelde.',
+ 'fenomeen|Een zonsverduistering is een zeldzaam ~.|Nepnieuws is een groeiend ~ op internet.|Een fenomeen is een stuk gereedschap om mee te timmeren.|Het fenomeen van de toets is volgende week dinsdag.',
+ 'discrepantie|De ~ tussen de twee verklaringen viel de rechter op.|Er is een ~ tussen het budget en de werkelijke kosten.|Er is een discrepantie, want beide getallen zijn precies gelijk.|Discrepantie is een ander woord voor overeenkomst.',
+ 'eloquent|De spreker was zo ~ dat hij een staande ovatie kreeg.|Ze verwoordde haar standpunt heel ~.|Hij was eloquent: hij hakkelde en kwam niet uit zijn woorden.|Eloquent betekent dat iemand heel goed kan rekenen.',
+ 'polariseren|Politici die alleen tegenstellingen benoemen, ~ de samenleving.|Door te ~ ontstaan er twee kampen die niet meer praten.|Polariseren betekent dat groepen naar elkaar toe groeien.|Polariseren is een reis maken naar de Noordpool.',
+ 'preventie|Vaccinatie is een vorm van ~.|Investeren in ~ is goedkoper dan genezen.|Preventie is de behandeling als je al ziek bent.|Na de ruzie kreeg hij preventie: hij moest een uur nablijven.',
+ 'verifiëren|Voordat je iets deelt, moet je het ~.|De bank wil je identiteit ~.|Verifiëren betekent iets doorsturen zonder het te controleren.|Volgend jaar gaan we verifiëren naar een groter huis in Utrecht.',
+ 'pluriform|Een samenleving met mensen van allerlei achtergronden is ~.|Het onderwijs in Nederland is ~: er zijn openbare en bijzondere scholen.|Een land met maar één krant heeft een pluriform medialandschap.|Alle leerlingen dragen een pluriform: hetzelfde schoolpak.',
+ 'begrotingstekort|Om het ~ te verkleinen, verhoogde de regering de belastingen.|Een groot ~ leidt tot meer staatsschuld.|Bij een begrotingstekort houdt de overheid geld over.|Een begrotingstekort ontstaat als een land meer exporteert dan importeert.',
+ 'protectionisme|Door ~ werd de handel tussen de landen kleiner.|De regering koos voor ~: op goedkope import kwam een extra heffing.|Protectionisme betekent alle grenzen openzetten voor handel.|Uit protectionisme droeg hij een helm en kniebeschermers op de skatebaan.',
+ 'coalitie|De ~ heeft een meerderheid in de Tweede Kamer.|De ~ viel uit elkaar na een ruzie over geld.|Een coalitie is één partij die alleen regeert.|De coalitie zit in de oppositie en kritiseert de regering.',
+ 'referendum|Bij een ~ mag de bevolking zelf over één vraag stemmen.|De uitslag van het ~ was nipt.|Bij een referendum kiest de koning alleen wat er gebeurt.|Een referendum is een lijst met alle wetten van een land.',
+ 'nationalisme|Het ~ leidde tot nieuwe staten zoals Italië en Duitsland.|Extreem ~ kan uitmonden in vijandschap tegen andere volken.|Nationalisme is het idee dat landgrenzen niet belangrijk zijn.|Uit nationalisme juichte hij bij elk WK juist voor een ander land.',
+ 'verzuiling|De ~ zorgde voor aparte omroepen voor katholieken en protestanten.|Na de jaren zestig verdween de ~ langzaam.|Door de verzuiling gingen alle groepen naar dezelfde school.|De verzuiling van het oude huis moest gerepareerd worden, want de palen waren rot.',
+ 'genotype|Eeneiige tweelingen hebben hetzelfde ~.|Het ~ verandert niet als je gaat sporten.|Het genotype is de kleur van je kleding.|Het genotype van een plant verandert als je hem meer water geeft.',
+ 'isotoop|Een radioactieve ~ vervalt in de loop van de tijd.|Een ~ van waterstof heeft één of twee neutronen in de kern.|Een isotoop is een atoom van een totaal ander element.|Een isotoop is een atoom zonder elektronen.',
+ 'elektrolyse|Bij ~ van water ontstaan aan beide elektroden gassen.|Met ~ maak je koper heel zuiver.|Elektrolyse is het ontleden van een stof door hem te koken in water.|Elektrolyse is het opwekken van stroom met een windmolen.',
+ 'frequentie|Een hondenfluitje heeft een ~ die mensen niet horen.|De ~ van het wisselstroomnet is 50 hertz.|De frequentie van geluid meet je in kilogram.|De frequentie van de radio was zo hard dat de buren klaagden.',
+ 'afgeleide|In een top of een dal van de grafiek is de ~ nul.|De ~ van x² is 2x.|De afgeleide van een functie is altijd hetzelfde getal als de functie.|De afgeleide van de weg was een kronkelpad door het bos.',
+ 'logaritme|Met een ~ kun je een exponentiële vergelijking oplossen.|Op de rekenmachine zit een knop voor de ~.|Een logaritme is een soort meetlat van hout.|Hij danste op de logaritme van de muziek.',
+ // ---------- niveau 12 (klas 6) ----------
+ 'dichotomie|Zijn denken in een ~ van winnaars en verliezers liet geen ruimte voor twijfel.|Een ~ deelt iets op in twee strikt gescheiden groepen.|Een dichotomie is een indeling in tien vloeiend in elkaar overgaande groepen.|Een dichotomie is een gesprek tussen twee mensen.',
+ 'tautologie|"Ik kom nooit en te nimmer terug" is een ~.|De docent streepte de ~ "enkel en alleen" in mijn betoog door.|"Hij liep snel naar huis" is een tautologie.|Een tautologie is een tegenstelling, zoals "klein maar dapper".',
+ 'connotatie|Het woord "huisje" heeft een gezellige ~.|Het woord "goedkoop" heeft vaak de ~ "van slechte kwaliteit".|De connotatie van een woord is het aantal lettergrepen.|De connotatie tussen de twee steden is een snelweg.',
+ 'nuance|Een goede journalist laat ook de ~ zien.|Tussen blauw en paars zit maar een kleine ~.|Een nuance is een heel groot verschil.|Nuance is een ander woord voor ruzie.',
+ 'antithese|"Wie het kleine niet eert, is het grote niet weerd" bevat een ~.|Een dichter gebruikt een ~ om een tegenstelling te benadrukken.|Een antithese is het herhalen van precies dezelfde woorden.|"Groot en enorm" is een antithese.',
+ 'empirie|Een theorie moet getoetst worden aan de ~.|De ~ laat zien dat de voorspelling klopte.|Empirie is kennis die je bedenkt zonder ooit iets te meten.|Volgens de empirie van het sprookje woonde de prinses in een kasteel.',
+ 'normatief|De uitspraak "Je hoort op tijd te komen" is ~.|Een ~ oordeel zegt iets over wat goed of slecht is.|"Het regent vandaag" is een normatief oordeel.|Normatief betekent dat iets heel gewoon en saai is.',
+ 'deductie|Met ~ ga je van een algemene regel naar een conclusie over één geval.|Uit de regel "alle vogels hebben veren" volgt met ~ dat een mus veren heeft.|Bij deductie trek je een algemene regel uit losse waarnemingen.|Een detective die zonder bewijs een gok doet, gebruikt deductie.',
+ 'inductie|Wetenschappers gebruiken ~ om uit metingen een wet af te leiden.|Bij ~ is de conclusie nooit helemaal zeker.|Bij inductie ga je van een algemene regel naar één geval.|Bij inductie is de conclusie altijd honderd procent zeker.',
+ 'pejoratief|Hij bedoelde het ~, al klonk het als een grapje.|Dat woord klinkt ~: het is kleinerend bedoeld.|"Vriendelijk" is een pejoratief woord.|De pejoratief van een werkwoord is de verleden tijd.',
+ 'ambivalent|Hij was ~ over de nieuwe baan: meer geld, maar ook meer reistijd.|Veel kiezers staan ~ tegenover het plan.|Ze was ambivalent: ze was er volledig en zonder twijfel blij mee.|Bij het ongeluk kwam de ambivalent met loeiende sirene aanrijden.',
+ 'autonomie|Tieners willen meer ~ over hun eigen tijd.|De provincie kreeg meer ~ bij het besteden van geld.|Autonomie betekent dat anderen alles voor je beslissen.|Autonomie is de studie van de sterren en de planeten.',
+ 'deflatie|Bij ~ worden producten goedkoper.|Japan kampte jarenlang met ~.|Bij deflatie stijgen alle prijzen snel.|Door deflatie liep de fietsband langzaam leeg.',
+ 'marktfalen|Bij ~ kan de overheid ingrijpen met regels of belasting.|Te weinig aanbod van openbare parken is een vorm van ~.|Marktfalen betekent dat de markt perfect werkt.|Door marktfalen ging de marktkraam van de visboer vanochtend niet open.',
+ 'rechtsstaat|In een ~ is de rechter onafhankelijk van de regering.|De ~ beschermt burgers tegen willekeur.|In een rechtsstaat staat de koning boven de wet.|In een rechtsstaat mag de regering een rechter ontslaan als ze het niet eens is met de uitspraak.',
+ 'geopolitiek|De ligging van het Suezkanaal is belangrijk voor de ~.|Olie en gas spelen een grote rol in de ~.|Geopolitiek is de studie van stenen en mineralen.|Volgens de geopolitiek bestaat de aardkorst uit lagen gesteente.',
+ 'historiografie|De ~ over de Tweede Wereldoorlog is na 1990 veranderd.|Een historicus bestudeert ook de ~ van zijn onderwerp.|Historiografie is de studie van vulkanen.|In de historiografie van zijn telefoon zag hij alle sites die hij bezocht had.',
+ 'anachronisme|Dat de schrijver Napoleon laat twitteren, is een bewust ~.|Het boek bevatte een ~: een auto in de achttiende eeuw.|Een anachronisme past precies in de tijd waarin het speelt.|Een ridder met een zwaard in een film over de Middeleeuwen is een anachronisme.',
+ 'wapenwedloop|De ~ tussen de Verenigde Staten en de Sovjet-Unie kostte veel geld.|Verdragen moesten de ~ afremmen.|Bij een wapenwedloop gooien beide landen al hun wapens weg.|Op de sportdag deed hij mee aan de wapenwedloop van honderd meter.',
+ 'mutatie|Een ~ kan schadelijk, neutraal of nuttig zijn.|Door een ~ heeft deze kat zes tenen.|Een mutatie is een verandering in de kleur van je kleren.|Een mutatie is een litteken dat je krijgt na een val.',
+ 'entropie|De ~ van ijs neemt toe als het smelt.|Volgens de natuurkunde groeit de ~ van het heelal.|Entropie is een maat voor hoe zwaar een voorwerp is.|Door entropie ruimt een rommelige kamer zichzelf op.',
+ 'evenwichtsreactie|Als een ~ in evenwicht is, verlopen beide reacties even snel.|Bij een ~ blijven er beginstoffen over.|Bij een evenwichtsreactie zijn alle beginstoffen na afloop helemaal op.|Een evenwichtsreactie verloopt altijd maar één kant op.',
+ 'integraal|De ~ van de snelheid geeft de afgelegde afstand.|Bereken eerst de primitieve, dan vind je de ~.|Een integraal geeft de helling van een grafiek in één punt.|De integraal van een getal vind je door het getal te kwadrateren.',
+ 'asymptoot|Een horizontale ~ zie je als de grafiek naar een vaste waarde gaat.|De grafiek komt steeds dichter bij de ~, maar raakt hem in dit voorbeeld nooit.|Een asymptoot is het punt waar de grafiek de x-as snijdt.|De asymptoot van de grafiek is het hoogste punt van de parabool.'
 ]);
 
 // ===== Korte schrijf- en spreekopdrachten: eerst een voorbeeld, dan zelf doen, dan zelf nakijken met een checklist =====
@@ -4787,9 +4944,9 @@ P(S_('S4.leestekens',4,'leestekens','Komma bij een opsomming en aanhalingstekens
 const WW_ZWAK=[
  'werken|werk|werkte|gewerkt|h|in de tuin|','fietsen|fiets|fietste|gefietst|z|naar school|','maken|maak|maakte|gemaakt|h|een tekening|de tekening','spelen|speel|speelde|gespeeld|h|op het plein|',
  'bellen|bel|belde|gebeld|h|naar opa|','horen|hoor|hoorde|gehoord|h|een geluid|het geluid','wonen|woon|woonde|gewoond|h|in Utrecht|','leven|leef|leefde|geleefd|h|in de bossen|',
- 'verhuizen|verhuis|verhuisde|verhuisd|z|naar Groningen|','stoppen|stop|stopte|gestopt|h|met voetbal|','dansen|dans|danste|gedanst|h|op het feest|','branden|brand|brandde|gebrand|h|een kaarsje|het kaarsje',
+ 'verhuizen|verhuis|verhuisde|verhuisd|z|naar Groningen|','stoppen|stop|stopte|gestopt|h|met voetbal|','dansen|dans|danste|gedanst|h|op het feest|','branden|brand|brandde|gebrand|h|een kaarsje|',
  'praten|praat|praatte|gepraat|h|met de juf|','beantwoorden|beantwoord|beantwoordde|beantwoord|h|de vraag|het formulier','bestellen|bestel|bestelde|besteld|h|een pizza|de pizza','vertellen|vertel|vertelde|verteld|h|een verhaal|het verhaal',
- 'koken|kook|kookte|gekookt|h|soep|het ei','verven|verf|verfde|geverfd|h|de schutting|de schutting','reizen|reis|reisde|gereisd|h|door Spanje|','plakken|plak|plakte|geplakt|h|een sticker|de sticker',
+ 'koken|kook|kookte|gekookt|h|soep|','verven|verf|verfde|geverfd|h|de schutting|de schutting','reizen|reis|reisde|gereisd|h|door Spanje|','plakken|plak|plakte|geplakt|h|een sticker|',
  'zetten|zet|zette|gezet|h|thee|de thee','wachten|wacht|wachtte|gewacht|h|op de bus|','betalen|betaal|betaalde|betaald|h|de rekening|de rekening','herhalen|herhaal|herhaalde|herhaald|h|de les|de les',
  'ontdekken|ontdek|ontdekte|ontdekt|h|een geheim|het geheim','verbazen|verbaas|verbaasde|verbaasd|h|iedereen|','overtuigen|overtuig|overtuigde|overtuigd|h|de jury|','bouwen|bouw|bouwde|gebouwd|h|een hut|de hut',
  'pakken|pak|pakte|gepakt|h|de tas|de tas','fotograferen|fotografeer|fotografeerde|gefotografeerd|h|een vlinder|de vlinder','missen|mis|miste|gemist|h|de trein|de trein'];
@@ -5334,7 +5491,7 @@ T(Z_('Z6.woordsoorten',6,'woordsoorten','Voorzetsels, voegwoorden en telwoorden'
 SB(Z_('Z6.formuleren',6,'formuleren','Zoek de zin die niet goed loopt','Lees elke zin alsof je hem hardop voorleest. Loopt hij niet, staat er iets dubbel, of klopt de verwijzing niet? Dan is dat de fout.',{tag:'stijl',vrij:true}),[
  'Lees de tekst.|Onze klas gaat naar de dierentuin. # We gaan met de bus. # {De kinderen die mee willen die moeten→De kinderen die mee willen, moeten} een briefje inleveren. # Neem een lunchpakket mee.|"die" staat er twee keer: dubbelop.|stijl',
  'Lees de tekst.|Mijn hobby is tekenen. # Ik teken vooral dieren. # Mijn oma geeft me vaak tips. # {Zij is namelijk vroeger tekenlerares gewoon geweest→Zij was vroeger tekenlerares}.|De zin loopt niet: te veel woorden en een vreemde volgorde.|stijl',
- 'Lees de tekst.|Op het schoolplein staat een nieuw klimrek. # {Het klimrek is een klimrek met touwen→Het klimrek heeft touwen}. # Je kunt er ook van glijden. # Iedereen wil erop.|Je herhaalt het woord klimrek onnodig.|stijl',
+ 'Lees de tekst.|Op het schoolplein staat een nieuw klimrek. # Het heeft touwen en een glijbaan. # {Omdat het nieuw is, daarom wil iedereen erop klimmen→Omdat het nieuw is, wil iedereen erop klimmen}. # De juf let op dat niemand valt.|Omdat en daarom doen hier hetzelfde: dat is dubbelop.|stijl',
  'Lees de tekst.|Sem en Daan spelen voetbal. # {Hij scoort het eerste doelpunt→Daan scoort het eerste doelpunt}. # Daarna wordt het gelijk. # Uiteindelijk winnen ze met 3-2.|Hij kan Sem of Daan zijn: de verwijzing is onduidelijk.|stijl',
  'Lees de tekst.|Gisteren was ik jarig. # Ik kreeg veel cadeaus. # {Het leukste cadeau wat ik kreeg→Het leukste cadeau dat ik kreeg} was een boek. # Ik heb het al uit.|Na een het-woord (cadeau) gebruik je dat, niet wat.|stijl']);
 VG(Z_('Z6.alinea',6,'schrijven','Een alinea opbouwen','Een goede alinea begint met een kernzin: die zegt waar de alinea over gaat. Daarna volgen uitleg en voorbeelden. Soms sluit een slotzin af.'),[
@@ -10324,7 +10481,7 @@ function indienen(zeker){
   if(!res.goed&&!Q.hint&&hintMogelijk(it)) return toonHint(it,res);
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
   if(it.vorm==='sab'&&res.goed) S.sabGoed=(S.sabGoed||0)+1;
-  try{ if(!Q.hint) itemEvent(it,res); else oefenTel(res) }catch(e){}   // na een hint geen meting, wel meetellen voor de ouder
+  try{ if(!Q.hint) itemEvent(it,res) }catch(e){}   // na een hint geen tweede event: de eerste poging ging al als item mee (toonHint)
   if(SES.soort==='instap') return instapAntwoord(res);
   if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
   // oefenen: verwerken + feedback
@@ -10748,7 +10905,7 @@ function itemEvent(it,res,skip=false){
   event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it),...itemExtra(it,res,skip)});
 }
 // Telsignaal voor het weekoverzicht van de ouder (23-12-2026): een beantwoorde vraag die NIET als t:'item' meegaat
-// (herhaling, spiegel, succes, tweede poging na een hint) telt zo toch mee. Precies één van de twee per vraag, dus nooit dubbel.
+// (herhaling, spiegel, succes) telt zo toch mee. Een tweede poging na een hint stuurt niets: de eerste ging al als item. Precies één van de twee per vraag, dus nooit dubbel.
 // Los van de kwaliteitsmeting: zonder leerdoel, sjabloon of vraagcode.
 function oefenTel(res){
   if(!S||!res) return;

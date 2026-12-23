@@ -160,9 +160,9 @@ P(S_('S4.leestekens',4,'leestekens','Komma bij een opsomming en aanhalingstekens
 const WW_ZWAK=[
  'werken|werk|werkte|gewerkt|h|in de tuin|','fietsen|fiets|fietste|gefietst|z|naar school|','maken|maak|maakte|gemaakt|h|een tekening|de tekening','spelen|speel|speelde|gespeeld|h|op het plein|',
  'bellen|bel|belde|gebeld|h|naar opa|','horen|hoor|hoorde|gehoord|h|een geluid|het geluid','wonen|woon|woonde|gewoond|h|in Utrecht|','leven|leef|leefde|geleefd|h|in de bossen|',
- 'verhuizen|verhuis|verhuisde|verhuisd|z|naar Groningen|','stoppen|stop|stopte|gestopt|h|met voetbal|','dansen|dans|danste|gedanst|h|op het feest|','branden|brand|brandde|gebrand|h|een kaarsje|het kaarsje',
+ 'verhuizen|verhuis|verhuisde|verhuisd|z|naar Groningen|','stoppen|stop|stopte|gestopt|h|met voetbal|','dansen|dans|danste|gedanst|h|op het feest|','branden|brand|brandde|gebrand|h|een kaarsje|',
  'praten|praat|praatte|gepraat|h|met de juf|','beantwoorden|beantwoord|beantwoordde|beantwoord|h|de vraag|het formulier','bestellen|bestel|bestelde|besteld|h|een pizza|de pizza','vertellen|vertel|vertelde|verteld|h|een verhaal|het verhaal',
- 'koken|kook|kookte|gekookt|h|soep|het ei','verven|verf|verfde|geverfd|h|de schutting|de schutting','reizen|reis|reisde|gereisd|h|door Spanje|','plakken|plak|plakte|geplakt|h|een sticker|de sticker',
+ 'koken|kook|kookte|gekookt|h|soep|','verven|verf|verfde|geverfd|h|de schutting|de schutting','reizen|reis|reisde|gereisd|h|door Spanje|','plakken|plak|plakte|geplakt|h|een sticker|',
  'zetten|zet|zette|gezet|h|thee|de thee','wachten|wacht|wachtte|gewacht|h|op de bus|','betalen|betaal|betaalde|betaald|h|de rekening|de rekening','herhalen|herhaal|herhaalde|herhaald|h|de les|de les',
  'ontdekken|ontdek|ontdekte|ontdekt|h|een geheim|het geheim','verbazen|verbaas|verbaasde|verbaasd|h|iedereen|','overtuigen|overtuig|overtuigde|overtuigd|h|de jury|','bouwen|bouw|bouwde|gebouwd|h|een hut|de hut',
  'pakken|pak|pakte|gepakt|h|de tas|de tas','fotograferen|fotografeer|fotografeerde|gefotografeerd|h|een vlinder|de vlinder','missen|mis|miste|gemist|h|de trein|de trein'];
