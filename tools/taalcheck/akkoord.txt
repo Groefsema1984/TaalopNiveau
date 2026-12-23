@@ -55,6 +55,7 @@ DR | dr | Nieuw in blok 9: twee medeklinkers vooraan. Zoals st, sl, sp, br, kr, 
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Daans fiets was ook blauw.
+DUTCH_WRONG_WORD_IN_CONTEXT__RIJST__REIST | 🍚rijst | Kijk naar het plaatje: 🍚rijst. 🔊 Luister
 ECHTER | Echter betekent hetzelfde | Echter betekent hetzelfde als maar.
 EE | ee | Eén hokje klopt niet. Zeg het woord langzaam: b - ee - n. Kijk dan naar elk hokje.
 EE | ee | Eén hokje klopt niet. Zeg het woord langzaam: b - ee - r. Kijk dan naar elk hokje.
