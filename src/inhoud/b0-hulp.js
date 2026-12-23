@@ -368,11 +368,16 @@ const LEESUITLEG={
 };
 // maakt per niveau per soort een leerdoel van alle vragen van die soort
 // woorden lezen zonder eigen uitleg bij een foute keuze: zeg hoe je het goede woord vindt
-function leesHulp(s,q){ if(s!=='woordlezen') return '';
-  const kaal=t=>String(t).replace(/<[^>]+>/g,'').trim(), vr=kaal(q.vraag), g=kaal(q.goed);
-  const st=vr.match(/staat er\?\s*([\p{L}-]+-[\p{L}-]+)\s*$/u); if(st) return `Plak de stukjes aan elkaar: ${st[1].split('-').join(' + ')} = ${g}.`;
-  if(/^Welk woord hoort bij/.test(vr)) return `Lees elk woord klank voor klank. Bij het plaatje hoort ${g}.`;
-  if(/^Welke zin hoort bij/.test(vr)) return `Lees de zin rustig. Klopt elk woord met het plaatje? Bij het plaatje hoort: ${g}`;
+// uitleg bij een foute keuze bij woorden lezen: per keuze anders, met de letter of het woord dat verschilt (keuring 23-12)
+function leesHulp(s,q,f){ if(s!=='woordlezen') return '';
+  const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,'').trim(), vr=kaal(q.vraag), g=kaal(q.goed), fo=kaal(f);
+  const verschil=(a,b)=>{ let i=0; while(i<a.length&&i<b.length&&a[i]===b[i]) i++; return i };
+  const st=vr.match(/staat er\?\s*([\p{L}-]+-[\p{L}-]+)\s*$/u); if(st) return `Plak de stukjes aan elkaar: ${st[1].split('-').join(' + ')} = ${g}.`+(fo?` Het woord is niet ${fo}.`:'');
+  if(/^Welk woord hoort bij/.test(vr)){ if(!fo) return `Lees elk woord klank voor klank. Bij het plaatje hoort ${g}.`;
+    const i=verschil(fo,g); const t=i>=fo.length?`${fo} is te kort.`:`In ${fo} staat een ${fo[i]}.`; return `${t} Bij het plaatje hoort ${g}.` }
+  if(/^Welke zin hoort bij/.test(vr)){ if(!fo) return `Lees de zin rustig. Klopt elk woord met het plaatje? Bij het plaatje hoort: ${g}`;
+    const fw=fo.replace(/[.!?]/g,'').split(/\s+/), gw=g.replace(/[.!?]/g,'').split(/\s+/); const i=verschil(fw,gw); const w=fw[i]||fw[fw.length-1];
+    return `Kijk naar het woord ${w}. Bij het plaatje hoort: ${g}` }
   return '' }
 function leesLeerdoelen(){
   const soorten=['woordlezen','letterlijk','afleiden','hoofdzaak','verbanden','kritisch'];
@@ -389,7 +394,7 @@ function leesLeerdoelen(){
       gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
       tekst:v=>{ const t=TEKSTEN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtml(t,niv>=5):'' },
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(s,v.q)||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(s,v.q,f[0])||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
       goedUitleg:v=>v.q.uitleg});
    });
   }

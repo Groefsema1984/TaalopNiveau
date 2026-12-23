@@ -60,10 +60,21 @@ function normTekst(s,ld={}){
 }
 // vrij herschrijven (stijl): elke goede herschrijving telt, maar het moet een echte herschrijving zijn van dit stuk.
 // Niet: het foute stuk zelf, onzin ('asdf'), of iets wat niets met de zin te maken heeft (keuring 23-12)
-function vrijHerschreven(getypt,sb){ const t=normTekst(getypt,{}), fw=normTekst(sb.fw,{}); if(t.length<3||t===fw||fw.includes(t)) return false;
-  const tw=t.replace(/[^\p{L}\s'-]/gu,' ').split(/\s+/).filter(Boolean); if(!tw.length||!tw.every(w=>/[aeiouyáéíóúëïöü]/.test(w))) return false;
-  const ref=new Set(normTekst(zonderHtml((sb.stappen||[])[sb.fout]||'')+' '+sb.juist,{}).replace(/[^\p{L}\s'-]/gu,' ').split(/\s+/).filter(w=>w.length>=3));
-  return tw.some(w=>w.length>=3&&ref.has(w)) }
+// vrij herschrijven (Saboteur, M23 + keuring 23-12): goed als de fout weg is, de zin grotendeels de juiste woorden heeft
+// (minstens 60%, en niet veel langer of korter) en er geen tikfout in een woord van de juiste zin staat.
+function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}).replace(/[^\p{L}\s'-]/gu,' ').split(/\s+/).filter(Boolean);
+  const t=normTekst(getypt,{}), fw=normTekst(sb.fw,{}); if(t.length<3||t===fw||fw.includes(t)) return false;
+  const tw=woorden(getypt); if(!tw.length||!tw.every(w=>/[aeiouyáéíóúëïöü]/.test(w))) return false;
+  const fz=woorden((sb.stappen||[])[sb.fout]||''); const goedLijst=[sb.juist].concat(sb.alt||[]).map(woorden);
+  if(goedLijst.some(g=>g.join(' ')===fz.join(' '))) return false;   // de fout zit in een leesteken: dan alleen de precieze zin
+  const alleGoed=new Set([].concat(...goedLijst)); const foutDeel=fz.filter(w=>!alleGoed.has(w));
+  if(foutDeel.length&&foutDeel.every(w=>tw.includes(w))) return false;   // de fout staat er nog in
+  const lcs=(a,b)=>{ const d=Array(b.length+1).fill(0); for(const x of a){ let vorig=0; for(let j=1;j<=b.length;j++){ const tmp=d[j]; d[j]=x===b[j-1]?vorig+1:Math.max(d[j],d[j-1]); vorig=tmp } } return d[b.length] };
+  if(fz.length&&lcs(fz,tw)===fz.length&&!goedLijst.some(g=>lcs(fz,g)===fz.length)) return false;   // de hele foute zin staat er nog in (ook met iets erachter)
+  const bijna=(a,b)=>{ if(a===b||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) };
+  if(tw.some(w=>w.length>=4&&!alleGoed.has(w)&&!fz.includes(w)&&[...alleGoed].some(g=>g.length>=4&&bijna(w,g)))) return false;   // tikfout
+  return goedLijst.some(g=>{ const raak=lcs(g,tw);   // woorden in dezelfde volgorde
+    return g.length&&raak/g.length>=.6&&tw.length>=g.length*.6&&tw.length<=g.length*1.6 }) }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
@@ -313,7 +324,7 @@ function nakijk(){
       juist=zonderHtml(l.find(o=>o.goed).t);
       break; }
     case 'faded2': {
-      const s=it.stappen[it.leeg]; gegeven=$('#antw').value.trim(); goed=tekstGelijk(gegeven,s[1],ld); juist=s[1];
+      const s=it.stappen[it.leeg]; gegeven=$('#antw').value.trim(); goed=tekstGelijk(gegeven,[s[1]].concat(Array.isArray(s[2])?s[2]:[]),ld); juist=s[1];   // s[2]: andere goede vormen (kort/korte klank)
       if(!goed) fb=`In deze stap hoort <b>${esc(s[1])}</b>.`;
       break; }
     case 'sab': {

@@ -77,7 +77,7 @@ function voorleesTekst(){
   // tabel per rij in een zin: "Judo: dag dinsdag, tijd 18 tot 19 uur." Kopjes alleen bij drie of meer kolommen; de kopregel zelf niet los voorlezen (checkronde 17-12)
   kloon.querySelectorAll('table').forEach(t=>{ const kop=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim()); const rijen=[...t.querySelectorAll('tbody tr')];
     if(!kop.length||!rijen.length) return;
-    const zin=rijen.map(r=>{ const c=[...r.children].map(x=>x.textContent.trim()); if(c.length<3||c.some(w=>!w)) return c[0]+': '+c.slice(1).filter(Boolean).join(', ')+'. ';
+    const zin=rijen.map(r=>{ const c=[...r.children].map(x=>x.textContent.trim().replace(/^([01]?\d|2[0-3])\.([0-5]\d)$/,'$1.$2 uur')); if(c.length<3||c.some(w=>!w)) return c[0]+': '+c.slice(1).filter(Boolean).join(', ')+'. ';
       return c[0]+': '+c.slice(1).map((w,i)=>{ const k=kop[i+1]||''; return (k&&k!==k.toUpperCase()?k.charAt(0).toLowerCase()+k.slice(1):k)+' '+w }).join(', ')+'. ' }).join('');
     t.replaceWith(document.createTextNode(' '+zin)) });
   kloon.querySelectorAll('.staaf').forEach(e=>{ const v=e.previousElementSibling; if(v&&!v.classList.contains('staaf')) v.append('. ') });
@@ -85,20 +85,28 @@ function voorleesTekst(){
   kloon.querySelectorAll('.staaf').forEach(e=>{ const d=[...e.children].map(x=>x.textContent.trim()).filter(Boolean); e.replaceWith(document.createTextNode(' '+d[0]+': '+d.slice(1).join(' ')+'. ')) });
   kloon.querySelectorAll('tr,h2,h3,h4,caption').forEach(e=>e.append('. '));   // tabel per rij en titel als eigen zin voorlezen, niet als één lange zin (zoals BL)
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
-  kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/([?!])?\.?$/,(m,a)=>(a||'.')+' ') });
+  kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/^([01]?\d|2[0-3])\.([0-5]\d)$/,'$1.$2 uur').replace(/([?!])?\.?$/,(m,a)=>(a||'.')+' ') });
   // plaatjes (emoji) niet voorlezen: de stem zegt anders de naam van het plaatje én het woord erbij ("kip, kip")
   // bij een leestekenvraag is "puntje puntje puntje" zelf een leesteken (beletselteken): zeg daar "open plek"
   const gat=/leesteken/i.test(kloon.textContent)?' open plek ':' puntje puntje puntje ';
   // telefoonnummer cijfer voor cijfer (anders "zes miljoen ..."); schuine streep in een gedicht of rijtje = pauze
   const telefoon=t=>t.replace(/\b(0\d{1,3})-(\d{6,8})\b/g,(m,a,b)=>[...a].join(' ')+', '+[...b].join(' '));
   // tekens en notaties die een stem verkeerd uitspreekt (checkronde 17-12): kloktijd 8.30 = 8 uur 30, 8–9 = 8 tot 9, pijl, kleiner dan, ca., Gem., ×, CO₂
-  const tekens=t=>t.replace(/\(×\s?([\d.]+)\)/g,'(keer $1)').replace(/(^|[^\d.,])([01]?\d|2[0-3])\.([0-5]\d)(?!\d|[.,]\d)/g,(m,v,u,mi,i,str)=>v==='€'||/(€\s?|lokaal\s|hoofdstuk\s|paragraaf\s|versie\s|artikel\s|nummer\s|kamer\s)$/i.test(str.slice(Math.max(0,i-12),i+v.length))?m:v+u+' uur'+(mi==='00'?'':' '+mi.replace(/^0/,''))).replace(/(\d+ uur(?: \d+)?) uur\b/g,'$1')
+  const KT='([01]?\\d|2[0-3])\\.([0-5]\\d)';
+  const kt=(u,mi)=>u+' uur'+(mi==='00'?'':' '+mi.replace(/^0/,''));
+  // kloktijd alleen op een plek waar het zeker een tijd is (witte lijst, keuring 23-12): van-tot, na om/van/tot/vanaf/tussen/rond, of met "uur" erna.
+  // Niet bij lokaal 2.14, € 12.50, 3.45 km of 7.45 punten.
+  const tekens=t=>t.replace(/\(×\s?([\d.]+)\)/g,'(keer $1)')
+    .replace(new RegExp('(^|[^\\d.,])'+KT+'\\s?[–-]\\s?'+KT+'(?!\\d|[.,]\\d)','g'),(m,v,a,b,c,d)=>v+kt(a,b)+' tot '+kt(c,d))
+    .replace(new RegExp('(\\b(?:om|van|vanaf|tot|tussen|rond|en|uiterlijk|sinds)\\s+)'+KT+'(?!\\d|[.,]\\d|\\s?(?:km|kg|cm|mm|m|g|l|punten|seconden|procent|euro)\\b|\\s?%)','gi'),(m,v,a,b)=>v+kt(a,b))
+    .replace(new RegExp('(^|[^\\d.,])'+KT+'\\s?uur\\b','g'),(m,v,a,b)=>v+kt(a,b))
+    .replace(/(\d+ uur(?: \d+)?) uur\b/g,'$1')
     .replace(/(\d)( uur(?: \d+)?)?\s?–\s?(?=\d)/g,(m,a,b)=>a+(b||'')+' tot ').replace(/(\d+ uur) tot (\d+) uur\b/g,'$1 tot $2 uur')
     .replace(/\s*→\s*(?=\d+\.\s)/g,'. ').replace(/\s*→\s*/g,' naar ').replace(/\s<\s/g,' kleiner dan ').replace(/\s>\s/g,' groter dan ')
-    .replace(/\bca\.\s/gi,'ongeveer ').replace(/\bgem\.\s/gi,'gemiddelde ').replace(/\bvolw\./g,'volwassenen').replace(/\bkind\.(?=[\s)])/g,'kinderen').replace(/\s×\s/g,' keer ').replace(/co₂/gi,'CO2').replace(/(\d)\+(?=[\s.:,)])/g,'$1 plus').replace(/\s=\s/g,' is ');
+    .replace(/\bca\.\s/gi,'ongeveer ').replace(/\bgem\.\s/gi,'gemiddelde ').replace(/\bvolw\.(?=\s*\+)/g,'volwassenen').replace(/\bkind\.\)/g,'kinderen)').replace(/\s×\s/g,' keer ').replace(/co₂/gi,'CO2').replace(/(\d)\+(?=[\s.:,)])/g,'$1 plus').replace(/\s=\s/g,' is ');
   // spellingdictee in een zin: de stem zegt het woord op de open plek, de hulp tussen haakjes (lep_l) leest ze niet voor
   let tekst=kloon.textContent;
-  if(ldNu&&Q.it.antw&&zegGatWoord(ldNu,Q.it)) tekst=tekst.replace(/(?:_{2,}|…+)\s*(?:\([^)]*\))?/,(m,i,s)=>{ const w=String(Q.it.antw).replace(/<[^>]+>/g,''); return ' '+(/(?:^|[.?!:]\s*["“„]?)\s*$/.test(s.slice(0,i))?w.charAt(0).toUpperCase()+w.slice(1):w)+(/\p{L}/u.test(s.charAt(i+m.length))?'':' ') });
+  if(ldNu&&Q.it.antw&&zegGatWoord(ldNu,Q.it)) tekst=tekst.replace(/(?:_{2,}|…+)\s*(?:\([^)]*\))?/,(m,i,s)=>{ const w=String(Q.it.antw).replace(/<[^>]+>/g,''); return ' '+(/(?:^|[.?!:]\s*["“„]?)\s*$/.test(s.slice(0,i))?w.charAt(0).toUpperCase()+w.slice(1):w)+(!/\s$/.test(m)&&/\p{L}/u.test(s.charAt(i+m.length))?'':' ') });   // alleen plakken als er direct na de streepjes een letter staat (nieuw___e); anders een spatie (keuring 23-12)
   if(ldNu&&Q.it.antw&&/^S2\.(ngnk|eiij|auou|dteind|gcheind)$/.test(ldNu.id||'')) tekst=tekst.replace(/Kijk naar het plaatje:/,'Kijk naar het plaatje: '+String(Q.it.antw)+'.');   // het woord bij het plaatje zeggen (een plaatje kan meer woorden zijn)
   return tekens(telefoon(tekst)).replace(/bij\s*(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*\?/gu,'bij het plaatje?').replace(/\b(\d+) min\b/g,'$1 minuten').replace(/\b(\d+) u\b(?= \d)/g,'$1 uur').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}|~(?=\s|$|["”.,:])/g,(m,i,s)=>m!=='~'||/(?:^|[\s"“„])$/.test(s.slice(Math.max(0,i-1),i))?gat:m).replace(/\s\/\s/g,', ').replace(/\s+([.?!,:])/g,'$1').replace(/([.?!:])(?:\s*\.)+/g,'$1').replace(/\s+/g,' ').trim();
 }
