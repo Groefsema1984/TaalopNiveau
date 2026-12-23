@@ -243,7 +243,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '62b916032f';
+const BOUW = '7702580df1';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -2143,17 +2143,28 @@ function wlWanneer(w){
 }
 function WOORDENLIJN(niv,soort,regels){
   const lijst=regels.map(x=>{ const [w,bet,zin,vak]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,vak} });
-  const gat=e=>esc(e.zin).replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
+  const gat=(e,z)=>esc(z||e.zin).replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
+  // drie zinnen per woord (l10b-woorden-context.js): de vraag kiest er één, zodat het woord in steeds een andere zin terugkomt
+  const ctx=e=>(typeof WL_CONTEXT!=='undefined'&&WL_CONTEXT[e.w])||null;
+  const zinnen=e=>[e.zin].concat(ctx(e)?ctx(e).zinnen:[]);
+  const vol=(z,w)=>z.replace('~',w);
   const vakTekst=e=>e.vak&&WL_VAK[e.vak]?` <span class="zacht klein">(${WL_VAK[e.vak]})</span>`:'';
   return L({id:`W${niv}.woordenlijn-${soort}`,niv,dom:'W',sub:'schooltaal',woordenlijn:true,lijst,
     naam:soort==='schooltaal'?'Woordenschat die blijft: schooltaalwoorden':'Woordenschat die blijft: vaktaal uit de zaakvakken',
     uitleg:soort==='schooltaal'
       ?'Schooltaalwoorden kom je in elk vak tegen, in opdrachten en in teksten. Lees de zin en zoek het woord dat precies past. Elk woord komt later nog een paar keer terug. Zo onthoud je het.'
       :'Vaktaal zijn de woorden van een vak, zoals aardrijkskunde, geschiedenis of natuur. Lees de zin en de betekenis goed. Elk woord komt later nog een paar keer terug. Zo onthoud je het.',
-    gen:r=>{ const e=wlKies(lijst,r); const modus=r.ja()?'zin':'bet'; const n=modus==='zin'?'w':'bet';
-      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).map(x=>x[n]))].slice(0,3); return {e,modus,f} },   // afleiders bij voorkeur uit hetzelfde vak
-    vraag:v=>v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(v.e.zin.replace('~',v.e.w))}</i>`,
-    opties:v=>v.modus==='zin'
+    gen:r=>{ const e=wlKies(lijst,r); const zs=zinnen(e); const z=r.pick(zs);
+      // "gebruik het woord": kies de zin waarin het woord goed past (Beck, McKeown & Kucan); alleen als er foute zinnen zijn
+      const modus=ctx(e)&&r.f()<1/3?'gebruik':(r.ja()?'zin':'bet');
+      if(modus==='gebruik') return {e,modus,z,goedZin:vol(r.pick(zs),e.w),f:ctx(e).fout.slice()};
+      const n=modus==='zin'?'w':'bet';
+      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders bij voorkeur uit hetzelfde vak
+    vraag:v=>v.modus==='gebruik'?`In welke zin is <b>${esc(v.e.w)}</b> goed gebruikt?${vakTekst(v.e)}`
+      :v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e,v.z)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(vol(v.z||v.e.zin,v.e.w))}</i>`,
+    opties:v=>v.modus==='gebruik'
+      ?[[esc(v.goedZin),true]].concat(v.f.map(z=>[esc(z),false,`In deze zin klopt "${esc(v.e.w)}" niet. Het woord betekent: ${esc(HB(v.e.bet))}.`,'woord']))
+      :v.modus==='zin'
       ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Zoek het woord met deze betekenis. ${esc(v.e.bet.charAt(0).toUpperCase()+v.e.bet.slice(1))}.`,'woord']))
       :[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'])),
     antw:v=>v.e.w,
@@ -2165,7 +2176,7 @@ function WOORDENLIJN(niv,soort,regels){
 // open vraag: altijd de zin met de open plek (bij 'wat betekent' kun je niet typen)
 const _maakItemWl=maakItem;
 maakItem=function(id,opt={}){ const it=_maakItemWl(id,opt); const ld=LD[id];
-  if(ld&&ld.woordenlijn&&it.vorm==='open'&&it.v.modus!=='zin'){ it.v=Object.assign({},it.v,{modus:'zin'}); it.vraag=ld.vraag(it.v) }
+  if(ld&&ld.woordenlijn&&it.vorm==='open'&&it.v.modus!=='zin'){ it.v=Object.assign({},it.v,{modus:'zin'}); if(!it.v.z) it.v.z=it.v.e.zin; it.vraag=ld.vraag(it.v) }
   return it };
 // na elk antwoord: de planning van dit woord bijwerken (niet bij koppelen: daar zitten vier woorden in)
 const _verwerkWl=verwerk;
@@ -2463,6 +2474,117 @@ WOORDENLIJN(12,'vaktaal',[
 ]);
 // uitbreiding: bij bestaande accounts tellen deze leerdoelen pas mee als ze geoefend zijn (voortgang zakt niet)
 LDS.slice(NIEUW_WL_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,19) });
+
+// ===== Woordenlijn: elk woord in drie zinnen + "gebruik het woord" (grote ronde 22-12-2026, advies Taal 4.4) =====
+// Robuuste woordenschatinstructie (Beck, McKeown & Kucan): een woord beklijft pas na herhaald, rijk gebruik in verschillende contexten.
+// Per woord twee extra zinnen (samen met de zin uit l10-woordenlijn.js zijn dat er drie) en twee zinnen waarin het woord
+// NIET goed gebruikt is. Nieuwe vraagsoort "gebruik het woord": kies de zin waarin het woord goed past.
+// Eerste deel: niveau 3-6 (groep 5-8). Leesnorm: niveau 3-4 hoogstens 12 en niveau 5-6 hoogstens 15 woorden per zin.
+// Regel: 'woord|zin 2 met ~|zin 3 met ~|foute zin|foute zin'. In de foute zinnen staat het woord voluit.
+const WL_CONTEXT={};
+function WL_CTX(regels){ regels.forEach(x=>{ const [w,z2,z3,f1,f2]=x.split('|').map(y=>(y||'').trim()); WL_CONTEXT[w]={zinnen:[z2,z3],fout:[f1,f2]} }) }
+WL_CTX([
+ // ---------- niveau 3 (groep 5) ----------
+ 'oorzaak|Wat is de ~ van de lange file?|Een lekke band was de ~ van het ongeluk.|De oorzaak van de regen was dat de straat nat werd.|Ik heb een nieuwe oorzaak gekocht in de winkel.',
+ 'gevolg|Door de sneeuw kwam de bus te laat. Dat was het ~.|Je hebt slecht geslapen. Het ~ is dat je nu moe bent.|Het gevolg van de natte straat was de regen.|Mijn gevolg heet Bram en hij is acht jaar.',
+ 'overeenkomst|Een ~ tussen een bal en een sinaasappel: ze zijn allebei rond.|Zoek een ~ tussen de boeken: wat hebben ze allebei?|Een overeenkomst tussen dag en nacht: het is allebei donker.|Ik eet elke ochtend een overeenkomst met jam.',
+ 'verschil|Zie jij het ~ tussen deze twee tekeningen?|Een ~ tussen een hond en een kat: een hond blaft.|Het verschil tussen twee gelijke knikkers is hun kleur.|Ik zet een verschil op mijn hoofd tegen de zon.',
+ 'onderwerp|Het ~ van mijn spreekbeurt is de olifant.|Over welk ~ gaat jouw werkstuk?|Het onderwerp van een tekst is het aantal woorden.|Ik fiets op mijn onderwerp naar school.',
+ 'voorbeeld|Een hond is een ~ van een zoogdier.|De juf doet het eerst voor als ~.|Een tafel is een voorbeeld van een dier.|Mijn voorbeeld heeft een lekke band.',
+ 'kenmerk|Een ~ van een zebra is dat hij strepen heeft.|Een ~ van de winter is dat het vroeg donker is.|Een kenmerk van een vis is dat hij veren heeft.|Ik drink een kenmerk melk bij het ontbijt.',
+ 'volgorde|Leg de kaarten in de goede ~.|De ~ van de letters is a, b, c.|De volgorde van de appel is rood.|Mijn volgorde blaft als er iemand aanbelt.',
+ 'samenvatting|Lees de ~ achter op het boek.|Schrijf een ~ van drie zinnen.|De samenvatting is langer dan het hele boek.|Ik doe een samenvatting op mijn brood.',
+ 'mening|Wat is jouw ~ over de nieuwe film?|Iedereen mag een eigen ~ hebben.|Een mening kun je meten met een liniaal.|Ik heb een mening gebakken voor oma.',
+ 'feit|Het is een ~ dat water bij nul graden bevriest.|Een ~ kun je opzoeken en nagaan.|Het is een feit dat pizza het lekkerste eten is.|Ik heb een feit op mijn fiets gezet.',
+ 'uitleggen|De juf gaat de som nog een keer ~.|Kun jij ~ hoe dit spel werkt?|Ik ga mijn tanden uitleggen voor het slapengaan.|De hond gaat in zijn mand uitleggen.',
+ 'provincie|Groningen is een ~ in het noorden.|Noord-Holland is een ~ met veel water.|Amsterdam is een provincie van Nederland.|Ik drink een provincie appelsap.',
+ 'dijk|We fietsen boven op de ~ langs het water.|De ~ houdt het water van de zee tegen.|De dijk zorgt dat het water het land in stroomt.|Ik heb een dijk in mijn etui.',
+ 'rivier|Over de ~ ligt een lange brug.|Een ~ stroomt naar de zee.|De rivier staat stil in een klein bakje.|Ik smeer een rivier op mijn boterham.',
+ 'kaart|Zoek je dorp op de ~.|Met een ~ vind je de weg.|De kaart van mijn fiets is lek.|Ik trek een kaart aan omdat het koud is.',
+ 'ridder|De ~ reed op zijn paard naar het kasteel.|Een ~ vocht met een zwaard.|Een ridder is een soort vis in de zee.|Ik eet een ridder met kaas.',
+ 'kasteel|De koning keek vanaf de toren van zijn ~.|Het ~ had dikke muren tegen de vijand.|Een kasteel is een klein tentje voor op de camping.|Het kasteel blaft naar de postbode.',
+ 'eeuw|Een ~ duurt honderd jaar.|Dit huis is meer dan een ~ oud.|Een eeuw duurt tien minuten.|Ik eet een eeuw bij het ontbijt.',
+ 'museum|In het ~ zie je oude schilderijen.|We gingen met de klas naar een ~ over treinen.|In het museum koop je brood en melk.|Mijn museum zwemt in de vijver.',
+ 'zoogdier|Een koe is een ~.|Een ~ drinkt melk bij de moeder als het jong is.|Een kip is een zoogdier, want hij legt eieren.|Ik bouw een zoogdier van lego.',
+ 'seizoen|De herfst is het ~ van vallende blaadjes.|In welk ~ is het het warmst?|Een seizoen duurt één uur.|Ik heb een seizoen in mijn schooltas.',
+ 'wortel|De ~ zit onder de grond.|Een boom heeft een lange ~.|De wortel van de bloem zit bovenaan.|Mijn wortel zingt een liedje.',
+ 'omtrek|De ~ van het vierkant is 20 centimeter.|Loop eens om het veld en meet de ~.|De omtrek van het plein is het gras in het midden.|Ik eet een omtrek met appelmoes.',
+ // ---------- niveau 4 (groep 6) ----------
+ 'toelichten|Wil je je tekening even ~?|De meester gaat de regels nog ~.|Ik ga mijn fiets toelichten met water.|De kat wil op de bank toelichten.',
+ 'bewering|Is deze ~ waar of niet waar?|Hij zegt dat haaien nooit slapen. Is die ~ waar?|Ik heb een bewering in mijn drinkbeker.|De bewering rende hard naar huis.',
+ 'conclusie|Wat is jouw ~ na het onderzoek?|De ~ staat aan het eind van het verslag.|Een conclusie trek je voordat je iets hebt onderzocht.|Ik heb een conclusie gekocht bij de bakker.',
+ 'informatie|In de folder staat veel ~.|Waar vind je ~ over dinosaurussen?|Ik heb informatie op mijn knie gevallen.|De informatie zwemt in de zee.',
+ 'bron|Een boek kan een goede ~ zijn.|Noem de ~ van je informatie.|Mijn bron is de kleur van mijn jas.|Ik doe mijn bron in de wasmachine.',
+ 'tabel|Kijk in de ~ hoeveel kinderen er in groep 6 zitten.|Maak een ~ met de temperatuur per dag.|In de tabel lees je een spannend verhaal.|We eten aan de tabel in de keuken.',
+ 'alinea|Na een witregel begint een nieuwe ~.|Begin een nieuwe ~ bij een nieuw deel.|Een alinea is één letter.|Ik draag een warme alinea in de winter.',
+ 'kopje|Lees eerst het ~ boven de tekst.|Onder elk ~ staat een stukje over één onderwerp.|Het kopje staat onderaan, na de tekst.|Mijn kopje rent achter de bal aan.',
+ 'eigenschap|Eerlijkheid is een mooie ~.|Een ~ van glas is dat het doorzichtig is.|Een eigenschap van ijs is dat het heet is.|Ik eet een eigenschap met pindakaas.',
+ 'ontstaan|Zo is de berg ~.|Hoe is dit meertje ~?|Ik ben gisteren mijn fiets ontstaan.|De bus gaat om acht uur ontstaan.',
+ 'ontwikkeling|De ~ van baby tot peuter gaat snel.|Je ziet de ~ van het kuiken in het ei.|De ontwikkeling van mijn fiets is blauw.|Ik heb een ontwikkeling in mijn tas.',
+ 'schatten|Hoeveel kinderen staan op het plein? Probeer te ~.|Ik ga ~ hoe lang de gang is.|Ik ga mijn tanden schatten met een tandenborstel.|We schatten precies 314 kinderen, want we hebben ze geteld.',
+ 'polder|In de ~ ligt het land lager dan het water.|Een ~ moet droog gehouden worden.|Een polder is een berg van stenen.|Ik drink een polder chocolademelk.',
+ 'gemaal|Het ~ pompt dag en nacht water weg.|Zonder ~ zou de polder vollopen.|Het gemaal pompt water de polder in.|Ik eet een gemaal met kaas.',
+ 'grens|Bij de ~ staat een bord met België erop.|De ~ tussen twee landen zie je op de kaart.|De grens is een land met een eigen koning.|Ik zet een grens op mijn hoofd.',
+ 'legenda|Kijk in de ~ wat een groene vlek betekent.|De ~ staat vaak in een hoek van de kaart.|In de legenda lees je een sprookje over een draak.|Ik doe een legenda aan mijn fiets.',
+ 'hunebed|Een ~ is heel oud.|Bij het ~ liggen grote zwerfstenen.|In het hunebed wonen nu mensen.|Ik heb een nieuw hunebed in mijn kamer.',
+ 'monnik|De ~ woonde in een klooster.|De ~ bad elke ochtend in de kerk.|De monnik woonde in een flat met zijn vrouw en kinderen.|Ik eet een monnik als toetje.',
+ 'tijdlijn|Zet de jaartallen op de ~.|Op de ~ van mijn leven staat mijn geboorte helemaal links.|Op de tijdlijn staan de steden van Nederland.|Ik bind een tijdlijn om mijn pols.',
+ 'archeoloog|Een ~ graaft heel voorzichtig.|Een ~ werkt met een kwast en een schepje.|De archeoloog bouwt nieuwe huizen.|Ik eet een archeoloog met jam.',
+ 'skelet|Het ~ van de dinosaurus staat in het museum.|Je ~ bestaat uit meer dan tweehonderd botten.|Het skelet zit buiten op je huid.|Ik drink een skelet sinaasappelsap.',
+ 'verdampen|In de zomer gaat het water snel ~.|Als water kookt, gaat het ~.|Water gaat verdampen als je het in de vriezer zet.|Ik ga mijn fiets verdampen.',
+ 'voedselketen|Plant, rups, vogel: dat is een ~.|In een ~ eet het ene dier het andere.|In de voedselketen eet het gras de koe op.|Ik draag een voedselketen om mijn nek.',
+ 'oppervlakte|De ~ van de tafel is één vierkante meter.|Hoe groot is de ~ van het schoolplein?|De oppervlakte van het plein meet je in liters.|Ik eet een oppervlakte met appelmoes.',
+ // ---------- niveau 5 (groep 7) ----------
+ 'argument|Geef een ~ voor je mening.|Een sterk ~ voor een fietsstraat is dat die veiliger is.|Een argument is een vraag die je aan de juf stelt.|Ik heb een argument in mijn fietstas gestopt.',
+ 'standpunt|Mijn ~ is dat er meer bomen moeten komen.|Leg je ~ uit met argumenten.|Mijn standpunt is dat ik in groep zeven zit.|Ik stap op het standpunt van de bus.',
+ 'hoofdgedachte|Schrijf de ~ van de tekst in één zin op.|De ~ is het belangrijkste wat de schrijver zegt.|De hoofdgedachte is een klein detail uit de tekst.|Ik zet mijn hoofdgedachte op als het regent.',
+ 'verband|Zie je het ~ tussen regen en paddenstoelen?|Er is een ~ tussen oefenen en beter worden.|Er is een verband tussen mijn schoenmaat en het weer.|Ik doe een verband om mijn boterham.',
+ 'invloed|De maan heeft ~ op eb en vloed.|Vrienden hebben ~ op wat je leuk vindt.|De kleur van mijn pen heeft invloed op het weer.|Ik drink een glas invloed.',
+ 'onderzoek|We doen ~ naar het weer in onze stad.|Uit ~ blijkt dat bewegen gezond is.|Voor mijn onderzoek heb ik niets gevraagd of gemeten.|Ik smeer onderzoek op mijn brood.',
+ 'vergelijking|Uit de ~ tussen trein en bus blijkt: de trein is sneller.|Maak een ~ tussen twee fietsen voor je er een koopt.|In de vergelijking noem ik alleen de bus.|Ik draag een vergelijking op mijn hoofd.',
+ 'gegevens|We verzamelen ~ over het weer.|De ~ staan in de grafiek.|De gegevens van de meting zijn mijn mening.|Ik eet gegevens met saus.',
+ 'opsomming|Maak een ~ van wat je meeneemt op kamp.|"Rood, wit en blauw" is een ~.|"Ik ga naar huis" is een opsomming.|De opsomming blaft naar de kat.',
+ 'veronderstelling|Mijn ~ is dat de plant groeit in het licht.|Test je ~ met een proefje.|Het is een veronderstelling dat twee plus twee vier is.|Ik fiets op mijn veronderstelling.',
+ 'beschrijving|Geef een ~ van je lievelingsdier.|In de ~ staat hoe de dader eruitzag.|Een beschrijving is een tekening zonder woorden.|Ik zet een beschrijving op tafel om uit te drinken.',
+ 'uitzondering|Je schrijft dit woord met een c: dat is een ~.|Elke regel heeft wel een ~.|Een uitzondering is iets wat altijd zo gaat.|Ik eet een uitzondering bij de lunch.',
+ 'klimaat|Het ~ in de woestijn is heet en droog.|Door het ~ kun je hier geen bananen kweken.|Het klimaat van vandaag is zonnig.|Ik doe klimaat in mijn thee.',
+ 'bevolking|De ~ van het dorp groeit.|Een groot deel van de ~ woont in de stad.|De bevolking van het bos bestaat uit bomen.|Ik heb een bevolking gekocht om op te schrijven.',
+ 'haven|In de ~ liggen veel schepen.|Het schip vaart de ~ binnen.|In de haven landen vliegtuigen.|Ik doe haven in mijn soep.',
+ 'delta|In een ~ splitst de rivier zich.|De ~ ligt waar de rivier de zee in stroomt.|De delta ligt bij de bron van de rivier in de bergen.|Ik schrijf met een delta.',
+ 'handel|Vroeger dreef Nederland ~ met verre landen.|In de haven is veel ~.|De handel van de boom groeit in de lente.|Ik slaap in een handel.',
+ 'kolonie|Indonesië was vroeger een ~ van Nederland.|Een ~ werd bestuurd vanuit een ander land.|Een kolonie bestuurt zichzelf zonder ander land.|Ik eet een kolonie met hagelslag.',
+ 'opstand|De boeren kwamen in ~ tegen de heer.|Na de ~ kreeg het volk meer rechten.|Bij een opstand gaat iedereen rustig zitten.|Ik draag een opstand als het regent.',
+ 'republiek|In een ~ is geen koning de baas.|De ~ had een raad die het land bestuurde.|In een republiek erft de zoon van de koning de troon.|Ik eet een republiek met friet.',
+ 'fotosynthese|Voor ~ heeft een plant licht nodig.|Bij ~ maakt een plant zuurstof.|Bij fotosynthese maakt een plant een foto.|Ik doe fotosynthese in mijn rugtas.',
+ 'kringloop|Glas gaat in een ~: oud glas wordt nieuw glas.|De ~ van het water stopt nooit.|In een kringloop gebeurt alles maar één keer.|Ik eet een kringloop met kaas.',
+ 'geleider|IJzer is een goede ~ van warmte.|Een ~ laat stroom doorgaan.|Plastic is een goede geleider van stroom.|Ik zing een geleider met de klas.',
+ 'breuk|Een half is een ~.|Bij een ~ heb je een teller en een noemer.|Een breuk is altijd een heel getal.|Ik zet een breuk op mijn fiets.',
+ // ---------- niveau 6 (groep 8) ----------
+ 'analyseren|Om de fout te vinden, gaan we elke stap apart ~.|Een scheikundige gaat het water in het lab ~.|Ik ga mijn fiets analyseren met een emmer water.|Analyseren betekent snel iets afmaken zonder na te denken.',
+ 'interpreteren|Mama fronst. Hoe moet ik die blik ~?|Je kunt dit gedicht op twee manieren ~.|Ik ga mijn schoenen interpreteren.|De hond gaat in zijn mand interpreteren.',
+ 'motiveren|Kun je je keuze ~?|Bij een betoog moet je je standpunt ~.|Ik ga mijn boterham motiveren met kaas.|Motiveren betekent iets zeggen zonder reden.',
+ 'samenhang|In een goed verhaal is er ~ tussen begin, midden en eind.|In een tekst zonder ~ springt de schrijver van de hak op de tak.|Er is samenhang als elke zin over iets anders gaat.|Ik heb samenhang op mijn knie geplakt.',
+ 'doelgroep|Dit boek is voor kinderen van acht. Zij zijn de ~.|Schrijf in woorden die bij je ~ passen.|De doelgroep van een boek is het aantal bladzijden.|Ik scoor een doelgroep bij voetbal.',
+ 'tekstdoel|Een recept heeft als ~ dat je iets kunt maken.|Bepaal eerst het ~ van de tekst.|Het tekstdoel van een verhaal is het aantal bladzijden.|Ik eet een tekstdoel bij de lunch.',
+ 'objectief|Een nieuwsbericht moet ~ zijn.|Probeer ~ te vertellen wat er gebeurde.|Ik vind het objectief de mooiste film ooit.|De objectief rent over het schoolplein.',
+ 'relevant|Dit plaatje is niet ~ voor je werkstuk.|Een ~ voorbeeld past bij het onderwerp.|Mijn lievelingskleur is relevant voor een werkstuk over vulkanen.|Ik zet de relevant in de koelkast.',
+ 'gebeurtenis|Wat was de leukste ~ van de schoolreis?|Schrijf over een ~ van vorige week.|Een gebeurtenis is een gebouw in de stad.|Ik doe een gebeurtenis in mijn etui.',
+ 'hoofdzaak|Wat is de ~ en wat is bijzaak?|Vertel alleen de ~, niet alle details.|De hoofdzaak is een klein detail.|Ik heb een hoofdzaak op mijn kamer.',
+ 'definitie|Zoek de ~ op in het woordenboek.|Een goede ~ is kort en precies.|De definitie van een woord is hoe je het spelt.|Ik zwem in een definitie.',
+ 'criterium|Een ~ voor een goede presentatie is dat je duidelijk praat.|Aan welk ~ moet je tekst voldoen?|Een criterium is een vraag zonder antwoord.|Ik drink een criterium limonade.',
+ 'continent|Europa is een ~.|Op welk ~ ligt Brazilië?|Nederland is een continent.|Ik draag een continent om mijn nek.',
+ 'evenaar|De ~ loopt door Afrika en Zuid-Amerika.|Hoe dichter bij de ~, hoe warmer.|Bij de evenaar is het het koudst van de wereld.|Ik eet een evenaar met appelmoes.',
+ 'export|De ~ van kaas is belangrijk voor Nederland.|Bij ~ gaan spullen naar het buitenland.|Bij export koop je spullen uit het buitenland.|Ik doe export op mijn wond.',
+ 'vluchteling|De ~ vond een nieuw thuis in Nederland.|Een ~ is op zoek naar een veilig land.|Een vluchteling gaat op vakantie omdat hij dat leuk vindt.|Ik eet een vluchteling met kaas.',
+ 'bezetting|Tijdens de ~ was eten op de bon.|Na vijf jaar ~ kwam de bevrijding.|De bezetting begon in 1945 met de bevrijding.|Ik draag een bezetting op mijn hoofd.',
+ 'verzet|Het ~ maakte geheime kranten.|Mensen in het ~ liepen groot gevaar.|Het verzet hielp de bezetter.|Ik eet verzet bij het ontbijt.',
+ 'grondwet|In de ~ staat dat iedereen gelijk is.|De ~ is de belangrijkste wet.|De grondwet is een regel voor het voetbalveld.|Ik plant een grondwet in de tuin.',
+ 'industrialisatie|Door de ~ kwamen er veel fabrieken.|De ~ begon met de stoommachine.|Tijdens de industrialisatie verdwenen alle machines.|Ik eet een industrialisatie met jam.',
+ 'organisme|Een paddenstoel is een ~.|Elk ~ heeft voedsel nodig.|Een steen is een organisme.|Ik schrijf met een organisme.',
+ 'energie|Een auto heeft ~ nodig om te rijden.|Na het eten heb ik weer ~.|Energie is een soort steen.|Ik draag mijn energie in een rugtas naar school.',
+ 'zwaartekracht|Door de ~ blijf je op de grond staan.|Op de maan is de ~ kleiner.|Door de zwaartekracht vliegt een bal vanzelf omhoog.|Ik eet zwaartekracht met een lepel.',
+ 'percentage|Het ~ leerlingen dat fietst, is 70 procent.|Een ~ van 25 is een kwart.|Een percentage van 100 is de helft.|Ik doe een percentage in mijn thee.'
+]);
 
 // ===== Korte schrijf- en spreekopdrachten: eerst een voorbeeld, dan zelf doen, dan zelf nakijken met een checklist =====
 // Waarom: schrijven en spreken staan in de nieuwe kerndoelen, en de app had vooral herkennen en kiezen (inspectiepunt 9).
@@ -8930,6 +9052,120 @@ P({id:'L8.literatuurcontext',niv:8,dom:'L',sub:'fictie',naam:'Literatuur in haar
   for(const [id,[vraag,pr]] of Object.entries(KOP)){ const ld=LD[id]; if(!ld||ld.koppel) continue;
     const paren=pr.map(p=>[esc(p[0]),esc(p[1])]);
     ld.koppel=(v,rng)=>({vraag,paren:rng.shuffle(paren).slice(0,4)}); ld.koppelParen=paren; ld.koppelHoog=true }
+})();
+
+// ===== Tekstsoorten en argumentatie in de onderbouw (kerndoel vo 6C en 6D) — grote ronde 22-12-2026 =====
+// Advies Taal 4.3: genre herkennen (betoog, beschouwing, uiteenzetting, recensie) en argumentatieschema's,
+// met dezelfde namen als Begrijpend Lezen en L10/L12.argumentatie: enkelvoudig, meervoudig (nevenschikkend), onderschikkend.
+// Nagekeken met de nakijklijst uit KWALITEIT.md: één goed antwoord, spelling volgens Woordenlijst.org.
+// Alleen verzonnen fragmenten, geen echte personen of scholen.
+// Vorm: vraag|goed|fout§waarom|fout§waarom|fout§waarom.
+P({id:'L7.standpunt',niv:7,dom:'L',sub:'kritisch',naam:'Standpunt en argument herkennen',kdExtra:['6D'],tag:'mening',
+  uitleg:'Een standpunt is een mening waarvan de schrijver je wil overtuigen. Een argument is een reden die het standpunt steunt. Na "want" en "omdat" volgt vaak een argument. Na "dus", "daarom" en "kortom" volgt vaak het standpunt of de conclusie. "Bovendien" en "ook" kondigen nog een argument aan. Een tegenargument is een reden tegen het standpunt. De schrijver kan het weerleggen: laten zien dat het niet klopt.'},[
+ 'uitleg:Zoek eerst de mening van de schrijver. Vraag je dan af: welke reden geeft hij daarvoor?',
+ 'Wat is het standpunt? <i>Er moet meer groen op het schoolplein, want kinderen spelen dan rustiger.</i>|Er moet meer groen op het schoolplein.|Kinderen spelen dan rustiger.§Dat is het argument: het staat na "want".|Kinderen spelen elke pauze op het schoolplein.§Dat staat er zo niet. Zoek de mening van de schrijver.|Het schoolplein is te klein.§Dat staat niet in de zin.',
+ 'Wat is het argument? <i>Ik vind dat iedereen moet leren koken, omdat je dan gezonder eet.</i>|Je eet dan gezonder.|Iedereen moet leren koken.§Dat is het standpunt: de mening van de schrijver.|Koken is best moeilijk.§Dat staat niet in de zin.|Ik eet graag samen.§Dat staat niet in de zin.',
+ 'Welk woord past op de lege plek? <i>Ik neem een jas mee, … het gaat vanmiddag regenen.</i>|want|dus§Met dus wordt de regen een gevolg van de jas. Maar de regen is juist de reden.|maar§Maar geeft een tegenstelling. Hier volgt een reden.|toen§Toen gaat over tijd. Hier volgt een reden.',
+ 'Na welk woord volgt meestal het standpunt?|daarom|omdat§Na omdat volgt een argument.|want§Na want volgt een argument.|bijvoorbeeld§Na bijvoorbeeld volgt een voorbeeld.',
+ 'Welke zin is een standpunt?|Fietsen op de stoep moet verboden worden.|De stoep is twee meter breed.§Dat is een feit: je kunt het nameten.|Op de stoep lopen veel mensen.§Dat is een waarneming, geen mening.|Langs de stoep staan bomen.§Dat is een feit.',
+ 'Welke zin is een feit en geen mening?|Een jaar heeft twaalf maanden.|De winter is het mooiste seizoen.§Dat is een mening: niet iedereen vindt dat.|Iedereen zou vaker moeten wandelen.§Dat is een mening: de zin zegt wat moet.|De zomervakantie duurt veel te kort.§"Te kort" is een mening.',
+ 'Wat is het standpunt? <i>Dieren horen niet in een circus. Ze hebben er te weinig ruimte en moeten steeds reizen.</i>|Dieren horen niet in een circus.|Ze hebben er te weinig ruimte.§Dat is een argument voor het standpunt.|Ze moeten steeds reizen.§Dat is ook een argument.|Een circus trekt veel publiek.§Dat staat niet in de tekst.',
+ 'Hoeveel argumenten geeft de schrijver? <i>Onze klas moet een moestuin krijgen. We leren dan hoe groente groeit. Bovendien zijn we dan vaker buiten.</i>|twee|één§Tel opnieuw: "we leren ..." en "bovendien ...".|drie§De eerste zin is het standpunt, geen argument.|geen§Er staan wel redenen in.',
+ 'Welk woord laat zien dat er nog een argument komt?|bovendien|dus§Na dus volgt meestal een conclusie.|maar§Maar geeft een tegenstelling.|toen§Toen gaat over tijd.',
+ 'Standpunt: <i>Er moet een zebrapad komen bij de school.</i> Welk argument past erbij?|Veel kinderen steken daar elke dag over.|Zebrapaden zijn zwart en wit.§Dat klopt, maar het is geen reden om er een aan te leggen.|De buurman heeft een rode auto.§Dat heeft niets met het zebrapad te maken.|De school heeft een groot plein met een klimrek.§Dat is geen reden voor een zebrapad.',
+ 'Standpunt: <i>Elke leerling moet een tablet krijgen.</i> Welke zin is een tegenargument?|Tablets zijn duur voor de school.|Met een tablet kun je snel iets opzoeken.§Dat is een argument vóór het standpunt.|Op een tablet kun je goed oefenen.§Dat is een argument vóór het standpunt.|Veel leerlingen werken graag op een tablet.§Dat is een argument vóór het standpunt.',
+ 'Wat is het standpunt? <i>Omdat er steeds meer afval op straat ligt, moet de gemeente meer prullenbakken plaatsen.</i>|De gemeente moet meer prullenbakken plaatsen.|Er ligt steeds meer afval op straat.§Dat is het argument: het staat na "omdat".|De gemeente heeft al prullenbakken.§Dat staat niet in de zin.|Afval op straat is vies en trekt ratten aan.§Dat staat niet in de zin.',
+ 'Welke zin bevat een standpunt én een argument?|De bibliotheek moet langer open, want veel mensen werken overdag.|De bibliotheek gaat om negen uur open.§Dat is alleen een feit.|Veel mensen werken overdag.§Dat is alleen een feit, zonder standpunt.|Ik ga morgen na school naar de bibliotheek om te lezen.§Dat is een plan, geen standpunt met een argument.',
+ 'Wat is het argument? <i>Het is slim om een helm te dragen. Bij een val beschermt een helm je hoofd.</i>|Bij een val beschermt een helm je hoofd.|Het is slim om een helm te dragen.§Dat is het standpunt.|Je valt vaak van je fiets.§Dat staat niet in de tekst.|Een goede helm is duur.§Dat staat niet in de tekst. Het zou een tegenargument zijn.',
+ 'Wat doet de schrijver in de laatste zin? <i>Er moet een schooltuin komen. Sommigen zeggen dat een tuin te veel tijd kost. Maar de leerlingen werken er gewoon tijdens de natuurles in.</i>|een tegenargument weerleggen|een nieuw standpunt geven§Het standpunt blijft hetzelfde: er moet een schooltuin komen.|een onderzoek noemen§Er wordt geen onderzoek genoemd.|de tekst samenvatten§Er staat geen samenvatting, zoals na kortom.',
+ 'Welk woord laat zien dat er een conclusie komt?|kortom|want§Na want volgt een argument.|omdat§Na omdat volgt een argument.|bovendien§Na bovendien volgt nog een argument.'
+]);
+
+P({id:'L8.tekstsoort',niv:8,dom:'L',sub:'kritisch',naam:'Betoog, beschouwing, uiteenzetting of recensie?',kdExtra:['6C'],
+  uitleg:'Een uiteenzetting wil informeren: de schrijver legt iets uit, zonder eigen mening. Een beschouwing wil ook informeren, maar laat verschillende kanten van een onderwerp zien. De lezer denkt dan zelf na. Een betoog wil overtuigen van één standpunt, met argumenten. Een recensie geeft een oordeel over een boek, film, game of voorstelling.'},[
+ 'uitleg:Vraag je af wat de schrijver wil: informeren, verschillende kanten laten zien, overtuigen of beoordelen.',
+ 'Welke tekstsoort is dit? <i>Een vulkaan ontstaat waar gesmolten gesteente door de aardkorst naar boven komt. Bij een uitbarsting stroomt dat gesteente als lava naar buiten.</i>|uiteenzetting|betoog§De schrijver wil je nergens van overtuigen. De schrijver legt alleen uit.|beschouwing§Er worden geen verschillende kanten of meningen besproken.|recensie§Er wordt niets beoordeeld.',
+ 'Welke tekstsoort is dit? <i>Sommige ouders vinden een telefoon voor een kind van tien te vroeg. Anderen zeggen dat hun kind dan beter bereikbaar is. Welke leeftijd het beste is, verschilt per gezin.</i>|beschouwing|betoog§De schrijver kiest geen kant en zet beide meningen naast elkaar.|uiteenzetting§Een uiteenzetting geeft uitleg, geen verschillende meningen.|recensie§Er wordt geen boek, film of product beoordeeld.',
+ 'Welke tekstsoort is dit? <i>Elke gemeente moet gratis zwemles geven. Kinderen die niet kunnen zwemmen, lopen gevaar bij water. Bovendien is zwemles voor veel ouders te duur.</i>|betoog|beschouwing§Een beschouwing laat meer kanten zien. Hier staat één standpunt met argumenten.|uiteenzetting§De schrijver legt niet alleen uit: hij wil je overtuigen.|recensie§Er wordt geen boek, film of voorstelling beoordeeld.',
+ 'Welke tekstsoort is dit? <i>Het boek begint traag, maar vanaf hoofdstuk drie kon ik het niet meer wegleggen. De hoofdpersoon is geloofwaardig. Een aanrader!</i>|recensie|betoog§Een betoog gaat over een standpunt over een onderwerp, niet over een oordeel over één boek.|uiteenzetting§De schrijver geeft een eigen oordeel. Een uiteenzetting doet dat niet.|beschouwing§Er worden geen verschillende kanten van een onderwerp naast elkaar gezet.',
+ 'Welke zin past in een uiteenzetting?|Een regenboog ontstaat als de zon door regendruppels schijnt.|Iedereen zou vaker naar een regenboog moeten kijken.§Dat is een oproep. Die past bij een betoog.|Sommigen vinden een regenboog mooi, anderen letten er niet op.§Twee kanten naast elkaar passen bij een beschouwing.|De regenboog in deze film was prachtig: een acht!§Een oordeel met een cijfer past bij een recensie.',
+ 'Wat doet de schrijver van een beschouwing?|verschillende kanten van een onderwerp laten zien|de lezer overhalen tot één mening§Dat doet de schrijver van een betoog.|alleen feiten uitleggen, zonder meningen§Dat doet de schrijver van een uiteenzetting.|een cijfer of sterren geven§Dat past bij een recensie.',
+ 'Waaraan herken je een betoog?|een duidelijk standpunt met argumenten|veel meningen zonder een keuze§Dat past bij een beschouwing.|een uitleg over hoe iets werkt§Dat past bij een uiteenzetting.|sterren of een cijfer aan het eind§Dat past bij een recensie.',
+ 'Welke tekstsoort is dit? <i>Een warmtepomp haalt warmte uit de buitenlucht. Een vloeistof in de pomp neemt die warmte op en brengt haar naar binnen.</i>|uiteenzetting|betoog§Er staat geen standpunt in.|recensie§De warmtepomp wordt niet beoordeeld.|beschouwing§Er worden geen meningen tegenover elkaar gezet.',
+ 'Welke tekstsoort is dit? <i>Is een snoepverbod op school een goed idee? Het kan leerlingen gezonder laten eten. Het neemt ouders wel een keuze af. Wat vind jij belangrijker?</i>|beschouwing|betoog§De schrijver kiest geen kant en laat de vraag aan jou.|uiteenzetting§Er staan voor- en nadelen in, niet alleen uitleg.|recensie§Er wordt niets beoordeeld met een oordeel of cijfer.',
+ 'Welke tekstsoort is dit? <i>De voorstelling was grappig en de spelers zongen zuiver. Alleen het decor was saai.</i>|recensie|betoog§Er staat geen standpunt over een onderwerp, wel een oordeel over één voorstelling.|uiteenzetting§De schrijver geeft een eigen oordeel.|beschouwing§Er worden geen meningen van anderen naast elkaar gezet.',
+ 'In welke tekstsoort lees je vaak "aan de ene kant" en "aan de andere kant"?|beschouwing|recensie§Een recensie geeft vooral het oordeel van de schrijver.|uiteenzetting§Een uiteenzetting legt uit en zet geen meningen tegenover elkaar.|handleiding§Een handleiding geeft stappen.',
+ 'Welke zin past het best aan het eind van een betoog?|Daarom moet de gemeente nu een fietspad aanleggen.|Wat jij ervan vindt, mag je zelf bepalen.§Zo eindigt eerder een beschouwing.|Zo werkt een fietspad dus.§Dat past bij een uiteenzetting.|Ik geef de film vier sterren.§Dat past bij een recensie.',
+ 'Welke zin past het best aan het eind van een beschouwing?|Er zijn dus goede redenen voor en tegen.|Daarom moet iedereen meteen stoppen met vliegen.§Met een oproep kies je een kant: dat past bij een betoog.|Ik geef dit boek een acht.§Een cijfer past bij een recensie.|Zo stijgt een vliegtuig dus op.§Dat is uitleg: een uiteenzetting.',
+ 'Je schrijft een werkstuk over hoe bijen honing maken. Welke tekstsoort is dat?|uiteenzetting|betoog§Je wilt niemand overtuigen: je legt uit.|beschouwing§Je zet geen meningen naast elkaar.|recensie§Je beoordeelt niets.',
+ 'Je wilt lezers overhalen om minder vlees te eten. Welke tekstsoort schrijf je?|betoog|uiteenzetting§Een uiteenzetting legt alleen uit, zonder mening.|beschouwing§Een beschouwing laat de keuze aan de lezer.|recensie§Een recensie beoordeelt een boek, film of product.',
+ 'Welke tekstsoort past bij deze titel? <i>Zo werkt een windmolen</i>|uiteenzetting|betoog§De titel belooft uitleg, geen standpunt.|beschouwing§De titel belooft geen verschillende kanten.|recensie§De titel belooft geen oordeel.'
+]);
+
+P({id:'L8.argumentatieschema',niv:8,dom:'L',sub:'kritisch',naam:'Argumentatie: enkelvoudig, meervoudig of onderschikkend?',kdExtra:['6D'],tag:'mening',
+  uitleg:'Bij enkelvoudige argumentatie steunt één argument het standpunt. Bij meervoudige (nevenschikkende) argumentatie steunen twee of meer argumenten elk los het standpunt. Bij onderschikkende argumentatie wordt een argument zelf weer onderbouwd met een subargument. "Bovendien", "ook" en "ten tweede" wijzen op meervoudig. "Namelijk" wijst vaak op een subargument.'},[
+ 'uitleg:Teken het standpunt bovenaan. Zet argumenten die los het standpunt steunen naast elkaar, en een subargument onder het argument dat het onderbouwt.',
+ 'Welke opbouw heeft deze argumentatie? <i>We moeten met de trein op vakantie, want de trein is beter voor het milieu.</i>|enkelvoudig|meervoudig§Er staat maar één argument.|onderschikkend§Het argument wordt niet zelf onderbouwd.|er staat geen argument in§Na "want" volgt een argument.',
+ 'Welke opbouw heeft deze argumentatie? <i>We moeten met de trein op vakantie. De trein is beter voor het milieu. Bovendien kun je onderweg lezen.</i>|meervoudig|enkelvoudig§Er staan twee argumenten: "bovendien" kondigt het tweede aan.|onderschikkend§Het tweede argument onderbouwt het eerste niet. Beide steunen los het standpunt.|er staat geen argument in§Er staan twee redenen.',
+ 'Welke opbouw heeft deze argumentatie? <i>Er moet een bankje bij de bushalte komen, want veel ouderen kunnen niet lang staan. Wie slecht ter been is, krijgt namelijk snel pijn in de benen.</i>|onderschikkend|meervoudig§De laatste zin steunt niet het standpunt, maar het eerste argument.|enkelvoudig§Het argument wordt nog onderbouwd, dus er zijn twee lagen.|er staat geen argument in§Na "want" volgt een argument.',
+ 'Wat betekent meervoudige argumentatie?|Meerdere argumenten steunen elk los het standpunt.|Eén argument steunt het standpunt.§Dat is enkelvoudige argumentatie.|De schrijver geeft een voorbeeld.§Een voorbeeld is geen opbouw met losse argumenten.|De schrijver noemt een tegenargument.§Een tegenargument is geen argument vóór het standpunt.',
+ 'Wat betekent onderschikkende argumentatie?|Een argument wordt zelf weer onderbouwd.|Er staan drie argumenten naast elkaar.§Dat is meervoudige argumentatie.|Er staat maar één argument.§Dat is enkelvoudige argumentatie.|De schrijver herhaalt het standpunt.§Een herhaling is geen onderbouwing.',
+ 'Welk signaalwoord wijst op meervoudige argumentatie?|ten tweede|namelijk§Namelijk onderbouwt vaak een argument: onderschikkend.|daarom§Daarom leidt het standpunt of een conclusie in.|maar§Maar geeft een tegenstelling.',
+ 'Welk signaalwoord wijst vaak op een subargument?|namelijk|ook§Ook kondigt meestal een extra argument aan: meervoudig.|ten slotte§Ten slotte kondigt het laatste van meerdere argumenten aan.|kortom§Kortom leidt een conclusie in.',
+ 'Welke opbouw heeft deze argumentatie? <i>Je moet elke dag ontbijten. Je kunt je dan beter concentreren. Ook krijg je minder snel trek in snoep.</i>|meervoudig|enkelvoudig§Er staan twee argumenten.|onderschikkend§Beide argumenten steunen los het standpunt.|er staat geen argument in§Er staan twee redenen.',
+ 'Welke opbouw heeft deze argumentatie? <i>Je moet elke dag ontbijten, omdat je je dan beter kunt concentreren. Een ontbijt geeft je hersenen namelijk de energie om op te letten.</i>|onderschikkend|meervoudig§De laatste zin legt uit waarom het eerste argument klopt.|enkelvoudig§Het argument krijgt nog een onderbouwing.|er staat geen argument in§Na "omdat" volgt een argument.',
+ 'Welke opbouw heeft deze argumentatie? <i>De speeltuin moet een hek krijgen, omdat kleine kinderen anders de weg op rennen.</i>|enkelvoudig|meervoudig§Er staat maar één argument.|onderschikkend§Het argument wordt niet verder onderbouwd.|er staat geen argument in§Na "omdat" volgt een argument.',
+ 'Waar zet je in een argumentatieschema een subargument?|onder het argument dat het onderbouwt|boven het standpunt§In een argumentatieschema zet je het standpunt bovenaan.|naast het standpunt§Naast het standpunt staat niets. Argumenten staan eronder.|helemaal los, onderaan het blad§Een subargument hoort bij een argument.',
+ 'Hoeveel argumenten steunen het standpunt rechtstreeks? <i>Ons dorp heeft een zwembad nodig. Kinderen moeten kunnen leren zwemmen. Ook kunnen ouderen er goed bewegen. Ten slotte trekt een zwembad bezoekers.</i>|drie|twee§Tel ook de zin met "ten slotte".|één§Na het standpunt staan meer redenen.|vier§De eerste zin is het standpunt, geen argument.',
+ 'Welke opbouw heeft deze argumentatie? <i>Gamen kan goed zijn voor kinderen, want ze leren samenwerken. In veel games moet je namelijk samen een opdracht uitvoeren. Bovendien oefen je je Engels.</i>|meervoudig én onderschikkend|alleen meervoudig§De zin met "namelijk" onderbouwt het eerste argument: dat is onderschikkend.|alleen onderschikkend§"Bovendien" voegt een tweede los argument toe: dat is meervoudig.|enkelvoudig§Er staan twee argumenten en een subargument.',
+ 'Standpunt en argument: <i>Kinderen moeten genoeg slapen, want slaap is goed voor je geheugen.</i> Welke zin maakt de argumentatie onderschikkend?|Tijdens het slapen slaan je hersenen namelijk op wat je hebt geleerd.|Bovendien word je minder snel ziek als je goed slaapt.§Dat is een nieuw, los argument: meervoudig.|Daarom gaan veel kinderen op tijd naar bed.§Dat is een gevolg, geen subargument.|Veel volwassenen slapen te weinig.§Dat gaat niet over het argument.',
+ 'Standpunt en argument: <i>Scholen moeten meer gym geven, want bewegen is gezond.</i> Welke zin maakt de argumentatie meervoudig?|Ook kun je na de gym beter opletten in de klas.|Door bewegen worden je spieren en botten namelijk sterker.§Die zin onderbouwt het eerste argument: onderschikkend.|Daarom sporten veel kinderen na school.§Dat is een gevolg, geen nieuw argument.|Veel volwassenen bewegen te weinig.§Dat gaat niet over het standpunt.',
+ 'Waarom maak je bij een betoog een argumentatieschema?|om te zien hoe de argumenten het standpunt steunen|om de tekst mooier te laten klinken§Een schema gaat over de opbouw, niet over de klank.|om het aantal woorden te tellen§Woorden tel je niet in een schema.|om de spelling na te kijken§Spelling staat los van het schema.'
+]);
+
+// Tweede vorm naast meerkeuze: koppelen met vaste, met de hand gekozen sets (zoals l9db-koppel-89.js).
+// Binnen een set heeft elke linkerkant precies één goede partner. De zinnen komen niet als meerkeuzevraag voor.
+(function(){
+  // Per leerdoel vier soorten, met per soort vier zinnen. Elke koppelvraag kiest per soort één zin,
+  // en bij voorkeur een zin die het kind kort geleden niet heeft gezien (bijgehouden bij het tonen).
+  // De signaalwoorden en stukjes bij het koppelen komen niet als goed antwoord in de meerkeuzevragen van hetzelfde leerdoel voor.
+  const SOORTEN={
+    'L7.standpunt':{vraag:'Wat volgt er na dit signaalwoord? Koppel ze.',soorten:{
+      'een argument':['immers','aangezien','vanwege','gezien','per slot van rekening','dat komt doordat','namelijk','ten eerste'],
+      'een conclusie':['samengevat','concluderend','al met al','alles bij elkaar','daaruit volgt','alles overziend','dat betekent','om die reden'],
+      'een tegenstelling':['echter','toch','daarentegen','desondanks','niettemin','hoewel','integendeel','in tegenstelling tot'],
+      'een voorbeeld':['zoals','denk maar aan','onder meer','ter illustratie','zo is er','om een voorbeeld te geven','een voorbeeld hiervan is','bij wijze van voorbeeld']}},
+    'L8.tekstsoort':{vraag:'Uit welke tekstsoort komt dit stukje? Koppel ze.',soorten:{
+      'uiteenzetting':['Een kiezel wordt rond doordat water hem jarenlang langs andere stenen schuurt.','Een bij vertelt met een dansje aan andere bijen waar bloemen staan.','Een egel rolt zich op tot een bal als hij schrikt. Zijn stekels beschermen hem dan.','Een maan draait rond een planeet, zoals onze maan rond de aarde draait.','Onweer ontstaat als er in een wolk veel elektrische lading ontstaat. De bliksem is een grote vonk.','Mieren leggen een geurspoor. Andere mieren volgen dat spoor naar het eten.','Een kameel kan lang zonder water. Hij haalt vocht uit zijn eten.','Eb en vloed ontstaan doordat de maan aan het water van de zee trekt.'],
+      'betoog':['De gemeente moet de bibliotheek in het weekend openen. Veel kinderen hebben alleen dan tijd.','Elke klas moet een plant krijgen, want planten maken de lucht frisser.','Scholen moeten later beginnen, want tieners worden \'s ochtends moeilijk wakker.','Supermarkten moeten stoppen met plastic tasjes, want die komen vaak in zee terecht.','Elke school moet een moestuin hebben. Kinderen leren daar waar hun eten vandaan komt.',"Fietsers moeten 's avonds altijd licht voeren, want anders ziet niemand ze.",'De stad moet meer bankjes plaatsen, want ouderen willen onderweg kunnen rusten.','Snoep hoort niet in de schoolkantine. Het is slecht voor je tanden.'],
+      'beschouwing':['Sommigen willen meer parkeerplekken, anderen juist meer groen. Er is voor allebei iets te zeggen.','Een uniform op school heeft voordelen, zoals gelijkheid, en nadelen, zoals kosten. Wat weegt zwaarder?','Een huisdier geeft plezier, maar kost ook tijd en geld. Er zijn voor- en nadelen.','Thuiswerken scheelt reistijd, maar je ziet je collega\'s minder. Het heeft twee kanten.','Een schoolreis naar het buitenland is spannend, maar ook duur. Wat is wijsheid?','Een hond in de klas is gezellig, maar niet iedereen durft. Er zijn twee kanten.','Een groot feest is gezellig, maar het kost veel geld. Daar denkt niet iedereen hetzelfde over.','Sommigen vinden huiswerk nuttig, anderen vinden het te veel. Er zijn goede redenen voor allebei.'],
+      'recensie':['Het nieuwe album klinkt fris, maar de teksten zijn soms wat flauw.','Het pretpark is groot, maar de wachtrijen zijn veel te lang. Een aanrader voor doordeweeks.','Vijf sterren voor deze strip: spannend en mooi getekend.','Een saaie film: na tien minuten keek ik al op mijn telefoon. Twee sterren.','Het museum heeft mooie zalen, maar de uitleg bij de schilderijen is te kort. Toch de moeite waard.','Deze game ziet er prachtig uit, alleen zijn de levels te kort.','Drie sterren voor dit restaurant: lekker eten, maar wel erg luidruchtig.','Deze podcast is leuk om naar te luisteren: de makers praten vrolijk en weten veel. Vier sterren.']}},
+    'L8.argumentatieschema':{vraag:'Wat zie je in deze argumentatie? Koppel ze.',soorten:{
+      'enkelvoudig':['Kom naar de markt, want er is veel te zien.','Lees elke dag even, want lezen maakt je woordenschat groter.','Neem een fles water mee, want het wordt vandaag warm.','Ga op de fiets naar school, want dan ben je er sneller.','Doe je jas aan, want het regent.','Ga vroeg slapen, want morgen is de toets.','Kom op tijd, want de bus wacht niet.','Eet een appel, want fruit is gezond.'],
+      'meervoudig':['Kom naar de markt: er is veel te zien en het eten is lekker.','Lees elke dag even. Je leert er nieuwe woorden van. Ook ontspan je ervan.','Neem een fles water mee. Het wordt warm. Ook is water onderweg duur.','Ga op de fiets naar school. Je bent er dan sneller. Bovendien beweeg je meer.','Doe je jas aan. Het regent en het waait hard.','Ga vroeg slapen. Morgen is de toets. Ook moet je vroeg op.','Kom op tijd: de bus wacht niet en de eerste les is belangrijk.','Eet een appel. Fruit is gezond. Bovendien zit je er lang vol van.'],
+      'onderschikkend':['Kom naar de markt, want er is veel te zien. Er staan namelijk honderd kraampjes.','Lees elke dag even, want je leert nieuwe woorden. In boeken staan namelijk woorden die je in gesprekken weinig hoort.','Neem een fles water mee, want het wordt warm. De weerman voorspelt namelijk dertig graden.','Ga op de fiets naar school, want je beweegt dan meer. Je fietst namelijk elke dag een halfuur.','Doe je jas aan, want het wordt koud. Vanavond gaat het namelijk vriezen.','Ga vroeg slapen, want je moet morgen fit zijn. Je hebt namelijk een belangrijke toets.','Kom op tijd, want de bus wacht niet. De chauffeur moet namelijk een strak schema volgen.','Eet een appel, want fruit is gezond. Er zitten namelijk veel vitamines in.'],
+      'tegenargument weerlegd':['Kom naar de markt. Sommigen vinden het er te druk, maar \'s ochtends is het rustig.','Lees elke dag even. Je denkt misschien dat je geen tijd hebt, maar tien minuten is al genoeg.','Neem een fles water mee. Je vindt het misschien zwaar, maar een kleine fles weegt bijna niets.','Ga op de fiets naar school. Sommigen vinden het te ver, maar het is maar tien minuten.','Doe je jas aan. Je vindt hem misschien lelijk, maar je blijft er wel droog door.','Ga vroeg slapen. Je denkt misschien dat je nog niet moe bent, maar je slaapt sneller in dan je denkt.','Kom op tijd. Sommigen zeggen dat een paar minuten niet uitmaakt, maar de bus vertrekt precies op tijd.','Eet een appel. Je vindt snoep misschien lekkerder, maar een appel geeft je langer energie.']}}
+  };
+  const recent={};   // per leerdoel: de zinnen van de laatste koppelvragen
+  for(const [id,k] of Object.entries(SOORTEN)){ const ld=LD[id]; if(!ld) continue;
+    const soorten=Object.entries(k.soorten);
+    ld.koppel=(v,rng)=>{ const r=recent[id]||(recent[id]=[]);
+      const paren=soorten.map(([rechts,links])=>{ const vers=links.filter(z=>!r.includes(z)); const z=rng.pick(vers.length?vers:links); return [z,rechts] });
+      return {vraag:k.vraag,paren:rng.shuffle(paren.map(p=>[esc(p[0]),esc(p[1])]))} };
+    ld.koppelParen=[].concat(...soorten.map(([rechts,links])=>links.map(z=>[esc(z),esc(rechts)]))) }
+  // Pas als de koppelvraag echt in beeld komt, telt hij mee: de zinnen gaan dan in "recent" en de ronde telt hem.
+  // Per oefenronde hoogstens 2 koppelvragen per leerdoel. Met 4 zinnen per soort zie je in één ronde dan nooit een zin twee keer.
+  const telRonde=new WeakMap(), ontEsc=h=>String(h).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  const telVoor=()=>{ if(typeof SES==='undefined'||!SES) return null; let t=telRonde.get(SES); if(!t){ t={}; telRonde.set(SES,t) } return t };
+  if(typeof itemHtml==='function'){ const _itemHtmlKp=itemHtml;
+    itemHtml=function(it){
+      if(it&&it.vorm==='koppel'&&SOORTEN[it.ld]&&!it._kpGeteld){ it._kpGeteld=true;
+        const r=recent[it.ld]||(recent[it.ld]=[]); (it.paren||[]).forEach(p=>r.push(ontEsc(p[0]))); while(r.length>16) r.shift();
+        const t=telVoor(); if(t) t[it.ld]=(t[it.ld]||0)+1 }
+      return _itemHtmlKp.apply(this,arguments) } }
+  const _vormenKp=vormen;
+  vormen=function(ld){ const v=_vormenKp(ld); const t=SOORTEN[ld.id]&&telVoor();
+    if(t&&SES.soort==='oefen'&&(t[ld.id]||0)>=2) return v.filter(x=>x!=='koppel'); return v };
 })();
 
 // ===== Lees mee: vloeiend lezen in groep 3-5 (niveau 1-3) — grote ronde 22-12-2026, advies Taal 4.5 / Top 5 punt 5 =====
