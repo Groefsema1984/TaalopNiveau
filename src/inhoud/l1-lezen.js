@@ -24,14 +24,14 @@ WL(3,['Welk woord staat er? <b>on-be-leefd</b>|onbeleefd|onbekend|beleefd§Lees 
 
 // ---------- Niveau 1 ----------
 TEKST(1,{titel:'Mijn kat Tijger',tekst:['Ik heb een kat. Hij heet Tijger. Tijger is rood met witte poten. Hij slaapt graag op mijn bed. Als ik thuiskom, loopt hij naar de deur.'],vragen:[
- ['letterlijk','Hoe heet de kat?','Tijger','Rood§Rood is de kleur van de kat. Zoek terug: hoe heet hij?','Poes','Wit'],
+ ['letterlijk','Hoe heet de kat?','Tijger','Rood§Rood is de kleur van de kat. Zoek terug: hoe heet hij?','Poes','Wit§Tijger is rood. Alleen de poten zijn wit.'],
  ['letterlijk','Waar slaapt Tijger graag?','op het bed','bij de deur§Lees nog eens: waar slaapt hij?','in de tuin','op de bank'],
  ['letterlijk','Welke kleur hebben de poten?','wit','rood§Rood is de rest van de kat.','zwart','grijs'],
  ['afleiden','Waarom loopt Tijger naar de deur?','Hij is blij met het kind.','Hij wil graag naar buiten.§Komt het kind thuis? Dan loopt hij naar de deur.','Hij is bang voor de deur.','Hij wil lekker slapen.']]});
 TEKST(1,{titel:'Naar het strand',tekst:['Het is warm. Sam en papa gaan naar het strand. Sam bouwt een zandkasteel. Papa zwemt in de zee. Dan eten ze een ijsje.'],vragen:[
  ['letterlijk','Wie gaan er naar het strand?','Sam en papa','Sam en mama§Lees nog eens wie er gaan.','Sam alleen','papa alleen'],
  ['letterlijk','Wat bouwt Sam?','een zandkasteel','een grote hut','een boot van zand§Zoek terug: wat bouwt Sam?','een hoge toren'],
- ['letterlijk','Wat doen ze aan het eind?','Ze eten een ijsje.','Ze gaan zwemmen.','Ze gaan slapen.','Ze bouwen een kasteel.§Sam bouwt een kasteel. Daarna eten ze nog iets.'],
+ ['letterlijk','Wat doen ze aan het eind?','Ze eten een ijsje.','Ze gaan zwemmen.§Papa zwemt. Maar wat doen ze aan het eind?','Ze gaan slapen.','Ze bouwen een kasteel.§Sam bouwt een kasteel. Daarna eten ze nog iets.'],
  ['afleiden','Welk seizoen is het waarschijnlijk?','zomer','winter§Het is warm. Ze gaan naar het strand.','herfst','het staat er niet']]});
 TEKST(1,{titel:'De verjaardag',tekst:['Lisa is jarig. Ze wordt zeven. Oma geeft haar een pop. Opa geeft een boek. Lisa lacht en danst door de kamer.'],vragen:[
  ['letterlijk','Hoe oud wordt Lisa?','zeven','zes§Lees nog eens: ze wordt …','acht','vijf'],
@@ -48,7 +48,7 @@ TEKST(2,{titel:'Het nest',tekst:['In de lente bouwt een merel een nest in onze h
  ['hoofdzaak','Waar gaat de tekst vooral over?','hoe jonge merels geboren worden','hoe je een heg moet snoeien§Kijk naar alle zinnen: waar gaan ze over?','wat merels het liefst eten§Wat merels eten, staat er niet.','wanneer de lente begint§De lente staat er alleen aan het begin.','uitleg:Het gaat over het nest en de eitjes.'],
  ['afleiden','In welk seizoen komen de jonkies uit?','in de lente','in de winter§De merel bouwt in de lente. Twee weken later komen ze uit.','in de herfst','dat kun je niet weten']]});
 TEKST(2,{titel:'Daan is ziek',tekst:['Daan heeft koorts. Hij moet in bed blijven. Mama brengt hem thee met honing. Daan vindt het saai, want zijn vrienden spelen buiten. Dan belt zijn vriend Ali. "Ik kom je straks een strip brengen", zegt Ali. Daan moet lachen.'],vragen:[
- ['letterlijk','Wat brengt mama?','thee met honing','een kom warme soep§Lees nog eens: wat brengt mama?','een nieuw stripboek','een ijsje met slagroom'],
+ ['letterlijk','Wat brengt mama?','thee met honing','een kom warme soep§Lees nog eens: wat brengt mama?','een nieuw stripboek§Ali brengt een strip. Mama brengt iets anders.','een ijsje met slagroom'],
  ['letterlijk','Wie belt Daan op?','Ali','mama','de dokter§Zoek de naam van de beller.','oma'],
  ['verbanden','Waarom vindt Daan het saai?','Zijn vrienden spelen buiten zonder hem.','Hij heeft geen warme thee meer.§Lees wat er na "want" staat.','Hij heeft geen nieuwe strip om te lezen.§De strip komt pas later.','Mama is de hele dag naar haar werk.§Mama brengt hem juist thee.','uitleg:Daan moet in bed blijven. Zijn vrienden spelen buiten.'],
  ['afleiden','Waarom moet Daan aan het eind lachen?','Ali komt iets brengen.','Ali vertelt een grap.§Daar staat niets over. Wat zegt Ali?','Hij is weer beter.','Mama doet gek.'],
@@ -57,7 +57,7 @@ TEKST(2,{titel:'Daan is ziek',tekst:['Daan heeft koorts. Hij moet in bed blijven
 TEKST(2,{titel:'Hoe maak je limonade?',tekst:['Je hebt nodig: een citroen, water, suiker en een kan. Pers eerst de citroen uit. Doe het sap in de kan. Doe er twee lepels suiker bij. Vul de kan met koud water en roer goed. Klaar is je limonade!'],vragen:[
  ['letterlijk','Wat doe je eerst?','de citroen uitpersen','water in de kan doen§Zoek het woord "eerst".','roeren§Roeren doe je pas aan het eind.','suiker toevoegen§De suiker komt na de citroen.'],
  ['letterlijk','Hoeveel lepels suiker gaan erin?','twee','een','drie§Lees nog eens goed.','vier'],
- ['kritisch','Wat voor tekst is dit?','Een tekst die uitlegt hoe je iets maakt.','Een verhaal over een kind dat iets maakt.§Er is geen hoofdpersoon; er staan stappen.','Een gedicht over het maken van iets.','Een brief aan een vriend over knutselen.'],
+ ['kritisch','Wat voor tekst is dit?','Een tekst die uitlegt hoe je iets maakt.','Een verhaal over een kind dat iets maakt.§Er is geen hoofdpersoon; er staan stappen.','Een gedicht over het maken van iets.§Er staan stappen in, geen rijm.','Een brief aan een vriend over knutselen.§Een brief begint met Lieve of Beste. Hier staan stappen.'],
  ['hoofdzaak','Wat leer je van deze tekst?','hoe je limonade maakt','waar citroenen groeien§Over groeien staat niets.','waarom suiker zoet is§Suiker gaat erin. Meer staat er niet.','hoe je een kan schoonmaakt§De kan vul je. Je maakt hem niet schoon.','uitleg:De tekst zegt hoe je limonade maakt.']]});
 
 // ---------- Niveau 3 ----------
@@ -83,7 +83,7 @@ TEKST(3,{titel:'Spelregels: Stoelendans',tekst:['Zet de stoelen in een kring, me
 
 // ---------- Niveau 4 ----------
 TEKST(4,{titel:'Vulkanen',tekst:['Diep onder de grond is het zo heet dat steen smelt. Dat gesmolten gesteente heet magma. Soms komt magma door een opening in de aardkorst naar boven. Zo ontstaat een vulkaan.','Als magma boven de grond komt, noemen we het lava. Lava is wel duizend graden heet. Het stroomt langzaam van de berg af en wordt dan hard. Daardoor wordt een vulkaan na elke uitbarsting een beetje hoger.','Er zijn ook slapende vulkanen. Die zijn al heel lang niet uitgebarsten, maar dat kan nog wel gebeuren. Wetenschappers houden ze daarom goed in de gaten.'],vragen:[
- ['letterlijk','Hoe heet gesmolten gesteente onder de grond?','magma','lava§Lava is gesmolten gesteente bóven de grond.','vulkaan§Een vulkaan ontstaat als magma naar boven komt. Het is geen gesteente.','aardkorst§Door een opening in de aardkorst komt het gesmolten gesteente naar boven.'],
+ ['letterlijk','Hoe heet gesmolten gesteente onder de grond?','magma','lava§Lava is gesmolten gesteente bóven de grond.','vulkaan§Een vulkaan is een berg. Het is geen gesmolten gesteente.','aardkorst§Door een opening in de aardkorst komt het gesmolten gesteente naar boven.'],
  ['verbanden','Waarom wordt een vulkaan steeds hoger?','De lava wordt hard en stapelt zich op.','De aardkorst groeit vanzelf omhoog.§Zoek het woord "daardoor": wat staat ervoor?','Wetenschappers bouwen de berg op.§Wetenschappers houden de vulkanen alleen in de gaten.','De vulkaan slaapt en wordt groter.§Een slapende vulkaan barst juist niet uit.','uitleg:Er staat: de lava wordt hard. Laag op laag wordt de berg hoger.'],
  ['afleiden','Waarom houden wetenschappers slapende vulkanen in de gaten?','Ze kunnen alsnog uitbarsten.','Ze zijn al uitgedoofd.§Dan zou in de gaten houden niet nodig zijn.','Ze worden steeds kleiner.','Er groeien bijzondere planten.'],
  ['hoofdzaak','Wat is het onderwerp van de tekst?','vulkanen','lava§Lava is maar een deel van de tekst.','wetenschappers§Wetenschappers staan er maar in één zin.','hitte§Hitte is maar een deel van de tekst.','uitleg:Elke alinea gaat over vulkanen. Dat is het onderwerp.'],

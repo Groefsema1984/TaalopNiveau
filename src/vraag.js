@@ -72,22 +72,37 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
   if(fz.length&&lcs(fz,tw)===fz.length&&!goedLijst.some(g=>lcs(fz,g)===fz.length)) return false;   // de hele foute zin staat er nog in (ook met iets erachter)
   const bijna=(a,b)=>{ if(a===b||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) };
   if(tw.some(w=>w.length>=4&&!alleGoed.has(w)&&!fz.includes(w)&&[...alleGoed].some(g=>g.length>=4&&bijna(w,g)))) return false;   // tikfout
-  // per goede zin (zak met woorden, volgorde vrij), keuring 23-12 r3/r4:
-  // - elk woord dat de juiste zin nieuw heeft (niet in de foute zin) moet erin;
-  // - hoogstens één woord van de juiste zin mag ontbreken, en alleen een klein woord (de, het, een, haar, om, te …);
-  // - hoogstens één woord extra: uit de foute zin of een klein woord (om, te, er …), maar nooit het foute woord zelf en nooit niet/geen/nooit;
-  // - vaste vervangingen tellen als goed: ze voor hen, wie voor iedereen die, en voor zowel … als, daarom voor omdat enz.
+  // per goede zin (zak met woorden), keuring 23-12 r3/r4 en PR 153:
+  // - alleen hele goede zinnen tellen (niet de korte kern van een alternatief);
+  // - elk woord van de goede zin moet erin; alleen een lidwoord of bezittelijk woord aan het begin (Haar opa → Opa) en om/er mogen ontbreken;
+  // - hoogstens één woord extra: om, te, er, of een woord uit de foute zin dat niet zelf de fout is; nooit niet/geen/wel/nog/al/ook/nooit;
+  // - ontbreekt er een woord én staat er een woord extra, dan alleen via een vaste ruil (ze voor zij/hen, wie voor iedereen die, en voor zowel … als);
+  // - een zin met omdat/doordat: de oorzaak moet ook in de nieuwe zin de oorzaak blijven (na omdat/want, vóór daarom/dus/daardoor).
   const zak=a=>{ const m=new Map(); a.forEach(w=>m.set(w,(m.get(w)||0)+1)); return m };
-  const KLEIN=new Set(['de','het','een','haar','zijn','hun','mijn','om','te','er']), MAGEXTRA=new Set(['om','te','er','wel','dan','ook']);
-  const RUIL=[[['hen'],['ze']],[['iedereen','die'],['wie']],[['zowel','als'],['en']],[['omdat'],['daarom']],[['omdat'],['want']],[['omdat'],['dus']],[['doordat'],['daardoor']],[['hoewel'],['toch']],[['hoewel'],['maar']]];
+  const BEGIN=new Set(['de','het','een','haar','zijn','hun','mijn']), OVERAL=new Set(['om','er']), MAGEXTRA=new Set(['om','te','er']), NOOIT=/^(niet|geen|wel|nog|al|ook|nooit)$/;
+  const RUIL=[[['zij'],['ze']],[['hen'],['ze']],[['iedereen','die'],['wie']],[['zowel','als'],['en']]];
+  const OORZAAK=new Set(['omdat','doordat','want','daarom','dus','daardoor']);
+  const ruw=[sb.juist].concat(sb.alt||[]).map(x=>zonderHtml(x)), maxLen=Math.max(...goedLijst.map(g=>g.length));
   const fout=new Set(foutDeel);
-  return goedLijst.some(g=>{ if(!g.length) return false; const T=zak(tw), G=zak(g);
-    if(lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders (bijzin vooraan of achteraan), maar niet helemaal door elkaar
+  return goedLijst.some((g,gi)=>{ if(!g.length||g.length<maxLen*.8) return false; const T=zak(tw), G=zak(g);
     let mist=[], extra=[]; G.forEach((n,w)=>{ for(let i=0;i<n-(T.get(w)||0);i++) mist.push(w) }); T.forEach((n,w)=>{ for(let i=0;i<n-(G.get(w)||0);i++) extra.push(w) });
-    for(const [m,e] of RUIL) if(m.every(w=>mist.includes(w))&&e.every(w=>extra.includes(w))){ m.forEach(w=>mist.splice(mist.indexOf(w),1)); e.forEach(w=>extra.splice(extra.indexOf(w),1)) }
-    if(mist.some(w=>!fz.includes(w))) return false;   // een nieuw woord van de juiste zin ontbreekt
-    if(mist.length>1||mist.some(w=>!KLEIN.has(w))) return false;
-    return extra.length<=1&&extra.every(w=>!fout.has(w)&&(fz.includes(w)||MAGEXTRA.has(w))&&!/^(niet|geen|nooit)$/.test(w)) }) }
+    let geruild=false;
+    for(const [m,e] of RUIL) while(m.every(w=>mist.includes(w))&&e.every(w=>extra.includes(w))){ m.forEach(w=>mist.splice(mist.indexOf(w),1)); e.forEach(w=>extra.splice(extra.indexOf(w),1)); geruild=true }
+    // oorzaak en gevolg: welke woorden staan na omdat/doordat in de goede zin?
+    const om=ruw[gi].match(/\b(?:omdat|doordat)\s+([^,.;:!?]+)/i); let oorzaakOk=null;
+    if(om){ const oz=woorden(om[1]), wv=tw.findIndex(w=>OORZAAK.has(w)); if(wv<0) return false;
+      const vw=tw[wv], pos=oz.map(w=>tw.indexOf(w)); if(pos.some(p=>p<0)) return false;
+      const na=pos.every(p=>p>wv&&p<=wv+oz.length+1), voor=pos.every(p=>p<wv&&p>=wv-oz.length-1);   // de oorzaak staat direct na omdat/want of direct vóór daarom/dus
+      oorzaakOk=(/^(omdat|doordat|want)$/.test(vw)&&na)||(/^(daarom|dus|daardoor)$/.test(vw)&&voor); if(!oorzaakOk) return false;
+      const nieuwVw=extra.filter(w=>OORZAAK.has(w)), weg=mist.filter(w=>OORZAAK.has(w));   // omdat → want/daarom/dus geldt als ruil als de richting klopt
+      if(nieuwVw.length===1&&weg.length===1){ extra.splice(extra.indexOf(nieuwVw[0]),1); mist.splice(mist.indexOf(weg[0]),1); geruild=true } }
+    const kort=g.length<=5&&!mist.length&&!extra.length;   // korte zin met precies dezelfde woorden: volgorde vrij (Vroeger was zij tekenlerares.)
+    if(!kort&&!oorzaakOk&&lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders, maar niet helemaal door elkaar
+    if(oorzaakOk&&lcs(g,tw)/g.length<.35) return false;
+    if(mist.length>1||mist.some(w=>!(OVERAL.has(w)||BEGIN.has(w)&&g[0]===w&&tw[0]===g[1]))) return false;   // alleen "Haar opa" → "Opa" aan het begin
+    if(mist.length&&extra.length) return false;   // een woord vervangen mag alleen via een vaste ruil
+    if(extra.length>1) return false;
+    return extra.every(w=>!fout.has(w)&&!NOOIT.test(w)&&(fz.includes(w)||MAGEXTRA.has(w))) }) }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind

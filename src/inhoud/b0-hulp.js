@@ -397,7 +397,7 @@ function leesLeerdoelen(){
   const soorten=['woordlezen','letterlijk','afleiden','hoofdzaak','verbanden','kritisch'];
   for(let niv=1;niv<=12;niv++){
    const pools={}; soorten.forEach(s=>pools[s]=[]);
-   TEKSTEN.filter(t=>t.niv===niv).forEach(t=>t.vragen.forEach(q=>pools[q[0]].push({t,q:parseMC(q.slice(1).join('|'))})));
+   TEKSTEN.filter(t=>t.niv===niv).forEach(t=>t.vragen.forEach(q=>pools[q[0]].push({t,q:parseMC(q.slice(1).join('|')),soort:q[0]})));
    // een soort met minder dan 3 vragen is te eentonig als eigen leerdoel: die vragen gaan naar de grootste leesvaardigheid van dit niveau
    const klein=soorten.filter(s=>pools[s].length&&pools[s].length<3), groot=soorten.filter(s=>s!=='woordlezen'&&pools[s].length>=3).sort((a,b)=>pools[b].length-pools[a].length)[0];
    if(groot) klein.filter(s=>s!=='woordlezen').forEach(s=>{ pools[groot].push(...pools[s]); pools[s]=[] });
@@ -409,12 +409,12 @@ function leesLeerdoelen(){
     const GETALW=new Set('één twee drie vier vijf zes zeven acht negen tien elf twaalf twintig dertig veertig vijftig honderd duizend miljoen helft kwart'.split(' '));
     const woordInTekst=(v,k)=>{ const t=TEKSTEN.find(x=>x.id===v.tid); const tw=String(t?[].concat(t.tekst).join(' '):'').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
       const ws=String(k).toLowerCase().replace(/<[^>]+>/g,'').split(/[^\p{L}\p{N}]+/u).filter(w=>/\d/.test(w)||GETALW.has(w)||w.length>=4&&!LEESKLEIN.has(w));   // getallen tellen altijd mee; woorden als heel woord of als eind van een samenstelling
-      return ws.length>0&&ws.every(w=>tw.some(x=>x===w||w.length>=5&&x.endsWith(w))) };
+      return ws.length>0&&ws.every(w=>tw.some(x=>x===w||w.length>=5&&!/\d/.test(w)&&!GETALW.has(w)&&x.endsWith(w))) };
     L({id:`L${niv}.${s}`,niv,dom:'L',sub:s,naam:LEESNAAM[s],uitleg:LEESUITLEG[s],ctx:true,
-      gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
+      gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q,soort:p.soort} },   // soort: een verhuisde vraag houdt de uitleg van zijn eigen soort
       tekst:v=>{ const t=TEKSTEN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtml(t,niv>=5):'' },
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(s,v.q,f[0])||(s==='letterlijk'?(woordInTekst(v,f[0])?'Dat komt wel in de tekst voor. Maar het is niet het antwoord. Lees die zin nog eens.':'Dat staat niet in de tekst. Zoek terug.'):s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(v.soort||s,v.q,f[0])||((v.soort||s)==='letterlijk'?(woordInTekst(v,f[0])?'Dat komt wel in de tekst voor. Maar het is niet het antwoord. Lees de vraag nog eens. Zoek dan de zin met het antwoord.':'Dat staat niet in de tekst. Zoek terug.'):(v.soort||s)==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
       goedUitleg:v=>v.q.uitleg});
    });
   }

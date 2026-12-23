@@ -270,7 +270,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'ffd6d30e84';
+const BOUW = 'd89ce1eb17';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -704,22 +704,37 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
   if(fz.length&&lcs(fz,tw)===fz.length&&!goedLijst.some(g=>lcs(fz,g)===fz.length)) return false;   // de hele foute zin staat er nog in (ook met iets erachter)
   const bijna=(a,b)=>{ if(a===b||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) };
   if(tw.some(w=>w.length>=4&&!alleGoed.has(w)&&!fz.includes(w)&&[...alleGoed].some(g=>g.length>=4&&bijna(w,g)))) return false;   // tikfout
-  // per goede zin (zak met woorden, volgorde vrij), keuring 23-12 r3/r4:
-  // - elk woord dat de juiste zin nieuw heeft (niet in de foute zin) moet erin;
-  // - hoogstens één woord van de juiste zin mag ontbreken, en alleen een klein woord (de, het, een, haar, om, te …);
-  // - hoogstens één woord extra: uit de foute zin of een klein woord (om, te, er …), maar nooit het foute woord zelf en nooit niet/geen/nooit;
-  // - vaste vervangingen tellen als goed: ze voor hen, wie voor iedereen die, en voor zowel … als, daarom voor omdat enz.
+  // per goede zin (zak met woorden), keuring 23-12 r3/r4 en PR 153:
+  // - alleen hele goede zinnen tellen (niet de korte kern van een alternatief);
+  // - elk woord van de goede zin moet erin; alleen een lidwoord of bezittelijk woord aan het begin (Haar opa → Opa) en om/er mogen ontbreken;
+  // - hoogstens één woord extra: om, te, er, of een woord uit de foute zin dat niet zelf de fout is; nooit niet/geen/wel/nog/al/ook/nooit;
+  // - ontbreekt er een woord én staat er een woord extra, dan alleen via een vaste ruil (ze voor zij/hen, wie voor iedereen die, en voor zowel … als);
+  // - een zin met omdat/doordat: de oorzaak moet ook in de nieuwe zin de oorzaak blijven (na omdat/want, vóór daarom/dus/daardoor).
   const zak=a=>{ const m=new Map(); a.forEach(w=>m.set(w,(m.get(w)||0)+1)); return m };
-  const KLEIN=new Set(['de','het','een','haar','zijn','hun','mijn','om','te','er']), MAGEXTRA=new Set(['om','te','er','wel','dan','ook']);
-  const RUIL=[[['hen'],['ze']],[['iedereen','die'],['wie']],[['zowel','als'],['en']],[['omdat'],['daarom']],[['omdat'],['want']],[['omdat'],['dus']],[['doordat'],['daardoor']],[['hoewel'],['toch']],[['hoewel'],['maar']]];
+  const BEGIN=new Set(['de','het','een','haar','zijn','hun','mijn']), OVERAL=new Set(['om','er']), MAGEXTRA=new Set(['om','te','er']), NOOIT=/^(niet|geen|wel|nog|al|ook|nooit)$/;
+  const RUIL=[[['zij'],['ze']],[['hen'],['ze']],[['iedereen','die'],['wie']],[['zowel','als'],['en']]];
+  const OORZAAK=new Set(['omdat','doordat','want','daarom','dus','daardoor']);
+  const ruw=[sb.juist].concat(sb.alt||[]).map(x=>zonderHtml(x)), maxLen=Math.max(...goedLijst.map(g=>g.length));
   const fout=new Set(foutDeel);
-  return goedLijst.some(g=>{ if(!g.length) return false; const T=zak(tw), G=zak(g);
-    if(lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders (bijzin vooraan of achteraan), maar niet helemaal door elkaar
+  return goedLijst.some((g,gi)=>{ if(!g.length||g.length<maxLen*.8) return false; const T=zak(tw), G=zak(g);
     let mist=[], extra=[]; G.forEach((n,w)=>{ for(let i=0;i<n-(T.get(w)||0);i++) mist.push(w) }); T.forEach((n,w)=>{ for(let i=0;i<n-(G.get(w)||0);i++) extra.push(w) });
-    for(const [m,e] of RUIL) if(m.every(w=>mist.includes(w))&&e.every(w=>extra.includes(w))){ m.forEach(w=>mist.splice(mist.indexOf(w),1)); e.forEach(w=>extra.splice(extra.indexOf(w),1)) }
-    if(mist.some(w=>!fz.includes(w))) return false;   // een nieuw woord van de juiste zin ontbreekt
-    if(mist.length>1||mist.some(w=>!KLEIN.has(w))) return false;
-    return extra.length<=1&&extra.every(w=>!fout.has(w)&&(fz.includes(w)||MAGEXTRA.has(w))&&!/^(niet|geen|nooit)$/.test(w)) }) }
+    let geruild=false;
+    for(const [m,e] of RUIL) while(m.every(w=>mist.includes(w))&&e.every(w=>extra.includes(w))){ m.forEach(w=>mist.splice(mist.indexOf(w),1)); e.forEach(w=>extra.splice(extra.indexOf(w),1)); geruild=true }
+    // oorzaak en gevolg: welke woorden staan na omdat/doordat in de goede zin?
+    const om=ruw[gi].match(/\b(?:omdat|doordat)\s+([^,.;:!?]+)/i); let oorzaakOk=null;
+    if(om){ const oz=woorden(om[1]), wv=tw.findIndex(w=>OORZAAK.has(w)); if(wv<0) return false;
+      const vw=tw[wv], pos=oz.map(w=>tw.indexOf(w)); if(pos.some(p=>p<0)) return false;
+      const na=pos.every(p=>p>wv&&p<=wv+oz.length+1), voor=pos.every(p=>p<wv&&p>=wv-oz.length-1);   // de oorzaak staat direct na omdat/want of direct vóór daarom/dus
+      oorzaakOk=(/^(omdat|doordat|want)$/.test(vw)&&na)||(/^(daarom|dus|daardoor)$/.test(vw)&&voor); if(!oorzaakOk) return false;
+      const nieuwVw=extra.filter(w=>OORZAAK.has(w)), weg=mist.filter(w=>OORZAAK.has(w));   // omdat → want/daarom/dus geldt als ruil als de richting klopt
+      if(nieuwVw.length===1&&weg.length===1){ extra.splice(extra.indexOf(nieuwVw[0]),1); mist.splice(mist.indexOf(weg[0]),1); geruild=true } }
+    const kort=g.length<=5&&!mist.length&&!extra.length;   // korte zin met precies dezelfde woorden: volgorde vrij (Vroeger was zij tekenlerares.)
+    if(!kort&&!oorzaakOk&&lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders, maar niet helemaal door elkaar
+    if(oorzaakOk&&lcs(g,tw)/g.length<.35) return false;
+    if(mist.length>1||mist.some(w=>!(OVERAL.has(w)||BEGIN.has(w)&&g[0]===w&&tw[0]===g[1]))) return false;   // alleen "Haar opa" → "Opa" aan het begin
+    if(mist.length&&extra.length) return false;   // een woord vervangen mag alleen via een vaste ruil
+    if(extra.length>1) return false;
+    return extra.every(w=>!fout.has(w)&&!NOOIT.test(w)&&(fz.includes(w)||MAGEXTRA.has(w))) }) }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
@@ -1736,7 +1751,7 @@ function leesLeerdoelen(){
   const soorten=['woordlezen','letterlijk','afleiden','hoofdzaak','verbanden','kritisch'];
   for(let niv=1;niv<=12;niv++){
    const pools={}; soorten.forEach(s=>pools[s]=[]);
-   TEKSTEN.filter(t=>t.niv===niv).forEach(t=>t.vragen.forEach(q=>pools[q[0]].push({t,q:parseMC(q.slice(1).join('|'))})));
+   TEKSTEN.filter(t=>t.niv===niv).forEach(t=>t.vragen.forEach(q=>pools[q[0]].push({t,q:parseMC(q.slice(1).join('|')),soort:q[0]})));
    // een soort met minder dan 3 vragen is te eentonig als eigen leerdoel: die vragen gaan naar de grootste leesvaardigheid van dit niveau
    const klein=soorten.filter(s=>pools[s].length&&pools[s].length<3), groot=soorten.filter(s=>s!=='woordlezen'&&pools[s].length>=3).sort((a,b)=>pools[b].length-pools[a].length)[0];
    if(groot) klein.filter(s=>s!=='woordlezen').forEach(s=>{ pools[groot].push(...pools[s]); pools[s]=[] });
@@ -1748,12 +1763,12 @@ function leesLeerdoelen(){
     const GETALW=new Set('één twee drie vier vijf zes zeven acht negen tien elf twaalf twintig dertig veertig vijftig honderd duizend miljoen helft kwart'.split(' '));
     const woordInTekst=(v,k)=>{ const t=TEKSTEN.find(x=>x.id===v.tid); const tw=String(t?[].concat(t.tekst).join(' '):'').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
       const ws=String(k).toLowerCase().replace(/<[^>]+>/g,'').split(/[^\p{L}\p{N}]+/u).filter(w=>/\d/.test(w)||GETALW.has(w)||w.length>=4&&!LEESKLEIN.has(w));   // getallen tellen altijd mee; woorden als heel woord of als eind van een samenstelling
-      return ws.length>0&&ws.every(w=>tw.some(x=>x===w||w.length>=5&&x.endsWith(w))) };
+      return ws.length>0&&ws.every(w=>tw.some(x=>x===w||w.length>=5&&!/\d/.test(w)&&!GETALW.has(w)&&x.endsWith(w))) };
     L({id:`L${niv}.${s}`,niv,dom:'L',sub:s,naam:LEESNAAM[s],uitleg:LEESUITLEG[s],ctx:true,
-      gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
+      gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q,soort:p.soort} },   // soort: een verhuisde vraag houdt de uitleg van zijn eigen soort
       tekst:v=>{ const t=TEKSTEN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtml(t,niv>=5):'' },
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(s,v.q,f[0])||(s==='letterlijk'?(woordInTekst(v,f[0])?'Dat komt wel in de tekst voor. Maar het is niet het antwoord. Lees die zin nog eens.':'Dat staat niet in de tekst. Zoek terug.'):s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(v.soort||s,v.q,f[0])||((v.soort||s)==='letterlijk'?(woordInTekst(v,f[0])?'Dat komt wel in de tekst voor. Maar het is niet het antwoord. Lees de vraag nog eens. Zoek dan de zin met het antwoord.':'Dat staat niet in de tekst. Zoek terug.'):(v.soort||s)==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
       goedUitleg:v=>v.q.uitleg});
    });
   }
@@ -1965,14 +1980,14 @@ WL(3,['Welk woord staat er? <b>on-be-leefd</b>|onbeleefd|onbekend|beleefd§Lees 
 
 // ---------- Niveau 1 ----------
 TEKST(1,{titel:'Mijn kat Tijger',tekst:['Ik heb een kat. Hij heet Tijger. Tijger is rood met witte poten. Hij slaapt graag op mijn bed. Als ik thuiskom, loopt hij naar de deur.'],vragen:[
- ['letterlijk','Hoe heet de kat?','Tijger','Rood§Rood is de kleur van de kat. Zoek terug: hoe heet hij?','Poes','Wit'],
+ ['letterlijk','Hoe heet de kat?','Tijger','Rood§Rood is de kleur van de kat. Zoek terug: hoe heet hij?','Poes','Wit§Tijger is rood. Alleen de poten zijn wit.'],
  ['letterlijk','Waar slaapt Tijger graag?','op het bed','bij de deur§Lees nog eens: waar slaapt hij?','in de tuin','op de bank'],
  ['letterlijk','Welke kleur hebben de poten?','wit','rood§Rood is de rest van de kat.','zwart','grijs'],
  ['afleiden','Waarom loopt Tijger naar de deur?','Hij is blij met het kind.','Hij wil graag naar buiten.§Komt het kind thuis? Dan loopt hij naar de deur.','Hij is bang voor de deur.','Hij wil lekker slapen.']]});
 TEKST(1,{titel:'Naar het strand',tekst:['Het is warm. Sam en papa gaan naar het strand. Sam bouwt een zandkasteel. Papa zwemt in de zee. Dan eten ze een ijsje.'],vragen:[
  ['letterlijk','Wie gaan er naar het strand?','Sam en papa','Sam en mama§Lees nog eens wie er gaan.','Sam alleen','papa alleen'],
  ['letterlijk','Wat bouwt Sam?','een zandkasteel','een grote hut','een boot van zand§Zoek terug: wat bouwt Sam?','een hoge toren'],
- ['letterlijk','Wat doen ze aan het eind?','Ze eten een ijsje.','Ze gaan zwemmen.','Ze gaan slapen.','Ze bouwen een kasteel.§Sam bouwt een kasteel. Daarna eten ze nog iets.'],
+ ['letterlijk','Wat doen ze aan het eind?','Ze eten een ijsje.','Ze gaan zwemmen.§Papa zwemt. Maar wat doen ze aan het eind?','Ze gaan slapen.','Ze bouwen een kasteel.§Sam bouwt een kasteel. Daarna eten ze nog iets.'],
  ['afleiden','Welk seizoen is het waarschijnlijk?','zomer','winter§Het is warm. Ze gaan naar het strand.','herfst','het staat er niet']]});
 TEKST(1,{titel:'De verjaardag',tekst:['Lisa is jarig. Ze wordt zeven. Oma geeft haar een pop. Opa geeft een boek. Lisa lacht en danst door de kamer.'],vragen:[
  ['letterlijk','Hoe oud wordt Lisa?','zeven','zes§Lees nog eens: ze wordt …','acht','vijf'],
@@ -1989,7 +2004,7 @@ TEKST(2,{titel:'Het nest',tekst:['In de lente bouwt een merel een nest in onze h
  ['hoofdzaak','Waar gaat de tekst vooral over?','hoe jonge merels geboren worden','hoe je een heg moet snoeien§Kijk naar alle zinnen: waar gaan ze over?','wat merels het liefst eten§Wat merels eten, staat er niet.','wanneer de lente begint§De lente staat er alleen aan het begin.','uitleg:Het gaat over het nest en de eitjes.'],
  ['afleiden','In welk seizoen komen de jonkies uit?','in de lente','in de winter§De merel bouwt in de lente. Twee weken later komen ze uit.','in de herfst','dat kun je niet weten']]});
 TEKST(2,{titel:'Daan is ziek',tekst:['Daan heeft koorts. Hij moet in bed blijven. Mama brengt hem thee met honing. Daan vindt het saai, want zijn vrienden spelen buiten. Dan belt zijn vriend Ali. "Ik kom je straks een strip brengen", zegt Ali. Daan moet lachen.'],vragen:[
- ['letterlijk','Wat brengt mama?','thee met honing','een kom warme soep§Lees nog eens: wat brengt mama?','een nieuw stripboek','een ijsje met slagroom'],
+ ['letterlijk','Wat brengt mama?','thee met honing','een kom warme soep§Lees nog eens: wat brengt mama?','een nieuw stripboek§Ali brengt een strip. Mama brengt iets anders.','een ijsje met slagroom'],
  ['letterlijk','Wie belt Daan op?','Ali','mama','de dokter§Zoek de naam van de beller.','oma'],
  ['verbanden','Waarom vindt Daan het saai?','Zijn vrienden spelen buiten zonder hem.','Hij heeft geen warme thee meer.§Lees wat er na "want" staat.','Hij heeft geen nieuwe strip om te lezen.§De strip komt pas later.','Mama is de hele dag naar haar werk.§Mama brengt hem juist thee.','uitleg:Daan moet in bed blijven. Zijn vrienden spelen buiten.'],
  ['afleiden','Waarom moet Daan aan het eind lachen?','Ali komt iets brengen.','Ali vertelt een grap.§Daar staat niets over. Wat zegt Ali?','Hij is weer beter.','Mama doet gek.'],
@@ -1998,7 +2013,7 @@ TEKST(2,{titel:'Daan is ziek',tekst:['Daan heeft koorts. Hij moet in bed blijven
 TEKST(2,{titel:'Hoe maak je limonade?',tekst:['Je hebt nodig: een citroen, water, suiker en een kan. Pers eerst de citroen uit. Doe het sap in de kan. Doe er twee lepels suiker bij. Vul de kan met koud water en roer goed. Klaar is je limonade!'],vragen:[
  ['letterlijk','Wat doe je eerst?','de citroen uitpersen','water in de kan doen§Zoek het woord "eerst".','roeren§Roeren doe je pas aan het eind.','suiker toevoegen§De suiker komt na de citroen.'],
  ['letterlijk','Hoeveel lepels suiker gaan erin?','twee','een','drie§Lees nog eens goed.','vier'],
- ['kritisch','Wat voor tekst is dit?','Een tekst die uitlegt hoe je iets maakt.','Een verhaal over een kind dat iets maakt.§Er is geen hoofdpersoon; er staan stappen.','Een gedicht over het maken van iets.','Een brief aan een vriend over knutselen.'],
+ ['kritisch','Wat voor tekst is dit?','Een tekst die uitlegt hoe je iets maakt.','Een verhaal over een kind dat iets maakt.§Er is geen hoofdpersoon; er staan stappen.','Een gedicht over het maken van iets.§Er staan stappen in, geen rijm.','Een brief aan een vriend over knutselen.§Een brief begint met Lieve of Beste. Hier staan stappen.'],
  ['hoofdzaak','Wat leer je van deze tekst?','hoe je limonade maakt','waar citroenen groeien§Over groeien staat niets.','waarom suiker zoet is§Suiker gaat erin. Meer staat er niet.','hoe je een kan schoonmaakt§De kan vul je. Je maakt hem niet schoon.','uitleg:De tekst zegt hoe je limonade maakt.']]});
 
 // ---------- Niveau 3 ----------
@@ -2024,7 +2039,7 @@ TEKST(3,{titel:'Spelregels: Stoelendans',tekst:['Zet de stoelen in een kring, me
 
 // ---------- Niveau 4 ----------
 TEKST(4,{titel:'Vulkanen',tekst:['Diep onder de grond is het zo heet dat steen smelt. Dat gesmolten gesteente heet magma. Soms komt magma door een opening in de aardkorst naar boven. Zo ontstaat een vulkaan.','Als magma boven de grond komt, noemen we het lava. Lava is wel duizend graden heet. Het stroomt langzaam van de berg af en wordt dan hard. Daardoor wordt een vulkaan na elke uitbarsting een beetje hoger.','Er zijn ook slapende vulkanen. Die zijn al heel lang niet uitgebarsten, maar dat kan nog wel gebeuren. Wetenschappers houden ze daarom goed in de gaten.'],vragen:[
- ['letterlijk','Hoe heet gesmolten gesteente onder de grond?','magma','lava§Lava is gesmolten gesteente bóven de grond.','vulkaan§Een vulkaan ontstaat als magma naar boven komt. Het is geen gesteente.','aardkorst§Door een opening in de aardkorst komt het gesmolten gesteente naar boven.'],
+ ['letterlijk','Hoe heet gesmolten gesteente onder de grond?','magma','lava§Lava is gesmolten gesteente bóven de grond.','vulkaan§Een vulkaan is een berg. Het is geen gesmolten gesteente.','aardkorst§Door een opening in de aardkorst komt het gesmolten gesteente naar boven.'],
  ['verbanden','Waarom wordt een vulkaan steeds hoger?','De lava wordt hard en stapelt zich op.','De aardkorst groeit vanzelf omhoog.§Zoek het woord "daardoor": wat staat ervoor?','Wetenschappers bouwen de berg op.§Wetenschappers houden de vulkanen alleen in de gaten.','De vulkaan slaapt en wordt groter.§Een slapende vulkaan barst juist niet uit.','uitleg:Er staat: de lava wordt hard. Laag op laag wordt de berg hoger.'],
  ['afleiden','Waarom houden wetenschappers slapende vulkanen in de gaten?','Ze kunnen alsnog uitbarsten.','Ze zijn al uitgedoofd.§Dan zou in de gaten houden niet nodig zijn.','Ze worden steeds kleiner.','Er groeien bijzondere planten.'],
  ['hoofdzaak','Wat is het onderwerp van de tekst?','vulkanen','lava§Lava is maar een deel van de tekst.','wetenschappers§Wetenschappers staan er maar in één zin.','hitte§Hitte is maar een deel van de tekst.','uitleg:Elke alinea gaat over vulkanen. Dat is het onderwerp.'],
@@ -4145,7 +4160,7 @@ TEKST(4,{titel:'De bibliotheekbus',tekst:['In sommige dorpen is geen bibliotheek
 
 // ---------- Niveau 6 ----------
 TEKST(6,{titel:'Zo werkt een sluis',tekst:['Nederland heeft veel kanalen en rivieren met verschillende waterhoogtes. Om schepen toch van het ene water naar het andere te laten varen, zijn er sluizen. Een sluis is een soort lift voor schepen.','Een sluis heeft aan beide kanten deuren. Wil een schip omhoog, dan vaart het de sluis in en gaan de deuren achter het schip dicht. Daarna laat de sluiswachter water binnenstromen. Het schip stijgt langzaam mee. Als het water even hoog staat als aan de andere kant, gaan de voorste deuren open en vaart het schip verder.','Wil een schip omlaag, dan gebeurt het omgekeerde: het water loopt weg en het schip zakt. Een schutting, zoals dat heet, duurt meestal tien tot twintig minuten.','De grootste zeesluis ter wereld ligt bij IJmuiden. Hij is 500 meter lang en zo breed dat de grootste vrachtschepen erin passen.'],vragen:[
- ['letterlijk','Wat doet de sluiswachter als een schip omhoog moet?','Hij laat water binnenstromen.','Hij laat water weglopen.§Dat gebeurt als een schip omlaag moet.','Hij trekt het schip omhoog.','Hij opent de voorste deuren meteen.'],
+ ['letterlijk','Wat doet de sluiswachter als een schip omhoog moet?','Hij laat water binnenstromen.','Hij laat water weglopen.§Dat gebeurt als een schip omlaag moet.','Hij trekt het schip omhoog.','Hij opent de voorste deuren meteen.§Eerst stroomt er water in. Pas dan gaan de voorste deuren open.'],
  ['letterlijk','Hoe lang duurt een schutting meestal?','tien tot twintig minuten','ongeveer een heel uur§Zoek het getal in alinea 3.','maar twee minuten per dag','wel een halve dag lang'],
  ['letterlijk','Waar ligt de grootste zeesluis ter wereld?','bij IJmuiden','bij Rotterdam','in Amsterdam§Lees de laatste alinea.','bij Panama'],
  ['verbanden','Waarom vergelijkt de schrijver een sluis met een lift?','Een sluis brengt schepen omhoog, zoals een lift.','Een sluis heeft knoppen, net als een lift.§Waar gaat het in de vergelijking om?','Een sluis staat in een gebouw, net als een lift.','Een sluis gaat heel snel, net als een lift.'],
@@ -6939,7 +6954,7 @@ TEKST(2,{titel:'Een dag op de boerderij',tekst:['De klas van juf Ans gaat naar d
  ['afleiden','Waarom drinken de kalfjes uit een fles?','Ze zijn te klein om zelf te eten.','Ze hebben dorst van het spelen.§Daar staat niets over in de tekst.','De boer heeft geen emmer.','Ze houden niet van gras.']]});
 TEKST(2,{titel:'De verloren knuffel',tekst:['Noor heeft een knuffel. Het is een bruine beer. Hij heet Bram. Noor neemt Bram overal mee naartoe.','Op een dag gaan ze naar het park. Noor speelt op de schommel. Bram zit op het bankje. Als Noor naar huis gaat, is ze hem vergeten.','Thuis zoekt Noor overal. Ze begint te huilen. Dan gaat de bel. De buurvrouw staat voor de deur. Ze heeft Bram in haar hand!'],vragen:[
  ['hoofdzaak','Waar gaat dit verhaal vooral over?','Noor is haar knuffel kwijt. Ze krijgt hem terug.','Noor speelt op de schommel.§Dat is maar een klein stukje.','De buurvrouw gaat naar het park.§De buurvrouw komt pas aan het eind.','Noor krijgt een nieuwe beer.§Noor krijgt Bram terug. Geen nieuwe.','uitleg:Het hele verhaal gaat over Bram: Noor raakt hem kwijt en krijgt hem terug.'],
- ['letterlijk','Hoe heet de knuffel?','Bram','Noor','Beer','Bruin'],
+ ['letterlijk','Hoe heet de knuffel?','Bram','Noor§Noor is het meisje. Hoe heet de knuffel?','Beer§Het is een beer. Maar hoe heet hij?','Bruin§De beer is bruin. Maar hoe heet hij?'],
  ['verbanden','"Ze heeft Bram vast!" Wie is ze?','de buurvrouw','Noor§Kijk naar de zin ervoor.','de juf§Er is geen juf in het verhaal.','mama§Mama staat niet voor de deur.','uitleg:Ze wijst terug. Kijk naar de zin ervoor. Daar is de buurvrouw.'],
  ['verbanden','Wat gebeurt er nadat Noor begint te huilen?','De bel gaat.','Noor gaat naar het park.§Dat gebeurde eerder.','Noor speelt op de schommel.§Dat gebeurde eerder, in het park.','Bram zit op het bankje.§Dat was eerder, in het park.','uitleg:Er staat: ze begint te huilen. Dan gaat de bel.'],
  ['afleiden','Waarom huilt Noor?','Ze is Bram kwijt.','Ze is gevallen.§Daar staat niets over in de tekst.','Ze wil naar het park.','Ze is moe.'],
