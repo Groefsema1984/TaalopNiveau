@@ -22,7 +22,7 @@ function P(def,regels){
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     vraag:v=>v.vraag,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f[0],false,f[1]||(v.eigen?v.uitleg:''),f[2]||def.tag||''])),   // geen eigen uitleg bij een foute keuze: dan de uitleg van de vraag zelf (checkronde 17-12)
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f[0],false,f[1]||'',f[2]||def.tag||''])),   // de uitleg bij een foute keuze staat in de rij zelf (§); de uitleg van de vraag komt daarna als goedUitleg
     goedUitleg:v=>v.uitleg
   },def,{pool}));
 }
@@ -136,14 +136,18 @@ function vgEerst(o){
   return `${enk}${m[2]} komt eerst?`;
 }
 // het lijstje boven de vraag gehusseld, en nooit met het goede (eerste) deel bovenaan: dat verklapt het antwoord (checkronde 17-12)
-function vgHussel(delen){ const h=RNG([...delen.join('')].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)).shuffle(delen); if(h[0]===delen[0]) h.push(h.shift()); return h }
+function vgHussel(delen){ const r=RNG([...delen.join('')].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)); let h=r.shuffle(delen); if(h.every((d,i)=>d===delen[i])) h.push(h.shift()); return h }   // echt husselen; alleen de goede volgorde zelf niet tonen
+// uitleg bij een deel dat niet eerst komt: per soort tekst (keuring 23-12)
+const VG_RANG=['eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste'];
+const vgLater=(v,i)=>{ const q=String(v.vraag||''); const basis=/brief|e-mail/i.test(q)?'Een brief begint met de aanhef.':/alinea/i.test(q)?'Een alinea begint met de kernzin. Die noemt het onderwerp.':/verhaal/i.test(q)?'Een verhaal begint met wie, waar en wanneer.':'Wat moet er eerst gebeuren of staan?';
+  return `${basis} Dit deel komt pas als ${VG_RANG[i]||'later'}.` };   // per keuze anders: de plek van dit deel (keuring 23-12)
 function VG(def,regels){
   const pool=regels.map(x=>{ const [vraag,delen,ook]=x.split('|').map(y=>(y||'').trim()); return {vraag,delen:delen.split('#').map(y=>y.trim()),ook:ook?ook.replace(/^ook=/,'').split(';').map(o=>o.split(',').map(Number)):[]} });
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     // losse woorden: kies uit hele zinnen (duidelijk voor groep 3-4); grotere delen: welk deel komt eerst?
     vraag:v=>vgWoorden(v)?`Welke zin is goed?<br><i>${RNG(v.delen.join('').length).shuffle(v.delen).map(esc).join(' &nbsp;·&nbsp; ')}</i>`:`${vgHussel(v.delen).map(d=>`• ${esc(d)}`).join('<br>')}<br><b>${vgEerst(v.vraag)}</b>`,
-    opties:v=>vgWoorden(v)?vgZinnen(v):[[esc(v.delen[0]),true]].concat(v.delen.map((d,i)=>i).filter(i=>i>0&&!v.ook.some(o=>o[0]===i)).slice(0,3).map(i=>[esc(v.delen[i]),false,'Dit komt later. Wat moet er gebeuren voordat dit kan? Zoek wat echt het eerst komt.','verband'])),   // een deel dat in een andere goede volgorde vooraan mag staan, is geen afleider
+    opties:v=>vgWoorden(v)?vgZinnen(v):[[esc(v.delen[0]),true]].concat(v.delen.map((d,i)=>i).filter(i=>i>0&&!v.ook.some(o=>o[0]===i)).slice(0,3).map(i=>[esc(v.delen[i]),false,vgLater(v,i),'verband'])),   // een deel dat in een andere goede volgorde vooraan mag staan, is geen afleider
     volg:v=>({vraag:vgWoorden(v)?'Maak een zin van deze woorden. Tik de woorden aan in de goede volgorde.':v.vraag,delen:v.delen.map(esc),ook:v.ook}),
   },def,{pool}));
 }
@@ -385,7 +389,7 @@ function leesLeerdoelen(){
       gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
       tekst:v=>{ const t=TEKSTEN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtml(t,niv>=5):'' },
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||v.q.uitleg||leesHulp(s,v.q)||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||leesHulp(s,v.q)||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
       goedUitleg:v=>v.q.uitleg});
    });
   }

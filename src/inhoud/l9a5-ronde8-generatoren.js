@@ -7,7 +7,7 @@
 (function(){
   const erbij=(id,regels)=>{ const ld=LD[id]; if(!ld||!ld.pool) throw new Error('Ronde 8: onbekend leerdoel '+id);
     const bestaand=new Set(ld.pool.map(q=>String(q.vraag)+'|'+String(q.goed)));
-    for(const x of regels){ const q=parseMC(x); if(q.uitleg) q.eigen=true; if(ld.pool[0]&&ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg;
+    for(const x of regels){ const q=parseMC(x); if(q.uitleg) q.eigen=true; if(ld.pool[0]&&ld.pool[0].uitleg&&!ld.pool[0].eigen&&!q.uitleg) q.uitleg=ld.pool[0].uitleg;
       const k=String(q.vraag)+'|'+String(q.goed); if(bestaand.has(k)) continue; bestaand.add(k); ld.pool.push(q) } };
   const HOOFD=s=>s.charAt(0).toUpperCase()+s.slice(1);
 

@@ -58,6 +58,12 @@ function normTekst(s,ld={}){
   if(!ld.leesteken) t=t.replace(/[.!?;:,]+$/,'').trim();
   return t;
 }
+// vrij herschrijven (stijl): elke goede herschrijving telt, maar het moet een echte herschrijving zijn van dit stuk.
+// Niet: het foute stuk zelf, onzin ('asdf'), of iets wat niets met de zin te maken heeft (keuring 23-12)
+function vrijHerschreven(getypt,sb){ const t=normTekst(getypt,{}), fw=normTekst(sb.fw,{}); if(t.length<3||t===fw||fw.includes(t)) return false;
+  const tw=t.replace(/[^\p{L}\s'-]/gu,' ').split(/\s+/).filter(Boolean); if(!tw.length||!tw.every(w=>/[aeiouyáéíóúëïöü]/.test(w))) return false;
+  const ref=new Set(normTekst(zonderHtml((sb.stappen||[])[sb.fout]||'')+' '+sb.juist,{}).replace(/[^\p{L}\s'-]/gu,' ').split(/\s+/).filter(w=>w.length>=3));
+  return tw.some(w=>w.length>=3&&ref.has(w)) }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
@@ -312,7 +318,7 @@ function nakijk(){
       break; }
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{})));
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&vrijHerschreven(getypt,sb));
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg}`;

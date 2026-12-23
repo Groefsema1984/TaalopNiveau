@@ -413,6 +413,7 @@ MORFOLOGIK_RULE_NL_NL | Flexner | Klik op de zin met het historische voorbeeld w
 MORFOLOGIK_RULE_NL_NL | Flexner | Zoek de zin met het historische voorbeeld waarop Flexner zich beroept. Welke zin is het?
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Friesch | Friesch is oude spelling. Nu schrijf je Fries.
+MORFOLOGIK_RULE_NL_NL | Gebeurdt | Gebeurdt bestaat niet. Na is komt het voltooid deelwoord.
 MORFOLOGIK_RULE_NL_NL | Grafiekbeschrijving | Grafiekbeschrijving in een artikel
 MORFOLOGIK_RULE_NL_NL | Gruffalo | Beste medewerker, ik heb het boek "De Gruffalo" geleend. Kan ik de uitleentermijn met twee weken verlengen? Met vriendelijke groet, Sem de Vries
 MORFOLOGIK_RULE_NL_NL | Herdanken | Herdanken bestaat niet.
@@ -841,6 +842,7 @@ MORFOLOGIK_RULE_NL_NL | quasi- | quasi- betekent schijnbaar, niet bijna klaar.
 MORFOLOGIK_RULE_NL_NL | quasi- | quasi- betekent schijnbaar: het lijkt zo, maar is niet echt.
 MORFOLOGIK_RULE_NL_NL | rd | In blok 10 lees je woorden met twee medeklinkers achteraan: nd, lk, rd, rt, rk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee medek
 MORFOLOGIK_RULE_NL_NL | rd | Nieuw in blok 10: twee medeklinkers achteraan. Zoals nd, lk, rd, rt, rk. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Twee med
+MORFOLOGIK_RULE_NL_NL | reviewed | Bij A staat wetenschappelijk artikel (peer reviewed), 2022, Universiteit Utrecht. Dat is niet wat de vraag zoekt.
 MORFOLOGIK_RULE_NL_NL | reviewed | Wat betekent ‘peer reviewed’?
 MORFOLOGIK_RULE_NL_NL | reviewed | wetenschappelijk artikel (peer reviewed)
 MORFOLOGIK_RULE_NL_NL | rhaal | Hoe schrijf je het? "De juf leest een ___ (v_rhaal) voor."
@@ -991,6 +993,7 @@ NL_CHECKCASE_SOCIALE_MEDIA | Sociale media | Nuanceer de bewering: "Sociale medi
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | 4Het internet zoals de meeste mensen het kennen, met websites en links, kwam pas in 1991. Toen maakte de Britse onderzoeker Tim Berners-Lee het World Wide Web o
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | Op de vraag wie het internet heeft uitgevonden, bestaat geen kort antwoord. Het internet is niet het werk van één uitvinder, maar het resultaat van tientallen j
 NL_CHECKCASE_WORLD_WIDE_WEB | World Wide Web | Wanneer werd het World Wide Web openbaar?
+NL_MULTITOKEN_SPELLING_TWO | open access | Dat heet open access. Het gaat hier om controle.
 NL_SIMPLE_REPLACE_BESTUDEERD_HET | bestudeerd het | 2 Hij bestudeerd het de komende weken.
 NL_SIMPLE_REPLACE_DE_BRANDT | De brandt | De brandt.
 NL_SIMPLE_REPLACE_DE_IS_EEN | de is een | Het woord de is een gewoon woord. Alleen de naam van de straat krijgt een hoofdletter.

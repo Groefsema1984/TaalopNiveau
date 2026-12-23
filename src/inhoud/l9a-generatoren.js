@@ -9,7 +9,7 @@
     const bestaand=new Set(ld.pool.map(q=>String(q.vraag)+'|'+String(q.goed||(q.zin||''))));
     for(const x of regels){ let q;
       if(soort==='tik'){ const [opdracht,zin,uitleg]=x.split('|').map(y=>(y||'').trim()); const t=tikParse(zin); q={opdracht,zin:t.woorden.join(' '),woorden:t.woorden,goed:t.goed,uitleg,tag:''}; if(bestaand.has(opdracht+'|'+q.zin)) continue }
-      else { q=parseMC(x); if(q.uitleg) q.eigen=true; if(ld.pool[0]&&ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg; if(bestaand.has(String(q.vraag)+'|'+String(q.goed))) continue }
+      else { q=parseMC(x); if(q.uitleg) q.eigen=true; if(ld.pool[0]&&ld.pool[0].uitleg&&!ld.pool[0].eigen&&!q.uitleg) q.uitleg=ld.pool[0].uitleg; if(bestaand.has(String(q.vraag)+'|'+String(q.goed))) continue }
       ld.pool.push(q) } };
 
   // ---------- W1.vorming: twee woorden worden één woord ----------
