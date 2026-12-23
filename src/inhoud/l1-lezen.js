@@ -19,7 +19,7 @@ WL(2,['Welke zin hoort bij 🐶⚽?|De hond speelt met een bal.|De hond eet een 
  'Welk woord hoort bij 🐸?|kikker|kokker|kakker|kieken']);
 WL(3,['Welk woord staat er? <b>on-be-leefd</b>|onbeleefd|onbekend|beleefd§Lees het hele woord, ook het eerste stukje on-.|onbelangrijk',
  'Welk woord staat er? <b>ver-jaar-dag</b>|verjaardag|verjaard|verdag|jaardag','Welk woord staat er? <b>sneeuw-pop-pen</b>|sneeuwpoppen|sneeuwpop§Er staat een meervoud.|sneeuwballen|poppenhuis',
- 'Welke zin hoort bij 🧑‍🍳🥞?|De kok bakt pannenkoeken in de keuken.|De kok bakt koekjes in de oven.|De kok eet pannenkoeken in de tuin.§Lees het werkwoord goed: bakt.|De kok koopt pannenkoeken in de winkel.',
+ 'Welke zin hoort bij 👨‍🍳🥞?|De kok bakt pannenkoeken in de keuken.|De kok bakt koekjes in de oven.|De kok eet pannenkoeken in de tuin.§Lees het werkwoord goed: bakt.|De kok koopt pannenkoeken in de winkel.',
  'Welk woord staat er? <b>ge-heim-zin-nig</b>|geheimzinnig|geheim|zinnig|gezellig','Welk woord staat er? <b>re-gen-boog</b>|regenboog|regenjas|boogschutter|regenen']);
 
 // ---------- Niveau 1 ----------
