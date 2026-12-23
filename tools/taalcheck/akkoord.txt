@@ -1113,6 +1113,7 @@ NL_SIMPLE_REPLACE___ | …. | Probeer je vraag zo precies mogelijk te f….
 NL_SIMPLE_REPLACE___ | …. | Tanden poetsen voor het slapen is een goede g….
 NL_SIMPLE_REPLACE___ | …. | Thorbecke schreef in 1848 een nieuwe g….
 NL_SIMPLE_REPLACE___ | …. | Vaccinatie is een vorm van p….
+NL_SIMPLE_REPLACE___ | …. | Vanaf de dijk heb je een mooi uitzicht over het l….
 NL_SIMPLE_REPLACE___ | …. | We gaan het gedicht samen a….
 NL_SIMPLE_REPLACE___ | …. | We gaan twee tekeningen met elkaar v….
 NL_SIMPLE_REPLACE___ | …. | Zet de jaartallen op de t….
