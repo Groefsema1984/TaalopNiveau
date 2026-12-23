@@ -86,7 +86,7 @@ function voorleesTekst(){
   kloon.querySelectorAll('.staaf').forEach(e=>{ const d=[...e.children].map(x=>x.textContent.trim()).filter(Boolean); e.replaceWith(document.createTextNode(' '+d[0]+': '+d.slice(1).join(' ')+'. ')) });
   kloon.querySelectorAll('tr,h2,h3,h4,caption').forEach(e=>e.append('. '));   // tabel per rij en titel als eigen zin voorlezen, niet als één lange zin (zoals BL)
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
-  const tijdVraag=/hoe laat|welke tijd|vertrek|aankom|begint|eindigt|start/i.test(kloon.textContent);   // een keuze die alleen een tijd is: alleen bij een tijdvraag
+  const tijdVraag=/hoe laat|welke tijd|vertrek|aankom|begint|eindigt|start|\bbus\b|\btrein\b|\brit\b|\buur\b/i.test(kloon.textContent);   // een keuze die alleen een tijd is: alleen bij een tijdvraag
   kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/^([01]?\d|2[0-3])\.([0-5]\d)$/,(m,u,mi)=>tijdVraag?u+'.'+mi+' uur':m).replace(/([?!])?\.?$/,(m,a)=>(a||'.')+' ') });
   // plaatjes (emoji) niet voorlezen: de stem zegt anders de naam van het plaatje én het woord erbij ("kip, kip")
   // bij een leestekenvraag is "puntje puntje puntje" zelf een leesteken (beletselteken): zeg daar "open plek"
@@ -112,6 +112,7 @@ function voorleesTekst(){
   // spellingdictee in een zin: de stem zegt het woord op de open plek, de hulp tussen haakjes (lep_l) leest ze niet voor
   let tekst=kloon.textContent;
   if(ldNu&&Q.it.antw&&zegGatWoord(ldNu,Q.it)) tekst=tekst.replace(/(?:_{2,}|…+)\s*(?:\([^)]*\))?/,(m,i,s)=>{ const w=String(Q.it.antw).replace(/<[^>]+>/g,''); return ' '+(/(?:^|[.?!:]\s*["“„]?)\s*$/.test(s.slice(0,i))?w.charAt(0).toUpperCase()+w.slice(1):w)+(!/\s$/.test(m)&&/\p{L}/u.test(s.charAt(i+m.length))?'':' ') });   // alleen plakken als er direct na de streepjes een letter staat (nieuw___e); anders een spatie (keuring 23-12)
+  tekst=tekst.replace(/(…+|_{2,})(\p{L}{1,2})(?=[^\p{L}]|$)/gu,'$1');   // niet ingevuld: een los achtervoegsel (…e) niet voorlezen, anders hoor je een losse letter (keuring 23-12 r4)
   if(ldNu&&Q.it.antw&&/^S2\.(ngnk|eiij|auou|dteind|gcheind)$/.test(ldNu.id||'')) tekst=tekst.replace(/Kijk naar het plaatje:/,'Kijk naar het plaatje: '+String(Q.it.antw)+'.');   // het woord bij het plaatje zeggen (een plaatje kan meer woorden zijn)
   return tekens(telefoon(tekst)).replace(/bij\s*(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*\?/gu,'bij het plaatje?').replace(/\b(\d+) min\b/g,'$1 minuten').replace(/\b(\d+) u\b(?= \d)/g,'$1 uur').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}|~(?=\s|$|["”.,:])/g,(m,i,s)=>m!=='~'||/(?:^|[\s"“„])$/.test(s.slice(Math.max(0,i-1),i))?gat:m).replace(/\s\/\s/g,', ').replace(/\s+([.?!,:])/g,'$1').replace(/([.?!:])(?:\s*\.)+/g,'$1').replace(/\s+/g,' ').trim();
 }

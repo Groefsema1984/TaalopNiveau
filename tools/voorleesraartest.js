@@ -27,6 +27,9 @@ const {chromium}=require('playwright');
     for(const [goed,uitleg] of [['Zoek jij ook 2.14?','lokaal als kloktijd'],['om 2 uur 14','om 2.14 uur'],['Lokaal 2.14','lokaal 2.14'],['€ 12.50','€ 12.50'],['3.45 km','3.45 km'],['Het kind.','het kind.'],['2 kinderen)','kind. in tabel']]) if(!t.includes(goed)) fout.push('voorlezen '+uitleg+': '+t);
     // woord op de open plek: nieuw___e blijft vast, de ___ schijnt krijgt spaties
     for(const [antw,vraag,moet] of [['zon','De ___ schijnt.','De zon schijnt'],['nieuw','Ik heb een ___e fiets.','een nieuwe fiets'],['nieuw','<i>Ik heb een <span class="gat"></span>e fiets.</i>','een nieuwe fiets'],['ijs','Ik eet een <span class="gat">i</span>je.','een ijsje'],['zon','De <span class="gat"></span> schijnt.','De zon schijnt']]){ document.getElementById('qbody')?.remove(); document.body.insertAdjacentHTML('beforeend','<div id="qbody"><p>'+vraag+'</p></div>'); Q={it:{ld:'S3.verdubbelen',dom:'S',niv:3,dictee:1,antw},keuze:null,klaar:false}; const tv=voorleesTekst(); document.getElementById('qbody').remove(); if(!tv.includes(moet)) fout.push('open plek: '+tv) }
+    // keuzes die alleen een tijd zijn, bij een busvraag; los achtervoegsel bij meerkeuze zonder ingevuld woord (keuring 23-12 r4)
+    t=los('<p>Wat is de laatste bus die je kunt nemen?</p><div class="opties"><button class="optie">15.05</button><button class="optie">14.35</button></div>'); if(!/15 uur 5/.test(t)) fout.push('bustijd niet als tijd: '+t);
+    t=los('<p>Ik heb een …e fiets.</p>'); if(/…\s*e\b|puntje e\b/.test(t)||/\be fiets/.test(t)) fout.push('losse e na open plek: '+t);
     return {n,fout} });
   console.log(r.fout.slice(0,15).join('\n'));
   const ok=!r.fout.length&&!errs.length&&r.n>1500;
