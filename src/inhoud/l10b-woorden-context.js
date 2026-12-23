@@ -2,7 +2,7 @@
 // Robuuste woordenschatinstructie (Beck, McKeown & Kucan): een woord beklijft pas na herhaald, rijk gebruik in verschillende contexten.
 // Per woord twee extra zinnen (samen met de zin uit l10-woordenlijn.js zijn dat er drie) en twee zinnen waarin het woord
 // NIET goed gebruikt is. Nieuwe vraagsoort "gebruik het woord": kies de zin waarin het woord goed past.
-// Eerste deel: niveau 3-6 (groep 5-8). Leesnorm: niveau 3-4 hoogstens 12 en niveau 5-6 hoogstens 15 woorden per zin.
+// Eerste deel: niveau 3-6 (groep 5-8); niveau 7-12 staat in l10c-woorden-context-vo.js. Leesnorm: niveau 3-4 hoogstens 12 en niveau 5-6 hoogstens 15 woorden per zin.
 // Regel: 'woord|zin 2 met ~|zin 3 met ~|foute zin|foute zin'. In de foute zinnen staat het woord voluit.
 const WL_CONTEXT={};
 function WL_CTX(regels){ regels.forEach(x=>{ const [w,z2,z3,f1,f2]=x.split('|').map(y=>(y||'').trim()); WL_CONTEXT[w]={zinnen:[z2,z3],fout:[f1,f2]} }) }
