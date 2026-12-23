@@ -99,6 +99,7 @@ if (INHOUD) {
     const waar = `${INHOUD} · ${ld.id}`;
     voegToe(String(ld.naam || ''), waar);
     if (typeof ld.uitleg === 'string') voegToe(ld.uitleg, waar);
+    if (typeof ld.leestip === 'string') voegToe(ld.leestip, waar);
     const vs = vormen ? [...new Set(vormen(ld).concat(ld.stappen ? ['faded1'] : []))] : ['mc', 'open', 'faded1'];
     for (let z = 1; z <= zaden; z++) for (const vorm of vs) {
       let it; try { it = maakItem(ld.id, { seed: z * 7919 + 13, vorm, trede: vorm === 'faded1' ? 1 : 3 }); } catch { continue; }

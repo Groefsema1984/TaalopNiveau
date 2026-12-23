@@ -41,6 +41,8 @@ jobs:
         run: node tools/zelfchecktest.js
       - name: Begrippenlijst taal (vorm en lengte uitleg)
         run: node tools/begrippencheck.js
+      - name: Woordenschat in drie zinnen
+        run: node tools/woordcontexttest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Leesnorm per zin (groep 3-8) en invulstap verklapt niets
@@ -72,6 +74,8 @@ jobs:
           node tools/noodremtest.js
           node tools/filmtest.js
           node tools/tweelingtest.js 8765
+          node tools/eeninstaptest.js
+          node tools/vervolgjongtest.js
           node tools/aantalkiezentest.js 8765
           node tools/schoolkaartjetest.js
           node tools/itemtest.js
@@ -114,3 +118,9 @@ jobs:
         run: node tools/foutuitlegmeting.js --min-keuze 98.2 --max-kaal 0 --max-weinig 6 --max-algemeen 1
       - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
+      - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
+        run: node tools/emojicheck.js --max 0
+      - name: Naar de inhoud-link (toegankelijkheid)
+        run: node tools/naarinhoudtest.js
+      - name: Houdbaarheidsdatum per vraag (regels en actualiteit)
+        run: node tools/houdbaarcheck.js
