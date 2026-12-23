@@ -12,11 +12,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1180,height:820}}); await c.addInitScript(()=>{ window.TON_ENDPOINT='' }); const p=await c.newPage();
   const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   let posts=0, kapot=false;
-  await c.route(/script\.google\.com/,async r=>{ posts++; if(kapot) return r.fulfill({status:200,contentType:'text/html',body:'<html><body>Autorisatie is vereist om deze actie uit te voeren.</body></html>'}); const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
+  await c.route(/\/gs-test\//,async r=>{ posts++; if(kapot) return r.fulfill({status:200,contentType:'text/html',body:'<html><body>Autorisatie is vereist om deze actie uit te voeren.</body></html>'}); const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
   await c.route(/unsplash/,r=>r.abort());
   const dk=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
   const dag={}; for(let i=0;i<4;i++){ const x=new Date(); x.setDate(x.getDate()-i); dag[dk(x)]=600 }
-  await c.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/TEST/exec' });
+  await c.addInitScript(()=>{ window.TON_ENDPOINT=location.origin+'/gs-test/exec' });
   await p.addInitScript(([acc,dag])=>{ if(!localStorage.getItem('taalniveau-v1')) localStorage.setItem('taalniveau-v1',JSON.stringify({id:acc.id,code:acc.code,naam:'Anna Proef',klas:'klas 1 vwo',niv:7,max:7,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag,week:{},tijd:2400,upd:Date.now()})) },[acc,dag]);
   await p.goto(URL); await p.waitForTimeout(800);
   const wk=await p.locator('.weekkaart').innerText().catch(()=>'');
@@ -61,8 +61,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const MC='test-master-code-1234', mz='00112233445566778899aabbccddeeff';
   const mh=require('crypto').pbkdf2Sync(MC,Buffer.from(mz,'hex'),310000,32,'sha256').toString('hex');
   props.MASTER_CODE=MC;
-  const c3=await b.newContext({viewport:{width:1024,height:768}}); await c3.route(/script\.google\.com/,async r=>{ const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
-  await c3.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/TEST/exec' }); const p3=await c3.newPage(); p3.on('pageerror',e=>errs.push('master: '+e.message));
+  const c3=await b.newContext({viewport:{width:1024,height:768}}); await c3.route(/\/gs-test\//,async r=>{ const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
+  await c3.addInitScript(()=>{ window.TON_ENDPOINT=location.origin+'/gs-test/exec' }); const p3=await c3.newPage(); p3.on('pageerror',e=>errs.push('master: '+e.message));
   await p3.goto(URL+'#docent'); await p3.waitForTimeout(400);
   await p3.evaluate(([z,h])=>{ GS_MASTER.zout=z; GS_MASTER.hash=h },[mz,mh]);
   await p3.fill('#dCode','Fout-Code-0000-xx'); await p3.click('button:has-text("Inloggen")'); await p3.waitForTimeout(2500);
