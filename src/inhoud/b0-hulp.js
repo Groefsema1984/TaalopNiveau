@@ -374,10 +374,24 @@ function leesHulp(s,q,f){ if(s!=='woordlezen') return '';
   const verschil=(a,b)=>{ let i=0; while(i<a.length&&i<b.length&&a[i]===b[i]) i++; return i };
   const st=vr.match(/staat er\?\s*([\p{L}-]+-[\p{L}-]+)\s*$/u); if(st) return `Plak de stukjes aan elkaar: ${st[1].split('-').join(' + ')} = ${g}.`+(fo?` Het woord is niet ${fo}.`:'');
   if(/^Welk woord hoort bij/.test(vr)){ if(!fo) return `Lees elk woord klank voor klank. Bij het plaatje hoort ${g}.`;
-    const i=verschil(fo,g); const t=i>=fo.length?`${fo} is te kort.`:`In ${fo} staat een ${fo[i]}.`; return `${t} Bij het plaatje hoort ${g}.` }
+    // per klank vergelijken (aa, ei, ui ... als één klank) en noemen wat te veel is of mist (keuring 23-12)
+    const kl=w=>w.toLowerCase().match(/sch|eeuw|ieuw|aai|ooi|oei|ch|ng|nk|aa|ee|oo|uu|ie|oe|eu|ui|ou|au|ei|ij|./g)||[];
+    const F=kl(fo), G=kl(g); const min=(x,y)=>{ const r=y.slice(); return x.filter(k=>{ const j=r.indexOf(k); if(j<0) return true; r.splice(j,1); return false }) };
+    const teVeel=min(F,G), mist=min(G,F); const Fo=fo.charAt(0).toUpperCase()+fo.slice(1);
+    let t;
+    if(fo.toLowerCase().startsWith(g.toLowerCase())) t=`${Fo} is te lang.`;
+    else if(g.toLowerCase().startsWith(fo.toLowerCase())) t=`${Fo} is te kort.`;
+    else if(!teVeel.length&&!mist.length) t=`In ${fo} staan de klanken anders.`;
+    else if(teVeel.length===1&&mist.length===1) t=`In ${fo} staat ${teVeel[0]}. In ${g} staat ${mist[0]}.`;
+    else if(mist.length) t=`In ${fo} hoor je geen ${mist[0]}.`;
+    else t=`In ${fo} hoor je een ${teVeel[0]} te veel.`;
+    return `${t} Bij het plaatje hoort ${g}.` }
   if(/^Welke zin hoort bij/.test(vr)){ if(!fo) return `Lees de zin rustig. Klopt elk woord met het plaatje? Bij het plaatje hoort: ${g}`;
-    const fw=fo.replace(/[.!?]/g,'').split(/\s+/), gw=g.replace(/[.!?]/g,'').split(/\s+/); const i=verschil(fw,gw); const w=fw[i]||fw[fw.length-1];
-    return `Kijk naar het woord ${w}. Bij het plaatje hoort: ${g}` }
+    const woorden=x=>x.replace(/[^\p{L}\s'-]/gu,' ').split(/\s+/).filter(Boolean); const fw=woorden(fo), gw=woorden(g).map(x=>x.toLowerCase());
+    const LIDW=new Set(['de','het','een','en','in','op','aan','met','is','ik','je','we','ze','hij','zij']);
+    const w=fw.find(x=>!gw.includes(x.toLowerCase())&&!LIDW.has(x.toLowerCase()))||fw.find(x=>!gw.includes(x.toLowerCase()));
+    if(!w) return 'Dezelfde woorden, maar op een andere plek. Kijk wie wat doet.';
+    return `Kijk naar het woord ${w}. Past dat bij het plaatje?` }
   return '' }
 function leesLeerdoelen(){
   const soorten=['woordlezen','letterlijk','afleiden','hoofdzaak','verbanden','kritisch'];

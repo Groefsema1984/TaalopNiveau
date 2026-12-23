@@ -65,6 +65,8 @@ EE | ee | In blok 3 lees je woorden met de letters t, ee, b, oo, d en de letters
 EE | ee | In blok 4 lees je woorden met de letters oe, z, ij, h, w en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 EE | ee | In blok 5 lees je woorden met de letters o, a, u, j, eu en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoals
 EE | ee | In blok 7 lees je woorden met de letters z, u, ee, ij, au en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoa
+EE | ee | In breed staat ee. In brood staat oo. Bij het plaatje hoort brood.
+EE | ee | In hees staat ee. In huis staat ui. Bij het plaatje hoort huis.
 EE | ee | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
 EE | ee | Letters 3: t ee b oo d
 EE | ee | Meervoud met -en (boeken, katten) of -s (tafels, jongens). Eindigt het woord op a, i, o, u of y, dan apostrof + s, zodat de klank lang blijft: auto's, menu's, b
@@ -664,6 +666,7 @@ MORFOLOGIK_RULE_NL_NL | leefd | Plak de stukjes aan elkaar: on + be + leefd = on
 MORFOLOGIK_RULE_NL_NL | leefd | Plak de stukjes aan elkaar: on + be + leefd = onbeleefd. Het woord is niet onbekend.
 MORFOLOGIK_RULE_NL_NL | leefd | Plak de stukjes aan elkaar: on + be + leefd = onbeleefd. Het woord is niet onbelangrijk.
 MORFOLOGIK_RULE_NL_NL | lepul | Hoe schrijf je het? "Ik eet met een ___ (lepul?)."
+MORFOLOGIK_RULE_NL_NL | leuw | In leuw hoor je geen eeuw. Bij het plaatje hoort leeuw.
 MORFOLOGIK_RULE_NL_NL | leuw | In leuw staat een u. Bij het plaatje hoort leeuw.
 MORFOLOGIK_RULE_NL_NL | lk | In blok 10 lees je woorden met twee medeklinkers achteraan: nd, lk, rd, rt, rk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee medek
 MORFOLOGIK_RULE_NL_NL | lk | Nieuw in blok 10: twee medeklinkers achteraan. Zoals nd, lk, rd, rt, rk. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Twee med
@@ -760,6 +763,8 @@ MORFOLOGIK_RULE_NL_NL | oo | In blok 3 lees je woorden met de letters b, d, a, o
 MORFOLOGIK_RULE_NL_NL | oo | In blok 3 lees je woorden met de letters b, d, a, oe en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoals aa
 MORFOLOGIK_RULE_NL_NL | oo | In blok 3 lees je woorden met de letters t, ee, b, oo, d en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | oo | In blok 4 lees je woorden met de letters oe, z, ij, h, w en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
+MORFOLOGIK_RULE_NL_NL | oo | In bord staat o. In brood staat oo. Bij het plaatje hoort brood.
+MORFOLOGIK_RULE_NL_NL | oo | In breed staat ee. In brood staat oo. Bij het plaatje hoort brood.
 MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
 MORFOLOGIK_RULE_NL_NL | oo | Letters 3: t ee b oo d
 MORFOLOGIK_RULE_NL_NL | oo | Nieuwe letters: oe, z, ij, h, w. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Samen in één hokje: oo, ee, oe.

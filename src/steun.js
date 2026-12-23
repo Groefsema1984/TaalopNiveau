@@ -52,7 +52,7 @@ const zegGatWoord=(ld,it)=>ld.dom==='S'&&(ld.id==='S2.v-f-z-s'||it.dictee||(ld.n
 function voorleesTekst(){
   const el=document.querySelector('#qbody'); if(!el) return '';
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,.flitswoord,.flitsopnieuw,.kopkop,button[onclick^="wisVolg"]').forEach(x=>x.remove());
-  const hint=[]; kloon.querySelectorAll('.gat').forEach(g=>{ const l=g.textContent.replace(/[….\s]/g,''); if(l) hint.push(l); g.textContent=' … ' });   // open plek als plek; de beginletter apart aan het eind
+  const hint=[]; kloon.querySelectorAll('.gat').forEach(g=>{ const l=g.textContent.replace(/[….\s]/g,''); if(l) hint.push(l); g.textContent=' …'+(/^\p{L}/u.test((g.nextSibling&&g.nextSibling.textContent)||'')?'':' ') });   // geen spatie als er direct een letter volgt (nieuw…e): anders zegt de stem een losse e (keuring 23-12)   // open plek als plek; de beginletter apart aan het eind
   if(hint.length===1) kloon.append(` Het woord begint met de letter ${hint[0]}. `);   // open plek in een zin: zeg de plek, niet de beginletter als losse letter
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]').forEach(x=>x.remove());   // verborgen stappen (schema, nakijklijst) niet voorlezen: dat verklapt het antwoord
   if(el.querySelector('.flitswoord')) kloon.querySelectorAll('.opties').forEach(x=>x.remove());   // vloeiend lezen: zelf lezen is de oefening
@@ -77,7 +77,8 @@ function voorleesTekst(){
   // tabel per rij in een zin: "Judo: dag dinsdag, tijd 18 tot 19 uur." Kopjes alleen bij drie of meer kolommen; de kopregel zelf niet los voorlezen (checkronde 17-12)
   kloon.querySelectorAll('table').forEach(t=>{ const kop=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim()); const rijen=[...t.querySelectorAll('tbody tr')];
     if(!kop.length||!rijen.length) return;
-    const zin=rijen.map(r=>{ const c=[...r.children].map(x=>x.textContent.trim().replace(/^([01]?\d|2[0-3])\.([0-5]\d)$/,'$1.$2 uur')); if(c.length<3||c.some(w=>!w)) return c[0]+': '+c.slice(1).filter(Boolean).join(', ')+'. ';
+    const tijdKol=i=>/tijd|vertrek|aankomst|rit|uur|begin|eind|start/i.test(kop[i]||'');   // een cel als 1.45 is alleen een tijd in een tijdkolom
+    const zin=rijen.map(r=>{ const c=[...r.children].map((x,i)=>{ const w=x.textContent.trim(); return tijdKol(i)?w.replace(/^([01]?\d|2[0-3])\.([0-5]\d)$/,'$1.$2 uur'):w }); if(c.length<3||c.some(w=>!w)) return c[0]+': '+c.slice(1).filter(Boolean).join(', ')+'. ';
       return c[0]+': '+c.slice(1).map((w,i)=>{ const k=kop[i+1]||''; return (k&&k!==k.toUpperCase()?k.charAt(0).toLowerCase()+k.slice(1):k)+' '+w }).join(', ')+'. ' }).join('');
     t.replaceWith(document.createTextNode(' '+zin)) });
   kloon.querySelectorAll('.staaf').forEach(e=>{ const v=e.previousElementSibling; if(v&&!v.classList.contains('staaf')) v.append('. ') });
@@ -85,7 +86,8 @@ function voorleesTekst(){
   kloon.querySelectorAll('.staaf').forEach(e=>{ const d=[...e.children].map(x=>x.textContent.trim()).filter(Boolean); e.replaceWith(document.createTextNode(' '+d[0]+': '+d.slice(1).join(' ')+'. ')) });
   kloon.querySelectorAll('tr,h2,h3,h4,caption').forEach(e=>e.append('. '));   // tabel per rij en titel als eigen zin voorlezen, niet als één lange zin (zoals BL)
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
-  kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/^([01]?\d|2[0-3])\.([0-5]\d)$/,'$1.$2 uur').replace(/([?!])?\.?$/,(m,a)=>(a||'.')+' ') });
+  const tijdVraag=/hoe laat|welke tijd|vertrek|aankom|begint|eindigt|start/i.test(kloon.textContent);   // een keuze die alleen een tijd is: alleen bij een tijdvraag
+  kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/^([01]?\d|2[0-3])\.([0-5]\d)$/,(m,u,mi)=>tijdVraag?u+'.'+mi+' uur':m).replace(/([?!])?\.?$/,(m,a)=>(a||'.')+' ') });
   // plaatjes (emoji) niet voorlezen: de stem zegt anders de naam van het plaatje én het woord erbij ("kip, kip")
   // bij een leestekenvraag is "puntje puntje puntje" zelf een leesteken (beletselteken): zeg daar "open plek"
   const gat=/leesteken/i.test(kloon.textContent)?' open plek ':' puntje puntje puntje ';
@@ -93,12 +95,15 @@ function voorleesTekst(){
   const telefoon=t=>t.replace(/\b(0\d{1,3})-(\d{6,8})\b/g,(m,a,b)=>[...a].join(' ')+', '+[...b].join(' '));
   // tekens en notaties die een stem verkeerd uitspreekt (checkronde 17-12): kloktijd 8.30 = 8 uur 30, 8–9 = 8 tot 9, pijl, kleiner dan, ca., Gem., ×, CO₂
   const KT='([01]?\\d|2[0-3])\\.([0-5]\\d)';
+  const EENH='\\s?(?:km|kg|cm|mm|m|g|l|punten|seconden|procent|euro|%)(?![\\p{L}])';
   const kt=(u,mi)=>u+' uur'+(mi==='00'?'':' '+mi.replace(/^0/,''));
   // kloktijd alleen op een plek waar het zeker een tijd is (witte lijst, keuring 23-12): van-tot, na om/van/tot/vanaf/tussen/rond, of met "uur" erna.
   // Niet bij lokaal 2.14, € 12.50, 3.45 km of 7.45 punten.
   const tekens=t=>t.replace(/\(×\s?([\d.]+)\)/g,'(keer $1)')
-    .replace(new RegExp('(^|[^\\d.,])'+KT+'\\s?[–-]\\s?'+KT+'(?!\\d|[.,]\\d)','g'),(m,v,a,b,c,d)=>v+kt(a,b)+' tot '+kt(c,d))
-    .replace(new RegExp('(\\b(?:om|van|vanaf|tot|tussen|rond|en|uiterlijk|sinds)\\s+)'+KT+'(?!\\d|[.,]\\d|\\s?(?:km|kg|cm|mm|m|g|l|punten|seconden|procent|euro)\\b|\\s?%)','gi'),(m,v,a,b)=>v+kt(a,b))
+    .replace(new RegExp('(^|[^\\d.,])'+KT+'\\s?[–-]\\s?'+KT+'(?!\\d|[.,]\\d|'+EENH+')','g'),(m,v,a,b,c,d)=>v+kt(a,b)+' tot '+kt(c,d))
+    .replace(new RegExp('(\\b(?:om|van|vanaf|tot|tussen|rond|voor|na|uiterlijk|sinds)\\s+|\\btijd:\\s*)'+KT+'(?!\\d|[.,]\\d|'+EENH+'|\\s+(?:tot|en)\\s+[\\d.,]+'+EENH+')','gi'),(m,v,a,b)=>v+kt(a,b))
+    .replace(new RegExp('(\\d uur(?: \\d+)? (?:en|tot) )'+KT+'(?!\\d|[.,]\\d|'+EENH+')','g'),(m,v,a,b)=>v+kt(a,b))   // tweede tijd na een omgezette tijd (tussen 3.15 en 4.30)
+    .replace(new RegExp('(^|[^\\d.,])'+KT+'(?=\\s+tot\\s+\\d{1,2}(?:\\.\\d\\d)?\\s?uur\\b)','g'),(m,v,a,b)=>v+kt(a,b))   // 14.00 tot 15 uur
     .replace(new RegExp('(^|[^\\d.,])'+KT+'\\s?uur\\b','g'),(m,v,a,b)=>v+kt(a,b))
     .replace(/(\d+ uur(?: \d+)?) uur\b/g,'$1')
     .replace(/(\d)( uur(?: \d+)?)?\s?–\s?(?=\d)/g,(m,a,b)=>a+(b||'')+' tot ').replace(/(\d+ uur) tot (\d+) uur\b/g,'$1 tot $2 uur')

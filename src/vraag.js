@@ -73,8 +73,14 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
   if(fz.length&&lcs(fz,tw)===fz.length&&!goedLijst.some(g=>lcs(fz,g)===fz.length)) return false;   // de hele foute zin staat er nog in (ook met iets erachter)
   const bijna=(a,b)=>{ if(a===b||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) };
   if(tw.some(w=>w.length>=4&&!alleGoed.has(w)&&!fz.includes(w)&&[...alleGoed].some(g=>g.length>=4&&bijna(w,g)))) return false;   // tikfout
-  return goedLijst.some(g=>{ const raak=lcs(g,tw);   // woorden in dezelfde volgorde
-    return g.length&&raak/g.length>=.6&&tw.length>=g.length*.6&&tw.length<=g.length*1.6 }) }
+  // per goede zin (zak met woorden, volgorde vrij): elk woord dat de juiste zin nieuw heeft moet erin, bijna alle woorden van de
+  // juiste zin staan erin, en wat er extra staat komt uit de foute zin (hoogstens één woord, nooit niet/geen/nooit) (keuring 23-12)
+  const zak=a=>{ const m=new Map(); a.forEach(w=>m.set(w,(m.get(w)||0)+1)); return m };
+  return goedLijst.some(g=>{ if(!g.length) return false; const T=zak(tw), G=zak(g), Fz=zak(fz);
+    const nieuw=g.filter(w=>!fz.includes(w)); if(!nieuw.every(w=>T.has(w))) return false;
+    let raak=0; G.forEach((n,w)=>{ raak+=Math.min(n,T.get(w)||0) }); if(raak/g.length<.9||lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders (bijzin vooraan of achteraan), maar niet helemaal door elkaar
+    const extra=[]; T.forEach((n,w)=>{ const over=n-(G.get(w)||0); for(let i=0;i<over;i++) extra.push(w) });
+    return extra.length<=1&&extra.every(w=>Fz.has(w)&&!/^(niet|geen|nooit)$/.test(w)) }) }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
