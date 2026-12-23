@@ -68,7 +68,7 @@ BEWIJS(3,'De rits',[['Klik op de zin die uitlegt hoe je een rits dichtdoet.','ha
 // ---------- niveau 4 (groep 6) ----------
 BEWIJS(4,'Vulkanen',[['Klik op de zin die uitlegt waarom een vulkaan steeds hoger wordt.','een beetje hoger'],['Klik op de zin waaruit blijkt dat een slapende vulkaan toch gevaarlijk kan zijn.','dat kan nog wel gebeuren']]);
 BEWIJS(4,'Het geheim van de zolder',[['Klik op de zin waaruit blijkt dat Mees bang is.','Zijn hart bonsde'],['Klik op de zin waaruit blijkt waarom Mees het nog niet vertelt.','niet weg zouden worden gejaagd']]);
-BEWIJS(4,'Moet het schoolplein groener?',[['Klik op de zin waarin de schrijver zijn mening geeft.','Ik vind dat er meer groen'],['Klik op de zin waarin de schrijver een tegenargument weerlegt.','kleren kun je wassen']]);
+BEWIJS(4,'Moet het schoolplein groener?',[['Klik op de zin waarin de schrijver zijn mening geeft.','Ik vind dat er meer groen'],['Sommige ouders zijn het niet eens met de schrijver. In welke zin geeft de schrijver daar antwoord op?','kleren kun je wassen','Wat de ouders zeggen, staat in de zin met: sommige ouders zeggen. Zoek de zin waarin de schrijver daarop reageert.']]);
 BEWIJS(4,'De bibliotheekbus',[['Klik op de zin waaruit blijkt wat het kost als je te laat bent.','tien cent'],['Klik op de zin waaruit blijkt wat Joke het leukst vindt aan haar werk.','Het mooiste vind ik']]);
 BEWIJS(4,'Moeten huisdieren in de klas?',[['Klik op de zin die zegt waarom een vis beter past.','minder last van drukte'],['Klik op de zin waaruit blijkt dat er in de vakantie niemand voor het dier zorgt.','niemand']]);
 BEWIJS(4,'De maan',[['Klik op de zin die uitlegt waarom de voetstappen er nog staan.','geen wind'],['Klik op de zin waaruit blijkt dat de maan zelf geen licht maakt.','geeft zelf geen licht']]);
@@ -149,7 +149,7 @@ BEWIJS(11,'Het nut van verveling',[['Klik op de zin met het experimentele bewijs
 BEWIJS(11,'Fragment: De erfenis',[['Klik op de zin waaruit blijkt dat Joost zijn woede inhoudt.','knokkels wit'],['Klik op de zin waaruit blijkt dat de broers al ruzie hadden.','niet hadden aangekeken']]);
 BEWIJS(11,'Moet de stad de auto uitbannen?',[['Klik op de zin waaruit blijkt dat de vrees van ondernemers (nog) niet uitkomt.','eerste cijfers'],['Klik op de zin met de voorwaarden die de schrijver stelt aan een autoluw centrum.','betaalbare deelauto’s']]);
 BEWIJS(11,'Het ankereffect',[['Klik op de zin die het verschil in schattingen laat zien bij wie 65 draaide.','gemiddeld 45 procent'],['Klik op de zin met een voorbeeld uit de winkel.','doorgestreept']]);
-BEWIJS(11,'Recensie: Laagwater',[['Klik op de zin waarin de recensent het zwakke punt van de roman uitlegt.','uitleggen wat de lezer moet weten'],['Klik op de zin waaruit blijkt dat het landschap heel precies beschreven is.','zout bijna proeft']]);
+BEWIJS(11,'Recensie: Laagwater',[['Klik op de zin die uitlegt wat er mis is met de dialogen.','uitleggen wat de lezer moet weten'],['Klik op de zin waaruit blijkt dat het landschap heel precies beschreven is.','zout bijna proeft']]);
 BEWIJS(11,'Het burgerberaad',[['Klik op de zin waaruit blijkt hoe de deelnemers werden gekozen.','door loting'],['Klik op de zin met de conclusie over de rol van een burgerberaad.','als aanvulling op de politiek']]);
 
 // ---------- niveau 12 (vwo 6) ----------

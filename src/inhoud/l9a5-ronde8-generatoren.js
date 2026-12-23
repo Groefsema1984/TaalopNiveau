@@ -7,7 +7,7 @@
 (function(){
   const erbij=(id,regels)=>{ const ld=LD[id]; if(!ld||!ld.pool) throw new Error('Ronde 8: onbekend leerdoel '+id);
     const bestaand=new Set(ld.pool.map(q=>String(q.vraag)+'|'+String(q.goed)));
-    for(const x of regels){ const q=parseMC(x); if(ld.pool[0]&&ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg;
+    for(const x of regels){ const q=parseMC(x); if(q.uitleg) q.eigen=true; if(ld.pool[0]&&ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg;
       const k=String(q.vraag)+'|'+String(q.goed); if(bestaand.has(k)) continue; bestaand.add(k); ld.pool.push(q) } };
   const HOOFD=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
@@ -81,8 +81,8 @@
   erbij('S12.leestekens',BEPERK.flatMap(([o,b,r])=>{ const kern=b.replace(/^die /,''), klein=o.replace(/^De /,'');
     const met=`${o}, ${b}, ${r}.`, zonder=`${o} ${b}, ${r}.`, fout=`${o} die, ${kern}, ${r}.`;
     return [
-      `Welke zin betekent dat <b>alle</b> ${klein} ${kern}?|${met}|${zonder}§Zonder komma's is de bijzin beperkend: het gaat dan alleen om de ${klein} die ${kern}.|${fout}§Na die komt geen komma. Een uitbreidende bijzin staat in zijn geheel tussen komma's.`,
-      `Welke zin betekent dat <b>niet alle</b> ${klein} ${kern}?|${zonder}|${met}§Met komma's is de bijzin uitbreidend: dan geldt hij voor alle ${klein}.|${fout}§Na die komt geen komma. Een beperkende bijzin krijgt alleen een komma aan het eind.`] }));
+      `Welke zin zegt dat <b>alle</b> ${klein} ${kern}?|${met}|${zonder}§Zonder komma's is de bijzin beperkend: het gaat dan alleen om de ${klein} die ${kern}.|${fout}§Na die komt geen komma. Een uitbreidende bijzin staat in zijn geheel tussen komma's.`,
+      `Welke zin gaat <b>alleen</b> over de ${klein} ${b}?|${zonder}|${met}§Met komma's is de bijzin uitbreidend: dan geldt hij voor alle ${klein}.|${fout}§Na die komt geen komma. Een beperkende bijzin krijgt alleen een komma aan het eind.`] }));
 
   // ---------- S11.hoofdletters: eigennaam of gewoon woord (spelling volgens Woordenlijst.org) ----------
   // [goed, fout§uitleg, fout§uitleg]

@@ -6,7 +6,7 @@
 (function(){
   const erbij=(id,regels)=>{ const ld=LD[id]; if(!ld||!ld.pool) throw new Error('Aanvulling: onbekend leerdoel '+id);
     const bestaand=new Set(ld.pool.map(q=>String(q.vraag)+'|'+String(q.goed)));
-    for(const x of regels){ const q=parseMC(x); if(ld.pool[0]&&ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg;
+    for(const x of regels){ const q=parseMC(x); if(q.uitleg) q.eigen=true; if(ld.pool[0]&&ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg;
       if(bestaand.has(String(q.vraag)+'|'+String(q.goed))) continue; bestaand.add(String(q.vraag)+'|'+String(q.goed)); ld.pool.push(q) } };
   const LET='Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.';
 
@@ -88,31 +88,31 @@
     FRAG('Roos zit op de bank. Haar kat ligt op haar schoot.')+'Wie ligt op de schoot?|de kat|Roos§Roos zit op de bank.|de bank§Op de bank zit Roos.',
   ]);
   erbij('L2.fictie',[
-    FRAG('In de keuken bakt oma koekjes. Het ruikt lekker.')+'Waar bakt oma koekjes?|in de keuken|in de tuin§De tuin staat er niet in.|op school',
-    FRAG('Na het eten gaat Jip in bad.')+'Wanneer gaat Jip in bad?|na het eten|voor het ontbijt§Er staat: na het eten.|in de pauze',
-    FRAG('Op de boerderij voert Liv de kalfjes. Het is lente.')+'Wanneer speelt dit verhaal?|in de lente|in de herfst§Er staat: het is lente.|in de nacht',
-    FRAG('Op de boerderij voert Liv de kalfjes. Het is lente.')+'Waar is Liv?|op de boerderij|in de dierentuin§Er staat: op de boerderij.|in het zwembad',
-    FRAG('Mats en opa vissen bij de rivier.')+'Waar gaan ze vissen?|bij de rivier|bij de zee§Er staat: bij de rivier.|in de sloot',
-    FRAG('Op zondagochtend gaan Mats en opa vissen.')+'Wanneer gaan ze vissen?|op zondagochtend|op zaterdagavond§Er staat: zondagochtend.|op maandag na school',
-    FRAG('Het is donker buiten. De maan schijnt. Lina kan niet slapen.')+'Wanneer speelt dit verhaal?|\'s nachts|\'s middags§Het is donker en de maan schijnt.|in de ochtend',
+    FRAG('In de keuken bakt oma koekjes. Het ruikt lekker.')+'Waar bakt oma koekjes?|in de keuken|in de tuin§De tuin staat er niet in.|op school|uitleg:Er staat: in de keuken.',
+    FRAG('Na het eten gaat Jip in bad.')+'Wanneer gaat Jip in bad?|na het eten|voor het ontbijt§Er staat: na het eten.|in de pauze|uitleg:Er staat: na het eten.',
+    FRAG('Op de boerderij voert Liv de kalfjes. Het is lente.')+'Wanneer speelt dit verhaal?|in de lente|in de herfst§Er staat: het is lente.|in de nacht|uitleg:Er staat: het is lente.',
+    FRAG('Op de boerderij voert Liv de kalfjes. Het is lente.')+'Waar is Liv?|op de boerderij|in de dierentuin§Er staat: op de boerderij.|in het zwembad|uitleg:Er staat: Liv voert de kalfjes.',
+    FRAG('Mats en opa vissen bij de rivier.')+'Waar gaan ze vissen?|bij de rivier|bij de zee§Er staat: bij de rivier.|in de sloot|uitleg:Er staat: bij de rivier.',
+    FRAG('Op zondagochtend gaan Mats en opa vissen.')+'Wanneer gaan ze vissen?|op zondagochtend|op zaterdagavond§Er staat: zondagochtend.|op maandag na school|uitleg:Er staat: op zondagochtend.',
+    FRAG('Het is donker buiten. De maan schijnt. Lina kan niet slapen.')+'Wanneer speelt dit verhaal?|\'s nachts|\'s middags§Het is donker en de maan schijnt.|in de ochtend|uitleg:Het is donker en de maan schijnt. Lina ligt in bed. Het is dus nacht.',
   ]);
   erbij('L3.fictie',[
-    FRAG('Bas kijkt uit het raam. Het regent al de hele dag. Hij zucht diep.')+'Hoe voelt Bas zich?|verveeld|blij§Wie blij is, zucht meestal niet diep.|boos',
-    FRAG('Als Noor het cadeau openmaakt, roept ze: "Wauw, precies wat ik wilde!"')+'Hoe voelt Noor zich?|blij|bang|jaloers§Ze krijgt zelf wat ze wilde, dus ze is niet jaloers.',
-    FRAG('Met een rood hoofd kijkt Daan naar de grond. Iedereen heeft gezien dat hij viel.')+'Hoe voelt Daan zich?|beschaamd|trots§Een rood hoofd en naar de grond kijken passen bij schaamte.|verveeld',
-    FRAG('Lena gluurt om de hoek. Wat zit er in die grote doos?')+'Hoe voelt Lena zich?|nieuwsgierig|verdrietig|boos§Ze is niet boos. Ze wil weten wat er in de doos zit.',
-    FRAG('"Het is niet eerlijk!" roept Mo. Hij balt zijn vuisten.')+'Hoe voelt Mo zich?|boos|blij|moe§Wie moe is, balt geen vuisten.',
-    FRAG('Fleur heeft haar beste vriendin al een week niet gezien. Ze mist haar erg.')+'Hoe voelt Fleur zich?|verdrietig|trots|bang§Ze is niet bang: ze mist haar vriendin.',
-    FRAG('Na de lange wandeling ploft Jesse op de bank. Zijn ogen vallen bijna dicht.')+'Hoe voelt Jesse zich?|moe|boos|nieuwsgierig',
+    FRAG('Bas kijkt uit het raam. Het regent al de hele dag. Hij zucht diep.')+'Hoe voelt Bas zich?|verveeld|blij§Wie blij is, zucht meestal niet diep.|boos|uitleg:Het regent de hele dag en Bas zucht. Hij weet niet wat hij moet doen. Hij verveelt zich.',
+    FRAG('Als Noor het cadeau openmaakt, roept ze: "Wauw, precies wat ik wilde!"')+'Hoe voelt Noor zich?|blij|bang|jaloers§Ze krijgt zelf wat ze wilde, dus ze is niet jaloers.|uitleg:Noor roept: wauw, precies wat ik wilde! Ze is blij.',
+    FRAG('Met een rood hoofd kijkt Daan naar de grond. Iedereen heeft gezien dat hij viel.')+'Hoe voelt Daan zich?|beschaamd|trots§Een rood hoofd en naar de grond kijken passen bij schaamte.|verveeld|uitleg:Daan kijkt naar de grond, want iedereen zag hem vallen. Hij schaamt zich.',
+    FRAG('Lena gluurt om de hoek. Wat zit er in die grote doos?')+'Hoe voelt Lena zich?|nieuwsgierig|verdrietig|boos§Ze is niet boos. Ze wil weten wat er in de doos zit.|uitleg:Lena gluurt en wil weten wat er in de doos zit. Ze is nieuwsgierig.',
+    FRAG('"Het is niet eerlijk!" roept Mo. Hij balt zijn vuisten.')+'Hoe voelt Mo zich?|boos|blij|moe§Wie moe is, balt geen vuisten.|uitleg:Mo roept dat het niet eerlijk is en balt zijn vuisten. Hij is boos.',
+    FRAG('Fleur heeft haar beste vriendin al een week niet gezien. Ze mist haar erg.')+'Hoe voelt Fleur zich?|verdrietig|trots|bang§Ze is niet bang: ze mist haar vriendin.|uitleg:Fleur mist haar vriendin. Dan ben je verdrietig.',
+    FRAG('Na de lange wandeling ploft Jesse op de bank. Zijn ogen vallen bijna dicht.')+'Hoe voelt Jesse zich?|moe|boos|nieuwsgierig|uitleg:Jesse ploft op de bank en zijn ogen vallen dicht. Hij is moe.',
   ]);
   erbij('L4.fictie',[
-    FRAG('Er was eens een kikker die eigenlijk een prins was. Alleen een kus kon hem redden.')+'Wat voor tekst is dit?|een sprookje|een fabel§Er is toverij en het begint met "Er was eens": een sprookje.|een recept',
-    FRAG('De mier werkte de hele zomer hard. De krekel zong alleen maar. In de winter had de krekel honger. Wie vooruitdenkt, komt niets tekort.')+'Wat voor tekst is dit?|een fabel|een gedicht§Er zijn geen korte regels met rijm.|een nieuwsbericht',
-    FRAG('Neem 200 gram bloem. Doe er twee eieren bij en roer het goed.')+'Wat voor tekst is dit?|een recept|een sprookje|een gedicht',
-    FRAG('Ik zag een kat / zo zwart als roet / hij liep heel stil / op zachte voet')+'Wat voor tekst is dit?|een gedicht|een fabel§Er zijn korte regels met rijm: roet en voet.|een recept',
-    FRAG('Gisteren is in onze stad een nieuwe brug geopend. De brug is 80 meter lang.')+'Wat voor tekst is dit?|een nieuwsbericht|een sprookje§Er is geen toverij: het gaat over iets wat echt gebeurd is.|een gedicht',
+    FRAG('Er was eens een kikker die eigenlijk een prins was. Alleen een kus kon hem redden.')+'Wat voor tekst is dit?|een sprookje|een fabel§Er is toverij en het begint met "Er was eens": een sprookje.|een recept|uitleg:Een prins die betoverd is, is toverij. Dat hoort bij een sprookje.',
+    FRAG('De mier werkte de hele zomer hard. De krekel zong alleen maar. In de winter had de krekel honger. Wie vooruitdenkt, komt niets tekort.')+'Wat voor tekst is dit?|een fabel|een gedicht§Er zijn geen korte regels met rijm.|een nieuwsbericht|uitleg:Dieren doen wat mensen doen, en aan het eind staat een les. Dat is een fabel.',
+    FRAG('Neem 200 gram bloem. Doe er twee eieren bij en roer het goed.')+'Wat voor tekst is dit?|een recept|een sprookje|een gedicht|uitleg:De tekst zegt wat je pakt en doet om iets te maken. Dat is een recept.',
+    FRAG('Ik zag een kat / zo zwart als roet / hij liep heel stil / op zachte voet')+'Wat voor tekst is dit?|een gedicht|een fabel§Er zijn korte regels met rijm: roet en voet.|een recept|uitleg:Korte regels en rijm: zo zie je dat het een gedicht is.',
+    FRAG('Gisteren is in onze stad een nieuwe brug geopend. De brug is 80 meter lang.')+'Wat voor tekst is dit?|een nieuwsbericht|een sprookje§Er is geen toverij: het gaat over iets wat echt gebeurd is.|een gedicht|uitleg:De tekst vertelt wat er net gebeurd is, met feiten. Dat is een nieuwsbericht.',
     FRAG('De wolf zei tegen het lam: "Jij maakt mijn water vies!" Het lam stond lager in de beek. Het water kwam eerst langs de wolf. Maar de wolf luisterde niet. Wie sterk is, zoekt altijd een reden.')+'Waaraan zie je dat dit een fabel is?|dieren praten en er zit een les in|het begint met "Er was eens"§Dat staat er niet, en het hoort bij een sprookje.|er staan feiten over wolven in§Het zijn geen feiten: echte dieren praten niet.',
-    FRAG('Wat is het verschil tussen een kikker en een pad? Een pad heeft een droge, bobbelige huid. Een kikker is gladder en natter.')+'Wat voor tekst is dit?|een informatieve tekst|een fabel over een kikker§De dieren praten niet en er is geen les: het zijn feiten.|een gedicht over een pad',
+    FRAG('Wat is het verschil tussen een kikker en een pad? Een pad heeft een droge, bobbelige huid. Een kikker is gladder en natter.')+'Wat voor tekst is dit?|een informatieve tekst|een fabel over een kikker§De dieren praten niet en er is geen les: het zijn feiten.|een gedicht over een pad|uitleg:De tekst vertelt feiten over een pad en een kikker. Dat is een informatieve tekst.',
   ]);
   erbij('L5.fictie',[
     FRAG('Op een zonnige zaterdag fietst Thijs met zijn zusje naar het strand.')+'Welk deel van het verhaal is dit waarschijnlijk?|het begin|het probleem§Er gaat nog niets mis.|de afloop',

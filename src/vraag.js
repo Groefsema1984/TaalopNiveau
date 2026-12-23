@@ -119,7 +119,8 @@ function maakItem(ldId,opt={}){
     it.check={vraag:w.vraag,opties:it.r.shuffle(w.opties.map((t,i)=>({t,goed:i===0})))} }
   if(vorm==='faded2'){ const kand=it.stappen.map((s,i)=>i).filter(i=>typeof it.stappen[i][1]==='string'&&it.stappen[i][1]!=='');
     const midden=kand.filter(i=>i<it.stappen.length-1);
-    it.leeg=(midden.length&&it.r.f()<.6)?it.r.pick(midden):kand[kand.length-1] }
+    // leegEerst: de eerste invulstap is de kern (verlengen, stam); als die al ingevuld staat, verklapt hij het antwoord (checkronde 17-12)
+    it.leeg=(ld.leegEerst&&midden.length)?midden[0]:(midden.length&&it.r.f()<.6)?it.r.pick(midden):kand[kand.length-1] }
   if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[];
     it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
   if(vorm==='sab') it.sab=ld.sab(v);
@@ -199,7 +200,7 @@ function itemHtml(it){
     case 'sab':
       h=`${tekstBlok(it)}<div class="vraag">${it.sab.intro||it.vraag}</div><p class="zacht">In één zin zit een fout. Tik op die zin en schrijf het goede woord of de goede woordgroep op.</p>`+
         `<div class="sabstappen">${it.sab.stappen.map((s,i)=>`<button class="sabstap" data-i="${i}" onclick="kiesSab(${i})"><span class="nr">${i+1}</span><span>${s}</span></button>`).join('')}</div>`+
-        `<div id="sabverb" hidden><label class="label">${esc(it.sab.vraag||'Hoe moet het wel?')}</label>${invoerVak('antw')}</div>`;
+        `<div id="sabverb" hidden><label class="label">${it.sab.vrij?'Herschrijf het foute stuk zodat het goed is.':'Hoe moet het wel?'}</label> ${invoerVak('antw')}</div>`;
       break;
     case 'volgorde':
       h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div>${/^Maak (een zin|het woord)/.test(it.vvraag||'')?'':'<p class="zacht">Tik de delen aan in de goede volgorde.</p>'}<div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;

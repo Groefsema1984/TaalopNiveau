@@ -7,13 +7,13 @@ const NIEUW_BLOK_LDS=LDS.length;
 // Sleutelplaatjes die twee namen kunnen hebben (🌹 roos/bloem, 🕸️ web/spinnenweb, 🐈 kat/poes) zijn vervangen: bij klankvragen telt het woord dat het kind zelf bedenkt.
 const LEESBLOKKEN=[
   {nr:1,nieuw:['i','k','m','s','p'],letters:'i, k, m, s, p',woorden:[]},
-  {nr:2,nieuw:['aa','r','e','v','n'],letters:'aa, r, e, v, n',woorden:[['kers',['k','e','r','s'],'🍒'],['vis',['v','i','s'],'🐟'],['vaas',['v','aa','s'],'🏺'],['mes',['m','e','s'],'🔪'],['kip',['k','i','p'],'🐔'],['pen',['p','e','n'],'🖊️'],['kaas',['k','aa','s'],'🧀'],['maan',['m','aa','n'],'🌙'],['spin',['s','p','i','n'],'🕷️']]},
-  {nr:3,nieuw:['t','ee','b','oo','d'],letters:'t, ee, b, oo, d',woorden:[['pet',['p','e','t'],'🧢'],['boom',['b','oo','m'],'🌳'],['boot',['b','oo','t'],'⛵'],['bed',['b','e','d'],'🛏️'],['been',['b','ee','n'],'🦵'],['peer',['p','ee','r'],'🍐'],['beer',['b','ee','r'],'🐻'],['kroon',['k','r','oo','n'],'👑']]},
-  {nr:4,nieuw:['oe','z','ij','h','w'],letters:'oe, z, ij, h, w',woorden:[['boek',['b','oe','k'],'📖'],['voet',['v','oe','t'],'🦶'],['hoed',['h','oe','d'],'🎩'],['zeep',['z','ee','p'],'🧼'],['web',['w','e','b'],'🕸️'],['zwaan',['z','w','aa','n'],'🦢']]},
-  {nr:5,nieuw:['o','a','u','j','eu'],letters:'o, a, u, j, eu',woorden:[['kat',['k','a','t'],'🐈'],['bad',['b','a','d'],'🛁'],['jas',['j','a','s'],'🧥'],['bus',['b','u','s'],'🚌'],['sok',['s','o','k'],'🧦'],['vos',['v','o','s'],'🦊'],['zon',['z','o','n'],'☀️'],['neus',['n','eu','s'],'👃'],['deur',['d','eu','r'],'🚪'],['hond',['h','o','n','d'],'🐕']]},
-  {nr:6,nieuw:['ie','l','ou','uu','g'],letters:'ie, l, ou, uu, g',woorden:[['mier',['m','ie','r'],'🐜'],['bal',['b','a','l'],'⚽'],['lamp',['l','a','m','p'],'💡'],['muur',['m','uu','r'],'🧱'],['vuur',['v','uu','r'],'🔥'],['zout',['z','ou','t'],'🧂']]},
-  {nr:7,nieuw:['au','ui','f','ei'],letters:'au, ui, f, ei',woorden:[['huis',['h','ui','s'],'🏠'],['muis',['m','ui','s'],'🐭'],['duim',['d','ui','m'],'👍'],['geit',['g','ei','t'],'🐐'],['trein',['t','r','ei','n'],'🚆'],['fiets',['f','ie','t','s'],'🚲'],['pauw',['p','au','w'],'🦚'],['fles',['f','l','e','s'],'🍾']]},
-  {nr:8,nieuw:['ch','sch','ng','nk'],letters:'ch, sch, ng, nk',woorden:[['ring',['r','i','ng'],'💍'],['bank',['b','a','nk'],'🛋️'],['slang',['s','l','a','ng'],'🐍'],['schaap',['sch','aa','p'],'🐑'],['schoen',['sch','oe','n'],'👟'],['licht',['l','i','ch','t'],'🚦']]},
+  {nr:2,nieuw:['aa','r','e','v','n'],letters:'aa, r, e, v, n',woorden:[['vis',['v','i','s'],'🐟'],['vaas',['v','aa','s'],'🏺'],['mes',['m','e','s'],'🔪'],['kip',['k','i','p'],'🐔'],['pen',['p','e','n'],'🖊️'],['kaas',['k','aa','s'],'🧀'],['maan',['m','aa','n'],'🌙']]},
+  {nr:3,nieuw:['t','ee','b','oo','d'],letters:'t, ee, b, oo, d',woorden:[['pet',['p','e','t'],'🧢'],['boom',['b','oo','m'],'🌳'],['boot',['b','oo','t'],'⛵'],['bed',['b','e','d'],'🛏️'],['been',['b','ee','n'],'🦵'],['peer',['p','ee','r'],'🍐'],['beer',['b','ee','r'],'🐻']]},
+  {nr:4,nieuw:['oe','z','ij','h','w'],letters:'oe, z, ij, h, w',woorden:[['boek',['b','oe','k'],'📖'],['voet',['v','oe','t'],'🦶'],['hoed',['h','oe','d'],'🎩'],['zeep',['z','ee','p'],'🧼'],['web',['w','e','b'],'🕸️']]},
+  {nr:5,nieuw:['o','a','u','j','eu'],letters:'o, a, u, j, eu',woorden:[['kat',['k','a','t'],'🐈'],['bad',['b','a','d'],'🛁'],['jas',['j','a','s'],'🧥'],['bus',['b','u','s'],'🚌'],['sok',['s','o','k'],'🧦'],['vos',['v','o','s'],'🦊'],['zon',['z','o','n'],'☀️'],['neus',['n','eu','s'],'👃'],['deur',['d','eu','r'],'🚪']]},
+  {nr:6,nieuw:['ie','l','ou','uu','g'],letters:'ie, l, ou, uu, g',woorden:[['mier',['m','ie','r'],'🐜'],['bal',['b','a','l'],'⚽'],['muur',['m','uu','r'],'🧱'],['vuur',['v','uu','r'],'🔥'],['zout',['z','ou','t'],'🧂']]},
+  {nr:7,nieuw:['au','ui','f','ei'],letters:'au, ui, f, ei',woorden:[['huis',['h','ui','s'],'🏠'],['muis',['m','ui','s'],'🐭'],['duim',['d','ui','m'],'👍'],['geit',['g','ei','t'],'🐐'],['pauw',['p','au','w'],'🦚']]},
+  {nr:8,nieuw:['ch','sch','ng','nk'],letters:'ch, sch, ng, nk',woorden:[['ring',['r','i','ng'],'💍'],['bank',['b','a','nk'],'🛋️'],['schaap',['sch','aa','p'],'🐑'],['schoen',['sch','oe','n'],'👟']]},
   {nr:9,letters:'twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw',woorden:[['ster',['s','t','e','r'],'⭐'],['brief',['b','r','ie','f'],'✉️'],['slak',['s','l','a','k'],'🐌'],['kroon',['k','r','oo','n'],'👑'],['draak',['d','r','aa','k'],'🐉'],['spin',['s','p','i','n'],'🕷️'],['zwaan',['z','w','aa','n'],'🦢']]},
   {nr:10,letters:'twee medeklinkers achteraan: nd, lk, rd, rt, rk',woorden:[['hond',['h','o','n','d'],'🐕'],['melk',['m','e','l','k'],'🥛'],['wolk',['w','o','l','k'],'☁️'],['paard',['p','aa','r','d'],'🐴'],['hart',['h','a','r','t'],'❤️'],['vork',['v','o','r','k'],'🍴']]}
 ];
@@ -63,11 +63,11 @@ LETTERBLOKKEN.forEach(b=>{
   const dub=b.nieuw.filter(l=>l.length>1);
   L({id:'L0.letters'+b.nr,niv:1,begin:b.nr<=3,dom:'L',sub:'woordlezen',naam:`Letters ${b.nr}: ${b.nieuw.join(' ')}`,letters:true,
     uitleg:`Nieuwe letters: ${en(b.nieuw)}. Kijk naar het plaatje. Zeg het woord langzaam. Welke klank hoor je? Tik op de letter van die klank.${dub.length?` Samen in één hokje: ${dub.slice(-4).join(', ')}.`:''}`,
-    gen:r=>{ // letters die nog niet geleerd zijn, komen vaker
-      const open=b.nieuw.filter(l=>!letterGeleerd(l)); const l=(eerder.length&&r.int(1,10)>7)?r.pick(eerder):r.pick(open.length&&r.int(1,10)>3?open:b.nieuw); const [w,e,k,plek]=SLEUTEL[l];
+    gen:r=>{ // letters die nog niet geleerd zijn, komen vaker; bij koppelen eerst de nieuwe letters van dit blok
+      const open=b.nieuw.filter(l=>!letterGeleerd(l)); const l=(eerder.length&&r.int(1,10)>9)?r.pick(eerder):r.pick(open.length&&r.int(1,10)>3?open:b.nieuw); const [w,e,k,plek]=SLEUTEL[l];
       const anders=r.shuffle(bekend.filter(x=>x!==l&&!k.includes(x))); const zelfde=anders.filter(x=>KLINKER.has(x)===KLINKER.has(l));
       const f=[...new Set([LIJKT[l]].filter(x=>x&&anders.includes(x)).concat(zelfde,anders))].slice(0,2);
-      const beg=r.shuffle(bekend.filter(x=>SLEUTEL[x][3]==='begin')); const paren=[]; const gezien=new Set();
+      const beg=r.shuffle(b.nieuw.filter(x=>SLEUTEL[x][3]==='begin')).concat(r.shuffle(eerder.filter(x=>SLEUTEL[x][3]==='begin'))); const paren=[]; const gezien=new Set();
       for(const x of beg){ if(paren.length<3&&!gezien.has(SLEUTEL[x][0])){ gezien.add(SLEUTEL[x][0]); paren.push(x) } }
       return {l,w,e,k,plek,f,paren} },
     vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span>${ZEG(v.w+'.')} <button type="button" class="knop zacht klein luisterknop" onclick="spreek('${v.w}')">🔊 Luister</button><br>Welke klank hoor je ${PLEK[v.plek]}?`,

@@ -54,5 +54,5 @@
   });
   for(const [id,lijst] of Object.entries(regels)){ const ld=LD[id]; if(!ld||!ld.pool) throw new Error('Ww in de zin: onbekend leerdoel '+id);
     const gezien=new Set(ld.pool.map(q=>q.vraag));
-    for(const x of lijst){ const q=parseMC(x); if(gezien.has(q.vraag)) continue; if(ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg; ld.pool.push(q); gezien.add(q.vraag) } }
+    for(const x of lijst){ const q=parseMC(x); if(q.uitleg) q.eigen=true; if(gezien.has(q.vraag)) continue; if(ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg; ld.pool.push(q); gezien.add(q.vraag) } }
 })();

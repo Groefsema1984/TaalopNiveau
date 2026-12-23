@@ -241,7 +241,7 @@ V3(Z_('Z6.schrijven',6,'schrijven','Schrijven voor een lezer','Denk bij schrijve
 // ---------- Niveau 7 (vwo 1 / 2F) ----------
 ZD(Z_('Z7.mv',7,'zinsdelen','Het meewerkend voorwerp',ZINSDEEL_UITLEG.mv,{verwar:['Z6.lv']}),'mv',[
  '[o:Ik] [pv:geef] [mv:mijn moeder] [lv:een bos bloemen].','[o:De juf] [pv:leest] [mv:de klas] [lv:een verhaal] [wg:voor].','[o:Opa] [pv:stuurde] [lv:een kaart] [mv:aan mijn zus].','[o:Wij] [pv:hebben] [mv:de buren] [lv:een taart] [wg:gebracht].',
- '[pv:Wil] [o:jij] [mv:mij] [lv:het zout] [wg:geven]?','[o:Sem] [pv:vertelde] [mv:zijn vrienden] [lv:een geheim].','[o:De burgemeester] [pv:overhandigde] [lv:de prijs] [mv:aan de winnaar].','[o:Ik] [pv:bied] [mv:de nieuwe leerling] [lv:een snoepje] [wg:aan].']);
+ '[pv:Wil] [o:jij] [mv:mij] [lv:het zout] [wg:geven]?','[o:Sem] [pv:vertelde] [mv:zijn vrienden] [lv:een geheim].','[o:De burgemeester] [pv:gaf] [mv:de winnaar] [lv:een grote beker].','[o:Ik] [pv:bied] [mv:de nieuwe leerling] [lv:een snoepje] [wg:aan].']);
 ZD(Z_('Z7.bb',7,'zinsdelen','Bijwoordelijke bepalingen',ZINSDEEL_UITLEG.bb,{verwar:['Z7.mv']}),'bb',[
  '[o:Wij] [pv:gaan] [bb:morgen] [wg:zwemmen].','[bb:Na school] [pv:speelt] [o:Sem] [lv:voetbal].','[o:De trein] [pv:vertrok] [bb:te laat].','[bb:Vanwege de regen] [pv:werd] [o:de wedstrijd] [wg:afgelast].',
  '[o:Mijn zus] [pv:zingt] [bb:prachtig].','[bb:In Spanje] [pv:is] [o:het] [ng:warm].','[o:Ik] [pv:heb] [bb:hard] [wg:gewerkt].','[o:Opa] [pv:komt] [bb:vanavond].']);
@@ -270,7 +270,7 @@ V3(Z_('Z7.schrijven',7,'schrijven','Formeel schrijven: e-mail en brief','In een 
 // ---------- Niveau 8 (vwo 2 / 2F) ----------
 ZD(Z_('Z8.ng',8,'zinsdelen','Naamwoordelijk gezegde',ZINSDEEL_UITLEG.ng,{rolnaam:'het naamwoordelijk gezegde (koppelwerkwoord + naamwoordelijk deel)'}),'ng',[
  '[o:Mijn broer] [pv:is] [bb:sinds gisteren] [ng:ziek].','[o:De soep] [pv:wordt] [bb:snel] [ng:koud].','[o:Zij] [pv:blijft] [bb:tijdens de toets] [ng:kalm].','[bb:Na de wedstrijd] [pv:lijkt] [o:hij] [ng:moe].',
- '[o:Die film] [pv:bleek] [bb:achteraf] [ng:erg spannend].','[o:Mijn moeder] [pv:is] [bb:al twintig jaar] [ng:verpleegkundige].','[bb:Later] [pv:wil] [o:ik] [ng:dierenarts] [ng:worden].','[o:Het weer] [pv:schijnt] [bb:morgen] [ng:mooi] [ng:te worden].']);
+ '[o:Die film] [pv:bleek] [bb:achteraf] [ng:erg spannend].','[o:Mijn moeder] [pv:is] [bb:al twintig jaar] [ng:verpleegkundige].','[bb:Later] [pv:word] [o:ik] [ng:dierenarts].','[o:De som] [pv:lijkt] [bb:eerst] [ng:makkelijk].']);
 ZD(Z_('Z8.vv',8,'zinsdelen','Voorzetselvoorwerp',ZINSDEEL_UITLEG.vv,{verwar:['Z7.bb']}),'vv',[
  '[o:Ik] [pv:wacht] [vv:op de bus].','[o:Wij] [pv:denken] [bb:vaak] [vv:aan opa].','[o:Mila] [pv:houdt] [vv:van chocolade].','[o:De leerlingen] [pv:luisteren] [vv:naar de uitleg].',
  '[o:Hij] [pv:twijfelt] [vv:aan zijn antwoord].','[o:Zij] [pv:rekent] [vv:op jouw hulp].','[o:Ik] [pv:heb] [bb:lang] [vv:naar dit moment] [wg:uitgekeken].','[o:De burgemeester] [pv:sprak] [vv:over de plannen].']);

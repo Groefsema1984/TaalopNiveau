@@ -18,11 +18,11 @@ function parseMC(regel){
 // meerkeuze uit een lijst; def.vraag kan de vraag aankleden (v.vraag is het eerste veld)
 function P(def,regels){
   const alg=regels.filter(x=>/^uitleg:/.test(x)).map(x=>x.slice(7).trim()).join(' ');
-  const pool=regels.filter(x=>!/^uitleg:/.test(x)).map(parseMC); if(alg) pool.forEach(q=>{ if(!q.uitleg) q.uitleg=alg });
+  const pool=regels.filter(x=>!/^uitleg:/.test(x)).map(parseMC); pool.forEach(q=>{ if(q.uitleg) q.eigen=true }); if(alg) pool.forEach(q=>{ if(!q.uitleg) q.uitleg=alg });
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     vraag:v=>v.vraag,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f[0],false,f[1],f[2]||def.tag||''])),
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f[0],false,f[1]||(v.eigen?v.uitleg:''),f[2]||def.tag||''])),   // geen eigen uitleg bij een foute keuze: dan de uitleg van de vraag zelf (checkronde 17-12)
     goedUitleg:v=>v.uitleg
   },def,{pool}));
 }
@@ -135,13 +135,15 @@ function vgEerst(o){
   if(m[1]==='stappen'&&m[2]) return `Welke stap komt eerst bij ${m[2].replace(/^ (van|voor) /,'')}?`;
   return `${enk}${m[2]} komt eerst?`;
 }
+// het lijstje boven de vraag gehusseld, en nooit met het goede (eerste) deel bovenaan: dat verklapt het antwoord (checkronde 17-12)
+function vgHussel(delen){ const h=RNG([...delen.join('')].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)).shuffle(delen); if(h[0]===delen[0]) h.push(h.shift()); return h }
 function VG(def,regels){
   const pool=regels.map(x=>{ const [vraag,delen,ook]=x.split('|').map(y=>(y||'').trim()); return {vraag,delen:delen.split('#').map(y=>y.trim()),ook:ook?ook.replace(/^ook=/,'').split(';').map(o=>o.split(',').map(Number)):[]} });
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     // losse woorden: kies uit hele zinnen (duidelijk voor groep 3-4); grotere delen: welk deel komt eerst?
-    vraag:v=>vgWoorden(v)?`Welke zin is goed?<br><i>${RNG(v.delen.join('').length).shuffle(v.delen).map(esc).join(' &nbsp;·&nbsp; ')}</i>`:`${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(d)}`).join('<br>')}<br><b>${vgEerst(v.vraag)}</b>`,
-    opties:v=>vgWoorden(v)?vgZinnen(v):[[esc(v.delen[0]),true]].concat(v.delen.map((d,i)=>i).filter(i=>i>0&&!v.ook.some(o=>o[0]===i)).slice(0,3).map(i=>[esc(v.delen[i]),false,'Dit deel komt later. Zoek eerst het begin. Dat is het onderwerp of het eerste.','verband'])),   // een deel dat in een andere goede volgorde vooraan mag staan, is geen afleider
+    vraag:v=>vgWoorden(v)?`Welke zin is goed?<br><i>${RNG(v.delen.join('').length).shuffle(v.delen).map(esc).join(' &nbsp;·&nbsp; ')}</i>`:`${vgHussel(v.delen).map(d=>`• ${esc(d)}`).join('<br>')}<br><b>${vgEerst(v.vraag)}</b>`,
+    opties:v=>vgWoorden(v)?vgZinnen(v):[[esc(v.delen[0]),true]].concat(v.delen.map((d,i)=>i).filter(i=>i>0&&!v.ook.some(o=>o[0]===i)).slice(0,3).map(i=>[esc(v.delen[i]),false,'Dit komt later. Wat moet er gebeuren voordat dit kan? Zoek wat echt het eerst komt.','verband'])),   // een deel dat in een andere goede volgorde vooraan mag staan, is geen afleider
     volg:v=>({vraag:vgWoorden(v)?'Maak een zin van deze woorden. Tik de woorden aan in de goede volgorde.':v.vraag,delen:v.delen.map(esc),ook:v.ook}),
   },def,{pool}));
 }
@@ -151,7 +153,7 @@ function V3(def,regels){
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     tekst:v=>v.tekst?`<p>${v.tekst}</p>`:'',
-    vraag:v=>`${v.vraag} Welk antwoord is het best?`,
+    vraag:v=>/\?\s*$/.test(v.vraag)?v.vraag:`${v.vraag} Welk antwoord is het best?`,   // geen dubbele vraag (checkronde 17-12)
     opties:v=>[[esc(v.goed),true],[esc(v.bijna),false,'Dit antwoord is bijna goed. '+(v.bfb||v.kijk[0]),'stijl'],[esc(v.fout),false,'Dit antwoord voldoet niet. '+(v.ffb||v.kijk.join(' ')),'stijl']],
     v3:v=>({vraag:v.vraag,goed:esc(v.goed),bijna:esc(v.bijna),fout:esc(v.fout),kijkwijzer:v.kijk}),
     goedUitleg:v=>v.kijk.join(' ')
@@ -203,7 +205,7 @@ function SP(def,cat,regels){
     antw:v=>v.w,
     fouten:v=>v.f.map(x=>{ const [t,fb]=splitOpt(x); return [t,fb||cat.fb(v,t),cat.tag] }),
     opties:v=>[[esc(v.w),true]].concat(v.f.slice(0,3).map(x=>{ const [t,fb]=splitOpt(x); return [esc(t),false,fb||cat.fb(v,t),cat.tag] })),
-    stappen:cat.stappen?v=>cat.stappen(v):undefined,
+    stappen:cat.stappen?v=>cat.stappen(v):undefined, leegEerst:!!cat.leegEerst,
     waarom:cat.waarom,
     goedUitleg:v=>cat.goed?cat.goed(v):''
   },def,{lijst}));
@@ -291,6 +293,7 @@ function WWT(def,regels,personen=PERS){
     vraag:v=>`Schrijf de goede vorm van het werkwoord.<br><i>${esc(v.z.tekst)}</i>`,
     antw:v=>v.goed, fouten:v=>wwTTFouten(v),
     opties:v=>[[v.goed,true]].concat(wwTTFouten(v).slice(0,3).map(f=>[f[0],false,f[1],f[2]])),
+    leegEerst:true,
     stappen:v=>[st(`Het werkwoord is <b>${esc(v.w.inf)}</b>. De zin staat in de tegenwoordige tijd.`),st(`Het onderwerp is <b>${esc(v.ps.s)}</b>${v.z.inv&&v.ps.p==='jij'?', en dat staat áchter de persoonsvorm':''}.`),st(`De stam is de ik-vorm: ik {?}`,v.w.stam),
       st(v.ps.p==='ik'?'Bij ik: alleen de stam.':v.ps.p==='mv'?'Meervoud: het hele werkwoord.':v.ps.p==='jij'&&v.z.inv?'jij of je áchter de persoonsvorm: geen t.':`Bij ${esc(v.ps.s)}: stam + t${/t$/.test(v.w.stam)?' (de stam eindigt al op t, dus geen extra t)':''}.`),st('Dus: {?}',v.goed)],
     waarom:{vraag:'Hoe vind je de stam van een werkwoord?',opties:['De ik-vorm: ik loop, ik word, ik zwem.','Je schrijft op wat je hoort.','Je zet altijd een t achter het werkwoord.']},
@@ -360,6 +363,13 @@ const LEESUITLEG={
   kritisch:'Vraag je af: waarom schreef iemand dit (informeren, overtuigen, amuseren, instrueren)? Een feit kun je controleren, een mening is wat iemand vindt. Een standpunt is een mening van de schrijver. Een argument is de reden.'
 };
 // maakt per niveau per soort een leerdoel van alle vragen van die soort
+// woorden lezen zonder eigen uitleg bij een foute keuze: zeg hoe je het goede woord vindt
+function leesHulp(s,q){ if(s!=='woordlezen') return '';
+  const kaal=t=>String(t).replace(/<[^>]+>/g,'').trim(), vr=kaal(q.vraag), g=kaal(q.goed);
+  const st=vr.match(/staat er\?\s*([\p{L}-]+-[\p{L}-]+)\s*$/u); if(st) return `Plak de stukjes aan elkaar: ${st[1].split('-').join(' + ')} = ${g}.`;
+  if(/^Welk woord hoort bij/.test(vr)) return `Lees elk woord klank voor klank. Bij het plaatje hoort ${g}.`;
+  if(/^Welke zin hoort bij/.test(vr)) return `Lees de zin rustig. Klopt elk woord met het plaatje? Bij het plaatje hoort: ${g}`;
+  return '' }
 function leesLeerdoelen(){
   const soorten=['woordlezen','letterlijk','afleiden','hoofdzaak','verbanden','kritisch'];
   for(let niv=1;niv<=12;niv++){
@@ -375,7 +385,7 @@ function leesLeerdoelen(){
       gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
       tekst:v=>{ const t=TEKSTEN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtml(t,niv>=5):'' },
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||v.q.uitleg||leesHulp(s,v.q)||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
       goedUitleg:v=>v.q.uitleg});
    });
   }

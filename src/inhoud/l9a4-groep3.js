@@ -15,7 +15,7 @@
     'Welke zin is helemaal af?|Wij spelen een spel.|Wij een spel.§Hier mist het werkwoord spelen.|spelen een spel§Wie spelen er?|Wij spelen een spel en§Deze zin is niet af. Na en moet nog iets komen.',
     'Welke zin is helemaal af?|De bloem is geel.|De bloem geel.§Hier mist het werkwoord is.|is geel§Wat is geel?|De bloem is geel en§Deze zin is niet af. Na en moet nog iets komen.',
     'Welke zin is helemaal af?|Ik zie de maan.|Ik de maan.§Hier mist het werkwoord zie.|zie de maan§Wie ziet de maan?|Ik zie de maan en§Deze zin is niet af. Na en moet nog iets komen.'
-  ].forEach(x=>{ const q=parseMC(x); if(Z.pool[0]&&Z.pool[0].uitleg&&!q.uitleg) q.uitleg=Z.pool[0].uitleg; Z.pool.push(q) });
+  ].forEach(x=>{ const q=parseMC(x); if(q.uitleg) q.eigen=true; if(Z.pool[0]&&Z.pool[0].uitleg&&!q.uitleg) q.uitleg=Z.pool[0].uitleg; Z.pool.push(q) });
   if(typeof GROEPEN_PLAATJE!=='undefined') GROEPEN_PLAATJE.push(
     ['groente','groente',[['🥕','wortel'],['🥦','broccoli'],['🥒','komkommer'],['🌽','maïs']]],
     ['speelgoed','speelgoed',[['⚽','bal'],['🧸','knuffel'],['🎈','ballon'],['🧩','puzzel']]]

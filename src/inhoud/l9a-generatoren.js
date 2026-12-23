@@ -9,7 +9,7 @@
     const bestaand=new Set(ld.pool.map(q=>String(q.vraag)+'|'+String(q.goed||(q.zin||''))));
     for(const x of regels){ let q;
       if(soort==='tik'){ const [opdracht,zin,uitleg]=x.split('|').map(y=>(y||'').trim()); const t=tikParse(zin); q={opdracht,zin:t.woorden.join(' '),woorden:t.woorden,goed:t.goed,uitleg,tag:''}; if(bestaand.has(opdracht+'|'+q.zin)) continue }
-      else { q=parseMC(x); if(ld.pool[0]&&ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg; if(bestaand.has(String(q.vraag)+'|'+String(q.goed))) continue }
+      else { q=parseMC(x); if(q.uitleg) q.eigen=true; if(ld.pool[0]&&ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg; if(bestaand.has(String(q.vraag)+'|'+String(q.goed))) continue }
       ld.pool.push(q) } };
 
   // ---------- W1.vorming: twee woorden worden één woord ----------
@@ -30,7 +30,7 @@
   // [werkwoord, zelfstandig naamwoord, fout 1, fout 2] — foute vormen bestaan niet als zelfstandig naamwoord bij dit werkwoord
   const WWZN=[['verwarmen','verwarming','verwarmheid','verwarmd'],['regeren','regering','regeerheid','geregeerd'],['oefenen','oefening','oefenheid','geoefend'],['bestellen','bestelling','bestelheid','besteld'],['uitnodigen','uitnodiging','uitnodigheid','uitgenodigd'],['verbeteren','verbetering','verbeterheid','verbeterd'],['ontdekken','ontdekking','ontdekheid','ontdekt'],['verhuizen','verhuizing','verhuisheid','verhuisd'],['oplossen','oplossing','oplosheid','opgelost'],['voorspellen','voorspelling','voorspelheid','voorspeld'],['vergaderen','vergadering','vergaderheid','vergaderd'],['waarschuwen','waarschuwing','waarschuwheid','gewaarschuwd'],
     ['reizen','reis','reizing','gereisd'],['vertrekken','vertrek','vertrekheid','vertrokken'],['ontvangen','ontvangst','ontvanging','ontvangen'],['verliezen','verlies','verliezing','verloren'],['kiezen','keuze','kiezing','gekozen'],['geloven','geloof','geloving','geloofd'],['helpen','hulp','helping','geholpen'],['vliegen','vlucht','vlieging','gevlogen'],['dromen','droom','dromering','gedroomd']];
-  erbij('W6.vorming',WWZN.map(([w,z,f1,f2])=>`Welk zelfstandig naamwoord hoort bij <b>${w}</b>?|${z}|${f1}§Dat woord bestaat niet. Bij ${w} hoort: de ${z}.|${f2}§${f2.charAt(0).toUpperCase()+f2.slice(1)} is een vorm van het werkwoord, geen zelfstandig naamwoord.`));
+  erbij('W6.vorming',WWZN.map(([w,z,f1,f2])=>`Welk zelfstandig naamwoord hoort bij <b>${w}</b>? Het is geen persoon.|${z}|${f1}§Dat woord bestaat niet. Bij ${w} hoort: de ${z}.|${f2}§${f2.charAt(0).toUpperCase()+f2.slice(1)} is een vorm van het werkwoord, geen zelfstandig naamwoord.`));
 
   // ---------- S1.leestekens: hoofdletter en punt ----------
   // [zin, naam in de zin die niet vooraan staat (of leeg)]

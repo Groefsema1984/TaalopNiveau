@@ -16,11 +16,11 @@ const KAT={
     fb:(v,x)=>`Luister naar de klank. In ${v.w} schrijf je ${v.extra}.`,tag:'klank'},
   VERDUBBEL:{uitleg:'Klap het woord in klankgroepen. Eindigt een klankgroep op een <b>korte</b> klank? Dan verdubbel je de medeklinker: bom-men, kat-ten. Eindigt een klankgroep op een <b>lange</b> klank? Dan schrijf je één letter: bo-men, ra-men.',
     fb:(v,x)=>`Klap het woord: ${v.extra}. ${/(.)\1/.test(v.w.replace(/aa|ee|oo|uu/g,''))?'De eerste klankgroep heeft een korte klank, dus een dubbele medeklinker.':'De eerste klankgroep eindigt op een lange klank, dus één letter.'}`,tag:'klankgroep',
-    stappen:v=>[st(`Klap het woord in klankgroepen: ${v.extra}.`),st(/(.)\1/.test(v.w.replace(/aa|ee|oo|uu/g,''))?'De eerste klankgroep heeft een korte klank: dubbele medeklinker.':'De eerste klankgroep eindigt op een lange klank: één letter.'),st('Dus: {?}',v.w)],
+    stappen:v=>[st('Zeg het woord zacht voor je uit en klap het in klankgroepen.'),st(/(.)\1/.test(v.w.replace(/aa|ee|oo|uu/g,''))?'De eerste klankgroep heeft een korte klank: dubbele medeklinker.':'De eerste klankgroep eindigt op een lange klank: één letter.'),st('Dus: {?}',v.w)],
     waarom:{vraag:'Waarom schrijf je bomen met één o?',opties:['De klankgroep bo- eindigt op een lange klank: dan schrijf je één letter.','Omdat het meervoud is.','Omdat je de o kort uitspreekt.']}},
   VERLENG:{uitleg:'Hoor je aan het eind een t? Twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.',
     fb:(v,x)=>`Maak het woord langer: ${v.extra}. Dan hoor je welke letter het is.`,tag:'klank',
-    stappen:v=>[st('Je hoort een t aan het eind. Is het een d of een t?'),st('Maak het woord langer: {?}',v.extra),st('Dus: {?}',v.w)],
+    stappen:v=>[st('Je hoort een t aan het eind. Is het een d of een t?'),st('Maak het woord langer: {?}',v.extra),st('Dus: {?}',v.w)],leegEerst:true,
     waarom:{vraag:'Hoe weet je of hond met een d of een t eindigt?',opties:['Maak het woord langer: honden. Dan hoor je een d.','Je hoort aan het eind een t, dus een t.','Je zoekt het onderwerp van de zin.']}},
   WEET:{uitleg:'Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld. Schrijf het woord en bedek het. Schrijf het opnieuw en controleer. Een ezelsbruggetje helpt ook.',
     fb:(v,x)=>`${v.w} is een weetwoord: dat moet je onthouden.${v.extra?' Tip: '+v.extra.charAt(0).toLowerCase()+v.extra.slice(1):''}`,tag:'klank'},
@@ -173,7 +173,7 @@ WWT(S_('S5.ww-jij',5,'werkwoorden','Jij en je: vóór of achter de persoonsvorm'
  'worden|word|werd|geworden|z|snel moe|','vinden|vind|vond|gevonden|h|het leuk|','lopen|loop|liep|gelopen|h|naar huis|','werken|werk|werkte|gewerkt|h|in de tuin|',
  'houden|houd|hield|gehouden|h|de deur open|','spelen|speel|speelde|gespeeld|h|op het plein|','rijden|rijd|reed|gereden|h|op een paard|','schrijven|schrijf|schreef|geschreven|h|een brief|',
  'antwoorden|antwoord|antwoordde|geantwoord|h|op de vraag|','zwemmen|zwem|zwom|gezwommen|h|in het meer|'],
- PERS.filter(x=>['jij','hij','ik'].includes(x.p)));
+ (()=>{ const jij=PERS.filter(x=>x.p==='jij'); return jij.concat(jij,PERS.filter(x=>['ik','hij','Noor'].includes(x.s))) })());   // vooral jij en je: daar gaat dit leerdoel over (checkronde 17-12)
 sp('S5.leenwoorden',5,'leenwoorden','Leenwoorden: c, x, y, eau en ou',KAT.LEEN,[
  'cadeau|Voor mijn verjaardag kreeg ik een ~.|kado,cado|Uit het Frans: eau klinkt als oo.','taxi|We nemen een ~ naar het station.|taksi,tacsi|Een x klinkt als ks.','baby|Mijn tante heeft een ~ gekregen.|beebie,babie|Uit het Engels: y klinkt als ie.','computer|Ik werk op de ~.|kompjoeter,computter|Uit het Engels.',
  'bureau|Mijn boeken liggen op mijn ~.|buro,bureo|eau klinkt als oo.','garage|De auto staat in de ~.|garaazje,garasje|g klinkt als zj.','centrum|We winkelen in het ~.|sentrum,centrumm|c klinkt hier als s.','menu|Wat staat er op het ~?|menuu,menoe|Uit het Frans.',
@@ -252,7 +252,7 @@ P(S_('S7.homofonen',7,'werkwoorden','Gelijkklinkende vormen: gebeurt of gebeurd,
  'Het boek ___ door veel kinderen gelezen.|wordt|word§Het boek is het onderwerp: stam + t.|wort§De stam van worden is word. Het boek + stam + t: wordt.|worden§Het onderwerp is enkelvoud.',
  'Ben jij al ___ (verhuizen)?|verhuisd|verhuist§Na "ben" volgt hier een voltooid deelwoord: het verhuisde gezin, met een d.|verhuisdt§Verhuisd is een voltooid deelwoord. Er komt geen t achter.|verhuizd§De stam is verhuis, met een s. Het voltooid deelwoord is verhuisd.',
  'Ik ___ het niet erg.|vind|vindt§Bij ik geen t.|vint§De stam van vinden is vind, met een d.|vinden§Bij ik schrijf je alleen de stam: vind.',
- 'Wie ___ de prijs?|wint|wind§Winnen: stam win + t.|wintt§Win + t = wint, met één t.|winnen§Wie is één persoon, dus stam + t.',
+ 'Wat er ook ___, ik blijf bij je.|gebeurt|gebeurd§Hier is het nu, geen voltooid deelwoord. Er staat geen hulpwerkwoord bij. Dus stam + t.|gebeurdt§Een d en een t samen bestaat niet in de tegenwoordige tijd van gebeuren.|gebeuren§Het onderwerp is wat er, één ding. Dus stam + t.',
  'De wedstrijd is door ons team ___.|gewonnen|gewont§Gewonnen is een sterk werkwoord, met -en.|gewint§Gewonnen is een sterk werkwoord, met -en.|gewonen§Na een korte o komt nn: gewonnen.',
  'Het pakket ___ morgen ___ (bezorgen).|wordt … bezorgd|word … bezorgd§Het pakket + stam + t: wordt.|wordt … bezorgt§Na wordt volgt hier een voltooid deelwoord: het bezorgde pakket.|word … bezorgt§Het pakket is één ding: wordt. Bezorgd is een voltooid deelwoord, verleng: bezorgde.',
  'uitleg:Zoek het onderwerp en kijk of het woord de persoonsvorm is of een voltooid deelwoord.']);
@@ -274,7 +274,7 @@ P(S_('S7.hoofdletters',7,'leestekens','Hoofdletters: aardrijkskunde, instellinge
 SB(S_('S7.saboteur',7,'werkwoorden','Zoek de fout in een zakelijke tekst','Controleer de werkwoorden: onderwerp, tijd en voltooid deelwoord. Lees de zin zonder bijzinnen om het onderwerp te vinden.',{tag:'dt'}),[
  'Lees het bericht van de school.|Beste ouders, # Volgende week {word→wordt} het schoolplein opnieuw ingericht. # De kinderen spelen die week op het grasveld. # Wij danken u voor uw begrip.|Het schoolplein is het onderwerp: stam + t, wordt.|dt',
  'Lees de recensie.|De film duurt twee uur. # Toch {verveeld→verveelt} hij geen moment. # De muziek is spannend. # Ik raad hem iedereen aan.|Hij (de film) + stam + t: verveelt. Het is geen voltooid deelwoord.|dt',
- 'Lees de tekst.|Het museum is vorig jaar {verbouwt→verbouwd}. # Er is een nieuwe zaal bij gekomen. # Daar zijn schilderijen van Rembrandt te zien. # De toegang is gratis voor kinderen.|Na "is" volgt een voltooid deelwoord: het verbouwde museum, dus een d.|kofschip',
+ 'Lees de tekst.|Het museum was een jaar dicht. # Het gebouw is helemaal {verbouwt→verbouwd}. # Er is een nieuwe zaal bij gekomen. # De toegang is gratis voor kinderen.|Na "is" volgt een voltooid deelwoord: het verbouwde museum, dus een d.|kofschip',
  'Lees de mail.|Geachte heer Jansen, # Hierbij {stuurt→stuur} ik u mijn verslag. # Ik hoop dat u het met plezier leest. # Met vriendelijke groet, # Lotte de Vries|Bij ik: alleen de stam, stuur.|dt',
  'Lees de tekst over sport.|Sporten is goed voor je gezondheid. # Wie veel {beweegd→beweegt}, slaapt beter. # Ook voel je je vaak vrolijker. # Begin dus vandaag nog!|Wie is het onderwerp (enkelvoud): stam + t, beweegt.|dt',
  'Lees het verslag.|Op dinsdag {bezochte→bezochten} wij de rechtbank. # Een rechter vertelde over haar werk. # Daarna mochten we een zitting bijwonen. # Het was een leerzame dag.|Bezoeken is een sterk werkwoord: bezocht, meervoud bezochten.|kofschip']);
@@ -311,7 +311,7 @@ sp('S8.tussen-n',8,'regels','Tussen-n en tussen-s: lastige gevallen',KAT.TUSSEN,
 SB(S_('S8.saboteur',8,'werkwoorden','Zoek de fout: werkwoorden in langere zinnen','Lees elke zin kritisch. Zoek bij elke persoonsvorm het onderwerp. Verleng voltooide deelwoorden en gebruik \'t kofschip.',{tag:'dt'}),[
  'Lees de tekst over het klimaat.|De aarde {word→wordt} steeds warmer. # Dat komt door de uitstoot van broeikasgassen. # Wetenschappers verwachten dat de zeespiegel stijgt. # Daarom worden de dijken verhoogd.|De aarde (enkelvoud) + stam + t: wordt.|dt',
  'Lees de aankondiging.|Het concert dat gepland stond voor zaterdag, {is uitgestelt→is uitgesteld}. # De zanger is ziek. # Kaartjes blijven geldig. # Een nieuwe datum volgt.|Voltooid deelwoord: het uitgestelde concert, dus een d.|kofschip',
- 'Lees de tekst.|Mijn zus {studeerd→studeert} geneeskunde in Leiden. # Ze woont op kamers. # Elk weekend komt ze naar huis. # Dan neemt ze haar was mee.|Mijn zus + stam + t: studeert.|dt',
+ 'Lees de tekst.|Mijn zus woont op kamers in Leiden. # Ze {studeerd→studeert} daar geneeskunde. # Elk weekend komt ze naar huis. # Dan neemt ze haar was mee.|Ze (één persoon) + stam + t: studeert.|dt',
  'Lees de recensie.|Het boek {verteld→vertelt} het verhaal van een vluchteling. # De hoofdpersoon is twaalf jaar. # Hij reist alleen naar Europa. # Het boek is ontroerend en spannend.|Het boek + stam + t: vertelt. Het is geen voltooid deelwoord.|dt',
  'Lees het verslag.|Tijdens de excursie {bezichtigde→bezichtigden} we een oude molen. # De molenaar vertelde hoe meel wordt gemaakt. # We mochten zelf aan de wieken draaien. # Het was erg interessant.|We is meervoud: bezichtigden.|dt',
  'Lees het artikel.|Steeds meer jongeren {kiest→kiezen} voor een tussenjaar. # Ze willen eerst reizen of werken. # Daarna beginnen ze aan een studie. # Volgens onderzoekers is dat vaak een goede keuze.|Het onderwerp is jongeren (meervoud): kiezen.|dt']);

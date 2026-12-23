@@ -50,7 +50,7 @@
   ]);
 
   CR(5,'Creatief schrijven: beeldspraak, gesprek en een ander einde',
-   'Beeldspraak maakt je tekst levendig. Bij beeldspraak zeg je iets op een andere manier. De zon lacht, of de lucht is een zwarte deken. Bekijk eerst het voorbeeld en zoek de beeldspraak.',[
+   'Bij creatief schrijven kies je een vorm die past. In een gedicht kun je beeldspraak gebruiken: de zon lacht. In een gesprek laat je mensen om de beurt praten, met aanhalingstekens. Bekijk eerst het voorbeeld. Wat maakt het goed?',[
    G(OPS(`Schrijf een kort gedicht waarin de wind dingen doet die een mens doet.`,
     `De wind fluit door de straten.<br>Hij rukt aan mijn jas<br>en gooit de bladeren omhoog.<br>Dan gaat hij liggen in het gras.`,
     [`De wind doet in mijn gedicht dingen die een mens doet.`,`Ik gebruik minstens drie werkwoorden die bij een mens passen.`,`Mijn gedicht heeft minstens vier regels.`,`Ik lees het hardop en kijk of elk woord nodig is.`],16,
