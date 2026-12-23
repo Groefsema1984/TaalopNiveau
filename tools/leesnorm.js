@@ -26,6 +26,7 @@ for(const ld of LDS){ const norm=NORM[ld.niv]; if(!norm) continue;
   const te=new Map(), tt=new Map(); // zin -> woorden (te lang)
   const kijk=(s,doel)=>{ for(const z of zinnen(s)){ const w=woorden(z); if(w>norm) doel.set(z,w) } };
   kijk(ld.uitleg,te);
+  if(ld.leestip) kijk(ld.leestip,te);
   for(let i=0;i<N;i++){ let it; try{ it=maakItem(ld.id,{seed:11+i*7919,trede:3+(i%2?0:-1)}) }catch(e){ continue } if(!it) continue;
     // een leestekst in de vraag (bijvoorbeeld de twee teksten bij een vergelijkvraag) telt als leestekst, niet als vraagzin
     const lt=String(it.vraag||'').match(/<div class="leestekst">[\s\S]*?<\/div>/g)||[]; lt.forEach(x=>kijk(x,tt));

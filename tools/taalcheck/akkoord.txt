@@ -16,6 +16,7 @@ CODERINGSFOUT | k?s | Kijk naar het plaatje: 🧦 k?s
 CODERINGSFOUT | li?t | Kijk naar het plaatje: 💡 li?t
 CODERINGSFOUT | p?l | Kijk naar het plaatje: 🏹 p?l
 CODERINGSFOUT | r?st | Kijk naar het plaatje: 🍚 r?st
+CODERINGSFOUT | z?t | Kijk naar het plaatje: 🧂 z?t
 DEN | den | Dat is Van den vos Reynaerde.
 DEN | den | Uit welke periode komt Van den vos Reynaerde?
 DEZE_WASMIDDEL | die | Meisje is een het-woord: dat meisje, niet die meisje.
@@ -54,6 +55,7 @@ DR | dr | Nieuw in blok 9: twee medeklinkers vooraan. Zoals st, sl, sp, br, kr, 
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 DUTCH_WRONG_WORD_IN_CONTEXT_FIETS_FLETS | fiets | Daans fiets was ook blauw.
+DUTCH_WRONG_WORD_IN_CONTEXT__RIJST__REIST | 🍚rijst | Kijk naar het plaatje: 🍚rijst. 🔊 Luister
 ECHTER | Echter betekent hetzelfde | Echter betekent hetzelfde als maar.
 EE | ee | Eén hokje klopt niet. Zeg het woord langzaam: b - ee - n. Kijk dan naar elk hokje.
 EE | ee | Eén hokje klopt niet. Zeg het woord langzaam: b - ee - r. Kijk dan naar elk hokje.
@@ -794,6 +796,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Zeg het woord langzaam: h - ou - t. In het midden h
 MORFOLOGIK_RULE_NL_NL | ou | Zeg het woord langzaam: h - ou - t. In het midden hoor je ou, niet oe.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg het woord langzaam: v - uu - r. In het midden hoor je uu, niet ou.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
+MORFOLOGIK_RULE_NL_NL | ou | Zout schrijf je met ou. Au en ou klinken hetzelfde. Onthoud dit woord.
 MORFOLOGIK_RULE_NL_NL | ou | au of ou? Dat moet je onthouden
 MORFOLOGIK_RULE_NL_NL | ou | ei en ij, au en ou, lange en korte klanken, vragen bij een tekst
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou
@@ -868,8 +871,11 @@ MORFOLOGIK_RULE_NL_NL | staa | Deze zin is goed. Staan: stam staa → staat. Je 
 MORFOLOGIK_RULE_NL_NL | staa | Deze zin is goed. Tip voor de foute zin: Staan: stam staa → staat. Je schrijft geen d.
 MORFOLOGIK_RULE_NL_NL | staad | 3 In de tuin staad een hut.
 MORFOLOGIK_RULE_NL_NL | studeerd | 1 Mijn zus studeerd geneeskunde in Leiden.
+MORFOLOGIK_RULE_NL_NL | subargument | Bij enkelvoudige argumentatie steunt één argument het standpunt. Bij meervoudige (nevenschikkende) argumentatie steunen twee of meer argumenten elk los het stan
 MORFOLOGIK_RULE_NL_NL | subargument | Enkelvoudige argumentatie: één argument. Meervoudige (nevenschikkende) argumentatie: meerdere argumenten die elk los het standpunt steunen. Onderschikkende argu
+MORFOLOGIK_RULE_NL_NL | subargument | Er staan twee argumenten en een subargument.
 MORFOLOGIK_RULE_NL_NL | subargument | Wat is een subargument?
+MORFOLOGIK_RULE_NL_NL | subargument | Welk signaalwoord wijst vaak op een subargument?
 MORFOLOGIK_RULE_NL_NL | ta | Kijk naar het plaatje: 🔧 ta?
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | tele | Wat betekent tele in "telescoop"?
@@ -1067,23 +1073,30 @@ NL_SIMPLE_REPLACE___ | …. | De berichten over de wedstrijd waren t….
 NL_SIMPLE_REPLACE___ | …. | De grens van achttien jaar is enigszins a….
 NL_SIMPLE_REPLACE___ | …. | De handleiding van de printer is erg i….
 NL_SIMPLE_REPLACE___ | …. | De juf is altijd v….
+NL_SIMPLE_REPLACE___ | …. | De meester gaat de regels nog t….
 NL_SIMPLE_REPLACE___ | …. | De strijd om de grondstoffen onder de Noordpool is een kwestie van g….
 NL_SIMPLE_REPLACE___ | …. | Die laatste zin in je tekst is o….
 NL_SIMPLE_REPLACE___ | …. | Een hoge toon heeft een hoge f….
 NL_SIMPLE_REPLACE___ | …. | Een recensie is altijd een beetje s….
+NL_SIMPLE_REPLACE___ | …. | Een scheikundige gaat het water in het lab a….
 NL_SIMPLE_REPLACE___ | …. | Een vijver is een klein e….
+NL_SIMPLE_REPLACE___ | …. | Europa is een c….
 NL_SIMPLE_REPLACE___ | …. | Het Nationaal Holocaustmuseum in Amsterdam vertelt over de H….
 NL_SIMPLE_REPLACE___ | …. | Het verschil is m….
 NL_SIMPLE_REPLACE___ | …. | Hij gebruikt de cijfers erg s….
 NL_SIMPLE_REPLACE___ | …. | Hij koos steeds de kant die hem het meeste opleverde. Hij was erg o….
 NL_SIMPLE_REPLACE___ | …. | In de Gouden Eeuw verdiende Amsterdam veel geld met h….
 NL_SIMPLE_REPLACE___ | …. | In de Tweede Wereldoorlog vermoordden de nazi's miljoenen Joden. Die genocide heet de H….
+NL_SIMPLE_REPLACE___ | …. | In de haven is veel h….
+NL_SIMPLE_REPLACE___ | …. | In de zomer gaat het water snel v….
 NL_SIMPLE_REPLACE___ | …. | In de zon gaat het water uit de plas langzaam v….
 NL_SIMPLE_REPLACE___ | …. | In het leger is een strenge h….
 NL_SIMPLE_REPLACE___ | …. | In het oude Athene ontstond een vroege vorm van d….
 NL_SIMPLE_REPLACE___ | …. | Mijn broer is altijd b….
 NL_SIMPLE_REPLACE___ | …. | Mijn glas is v….
+NL_SIMPLE_REPLACE___ | …. | Na een witregel begint een nieuwe a….
 NL_SIMPLE_REPLACE___ | …. | Na het zwemmen ben ik erg m….
+NL_SIMPLE_REPLACE___ | …. | Om de fout te vinden, gaan we elke stap apart a….
 NL_SIMPLE_REPLACE___ | …. | Om die grap moet ik l….
 NL_SIMPLE_REPLACE___ | …. | Op het strand vind ik een mooie s….
 NL_SIMPLE_REPLACE___ | …. | Over de oorzaak van de opwarming bestaat brede wetenschappelijke c….
@@ -1092,8 +1105,10 @@ NL_SIMPLE_REPLACE___ | …. | Tanden poetsen voor het slapen is een goede g….
 NL_SIMPLE_REPLACE___ | …. | Thorbecke schreef in 1848 een nieuwe g….
 NL_SIMPLE_REPLACE___ | …. | We gaan het gedicht samen a….
 NL_SIMPLE_REPLACE___ | …. | We gaan twee tekeningen met elkaar v….
+NL_SIMPLE_REPLACE___ | …. | Zet de jaartallen op de t….
 NL_SIMPLE_REPLACE___ | …. | Zijn keuze was nogal o….
 NL_SIMPLE_REPLACE___ | …. | Zijn stelling verdient enige n….
+NL_SIMPLE_REPLACE___ | …. | Zo is de berg o….
 NL_SIMPLE_REPLACE___ | …. | Zonder vrienden voelt Tim zich e….
 NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Tip voor de foute zin: Beantwoorden: stam beantwoord. De d zit niet in 't kofschip: beantwoord + de = beantwoordde.
 NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Tip voor de foute zin: Verleden tijd: stam beantwoord + de: beantwoordde.
@@ -1122,6 +1137,7 @@ T | t | Bij jij achter de persoonsvorm valt de t weg: heb jij.
 T | t | Concreet heeft een lange e: je verdubbelt de t niet.
 T | t | Congruentie: de persoonsvorm past bij het onderwerp. Let op: bij "het aantal leerlingen" is aantal het hoofdwoord, dus enkelvoud (bij "een groot aantal leerling
 T | t | De berichten over de wedstrijd waren t….
+T | t | De meester gaat de regels nog t….
 T | t | De stam van beantwoorden is beantwoord, met een d. Die d blijft staan, en daar komt een t achter: beantwoordt.
 T | t | De stam van branden is brand, met een d. Die d blijft staan, en daar komt een t achter: brandt.
 T | t | De stam van rijden is rijd, met een d. Die d blijft staan, en daar komt een t achter: rijdt.
@@ -1144,6 +1160,7 @@ T | t | Eén d of t te veel: het voltooid deelwoord (verteld) + e.
 T | t | Eén d of t te veel: het voltooid deelwoord (verwacht) + e.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: au - t - o. Kijk dan naar elk hokje.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: f - ie - t - s. Kijk dan naar elk hokje.
+T | t | Eén hokje klopt niet. Zeg het woord langzaam: s - t - e - r. Kijk dan naar elk hokje.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: s - t - oe - l. Kijk dan naar elk hokje.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: t - r - ei - n. Kijk dan naar elk hokje.
 T | t | Eén of twee medeklinkers, d of t aan het eind (verlengen) en de zwakke e, zoals in -el, -er en be-.
@@ -1199,6 +1216,7 @@ T | t | Werkwoordspelling oefenen: d, t of dt · Taal op Niveau
 T | t | Werkwoordspelling oefenend, t of dt: van groep 5 tot het eindexamen
 T | t | Werkwoordspelling: d, t of dt, 't kofschip en het voltooid deelwoord.
 T | t | Werkwoordspelling: nooit meer twijfelen over d, t of dt
+T | t | Wil je je tekening even t…?
 T | t | Zeg het woord langzaam: au - t - o. Aan het begin hoor je au, niet ei.
 T | t | Zeg het woord langzaam: au - t - o. Aan het begin hoor je au, niet oe.
 T | t | Zeg het woord langzaam: au - t - o. Aan het begin hoor je au, niet oo.
@@ -1209,6 +1227,7 @@ T | t | Zeg het woord langzaam: f - ie - t - s. Aan het begin hoor je f, niet w.
 T | t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet p.
 T | t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet s.
 T | t | Zeg het woord langzaam: t - e - n - t. Aan het begin hoor je t, niet z.
+T | t | Zet de jaartallen op de t….
 T | t | Zoek de stam: het werkwoord zonder -en (word). Bij hij, zij en het komt er een t bij: hij wordt. Bij ik niet: ik word.
 T | t | d of t aan het eind: verlengen
 T | t | d of t aan het eind? Maak het woord langer
@@ -1267,6 +1286,8 @@ VINDT_IK | Staat | Tegenwoordige tijd: zoek het onderwerp. Bij ik schrijf je de 
 VTD_GEWORDEN | Aangepast geworden | Aangepast geworden klopt niet.
 WEEKDAGEN_MAANDEN | Maandag | Op Maandag ga ik zwemmen.
 WEEKDAGEN_MAANDEN | Mei | Mijn verjaardag is in Mei.
+WEEKDAGEN_MAANDEN | November | Lees ook de gedichten "November" en "Morgen ben ik achttien" bij Begrijpend Lezen. Zoek de personificaties in "November" en let op de vorm van "Morgen ben ik ac
+WEEKDAGEN_MAANDEN | November | Lees ook het gedicht "November" bij Begrijpend Lezen. Wat is het thema?
 WEEKDAGEN_MAANDEN | Zaterdag | 2 Zaterdag maakten ze de eerste lange rit.
 WERD_VERWAARLOOST | is gisteren bezorgt | 1 Het pakketje is gisteren bezorgt.
 WIJ_LOOP | We is | Deze zin is goed. We is meervoud: bezichtigden.
