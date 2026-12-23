@@ -143,7 +143,7 @@ function leeropdrachtHtml(it){
       const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`:'';
       vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is: ${ld.antw?esc(goed):goed}</b></p>`:''}` }
   }catch(e){ vb='' }
-  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${esc(ld.leestip)}</p>`:''}${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
 }
 // koppelen: kopjes boven de twee rijtjes, passend bij wat erin staat (ronde 12). Een koppel-definitie mag zelf kop:[links,rechts] meegeven.
 const KOP_TITELS=[[/elke vraag/i,'Vragen','Antwoorden'],[/begrip/i,'Begrippen','Uitleg'],[/hetzelfde betekent/i,'Woorden','Bijna hetzelfde'],
@@ -189,7 +189,7 @@ function itemHtml(it){
       h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABCDEF'[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
       break;
     case 'faded1':
-      h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p></div>`+vraag+
+      h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${esc(ld.leestip)}</p>`:''}</div>`+vraag+
         `<ol class="stappen">${it.stappen.map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`+contrastHtml(it)+
         `<div class="checkvraag"><b>Checkvraag:</b> ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
