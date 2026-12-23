@@ -93,7 +93,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // vaste regel: nooit meer dan twee meerkeuzevragen achter elkaar (instaptoets groep 3 en groep 7, niveautoets)
   const reeks=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit={};
     for(const klas of ['groep 3','groep 4','groep 7']) for(let ronde=0;ronde<5;ronde++){ S.klas=klas; S.ld={}; startInstap(); const v=[]; let n=0;
-      while(n<INSTAP_N){ if(!(itemHtml(Q.it)||'').length) return 'lege vraag '+Q.it.ld; v.push(Q.it.vorm); SES.dbg=(SES.dbg||[]).concat(Q.it.ld+':'+Q.it.vorm); instapAntwoord({goed:n%2===0,zeker:true}); n++ }
+      const N=SES.n||INSTAP_N; while(n<N){ if(!(itemHtml(Q.it)||'').length) return 'lege vraag '+Q.it.ld; v.push(Q.it.vorm); SES.dbg=(SES.dbg||[]).concat(Q.it.ld+':'+Q.it.vorm); instapAntwoord({goed:n%2===0,zeker:true}); n++ }
       if(new Set(SES.vragen).size!==SES.vragen.length) return klas+': dubbele vraag in de instaptoets: '+SES.vragen.filter((x,i,a)=>a.indexOf(x)!==i).join(' # ');
       const s=v.join(','); if(/mc,mc,mc/.test(s)) return klas+': '+(SES.dbg||[]).join(' '); uit[klas]=s }
     for(let n=1;n<=12;n++){ startToets(n); const s=SES.items.map(x=>x.vorm).join(','); if(/mc,mc,mc/.test(s)) return 'toets '+n+': '+s }

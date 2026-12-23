@@ -17,7 +17,7 @@
     'Welke zin is helemaal af?|Ik zie de maan.|Ik de maan.§Hier mist het werkwoord zie.|zie de maan§Wie ziet de maan?|Ik zie de maan en§Deze zin is niet af. Na en moet nog iets komen.'
   ].forEach(x=>{ const q=parseMC(x); if(Z.pool[0]&&Z.pool[0].uitleg&&!q.uitleg) q.uitleg=Z.pool[0].uitleg; Z.pool.push(q) });
   if(typeof GROEPEN_PLAATJE!=='undefined') GROEPEN_PLAATJE.push(
-    ['groente','groente',[['🥕','wortel'],['🥦','broccoli'],['🥒','komkommer'],['🧅','ui']]],
-    ['speelgoed','speelgoed',[['⚽','bal'],['🧸','knuffel'],['🪁','vlieger'],['🧩','puzzel']]]
+    ['groente','groente',[['🥕','wortel'],['🥦','broccoli'],['🥒','komkommer'],['🌽','maïs']]],
+    ['speelgoed','speelgoed',[['⚽','bal'],['🧸','knuffel'],['🎈','ballon'],['🧩','puzzel']]]
   );
 })();

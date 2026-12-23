@@ -20,7 +20,7 @@ const HOKJES4=[
   {id:'S2.auou',naam:'au of ou? Dat moet je onthouden',keuze:['au','ou','oe','ui','aou','ow'],
     uitleg:'Au en ou klinken hetzelfde. Onthoud het: au in auto, ou in hout.',
     fb:(w,k,goed)=>`${HOOFD4(w)} schrijf je met ${goed}. Au en ou klinken hetzelfde. Onthoud dit woord.`,
-    woorden:[['auto',['au','t','o'],'🚗',0],['hout',['h','ou','t'],'🪵',1],['pauw',['p','au','w'],'🦚',1],['touw',['t','ou','w'],'🪢',1],['saus',['s','au','s'],'🥫',1],['goud',['g','ou','d'],'🥇',1],['kous',['k','ou','s'],'🧦',1]]},
+    woorden:[['auto',['au','t','o'],'🚗',0],['pauw',['p','au','w'],'🦚',1],['saus',['s','au','s'],'🥫',1],['goud',['g','ou','d'],'🥇',1],['kous',['k','ou','s'],'🧦',1]]},
   {id:'S2.dteind',naam:'d of t aan het eind? Maak het woord langer',keuze:['d','t','dt','tt','dd'],verleng:true,
     uitleg:'Aan het eind hoor je altijd een t. Maak het woord langer: hond wordt honden. Hoor je dan een d? Dan schrijf je d. Hoor je een t, zoals in voeten? Dan schrijf je t.',
     fb:(w,k,goed,lang)=>`Maak het woord langer: ${lang}. Daarin hoor je een ${goed}. Dus schrijf je ${w}.`,
@@ -28,7 +28,7 @@ const HOKJES4=[
   {id:'S2.gcheind',naam:'g of ch aan het eind? Maak het woord langer',keuze:['g','ch','k','gg','sch','kh'],verleng:true,
     uitleg:'Aan het eind klinken g en ch hetzelfde. Maak het woord langer: vlag wordt vlaggen. Hoor je dan een g? Dan schrijf je g. Blijft het ch, zoals in lichten? Dan schrijf je ch.',
     fb:(w,k,goed,lang)=>`Maak het woord langer: ${lang}. Daarin hoor je ${goed==='g'?'een g':'ch'}. Dus schrijf je ${w}.`,
-    woorden:[['vlag',['v','l','a','g'],'🚩',3,'vlaggen'],['zaag',['z','aa','g'],'🪚',2,'zagen'],['berg',['b','e','r','g'],'⛰️',3,'bergen'],['licht',['l','i','ch','t'],'💡',2,'lichten'],['nacht',['n','a','ch','t'],'🌃',2,'nachten'],['oog',['oo','g'],'👁️',1,'ogen'],['weg',['w','e','g'],'🛣️',2,'wegen'],['big',['b','i','g'],'🐖',2,'biggen']]}
+    woorden:[['vlag',['v','l','a','g'],'🚩',3,'vlaggen'],['berg',['b','e','r','g'],'⛰️',3,'bergen'],['licht',['l','i','ch','t'],'💡',2,'lichten'],['nacht',['n','a','ch','t'],'🌃',2,'nachten'],['oog',['oo','g'],'👁️',1,'ogen'],['weg',['w','e','g'],'🛣️',2,'wegen'],['big',['b','i','g'],'🐖',2,'biggen']]}
 ];
 HOKJES4.forEach(c=>{
   L({id:c.id,niv:2,dom:'S',sub:'klanken',naam:c.naam,
