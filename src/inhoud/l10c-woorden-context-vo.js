@@ -4,7 +4,7 @@
 // Bijvoeglijke naamwoorden staan in de open plek zonder buigings-e (bijvoorbeeld "is ~" of "een ~ oordeel"), zodat het woord letterlijk past.
 WL_CTX([
  // ---------- niveau 7 (klas 1) ----------
- 'aspect|Het financiële ~ van de keuze is belangrijk: wat kost het?|Bekijk elk ~ van het probleem voordat je beslist.|Het aspect van de tafel is van hout gemaakt.|Een aspect is de conclusie aan het eind van een betoog.',
+ 'aspect|Het financiële ~ van de keuze is belangrijk: wat kost het?|Bekijk elk ~ van het probleem voordat je beslist.|Het aspect van de tafel is van hout gemaakt.|Een aspect is een vraag die je aan een deskundige stelt.',
  'consequentie|Wie spiekt, moet de ~ dragen: de toets telt niet mee.|Denk na over de ~ van je keuze voordat je kiest.|De consequentie van de regen was de donkere wolk ervoor.|Uit consequentie voor haar moeder ruimde ze elke dag haar kamer op.',
  'relatie|De onderzoekers zochten de ~ tussen sporten en cijfers.|Mijn ~ met mijn buurjongen is goed: we zijn vrienden.|Een relatie is een soort fiets met drie wielen.|De relatie tussen de twee steden is honderd kilometer.',
  'functie|Wat is de ~ van dit knopje op de afstandsbediening?|De ~ van de wortels is water opnemen.|De functie van een fiets is dat hij blauw is.|Zij heeft de functie van de toets met een negen gehaald.',
@@ -24,7 +24,7 @@ WL_CTX([
  'farao|Een ~ werd na zijn dood gemummificeerd.|De Egyptenaren zagen de ~ als een god.|De farao was de koning van het oude Rome.|Een farao is een piramide waarin een koning begraven ligt.',
  'democratie|In een ~ mag je vrij je mening zeggen.|Bij een ~ horen eerlijke verkiezingen.|In een democratie beslist één koning alles alleen.|Democratie betekent dat alle mensen in een land precies even rijk zijn.',
  'Reformatie|Door de ~ ontstonden de protestantse kerken.|De ~ begon in 1517 in Duitsland.|De Reformatie was een oorlog tussen Egypte en Rome.|Na de Reformatie van de keuken was alles nieuw en schoon.',
- 'cel|Onder de microscoop zie je in een ~ van het blad vaak een kern.|Een plant groeit onder andere doordat een ~ zich deelt in twee nieuwe cellen.|Een cel is zo groot als een voetbal.|Onder de microscoop zag ze één cel: een hele kikker.',
+ 'cel|Onder de microscoop zie je in een ~ van het blad vaak een kern.|Een plant groeit onder andere doordat een ~ zich in tweeën deelt.|Een cel is zo groot als een voetbal.|Onder de microscoop zag ze één cel: een hele kikker.',
  'ecosysteem|Een bos is een ~ met bomen, dieren en schimmels.|Als één soort verdwijnt, verandert het hele ~.|Een ecosysteem is een computerprogramma voor school.|Mijn moeder heeft een nieuw ecosysteem voor de verwarming laten plaatsen.',
  'massa|De ~ van deze zak suiker is één kilogram.|Een olifant heeft een grote ~.|De massa van een voorwerp meet je in meters.|Op de maan is je massa zes keer zo klein als op aarde.',
  'verhouding|Op de kaart is de ~ één centimeter op één kilometer.|In deze klas is de ~ tussen jongens en meisjes één op één.|Een verhouding is het verschil tussen een appel en een fiets.|De verhouding van de klas begint om half negen.',
@@ -36,7 +36,7 @@ WL_CTX([
  'formuleren|Het is lastig om je gevoel goed te ~.|Kun je de opdracht in je eigen woorden ~?|Formuleren is iets met je handen bouwen van klei.|Hij ging het formulier formuleren: hij vulde zijn naam en adres in.',
  'illustreren|Met een grafiek kun je de groei goed ~.|Ze gebruikte een foto om haar verhaal te ~.|Illustreren betekent dat je iets geheim houdt.|Na de ruzie ging hij illustreren: hij liep boos weg.',
  'impliciet|De boodschap is ~: je moet zelf tussen de regels lezen.|Ze zei niet dat ze boos was, maar haar korte antwoorden maakten het ~ duidelijk.|De regel is impliciet: hij staat letterlijk in het reglement.|Impliciet betekent dat iets heel belangrijk is.',
- 'expliciet|De docent zei ~ dat telefoons in de tas moeten.|Hij vroeg haar ~ om te stoppen met filmen: "Leg je telefoon nu weg."|Hij zei het expliciet: hij liet het alleen merken met een blik.|Expliciet betekent dat iets heel lang duurt.',
+ 'expliciet|De docent zei ~ dat telefoons in de tas moeten.|Hij zei ~ tegen haar: "Het is verboden om hier te filmen."|Hij zei het expliciet: hij liet het alleen merken met een blik.|Expliciet betekent dat iets heel lang duurt.',
  'nuanceren|Een goede schrijver kan zijn standpunt ~: hij schrijft "vaak" in plaats van "altijd".|Ze wilde haar harde woorden later ~.|Nuanceren is iets zo zwart-wit mogelijk zeggen.|Door de regen moesten we de schoolreis nuanceren.',
  'subjectief|Mijn mening over die film is ~: iemand anders vindt hem misschien saai.|Smaak is altijd ~: wat jij lekker vindt, vindt een ander vies.|Een thermometer geeft een subjectief getal dat voor iedereen hetzelfde is.|Subjectief is het onderwerp van de zin.',
  'toepassen|Kun je de formule ~ op deze nieuwe som?|Regels kennen is makkelijker dan ze ~.|Toepassen is iets leren en het daarna nooit gebruiken.|Hij ging de jas toepassen in de winkel, maar hij was te klein.',
@@ -102,7 +102,7 @@ WL_CTX([
  'evolutie|Door ~ zijn walvissen uit landdieren ontstaan.|Fossielen geven bewijs voor ~.|Evolutie gaat razendsnel, binnen één week.|Evolutie is het idee dat alle soorten altijd precies zo zijn geweest.',
  'oxidatie|Een appel wordt bruin door ~.|Bij verbranding treedt ~ op.|Oxidatie is een reactie met water zonder zuurstof.|Door oxidatie wordt een roestige spijker weer glanzend nieuw.',
  'vermogen|Een lamp met een klein ~ verbruikt weinig stroom.|Het ~ van deze motor is 100 kilowatt.|Het vermogen van een lamp meet je in kilogram.|Het vermogen van de waterkoker is 1,7 liter.',
- 'exponentieel|Een virus kan zich ~ verspreiden als niemand er immuun voor is.|Een ~ verband zie je als een steeds steilere lijn.|Exponentieel groeien betekent elke dag precies één erbij.|Een exponentieel verband zie je als een rechte, dalende lijn.',
+ 'exponentieel|Een virus kan zich ~ verspreiden als niemand er immuun voor is.|Een ~ verband zie je als een steeds steilere lijn.|Exponentieel groeien betekent elke dag precies één erbij.|Een exponentieel verband zie je in een gewone grafiek als een rechte, dalende lijn.',
  // ---------- niveau 11 (klas 5) ----------
  'paradigma|Het oude ~ zei dat de aarde het middelpunt was.|Een wetenschappelijke revolutie vervangt het ene ~ door het andere.|Een paradigma is een klein foutje in een berekening.|Hij schreef een paradigma van tien regels als gedicht voor oma.',
  'impliceren|Een hogere prijs hoeft niet te ~ dat de kwaliteit beter is.|Wat ~ deze cijfers voor de toekomst?|Impliceren betekent iets letterlijk en duidelijk zeggen.|Hij ging de nieuwe app impliceren op zijn telefoon.',
@@ -129,7 +129,7 @@ WL_CTX([
  'afgeleide|In een top of een dal van de grafiek is de ~ nul.|De ~ van x² is 2x.|De afgeleide van een functie is altijd hetzelfde getal als de functie.|De afgeleide van de weg was een kronkelpad door het bos.',
  'logaritme|Met een ~ kun je een exponentiële vergelijking oplossen.|Op de rekenmachine zit een knop voor de ~.|Een logaritme is een soort meetlat van hout.|Hij danste op de logaritme van de muziek.',
  // ---------- niveau 12 (klas 6) ----------
- 'dichotomie|Zijn denken in een ~ van winnaars en verliezers liet geen ruimte voor twijfel.|Een ~ deelt iets op in twee strikt gescheiden groepen.|Een dichotomie is een indeling in tien vloeiend in elkaar overgaande groepen.|Een dichotomie is een redenering van het algemene naar het bijzondere.',
+ 'dichotomie|Zijn denken in een ~ van winnaars en verliezers liet geen ruimte voor twijfel.|Een ~ deelt iets op in twee strikt gescheiden groepen.|Een dichotomie is een indeling in tien vloeiend in elkaar overgaande groepen.|Een dichotomie is een gesprek tussen twee mensen.',
  'tautologie|"Ik kom nooit en te nimmer terug" is een ~.|De docent streepte de ~ "enkel en alleen" in mijn betoog door.|"Hij liep snel naar huis" is een tautologie.|Een tautologie is een tegenstelling, zoals "klein maar dapper".',
  'connotatie|Het woord "huisje" heeft een gezellige ~.|Het woord "goedkoop" heeft vaak de ~ "van slechte kwaliteit".|De connotatie van een woord is het aantal lettergrepen.|De connotatie tussen de twee steden is een snelweg.',
  'nuance|Een goede journalist laat ook de ~ zien.|Tussen blauw en paars zit maar een kleine ~.|Een nuance is een heel groot verschil.|Nuance is een ander woord voor ruzie.',
