@@ -1145,6 +1145,7 @@ T | t | Eén d of t te veel: het voltooid deelwoord (verteld) + e.
 T | t | Eén d of t te veel: het voltooid deelwoord (verwacht) + e.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: au - t - o. Kijk dan naar elk hokje.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: f - ie - t - s. Kijk dan naar elk hokje.
+T | t | Eén hokje klopt niet. Zeg het woord langzaam: s - t - e - r. Kijk dan naar elk hokje.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: s - t - oe - l. Kijk dan naar elk hokje.
 T | t | Eén hokje klopt niet. Zeg het woord langzaam: t - r - ei - n. Kijk dan naar elk hokje.
 T | t | Eén of twee medeklinkers, d of t aan het eind (verlengen) en de zwakke e, zoals in -el, -er en be-.

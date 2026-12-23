@@ -243,7 +243,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '330eae45fa';
+const BOUW = '4427d749a0';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1715,7 +1715,7 @@ const LEESBLOKKEN=[
   {nr:6,nieuw:['ie','l','ou','uu','g'],letters:'ie, l, ou, uu, g',woorden:[['mier',['m','ie','r'],'🐜'],['bal',['b','a','l'],'⚽'],['lamp',['l','a','m','p'],'💡'],['muur',['m','uu','r'],'🧱'],['vuur',['v','uu','r'],'🔥'],['kous',['k','ou','s'],'🧦']]},
   {nr:7,nieuw:['au','ui','f','ei'],letters:'au, ui, f, ei',woorden:[['huis',['h','ui','s'],'🏠'],['muis',['m','ui','s'],'🐭'],['duim',['d','ui','m'],'👍'],['geit',['g','ei','t'],'🐐'],['trein',['t','r','ei','n'],'🚆'],['fiets',['f','ie','t','s'],'🚲'],['pauw',['p','au','w'],'🦚'],['fles',['f','l','e','s'],'🍾']]},
   {nr:8,nieuw:['ch','sch','ng','nk'],letters:'ch, sch, ng, nk',woorden:[['ring',['r','i','ng'],'💍'],['bank',['b','a','nk'],'🛋️'],['slang',['s','l','a','ng'],'🐍'],['schaap',['sch','aa','p'],'🐑'],['schoen',['sch','oe','n'],'👟'],['licht',['l','i','ch','t'],'🚦']]},
-  {nr:9,letters:'twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw',woorden:[['stoel',['s','t','oe','l'],'🪑'],['brief',['b','r','ie','f'],'✉️'],['slak',['s','l','a','k'],'🐌'],['kroon',['k','r','oo','n'],'👑'],['draak',['d','r','aa','k'],'🐉'],['spin',['s','p','i','n'],'🕷️'],['zwaan',['z','w','aa','n'],'🦢']]},
+  {nr:9,letters:'twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw',woorden:[['ster',['s','t','e','r'],'⭐'],['brief',['b','r','ie','f'],'✉️'],['slak',['s','l','a','k'],'🐌'],['kroon',['k','r','oo','n'],'👑'],['draak',['d','r','aa','k'],'🐉'],['spin',['s','p','i','n'],'🕷️'],['zwaan',['z','w','aa','n'],'🦢']]},
   {nr:10,letters:'twee medeklinkers achteraan: nd, lk, rd, rt, rk',woorden:[['hond',['h','o','n','d'],'🐕'],['melk',['m','e','l','k'],'🥛'],['wolk',['w','o','l','k'],'☁️'],['paard',['p','aa','r','d'],'🐴'],['hart',['h','a','r','t'],'❤️'],['vork',['v','o','r','k'],'🍴']]}
 ];
 const HOKJES=k=>`<span style="display:inline-flex;gap:4px;vertical-align:middle">${k.map(x=>`<span style="display:inline-block;min-width:1.7em;padding:2px 6px;border:2px solid currentColor;border-radius:6px;text-align:center;font-weight:700">${x}</span>`).join('')}</span>`;
@@ -7738,8 +7738,8 @@ leesLeerdoelen();
     'Welke zin is helemaal af?|Ik zie de maan.|Ik de maan.§Hier mist het werkwoord zie.|zie de maan§Wie ziet de maan?|Ik zie de maan en§Deze zin is niet af. Na en moet nog iets komen.'
   ].forEach(x=>{ const q=parseMC(x); if(Z.pool[0]&&Z.pool[0].uitleg&&!q.uitleg) q.uitleg=Z.pool[0].uitleg; Z.pool.push(q) });
   if(typeof GROEPEN_PLAATJE!=='undefined') GROEPEN_PLAATJE.push(
-    ['groente','groente',[['🥕','wortel'],['🥦','broccoli'],['🥒','komkommer'],['🧅','ui']]],
-    ['speelgoed','speelgoed',[['⚽','bal'],['🧸','knuffel'],['🪁','vlieger'],['🧩','puzzel']]]
+    ['groente','groente',[['🥕','wortel'],['🥦','broccoli'],['🥒','komkommer'],['🌽','maïs']]],
+    ['speelgoed','speelgoed',[['⚽','bal'],['🧸','knuffel'],['🎈','ballon'],['🧩','puzzel']]]
   );
 })();
 
