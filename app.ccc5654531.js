@@ -76,6 +76,33 @@ function opnTestDicht() {
   const u = opnTestUitslag() || {}, naam = OPN_VAK.naam || '', wat = OPN_VAK.test.wat || 'instaptoets', el = document.getElementById('app') || document.body;
   const esc2 = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const delen = (u.delen || []).map(([d, n]) => '<li style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid rgba(12,29,72,.1)"><span>' + esc2(d) + '</span><b>' + (typeof n === 'number' ? 'niveau ' + n : esc2(n || '–')) + '</b></li>').join('');
+  // groep 3-4: korte zinnen (hooguit 8 woorden), geen niveaugetal, en de stem leest het voor (keuring 16, 22-12)
+  const gr = (() => { try { const g = Number(globalThis.OPN_GROEP || 0); if (g) return g; const k = typeof S !== 'undefined' && S ? String(S.groep || S.klas || '') : ''; return /^(groep )?[3-8]$/i.test(k.trim()) ? Number(k.replace(/\D/g, '')) : 0; } catch (e) { return 0; } })();
+  if (gr >= 3 && gr <= 4) {
+    // net klaar (minder dan 10 minuten geleden): "Goed gedaan" en vanzelf voorlezen; later terug: "al gedaan" en wachten op de knop
+    const vers = !!(u.t && Date.now() - u.t < 10 * 60 * 1000);
+    const kop = vers ? 'Goed gedaan, je bent klaar!' : 'Deze toets heb je al gedaan.', zin = 'Wil je verder oefenen? Vraag thuis of op school om hulp.', slot = 'Deze toets doe je één keer.';
+    el.innerHTML = '<div style="max-width:560px;margin:28px auto 90px;padding:0 16px"><div style="background:#fff;border:1px solid rgba(12,29,72,.12);border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 6px 24px rgba(12,29,72,.08);color:#0C1D48;font-size:20px">' +
+      '<h2 id="opnTestKop" tabindex="-1" style="margin:6px 0 14px">' + kop + '</h2><p style="margin:0 0 6px">' + zin + '</p>' +
+      (OPN_APP ? '' : '<p style="margin:0 0 6px;font-size:15px;color:#4A5578">Voor ouders: op <a href="https://op-niveau.nl/" style="color:#0C1D48;font-weight:700">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') +
+      '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button type="button" id="opnTestLees" style="font:700 16px system-ui,sans-serif;min-height:48px;border-radius:12px;border:' + (vers ? '2px solid #0C1D48;background:#fff' : '0;background:#F28C28') + ';color:#0C1D48;cursor:pointer"><span aria-hidden="true">🔊 </span>Lees voor</button>' +
+      '<button type="button" id="opnTestKoppel" style="font:700 16px system-ui,sans-serif;min-height:48px;border-radius:12px;border:' + (vers ? '0;background:#F28C28' : '2px solid #0C1D48;background:#fff') + ';color:#0C1D48;cursor:pointer">Ik heb een koppelcode</button>' +
+      '<a id="opnTestTerug" href="' + esc2(opnStartUrl()) + '" style="font:700 16px/48px system-ui,sans-serif;min-height:48px;border-radius:12px;border:2px solid #0C1D48;color:#0C1D48;text-decoration:none"><span aria-hidden="true">← </span>Alle vakken</a></div>' +
+      '<p style="margin:14px 0 0;font-size:15px;color:#4A5578">' + slot + '</p></div></div>';
+    // voorlezen met de eigen stem en het eigen tempo van het vak
+    const lees = () => { const t = kop + ' ' + zin + ' ' + slot; try {
+      if (typeof zegNu === 'function') zegNu(t);
+      else if (typeof speelStukken === 'function') speelStukken([{ taal: 'nl', t }]);
+      else if (typeof aoedeLees === 'function') aoedeLees([{ taal: 'nl', t }], typeof roosTempo === 'function' ? { aoedeTempo: roosTempo() } : {});
+    } catch (e) { } };
+    clearTimeout(globalThis.OPN_JONG_TIMER);
+    const l = document.getElementById('opnTestLees'); if (l) l.onclick = () => { clearTimeout(globalThis.OPN_JONG_TIMER); lees(); };
+    if (vers && !globalThis.OPN_JONG_GELEZEN) globalThis.OPN_JONG_TIMER = setTimeout(() => { globalThis.OPN_JONG_GELEZEN = true; lees(); }, 500);   // hooguit één keer per bezoek vanzelf
+    const k = document.getElementById('opnTestKoppel'); if (k) k.onclick = () => { clearTimeout(globalThis.OPN_JONG_TIMER); if (typeof go === 'function') go('gezinKoppel'); };
+    const a = document.getElementById('opnAlle'); if (a) a.hidden = true;
+    window.scrollTo(0, 0); try { document.getElementById('opnTestKop').focus({ preventScroll: true }); } catch (e) { }
+    return;
+  }
   el.innerHTML = '<div style="max-width:560px;margin:28px auto 90px;padding:0 16px"><div style="background:#fff;border:1px solid rgba(12,29,72,.12);border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 6px 24px rgba(12,29,72,.08);color:#0C1D48">' +
     '<div style="font:700 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C8651A">Gratis ' + wat + '</div>' +
     '<h2 style="margin:10px 0 14px">' + (u.t ? 'Je ' + wat + ' voor ' + esc2(naam) + ' is klaar!' : 'Je hebt de ' + wat + ' voor ' + esc2(naam) + ' al gedaan') + '</h2>' +
@@ -243,7 +270,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'df0cd31fb7';
+const BOUW = 'ccc5654531';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -726,7 +753,7 @@ function leeropdrachtHtml(it){
       const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`:'';
       vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is: ${ld.antw?esc(goed):goed}</b></p>`:''}` }
   }catch(e){ vb='' }
-  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${esc(ld.leestip)}</p>`:''}${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
 }
 // koppelen: kopjes boven de twee rijtjes, passend bij wat erin staat (ronde 12). Een koppel-definitie mag zelf kop:[links,rechts] meegeven.
 const KOP_TITELS=[[/elke vraag/i,'Vragen','Antwoorden'],[/begrip/i,'Begrippen','Uitleg'],[/hetzelfde betekent/i,'Woorden','Bijna hetzelfde'],
@@ -772,7 +799,7 @@ function itemHtml(it){
       h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABCDEF'[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
       break;
     case 'faded1':
-      h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p></div>`+vraag+
+      h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${esc(ld.leestip)}</p>`:''}</div>`+vraag+
         `<ol class="stappen">${it.stappen.map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`+contrastHtml(it)+
         `<div class="checkvraag"><b>Checkvraag:</b> ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
@@ -794,7 +821,7 @@ function itemHtml(it){
       h=`${tekstBlok(it)}<div class="vraag">${tikVraagMetAantal(it.tik)}</div><div class="tikzin">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik nog een keer om het weg te halen.':'Tik het woord aan. Tik nog een keer om het weg te halen.'}</p>`;
       break;
     case 'koppel':
-      h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik eerst iets uit het eerste rijtje aan en daarna wat erbij hoort.</p><div class="koppelgrid"><div><div class="kopkop">${kopTitels(it)[0]}</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">${kopTitels(it)[1]}</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${kopZin(it.paren[i][1])}</button>`).join('')}</div></div>`;
+      h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik eerst iets aan. Tik dan wat erbij hoort.</p><div class="koppelgrid"><div><div class="kopkop">${kopTitels(it)[0]}</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">${kopTitels(it)[1]}</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${kopZin(it.paren[i][1])}</button>`).join('')}</div></div>`;
       break;
     case 'schema':
       h=vraag+`<div class="wwschema"><p class="zacht klein">Werk het schema stap voor stap af. Tik bij elke stap het goede antwoord aan.</p>${it.schema.map((x,s)=>`<div class="wwstap" data-s="${s}" ${s?'hidden':''}><p class="label"><span class="nr">${s+1}</span> ${x.vraag}</p><div class="opties">${x.opties.map((o,i)=>`<button type="button" class="optie sopt" data-i="${i}" onclick="tikSchema(${s},${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div><p class="wwfb klein" hidden></p></div>`).join('')}<div class="wwstap" id="wwslot" hidden><p class="label"><span class="nr">${it.schema.length+1}</span> Schrijf nu het woord op.</p>${invoerVak('antw')}</div></div>`;
@@ -1014,8 +1041,9 @@ function verwerk(it,res){
   if(it.trede===3&&!['spiegel','herhaal','instap','onderhoud','succes'].includes(it.bron)){ x.p3=(x.p3||0)+1; if(res.goed) x.g3=(x.g3||0)+1; else if(res.zeker===true) x.zf3=(x.zf3||0)+1 }
   // 2. treden (faded examples)
   if(it.bron==='spiegel'){ if(!res.goed) x.tr=Math.min(x.tr||3,2) }
-  else if(x.tr===0){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
-  else if(it.trede===1){ x.tr=2 }
+  else if(x.tr===0&&it.trede!==1){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
+  // groep 3-4 (niveau 1-2): twee voorbeeldbeurten (trede 1) voordat het kind zelf ophaalt (rapport 22-12 punt 4.2, Káldi e.a. 2025)
+  else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)){ x.t1r=1 } else { x.tr=2; delete x.t1r } }
   else if(it.trede===2){ if(res.goed){ x.tr=3; x.frij=0 } else { x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=1; x.frij=0 } } }
   else if(res.metHint){ x.rij=0; if(!res.goed){ x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
   else { if(res.goed){ x.rij=(x.rij||0)+1; x.frij=0 } else { x.rij=0; x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
@@ -1049,20 +1077,22 @@ function werkDomBij(n,d){
 // opgelost na 2 keer achter elkaar zelfstandig goed (3 keer bij "Zeker én fout").
 function foutenbank(it,res){
   const k=it.ld; const f=S.fb[k]; const nu=Date.now();
+  // Zeker-fout opgelost: na een week komt hij nog één keer terug (hypercorrectie, rapport 22-12 punt 4.10). Goed = klaar; fout = weer in de foutenbank.
+  if(it.bron==='herhaal'&&f&&f.opgelost&&f.na){ if(res.goed){ S.fb[k]=Object.assign({},f,{na:0,naGoed:nu,u:nu}); return } }
   if(it.bron==='herhaal'&&f&&!f.opgelost){
     const g=Object.assign({},f,{u:nu});
-    if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
-    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker!==false){ g.zf=true; g.nodig=3 } g.gegeven=res.gegeven; g.juist=res.juist; g.keer=(g.keer||1)+1 }
+    if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu; if(g.zf) g.na=nu+ZF_NA_DAGEN*864e5 } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
+    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=res.gegeven; g.juist=res.juist; g.keer=(g.keer||1)+1 }
     g.geparkeerd=false; S.fb[k]=g; return;
   }
   // Frustratie-noodrem: is na hint en uitleg ook de spiegelvraag fout, dan komt dit leerdoel niet nog eens in deze
   // ronde terug. We parkeren het voor 2 dagen; de leerling krijgt eerst een opgave die hij al beheerst (succesItem).
   if(it.bron==='spiegel'&&!res.goed&&f&&!f.opgelost){ S.fb[k]=Object.assign({},f,{dueN:1e12,dueT:nu+NOODREM_DAGEN*864e5,geparkeerd:true,u:nu}); return }
   if(res.goed||it.bron==='spiegel') return;
-  const zf=res.zeker!==false;
-  const basis=f&&!f.opgelost?f:{keer:0,t0:nu};
+  const zf=res.zeker===true;   // alleen als het kind echt Zeker koos (niet bij zeker=null: uitgewerkt voorbeeld, opdracht)
+  const basis=f&&(!f.opgelost||f.na)?f:{keer:0,t0:nu};   // fout bij de week-terugkomst: verder op het oude item (keer, zf)
   S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,
-    zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:2, rij:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
+    zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:2, rij:0, na:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
 }
 const NOODREM_DAGEN = 2;
 // Na de noodrem: een opgave uit een leerdoel dat de leerling al beheerst (liefst hetzelfde domein), zodat de ronde
@@ -1077,7 +1107,9 @@ function succesItem(ctx,nietLd){
   const it=itemVoor(kand[Math.floor(Math.random()*Math.min(3,kand.length))].id); if(!it) return null; it.bron='succes'; return it;
 }
 const fbOpen = () => Object.entries(S.fb).filter(([k,f])=>!f.opgelost&&LD[k]);
-const fbDue = () => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=Date.now()));
+const ZF_NA_DAGEN = 7;
+const fbNa = () => Object.entries(S.fb).filter(([k,f])=>f.opgelost&&f.na&&f.na<=Date.now()&&LD[k]);   // opgeloste Zeker-fouten waarvan de week om is
+const fbDue = () => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=Date.now())).concat(fbNa());
 
 // ---------- welke vraag komt nu? ----------
 // ctx: {modus:'slim'|'domein'|'sub'|'ld'|'fouten', niv, dom, sub, ld, recent:[ldIds]}
@@ -1121,7 +1153,10 @@ function volgende(ctx){
   return itemVoor(kand[0].id);
 }
 // Afwisselregel (standaardroutine vraagvormen): nooit meer dan twee keer achter elkaar meerkeuze als het leerdoel ook een andere vorm heeft.
-function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0?'nieuw':'oefen'};
+// groep 3-4: een nieuw leerdoel met een uitgewerkt voorbeeld (stappen) begint met 2 voorbeeldbeurten. Alleen voor een kind dat zelf op
+// niveau 1-2 zit (bij een ouder kind werken voorbeelden minder goed: expertise-reversal) en alleen als er echt een voorbeeld is.
+const jongVoorbeeld = id => !!(LD[id] && LD[id].niv <= 2 && LD[id].stappen && S && (S.niv || 1) <= 2);
+function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?(jongVoorbeeld(id)?1:3):x.tr,bron:x.tr===0?'nieuw':'oefen'};
   let it=maakItem(id,opt);
   // alle niveaus: bij een nieuw leerdoel eerst een korte leeropdracht (uitleg met een voorbeeld), één keer per leerdoel
   const lo=x.tr===0&&!(S.lo&&S.lo[id]);
@@ -1162,8 +1197,13 @@ function checkNiveauOmlaag(){
 // ---------- badges ----------
 const BADGES = [
   {id:'start',e:'🚀',naam:'Gestart',uit:'Instaptoets gemaakt',test:()=>!!S.plaatsing},
-  {id:'o100',e:'💯',naam:'100 opgaven',uit:'100 opgaven gemaakt',test:()=>S.aantal>=100},
-  {id:'o500',e:'🏋️',naam:'500 opgaven',uit:'500 opgaven gemaakt',test:()=>S.aantal>=500},
+  // badges voor leergedrag, niet voor het aantal vragen (rapport 22-12 punt 4.9, Li, Ma & Shi 2023)
+  // al verdiend blijft verdiend: 100 en 500 opgaven worden niet meer uitgedeeld, maar wie ze heeft, ziet ze nog
+  {id:'o100',e:'💯',naam:'100 opgaven',uit:'100 opgaven gemaakt',oud:true,test:()=>false},
+  {id:'o500',e:'🏋️',naam:'500 opgaven',uit:'500 opgaven gemaakt',oud:true,test:()=>false},
+  {id:'h10',e:'🔁',naam:'Herhaler',uit:'10 keer goed onthouden bij het herhalen',test:()=>Object.values(S.ld||{}).reduce((t,x)=>t+(x.hg||0),0)>=10},
+  {id:'h50',e:'🧠',naam:'Sterk geheugen',uit:'50 keer goed onthouden bij het herhalen',test:()=>Object.values(S.ld||{}).reduce((t,x)=>t+(x.hg||0),0)>=50},
+  {id:'zf5',e:'💡',naam:'Denkfout gevonden',uit:'5 fouten opgelost waarbij je eerst zeker was',test:()=>Object.values(S.fb||{}).filter(f=>f.opgelost&&f.zf).length>=5},
   {id:'sab',e:'🕵️',naam:'Saboteur-jager',uit:'10 Saboteurs ontmaskerd (fout in een tekst gevonden en verbeterd)',test:()=>(S.sabGoed||0)>=10},
   {id:'fb10',e:'🧹',naam:'Opruimer',uit:'10 fouten uit je foutenbank opgelost',test:()=>Object.values(S.fb).filter(f=>f.opgelost).length>=10},
   {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle vier de domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
@@ -1708,14 +1748,14 @@ const NIEUW_BLOK_LDS=LDS.length;
 // Sleutelplaatjes die twee namen kunnen hebben (🌹 roos/bloem, 🕸️ web/spinnenweb, 🐈 kat/poes) zijn vervangen: bij klankvragen telt het woord dat het kind zelf bedenkt.
 const LEESBLOKKEN=[
   {nr:1,nieuw:['i','k','m','s','p'],letters:'i, k, m, s, p',woorden:[]},
-  {nr:2,nieuw:['aa','r','e','v','n'],letters:'aa, r, e, v, n',woorden:[['raam',['r','aa','m'],'🪟'],['vis',['v','i','s'],'🐟'],['vaas',['v','aa','s'],'🏺'],['mes',['m','e','s'],'🔪'],['kip',['k','i','p'],'🐔'],['pen',['p','e','n'],'🖊️'],['kaas',['k','aa','s'],'🧀'],['maan',['m','aa','n'],'🌙'],['spin',['s','p','i','n'],'🕷️']]},
+  {nr:2,nieuw:['aa','r','e','v','n'],letters:'aa, r, e, v, n',woorden:[['kers',['k','e','r','s'],'🍒'],['vis',['v','i','s'],'🐟'],['vaas',['v','aa','s'],'🏺'],['mes',['m','e','s'],'🔪'],['kip',['k','i','p'],'🐔'],['pen',['p','e','n'],'🖊️'],['kaas',['k','aa','s'],'🧀'],['maan',['m','aa','n'],'🌙'],['spin',['s','p','i','n'],'🕷️']]},
   {nr:3,nieuw:['t','ee','b','oo','d'],letters:'t, ee, b, oo, d',woorden:[['pet',['p','e','t'],'🧢'],['boom',['b','oo','m'],'🌳'],['boot',['b','oo','t'],'⛵'],['bed',['b','e','d'],'🛏️'],['been',['b','ee','n'],'🦵'],['peer',['p','ee','r'],'🍐'],['beer',['b','ee','r'],'🐻'],['kroon',['k','r','oo','n'],'👑']]},
   {nr:4,nieuw:['oe','z','ij','h','w'],letters:'oe, z, ij, h, w',woorden:[['boek',['b','oe','k'],'📖'],['voet',['v','oe','t'],'🦶'],['hoed',['h','oe','d'],'🎩'],['zeep',['z','ee','p'],'🧼'],['web',['w','e','b'],'🕸️'],['zwaan',['z','w','aa','n'],'🦢']]},
   {nr:5,nieuw:['o','a','u','j','eu'],letters:'o, a, u, j, eu',woorden:[['kat',['k','a','t'],'🐈'],['bad',['b','a','d'],'🛁'],['jas',['j','a','s'],'🧥'],['bus',['b','u','s'],'🚌'],['sok',['s','o','k'],'🧦'],['vos',['v','o','s'],'🦊'],['zon',['z','o','n'],'☀️'],['neus',['n','eu','s'],'👃'],['deur',['d','eu','r'],'🚪'],['hond',['h','o','n','d'],'🐕']]},
-  {nr:6,nieuw:['ie','l','ou','uu','g'],letters:'ie, l, ou, uu, g',woorden:[['mier',['m','ie','r'],'🐜'],['bal',['b','a','l'],'⚽'],['lamp',['l','a','m','p'],'💡'],['muur',['m','uu','r'],'🧱'],['vuur',['v','uu','r'],'🔥'],['wiel',['w','ie','l'],'🛞'],['hout',['h','ou','t'],'🪵']]},
+  {nr:6,nieuw:['ie','l','ou','uu','g'],letters:'ie, l, ou, uu, g',woorden:[['mier',['m','ie','r'],'🐜'],['bal',['b','a','l'],'⚽'],['lamp',['l','a','m','p'],'💡'],['muur',['m','uu','r'],'🧱'],['vuur',['v','uu','r'],'🔥'],['zout',['z','ou','t'],'🧂']]},
   {nr:7,nieuw:['au','ui','f','ei'],letters:'au, ui, f, ei',woorden:[['huis',['h','ui','s'],'🏠'],['muis',['m','ui','s'],'🐭'],['duim',['d','ui','m'],'👍'],['geit',['g','ei','t'],'🐐'],['trein',['t','r','ei','n'],'🚆'],['fiets',['f','ie','t','s'],'🚲'],['pauw',['p','au','w'],'🦚'],['fles',['f','l','e','s'],'🍾']]},
   {nr:8,nieuw:['ch','sch','ng','nk'],letters:'ch, sch, ng, nk',woorden:[['ring',['r','i','ng'],'💍'],['bank',['b','a','nk'],'🛋️'],['slang',['s','l','a','ng'],'🐍'],['schaap',['sch','aa','p'],'🐑'],['schoen',['sch','oe','n'],'👟'],['licht',['l','i','ch','t'],'🚦']]},
-  {nr:9,letters:'twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw',woorden:[['stoel',['s','t','oe','l'],'🪑'],['brief',['b','r','ie','f'],'✉️'],['slak',['s','l','a','k'],'🐌'],['kroon',['k','r','oo','n'],'👑'],['draak',['d','r','aa','k'],'🐉'],['spin',['s','p','i','n'],'🕷️'],['zwaan',['z','w','aa','n'],'🦢']]},
+  {nr:9,letters:'twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw',woorden:[['ster',['s','t','e','r'],'⭐'],['brief',['b','r','ie','f'],'✉️'],['slak',['s','l','a','k'],'🐌'],['kroon',['k','r','oo','n'],'👑'],['draak',['d','r','aa','k'],'🐉'],['spin',['s','p','i','n'],'🕷️'],['zwaan',['z','w','aa','n'],'🦢']]},
   {nr:10,letters:'twee medeklinkers achteraan: nd, lk, rd, rt, rk',woorden:[['hond',['h','o','n','d'],'🐕'],['melk',['m','e','l','k'],'🥛'],['wolk',['w','o','l','k'],'☁️'],['paard',['p','aa','r','d'],'🐴'],['hart',['h','a','r','t'],'❤️'],['vork',['v','o','r','k'],'🍴']]}
 ];
 const HOKJES=k=>`<span style="display:inline-flex;gap:4px;vertical-align:middle">${k.map(x=>`<span style="display:inline-block;min-width:1.7em;padding:2px 6px;border:2px solid currentColor;border-radius:6px;text-align:center;font-weight:700">${x}</span>`).join('')}</span>`;
@@ -1744,11 +1784,11 @@ LDS.slice(NIEUW_BLOK_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,12) });
 // Bij elke letter hoort een woord met een plaatje waarin je die klank duidelijk hoort. Het kind luistert (🔊) en tikt de letter.
 // Blok 1 t/m 7 = de letters tot het letterfeest; blok 8 (ch, sch, ng, nk) komt daarna.
 const SLEUTEL={i:['vis','🐟',['v','i','s'],'midden'],k:['kip','🐔',['k','i','p'],'begin'],m:['maan','🌙',['m','aa','n'],'begin'],s:['sok','🧦',['s','o','k'],'begin'],p:['pen','🖊️',['p','e','n'],'begin'],
-  aa:['kaas','🧀',['k','aa','s'],'midden'],r:['raam','🪟',['r','aa','m'],'begin'],e:['bed','🛏️',['b','e','d'],'midden'],v:['vos','🦊',['v','o','s'],'begin'],n:['neus','👃',['n','eu','s'],'begin'],
+  aa:['kaas','🧀',['k','aa','s'],'midden'],r:['rijst','🍚',['r','ij','s','t'],'begin'],e:['bed','🛏️',['b','e','d'],'midden'],v:['vos','🦊',['v','o','s'],'begin'],n:['neus','👃',['n','eu','s'],'begin'],
   t:['tent','⛺',['t','e','n','t'],'begin'],ee:['been','🦵',['b','ee','n'],'midden'],b:['bal','⚽',['b','a','l'],'begin'],oo:['boom','🌳',['b','oo','m'],'midden'],d:['deur','🚪',['d','eu','r'],'begin'],
   oe:['koe','🐄',['k','oe'],'eind'],z:['zon','☀️',['z','o','n'],'begin'],ij:['bij','🐝',['b','ij'],'eind'],h:['hoed','🎩',['h','oe','d'],'begin'],w:['wolk','☁️',['w','o','l','k'],'begin'],
   o:['sok','🧦',['s','o','k'],'midden'],a:['bal','⚽',['b','a','l'],'midden'],u:['bus','🚌',['b','u','s'],'midden'],j:['jas','🧥',['j','a','s'],'begin'],eu:['neus','👃',['n','eu','s'],'midden'],
-  ie:['mier','🐜',['m','ie','r'],'midden'],l:['lamp','💡',['l','a','m','p'],'begin'],ou:['hout','🪵',['h','ou','t'],'midden'],uu:['vuur','🔥',['v','uu','r'],'midden'],g:['geit','🐐',['g','ei','t'],'begin'],
+  ie:['mier','🐜',['m','ie','r'],'midden'],l:['lamp','💡',['l','a','m','p'],'begin'],ou:['zout','🧂',['z','ou','t'],'midden'],uu:['vuur','🔥',['v','uu','r'],'midden'],g:['geit','🐐',['g','ei','t'],'begin'],
   au:['pauw','🦚',['p','au','w'],'midden'],ui:['huis','🏠',['h','ui','s'],'midden'],f:['fiets','🚲',['f','ie','t','s'],'begin'],ei:['geit','🐐',['g','ei','t'],'midden']};
 Object.assign(SLEUTEL,{ch:['acht','8️⃣',['a','ch','t'],'midden'],sch:['schaap','🐑',['sch','aa','p'],'begin'],ng:['ring','💍',['r','i','ng'],'eind'],nk:['bank','🛋️',['b','a','nk'],'eind']});
 const KLINKER=new Set(['i','e','a','o','u','aa','ee','oo','uu','oe','ie','ij','ei','ui','eu','ou','au']);
@@ -1828,7 +1868,7 @@ WL(2,['Welke zin hoort bij 🐶⚽?|De hond speelt met een bal.|De hond eet een 
  'Welk woord hoort bij 🐸?|kikker|kokker|kakker|kieken']);
 WL(3,['Welk woord staat er? <b>on-be-leefd</b>|onbeleefd|onbekend|beleefd§Lees het hele woord, ook het eerste stukje on-.|onbelangrijk',
  'Welk woord staat er? <b>ver-jaar-dag</b>|verjaardag|verjaard|verdag|jaardag','Welk woord staat er? <b>sneeuw-pop-pen</b>|sneeuwpoppen|sneeuwpop§Er staat een meervoud.|sneeuwballen|poppenhuis',
- 'Welke zin hoort bij 🧑‍🍳🥞?|De kok bakt pannenkoeken in de keuken.|De kok bakt koekjes in de oven.|De kok eet pannenkoeken in de tuin.§Lees het werkwoord goed: bakt.|De kok koopt pannenkoeken in de winkel.',
+ 'Welke zin hoort bij 👨‍🍳🥞?|De kok bakt pannenkoeken in de keuken.|De kok bakt koekjes in de oven.|De kok eet pannenkoeken in de tuin.§Lees het werkwoord goed: bakt.|De kok koopt pannenkoeken in de winkel.',
  'Welk woord staat er? <b>ge-heim-zin-nig</b>|geheimzinnig|geheim|zinnig|gezellig','Welk woord staat er? <b>re-gen-boog</b>|regenboog|regenjas|boogschutter|regenen']);
 
 // ---------- Niveau 1 ----------
@@ -2143,17 +2183,28 @@ function wlWanneer(w){
 }
 function WOORDENLIJN(niv,soort,regels){
   const lijst=regels.map(x=>{ const [w,bet,zin,vak]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,vak} });
-  const gat=e=>esc(e.zin).replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
+  const gat=(e,z)=>esc(z||e.zin).replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
+  // drie zinnen per woord (l10b-woorden-context.js): de vraag kiest er één, zodat het woord in steeds een andere zin terugkomt
+  const ctx=e=>(typeof WL_CONTEXT!=='undefined'&&WL_CONTEXT[e.w])||null;
+  const zinnen=e=>[e.zin].concat(ctx(e)?ctx(e).zinnen:[]);
+  const vol=(z,w)=>z.replace('~',w);
   const vakTekst=e=>e.vak&&WL_VAK[e.vak]?` <span class="zacht klein">(${WL_VAK[e.vak]})</span>`:'';
   return L({id:`W${niv}.woordenlijn-${soort}`,niv,dom:'W',sub:'schooltaal',woordenlijn:true,lijst,
     naam:soort==='schooltaal'?'Woordenschat die blijft: schooltaalwoorden':'Woordenschat die blijft: vaktaal uit de zaakvakken',
     uitleg:soort==='schooltaal'
       ?'Schooltaalwoorden kom je in elk vak tegen, in opdrachten en in teksten. Lees de zin en zoek het woord dat precies past. Elk woord komt later nog een paar keer terug. Zo onthoud je het.'
       :'Vaktaal zijn de woorden van een vak, zoals aardrijkskunde, geschiedenis of natuur. Lees de zin en de betekenis goed. Elk woord komt later nog een paar keer terug. Zo onthoud je het.',
-    gen:r=>{ const e=wlKies(lijst,r); const modus=r.ja()?'zin':'bet'; const n=modus==='zin'?'w':'bet';
-      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).map(x=>x[n]))].slice(0,3); return {e,modus,f} },   // afleiders bij voorkeur uit hetzelfde vak
-    vraag:v=>v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(v.e.zin.replace('~',v.e.w))}</i>`,
-    opties:v=>v.modus==='zin'
+    gen:r=>{ const e=wlKies(lijst,r); const zs=zinnen(e); const z=r.pick(zs);
+      // "gebruik het woord": kies de zin waarin het woord goed past (Beck, McKeown & Kucan); alleen als er foute zinnen zijn
+      const modus=ctx(e)&&r.f()<1/3?'gebruik':(r.ja()?'zin':'bet');
+      if(modus==='gebruik') return {e,modus,z,goedZin:vol(r.pick(zs),e.w),f:ctx(e).fout.slice()};
+      const n=modus==='zin'?'w':'bet';
+      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders bij voorkeur uit hetzelfde vak
+    vraag:v=>v.modus==='gebruik'?`In welke zin is <b>${esc(v.e.w)}</b> goed gebruikt?${vakTekst(v.e)}`
+      :v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e,v.z)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(vol(v.z||v.e.zin,v.e.w))}</i>`,
+    opties:v=>v.modus==='gebruik'
+      ?[[esc(v.goedZin),true]].concat(v.f.map(z=>[esc(z),false,`In deze zin klopt "${esc(v.e.w)}" niet. Het woord betekent: ${esc(HB(v.e.bet))}.`,'woord']))
+      :v.modus==='zin'
       ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Zoek het woord met deze betekenis. ${esc(v.e.bet.charAt(0).toUpperCase()+v.e.bet.slice(1))}.`,'woord']))
       :[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'])),
     antw:v=>v.e.w,
@@ -2165,7 +2216,7 @@ function WOORDENLIJN(niv,soort,regels){
 // open vraag: altijd de zin met de open plek (bij 'wat betekent' kun je niet typen)
 const _maakItemWl=maakItem;
 maakItem=function(id,opt={}){ const it=_maakItemWl(id,opt); const ld=LD[id];
-  if(ld&&ld.woordenlijn&&it.vorm==='open'&&it.v.modus!=='zin'){ it.v=Object.assign({},it.v,{modus:'zin'}); it.vraag=ld.vraag(it.v) }
+  if(ld&&ld.woordenlijn&&it.vorm==='open'&&it.v.modus!=='zin'){ it.v=Object.assign({},it.v,{modus:'zin'}); if(!it.v.z) it.v.z=it.v.e.zin; it.vraag=ld.vraag(it.v) }
   return it };
 // na elk antwoord: de planning van dit woord bijwerken (niet bij koppelen: daar zitten vier woorden in)
 const _verwerkWl=verwerk;
@@ -2463,6 +2514,274 @@ WOORDENLIJN(12,'vaktaal',[
 ]);
 // uitbreiding: bij bestaande accounts tellen deze leerdoelen pas mee als ze geoefend zijn (voortgang zakt niet)
 LDS.slice(NIEUW_WL_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,19) });
+
+// ===== Woordenlijn: elk woord in drie zinnen + "gebruik het woord" (grote ronde 22-12-2026, advies Taal 4.4) =====
+// Robuuste woordenschatinstructie (Beck, McKeown & Kucan): een woord beklijft pas na herhaald, rijk gebruik in verschillende contexten.
+// Per woord twee extra zinnen (samen met de zin uit l10-woordenlijn.js zijn dat er drie) en twee zinnen waarin het woord
+// NIET goed gebruikt is. Nieuwe vraagsoort "gebruik het woord": kies de zin waarin het woord goed past.
+// Eerste deel: niveau 3-6 (groep 5-8); niveau 7-12 staat in l10c-woorden-context-vo.js. Leesnorm: niveau 3-4 hoogstens 12 en niveau 5-6 hoogstens 15 woorden per zin.
+// Regel: 'woord|zin 2 met ~|zin 3 met ~|foute zin|foute zin'. In de foute zinnen staat het woord voluit.
+const WL_CONTEXT={};
+function WL_CTX(regels){ regels.forEach(x=>{ const [w,z2,z3,f1,f2]=x.split('|').map(y=>(y||'').trim()); WL_CONTEXT[w]={zinnen:[z2,z3],fout:[f1,f2]} }) }
+WL_CTX([
+ // ---------- niveau 3 (groep 5) ----------
+ 'oorzaak|Wat is de ~ van de lange file?|Een lekke band was de ~ van het ongeluk.|De oorzaak van de regen was dat de straat nat werd.|Ik heb een nieuwe oorzaak gekocht in de winkel.',
+ 'gevolg|Door de sneeuw kwam de bus te laat. Dat was het ~.|Je hebt slecht geslapen. Het ~ is dat je nu moe bent.|Het gevolg van de natte straat was de regen.|Mijn gevolg heet Bram en hij is acht jaar.',
+ 'overeenkomst|Een ~ tussen een bal en een sinaasappel: ze zijn allebei rond.|Zoek een ~ tussen de boeken: wat hebben ze allebei?|Een overeenkomst tussen dag en nacht: het is allebei donker.|Ik eet elke ochtend een overeenkomst met jam.',
+ 'verschil|Zie jij het ~ tussen deze twee tekeningen?|Een ~ tussen een hond en een kat: een hond blaft.|Het verschil tussen twee gelijke knikkers is hun kleur.|Ik zet een verschil op mijn hoofd tegen de zon.',
+ 'onderwerp|Het ~ van mijn spreekbeurt is de olifant.|Over welk ~ gaat jouw werkstuk?|Het onderwerp van een tekst is het aantal woorden.|Ik fiets op mijn onderwerp naar school.',
+ 'voorbeeld|Een hond is een ~ van een zoogdier.|De juf doet het eerst voor als ~.|Een tafel is een voorbeeld van een dier.|Mijn voorbeeld heeft een lekke band.',
+ 'kenmerk|Een ~ van een zebra is dat hij strepen heeft.|Een ~ van de winter is dat het vroeg donker is.|Een kenmerk van een vis is dat hij veren heeft.|Ik drink een kenmerk melk bij het ontbijt.',
+ 'volgorde|Leg de kaarten in de goede ~.|De ~ van de letters is a, b, c.|De volgorde van de appel is rood.|Mijn volgorde blaft als er iemand aanbelt.',
+ 'samenvatting|Lees de ~ achter op het boek.|Schrijf een ~ van drie zinnen.|De samenvatting is langer dan het hele boek.|Ik doe een samenvatting op mijn brood.',
+ 'mening|Wat is jouw ~ over de nieuwe film?|Iedereen mag een eigen ~ hebben.|Een mening kun je meten met een liniaal.|Ik heb een mening gebakken voor oma.',
+ 'feit|Het is een ~ dat water bij nul graden bevriest.|Een ~ kun je opzoeken en nagaan.|Het is een feit dat pizza het lekkerste eten is.|Ik heb een feit op mijn fiets gezet.',
+ 'uitleggen|De juf gaat de som nog een keer ~.|Kun jij ~ hoe dit spel werkt?|Ik ga mijn tanden uitleggen voor het slapengaan.|De hond gaat in zijn mand uitleggen.',
+ 'provincie|Groningen is een ~ in het noorden.|Noord-Holland is een ~ met veel water.|Amsterdam is een provincie van Nederland.|Ik drink een provincie appelsap.',
+ 'dijk|We fietsen boven op de ~ langs het water.|De ~ houdt het water van de zee tegen.|De dijk zorgt dat het water het land in stroomt.|Ik heb een dijk in mijn etui.',
+ 'rivier|Over de ~ ligt een lange brug.|Een ~ stroomt naar de zee.|De rivier staat stil in een klein bakje.|Ik smeer een rivier op mijn boterham.',
+ 'kaart|Zoek je dorp op de ~.|Met een ~ vind je de weg.|De kaart van mijn fiets is lek.|Ik trek een kaart aan omdat het koud is.',
+ 'ridder|De ~ reed op zijn paard naar het kasteel.|Een ~ vocht met een zwaard.|Een ridder is een soort vis in de zee.|Ik eet een ridder met kaas.',
+ 'kasteel|De koning keek vanaf de toren van zijn ~.|Het ~ had dikke muren tegen de vijand.|Een kasteel is een klein tentje voor op de camping.|Het kasteel blaft naar de postbode.',
+ 'eeuw|Een ~ duurt honderd jaar.|Dit huis is meer dan een ~ oud.|Een eeuw duurt tien minuten.|Ik eet een eeuw bij het ontbijt.',
+ 'museum|In het ~ zie je oude schilderijen.|We gingen met de klas naar een ~ over treinen.|In het museum koop je brood en melk.|Mijn museum zwemt in de vijver.',
+ 'zoogdier|Een koe is een ~.|Een ~ drinkt melk bij de moeder als het jong is.|Een kip is een zoogdier, want hij legt eieren.|Ik bouw een zoogdier van lego.',
+ 'seizoen|De herfst is het ~ van vallende blaadjes.|In welk ~ is het het warmst?|Een seizoen duurt één uur.|Ik heb een seizoen in mijn schooltas.',
+ 'wortel|De ~ zit onder de grond.|Een boom heeft een lange ~.|De wortel van de bloem zit bovenaan.|Mijn wortel zingt een liedje.',
+ 'omtrek|De ~ van het vierkant is 20 centimeter.|Loop eens om het veld en meet de ~.|De omtrek van het plein is het gras in het midden.|Ik eet een omtrek met appelmoes.',
+ // ---------- niveau 4 (groep 6) ----------
+ 'toelichten|Wil je je tekening even ~?|De meester gaat de regels nog ~.|Ik ga mijn fiets toelichten met water.|De kat wil op de bank toelichten.',
+ 'bewering|Is deze ~ waar of niet waar?|Hij zegt dat haaien nooit slapen. Is die ~ waar?|Ik heb een bewering in mijn drinkbeker.|De bewering rende hard naar huis.',
+ 'conclusie|Wat is jouw ~ na het onderzoek?|De ~ staat aan het eind van het verslag.|Een conclusie trek je voordat je iets hebt onderzocht.|Ik heb een conclusie gekocht bij de bakker.',
+ 'informatie|In de folder staat veel ~.|Waar vind je ~ over dinosaurussen?|Ik heb informatie op mijn knie gevallen.|De informatie zwemt in de zee.',
+ 'bron|Een boek kan een goede ~ zijn.|Noem de ~ van je informatie.|Mijn bron is de kleur van mijn jas.|Ik doe mijn bron in de wasmachine.',
+ 'tabel|Kijk in de ~ hoeveel kinderen er in groep 6 zitten.|Maak een ~ met de temperatuur per dag.|In de tabel lees je een spannend verhaal.|We eten aan de tabel in de keuken.',
+ 'alinea|Na een witregel begint een nieuwe ~.|Begin een nieuwe ~ bij een nieuw deel.|Een alinea is één letter.|Ik draag een warme alinea in de winter.',
+ 'kopje|Lees eerst het ~ boven de tekst.|Onder elk ~ staat een stukje over één onderwerp.|Het kopje staat onderaan, na de tekst.|Mijn kopje rent achter de bal aan.',
+ 'eigenschap|Eerlijkheid is een mooie ~.|Een ~ van glas is dat het doorzichtig is.|Een eigenschap van ijs is dat het heet is.|Ik eet een eigenschap met pindakaas.',
+ 'ontstaan|Zo is de berg ~.|Hoe is dit meertje ~?|Ik ben gisteren mijn fiets ontstaan.|De bus gaat om acht uur ontstaan.',
+ 'ontwikkeling|De ~ van baby tot peuter gaat snel.|Je ziet de ~ van het kuiken in het ei.|De ontwikkeling van mijn fiets is blauw.|Ik heb een ontwikkeling in mijn tas.',
+ 'schatten|Hoeveel kinderen staan op het plein? Probeer te ~.|Ik ga ~ hoe lang de gang is.|Ik ga mijn tanden schatten met een tandenborstel.|We schatten precies 314 kinderen, want we hebben ze geteld.',
+ 'polder|In de ~ ligt het land lager dan het water.|Een ~ moet droog gehouden worden.|Een polder is een berg van stenen.|Ik drink een polder chocolademelk.',
+ 'gemaal|Het ~ pompt dag en nacht water weg.|Zonder ~ zou de polder vollopen.|Het gemaal pompt water de polder in.|Ik eet een gemaal met kaas.',
+ 'grens|Bij de ~ staat een bord met België erop.|De ~ tussen twee landen zie je op de kaart.|De grens is een land met een eigen koning.|Ik zet een grens op mijn hoofd.',
+ 'legenda|Kijk in de ~ wat een groene vlek betekent.|De ~ staat vaak in een hoek van de kaart.|In de legenda lees je een sprookje over een draak.|Ik doe een legenda aan mijn fiets.',
+ 'hunebed|Een ~ is heel oud.|Bij het ~ liggen grote zwerfstenen.|In het hunebed wonen nu mensen.|Ik heb een nieuw hunebed in mijn kamer.',
+ 'monnik|De ~ woonde in een klooster.|De ~ bad elke ochtend in de kerk.|De monnik woonde in een flat met zijn vrouw en kinderen.|Ik eet een monnik als toetje.',
+ 'tijdlijn|Zet de jaartallen op de ~.|Op de ~ van mijn leven staat mijn geboorte helemaal links.|Op de tijdlijn staan de steden van Nederland.|Ik bind een tijdlijn om mijn pols.',
+ 'archeoloog|Een ~ graaft heel voorzichtig.|Een ~ werkt met een kwast en een schepje.|De archeoloog bouwt nieuwe huizen.|Ik eet een archeoloog met jam.',
+ 'skelet|Het ~ van de dinosaurus staat in het museum.|Je ~ bestaat uit meer dan tweehonderd botten.|Het skelet zit buiten op je huid.|Ik drink een skelet sinaasappelsap.',
+ 'verdampen|In de zomer gaat het water snel ~.|Als water kookt, gaat het ~.|Water gaat verdampen als je het in de vriezer zet.|Ik ga mijn fiets verdampen.',
+ 'voedselketen|Plant, rups, vogel: dat is een ~.|In een ~ eet het ene dier het andere.|In de voedselketen eet het gras de koe op.|Ik draag een voedselketen om mijn nek.',
+ 'oppervlakte|De ~ van de tafel is één vierkante meter.|Hoe groot is de ~ van het schoolplein?|De oppervlakte van het plein meet je in liters.|Ik eet een oppervlakte met appelmoes.',
+ // ---------- niveau 5 (groep 7) ----------
+ 'argument|Geef een ~ voor je mening.|Een sterk ~ voor een fietsstraat is dat die veiliger is.|Een argument is een vraag die je aan de juf stelt.|Ik heb een argument in mijn fietstas gestopt.',
+ 'standpunt|Mijn ~ is dat er meer bomen moeten komen.|Leg je ~ uit met argumenten.|Mijn standpunt is dat ik in groep zeven zit.|Ik stap op het standpunt van de bus.',
+ 'hoofdgedachte|Schrijf de ~ van de tekst in één zin op.|De ~ is het belangrijkste wat de schrijver zegt.|De hoofdgedachte is een klein detail uit de tekst.|Ik zet mijn hoofdgedachte op als het regent.',
+ 'verband|Zie je het ~ tussen regen en paddenstoelen?|Er is een ~ tussen oefenen en beter worden.|Er is een verband tussen mijn schoenmaat en het weer.|Ik doe een verband om mijn boterham.',
+ 'invloed|De maan heeft ~ op eb en vloed.|Vrienden hebben ~ op wat je leuk vindt.|De kleur van mijn pen heeft invloed op het weer.|Ik drink een glas invloed.',
+ 'onderzoek|We doen ~ naar het weer in onze stad.|Uit ~ blijkt dat bewegen gezond is.|Voor mijn onderzoek heb ik niets gevraagd of gemeten.|Ik smeer onderzoek op mijn brood.',
+ 'vergelijking|Uit de ~ tussen trein en bus blijkt: de trein is sneller.|Maak een ~ tussen twee fietsen voor je er een koopt.|In de vergelijking noem ik alleen de bus.|Ik draag een vergelijking op mijn hoofd.',
+ 'gegevens|We verzamelen ~ over het weer.|De ~ staan in de grafiek.|De gegevens van de meting zijn mijn mening.|Ik eet gegevens met saus.',
+ 'opsomming|Maak een ~ van wat je meeneemt op kamp.|"Rood, wit en blauw" is een ~.|"Ik ga naar huis" is een opsomming.|De opsomming blaft naar de kat.',
+ 'veronderstelling|Mijn ~ is dat de plant groeit in het licht.|Test je ~ met een proefje.|Het is een veronderstelling dat twee plus twee vier is.|Ik fiets op mijn veronderstelling.',
+ 'beschrijving|Geef een ~ van je lievelingsdier.|In de ~ staat hoe de dader eruitzag.|Een beschrijving is een tekening zonder woorden.|Ik zet een beschrijving op tafel om uit te drinken.',
+ 'uitzondering|Je schrijft dit woord met een c: dat is een ~.|Elke regel heeft wel een ~.|Een uitzondering is iets wat altijd zo gaat.|Ik eet een uitzondering bij de lunch.',
+ 'klimaat|Het ~ in de woestijn is heet en droog.|Door het ~ kun je hier geen bananen kweken.|Het klimaat van vandaag is zonnig.|Ik doe klimaat in mijn thee.',
+ 'bevolking|De ~ van het dorp groeit.|Een groot deel van de ~ woont in de stad.|De bevolking van het bos bestaat uit bomen.|Ik heb een bevolking gekocht om op te schrijven.',
+ 'haven|In de ~ liggen veel schepen.|Het schip vaart de ~ binnen.|In de haven landen vliegtuigen.|Ik doe haven in mijn soep.',
+ 'delta|In een ~ splitst de rivier zich.|De ~ ligt waar de rivier de zee in stroomt.|De delta ligt bij de bron van de rivier in de bergen.|Ik schrijf met een delta.',
+ 'handel|Vroeger dreef Nederland ~ met verre landen.|In de haven is veel ~.|De handel van de boom groeit in de lente.|Ik slaap in een handel.',
+ 'kolonie|Indonesië was vroeger een ~ van Nederland.|Een ~ werd bestuurd vanuit een ander land.|Een kolonie bestuurt zichzelf zonder ander land.|Ik eet een kolonie met hagelslag.',
+ 'opstand|De boeren kwamen in ~ tegen de heer.|Na de ~ kreeg het volk meer rechten.|Bij een opstand gaat iedereen rustig zitten.|Ik draag een opstand als het regent.',
+ 'republiek|In een ~ is geen koning de baas.|De ~ had een raad die het land bestuurde.|In een republiek erft de zoon van de koning de troon.|Ik eet een republiek met friet.',
+ 'fotosynthese|Voor ~ heeft een plant licht nodig.|Bij ~ maakt een plant zuurstof.|Bij fotosynthese maakt een plant een foto.|Ik doe fotosynthese in mijn rugtas.',
+ 'kringloop|Glas gaat in een ~: oud glas wordt nieuw glas.|De ~ van het water stopt nooit.|In een kringloop gebeurt alles maar één keer.|Ik eet een kringloop met kaas.',
+ 'geleider|IJzer is een goede ~ van warmte.|Een ~ laat stroom doorgaan.|Plastic is een goede geleider van stroom.|Ik zing een geleider met de klas.',
+ 'breuk|Een half is een ~.|Bij een ~ heb je een teller en een noemer.|Een breuk is altijd een heel getal.|Ik zet een breuk op mijn fiets.',
+ // ---------- niveau 6 (groep 8) ----------
+ 'analyseren|Om de fout te vinden, gaan we elke stap apart ~.|Een scheikundige gaat het water in het lab ~.|Ik ga mijn fiets analyseren met een emmer water.|Analyseren betekent snel iets afmaken zonder na te denken.',
+ 'interpreteren|Mama fronst. Hoe moet ik die blik ~?|Je kunt dit gedicht op twee manieren ~.|Ik ga mijn schoenen interpreteren.|De hond gaat in zijn mand interpreteren.',
+ 'motiveren|Kun je je keuze ~?|Bij een betoog moet je je standpunt ~.|Ik ga mijn boterham motiveren met kaas.|Motiveren betekent iets zeggen zonder reden.',
+ 'samenhang|In een goed verhaal is er ~ tussen begin, midden en eind.|In een tekst zonder ~ springt de schrijver van de hak op de tak.|Er is samenhang als elke zin over iets anders gaat.|Ik heb samenhang op mijn knie geplakt.',
+ 'doelgroep|Dit boek is voor kinderen van acht. Zij zijn de ~.|Schrijf in woorden die bij je ~ passen.|De doelgroep van een boek is het aantal bladzijden.|Ik scoor een doelgroep bij voetbal.',
+ 'tekstdoel|Een recept heeft als ~ dat je iets kunt maken.|Bepaal eerst het ~ van de tekst.|Het tekstdoel van een verhaal is het aantal bladzijden.|Ik eet een tekstdoel bij de lunch.',
+ 'objectief|Een nieuwsbericht moet ~ zijn.|Probeer ~ te vertellen wat er gebeurde.|Ik vind het objectief de mooiste film ooit.|De objectief rent over het schoolplein.',
+ 'relevant|Dit plaatje is niet ~ voor je werkstuk.|Een ~ voorbeeld past bij het onderwerp.|Mijn lievelingskleur is relevant voor een werkstuk over vulkanen.|Ik zet de relevant in de koelkast.',
+ 'gebeurtenis|Wat was de leukste ~ van de schoolreis?|Schrijf over een ~ van vorige week.|Een gebeurtenis is een gebouw in de stad.|Ik doe een gebeurtenis in mijn etui.',
+ 'hoofdzaak|Wat is de ~ en wat is bijzaak?|Vertel alleen de ~, niet alle details.|De hoofdzaak is een klein detail.|Ik heb een hoofdzaak op mijn kamer.',
+ 'definitie|Zoek de ~ op in het woordenboek.|Een goede ~ is kort en precies.|De definitie van een woord is hoe je het spelt.|Ik zwem in een definitie.',
+ 'criterium|Een ~ voor een goede presentatie is dat je duidelijk praat.|Aan welk ~ moet je tekst voldoen?|Een criterium is een vraag zonder antwoord.|Ik drink een criterium limonade.',
+ 'continent|Europa is een ~.|Op welk ~ ligt Brazilië?|Nederland is een continent.|Ik draag een continent om mijn nek.',
+ 'evenaar|De ~ loopt door Afrika en Zuid-Amerika.|Hoe dichter bij de ~, hoe warmer.|Bij de evenaar is het het koudst van de wereld.|Ik eet een evenaar met appelmoes.',
+ 'export|De ~ van kaas is belangrijk voor Nederland.|Bij ~ gaan spullen naar het buitenland.|Bij export koop je spullen uit het buitenland.|Ik doe export op mijn wond.',
+ 'vluchteling|De ~ vond een nieuw thuis in Nederland.|Een ~ is op zoek naar een veilig land.|Een vluchteling gaat op vakantie omdat hij dat leuk vindt.|Ik eet een vluchteling met kaas.',
+ 'bezetting|Tijdens de ~ was eten op de bon.|Na vijf jaar ~ kwam de bevrijding.|De bezetting begon in 1945 met de bevrijding.|Ik draag een bezetting op mijn hoofd.',
+ 'verzet|Het ~ maakte geheime kranten.|Mensen in het ~ liepen groot gevaar.|Het verzet hielp de bezetter.|Ik eet verzet bij het ontbijt.',
+ 'grondwet|In de ~ staat dat iedereen gelijk is.|De ~ is de belangrijkste wet.|De grondwet is een regel voor het voetbalveld.|Ik plant een grondwet in de tuin.',
+ 'industrialisatie|Door de ~ kwamen er veel fabrieken.|De ~ begon met de stoommachine.|Tijdens de industrialisatie verdwenen alle machines.|Ik eet een industrialisatie met jam.',
+ 'organisme|Een paddenstoel is een ~.|Elk ~ heeft voedsel nodig.|Een steen is een organisme.|Ik schrijf met een organisme.',
+ 'energie|Een auto heeft ~ nodig om te rijden.|Na het eten heb ik weer ~.|Energie is een soort steen.|Ik draag mijn energie in een rugtas naar school.',
+ 'zwaartekracht|Door de ~ blijf je op de grond staan.|Op de maan is de ~ kleiner.|Door de zwaartekracht vliegt een bal vanzelf omhoog.|Ik eet zwaartekracht met een lepel.',
+ 'percentage|Het ~ leerlingen dat fietst, is 70 procent.|Een ~ van 25 is een kwart.|Een percentage van 100 is de helft.|Ik doe een percentage in mijn thee.'
+]);
+
+// ===== Woordenlijn voortgezet onderwijs: elk woord in drie zinnen + "gebruik het woord" (vervolg grote ronde 22-12-2026) =====
+// Tweede deel van l10b-woorden-context.js: niveau 7-12 (klas 1-6), 144 woorden (schooltaal + vaktaal).
+// Leesnorm VO: hoogstens 20 woorden per zin. Regel: 'woord|zin 2 met ~|zin 3 met ~|foute zin|foute zin'.
+// Bijvoeglijke naamwoorden staan in de open plek zonder buigings-e (bijvoorbeeld "is ~" of "een ~ oordeel"), zodat het woord letterlijk past.
+WL_CTX([
+ // ---------- niveau 7 (klas 1) ----------
+ 'aspect|Het financiële ~ van de keuze is belangrijk: wat kost het?|Bekijk elk ~ van het probleem voordat je beslist.|Het aspect van de tafel is van hout gemaakt.|Een aspect is een vraag die je aan een deskundige stelt.',
+ 'consequentie|Wie spiekt, moet de ~ dragen: de toets telt niet mee.|Denk na over de ~ van je keuze voordat je kiest.|De consequentie van de regen was de donkere wolk ervoor.|Uit consequentie voor haar moeder ruimde ze elke dag haar kamer op.',
+ 'relatie|De onderzoekers zochten de ~ tussen sporten en cijfers.|Mijn ~ met mijn buurjongen is goed: we zijn vrienden.|Een relatie is een soort fiets met drie wielen.|De relatie tussen de twee steden is honderd kilometer.',
+ 'functie|Wat is de ~ van dit knopje op de afstandsbediening?|De ~ van de wortels is water opnemen.|De functie van een fiets is dat hij blauw is.|Zij heeft de functie van de toets met een negen gehaald.',
+ 'structuur|Een duidelijke ~ maakt je tekst makkelijker te lezen.|De ~ van een blad zie je goed onder de microscoop.|De structuur van een tekst is het lettertype dat je kiest.|De structuur van het weer was vandaag zonnig en warm.',
+ 'variëren|De prijzen in de kantine ~ per dag.|Je kunt je zinnen laten ~ door ze anders te beginnen.|Elke dag is het precies hetzelfde: de dagen variëren.|Om het water te variëren, zette hij de waterkoker aan.',
+ 'betrouwbaar|Een vriend die ~ is, houdt zich aan zijn afspraken.|Een anonieme reactie op internet is niet altijd ~.|Hij liegt altijd, dus hij is erg betrouwbaar.|Het pakketje was zo betrouwbaar dat hij het niet kon optillen.',
+ 'concreet|Geef een ~ voorbeeld, dan begrijp ik het beter.|Een ~ doel is: elke dag tien minuten lezen.|Zijn plan was heel concreet: "Ik doe later wel iets."|Hij las het boek heel concreet: hij sloeg de helft van de bladzijden over.',
+ 'benadrukken|Met vet gedrukte woorden kun je iets ~.|De docent wilde ~ dat de toets morgen is.|Om iets te benadrukken, zeg je het zo zacht en snel mogelijk.|Ze wilde de knop benadrukken, dus ze drukte er twee keer op.',
+ 'context|Zonder ~ begrijp je een losse zin soms verkeerd.|In deze ~ betekent bank een plek om op te zitten.|De context van een woord is hoeveel letters het heeft.|Ik heb de context van mijn telefoon opgeladen.',
+ 'deelvraag|Elke ~ krijgt een eigen alinea in je verslag.|Begin je onderzoek met de eerste ~.|Een deelvraag is een vraag die je nooit hoeft te beantwoorden.|Bij de deelvraag van de pizza kreeg iedereen een stuk.',
+ 'tegenargument|Noem in je betoog ook een ~ en weerleg het.|Een sterk ~ maakt de discussie spannender.|Een tegenargument is een reden vóór je eigen standpunt.|Een tegenargument is het slot van een betoog, waarin je alles samenvat.',
+ 'landschap|Het ~ in Drenthe heeft veel bossen en heide.|Vanaf de dijk heb je een mooi uitzicht over het ~.|Het landschap van een stad is het aantal inwoners.|Het landschap is de wet die bepaalt waar je mag bouwen.',
+ 'verstedelijking|Door ~ is er minder ruimte voor boerenland.|De ~ in Nederland gaat al meer dan honderd jaar door.|Door verstedelijking gaan steeds meer mensen op het platteland wonen.|Door verstedelijking werd de oude straatlantaarn vervangen door een nieuwe.',
+ 'erosie|Bomen op een helling gaan ~ tegen.|Door ~ van de kust verdwijnt er elk jaar wat strand.|Erosie is het groeien van een berg door de regen.|Erosie is een ander woord voor een aardbeving.',
+ 'breedtegraad|Op een hoge ~ zijn de winters lang en koud.|Kijk in de atlas op welke ~ Madrid ligt.|De breedtegraad zegt hoe breed een rivier is.|De breedtegraad geeft aan hoe ver een plaats ten oosten of westen van Greenwich ligt.',
+ 'leenstelsel|In het ~ was de koning de hoogste heer.|Een leenman in het ~ beloofde zijn heer trouw.|In het leenstelsel leende je boeken uit de bibliotheek.|In het leenstelsel kreeg een ridder land zonder er iets voor terug te doen.',
+ 'farao|Een ~ werd na zijn dood gemummificeerd.|De Egyptenaren zagen de ~ als een god.|De farao was de koning van het oude Rome.|Een farao is een piramide waarin een koning begraven ligt.',
+ 'democratie|In een ~ mag je vrij je mening zeggen.|Bij een ~ horen eerlijke verkiezingen.|In een democratie beslist één koning alles alleen.|Democratie betekent dat alle mensen in een land precies even rijk zijn.',
+ 'Reformatie|Door de ~ ontstonden de protestantse kerken.|De ~ begon in 1517 in Duitsland.|De Reformatie was een oorlog tussen Egypte en Rome.|Na de Reformatie van de keuken was alles nieuw en schoon.',
+ 'cel|Onder de microscoop zie je in een ~ van het blad vaak een kern.|Een plant groeit onder andere doordat een ~ zich in tweeën deelt.|Een cel is zo groot als een voetbal.|Onder de microscoop zag ze één cel: een hele kikker.',
+ 'ecosysteem|Een bos is een ~ met bomen, dieren en schimmels.|Als één soort verdwijnt, verandert het hele ~.|Een ecosysteem is een computerprogramma voor school.|Mijn moeder heeft een nieuw ecosysteem voor de verwarming laten plaatsen.',
+ 'massa|De ~ van deze zak suiker is één kilogram.|Een olifant heeft een grote ~.|De massa van een voorwerp meet je in meters.|Op de maan is je massa zes keer zo klein als op aarde.',
+ 'verhouding|Op de kaart is de ~ één centimeter op één kilometer.|In deze klas is de ~ tussen jongens en meisjes één op één.|Een verhouding is het verschil tussen een appel en een fiets.|De verhouding van de klas begint om half negen.',
+ // ---------- niveau 8 (klas 2) ----------
+ 'hypothese|Na het experiment bleek de ~ niet te kloppen.|Schrijf eerst een ~ op en test die daarna.|Een hypothese is de uitkomst die al vaststaat na het onderzoek.|Mijn ouders sloten een hypothese af bij de bank om een huis te kopen.',
+ 'methode|Met deze ~ leer je woordjes sneller.|Beschrijf in je verslag welke ~ je hebt gebruikt.|De methode van een onderzoek is de uitslag aan het eind.|De methode van deze broek is dit jaar heel populair.',
+ 'resultaat|Het ~ van de wedstrijd was een gelijkspel: 2-2.|Na veel oefenen zag ze eindelijk ~.|Het resultaat van een onderzoek bedenk je voordat je begint.|Het resultaat van onze reis is Parijs: daar gaan we heen.',
+ 'evalueren|Na de werkweek ~ we samen met de mentor.|Het is slim om je planning elke week te ~.|Evalueren betekent dat je iets nooit meer bekijkt.|Bij brand moeten alle leerlingen snel het gebouw evalueren.',
+ 'formuleren|Het is lastig om je gevoel goed te ~.|Kun je de opdracht in je eigen woorden ~?|Formuleren is iets met je handen bouwen van klei.|Hij ging het formulier formuleren: hij vulde zijn naam en adres in.',
+ 'illustreren|Met een grafiek kun je de groei goed ~.|Ze gebruikte een foto om haar verhaal te ~.|Illustreren betekent dat je iets geheim houdt.|Na de ruzie ging hij illustreren: hij liep boos weg.',
+ 'impliciet|De boodschap is ~: je moet zelf tussen de regels lezen.|Ze zei niet dat ze boos was, maar haar korte antwoorden maakten het ~ duidelijk.|De regel is impliciet: hij staat letterlijk in het reglement.|Impliciet betekent dat iets heel belangrijk is.',
+ 'expliciet|De docent zei ~ dat telefoons in de tas moeten.|Hij zei ~ tegen haar: "Het is verboden om hier te filmen."|Hij zei het expliciet: hij liet het alleen merken met een blik.|Expliciet betekent dat iets heel lang duurt.',
+ 'nuanceren|Een goede schrijver kan zijn standpunt ~: hij schrijft "vaak" in plaats van "altijd".|Ze wilde haar harde woorden later ~.|Nuanceren is iets zo zwart-wit mogelijk zeggen.|Door de regen moesten we de schoolreis nuanceren.',
+ 'subjectief|Mijn mening over die film is ~: iemand anders vindt hem misschien saai.|Smaak is altijd ~: wat jij lekker vindt, vindt een ander vies.|Een thermometer geeft een subjectief getal dat voor iedereen hetzelfde is.|Subjectief is het onderwerp van de zin.',
+ 'toepassen|Kun je de formule ~ op deze nieuwe som?|Regels kennen is makkelijker dan ze ~.|Toepassen is iets leren en het daarna nooit gebruiken.|Hij ging de jas toepassen in de winkel, maar hij was te klein.',
+ 'prioriteit|Veiligheid heeft altijd ~.|De toets van morgen krijgt de hoogste ~.|Prioriteit krijgt de taak die het minst belangrijk is.|Bij de prioriteit na de wedstrijd kreeg de winnaar een beker.',
+ 'migratie|Door ~ spreken veel kinderen in Nederland thuis nog een andere taal.|Door ~ naar de stad wonen er minder mensen op het platteland.|Bij migratie blijven alle mensen precies waar ze geboren zijn.|Door migratie had hij elke ochtend vreselijke hoofdpijn.',
+ 'globalisering|Door ~ kun je in elke stad dezelfde winkels vinden.|Internet heeft de ~ versneld.|Door globalisering handelen landen steeds minder met elkaar.|Door globalisering werd de aardbol in de klas mooi rond.',
+ 'infrastructuur|Na de overstroming was de ~ zwaar beschadigd.|De gemeente investeert in ~ zoals fietspaden.|Infrastructuur zijn de dieren die in een gebied leven.|De infrastructuur van het verhaal was spannend en goed geschreven.',
+ 'aardplaat|Japan ligt op de rand van een ~.|Een ~ beweegt maar een paar centimeter per jaar.|Een aardplaat is een bord waar je van eet in de tuin.|Een aardplaat schuift elk jaar wel honderd kilometer op.',
+ 'Verlichting|Volgens de ~ moest je zelf nadenken in plaats van alles te geloven.|Tijdens de ~ schreef Montesquieu over de scheiding van machten.|De Verlichting was een periode zonder boeken en zonder wetenschap.|De Verlichting begon pas na de Tweede Wereldoorlog.',
+ 'revolutie|Na de ~ werd de koning afgezet.|De industriële ~ veranderde hoe mensen werkten.|Een revolutie is een kleine verandering die niemand merkt.|Op de revolutie van de bank staat hoeveel geld je hebt.',
+ 'imperialisme|Door het ~ breidde Groot-Brittannië rond 1900 zijn rijk sterk uit.|Kritiek op het ~ groeide in de twintigste eeuw.|Imperialisme is het vrijlaten van alle koloniën.|Imperialisme is het meten van lengtes in inches en voeten.',
+ 'propaganda|Tijdens de oorlog zag je in elke straat affiches met ~.|De ~ liet alleen de goede kant van de leider zien.|Propaganda is eerlijke informatie met alle kanten van een verhaal.|Ik schreef mijn huiswerk voor morgen in mijn propaganda.',
+ 'erfelijkheid|Bij ~ spelen genen een grote rol.|Door ~ hebben broers en zussen vaak dezelfde haarkleur.|Erfelijkheid is wat je leert op school.|Uit erfelijkheid vertelde hij altijd de waarheid.',
+ 'molecuul|Een ~ is te klein om met het blote oog te zien.|Elk ~ van een stof is opgebouwd uit atomen.|Een molecuul is zo groot als een voetbal.|Een molecuul water bestaat uit één waterstofatoom en twee zuurstofatomen.',
+ 'dichtheid|Goud heeft een veel grotere ~ dan aluminium.|De ~ van lood is erg groot.|De dichtheid van een voorwerp is hoe hard het kan rennen.|De dichtheid van de winkel was om zes uur: toen ging de deur op slot.',
+ 'variabele|In y = 4x + 1 kun je voor de ~ x elk getal invullen.|Geef de ~ een letter, bijvoorbeeld x.|Een variabele is een getal dat nooit kan veranderen.|In de formule a = 3 + 4 is 4 een variabele.',
+ // ---------- niveau 9 (klas 3) ----------
+ 'relativeren|Met humor kun je een tegenvaller beter ~.|Na een nacht slapen kon hij de ruzie ~.|Relativeren is iets kleins zo groot mogelijk maken.|Hij ging zijn familie relativeren: hij belde al zijn ooms en tantes.',
+ 'legitiem|Ziek zijn als reden om afwezig te zijn, is volkomen ~.|De rechter vond het protest ~.|Inbreken is legitiem als je geld nodig hebt.|Hij gebruikte een legitiem argument: hij had het zelf verzonnen en loog erover.',
+ 'empirisch|Voor ~ onderzoek ga je zelf meten en tellen.|Deze bewering is ~ getoetst met een experiment.|Een droom is een empirisch bewijs.|Het onderzoek was empirisch: ze hadden alleen nagedacht en niets gemeten.',
+ 'representatief|Om een ~ beeld te krijgen, vraag je leerlingen uit alle klassen.|De enquête was ~: alle leeftijden deden mee.|Als je alleen je vrienden vraagt, is je groep heel representatief voor heel Nederland.|Representatief betekent dat iets heel zeldzaam is.',
+ 'causaal|Tussen regen en natte straten is het verband ~.|Onderzoekers vonden geen ~ verband tussen gamen en slechte cijfers.|Er is een causaal verband: ijs eten veroorzaakt zonnig weer.|Ze waren causaal gekleed, in een spijkerbroek en een trui.',
+ 'correlatie|De onderzoekers vonden een sterke ~ tussen lengte en schoenmaat.|Een ~ betekent nog niet dat het ene het andere veroorzaakt.|Een correlatie bewijst altijd dat het ene het andere veroorzaakt.|Hij haalde een correlatie bij de bakker voor het ontbijt.',
+ 'premisse|Als de ~ niet klopt, staat de conclusie op losse schroeven.|Zijn redenering begon met een onjuiste ~.|De premisse is het laatste wat je zegt, na je conclusie.|De premisse van de wedstrijd was een beker en een medaille.',
+ 'weerleggen|Met cijfers kon ze zijn bewering ~: zijn getallen bleken helemaal niet te kloppen.|Het is lastig om een sterk argument te ~.|Weerleggen betekent dat je het argument van je tegenstander steunt.|Na het wassen ging hij de kleren weerleggen in de kast.',
+ 'paradox|"Minder is meer" is een ~.|Dat de kortste route soms de langste is, is een ~.|Een paradox is een zin die heel logisch en simpel is.|Het tropische eiland was een paradox: wit zand, palmbomen en blauwe zee.',
+ 'perspectief|Het verhaal wordt verteld vanuit het ~ van de hond.|Vanuit dat ~ is zijn boosheid best begrijpelijk.|Het perspectief van een boek is het aantal bladzijden.|Het perspectief van de film was om acht uur, dus we waren te laat.',
+ 'implicatie|De ~ van zijn opmerking was duidelijk: hij wilde dat we vertrokken.|Een ~ van de nieuwe regel is dat je eerder moet opstaan.|Een implicatie is iets wat er letterlijk in de tekst staat.|Hij kreeg een implicatie bij de dokter: een prik in zijn arm.',
+ 'generaliseren|Wie zegt dat alle tieners lui zijn, gaat ~.|Pas op met ~: niet elke hond bijt.|Generaliseren is heel precies naar één geval kijken.|De generaal ging generaliseren: hij gaf de soldaten bevelen.',
+ 'duurzaamheid|Wie aan ~ denkt, kiest liever een fiets dan een auto.|Het bedrijf investeert in ~ met zonnepanelen.|Bij duurzaamheid gooi je spullen zo snel mogelijk weg.|De duurzaamheid van de film was twee uur.',
+ 'demografie|De ~ laat zien dat er steeds minder kinderen worden geboren.|Gemeenten gebruiken ~ om te weten hoeveel scholen nodig zijn.|Demografie is de leer van gesteenten en bergen.|Volgens de demografie van de kaart ligt Utrecht in het midden.',
+ 'vergrijzing|Door ~ stijgen de kosten van de AOW.|In dorpen is de ~ vaak sterker dan in steden.|Door vergrijzing komen er steeds meer jonge mensen bij.|Vergrijzing is het verschil in inkomen tussen arm en rijk.',
+ 'broeikaseffect|Zonder ~ zou het op aarde ijskoud zijn.|Minder fossiele brandstoffen gebruiken remt het versterkte ~ af.|Het broeikaseffect zorgt ervoor dat de aarde steeds kouder wordt.|Het broeikaseffect ontstaat door een gat in de ozonlaag.',
+ 'dekolonisatie|Suriname werd in 1975 onafhankelijk, als deel van de ~.|Door de ~ kregen veel Afrikaanse landen een eigen regering.|Bij dekolonisatie verovert een land nieuwe koloniën.|Bij de dekolonisatie van het zomerkamp gingen alle kinderen weer naar huis.',
+ 'ideologie|Het liberalisme is een ~ die vrijheid belangrijk vindt.|Elke politieke partij heeft een eigen ~.|Een ideologie is een gebouw waar je kunt sporten.|Hij haalde een negen voor ideologie, het vak over gesteenten.',
+ 'totalitair|In een ~ land bepaalt de staat zelfs wat je leest.|Stalin leidde een ~ bewind.|In een totalitair land mag iedereen vrij zeggen wat hij wil.|Hij was het er totalitair mee eens: voor de volle honderd procent.',
+ 'emancipatie|Vakbonden speelden een grote rol in de ~ van arbeiders.|Door ~ mochten vrouwen ook studeren.|Bij emancipatie krijgt een groep juist minder rechten.|Hij kreeg emancipatie van de dokter: een briefje dat hij niet hoefde te gymmen.',
+ 'homeostase|Door ~ blijft je bloedsuiker op peil.|Als je het koud hebt, gaat je lichaam rillen voor de ~.|Homeostase is dat je lichaamstemperatuur steeds sterk verandert.|Homeostase is een ziekte waarbij je hoge koorts krijgt.',
+ 'enzym|Een ~ in je lichaam werkt meestal het best bij ongeveer 37 graden.|Zonder dit ~ kan je lichaam melksuiker niet goed verteren.|Een enzym is een bot in je arm.|Een enzym is een stof die een reactie in je lichaam vertraagt.',
+ 'atoom|In de kern van een ~ zitten protonen.|Het woord ~ komt van het Griekse woord voor ondeelbaar.|Een atoom is groter dan een molecuul.|Met een vergrootglas kun je een atoom goed zien.',
+ 'evenredig|Twee keer zo ver lopen kost twee keer zo veel tijd: afstand en tijd zijn ~.|Als de afstand ~ groeit met de tijd, rijd je met een vaste snelheid.|De prijs is evenredig: hoe meer appels, hoe goedkoper alles samen.|De bus en de trein rijden evenredig: ze vertrekken allebei om acht uur.',
+ // ---------- niveau 10 (klas 4) ----------
+ 'coherent|Een ~ verhaal heeft een duidelijke lijn van begin tot eind.|Met signaalwoorden maak je je tekst ~.|Zijn betoog was coherent: elke alinea ging over iets anders zonder verband.|Coherent betekent dat je heel hard praat.',
+ 'ambigu|De kop in de krant was ~, dus lezers begrepen hem verschillend.|In een contract mag geen enkele zin ~ zijn.|De zin was ambigu: hij kon maar op één manier worden uitgelegd.|Hij was ambigu: hij kon met zijn linker- en rechterhand schrijven.',
+ 'marginaal|De prijsstijging was ~: maar één cent.|Zijn rol in het project was ~: hij zette alleen zijn naam onder het verslag.|Het verschil was marginaal: de ene auto was twee keer zo snel.|Marginaal betekent dat iets precies in het midden ligt.',
+ 'substantieel|De subsidie was ~: de club kon er een heel nieuw veld van aanleggen.|Na de training was het verschil ~: ze zwom de 100 meter tien seconden sneller.|Het verschil was substantieel: je kon het nauwelijks zien.|Substantieel betekent dat iets van plastic is gemaakt.',
+ 'consensus|Na lang overleg bereikte de klas ~ over het uitje.|Er is geen ~: de helft is voor en de helft tegen.|Er was consensus, want iedereen was het met elkaar oneens.|Na de verkiezingen hield het bureau een consensus van alle stemmen.',
+ 'pragmatisch|Dit is een ~ plan: niet perfect, maar het werkt wel.|Ze koos ~ voor de bus, omdat die het snelst was.|Hij was pragmatisch: hij bleef dromen over het perfecte plan en deed niets.|Pragmatisch betekent dat iemand heel goed kan tekenen.',
+ 'retorisch|Een ~ middel als herhaling maakt een speech sterker.|De vraag "Wie wil er nou niet gezond zijn?" is ~.|Een vraag is retorisch als de spreker echt een antwoord wil.|Ze gaf een retorisch antwoord: ze schreef de som stap voor stap uit.',
+ 'reflecteren|Neem na elk project even de tijd om te ~ op je eigen rol.|Door te ~ zie je wat je de volgende keer anders kunt doen.|Reflecteren is iets doen zonder er ooit nog over na te denken.|Reflecteren is een ander woord voor repareren.',
+ 'legitimeren|De regering probeerde de belastingverhoging te ~ met cijfers.|Geweld kun je met geen enkel argument ~.|Legitimeren betekent iets verbieden.|Met dat onderzoek wilde de minister het besluit legitimeren: hij liet zien dat het onterecht was.',
+ 'selectief|De krant was ~: alleen het goede nieuws stond erin.|Wees ~ in wat je op sociale media deelt.|Hij las selectief: hij las werkelijk elk woord van het boek.|Het hele team ging selectief naar de film: iedereen ging samen.',
+ 'abstract|Zijn uitleg bleef te ~: geef eens een voorbeeld.|Een ~ schilderij laat geen echte dingen zien.|Een tafel is een abstract voorwerp dat je niet kunt aanraken.|Abstract betekent dat iets grappig en onzinnig is.',
+ 'anekdote|Opa vertelde een ~ over zijn eerste fiets.|Een ~ maakt een droge presentatie levendiger.|Een anekdote is een lang wetenschappelijk rapport.|Bij vergiftiging moet je snel de anekdote innemen.',
+ 'conjunctuur|Bij een gunstige ~ groeit de werkgelegenheid.|De ~ zit in een dal: bedrijven verkopen minder en ontslaan mensen.|De conjunctuur is het weerbericht voor morgen.|De conjunctuur van de zin is dat het werkwoord vooraan staat.',
+ 'inflatie|Door ~ wordt je spaargeld minder waard.|De centrale bank probeert de ~ laag te houden.|Bij inflatie dalen alle prijzen.|Inflatie is geld dat de overheid geeft om iets te stimuleren.',
+ 'subsidie|De gemeente gaf ~ voor de zonnepanelen.|Zonder ~ zou het theater moeten sluiten.|Een subsidie is een boete die je aan de overheid betaalt.|Hij kreeg subsidie van de bank en moet die met rente terugbetalen.',
+ 'soevereiniteit|Na de onafhankelijkheid kreeg het land ~.|Landen geven een deel van hun ~ af aan de Europese Unie.|Soevereiniteit is de naam van een rivier in Frankrijk.|Uit soevereiniteit liet het land een ander land al zijn wetten maken.',
+ 'trias politica|Volgens de ~ mag de rechter niet tegelijk minister zijn.|Montesquieu schreef over de ~.|Bij de trias politica heeft één persoon alle macht.|Volgens de trias politica mag de minister ook rechter zijn.',
+ 'annexatie|Na de ~ hoorde het gebied bij het buurland.|De ~ gebeurde zonder dat de inwoners iets te zeggen hadden.|Annexatie is het vrijgeven van een gebied aan de inwoners.|Na de annexatie had het huis een extra kamer aan de achterkant.',
+ 'Holocaust|Het dagboek van Anne Frank vertelt over de tijd van de ~.|Op 27 januari is de internationale herdenkingsdag van de ~.|De Holocaust vond plaats in de Middeleeuwen.|De Holocaust was het verdrag waarmee de Tweede Wereldoorlog eindigde.',
+ 'mitose|Bij ~ ontstaan twee identieke dochtercellen.|Groei van je haar komt door ~.|Bij mitose ontstaat één cel uit twee cellen.|Door mitose ontstaan geslachtscellen met de helft van de chromosomen.',
+ 'evolutie|Door ~ zijn walvissen uit landdieren ontstaan.|Fossielen geven bewijs voor ~.|Evolutie gaat razendsnel, binnen één week.|Evolutie is het idee dat alle soorten altijd precies zo zijn geweest.',
+ 'oxidatie|Een appel wordt bruin door ~.|Bij verbranding treedt ~ op.|Oxidatie is een reactie met water zonder zuurstof.|Door oxidatie wordt een roestige spijker weer glanzend nieuw.',
+ 'vermogen|Een lamp met een klein ~ verbruikt weinig stroom.|Het ~ van deze motor is 100 kilowatt.|Het vermogen van een lamp meet je in kilogram.|Het vermogen van de waterkoker is 1,7 liter.',
+ 'exponentieel|Een virus kan zich ~ verspreiden als niemand er immuun voor is.|Een ~ verband zie je als een steeds steilere lijn.|Exponentieel groeien betekent elke dag precies één erbij.|Een exponentieel verband zie je in een gewone grafiek als een rechte, dalende lijn.',
+ // ---------- niveau 11 (klas 5) ----------
+ 'paradigma|Het oude ~ zei dat de aarde het middelpunt was.|Een wetenschappelijke revolutie vervangt het ene ~ door het andere.|Een paradigma is een klein foutje in een berekening.|Hij schreef een paradigma van tien regels als gedicht voor oma.',
+ 'impliceren|Een hogere prijs hoeft niet te ~ dat de kwaliteit beter is.|Wat ~ deze cijfers voor de toekomst?|Impliceren betekent iets letterlijk en duidelijk zeggen.|Hij ging de nieuwe app impliceren op zijn telefoon.',
+ 'inherent|Fouten maken is ~ aan leren.|Het gevaar is ~ aan deze sport.|Regen is inherent aan een woestijn.|Zijn fiets was inherent: hij had hem van zijn opa geërfd.',
+ 'arbitrair|De keuze voor deze kleur was ~: het had ook blauw kunnen zijn.|Een ~ besluit zonder uitleg leidt tot boosheid.|Het besluit was arbitrair, want het was zorgvuldig onderbouwd met onderzoek.|Een arbitrair is iemand die scheidsrechter is bij een wedstrijd.',
+ 'evident|Zijn schuld was ~: hij stond op de camerabeelden.|De fout in de berekening was ~.|Het is evident, maar niemand kan het zien of bewijzen.|Ze vond het evident en vroeg daarom drie keer wat ik bedoelde.',
+ 'fenomeen|Een zonsverduistering is een zeldzaam ~.|Nepnieuws is een groeiend ~ op internet.|Een fenomeen is een stuk gereedschap om mee te timmeren.|Het fenomeen van de toets is volgende week dinsdag.',
+ 'discrepantie|De ~ tussen de twee verklaringen viel de rechter op.|Er is een ~ tussen het budget en de werkelijke kosten.|Er is een discrepantie, want beide getallen zijn precies gelijk.|Discrepantie is een ander woord voor overeenkomst.',
+ 'eloquent|De spreker was zo ~ dat hij een staande ovatie kreeg.|Ze verwoordde haar standpunt heel ~.|Hij was eloquent: hij hakkelde en kwam niet uit zijn woorden.|Eloquent betekent dat iemand heel goed kan rekenen.',
+ 'polariseren|Politici die alleen tegenstellingen benoemen, ~ de samenleving.|Door te ~ ontstaan er twee kampen die niet meer praten.|Polariseren betekent dat groepen naar elkaar toe groeien.|Polariseren is een reis maken naar de Noordpool.',
+ 'preventie|Vaccinatie is een vorm van ~.|Investeren in ~ is goedkoper dan genezen.|Preventie is de behandeling als je al ziek bent.|Na de ruzie kreeg hij preventie: hij moest een uur nablijven.',
+ 'verifiëren|Voordat je iets deelt, moet je het ~.|De bank wil je identiteit ~.|Verifiëren betekent iets doorsturen zonder het te controleren.|Volgend jaar gaan we verifiëren naar een groter huis in Utrecht.',
+ 'pluriform|Een samenleving met mensen van allerlei achtergronden is ~.|Het onderwijs in Nederland is ~: er zijn openbare en bijzondere scholen.|Een land met maar één krant heeft een pluriform medialandschap.|Alle leerlingen dragen een pluriform: hetzelfde schoolpak.',
+ 'begrotingstekort|Om het ~ te verkleinen, verhoogde de regering de belastingen.|Een groot ~ leidt tot meer staatsschuld.|Bij een begrotingstekort houdt de overheid geld over.|Een begrotingstekort ontstaat als een land meer exporteert dan importeert.',
+ 'protectionisme|Door ~ werd de handel tussen de landen kleiner.|De regering koos voor ~: op goedkope import kwam een extra heffing.|Protectionisme betekent alle grenzen openzetten voor handel.|Uit protectionisme droeg hij een helm en kniebeschermers op de skatebaan.',
+ 'coalitie|De ~ heeft een meerderheid in de Tweede Kamer.|De ~ viel uit elkaar na een ruzie over geld.|Een coalitie is één partij die alleen regeert.|De coalitie zit in de oppositie en kritiseert de regering.',
+ 'referendum|Bij een ~ mag de bevolking zelf over één vraag stemmen.|De uitslag van het ~ was nipt.|Bij een referendum kiest de koning alleen wat er gebeurt.|Een referendum is een lijst met alle wetten van een land.',
+ 'nationalisme|Het ~ leidde tot nieuwe staten zoals Italië en Duitsland.|Extreem ~ kan uitmonden in vijandschap tegen andere volken.|Nationalisme is het idee dat landgrenzen niet belangrijk zijn.|Uit nationalisme juichte hij bij elk WK juist voor een ander land.',
+ 'verzuiling|De ~ zorgde voor aparte omroepen voor katholieken en protestanten.|Na de jaren zestig verdween de ~ langzaam.|Door de verzuiling gingen alle groepen naar dezelfde school.|De verzuiling van het oude huis moest gerepareerd worden, want de palen waren rot.',
+ 'genotype|Eeneiige tweelingen hebben hetzelfde ~.|Het ~ verandert niet als je gaat sporten.|Het genotype is de kleur van je kleding.|Het genotype van een plant verandert als je hem meer water geeft.',
+ 'isotoop|Een radioactieve ~ vervalt in de loop van de tijd.|Een ~ van waterstof heeft één of twee neutronen in de kern.|Een isotoop is een atoom van een totaal ander element.|Een isotoop is een atoom zonder elektronen.',
+ 'elektrolyse|Bij ~ van water ontstaan aan beide elektroden gassen.|Met ~ maak je koper heel zuiver.|Elektrolyse is het ontleden van een stof door hem te koken in water.|Elektrolyse is het opwekken van stroom met een windmolen.',
+ 'frequentie|Een hondenfluitje heeft een ~ die mensen niet horen.|De ~ van het wisselstroomnet is 50 hertz.|De frequentie van geluid meet je in kilogram.|De frequentie van de radio was zo hard dat de buren klaagden.',
+ 'afgeleide|In een top of een dal van de grafiek is de ~ nul.|De ~ van x² is 2x.|De afgeleide van een functie is altijd hetzelfde getal als de functie.|De afgeleide van de weg was een kronkelpad door het bos.',
+ 'logaritme|Met een ~ kun je een exponentiële vergelijking oplossen.|Op de rekenmachine zit een knop voor de ~.|Een logaritme is een soort meetlat van hout.|Hij danste op de logaritme van de muziek.',
+ // ---------- niveau 12 (klas 6) ----------
+ 'dichotomie|Zijn denken in een ~ van winnaars en verliezers liet geen ruimte voor twijfel.|Een ~ deelt iets op in twee strikt gescheiden groepen.|Een dichotomie is een indeling in tien vloeiend in elkaar overgaande groepen.|Een dichotomie is een gesprek tussen twee mensen.',
+ 'tautologie|"Ik kom nooit en te nimmer terug" is een ~.|De docent streepte de ~ "enkel en alleen" in mijn betoog door.|"Hij liep snel naar huis" is een tautologie.|Een tautologie is een tegenstelling, zoals "klein maar dapper".',
+ 'connotatie|Het woord "huisje" heeft een gezellige ~.|Het woord "goedkoop" heeft vaak de ~ "van slechte kwaliteit".|De connotatie van een woord is het aantal lettergrepen.|De connotatie tussen de twee steden is een snelweg.',
+ 'nuance|Een goede journalist laat ook de ~ zien.|Tussen blauw en paars zit maar een kleine ~.|Een nuance is een heel groot verschil.|Nuance is een ander woord voor ruzie.',
+ 'antithese|"Wie het kleine niet eert, is het grote niet weerd" bevat een ~.|Een dichter gebruikt een ~ om een tegenstelling te benadrukken.|Een antithese is het herhalen van precies dezelfde woorden.|"Groot en enorm" is een antithese.',
+ 'empirie|Een theorie moet getoetst worden aan de ~.|De ~ laat zien dat de voorspelling klopte.|Empirie is kennis die je bedenkt zonder ooit iets te meten.|Volgens de empirie van het sprookje woonde de prinses in een kasteel.',
+ 'normatief|De uitspraak "Je hoort op tijd te komen" is ~.|Een ~ oordeel zegt iets over wat goed of slecht is.|"Het regent vandaag" is een normatief oordeel.|Normatief betekent dat iets heel gewoon en saai is.',
+ 'deductie|Met ~ ga je van een algemene regel naar een conclusie over één geval.|Uit de regel "alle vogels hebben veren" volgt met ~ dat een mus veren heeft.|Bij deductie trek je een algemene regel uit losse waarnemingen.|Een detective die zonder bewijs een gok doet, gebruikt deductie.',
+ 'inductie|Wetenschappers gebruiken ~ om uit metingen een wet af te leiden.|Bij ~ is de conclusie nooit helemaal zeker.|Bij inductie ga je van een algemene regel naar één geval.|Bij inductie is de conclusie altijd honderd procent zeker.',
+ 'pejoratief|Hij bedoelde het ~, al klonk het als een grapje.|Dat woord klinkt ~: het is kleinerend bedoeld.|"Vriendelijk" is een pejoratief woord.|De pejoratief van een werkwoord is de verleden tijd.',
+ 'ambivalent|Hij was ~ over de nieuwe baan: meer geld, maar ook meer reistijd.|Veel kiezers staan ~ tegenover het plan.|Ze was ambivalent: ze was er volledig en zonder twijfel blij mee.|Bij het ongeluk kwam de ambivalent met loeiende sirene aanrijden.',
+ 'autonomie|Tieners willen meer ~ over hun eigen tijd.|De provincie kreeg meer ~ bij het besteden van geld.|Autonomie betekent dat anderen alles voor je beslissen.|Autonomie is de studie van de sterren en de planeten.',
+ 'deflatie|Bij ~ worden producten goedkoper.|Japan kampte jarenlang met ~.|Bij deflatie stijgen alle prijzen snel.|Door deflatie liep de fietsband langzaam leeg.',
+ 'marktfalen|Bij ~ kan de overheid ingrijpen met regels of belasting.|Te weinig aanbod van openbare parken is een vorm van ~.|Marktfalen betekent dat de markt perfect werkt.|Door marktfalen ging de marktkraam van de visboer vanochtend niet open.',
+ 'rechtsstaat|In een ~ is de rechter onafhankelijk van de regering.|De ~ beschermt burgers tegen willekeur.|In een rechtsstaat staat de koning boven de wet.|In een rechtsstaat mag de regering een rechter ontslaan als ze het niet eens is met de uitspraak.',
+ 'geopolitiek|De ligging van het Suezkanaal is belangrijk voor de ~.|Olie en gas spelen een grote rol in de ~.|Geopolitiek is de studie van stenen en mineralen.|Volgens de geopolitiek bestaat de aardkorst uit lagen gesteente.',
+ 'historiografie|De ~ over de Tweede Wereldoorlog is na 1990 veranderd.|Een historicus bestudeert ook de ~ van zijn onderwerp.|Historiografie is de studie van vulkanen.|In de historiografie van zijn telefoon zag hij alle sites die hij bezocht had.',
+ 'anachronisme|Dat de schrijver Napoleon laat twitteren, is een bewust ~.|Het boek bevatte een ~: een auto in de achttiende eeuw.|Een anachronisme past precies in de tijd waarin het speelt.|Een ridder met een zwaard in een film over de Middeleeuwen is een anachronisme.',
+ 'wapenwedloop|De ~ tussen de Verenigde Staten en de Sovjet-Unie kostte veel geld.|Verdragen moesten de ~ afremmen.|Bij een wapenwedloop gooien beide landen al hun wapens weg.|Op de sportdag deed hij mee aan de wapenwedloop van honderd meter.',
+ 'mutatie|Een ~ kan schadelijk, neutraal of nuttig zijn.|Door een ~ heeft deze kat zes tenen.|Een mutatie is een verandering in de kleur van je kleren.|Een mutatie is een litteken dat je krijgt na een val.',
+ 'entropie|De ~ van ijs neemt toe als het smelt.|Volgens de natuurkunde groeit de ~ van het heelal.|Entropie is een maat voor hoe zwaar een voorwerp is.|Door entropie ruimt een rommelige kamer zichzelf op.',
+ 'evenwichtsreactie|Als een ~ in evenwicht is, verlopen beide reacties even snel.|Bij een ~ blijven er beginstoffen over.|Bij een evenwichtsreactie zijn alle beginstoffen na afloop helemaal op.|Een evenwichtsreactie verloopt altijd maar één kant op.',
+ 'integraal|De ~ van de snelheid geeft de afgelegde afstand.|Bereken eerst de primitieve, dan vind je de ~.|Een integraal geeft de helling van een grafiek in één punt.|De integraal van een getal vind je door het getal te kwadrateren.',
+ 'asymptoot|Een horizontale ~ zie je als de grafiek naar een vaste waarde gaat.|De grafiek komt steeds dichter bij de ~, maar raakt hem in dit voorbeeld nooit.|Een asymptoot is het punt waar de grafiek de x-as snijdt.|De asymptoot van de grafiek is het hoogste punt van de parabool.'
+]);
 
 // ===== Korte schrijf- en spreekopdrachten: eerst een voorbeeld, dan zelf doen, dan zelf nakijken met een checklist =====
 // Waarom: schrijven en spreken staan in de nieuwe kerndoelen, en de app had vooral herkennen en kiezen (inspectiepunt 9).
@@ -4616,9 +4935,9 @@ P(S_('S4.leestekens',4,'leestekens','Komma bij een opsomming en aanhalingstekens
 const WW_ZWAK=[
  'werken|werk|werkte|gewerkt|h|in de tuin|','fietsen|fiets|fietste|gefietst|z|naar school|','maken|maak|maakte|gemaakt|h|een tekening|de tekening','spelen|speel|speelde|gespeeld|h|op het plein|',
  'bellen|bel|belde|gebeld|h|naar opa|','horen|hoor|hoorde|gehoord|h|een geluid|het geluid','wonen|woon|woonde|gewoond|h|in Utrecht|','leven|leef|leefde|geleefd|h|in de bossen|',
- 'verhuizen|verhuis|verhuisde|verhuisd|z|naar Groningen|','stoppen|stop|stopte|gestopt|h|met voetbal|','dansen|dans|danste|gedanst|h|op het feest|','branden|brand|brandde|gebrand|h|een kaarsje|het kaarsje',
+ 'verhuizen|verhuis|verhuisde|verhuisd|z|naar Groningen|','stoppen|stop|stopte|gestopt|h|met voetbal|','dansen|dans|danste|gedanst|h|op het feest|','branden|brand|brandde|gebrand|h|een kaarsje|',
  'praten|praat|praatte|gepraat|h|met de juf|','beantwoorden|beantwoord|beantwoordde|beantwoord|h|de vraag|het formulier','bestellen|bestel|bestelde|besteld|h|een pizza|de pizza','vertellen|vertel|vertelde|verteld|h|een verhaal|het verhaal',
- 'koken|kook|kookte|gekookt|h|soep|het ei','verven|verf|verfde|geverfd|h|de schutting|de schutting','reizen|reis|reisde|gereisd|h|door Spanje|','plakken|plak|plakte|geplakt|h|een sticker|de sticker',
+ 'koken|kook|kookte|gekookt|h|soep|','verven|verf|verfde|geverfd|h|de schutting|de schutting','reizen|reis|reisde|gereisd|h|door Spanje|','plakken|plak|plakte|geplakt|h|een sticker|',
  'zetten|zet|zette|gezet|h|thee|de thee','wachten|wacht|wachtte|gewacht|h|op de bus|','betalen|betaal|betaalde|betaald|h|de rekening|de rekening','herhalen|herhaal|herhaalde|herhaald|h|de les|de les',
  'ontdekken|ontdek|ontdekte|ontdekt|h|een geheim|het geheim','verbazen|verbaas|verbaasde|verbaasd|h|iedereen|','overtuigen|overtuig|overtuigde|overtuigd|h|de jury|','bouwen|bouw|bouwde|gebouwd|h|een hut|de hut',
  'pakken|pak|pakte|gepakt|h|de tas|de tas','fotograferen|fotografeer|fotografeerde|gefotografeerd|h|een vlinder|de vlinder','missen|mis|miste|gemist|h|de trein|de trein'];
@@ -4922,7 +5241,7 @@ const HOKJES4=[
   {id:'S2.auou',naam:'au of ou? Dat moet je onthouden',keuze:['au','ou','oe','ui','aou','ow'],
     uitleg:'Au en ou klinken hetzelfde. Onthoud het: au in auto, ou in hout.',
     fb:(w,k,goed)=>`${HOOFD4(w)} schrijf je met ${goed}. Au en ou klinken hetzelfde. Onthoud dit woord.`,
-    woorden:[['auto',['au','t','o'],'🚗',0],['hout',['h','ou','t'],'🪵',1],['pauw',['p','au','w'],'🦚',1],['touw',['t','ou','w'],'🪢',1],['saus',['s','au','s'],'🥫',1],['goud',['g','ou','d'],'🥇',1],['kous',['k','ou','s'],'🧦',1]]},
+    woorden:[['auto',['au','t','o'],'🚗',0],['pauw',['p','au','w'],'🦚',1],['saus',['s','au','s'],'🥫',1],['goud',['g','ou','d'],'🥇',1],['kous',['k','ou','s'],'🧦',1]]},
   {id:'S2.dteind',naam:'d of t aan het eind? Maak het woord langer',keuze:['d','t','dt','tt','dd'],verleng:true,
     uitleg:'Aan het eind hoor je altijd een t. Maak het woord langer: hond wordt honden. Hoor je dan een d? Dan schrijf je d. Hoor je een t, zoals in voeten? Dan schrijf je t.',
     fb:(w,k,goed,lang)=>`Maak het woord langer: ${lang}. Daarin hoor je een ${goed}. Dus schrijf je ${w}.`,
@@ -4930,7 +5249,7 @@ const HOKJES4=[
   {id:'S2.gcheind',naam:'g of ch aan het eind? Maak het woord langer',keuze:['g','ch','k','gg','sch','kh'],verleng:true,
     uitleg:'Aan het eind klinken g en ch hetzelfde. Maak het woord langer: vlag wordt vlaggen. Hoor je dan een g? Dan schrijf je g. Blijft het ch, zoals in lichten? Dan schrijf je ch.',
     fb:(w,k,goed,lang)=>`Maak het woord langer: ${lang}. Daarin hoor je ${goed==='g'?'een g':'ch'}. Dus schrijf je ${w}.`,
-    woorden:[['vlag',['v','l','a','g'],'🚩',3,'vlaggen'],['zaag',['z','aa','g'],'🪚',2,'zagen'],['berg',['b','e','r','g'],'⛰️',3,'bergen'],['licht',['l','i','ch','t'],'💡',2,'lichten'],['nacht',['n','a','ch','t'],'🌃',2,'nachten'],['oog',['oo','g'],'👁️',1,'ogen'],['weg',['w','e','g'],'🛣️',2,'wegen'],['big',['b','i','g'],'🐖',2,'biggen']]}
+    woorden:[['vlag',['v','l','a','g'],'🚩',3,'vlaggen'],['berg',['b','e','r','g'],'⛰️',3,'bergen'],['licht',['l','i','ch','t'],'💡',2,'lichten'],['nacht',['n','a','ch','t'],'🌃',2,'nachten'],['oog',['oo','g'],'👁️',1,'ogen'],['weg',['w','e','g'],'🛣️',2,'wegen'],['big',['b','i','g'],'🐖',2,'biggen']]}
 ];
 HOKJES4.forEach(c=>{
   L({id:c.id,niv:2,dom:'S',sub:'klanken',naam:c.naam,
@@ -5163,7 +5482,7 @@ T(Z_('Z6.woordsoorten',6,'woordsoorten','Voorzetsels, voegwoorden en telwoorden'
 SB(Z_('Z6.formuleren',6,'formuleren','Zoek de zin die niet goed loopt','Lees elke zin alsof je hem hardop voorleest. Loopt hij niet, staat er iets dubbel, of klopt de verwijzing niet? Dan is dat de fout.',{tag:'stijl',vrij:true}),[
  'Lees de tekst.|Onze klas gaat naar de dierentuin. # We gaan met de bus. # {De kinderen die mee willen die moeten→De kinderen die mee willen, moeten} een briefje inleveren. # Neem een lunchpakket mee.|"die" staat er twee keer: dubbelop.|stijl',
  'Lees de tekst.|Mijn hobby is tekenen. # Ik teken vooral dieren. # Mijn oma geeft me vaak tips. # {Zij is namelijk vroeger tekenlerares gewoon geweest→Zij was vroeger tekenlerares}.|De zin loopt niet: te veel woorden en een vreemde volgorde.|stijl',
- 'Lees de tekst.|Op het schoolplein staat een nieuw klimrek. # {Het klimrek is een klimrek met touwen→Het klimrek heeft touwen}. # Je kunt er ook van glijden. # Iedereen wil erop.|Je herhaalt het woord klimrek onnodig.|stijl',
+ 'Lees de tekst.|Op het schoolplein staat een nieuw klimrek. # Het heeft touwen en een glijbaan. # {Omdat het nieuw is, daarom wil iedereen erop klimmen→Omdat het nieuw is, wil iedereen erop klimmen}. # De juf let op dat niemand valt.|Omdat en daarom doen hier hetzelfde: dat is dubbelop.|stijl',
  'Lees de tekst.|Sem en Daan spelen voetbal. # {Hij scoort het eerste doelpunt→Daan scoort het eerste doelpunt}. # Daarna wordt het gelijk. # Uiteindelijk winnen ze met 3-2.|Hij kan Sem of Daan zijn: de verwijzing is onduidelijk.|stijl',
  'Lees de tekst.|Gisteren was ik jarig. # Ik kreeg veel cadeaus. # {Het leukste cadeau wat ik kreeg→Het leukste cadeau dat ik kreeg} was een boek. # Ik heb het al uit.|Na een het-woord (cadeau) gebruik je dat, niet wat.|stijl']);
 VG(Z_('Z6.alinea',6,'schrijven','Een alinea opbouwen','Een goede alinea begint met een kernzin: die zegt waar de alinea over gaat. Daarna volgen uitleg en voorbeelden. Soms sluit een slotzin af.'),[
@@ -5569,6 +5888,27 @@ P({id:'L12.argumentatie',niv:12,dom:'L',sub:'kritisch',naam:'Argumentatiestructu
  'Een betoog noemt drie argumenten voor, en eindigt met: "Natuurlijk zijn er ook bezwaren, maar die wegen niet op tegen de voordelen." Wat ontbreekt er voor een sterke afweging?|de bezwaren worden niet genoemd of weerlegd|er worden veel te veel argumenten genoemd§Drie argumenten is prima.|er staat nergens een duidelijk standpunt§Er staat wel een standpunt. De bezwaren worden alleen niet uitgelegd.',
  'Wat is het verschil tussen een <b>pragmatisch</b> en een <b>principieel</b> argument?|pragmatisch: gevolgen of nut; principieel: waarden of rechten|pragmatisch is altijd sterker dan principieel, want het is concreet§Geen van beide is altijd sterker.|principieel is een drogreden, want waarden kun je niet bewijzen§Een principieel argument is geen drogreden. Het beroept zich op waarden.',
 ]);
+
+// Literaire reeks samen met Begrijpend Lezen (grote ronde 22-12, Top 5 punt 2).
+// Begrijpend Lezen heeft de lange verhalen en gedichten (thema "verhalen" en "literatuur").
+// Taal oefent de begrippen en noemt bij elk fictie-leerdoel één passend verhaal uit die reeks.
+// Alleen tekst, geen link: in de app staan geen links naar buiten.
+// L7 (genres) en L12 (stromingen) krijgen geen tip: de reeks heeft daar geen passende tekst (keuring 16, 22-12).
+(function(){
+  const TIP={
+    'L1.fictie':'Lees ook "Waar is Knuf?" bij Begrijpend Lezen. Over wie gaat het?',
+    'L2.fictie':'Lees "De kist op zolder" bij Begrijpend Lezen. Waar speelt het?',
+    'L3.fictie':'Lees ook "Een broertje" bij Begrijpend Lezen. Hoe voelt Lotte zich?',
+    'L4.fictie':'Lees ook "De pauw en de mus" bij Begrijpend Lezen. Dat is een fabel. Lees ook het gedicht "De stad gaat slapen".',
+    'L5.fictie':'Lees ook "De brug" bij Begrijpend Lezen. Zoek het begin, het probleem en de oplossing.',
+    'L6.fictie':'Lees ook "Omgekeerde dag" bij Begrijpend Lezen. Wie vertelt dat verhaal?',
+    'L8.fictie':'Lees ook "Het kraslot" bij Begrijpend Lezen. Waarom doen de personages wat ze doen?',
+    'L9.fictie':'Lees ook "Twee stemmen" bij Begrijpend Lezen. Let op wie er vertelt en wanneer.',
+    'L10.fictie':'Lees ook "Moedertaal" bij Begrijpend Lezen. Wat zegt de titel over het thema?',
+    'L11.fictie':'Lees ook de gedichten "November" en "Morgen ben ik achttien" bij Begrijpend Lezen. Zoek de personificaties in "November" en let op de vorm van "Morgen ben ik achttien".',
+  };
+  for(const [id,t] of Object.entries(TIP)) if(LD[id]) LD[id].leestip=t;
+})();
 
 // ===== Uitbreiding: extra leerdoelen woordenschat, spelling en grammatica/schrijven =====
 // Gekozen op basis van de referentieniveaus (1F–4F) en de doorstroomtoets: onderdelen die in de kerndoelen en toetsen terugkomen
@@ -7738,8 +8078,8 @@ leesLeerdoelen();
     'Welke zin is helemaal af?|Ik zie de maan.|Ik de maan.§Hier mist het werkwoord zie.|zie de maan§Wie ziet de maan?|Ik zie de maan en§Deze zin is niet af. Na en moet nog iets komen.'
   ].forEach(x=>{ const q=parseMC(x); if(Z.pool[0]&&Z.pool[0].uitleg&&!q.uitleg) q.uitleg=Z.pool[0].uitleg; Z.pool.push(q) });
   if(typeof GROEPEN_PLAATJE!=='undefined') GROEPEN_PLAATJE.push(
-    ['groente','groente',[['🥕','wortel'],['🥦','broccoli'],['🥒','komkommer'],['🧅','ui']]],
-    ['speelgoed','speelgoed',[['⚽','bal'],['🧸','knuffel'],['🪁','vlieger'],['🧩','puzzel']]]
+    ['groente','groente',[['🥕','wortel'],['🥦','broccoli'],['🥒','komkommer'],['🌽','maïs']]],
+    ['speelgoed','speelgoed',[['⚽','bal'],['🧸','knuffel'],['🎈','ballon'],['🧩','puzzel']]]
   );
 })();
 
@@ -8932,6 +9272,120 @@ P({id:'L8.literatuurcontext',niv:8,dom:'L',sub:'fictie',naam:'Literatuur in haar
     ld.koppel=(v,rng)=>({vraag,paren:rng.shuffle(paren).slice(0,4)}); ld.koppelParen=paren; ld.koppelHoog=true }
 })();
 
+// ===== Tekstsoorten en argumentatie in de onderbouw (kerndoel vo 6C en 6D) — grote ronde 22-12-2026 =====
+// Advies Taal 4.3: genre herkennen (betoog, beschouwing, uiteenzetting, recensie) en argumentatieschema's,
+// met dezelfde namen als Begrijpend Lezen en L10/L12.argumentatie: enkelvoudig, meervoudig (nevenschikkend), onderschikkend.
+// Nagekeken met de nakijklijst uit KWALITEIT.md: één goed antwoord, spelling volgens Woordenlijst.org.
+// Alleen verzonnen fragmenten, geen echte personen of scholen.
+// Vorm: vraag|goed|fout§waarom|fout§waarom|fout§waarom.
+P({id:'L7.standpunt',niv:7,dom:'L',sub:'kritisch',naam:'Standpunt en argument herkennen',kdExtra:['6D'],tag:'mening',
+  uitleg:'Een standpunt is een mening waarvan de schrijver je wil overtuigen. Een argument is een reden die het standpunt steunt. Na "want" en "omdat" volgt vaak een argument. Na "dus", "daarom" en "kortom" volgt vaak het standpunt of de conclusie. "Bovendien" en "ook" kondigen nog een argument aan. Een tegenargument is een reden tegen het standpunt. De schrijver kan het weerleggen: laten zien dat het niet klopt.'},[
+ 'uitleg:Zoek eerst de mening van de schrijver. Vraag je dan af: welke reden geeft hij daarvoor?',
+ 'Wat is het standpunt? <i>Er moet meer groen op het schoolplein, want kinderen spelen dan rustiger.</i>|Er moet meer groen op het schoolplein.|Kinderen spelen dan rustiger.§Dat is het argument: het staat na "want".|Kinderen spelen elke pauze op het schoolplein.§Dat staat er zo niet. Zoek de mening van de schrijver.|Het schoolplein is te klein.§Dat staat niet in de zin.',
+ 'Wat is het argument? <i>Ik vind dat iedereen moet leren koken, omdat je dan gezonder eet.</i>|Je eet dan gezonder.|Iedereen moet leren koken.§Dat is het standpunt: de mening van de schrijver.|Koken is best moeilijk.§Dat staat niet in de zin.|Ik eet graag samen.§Dat staat niet in de zin.',
+ 'Welk woord past op de lege plek? <i>Ik neem een jas mee, … het gaat vanmiddag regenen.</i>|want|dus§Met dus wordt de regen een gevolg van de jas. Maar de regen is juist de reden.|maar§Maar geeft een tegenstelling. Hier volgt een reden.|toen§Toen gaat over tijd. Hier volgt een reden.',
+ 'Na welk woord volgt meestal het standpunt?|daarom|omdat§Na omdat volgt een argument.|want§Na want volgt een argument.|bijvoorbeeld§Na bijvoorbeeld volgt een voorbeeld.',
+ 'Welke zin is een standpunt?|Fietsen op de stoep moet verboden worden.|De stoep is twee meter breed.§Dat is een feit: je kunt het nameten.|Op de stoep lopen veel mensen.§Dat is een waarneming, geen mening.|Langs de stoep staan bomen.§Dat is een feit.',
+ 'Welke zin is een feit en geen mening?|Een jaar heeft twaalf maanden.|De winter is het mooiste seizoen.§Dat is een mening: niet iedereen vindt dat.|Iedereen zou vaker moeten wandelen.§Dat is een mening: de zin zegt wat moet.|De zomervakantie duurt veel te kort.§"Te kort" is een mening.',
+ 'Wat is het standpunt? <i>Dieren horen niet in een circus. Ze hebben er te weinig ruimte en moeten steeds reizen.</i>|Dieren horen niet in een circus.|Ze hebben er te weinig ruimte.§Dat is een argument voor het standpunt.|Ze moeten steeds reizen.§Dat is ook een argument.|Een circus trekt veel publiek.§Dat staat niet in de tekst.',
+ 'Hoeveel argumenten geeft de schrijver? <i>Onze klas moet een moestuin krijgen. We leren dan hoe groente groeit. Bovendien zijn we dan vaker buiten.</i>|twee|één§Tel opnieuw: "we leren ..." en "bovendien ...".|drie§De eerste zin is het standpunt, geen argument.|geen§Er staan wel redenen in.',
+ 'Welk woord laat zien dat er nog een argument komt?|bovendien|dus§Na dus volgt meestal een conclusie.|maar§Maar geeft een tegenstelling.|toen§Toen gaat over tijd.',
+ 'Standpunt: <i>Er moet een zebrapad komen bij de school.</i> Welk argument past erbij?|Veel kinderen steken daar elke dag over.|Zebrapaden zijn zwart en wit.§Dat klopt, maar het is geen reden om er een aan te leggen.|De buurman heeft een rode auto.§Dat heeft niets met het zebrapad te maken.|De school heeft een groot plein met een klimrek.§Dat is geen reden voor een zebrapad.',
+ 'Standpunt: <i>Elke leerling moet een tablet krijgen.</i> Welke zin is een tegenargument?|Tablets zijn duur voor de school.|Met een tablet kun je snel iets opzoeken.§Dat is een argument vóór het standpunt.|Op een tablet kun je goed oefenen.§Dat is een argument vóór het standpunt.|Veel leerlingen werken graag op een tablet.§Dat is een argument vóór het standpunt.',
+ 'Wat is het standpunt? <i>Omdat er steeds meer afval op straat ligt, moet de gemeente meer prullenbakken plaatsen.</i>|De gemeente moet meer prullenbakken plaatsen.|Er ligt steeds meer afval op straat.§Dat is het argument: het staat na "omdat".|De gemeente heeft al prullenbakken.§Dat staat niet in de zin.|Afval op straat is vies en trekt ratten aan.§Dat staat niet in de zin.',
+ 'Welke zin bevat een standpunt én een argument?|De bibliotheek moet langer open, want veel mensen werken overdag.|De bibliotheek gaat om negen uur open.§Dat is alleen een feit.|Veel mensen werken overdag.§Dat is alleen een feit, zonder standpunt.|Ik ga morgen na school naar de bibliotheek om te lezen.§Dat is een plan, geen standpunt met een argument.',
+ 'Wat is het argument? <i>Het is slim om een helm te dragen. Bij een val beschermt een helm je hoofd.</i>|Bij een val beschermt een helm je hoofd.|Het is slim om een helm te dragen.§Dat is het standpunt.|Je valt vaak van je fiets.§Dat staat niet in de tekst.|Een goede helm is duur.§Dat staat niet in de tekst. Het zou een tegenargument zijn.',
+ 'Wat doet de schrijver in de laatste zin? <i>Er moet een schooltuin komen. Sommigen zeggen dat een tuin te veel tijd kost. Maar de leerlingen werken er gewoon tijdens de natuurles in.</i>|een tegenargument weerleggen|een nieuw standpunt geven§Het standpunt blijft hetzelfde: er moet een schooltuin komen.|een onderzoek noemen§Er wordt geen onderzoek genoemd.|de tekst samenvatten§Er staat geen samenvatting, zoals na kortom.',
+ 'Welk woord laat zien dat er een conclusie komt?|kortom|want§Na want volgt een argument.|omdat§Na omdat volgt een argument.|bovendien§Na bovendien volgt nog een argument.'
+]);
+
+P({id:'L8.tekstsoort',niv:8,dom:'L',sub:'kritisch',naam:'Betoog, beschouwing, uiteenzetting of recensie?',kdExtra:['6C'],
+  uitleg:'Een uiteenzetting wil informeren: de schrijver legt iets uit, zonder eigen mening. Een beschouwing wil ook informeren, maar laat verschillende kanten van een onderwerp zien. De lezer denkt dan zelf na. Een betoog wil overtuigen van één standpunt, met argumenten. Een recensie geeft een oordeel over een boek, film, game of voorstelling.'},[
+ 'uitleg:Vraag je af wat de schrijver wil: informeren, verschillende kanten laten zien, overtuigen of beoordelen.',
+ 'Welke tekstsoort is dit? <i>Een vulkaan ontstaat waar gesmolten gesteente door de aardkorst naar boven komt. Bij een uitbarsting stroomt dat gesteente als lava naar buiten.</i>|uiteenzetting|betoog§De schrijver wil je nergens van overtuigen. De schrijver legt alleen uit.|beschouwing§Er worden geen verschillende kanten of meningen besproken.|recensie§Er wordt niets beoordeeld.',
+ 'Welke tekstsoort is dit? <i>Sommige ouders vinden een telefoon voor een kind van tien te vroeg. Anderen zeggen dat hun kind dan beter bereikbaar is. Welke leeftijd het beste is, verschilt per gezin.</i>|beschouwing|betoog§De schrijver kiest geen kant en zet beide meningen naast elkaar.|uiteenzetting§Een uiteenzetting geeft uitleg, geen verschillende meningen.|recensie§Er wordt geen boek, film of product beoordeeld.',
+ 'Welke tekstsoort is dit? <i>Elke gemeente moet gratis zwemles geven. Kinderen die niet kunnen zwemmen, lopen gevaar bij water. Bovendien is zwemles voor veel ouders te duur.</i>|betoog|beschouwing§Een beschouwing laat meer kanten zien. Hier staat één standpunt met argumenten.|uiteenzetting§De schrijver legt niet alleen uit: hij wil je overtuigen.|recensie§Er wordt geen boek, film of voorstelling beoordeeld.',
+ 'Welke tekstsoort is dit? <i>Het boek begint traag, maar vanaf hoofdstuk drie kon ik het niet meer wegleggen. De hoofdpersoon is geloofwaardig. Een aanrader!</i>|recensie|betoog§Een betoog gaat over een standpunt over een onderwerp, niet over een oordeel over één boek.|uiteenzetting§De schrijver geeft een eigen oordeel. Een uiteenzetting doet dat niet.|beschouwing§Er worden geen verschillende kanten van een onderwerp naast elkaar gezet.',
+ 'Welke zin past in een uiteenzetting?|Een regenboog ontstaat als de zon door regendruppels schijnt.|Iedereen zou vaker naar een regenboog moeten kijken.§Dat is een oproep. Die past bij een betoog.|Sommigen vinden een regenboog mooi, anderen letten er niet op.§Twee kanten naast elkaar passen bij een beschouwing.|De regenboog in deze film was prachtig: een acht!§Een oordeel met een cijfer past bij een recensie.',
+ 'Wat doet de schrijver van een beschouwing?|verschillende kanten van een onderwerp laten zien|de lezer overhalen tot één mening§Dat doet de schrijver van een betoog.|alleen feiten uitleggen, zonder meningen§Dat doet de schrijver van een uiteenzetting.|een cijfer of sterren geven§Dat past bij een recensie.',
+ 'Waaraan herken je een betoog?|een duidelijk standpunt met argumenten|veel meningen zonder een keuze§Dat past bij een beschouwing.|een uitleg over hoe iets werkt§Dat past bij een uiteenzetting.|sterren of een cijfer aan het eind§Dat past bij een recensie.',
+ 'Welke tekstsoort is dit? <i>Een warmtepomp haalt warmte uit de buitenlucht. Een vloeistof in de pomp neemt die warmte op en brengt haar naar binnen.</i>|uiteenzetting|betoog§Er staat geen standpunt in.|recensie§De warmtepomp wordt niet beoordeeld.|beschouwing§Er worden geen meningen tegenover elkaar gezet.',
+ 'Welke tekstsoort is dit? <i>Is een snoepverbod op school een goed idee? Het kan leerlingen gezonder laten eten. Het neemt ouders wel een keuze af. Wat vind jij belangrijker?</i>|beschouwing|betoog§De schrijver kiest geen kant en laat de vraag aan jou.|uiteenzetting§Er staan voor- en nadelen in, niet alleen uitleg.|recensie§Er wordt niets beoordeeld met een oordeel of cijfer.',
+ 'Welke tekstsoort is dit? <i>De voorstelling was grappig en de spelers zongen zuiver. Alleen het decor was saai.</i>|recensie|betoog§Er staat geen standpunt over een onderwerp, wel een oordeel over één voorstelling.|uiteenzetting§De schrijver geeft een eigen oordeel.|beschouwing§Er worden geen meningen van anderen naast elkaar gezet.',
+ 'In welke tekstsoort lees je vaak "aan de ene kant" en "aan de andere kant"?|beschouwing|recensie§Een recensie geeft vooral het oordeel van de schrijver.|uiteenzetting§Een uiteenzetting legt uit en zet geen meningen tegenover elkaar.|handleiding§Een handleiding geeft stappen.',
+ 'Welke zin past het best aan het eind van een betoog?|Daarom moet de gemeente nu een fietspad aanleggen.|Wat jij ervan vindt, mag je zelf bepalen.§Zo eindigt eerder een beschouwing.|Zo werkt een fietspad dus.§Dat past bij een uiteenzetting.|Ik geef de film vier sterren.§Dat past bij een recensie.',
+ 'Welke zin past het best aan het eind van een beschouwing?|Er zijn dus goede redenen voor en tegen.|Daarom moet iedereen meteen stoppen met vliegen.§Met een oproep kies je een kant: dat past bij een betoog.|Ik geef dit boek een acht.§Een cijfer past bij een recensie.|Zo stijgt een vliegtuig dus op.§Dat is uitleg: een uiteenzetting.',
+ 'Je schrijft een werkstuk over hoe bijen honing maken. Welke tekstsoort is dat?|uiteenzetting|betoog§Je wilt niemand overtuigen: je legt uit.|beschouwing§Je zet geen meningen naast elkaar.|recensie§Je beoordeelt niets.',
+ 'Je wilt lezers overhalen om minder vlees te eten. Welke tekstsoort schrijf je?|betoog|uiteenzetting§Een uiteenzetting legt alleen uit, zonder mening.|beschouwing§Een beschouwing laat de keuze aan de lezer.|recensie§Een recensie beoordeelt een boek, film of product.',
+ 'Welke tekstsoort past bij deze titel? <i>Zo werkt een windmolen</i>|uiteenzetting|betoog§De titel belooft uitleg, geen standpunt.|beschouwing§De titel belooft geen verschillende kanten.|recensie§De titel belooft geen oordeel.'
+]);
+
+P({id:'L8.argumentatieschema',niv:8,dom:'L',sub:'kritisch',naam:'Argumentatie: enkelvoudig, meervoudig of onderschikkend?',kdExtra:['6D'],tag:'mening',
+  uitleg:'Bij enkelvoudige argumentatie steunt één argument het standpunt. Bij meervoudige (nevenschikkende) argumentatie steunen twee of meer argumenten elk los het standpunt. Bij onderschikkende argumentatie wordt een argument zelf weer onderbouwd met een subargument. "Bovendien", "ook" en "ten tweede" wijzen op meervoudig. "Namelijk" wijst vaak op een subargument.'},[
+ 'uitleg:Teken het standpunt bovenaan. Zet argumenten die los het standpunt steunen naast elkaar, en een subargument onder het argument dat het onderbouwt.',
+ 'Welke opbouw heeft deze argumentatie? <i>We moeten met de trein op vakantie, want de trein is beter voor het milieu.</i>|enkelvoudig|meervoudig§Er staat maar één argument.|onderschikkend§Het argument wordt niet zelf onderbouwd.|er staat geen argument in§Na "want" volgt een argument.',
+ 'Welke opbouw heeft deze argumentatie? <i>We moeten met de trein op vakantie. De trein is beter voor het milieu. Bovendien kun je onderweg lezen.</i>|meervoudig|enkelvoudig§Er staan twee argumenten: "bovendien" kondigt het tweede aan.|onderschikkend§Het tweede argument onderbouwt het eerste niet. Beide steunen los het standpunt.|er staat geen argument in§Er staan twee redenen.',
+ 'Welke opbouw heeft deze argumentatie? <i>Er moet een bankje bij de bushalte komen, want veel ouderen kunnen niet lang staan. Wie slecht ter been is, krijgt namelijk snel pijn in de benen.</i>|onderschikkend|meervoudig§De laatste zin steunt niet het standpunt, maar het eerste argument.|enkelvoudig§Het argument wordt nog onderbouwd, dus er zijn twee lagen.|er staat geen argument in§Na "want" volgt een argument.',
+ 'Wat betekent meervoudige argumentatie?|Meerdere argumenten steunen elk los het standpunt.|Eén argument steunt het standpunt.§Dat is enkelvoudige argumentatie.|De schrijver geeft een voorbeeld.§Een voorbeeld is geen opbouw met losse argumenten.|De schrijver noemt een tegenargument.§Een tegenargument is geen argument vóór het standpunt.',
+ 'Wat betekent onderschikkende argumentatie?|Een argument wordt zelf weer onderbouwd.|Er staan drie argumenten naast elkaar.§Dat is meervoudige argumentatie.|Er staat maar één argument.§Dat is enkelvoudige argumentatie.|De schrijver herhaalt het standpunt.§Een herhaling is geen onderbouwing.',
+ 'Welk signaalwoord wijst op meervoudige argumentatie?|ten tweede|namelijk§Namelijk onderbouwt vaak een argument: onderschikkend.|daarom§Daarom leidt het standpunt of een conclusie in.|maar§Maar geeft een tegenstelling.',
+ 'Welk signaalwoord wijst vaak op een subargument?|namelijk|ook§Ook kondigt meestal een extra argument aan: meervoudig.|ten slotte§Ten slotte kondigt het laatste van meerdere argumenten aan.|kortom§Kortom leidt een conclusie in.',
+ 'Welke opbouw heeft deze argumentatie? <i>Je moet elke dag ontbijten. Je kunt je dan beter concentreren. Ook krijg je minder snel trek in snoep.</i>|meervoudig|enkelvoudig§Er staan twee argumenten.|onderschikkend§Beide argumenten steunen los het standpunt.|er staat geen argument in§Er staan twee redenen.',
+ 'Welke opbouw heeft deze argumentatie? <i>Je moet elke dag ontbijten, omdat je je dan beter kunt concentreren. Een ontbijt geeft je hersenen namelijk de energie om op te letten.</i>|onderschikkend|meervoudig§De laatste zin legt uit waarom het eerste argument klopt.|enkelvoudig§Het argument krijgt nog een onderbouwing.|er staat geen argument in§Na "omdat" volgt een argument.',
+ 'Welke opbouw heeft deze argumentatie? <i>De speeltuin moet een hek krijgen, omdat kleine kinderen anders de weg op rennen.</i>|enkelvoudig|meervoudig§Er staat maar één argument.|onderschikkend§Het argument wordt niet verder onderbouwd.|er staat geen argument in§Na "omdat" volgt een argument.',
+ 'Waar zet je in een argumentatieschema een subargument?|onder het argument dat het onderbouwt|boven het standpunt§In een argumentatieschema zet je het standpunt bovenaan.|naast het standpunt§Naast het standpunt staat niets. Argumenten staan eronder.|helemaal los, onderaan het blad§Een subargument hoort bij een argument.',
+ 'Hoeveel argumenten steunen het standpunt rechtstreeks? <i>Ons dorp heeft een zwembad nodig. Kinderen moeten kunnen leren zwemmen. Ook kunnen ouderen er goed bewegen. Ten slotte trekt een zwembad bezoekers.</i>|drie|twee§Tel ook de zin met "ten slotte".|één§Na het standpunt staan meer redenen.|vier§De eerste zin is het standpunt, geen argument.',
+ 'Welke opbouw heeft deze argumentatie? <i>Gamen kan goed zijn voor kinderen, want ze leren samenwerken. In veel games moet je namelijk samen een opdracht uitvoeren. Bovendien oefen je je Engels.</i>|meervoudig én onderschikkend|alleen meervoudig§De zin met "namelijk" onderbouwt het eerste argument: dat is onderschikkend.|alleen onderschikkend§"Bovendien" voegt een tweede los argument toe: dat is meervoudig.|enkelvoudig§Er staan twee argumenten en een subargument.',
+ 'Standpunt en argument: <i>Kinderen moeten genoeg slapen, want slaap is goed voor je geheugen.</i> Welke zin maakt de argumentatie onderschikkend?|Tijdens het slapen slaan je hersenen namelijk op wat je hebt geleerd.|Bovendien word je minder snel ziek als je goed slaapt.§Dat is een nieuw, los argument: meervoudig.|Daarom gaan veel kinderen op tijd naar bed.§Dat is een gevolg, geen subargument.|Veel volwassenen slapen te weinig.§Dat gaat niet over het argument.',
+ 'Standpunt en argument: <i>Scholen moeten meer gym geven, want bewegen is gezond.</i> Welke zin maakt de argumentatie meervoudig?|Ook kun je na de gym beter opletten in de klas.|Door bewegen worden je spieren en botten namelijk sterker.§Die zin onderbouwt het eerste argument: onderschikkend.|Daarom sporten veel kinderen na school.§Dat is een gevolg, geen nieuw argument.|Veel volwassenen bewegen te weinig.§Dat gaat niet over het standpunt.',
+ 'Waarom maak je bij een betoog een argumentatieschema?|om te zien hoe de argumenten het standpunt steunen|om de tekst mooier te laten klinken§Een schema gaat over de opbouw, niet over de klank.|om het aantal woorden te tellen§Woorden tel je niet in een schema.|om de spelling na te kijken§Spelling staat los van het schema.'
+]);
+
+// Tweede vorm naast meerkeuze: koppelen met vaste, met de hand gekozen sets (zoals l9db-koppel-89.js).
+// Binnen een set heeft elke linkerkant precies één goede partner. De zinnen komen niet als meerkeuzevraag voor.
+(function(){
+  // Per leerdoel vier soorten, met per soort vier zinnen. Elke koppelvraag kiest per soort één zin,
+  // en bij voorkeur een zin die het kind kort geleden niet heeft gezien (bijgehouden bij het tonen).
+  // De signaalwoorden en stukjes bij het koppelen komen niet als goed antwoord in de meerkeuzevragen van hetzelfde leerdoel voor.
+  const SOORTEN={
+    'L7.standpunt':{vraag:'Wat volgt er na dit signaalwoord? Koppel ze.',soorten:{
+      'een argument':['immers','aangezien','vanwege','gezien','per slot van rekening','dat komt doordat','namelijk','ten eerste'],
+      'een conclusie':['samengevat','concluderend','al met al','alles bij elkaar','daaruit volgt','alles overziend','dat betekent','om die reden'],
+      'een tegenstelling':['echter','toch','daarentegen','desondanks','niettemin','hoewel','integendeel','in tegenstelling tot'],
+      'een voorbeeld':['zoals','denk maar aan','onder meer','ter illustratie','zo is er','om een voorbeeld te geven','een voorbeeld hiervan is','bij wijze van voorbeeld']}},
+    'L8.tekstsoort':{vraag:'Uit welke tekstsoort komt dit stukje? Koppel ze.',soorten:{
+      'uiteenzetting':['Een kiezel wordt rond doordat water hem jarenlang langs andere stenen schuurt.','Een bij vertelt met een dansje aan andere bijen waar bloemen staan.','Een egel rolt zich op tot een bal als hij schrikt. Zijn stekels beschermen hem dan.','Een maan draait rond een planeet, zoals onze maan rond de aarde draait.','Onweer ontstaat als er in een wolk veel elektrische lading ontstaat. De bliksem is een grote vonk.','Mieren leggen een geurspoor. Andere mieren volgen dat spoor naar het eten.','Een kameel kan lang zonder water. Hij haalt vocht uit zijn eten.','Eb en vloed ontstaan doordat de maan aan het water van de zee trekt.'],
+      'betoog':['De gemeente moet de bibliotheek in het weekend openen. Veel kinderen hebben alleen dan tijd.','Elke klas moet een plant krijgen, want planten maken de lucht frisser.','Scholen moeten later beginnen, want tieners worden \'s ochtends moeilijk wakker.','Supermarkten moeten stoppen met plastic tasjes, want die komen vaak in zee terecht.','Elke school moet een moestuin hebben. Kinderen leren daar waar hun eten vandaan komt.',"Fietsers moeten 's avonds altijd licht voeren, want anders ziet niemand ze.",'De stad moet meer bankjes plaatsen, want ouderen willen onderweg kunnen rusten.','Snoep hoort niet in de schoolkantine. Het is slecht voor je tanden.'],
+      'beschouwing':['Sommigen willen meer parkeerplekken, anderen juist meer groen. Er is voor allebei iets te zeggen.','Een uniform op school heeft voordelen, zoals gelijkheid, en nadelen, zoals kosten. Wat weegt zwaarder?','Een huisdier geeft plezier, maar kost ook tijd en geld. Er zijn voor- en nadelen.','Thuiswerken scheelt reistijd, maar je ziet je collega\'s minder. Het heeft twee kanten.','Een schoolreis naar het buitenland is spannend, maar ook duur. Wat is wijsheid?','Een hond in de klas is gezellig, maar niet iedereen durft. Er zijn twee kanten.','Een groot feest is gezellig, maar het kost veel geld. Daar denkt niet iedereen hetzelfde over.','Sommigen vinden huiswerk nuttig, anderen vinden het te veel. Er zijn goede redenen voor allebei.'],
+      'recensie':['Het nieuwe album klinkt fris, maar de teksten zijn soms wat flauw.','Het pretpark is groot, maar de wachtrijen zijn veel te lang. Een aanrader voor doordeweeks.','Vijf sterren voor deze strip: spannend en mooi getekend.','Een saaie film: na tien minuten keek ik al op mijn telefoon. Twee sterren.','Het museum heeft mooie zalen, maar de uitleg bij de schilderijen is te kort. Toch de moeite waard.','Deze game ziet er prachtig uit, alleen zijn de levels te kort.','Drie sterren voor dit restaurant: lekker eten, maar wel erg luidruchtig.','Deze podcast is leuk om naar te luisteren: de makers praten vrolijk en weten veel. Vier sterren.']}},
+    'L8.argumentatieschema':{vraag:'Wat zie je in deze argumentatie? Koppel ze.',soorten:{
+      'enkelvoudig':['Kom naar de markt, want er is veel te zien.','Lees elke dag even, want lezen maakt je woordenschat groter.','Neem een fles water mee, want het wordt vandaag warm.','Ga op de fiets naar school, want dan ben je er sneller.','Doe je jas aan, want het regent.','Ga vroeg slapen, want morgen is de toets.','Kom op tijd, want de bus wacht niet.','Eet een appel, want fruit is gezond.'],
+      'meervoudig':['Kom naar de markt: er is veel te zien en het eten is lekker.','Lees elke dag even. Je leert er nieuwe woorden van. Ook ontspan je ervan.','Neem een fles water mee. Het wordt warm. Ook is water onderweg duur.','Ga op de fiets naar school. Je bent er dan sneller. Bovendien beweeg je meer.','Doe je jas aan. Het regent en het waait hard.','Ga vroeg slapen. Morgen is de toets. Ook moet je vroeg op.','Kom op tijd: de bus wacht niet en de eerste les is belangrijk.','Eet een appel. Fruit is gezond. Bovendien zit je er lang vol van.'],
+      'onderschikkend':['Kom naar de markt, want er is veel te zien. Er staan namelijk honderd kraampjes.','Lees elke dag even, want je leert nieuwe woorden. In boeken staan namelijk woorden die je in gesprekken weinig hoort.','Neem een fles water mee, want het wordt warm. De weerman voorspelt namelijk dertig graden.','Ga op de fiets naar school, want je beweegt dan meer. Je fietst namelijk elke dag een halfuur.','Doe je jas aan, want het wordt koud. Vanavond gaat het namelijk vriezen.','Ga vroeg slapen, want je moet morgen fit zijn. Je hebt namelijk een belangrijke toets.','Kom op tijd, want de bus wacht niet. De chauffeur moet namelijk een strak schema volgen.','Eet een appel, want fruit is gezond. Er zitten namelijk veel vitamines in.'],
+      'tegenargument weerlegd':['Kom naar de markt. Sommigen vinden het er te druk, maar \'s ochtends is het rustig.','Lees elke dag even. Je denkt misschien dat je geen tijd hebt, maar tien minuten is al genoeg.','Neem een fles water mee. Je vindt het misschien zwaar, maar een kleine fles weegt bijna niets.','Ga op de fiets naar school. Sommigen vinden het te ver, maar het is maar tien minuten.','Doe je jas aan. Je vindt hem misschien lelijk, maar je blijft er wel droog door.','Ga vroeg slapen. Je denkt misschien dat je nog niet moe bent, maar je slaapt sneller in dan je denkt.','Kom op tijd. Sommigen zeggen dat een paar minuten niet uitmaakt, maar de bus vertrekt precies op tijd.','Eet een appel. Je vindt snoep misschien lekkerder, maar een appel geeft je langer energie.']}}
+  };
+  const recent={};   // per leerdoel: de zinnen van de laatste koppelvragen
+  for(const [id,k] of Object.entries(SOORTEN)){ const ld=LD[id]; if(!ld) continue;
+    const soorten=Object.entries(k.soorten);
+    ld.koppel=(v,rng)=>{ const r=recent[id]||(recent[id]=[]);
+      const paren=soorten.map(([rechts,links])=>{ const vers=links.filter(z=>!r.includes(z)); const z=rng.pick(vers.length?vers:links); return [z,rechts] });
+      return {vraag:k.vraag,paren:rng.shuffle(paren.map(p=>[esc(p[0]),esc(p[1])]))} };
+    ld.koppelParen=[].concat(...soorten.map(([rechts,links])=>links.map(z=>[esc(z),esc(rechts)]))) }
+  // Pas als de koppelvraag echt in beeld komt, telt hij mee: de zinnen gaan dan in "recent" en de ronde telt hem.
+  // Per oefenronde hoogstens 2 koppelvragen per leerdoel. Met 4 zinnen per soort zie je in één ronde dan nooit een zin twee keer.
+  const telRonde=new WeakMap(), ontEsc=h=>String(h).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  const telVoor=()=>{ if(typeof SES==='undefined'||!SES) return null; let t=telRonde.get(SES); if(!t){ t={}; telRonde.set(SES,t) } return t };
+  if(typeof itemHtml==='function'){ const _itemHtmlKp=itemHtml;
+    itemHtml=function(it){
+      if(it&&it.vorm==='koppel'&&SOORTEN[it.ld]&&!it._kpGeteld){ it._kpGeteld=true;
+        const r=recent[it.ld]||(recent[it.ld]=[]); (it.paren||[]).forEach(p=>r.push(ontEsc(p[0]))); while(r.length>16) r.shift();
+        const t=telVoor(); if(t) t[it.ld]=(t[it.ld]||0)+1 }
+      return _itemHtmlKp.apply(this,arguments) } }
+  const _vormenKp=vormen;
+  vormen=function(ld){ const v=_vormenKp(ld); const t=SOORTEN[ld.id]&&telVoor();
+    if(t&&SES.soort==='oefen'&&(t[ld.id]||0)>=2) return v.filter(x=>x!=='koppel'); return v };
+})();
+
 // ===== Lees mee: vloeiend lezen in groep 3-5 (niveau 1-3) — grote ronde 22-12-2026, advies Taal 4.5 / Top 5 punt 5 =====
 // Herhaald lezen helpt bij vloeiend lezen (Therrien 2004, meta-analyse). Werkwijze bij oefenen:
 //   1. Luister en lees mee: de stem leest de tekst zin voor zin voor, de zin die je hoort licht op.
@@ -9795,7 +10249,11 @@ async function herstelAccount(){
   try{ const j=await api('herstel2',{id,code}); S=Object.assign(nieuweStaat(),migreer(j.staat)); S.id=id; S.code=code; S.klasinst=j.klasinst; bewaar(false); melding('Welkom terug, '+esc(S.naam.split(' ')[0])+'!'); go(S.niv?'home':'instapIntro') }
   catch(e){ melding(esc(e.message)) }
 }
-function kiesKlas(){ const k=$('#kKlas').value; if(!KLASSEN.includes(k)){ melding('Kies je groep of klas.'); return } S.klas=k; S.klasU=Date.now(); bewaar(); go(S.niv?'home':'instapIntro') }
+// Eén instap: het kind kiest zijn groep één keer in de app (OPN_GROEP 3-8, zie opnapp.js). Het vak neemt die over
+// zonder het opnieuw te vragen. Alleen een klas op de middelbare school (welk schooltype?) of een groep waarvoor het vak
+// nog niets heeft (TE_JONG) is een twijfelgeval: dan toont het vak het keuzescherm.
+function klasVanApp(){ const g=+globalThis.OPN_GROEP, k='groep '+g; return g>=3&&g<=8&&KLASSEN.includes(k)&&!(typeof TE_JONG!=='undefined'&&TE_JONG.includes(k))?k:'' }
+function kiesKlas(gekozen){ const k=gekozen||$('#kKlas').value; if(!KLASSEN.includes(k)){ melding('Kies je groep of klas.'); return } S.klas=k; S.klasU=Date.now(); bewaar(); go(S.niv?'home':'instapIntro') }
 function uitloggen(){ if(!confirm(S&&S.school?'Weet je zeker dat je wilt uitloggen? Met de inlogcode van je kaartje kom je later weer binnen.':S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':!heeftServer()?'Let op: dit account staat alleen op dit apparaat. Na uitloggen is je voortgang weg en kun je die niet meer terughalen. Wil je toch uitloggen?':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
 
 const SCHERMEN = {
@@ -9809,6 +10267,7 @@ code(){
    <div class="voet" style="justify-content:center"><button class="knop" onclick="go(S.niv?'home':'instapIntro')">Ik heb een screenshot gemaakt</button></div></div></div>`;
 },
 instapIntro(){
+  if(instapJong(S.klas)){ setTimeout(()=>{ try{ if(document.querySelector('.instapjong')) voorlezen() }catch(e){} },500); return instapIntroJong() }   // groep 3-4: korte zinnen, korte toets
   const opnieuw=!!S.plaatsing;
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
@@ -9856,7 +10315,7 @@ home(){
       <div class="kaart"><h3 class="kaartkop">Jouw taaltoets</h3>${toets}</div>
       <div class="kaart"><h3 class="kaartkop">Foutenbank</h3><p class="klein" style="margin:0 0 10px">${open?`${open} onderdelen staan nog open${zf?`, waarvan ${zf} "Zeker én fout"`:''}.`:'Je foutenbank is leeg. Netjes!'}</p><button class="knop zacht klein vol" onclick="go('fouten')">Bekijk foutenbank</button></div>
       ${typeof letterKaartHtml==="function"?letterKaartHtml():""}
-      <div class="kaart"><h3 class="kaartkop">Badges</h3><div class="badges">${BADGES.map(b=>`<span class="${S.badges.includes(b.id)?'':'nee'}" title="${esc(b.naam+': '+b.uit)}">${b.e}</span>`).join('')}</div></div>
+      <div class="kaart"><h3 class="kaartkop">Badges</h3><div class="badges">${BADGES.filter(b=>!b.oud||S.badges.includes(b.id)).map(b=>`<span class="${S.badges.includes(b.id)?'':'nee'}" title="${esc(b.naam+': '+b.uit)}">${b.e}</span>`).join('')}</div></div>
     </aside></div></div>${VOET()}`;
 },
 domein(p){
@@ -9893,8 +10352,9 @@ fouten(){
    </div></div>${VOET()}`;
 },
 klasKiezen(){
-  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Nieuw in Taal op Niveau</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
-   <p>Taal op Niveau loopt van groep 3 tot het eindniveau van het vwo. Kies je groep of klas. Je voortgang blijft gewoon bewaard.</p>${klasSelect('kKlas',S.klas)}
+  if(!S.klas&&klasVanApp()){ const k=klasVanApp(); setTimeout(()=>kiesKlas(k),0); return '<div class="wrap"></div>' }   // groep al gekozen in de app
+  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">${S.niv?'Nieuw in Taal op Niveau':'Jouw groep'}</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
+   <p>Taal op Niveau loopt van groep 3 tot het eindniveau van het vwo. Kies je groep of klas. ${S.niv?'Je voortgang blijft gewoon bewaard.':''}</p>${klasSelect('kKlas',S.klas)}
    <div class="voet"><button class="knop vol" onclick="kiesKlas()">Opslaan</button></div></div></div>`;
 },
 account(){
@@ -10044,7 +10504,7 @@ function toonHint(it,res){
 function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
-    const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?'Precies. Nu ga je het zelf proberen.': res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
+    const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
     fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${Q.spelHint?`<p>${Q.spelHint}</p>`:''}${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
@@ -10118,6 +10578,9 @@ function start(){
   if(location.hash==='#installeren') return go('installeren');
   if(location.hash==='#school') window.VP_SCHOOLINLOG=true;
   if(!S||!S.naam) return go(location.hash==='#inloggen'||location.hash==='#school'?'inloggen':'welkom');
+  // één keer kiezen in de app: de groep uit de app wint van een oude groep in dit vak (alleen de groep, nooit het niveau).
+  // Bij een gekoppeld account (ouder, school of pilot) blijft de groep van de server leidend.
+  if(S&&S.klas&&!S.gezin&&!S.school&&!S.pilot&&!S.srv&&klasVanApp()&&S.klas!==klasVanApp()){ S.klas=klasVanApp(); bewaar() }
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');
   go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500); setTimeout(()=>{ try{ filmsLaden() }catch(e){} },1200);
@@ -10208,7 +10671,7 @@ function gezinBeginschermUitleg(){
 async function gezinStart(){
   const sl=GEZIN_SLEUTEL, code=sl?'':$('#gzCode').value.trim();
   if(!sl&&code.replace(/[^A-Za-z0-9]/g,'').length!==8){ melding('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
-  if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder.'+(heeftServer(S)?'':' Let op: je oude voortgang staat alleen op dit apparaat. Na inloggen is die voorgoed weg.')+' Doorgaan?')) return;
+  if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder.'+(heeftServer(S)?'':' Let op: je oude voortgang staat alleen op dit apparaat. Na het koppelen is die voorgoed weg.')+' Doorgaan?')) return;
   const btn=$('#gzStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     const demo=!!j.demo||j.naam==='Demo', leeg=demo&&GEZIN_OPNIEUW;   // schooldemo opnieuw: de oude stand van de server niet terugzetten
@@ -10411,25 +10874,38 @@ naRender=function(){
 // vaak overgeslagen, of sterke leerlingen maken hem vaker fout dan zwakke). De app haalt die lijst op
 // en biedt geblokkeerde sjablonen niet meer aan; sjablonen die goed werken krijgen vaker een beurt.
 const SJ_KEY='taalniveau-sjablonen';
-let SJ=(()=>{ try{ const x=JSON.parse(localStorage.getItem(SJ_KEY)||'null'); if(x&&x.blok) return x }catch(e){} return {blok:[],sterk:[],t:0} })();
+let SJ=(()=>{ try{ const x=JSON.parse(localStorage.getItem(SJ_KEY)||'null'); if(x&&x.blok) return x }catch(e){} return {blok:[],sterk:[],kans:{},t:0} })();
 const sjKey = (ld,vorm) => ld+'|'+vorm;
 const sjGeblokkeerd = k => (SJ.blok.includes(k)&&!VRIJGEGEVEN.includes(k))||UITGEZET.includes(k);
 // welke vormen mag maakItem kiezen? geblokkeerde eruit (behalve als er dan niets overblijft), sterke dubbel
 function sjabloonFilter(ld,vs){
   const ok=vs.filter(v=>!sjGeblokkeerd(sjKey(ld.id,v))); const l=ok.length?ok:vs;
-  return l.concat(l.filter(v=>SJ.sterk.includes(sjKey(ld.id,v))));
+  return l.concat(l.filter(v=>SJ.sterk.includes(sjKey(ld.id,v)))).concat(l.filter(v=>kansGoed(ld,v)));
 }
+// Vuistregel (rapport 22-12 punt 4.1): oefenen werkt goed bij ongeveer 80% kans goed (richtwaarde, heuristiek; band 75-85%). De server geeft per sjabloon
+// de p-waarde voor sterke en voor zwakke leerlingen (alleen groepsgetallen). Ligt de verwachte kans voor dit kind in die band,
+// dan krijgt die vorm een extra beurt. Geen gegevens: alles blijft zoals het was.
+const KANS_BAND = [75,85];
+function kansGoed(ld,v){ const k=SJ.kans&&SJ.kans[sjKey(ld.id,v)]; if(!k) return false;
+  const p=leerlingSterk({niv:ld.niv,dom:ld.dom})?k.s:k.z; return typeof p==='number'&&p>=KANS_BAND[0]&&p<=KANS_BAND[1] }
 async function haalSjablonen(){
   if(!serverModus()||demoModus) return;
   if(Date.now()-(SJ.t||0)<6*36e5) return;          // hooguit eens per 6 uur
-  try{ const j=await api('sjablonen',S&&S.gezin?{id:S.id,code:S.code}:{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
+  try{ const j=await api('sjablonen',S&&S.gezin?{id:S.id,code:S.code}:{}); SJ={blok:j.blok||[],sterk:j.sterk||[],kans:j.kans&&typeof j.kans==='object'?j.kans:{},t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
 }
 // is de leerling sterk op dit onderdeel? (voor de discriminatie: maken sterke leerlingen hem vaker goed?)
 const leerlingSterk = it => !!S&&(it.niv<(S.niv||1)||domB(it.niv,it.dom)>=DREMPEL);
 function itemEvent(it,res,skip=false){
   if(!it||!S||['spiegel','herhaal','succes'].includes(it.bron)) return;   // gekozen op zwakte of sterkte: geen eerlijke meting
   const sec=Math.round((Date.now()-(Q&&Q.t0||Date.now()))/1000);
-  event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it),...itemExtra(it,res,skip)});
+  event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it),bron:it.bron||'',...herhaalVelden(it),...itemExtra(it,res,skip)});
+}
+// Onthouden meten (rapport 22-12 §5.1): bij een herhalingsmoment ook de stap in het schema (h, 0-4) en het aantal dagen
+// sinds de vorige keer (dg). Herhalingsmomenten komen omdat ze aan de beurt zijn, dus ze meten eerlijk hoeveel een kind onthoudt
+// na 2, 7, 14, 30 en 60 dagen. Alleen getallen; opgeslagen bij het kind (gepseudonimiseerd), alleen als groepsgetal gerapporteerd.
+function herhaalVelden(it){
+  const x=it.bron==='onderhoud'&&S.ld&&S.ld[it.ld]; if(!x||!x.hd) return {};
+  const h=x.h||0, vorige=x.hd-HERHAAL_DAGEN[h]*DAG; return {h,dg:Math.max(0,Math.round((Date.now()-vorige)/DAG))};
 }
 // Per losse vraag (sinds 11-12-2026): vraagcode, korte vraagtekst en bij een fout meerkeuze-antwoord de gekozen keuze.
 // Zo ziet de maandcontrole welke losse vraag of afleider niet werkt. Alleen tekst uit de app zelf: wat een kind intypt gaat nooit mee.
@@ -10515,16 +10991,18 @@ const DAG = 864e5;
 function onderhoudBij(it,res,x){
   if(it.trede!==3||it.bron==='spiegel'||it.bron==='instap') return;
   const nu=Date.now();
-  if(it.bron==='onderhoud'){ x.h=res.goed?Math.min((x.h||0)+1,HERHAAL_DAGEN.length-1):0; x.hd=nu+HERHAAL_DAGEN[x.h]*DAG; x.hk=(x.hk||0)+1; return }
+  if(it.bron==='onderhoud'){ x.h=res.goed?Math.min((x.h||0)+1,HERHAAL_DAGEN.length-1):0; x.hd=nu+HERHAAL_DAGEN[x.h]*DAG; x.hk=(x.hk||0)+1; if(res.goed&&res.zeker===true&&!res.metHint) x.hg=(x.hg||0)+1; return }
   if(x.b>=DREMPEL&&!x.hd){ x.h=0; x.hd=nu+HERHAAL_DAGEN[0]*DAG }
 }
-const onderhoudDue = () => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=Date.now()&&!(S.fb[k]&&!S.fb[k].opgelost)).sort((a,b)=>a[1].hd-b[1].hd);
+const zfWeekKlaar = k => { const f=S.fb[k]; return !!(f&&f.opgelost&&((f.na&&f.na<=Date.now())||(f.naGoed&&Date.now()-f.naGoed<DAG))) };   // Zeker-fout komt vandaag al terug (of kwam net terug): geen tweede keer als onderhoud
+const onderhoudDue = () => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=Date.now()&&!(S.fb[k]&&!S.fb[k].opgelost)&&!zfWeekKlaar(k)).sort((a,b)=>a[1].hd-b[1].hd);
 const herhaalNu = () => fbDue().length+onderhoudDue().length;
 // alle geplande herhalingen: foutenbank + onderhoud
 function herhaalPlanning(){
   const nu=Date.now(), p=[];
   fbOpen().forEach(([k,f])=>p.push({k,soort:'fout',t:f.dueT||nu,f}));
-  Object.entries(S.ld).forEach(([k,x])=>{ if(LD[k]&&x.hd&&!(S.fb[k]&&!S.fb[k].opgelost)) p.push({k,soort:'onderhoud',t:x.hd,x}) });
+  Object.entries(S.fb).forEach(([k,f])=>{ if(LD[k]&&f.opgelost&&f.na) p.push({k,soort:'zekerfout',t:f.na,f}) });
+  Object.entries(S.ld).forEach(([k,x])=>{ if(LD[k]&&x.hd&&!(S.fb[k]&&!S.fb[k].opgelost)&&!(S.fb[k]&&S.fb[k].opgelost&&S.fb[k].na)) p.push({k,soort:'onderhoud',t:x.hd,x}) });
   return p.sort((a,b)=>a.t-b.t);
 }
 const dagStart = t => { const d=new Date(t); d.setHours(0,0,0,0); return d.getTime() };
@@ -10542,6 +11020,8 @@ function herhaalInfo(it,res){
   if(it.bron==='onderhoud'){ const x=ldS(it.ld);
     return `<p class="hinfo">📅 ${res.goed?`Goed onthouden! Volgende herhaling ${wanneerTekst(x.hd)}.`:`Weggezakt. Dat is normaal. Hij staat in je foutenbank en komt ${wanneerTekst(x.hd)} weer als herhaalmoment.`} ${intervalLadder(x.h||0)}</p>` }
   const f=S.fb[it.ld]; if(!f) return '';
+  if(it.bron==='herhaal'&&f.opgelost&&f.naGoed&&Date.now()-f.naGoed<6e4) return `<p class="hinfo">🎉 Nog steeds goed. Die ken je echt!</p>`;
+  if(it.bron==='herhaal'&&f.opgelost&&f.na&&Date.now()-(f.opgelostOp||0)<6e4) return `<p class="hinfo">🎉 Opgelost uit je foutenbank. Je was eerst zeker, maar het was fout. Over een week komt hij nog één keer.</p>`;
   if(it.bron==='herhaal'&&f.opgelost) return `<p class="hinfo">🎉 Opgelost uit je foutenbank. ${ldS(it.ld).hd?`Hij komt ${wanneerTekst(ldS(it.ld).hd)} nog terug als herhaalmoment.`:''}</p>`;
   if(!f.opgelost&&!res.goed&&f.geparkeerd&&it.bron==='spiegel') return '';   // de noodremtekst staat al in de feedback
   if(!f.opgelost&&!res.goed) return `<p class="hinfo">📅 Deze komt terug in je foutenbank: nog in deze of de volgende ronde, daarna na 1 en 3 dagen.</p>`;
@@ -10561,13 +11041,13 @@ SCHERMEN.planning=()=>{
     return `<div class="hdag ${i===0?'nu':''}"><small>${i===0?'vandaag':new Date(t).toLocaleDateString('nl-NL',{weekday:'short'})}</small><b>${new Date(t).getDate()}</b><span style="height:${n?Math.min(48,10+n*7):0}px" title="${n} herhalingen">${n||''}</span></div>` }).join('');
   const groep=(titel,f)=>{ const l=p.filter(x=>f(dagenTot(x.t))); if(!l.length) return '';
     return `<h3 class="kaartkop" style="margin-top:18px">${titel} <span class="zacht">(${l.length})</span></h3>${l.map(x=>{ const ld=LD[x.k];
-      const info=x.soort==='fout'?`<span class="hsoort fout">Foutenbank</span> nog ${x.f.nodig-(x.f.rij||0)}× goed nodig`:`<span class="hsoort">Onderhoud</span> ${intervalLadder(x.x.h||0)}`;
+      const info=x.soort==='fout'?`<span class="hsoort fout">Foutenbank</span> nog ${x.f.nodig-(x.f.rij||0)}× goed nodig`:x.soort==='zekerfout'?`<span class="hsoort fout">Zeker-fout</span> nog één keer`:`<span class="hsoort">Onderhoud</span> ${intervalLadder(x.x.h||0)}`;
       return `<div class="rij"><span class="hbol" style="background:${DOM[ld.dom].k}"></span><div style="flex:1"><b>${esc(ld.naam)}</b><br><small class="zacht">${hoofdletter(nivTekst(ld.niv))} · ${esc(DOM[ld.dom].naam)} · ${wanneerTekst(x.t)}</small><div class="klein">${info}</div></div></div>` }).join('')}` };
   return `<section class="foto paginakop" style="${foto('fouten')};border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Herhaalplanning</span><h1>Op tijd herhalen = langer onthouden</h1></div></section>
    <div class="wrap smal"><div class="kaart">
    <p>Wat je net geleerd hebt, zakt na een paar dagen weer weg. Daarom komt elk onderdeel dat je beheerst <b>op vaste momenten terug</b>. Heb je het goed, dan duurt het steeds langer tot de volgende keer:</p>
    <p class="mid">${intervalLadder(-1).replace('hladder','hladder groot')}</p>
-   <p class="klein zacht">2 dagen → 1 week → 2 weken → 1 maand → 2 maanden. Is het weggezakt, dan begin je weer bij 2 dagen. Fouten uit je foutenbank komen sneller terug: dezelfde of volgende ronde, dan na 1 en 3 dagen.</p>
+   <p class="klein zacht">2 dagen → 1 week → 2 weken → 1 maand → 2 maanden. Is het weggezakt, dan begin je weer bij 2 dagen. Fouten uit je foutenbank komen sneller terug: dezelfde of volgende ronde, dan na 1 en 3 dagen. Was je zeker en toch fout? Dan komt hij na een week terug.</p>
    <div class="hstrip">${dagen}</div>
    ${v?`<div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefen({modus:'herhaal'})">Herhaal nu (${Math.min(10,v)})</button></div>`:''}
    ${groep('Vandaag',d=>d<=0)}${groep('Morgen',d=>d===1)}${groep('Deze week',d=>d>1&&d<7)}${groep('Later',d=>d>=7)}
@@ -10655,6 +11135,36 @@ function instapBlok(k){
 // Plaatsing is voorzichtig: een niveau telt pas met minstens 3 vragen op dat niveau en 60% goed; een goed
 // antwoord met "Gok" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
 const INSTAP_N = 20;
+// Groep 3-4 (Sander 22-12): succes ervaren gaat voor. De toets is korter, begint op het laagste niveau en blijft bij de stof
+// van de eigen groep: groep 3 krijgt groep-3-vragen, groep 4 een mix van groep 3 en 4. Pas na drie keer zeker goed achter
+// elkaar gaat de toets één niveau omhoog, hooguit één niveau boven de eigen groep. Pas na twee fouten achter elkaar omlaag.
+const INSTAP_JONG_N = 10;
+const instapJong = klas => /^groep [34]$/.test(String(klas||''));
+const instapLaagste = () => typeof instapMin==='function' ? instapMin() : nivMin();
+// Plafond groep 3-4 (Sander 22-12): groep 3 krijgt alleen groep-3-stof; groep 4 mag door naar groep 5, pas na 4x zeker goed op rij op groep-4-stof.
+function instapPlafond(J){ return Math.min(nivMax(),J.klas==='groep 3'?J.eigen:J.eigen+1) }
+// Plaatsing groep 3-4: groep 3 hooguit de eigen groep; groep 4 alleen op groep 5 als alle vragen op groep-5-stof zeker goed waren (minstens 3).
+function instapNiveauJong(niv){
+  const J=SES&&SES.jong; if(!J) return niv;
+  if(niv<=J.eigen) return niv;
+  if(J.klas==='groep 3') return J.eigen;
+  const boven=SES.log.filter(x=>x.niv>J.eigen);
+  return boven.length>=3&&boven.every(x=>x.goed&&x.zeker!==false)?Math.min(niv,J.eigen+1):J.eigen;
+}
+// Uitslag groep 3-4: korte zinnen (max 8 woorden), voorlezen kan met de knop.
+function instapUitslagJong(niv){
+  const g=S.plaatsing.goed, n=S.plaatsing.vragen;
+  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid instapjong"><div id="qbody"><span class="eyebrow" style="color:var(--knop)">Klaar!</span><div class="nivbadge">${niv}</div>
+   <h2 style="margin:6px 0">Je had er ${g} van de ${n} goed.</h2>
+   <ul class="lijst" style="text-align:left"><li>${g*2>=n?'Goed gedaan!':'Fout is niet erg.'}</li><li>Je oefent nu op niveau ${niv}.</li><li>Eerst doen we het samen.</li><li>Daarna doe je het zelf.</li></ul></div>
+   <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="voorlezen()">🔊 Lees voor</button><button class="knop groot" onclick="go('home')">Verder</button></div></div></div>`});
+  setTimeout(()=>{ try{ if(document.querySelector('.instapjong')) voorlezen() }catch(e){} },500);   // groep 3-4: uitslag ook vanzelf voorlezen
+}
+function instapIntroJong(){
+  return `<div class="wrap smal"><div class="kaart instapjong"><div id="qbody"><span class="eyebrow" style="color:var(--knop)">Instaptoets</span><h1 style="margin-top:6px">We kijken wat je al kunt.</h1>
+   <ul class="lijst"><li>Je krijgt ${INSTAP_JONG_N} korte vragen.</li><li>Kies eerst een antwoord.</li><li>Weet je het zeker? Tik dan op <b>Zeker</b>.</li><li>Weet je het niet zeker? Tik dan op <b>Gok</b>.</li><li>Fout is niet erg. Zo leer je.</li></ul></div>
+   <div class="voet"><button class="knop zacht" onclick="voorlezen()">🔊 Lees voor</button><button class="knop groot" onclick="stopVoorlezen();startInstap()">Begin</button></div></div></div>`;
+}
 // open vraag waar het kan (geen gokkans); jonge leerlingen (tikken) en leerdoelen zonder open vorm: meerkeuze
 function instapVorm(ld){ if(!ld.antw) return 'mc'; if(ld.opties&&typeof invoerStap==='function'&&invoerStap(ld)==='tik') return 'mc'; return 'open' }
 // Begin groep 3: trede 0 onder niveau 1 (leerdoelen met `begin`). De instaptoets van groep 3 begint daar; bij fouten blijft
@@ -10684,6 +11194,8 @@ function instapVraag(){
 function startInstap(){
   let k=Math.max(nivMin(),Math.min(STARTNIVEAU_KLAS[S.klas]||5,nivMax())); if(k===nivMin()&&heeftBegin()) k=0;   // groep 3: begin bij de beginstof
   SES={soort:'instap',titel:'Instaptoets',k,startK:k,reeks:0,gebruikt:[],log:[],res:[],i:0,n:INSTAP_N,start:Date.now()};
+  if(instapJong(S.klas)){ const eigen=Math.max(nivMin(),Math.min(nivMax(),typeof startNiveau==='function'?startNiveau(S.klas):nivMin()));
+    SES.jong={eigen,fout:0,klas:S.klas}; SES.n=INSTAP_JONG_N; SES.k=SES.startK=Math.max(instapLaagste(),eigen-1) }   // groep 3: de beginstof, groep 4: de stof van groep 3
   instapVraag(); volgendeItem();
 }
 const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
@@ -10707,9 +11219,15 @@ function instapProfiel(log,niv){
 }
 function instapAntwoord(res){
   const it=Q.it; SES.log.push({niv:it.instapK!=null?it.instapK:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker,it,res}); SES.res.push(res.goed); SES.i++;
-  if(res.goed){ SES.reeks++; if(SES.reeks>=2&&SES.k<nivMax()){ SES.k++; SES.reeks=0 } }
+  if(SES.jong){ const J=SES.jong;
+    // groep 3-4: omhoog na 3x zeker goed op rij (4x op rij als het naar boven de eigen groep gaat), nooit boven het plafond;
+    // omlaag na 2 fouten op rij. Gok-goed telt niet mee en breekt beide reeksen (op rij = zonder iets ertussen).
+    if(res.goed&&res.zeker!==false){ J.fout=0; SES.reeks++; const nodig=SES.k>=J.eigen?4:3; if(SES.reeks>=nodig&&SES.k<instapPlafond(J)){ SES.k++; SES.reeks=0 } }
+    else if(!res.goed){ SES.reeks=0; J.fout++; if(J.fout>=2&&SES.k>instapLaagste()){ SES.k--; J.fout=0 } }
+    else { SES.reeks=0; J.fout=0 } }
+  else if(res.goed){ SES.reeks++; if(SES.reeks>=2&&SES.k<nivMax()){ SES.k++; SES.reeks=0 } }
   else { SES.reeks=0; if(SES.k>instapMin()) SES.k--; }
-  if(SES.log.length>=INSTAP_N) return instapKlaar(instapNiveau(SES.log));
+  if(SES.log.length>=(SES.n||INSTAP_N)) return instapKlaar(instapNiveauJong(instapNiveau(SES.log)));
   instapVraag(); volgendeItem();
 }
 // Leer van je fouten: na de instaptoets kun je elke foute vraag openklikken (zo werkt het in alle vakken van Op Niveau).
@@ -10734,6 +11252,7 @@ function instapKlaar(niv){
   const perDom={}; DOMEINEN.forEach(d=>{ const l=SES.log.filter(x=>x.dom===d.id); perDom[d.id]=l.length?Math.round(100*l.filter(x=>x.goed).length/l.length):'' });
   event({t:'toets',soort:'Instaptoets',niveau:niv,profiel:S.plaatsing.profiel,poging:1,totaal:Math.round(100*S.plaatsing.goed/S.plaatsing.vragen),perDomein:perDom,geslaagd:true,duurMin:Math.round((Date.now()-SES.start)/60000)});
   badgesBijwerken(); bewaar();
+  if(SES.jong) return instapUitslagJong(niv);   // groep 3-4: korte uitslag
   const N=NIVEAUS[niv-1];
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Uitslag instaptoets</span><div class="nivbadge">${niv}</div>
    <h2 style="margin:6px 0">Je start op Niveau ${niv}</h2><p class="zacht">${esc(N.titel)} · ${esc(N.ref)}</p>
@@ -11885,8 +12404,27 @@ function startMeting(soort){
 }
 function metingKlaar(t){
   const m=Object.assign({},metingStaat()); const reg={tijd:t.tijd,niv:t.niveau,totaal:t.totaal,per:t.perDomein,lds:SES.meting.lds};
-  if(t.soort==='Voormeting') m.voor=reg; else m.na=reg; S.meting=m; bewaar();
+  // per leerdoel: aantal opgaven en aantal goed, en hoe vaak het kind dat leerdoel al zelf oefende (controle binnen het kind)
+  try{ reg.perLd={}; (SES.antw||[]).forEach(a=>{ if(a&&a.it&&a.it.ld){ const p=reg.perLd[a.it.ld]||[0,0]; p[0]++; if(a.res&&a.res.goed) p[1]++; reg.perLd[a.it.ld]=p } });
+    reg.oef=Object.fromEntries(reg.lds.map(id=>[id,(S.ld&&S.ld[id]&&S.ld[id].p3)||0])) }catch(e){}
+  if(t.soort==='Voormeting') m.voor=reg; else { m.na=reg; try{ const e=metingEffect(m.voor,reg); if(e) event(e) }catch(e){} }
+  S.meting=m; bewaar();
   go('meting');
+}
+// Leereffect binnen hetzelfde kind (rapport 22-12 §5.2, keuring 16 LE-4): groei per leerdoel uit de meting, ingedeeld naar hoe vaak
+// het kind dat leerdoel tussen start- en eindmeting zelf oefende (0, 1-2, 3-5, 6 of meer keer). Leerdoelen die bij de start al
+// helemaal goed waren, tellen niet mee (die kunnen niet groeien). Dit is een samenhang, geen bewijs van effect: een kind oefent vooral
+// wat het nog niet kon. Alleen getallen naar de server (gepseudonimiseerd bij het kind, alleen als groepsgetal gerapporteerd).
+const METING_DOSIS = [[0,0,'0'],[1,2,'12'],[3,5,'35'],[6,1e9,'6']];
+function metingEffect(voor,na){
+  if(!voor||!voor.perLd||!voor.oef||!na||!na.perLd||!na.oef) return null;
+  const gr={};
+  for(const id of Object.keys(na.perLd)){ const pv=voor.perLd[id], pn=na.perLd[id]; if(!pv||!pv[0]||!pn[0]||pv[1]>=pv[0]) continue;
+    const k=Math.max(0,(na.oef[id]||0)-(voor.oef[id]||0)), d=METING_DOSIS.find(([a,b])=>k>=a&&k<=b)[2];
+    const x=gr[d]||(gr[d]={n:0,v:0,a:0}); x.n++; x.v+=pv[1]/pv[0]; x.a+=pn[1]/pn[0] }
+  const groepen={}; for(const [d,x] of Object.entries(gr)) groepen[d]={n:x.n,voor:Math.round(100*x.v/x.n),na:Math.round(100*x.a/x.n)};
+  if(!Object.keys(groepen).length) return null;
+  return {t:'metingeffect',niv:na.niv,dagen:Math.round((na.tijd-voor.tijd)/864e5),groepen};
 }
 SCHERMEN.meting=function(){
   const m=metingStaat(), dagen=m.voor?Math.floor((Date.now()-m.voor.tijd)/864e5):0;
