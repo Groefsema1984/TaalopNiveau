@@ -270,7 +270,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'c79eae16aa';
+const BOUW = '1ff97c2af7';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -4922,9 +4922,9 @@ P(S_('S4.leestekens',4,'leestekens','Komma bij een opsomming en aanhalingstekens
 const WW_ZWAK=[
  'werken|werk|werkte|gewerkt|h|in de tuin|','fietsen|fiets|fietste|gefietst|z|naar school|','maken|maak|maakte|gemaakt|h|een tekening|de tekening','spelen|speel|speelde|gespeeld|h|op het plein|',
  'bellen|bel|belde|gebeld|h|naar opa|','horen|hoor|hoorde|gehoord|h|een geluid|het geluid','wonen|woon|woonde|gewoond|h|in Utrecht|','leven|leef|leefde|geleefd|h|in de bossen|',
- 'verhuizen|verhuis|verhuisde|verhuisd|z|naar Groningen|','stoppen|stop|stopte|gestopt|h|met voetbal|','dansen|dans|danste|gedanst|h|op het feest|','branden|brand|brandde|gebrand|h|een kaarsje|het kaarsje',
+ 'verhuizen|verhuis|verhuisde|verhuisd|z|naar Groningen|','stoppen|stop|stopte|gestopt|h|met voetbal|','dansen|dans|danste|gedanst|h|op het feest|','branden|brand|brandde|gebrand|h|een kaarsje|',
  'praten|praat|praatte|gepraat|h|met de juf|','beantwoorden|beantwoord|beantwoordde|beantwoord|h|de vraag|het formulier','bestellen|bestel|bestelde|besteld|h|een pizza|de pizza','vertellen|vertel|vertelde|verteld|h|een verhaal|het verhaal',
- 'koken|kook|kookte|gekookt|h|soep|het ei','verven|verf|verfde|geverfd|h|de schutting|de schutting','reizen|reis|reisde|gereisd|h|door Spanje|','plakken|plak|plakte|geplakt|h|een sticker|de sticker',
+ 'koken|kook|kookte|gekookt|h|soep|','verven|verf|verfde|geverfd|h|de schutting|de schutting','reizen|reis|reisde|gereisd|h|door Spanje|','plakken|plak|plakte|geplakt|h|een sticker|',
  'zetten|zet|zette|gezet|h|thee|de thee','wachten|wacht|wachtte|gewacht|h|op de bus|','betalen|betaal|betaalde|betaald|h|de rekening|de rekening','herhalen|herhaal|herhaalde|herhaald|h|de les|de les',
  'ontdekken|ontdek|ontdekte|ontdekt|h|een geheim|het geheim','verbazen|verbaas|verbaasde|verbaasd|h|iedereen|','overtuigen|overtuig|overtuigde|overtuigd|h|de jury|','bouwen|bouw|bouwde|gebouwd|h|een hut|de hut',
  'pakken|pak|pakte|gepakt|h|de tas|de tas','fotograferen|fotografeer|fotografeerde|gefotografeerd|h|een vlinder|de vlinder','missen|mis|miste|gemist|h|de trein|de trein'];
@@ -5469,7 +5469,7 @@ T(Z_('Z6.woordsoorten',6,'woordsoorten','Voorzetsels, voegwoorden en telwoorden'
 SB(Z_('Z6.formuleren',6,'formuleren','Zoek de zin die niet goed loopt','Lees elke zin alsof je hem hardop voorleest. Loopt hij niet, staat er iets dubbel, of klopt de verwijzing niet? Dan is dat de fout.',{tag:'stijl',vrij:true}),[
  'Lees de tekst.|Onze klas gaat naar de dierentuin. # We gaan met de bus. # {De kinderen die mee willen die moeten→De kinderen die mee willen, moeten} een briefje inleveren. # Neem een lunchpakket mee.|"die" staat er twee keer: dubbelop.|stijl',
  'Lees de tekst.|Mijn hobby is tekenen. # Ik teken vooral dieren. # Mijn oma geeft me vaak tips. # {Zij is namelijk vroeger tekenlerares gewoon geweest→Zij was vroeger tekenlerares}.|De zin loopt niet: te veel woorden en een vreemde volgorde.|stijl',
- 'Lees de tekst.|Op het schoolplein staat een nieuw klimrek. # {Het klimrek is een klimrek met touwen→Het klimrek heeft touwen}. # Je kunt er ook van glijden. # Iedereen wil erop.|Je herhaalt het woord klimrek onnodig.|stijl',
+ 'Lees de tekst.|Op het schoolplein staat een nieuw klimrek. # Het heeft touwen en een glijbaan. # {Omdat het nieuw is, daarom wil iedereen erop klimmen→Omdat het nieuw is, wil iedereen erop klimmen}. # De juf let op dat niemand valt.|Omdat en daarom doen hier hetzelfde: dat is dubbelop.|stijl',
  'Lees de tekst.|Sem en Daan spelen voetbal. # {Hij scoort het eerste doelpunt→Daan scoort het eerste doelpunt}. # Daarna wordt het gelijk. # Uiteindelijk winnen ze met 3-2.|Hij kan Sem of Daan zijn: de verwijzing is onduidelijk.|stijl',
  'Lees de tekst.|Gisteren was ik jarig. # Ik kreeg veel cadeaus. # {Het leukste cadeau wat ik kreeg→Het leukste cadeau dat ik kreeg} was een boek. # Ik heb het al uit.|Na een het-woord (cadeau) gebruik je dat, niet wat.|stijl']);
 VG(Z_('Z6.alinea',6,'schrijven','Een alinea opbouwen','Een goede alinea begint met een kernzin: die zegt waar de alinea over gaat. Daarna volgen uitleg en voorbeelden. Soms sluit een slotzin af.'),[
