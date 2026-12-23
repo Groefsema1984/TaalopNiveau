@@ -1069,18 +1069,23 @@ NL_SIMPLE_REPLACE___ | …. | "Klein van stuk, groot van geest" is een a….
 NL_SIMPLE_REPLACE___ | …. | Afrika is na Azië het grootste c….
 NL_SIMPLE_REPLACE___ | …. | Bij de kassa staat een lange r….
 NL_SIMPLE_REPLACE___ | …. | De berichten over de wedstrijd waren t….
+NL_SIMPLE_REPLACE___ | …. | De fout in de berekening was e….
 NL_SIMPLE_REPLACE___ | …. | De grens van achttien jaar is enigszins a….
 NL_SIMPLE_REPLACE___ | …. | De handleiding van de printer is erg i….
 NL_SIMPLE_REPLACE___ | …. | De juf is altijd v….
 NL_SIMPLE_REPLACE___ | …. | De meester gaat de regels nog t….
 NL_SIMPLE_REPLACE___ | …. | De strijd om de grondstoffen onder de Noordpool is een kwestie van g….
+NL_SIMPLE_REPLACE___ | …. | De uitspraak "Je hoort op tijd te komen" is n….
 NL_SIMPLE_REPLACE___ | …. | Die laatste zin in je tekst is o….
+NL_SIMPLE_REPLACE___ | …. | Een appel wordt bruin door o….
 NL_SIMPLE_REPLACE___ | …. | Een hoge toon heeft een hoge f….
 NL_SIMPLE_REPLACE___ | …. | Een recensie is altijd een beetje s….
 NL_SIMPLE_REPLACE___ | …. | Een scheikundige gaat het water in het lab a….
 NL_SIMPLE_REPLACE___ | …. | Een vijver is een klein e….
+NL_SIMPLE_REPLACE___ | …. | Eeneiige tweelingen hebben hetzelfde g….
 NL_SIMPLE_REPLACE___ | …. | Europa is een c….
 NL_SIMPLE_REPLACE___ | …. | Het Nationaal Holocaustmuseum in Amsterdam vertelt over de H….
+NL_SIMPLE_REPLACE___ | …. | Het dagboek van Anne Frank vertelt over de tijd van de H….
 NL_SIMPLE_REPLACE___ | …. | Het verschil is m….
 NL_SIMPLE_REPLACE___ | …. | Hij gebruikt de cijfers erg s….
 NL_SIMPLE_REPLACE___ | …. | Hij koos steeds de kant die hem het meeste opleverde. Hij was erg o….
@@ -1091,8 +1096,13 @@ NL_SIMPLE_REPLACE___ | …. | In de zomer gaat het water snel v….
 NL_SIMPLE_REPLACE___ | …. | In de zon gaat het water uit de plas langzaam v….
 NL_SIMPLE_REPLACE___ | …. | In het leger is een strenge h….
 NL_SIMPLE_REPLACE___ | …. | In het oude Athene ontstond een vroege vorm van d….
+NL_SIMPLE_REPLACE___ | …. | Japan kampte jarenlang met d….
+NL_SIMPLE_REPLACE___ | …. | Met humor kun je een tegenvaller beter r….
+NL_SIMPLE_REPLACE___ | …. | Met signaalwoorden maak je je tekst c….
 NL_SIMPLE_REPLACE___ | …. | Mijn broer is altijd b….
 NL_SIMPLE_REPLACE___ | …. | Mijn glas is v….
+NL_SIMPLE_REPLACE___ | …. | Montesquieu schreef over de t….
+NL_SIMPLE_REPLACE___ | …. | Na een nacht slapen kon hij de ruzie r….
 NL_SIMPLE_REPLACE___ | …. | Na een witregel begint een nieuwe a….
 NL_SIMPLE_REPLACE___ | …. | Na het zwemmen ben ik erg m….
 NL_SIMPLE_REPLACE___ | …. | Om de fout te vinden, gaan we elke stap apart a….
@@ -1102,6 +1112,8 @@ NL_SIMPLE_REPLACE___ | …. | Over de oorzaak van de opwarming bestaat brede wet
 NL_SIMPLE_REPLACE___ | …. | Probeer je vraag zo precies mogelijk te f….
 NL_SIMPLE_REPLACE___ | …. | Tanden poetsen voor het slapen is een goede g….
 NL_SIMPLE_REPLACE___ | …. | Thorbecke schreef in 1848 een nieuwe g….
+NL_SIMPLE_REPLACE___ | …. | Vaccinatie is een vorm van p….
+NL_SIMPLE_REPLACE___ | …. | Vanaf de dijk heb je een mooi uitzicht over het l….
 NL_SIMPLE_REPLACE___ | …. | We gaan het gedicht samen a….
 NL_SIMPLE_REPLACE___ | …. | We gaan twee tekeningen met elkaar v….
 NL_SIMPLE_REPLACE___ | …. | Zet de jaartallen op de t….
@@ -1174,6 +1186,7 @@ T | t | In blok 2 lees je woorden met de letters k, n, t, oo en de letters van d
 T | t | In blok 2 lees je woorden met de letters k, n, t, oo en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoals aa
 T | t | In blok 3 lees je woorden met de letters t, ee, b, oo, d en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 T | t | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
+T | t | In een t… land bepaalt de staat zelfs wat je leest.
 T | t | In het t… van de ridders bestonden er nog geen auto's.
 T | t | In welk woord zie je de letter t?
 T | t | Je hoort een t aan het eind van de stam: -te.
@@ -1185,6 +1198,7 @@ T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm
 T | t | Let op: bij een vraag met je achter de persoonsvorm valt de t weg, maar alleen als je het onderwerp is ("Word je moe?"). Bij "Wordt je broer moe?" is je broer h
 T | t | Letters 3: t ee b oo d
 T | t | Maak de verleden tijd. Hoor je -te, dan eindigt het deelwoord op een t: gefietst. Hoor je -de, dan op een d: gespeeld.
+T | t | Montesquieu schreef over de t….
 T | t | Nieuw in blok 9: twee medeklinkers vooraan. Zoals st, sl, sp, br, kr, dr, zw. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Twe
 T | t | Nieuwe letters: t, ee, b, oo en d. Kijk naar het plaatje en zeg het woord langzaam, klank voor klank. Welke klank hoor je? Tik op de letter die bij die klank ho
 T | t | Nieuwe letters: t, ee, b, oo en d. Kijk naar het plaatje. Zeg het woord langzaam. Welke klank hoor je? Tik op de letter van die klank. Samen in één hokje: ee, o
