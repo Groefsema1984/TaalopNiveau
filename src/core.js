@@ -20,7 +20,7 @@ const VER = 2;                            // versie van de opgeslagen staat (zel
 // In de ontwikkelaarsmodus gaat er niets naar de server.
 (()=>{ try{ const m=location.search.match(/[?&]proef=(\d+)/); if(!m||!/^(raw\.githack\.com|127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
   localStorage.setItem('taalniveau-dev','1'); sessionStorage.setItem('proef-groep',m[1]) }catch(e){} })();
-const DEV_VLAG='taalniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
+const DEV_VLAG='taalniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return gsMaster()&&v!=='0' }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'taalniveau-dev-staat' : 'taalniveau-v1';
 const OUTBOX = 'taalniveau-outbox';
 const IDLE_MS = 90*1000;

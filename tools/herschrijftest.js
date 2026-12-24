@@ -27,6 +27,46 @@ zaak('Desondanks heeft de gemeente daarom besloten extra fietsenstallingen te bo
   ['Desondanks heeft de gemeente besloten extra fietsenstallingen te bouwen.','Daarom heeft de gemeente besloten tienduizend fietsenstallingen te bouwen.']);
 zaak('Hierdoor ontstaat een sfeer die zowel beklemmend alsook poëtisch is.',['Hierdoor ontstaat een sfeer die beklemmend en poëtisch is.'],
   ['Hierdoor ontstaat een sfeer die zowel vrolijk als poëtisch is.','Hierdoor ontstaat een sfeer die zowel beklemmend en poëtisch is.']);
+zaak('Online lessen waren volgens hen minder effectief als lessen in de klas.',[],['Lessen in de klas waren volgens hen minder effectief dan online lessen.']);
+zaak('De voorzitter opende de vergadering en werd daarna de begroting besproken.',['De voorzitter opende de vergadering en daarna werd de begroting besproken.'],['De begroting opende de vergadering en daarna werd de voorzitter besproken.']);
+zaak('Beide argumenten zijn daarom even sterk.',['Beide argumenten verdienen serieuze aandacht.'],['Beide aandacht verdienen serieuze argumenten.']);
+zaak('Hierdoor ontstaat een sfeer die zowel beklemmend alsook poëtisch is.',['Hierdoor ontstaat een sfeer die zowel poëtisch als beklemmend is.'],[]);
+zaak('Online lessen waren volgens hen minder effectief als lessen in de klas.',['Online lessen waren minder effectief dan lessen in de klas, volgens hen.'],[]);
+// zelfgemaakte zinnen (keuring PR 155): inversie, opsomming en "dan" zonder vergelijking blijven goed
+const kunst=(juist,goed,foutLijst)=>{ const sb={juist,stappen:['Xx yy zz qq.'],fout:0,fw:'xx'}; for(const x of goed){ n++; if(!ctx.vrijHerschreven(x,sb)){ fout++; console.log('✗ moet goed |',x) } } for(const x of foutLijst){ n++; if(ctx.vrijHerschreven(x,sb)){ fout++; console.log('✗ moet fout |',x) } } };
+kunst('Gisteren speelden kinderen buiten.',['Kinderen speelden gisteren buiten.'],[]);
+kunst('Morgen vertrekken toeristen naar Spanje.',['Toeristen vertrekken morgen naar Spanje.'],[]);
+kunst('Maarten en Jasmijn gingen samen naar school.',['Jasmijn en Maarten gingen samen naar school.'],[]);
+kunst('Wij hebben een grote, mooie tuin.',['Wij hebben een mooie, grote tuin.'],[]);
+kunst('Het was dan ook een lange dag voor iedereen.',['Voor iedereen was het dan ook een lange dag.','Het was voor iedereen dan ook een lange dag.'],[]);
+kunst('Eerst lezen we en dan schrijven we een verhaal.',['We lezen eerst en we schrijven dan een verhaal.'],[]);
+// herkeuring PR 155 r2: opsommingen en een bepaling bij een vergelijking blijven goed (H1, H2)
+kunst('Zowel de leerlingen als de docenten waren tevreden.',['Zowel de docenten als de leerlingen waren tevreden.'],[]);
+kunst('De bal ligt tussen de stoel en de tafel.',['De bal ligt tussen de tafel en de stoel.'],[]);
+kunst('De kat en de hond spelen samen in de tuin.',['De hond en de kat spelen samen in de tuin.'],[]);
+kunst('Mijn vader of mijn moeder haalt je op.',['Mijn moeder of mijn vader haalt je op.'],[]);
+kunst('Het verschil tussen de jongens en de meisjes is klein.',['Het verschil tussen de meisjes en de jongens is klein.'],[]);
+kunst('We gaan met de fiets of met de bus naar school.',['We gaan met de bus of met de fiets naar school.'],[]);
+kunst('De appel is even zwaar als de peer.',['De peer is even zwaar als de appel.'],[]);
+kunst('Er waren meer jongens dan meisjes in de klas.',['In de klas waren meer jongens dan meisjes.'],['Er waren meer meisjes dan jongens in de klas.']);
+kunst('Ik vond de film spannender dan het boek, eerlijk gezegd.',['Eerlijk gezegd vond ik de film spannender dan het boek.'],['Ik vond het boek spannender dan de film, eerlijk gezegd.']);
+kunst('Ik lees liever boeken dan strips in de vakantie.',['In de vakantie lees ik liever boeken dan strips.'],['Ik lees liever strips dan boeken in de vakantie.']);
+// "als …, dan" is geen vergelijking (keuring PR 155 r3, J1)
+kunst('Als het donker wordt, dan gaan we naar huis.',['Als het donker wordt, gaan we dan naar huis.'],[]);
+kunst('Als de bakker komt, dan kopen we brood.',['We kopen dan brood als de bakker komt.'],[]);
+kunst('Als de dokter belt, dan gaan we meteen.',['We gaan dan meteen als de dokter belt.'],[]);
+kunst('Is het ijs dikker, dan mogen we schaatsen.',['We mogen dan schaatsen, is het ijs dikker.'],[]);
+// rolwissels op de echte opdrachten (R13-R33)
+kunst('De voorzitter opende de vergadering en daarna werd de begroting besproken.',[],['De begroting opende de vergadering en daarna werd de voorzitter besproken.','De voorzitter opende de begroting en daarna werd de vergadering besproken.']);
+kunst('Docenten moeten zich ervan bewust zijn dat motivatie nauw samengaat met de autonomie die leerlingen ervaren.',[],['Leerlingen moeten zich ervan bewust zijn dat motivatie nauw samengaat met de autonomie die docenten ervaren.','Docenten moeten zich ervan bewust zijn dat autonomie nauw samengaat met de motivatie die leerlingen ervaren.']);
+kunst('Of ontbijten zelf voor betere cijfers zorgt, blijkt hier niet uit.',[],['Of cijfers zelf voor betere ontbijten zorgt, blijkt hier niet uit.']);
+kunst('Er worden dit jaar honderdduizend woningen gebouwd.',['Dit jaar worden er honderdduizend woningen gebouwd.'],['Er worden dit jaar honderdduizend gebouwd woningen.']);
+kunst('Het leukste cadeau dat ik kreeg was een boek.',[],['Het leukste boek dat ik kreeg was een cadeau.']);
+kunst('Mijn tante kocht een nieuwe jas.',[],['Mijn jas kocht een nieuwe tante.']);
+kunst('Daan scoort het eerste doelpunt.',[],['Doelpunt scoort het eerste Daan.']);
+kunst('Beide argumenten verdienen serieuze aandacht.',[],['Beide aandacht verdienen serieuze argumenten.']);
+kunst('Online lessen waren volgens hen minder effectief dan lessen in de klas.',['Online lessen waren minder effectief dan lessen in de klas, volgens hen.'],['Lessen in de klas waren volgens hen minder effectief dan online lessen.']);
+kunst('Mijn broer is groter dan mijn zus.',[],['Mijn zus is groter dan mijn broer.']);
 zaak('De openingstijden van de bibliotheek is aangepast.',[],['De openingstijden van de bibliotheek zijn niet aangepast.','De openingstijden van de bibliotheek waren aangepast.','De openingstijden van bibliotheek zijn aangepast.']);
 zaak('Echter worden de conclusies niet onderbouwd.',[],['De conclusies worden echter wel niet onderbouwd.','De conclusies worden echter onderbouwd.']);
 zaak('Zij hebben daarom een plan gemaakt.',['Ze heeft daarom een plan gemaakt.'],['Zij heeft gemaakt.','Zij heeft daarom geen plan gemaakt.']);
