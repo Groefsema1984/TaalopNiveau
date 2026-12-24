@@ -2468,6 +2468,48 @@
     "PO-2A"
    ],
    "ref": "op weg naar 1F"
+  },
+  "L3.bronnen": {
+   "kd": [
+    "PO-2C",
+    "PO-2B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L4.bronnen": {
+   "kd": [
+    "PO-2C",
+    "PO-2B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "L5.bronnen": {
+   "kd": [
+    "PO-2C",
+    "PO-2B"
+   ],
+   "ref": "1F"
+  },
+  "L6.bronnen": {
+   "kd": [
+    "PO-2C",
+    "PO-2B"
+   ],
+   "ref": "2F"
+  },
+  "L7.bronnen": {
+   "kd": [
+    "VO-2C",
+    "VO-2B"
+   ],
+   "ref": "2F"
+  },
+  "L8.bronnen": {
+   "kd": [
+    "VO-2C",
+    "VO-2B"
+   ],
+   "ref": "2F"
   }
  },
  "kerndoelen": {

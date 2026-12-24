@@ -1,19 +1,19 @@
 # Dekking van het Referentiekader taal
 
-Automatisch gemaakt met `node tools/dekking.js`. **419 leerdoelen**, 155 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
+Automatisch gemaakt met `node tools/dekking.js`. **435 leerdoelen**, 155 leesteksten. 🎧 = luisteren (alleen oefenen, niet in de toetsen).
 
 ## Leerdoelen per niveau en domein
 
 | Niveau | Referentie | Lezen | Woordenschat | Spelling | Grammatica en schrijven | Totaal |
 |---|---|---|---|---|---|---|
-| 1 | Groep 3 | 24 | 6 | 7 | 5 | 42 |
-| 2 | Groep 4 | 10 | 5 | 10 | 6 | 31 |
-| 3 | Groep 5 | 11 | 9 | 6 | 9 | 35 |
-| 4 | Groep 6 | 10 | 10 | 6 | 10 | 36 |
-| 5 | 1F | 9 | 10 | 8 | 10 | 37 |
-| 6 | 2F | 9 | 10 | 7 | 10 | 36 |
-| 7 | 2F | 10 | 10 | 7 | 9 | 36 |
-| 8 | 2F | 10 | 10 | 7 | 10 | 37 |
+| 1 | Groep 3 | 25 | 6 | 7 | 5 | 43 |
+| 2 | Groep 4 | 11 | 5 | 10 | 6 | 32 |
+| 3 | Groep 5 | 13 | 9 | 6 | 9 | 37 |
+| 4 | Groep 6 | 11 | 10 | 6 | 11 | 38 |
+| 5 | 1F | 10 | 10 | 8 | 10 | 38 |
+| 6 | 2F | 10 | 10 | 7 | 10 | 37 |
+| 7 | 2F | 13 | 10 | 7 | 10 | 40 |
+| 8 | 2F | 14 | 10 | 7 | 10 | 41 |
 | 9 | 2F → 3F | 10 | 9 | 5 | 8 | 32 |
 | 10 | 3F | 9 | 9 | 6 | 8 | 32 |
 | 11 | 3F | 9 | 9 | 6 | 8 | 32 |
@@ -26,15 +26,17 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Onderdeel | Referentiekader | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Lezen: Woorden en zinnen lezen | 2.1 Lezen: technisch lezen (kerndoelen groep 3–5) | 20 | 2 | 2 | 1 |  |  |  |  |  |  |  |  |
+| Lezen: Vloeiend lezen | ? | 1 | 1 | 1 | – | – | – | – | – | – | – | – | – |
 | Lezen: Letterlijk begrijpen | 2.1 Lezen van zakelijke teksten (vanaf N10 in afleiden en hoofdzaak) | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |  |  |  |
 | Lezen: Tussen de regels | 2.1 Lezen van zakelijke teksten | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Bewijs zoeken in de tekst | 2.1 Lezen: informatie terugvinden en onderbouwen met de tekst |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Hoofdzaak en structuur | 2.1 Lezen van zakelijke teksten |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Verwijs- en signaalwoorden | 2.1 Lezen van zakelijke teksten |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| Lezen: Doel, mening en argumenten | 2.1 Lezen van zakelijke teksten |  |  | 1 | 1 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Lezen: Doel, mening en argumenten | 2.1 Lezen van zakelijke teksten |  |  | 1 | 1 | 1 | 1 | 3 | 4 | 2 | 2 | 2 | 2 |
+| Lezen: Bronnen beoordelen | ? | – | – | 1 | 1 | 1 | 1 | 1 | 1 | – | – | – | – |
 | Lezen: Schema's, tabellen en grafieken | 2.1 Lezen van zakelijke teksten (schematische teksten) |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Luisteren | 1.2 Mondelinge taalvaardigheid: luisteren | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| Lezen: Fictie en literatuur | 2.2 Lezen van fictionele, narratieve en literaire teksten | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Lezen: Fictie en literatuur | 2.2 Lezen van fictionele, narratieve en literaire teksten | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 2 | 1 | 1 | 1 | 1 |
 | Woorden: Woordbetekenis | Woordenschat (kerndoelen, 4 Begrippenlijst) | 2 | 1 | 1 | 1 | 2 | 1 | 1 | 2 | 1 | 1 | 1 | 1 |
 | Woorden: Woord in de zin | Woordenschat | 1 | 1 | 2 | 2 | 1 | 2 | 2 | 1 | 1 | 2 | 1 | 1 |
 | Woorden: Synoniemen en tegenstellingen | Woordenschat | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 2 | 1 | 1 | 1 |
@@ -52,9 +54,9 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Zinnen: Zinsdelen | 4 Begrippenlijst: zinsdelen |  |  | 1 | 2 | 2 | 1 | 2 | 2 | 1 | 1 | 1 | 1 |
 | Zinnen: Formuleren en stijl | 3 Schrijven: formuleren en stijl |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 3 |
 | Zinnen: Tekst schrijven | 3 Schrijfvaardigheid |  | 1 | 3 | 3 | 3 | 5 | 3 | 4 | 2 | 3 | 3 | 2 |
-| Zinnen: Spreken en gesprekken | 1.1/1.3 Mondelinge taalvaardigheid: gesprekken en spreken (om de twee niveaus) |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Zinnen: Spreken en gesprekken | 1.1/1.3 Mondelinge taalvaardigheid: gesprekken en spreken (om de twee niveaus) |  | 1 | 1 | 2 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 1 |
 
-Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op een hoger niveau terug in een breder leerdoel (bijvoorbeeld zinsdelen in "Zinsdelen benoemen" of klanken in de spellingleerdoelen).
+Aantal gaten: 21. Een gat hoeft geen probleem te zijn: veel onderdelen komen op een hoger niveau terug in een breder leerdoel (bijvoorbeeld zinsdelen in "Zinsdelen benoemen" of klanken in de spellingleerdoelen).
 
 ## Niveau 1 · Groep 3 · Leren lezen en schrijven
 
@@ -84,6 +86,7 @@ Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Woorden en zinnen lezen _(Woorden en zinnen lezen)_
 - Letterlijk begrijpen: wat staat er? _(Letterlijk begrijpen)_
 - Tussen de regels lezen _(Tussen de regels)_
+- Lees mee: eerst luisteren, dan zelf hardop lezen _(Vloeiend lezen)_
 
 **Woordenschat**
 
@@ -126,6 +129,7 @@ Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Tussen de regels lezen _(Tussen de regels)_
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
+- Lees mee: eerst luisteren, dan zelf hardop lezen _(Vloeiend lezen)_
 
 **Woordenschat**
 
@@ -172,6 +176,8 @@ Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
 - Tekstdoel, feit en mening, argumenten _(Doel, mening en argumenten)_
+- Lees mee: eerst luisteren, dan zelf hardop lezen _(Vloeiend lezen)_
+- Wie maakte dit, en waarom? _(Bronnen beoordelen)_
 
 **Woordenschat**
 
@@ -220,6 +226,7 @@ Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
 - Tekstdoel, feit en mening, argumenten _(Doel, mening en argumenten)_
+- Is het waar? Kop, foto en datum _(Bronnen beoordelen)_
 
 **Woordenschat**
 
@@ -255,6 +262,7 @@ Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Groot, groter, grootst: trappen van vergelijking _(Woordsoorten)_
 - Een spreekbeurt of boekbespreking houden _(Spreken en gesprekken)_
 - Een vraagzin, een gebiedende zin of een mededeling? _(Zinsbouw)_
+- Samen denken in een gesprek _(Spreken en gesprekken)_
 
 ## Niveau 5 · 1F · Basis op orde
 
@@ -269,6 +277,7 @@ Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
 - Tekstdoel, feit en mening, argumenten _(Doel, mening en argumenten)_
+- Twee bronnen, twee kanten _(Bronnen beoordelen)_
 
 **Woordenschat**
 
@@ -320,6 +329,7 @@ Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdzaak en structuur)_
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
 - Tekstdoel, feit en mening, argumenten _(Doel, mening en argumenten)_
+- Clickbait, bewerkte foto's en gesponsorde berichten _(Bronnen beoordelen)_
 
 **Woordenschat**
 
@@ -371,6 +381,9 @@ Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
 - Tekstdoel, feit en mening, argumenten _(Doel, mening en argumenten)_
 - Zakelijke teksten: welke tekstsoort? _(Doel, mening en argumenten)_
+- Literatuur uit verschillende periodes _(Fictie en literatuur)_
+- Standpunt en argument herkennen _(Doel, mening en argumenten)_
+- Bronnen onderzoeken: belang, bewijs en context _(Bronnen beoordelen)_
 
 **Woordenschat**
 
@@ -406,12 +419,13 @@ Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Formeel schrijven: e-mail en brief _(Tekst schrijven)_
 - Hoofdzin en bijzin _(Zinsbouw)_
 - Zelfstandig werkwoord, hulpwerkwoord en koppelwerkwoord _(Woordsoorten)_
+- Samen denken: exploratief gesprek _(Spreken en gesprekken)_
 
 ## Niveau 8 · 2F · Niveau 2F
 
 **Lezen**
 
-- Personages: karakter en motieven _(Fictie en literatuur)_
+- Personages: karakter en beweegredenen _(Fictie en literatuur)_
 - 🎧 Luisteren naar een radioreportage en een college _(Luisteren)_
 - Gegevens interpreteren en kritisch lezen _(Schema's, tabellen en grafieken)_
 - Bewijs zoeken in de tekst _(Bewijs zoeken in de tekst)_
@@ -421,6 +435,10 @@ Aantal gaten: 6. Een gat hoeft geen probleem te zijn: veel onderdelen komen op e
 - Verwijswoorden en signaalwoorden _(Verwijs- en signaalwoorden)_
 - Tekstdoel, feit en mening, argumenten _(Doel, mening en argumenten)_
 - Argumenten wegen: wat overtuigt het meest? _(Doel, mening en argumenten)_
+- Literatuur in haar tijd _(Fictie en literatuur)_
+- Betoog, beschouwing, uiteenzetting of recensie? _(Doel, mening en argumenten)_
+- Argumentatie: enkelvoudig, meervoudig of onderschikkend? _(Doel, mening en argumenten)_
+- Bronnen wegen: framing, selectie en primaire bronnen _(Bronnen beoordelen)_
 
 **Woordenschat**
 
