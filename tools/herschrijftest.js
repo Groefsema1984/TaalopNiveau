@@ -51,11 +51,17 @@ kunst('De appel is even zwaar als de peer.',['De peer is even zwaar als de appel
 kunst('Er waren meer jongens dan meisjes in de klas.',['In de klas waren meer jongens dan meisjes.'],['Er waren meer meisjes dan jongens in de klas.']);
 kunst('Ik vond de film spannender dan het boek, eerlijk gezegd.',['Eerlijk gezegd vond ik de film spannender dan het boek.'],['Ik vond het boek spannender dan de film, eerlijk gezegd.']);
 kunst('Ik lees liever boeken dan strips in de vakantie.',['In de vakantie lees ik liever boeken dan strips.'],['Ik lees liever strips dan boeken in de vakantie.']);
+// "als …, dan" is geen vergelijking (keuring PR 155 r3, J1)
+kunst('Als het donker wordt, dan gaan we naar huis.',['Als het donker wordt, gaan we dan naar huis.'],[]);
+kunst('Als de bakker komt, dan kopen we brood.',['We kopen dan brood als de bakker komt.'],[]);
+kunst('Als de dokter belt, dan gaan we meteen.',['We gaan dan meteen als de dokter belt.'],[]);
+kunst('Is het ijs dikker, dan mogen we schaatsen.',['We mogen dan schaatsen, is het ijs dikker.'],[]);
 // rolwissels op de echte opdrachten (R13-R33)
 kunst('De voorzitter opende de vergadering en daarna werd de begroting besproken.',[],['De begroting opende de vergadering en daarna werd de voorzitter besproken.','De voorzitter opende de begroting en daarna werd de vergadering besproken.']);
 kunst('Docenten moeten zich ervan bewust zijn dat motivatie nauw samengaat met de autonomie die leerlingen ervaren.',[],['Leerlingen moeten zich ervan bewust zijn dat motivatie nauw samengaat met de autonomie die docenten ervaren.','Docenten moeten zich ervan bewust zijn dat autonomie nauw samengaat met de motivatie die leerlingen ervaren.']);
 kunst('Of ontbijten zelf voor betere cijfers zorgt, blijkt hier niet uit.',[],['Of cijfers zelf voor betere ontbijten zorgt, blijkt hier niet uit.']);
 kunst('Er worden dit jaar honderdduizend woningen gebouwd.',['Dit jaar worden er honderdduizend woningen gebouwd.'],['Er worden dit jaar honderdduizend gebouwd woningen.']);
+kunst('Het leukste cadeau dat ik kreeg was een boek.',[],['Het leukste boek dat ik kreeg was een cadeau.']);
 kunst('Mijn tante kocht een nieuwe jas.',[],['Mijn jas kocht een nieuwe tante.']);
 kunst('Daan scoort het eerste doelpunt.',[],['Doelpunt scoort het eerste Daan.']);
 kunst('Beide argumenten verdienen serieuze aandacht.',[],['Beide aandacht verdienen serieuze argumenten.']);

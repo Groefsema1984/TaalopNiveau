@@ -65,7 +65,7 @@ function normTekst(s,ld={}){
 // woorden die in een vrij-herschrijfopdracht niet van plek mogen ruilen (rolwissel geeft een andere betekenis), keuring PR 155
 const ROLWISSEL=[['opende','voorzitter','begroting'],['opende','voorzitter','vergadering'],['opende','vergadering','begroting'],['verdienen','argumenten','aandacht'],
   ['samengaat','docenten','leerlingen'],['samengaat','motivatie','autonomie'],['blijkt','ontbijten','cijfers'],['honderdduizend','woningen','gebouwd'],['kocht','tante','jas'],
-  ['scoort','daan','doelpunt'],['mee','kinderen','briefje'],['passen','kosten','begroting'],['onderzoek','omzet','stad'],['gekocht','opa','hem'],['verspreidt','informatie','gevolg'],['doorgetrokken','metafoor','station']];   // [woord dat de opdracht herkent, wissel a, wissel b]
+  ['scoort','daan','doelpunt'],['mee','kinderen','briefje'],['passen','kosten','begroting'],['onderzoek','omzet','stad'],['gekocht','opa','hem'],['verspreidt','informatie','gevolg'],['doorgetrokken','metafoor','station'],['kreeg','cadeau','boek']];   // [woord dat de opdracht herkent, wissel a, wissel b]
 function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}).replace(/[^\p{L}\s'-]/gu,' ').split(/\s+/).filter(Boolean);
   const t=normTekst(getypt,{}), fw=normTekst(sb.fw,{}); if(t.length<3||t===fw||fw.includes(t)) return false;
   const tw=woorden(getypt); if(!tw.length||!tw.every(w=>/[aeiouyáéíóúëïöü]/.test(w))) return false;
@@ -109,7 +109,7 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
     for(const [k,a,b] of ROLWISSEL) if(g.includes(k)&&g.includes(a)&&g.includes(b)){ const r=g.map(w=>w===a?b:w===b?a:w); if(r.join(' ')===tw.join(' ')) return false }
     // vergelijking (meer/minder/liever/anders of een vergrotende trap vlak vóór "dan"): het begin van het vergeleken deel moet direct na "dan" blijven
     const LID=/^(de|het|een|mijn|jouw|zijn|haar|hun|onze|ons)$/, dg=g.indexOf('dan'), dt=tw.indexOf('dan');
-    const vergelijk=dg>0&&g.indexOf('dan',dg+1)<0&&g.slice(Math.max(0,dg-3),dg).some(w=>/^(meer|minder|liever|anders)$/.test(w)||w.length>=5&&/er$/.test(w)&&!/^(later|vader|moeder|winter|zomer|water|eerder|verder|achter|zuster|lekker|wonder)$/.test(w));
+    const vergelijk=dg>0&&g.indexOf('dan',dg+1)<0&&!g.slice(0,dg).includes('als')&&!/^(als|wanneer|zodra|is)$/.test(g[0])&&!/,\s*dan\b/i.test(ruw[gi])&&g.slice(Math.max(0,dg-3),dg).some(w=>/^(meer|minder|liever|anders)$/.test(w)||w.length>=5&&/er$/.test(w)&&!/^(later|vader|moeder|winter|zomer|water|eerder|verder|achter|zuster|lekker|wonder)$/.test(w));
     if(vergelijk){ if(dt<0) return false; const naG=g.slice(dg+1).filter(w=>!LID.test(w)), naT=tw.slice(dt+1).filter(w=>!LID.test(w));
       const n=g.slice(0,dg).includes(naG[0])?2:1; if(naG.slice(0,n).join(' ')!==naT.slice(0,n).join(' ')) return false }
     const kort=g.length<=5&&!mist.length&&!extra.length&&tw[tw.length-1]===g[g.length-1];   // korte zin met precies dezelfde woorden: volgorde vrij (Vroeger was zij tekenlerares.)
