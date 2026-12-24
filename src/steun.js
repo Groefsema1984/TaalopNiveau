@@ -47,10 +47,12 @@ function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
 // voorlezen: met de stem Aoede (Google, via de server van Op Niveau, zie aoede.js), anders met de Nederlandse stem van het apparaat.
 // Alleen de opgavetekst gaat naar de server, nooit gegevens van de leerling. Elke zin wordt op het apparaat bewaard, zodat hij maar één keer tekens kost.
 let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorage.getItem('ton-stem-actief')==='1' }catch(e){ return false } })()};
+// spellingvragen waarbij de stem het woord op de open plek mag zeggen: horen verklapt de schrijfwijze niet (wel bij werkwoorden en -e/-en, die niet)
+const zegGatWoord=(ld,it)=>ld.dom==='S'&&(ld.id==='S2.v-f-z-s'||it.dictee||(ld.niv>=3&&['klanken','regels','leenwoorden'].includes(ld.sub)&&ld.id!=='S7.bijvnw'));
 function voorleesTekst(){
   const el=document.querySelector('#qbody'); if(!el) return '';
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,.flitswoord,.flitsopnieuw,.kopkop,button[onclick^="wisVolg"]').forEach(x=>x.remove());
-  const hint=[]; kloon.querySelectorAll('.gat').forEach(g=>{ const l=g.textContent.replace(/[….\s]/g,''); if(l) hint.push(l); g.textContent=' … ' });   // open plek als plek; de beginletter apart aan het eind
+  const hint=[]; kloon.querySelectorAll('.gat').forEach(g=>{ const l=g.textContent.replace(/[….\s]/g,''); if(l) hint.push(l); g.textContent=' …'+(/^\p{L}/u.test((g.nextSibling&&g.nextSibling.textContent)||'')?'':' ') });   // geen spatie als er direct een letter volgt (nieuw…e): anders zegt de stem een losse e (keuring 23-12)   // open plek als plek; de beginletter apart aan het eind
   if(hint.length===1) kloon.append(` Het woord begint met de letter ${hint[0]}. `);   // open plek in een zin: zeg de plek, niet de beginletter als losse letter
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],[style*="display:none"],[style*="display: none"]').forEach(x=>x.remove());   // verborgen stappen (schema, nakijklijst) niet voorlezen: dat verklapt het antwoord
   if(el.querySelector('.flitswoord')) kloon.querySelectorAll('.opties').forEach(x=>x.remove());   // vloeiend lezen: zelf lezen is de oefening
@@ -66,18 +68,53 @@ function voorleesTekst(){
   kloon.querySelectorAll('.optie').forEach(o=>{ const t=o.textContent.trim(); if(/^[^\p{L}\p{N}\s]{1,3}$/u.test(t)) o.textContent=[...t].map(c=>LTNAAM[c]||'').join(' ').trim()||t });
   // keuzes die hetzelfde klinken (kg / kg. / KG, enz / enz.): voorlezen helpt dan niet en verwart. Lees alleen de vraag.
   kloon.querySelectorAll('.opties').forEach(x=>{ const k=[...x.querySelectorAll('.optie')].map(o=>o.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')); if(k.length>1&&k.every(Boolean)&&new Set(k).size<k.length) x.replaceWith(document.createTextNode(' Kijk goed hoe elke keuze geschreven is. Tik het goede antwoord aan. ')) });
+  // spelkeuzes (beeker / beker / bekker) niet voorlezen: de stem verklapt dan welke kort of lang klinkt. Het kind kijkt naar de schrijfwijze (checkronde 17-12)
+  const ldNu=Q&&Q.it&&typeof LD!=='undefined'?LD[Q.it.ld]:null;
+  if(ldNu&&(ldNu.dom==='S'||/^W\d+\.verwar/.test(ldNu.id||''))) kloon.querySelectorAll('.opties').forEach(x=>{ const k=[...x.querySelectorAll('.optie')].map(o=>o.textContent.trim()); if(k.length>1&&(zegGatWoord(ldNu,Q.it)&&Q.it.antw||k.every(w=>/^[\p{L}'’ -]+$/u.test(w)&&w.split(/\s+/).length<=3))) x.replaceWith(document.createTextNode(' Kijk goed hoe elke keuze geschreven is. Tik het goede woord aan. ')) });
   // vóór de keuzes "Kies een antwoord.": anders klinkt de eerste keuze als het antwoord op de vraag (zelfde als Rekenen, 14-12)
   kloon.querySelectorAll('.opties').forEach(x=>{ if(x.querySelector('.optie')) x.prepend(document.createTextNode(' Kies een antwoord. ')) });
   // eerst spaties tussen blokken en knoppen (anders "voorbeeldDe" of "1Lisa"), daarna elke keuze als eigen zin
+  // tabel per rij in een zin: "Judo: dag dinsdag, tijd 18 tot 19 uur." Kopjes alleen bij drie of meer kolommen; de kopregel zelf niet los voorlezen (checkronde 17-12)
+  kloon.querySelectorAll('table').forEach(t=>{ const kop=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim()); const rijen=[...t.querySelectorAll('tbody tr')];
+    if(!kop.length||!rijen.length) return;
+    const tijdKol=i=>/tijd|vertrek|aankomst|rit|uur|begin|eind|start/i.test(kop[i]||'');   // een cel als 1.45 is alleen een tijd in een tijdkolom
+    const zin=rijen.map(r=>{ const c=[...r.children].map((x,i)=>{ const w=x.textContent.trim(); return tijdKol(i)?w.replace(/^([01]?\d|2[0-3])\.([0-5]\d)$/,'$1.$2 uur'):w }); if(c.length<3||c.some(w=>!w)) return c[0]+': '+c.slice(1).filter(Boolean).join(', ')+'. ';
+      return c[0]+': '+c.slice(1).map((w,i)=>{ const k=kop[i+1]||''; return (k&&k!==k.toUpperCase()?k.charAt(0).toLowerCase()+k.slice(1):k)+' '+w }).join(', ')+'. ' }).join('');
+    t.replaceWith(document.createTextNode(' '+zin)) });
+  kloon.querySelectorAll('.staaf').forEach(e=>{ const v=e.previousElementSibling; if(v&&!v.classList.contains('staaf')) v.append('. ') });
+  // staafgrafiek per balk: "2021: 420."
+  kloon.querySelectorAll('.staaf').forEach(e=>{ const d=[...e.children].map(x=>x.textContent.trim()).filter(Boolean); e.replaceWith(document.createTextNode(' '+d[0]+': '+d.slice(1).join(' ')+'. ')) });
   kloon.querySelectorAll('tr,h2,h3,h4,caption').forEach(e=>e.append('. '));   // tabel per rij en titel als eigen zin voorlezen, niet als één lange zin (zoals BL)
   kloon.querySelectorAll('br').forEach(e=>e.replaceWith(' ')); kloon.querySelectorAll('p,div,h2,h3,h4,button,label,summary,td,th,.nr,.zinnr,.staaf>*').forEach(e=>e.append(' '));
-  kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/([?!])?\.?$/,(m,a)=>(a||'.')+' ') });
+  const tijdVraag=/hoe laat|welke tijd|vertrek|aankom|begint|eindigt|start|\bbus\b|\btrein\b|\brit\b|\buur\b/i.test(kloon.textContent);   // een keuze die alleen een tijd is: alleen bij een tijdvraag
+  kloon.querySelectorAll('.optie,.sabstap,li,.kp').forEach(o=>{ o.textContent=' '+o.textContent.replace(/\s+/g,' ').trim().replace(/^([01]?\d|2[0-3])\.([0-5]\d)$/,(m,u,mi)=>tijdVraag?u+'.'+mi+' uur':m).replace(/([?!])?\.?$/,(m,a)=>(a||'.')+' ') });
   // plaatjes (emoji) niet voorlezen: de stem zegt anders de naam van het plaatje én het woord erbij ("kip, kip")
   // bij een leestekenvraag is "puntje puntje puntje" zelf een leesteken (beletselteken): zeg daar "open plek"
   const gat=/leesteken/i.test(kloon.textContent)?' open plek ':' puntje puntje puntje ';
   // telefoonnummer cijfer voor cijfer (anders "zes miljoen ..."); schuine streep in een gedicht of rijtje = pauze
   const telefoon=t=>t.replace(/\b(0\d{1,3})-(\d{6,8})\b/g,(m,a,b)=>[...a].join(' ')+', '+[...b].join(' '));
-  return telefoon(kloon.textContent).replace(/bij\s*(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*\?/gu,'bij het plaatje?').replace(/\b(\d+) min\b/g,'$1 minuten').replace(/\b(\d+) u\b(?= \d)/g,'$1 uur').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}|~(?=\s|$|["”.,:])/g,(m,i,s)=>m!=='~'||/(?:^|[\s"“„])$/.test(s.slice(Math.max(0,i-1),i))?gat:m).replace(/\s\/\s/g,', ').replace(/\s+([.?!,:])/g,'$1').replace(/([.?!:])(?:\s*\.)+/g,'$1').replace(/\s+/g,' ').trim();
+  // tekens en notaties die een stem verkeerd uitspreekt (checkronde 17-12): kloktijd 8.30 = 8 uur 30, 8–9 = 8 tot 9, pijl, kleiner dan, ca., Gem., ×, CO₂
+  const KT='([01]?\\d|2[0-3])\\.([0-5]\\d)';
+  const EENH='\\s?(?:km|kg|cm|mm|m|g|l|punten|seconden|procent|euro|%)(?![\\p{L}])';
+  const kt=(u,mi)=>u+' uur'+(mi==='00'?'':' '+mi.replace(/^0/,''));
+  // kloktijd alleen op een plek waar het zeker een tijd is (witte lijst, keuring 23-12): van-tot, na om/van/tot/vanaf/tussen/rond, of met "uur" erna.
+  // Niet bij lokaal 2.14, € 12.50, 3.45 km of 7.45 punten.
+  const tekens=t=>t.replace(/\(×\s?([\d.]+)\)/g,'(keer $1)')
+    .replace(new RegExp('(^|[^\\d.,])'+KT+'\\s?[–-]\\s?'+KT+'(?!\\d|[.,]\\d|'+EENH+')','g'),(m,v,a,b,c,d)=>v+kt(a,b)+' tot '+kt(c,d))
+    .replace(new RegExp('(\\b(?:om|van|vanaf|tot|tussen|rond|voor|na|uiterlijk|sinds)\\s+|\\btijd:\\s*)'+KT+'(?!\\d|[.,]\\d|'+EENH+'|\\s+(?:tot|en)\\s+[\\d.,]+'+EENH+')','gi'),(m,v,a,b)=>v+kt(a,b))
+    .replace(new RegExp('(\\d uur(?: \\d+)? (?:en|tot) )'+KT+'(?!\\d|[.,]\\d|'+EENH+')','g'),(m,v,a,b)=>v+kt(a,b))   // tweede tijd na een omgezette tijd (tussen 3.15 en 4.30)
+    .replace(new RegExp('(^|[^\\d.,])'+KT+'(?=\\s+tot\\s+\\d{1,2}(?:\\.\\d\\d)?\\s?uur\\b)','g'),(m,v,a,b)=>v+kt(a,b))   // 14.00 tot 15 uur
+    .replace(new RegExp('(^|[^\\d.,])'+KT+'\\s?uur\\b','g'),(m,v,a,b)=>v+kt(a,b))
+    .replace(/(\d+ uur(?: \d+)?) uur\b/g,'$1')
+    .replace(/(\d)( uur(?: \d+)?)?\s?–\s?(?=\d)/g,(m,a,b)=>a+(b||'')+' tot ').replace(/(\d+ uur) tot (\d+) uur\b/g,'$1 tot $2 uur')
+    .replace(/\s*→\s*(?=\d+\.\s)/g,'. ').replace(/\s*→\s*/g,' naar ').replace(/\s<\s/g,' kleiner dan ').replace(/\s>\s/g,' groter dan ')
+    .replace(/\bca\.\s/gi,'ongeveer ').replace(/\bgem\.\s/gi,'gemiddelde ').replace(/\bvolw\.(?=\s*\+)/g,'volwassenen').replace(/\bkind\.\)/g,'kinderen)').replace(/\s×\s/g,' keer ').replace(/co₂/gi,'CO2').replace(/(\d)\+(?=[\s.:,)])/g,'$1 plus').replace(/\s=\s/g,' is ');
+  // spellingdictee in een zin: de stem zegt het woord op de open plek, de hulp tussen haakjes (lep_l) leest ze niet voor
+  let tekst=kloon.textContent;
+  if(ldNu&&Q.it.antw&&zegGatWoord(ldNu,Q.it)) tekst=tekst.replace(/(?:_{2,}|…+)\s*(?:\([^)]*\))?/,(m,i,s)=>{ const w=String(Q.it.antw).replace(/<[^>]+>/g,''); return ' '+(/(?:^|[.?!:]\s*["“„]?)\s*$/.test(s.slice(0,i))?w.charAt(0).toUpperCase()+w.slice(1):w)+(!/\s$/.test(m)&&/\p{L}/u.test(s.charAt(i+m.length))?'':' ') });   // alleen plakken als er direct na de streepjes een letter staat (nieuw___e); anders een spatie (keuring 23-12)
+  tekst=tekst.replace(/(…+|_{2,})(\p{L}{1,2})(?=[^\p{L}]|$)/gu,'$1');   // niet ingevuld: een los achtervoegsel (…e) niet voorlezen, anders hoor je een losse letter (keuring 23-12 r4)
+  if(ldNu&&Q.it.antw&&/^S2\.(ngnk|eiij|auou|dteind|gcheind)$/.test(ldNu.id||'')) tekst=tekst.replace(/Kijk naar het plaatje:/,'Kijk naar het plaatje: '+String(Q.it.antw)+'.');   // het woord bij het plaatje zeggen (een plaatje kan meer woorden zijn)
+  return tekens(telefoon(tekst)).replace(/bij\s*(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*\?/gu,'bij het plaatje?').replace(/\b(\d+) min\b/g,'$1 minuten').replace(/\b(\d+) u\b(?= \d)/g,'$1 uur').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}|~(?=\s|$|["”.,:])/g,(m,i,s)=>m!=='~'||/(?:^|[\s"“„])$/.test(s.slice(Math.max(0,i-1),i))?gat:m).replace(/\s\/\s/g,', ').replace(/\s+([.?!,:])/g,'$1').replace(/([.?!:])(?:\s*\.)+/g,'$1').replace(/\s+/g,' ').trim();
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);

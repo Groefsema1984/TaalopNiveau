@@ -11,7 +11,7 @@
     for(const x of regels){ let q;
       if(soort==='sab'){ q=parseSab(x); if(q.fout<0) throw new Error('Saboteur zonder fout: '+x) }
       else if(soort==='vg') q=vg(x);
-      else { q=parseMC(x); if(ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg }
+      else { q=parseMC(x); if(q.uitleg) q.eigen=true; if(ld.pool[0].uitleg&&!ld.pool[0].eigen&&!q.uitleg) q.uitleg=ld.pool[0].uitleg }
       ld.pool.push(q) } };
 
   // ---------- Volgorde: verhaal, instructie, verslag ----------

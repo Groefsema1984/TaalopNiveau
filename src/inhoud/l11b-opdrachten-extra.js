@@ -121,7 +121,7 @@ EXTRA_OPDR('Z7.schrijfopdracht',[
  OPS(`Jullie klas opent een schooltuin. Schrijf een formele uitnodiging aan de wethouder.`,
   `Geachte mevrouw Jansen,<br><br>Namens klas 1B nodig ik u uit voor de opening van onze nieuwe schooltuin.<br><br>Datum: woensdag 15 april<br>Tijd: 14.00 tot 15.00 uur<br>Plaats: de binnentuin van de school, Schoolstraat 5 in Castricum<br><br>Wij laten u graag zien wat we hebben geplant en wat we ermee gaan doen. Wij zouden het een eer vinden als u de tuin wilt openen.<br><br>Wilt u voor 1 april laten weten of u komt?<br><br>Met vriendelijke groet,<br>Mees de Boer, namens klas 1B`,
   [`Ik gebruik een formele aanhef, zoals "Geachte mevrouw Jansen,".`,`Ik schrijf waarvoor ik iemand uitnodig.`,`Datum, tijd en plaats staan overzichtelijk onder elkaar.`,`Ik vraag om een reactie voor een bepaalde datum.`],50,
-  `Waarom zet je datum, tijd en plaats onder elkaar?|zodat de lezer die gegevens snel terugvindt|omdat het anders geen formele brief is§Het maakt de brief overzichtelijk, niet formeler.|zodat je minder hele zinnen hoeft te schrijven§Je schrijft nog steeds hele zinnen in de rest van de brief.|omdat de wethouder anders niet komt§Het gaat om overzicht, niet om de beslissing van de wethouder.`)
+  `Je schrijft een uitnodiging aan de wethouder. Waarom zet je datum, tijd en plaats onder elkaar?|zodat de lezer die gegevens snel terugvindt|omdat het anders geen formele brief is§Het maakt de brief overzichtelijk, niet formeler.|zodat je minder hele zinnen hoeft te schrijven§Je schrijft nog steeds hele zinnen in de rest van de brief.|omdat de wethouder anders niet komt§Het gaat om overzicht, niet om de beslissing van de wethouder.`)
 ]);
 
 EXTRA_OPDR('Z8.schrijfopdracht',[
@@ -144,7 +144,7 @@ EXTRA_OPDR('Z8.schrijfopdracht',[
  OPS(`Je broertje gaat volgend jaar naar de brugklas. Schrijf hem een adviserende tekst met drie tips en leg bij elke tip uit waarom.`,
   `Hoi Jens,<br><br>Volgend jaar ga je naar de brugklas. Spannend! Ik heb drie tips voor je.<br><br>Maak meteen een planning. Je krijgt huiswerk voor veel vakken, en als je het bijhoudt in een agenda, vergeet je niets.<br><br>Zoek in de eerste week iemand om mee te lunchen. Iedereen is nieuw, dus de meeste kinderen vinden het fijn als jij de eerste stap zet.<br><br>Vraag hulp als je iets niet snapt. Docenten en je mentor zijn er juist voor jou.<br><br>Succes!<br>Groetjes, Fenna`,
   [`Ik geef drie duidelijke tips.`,`Bij elke tip leg ik uit waarom die helpt.`,`Elke tip staat in een eigen alinea.`,`Mijn toon past bij de lezer: vriendelijk en persoonlijk.`],60,
-  `Waarom leg je bij elke tip uit waarom die helpt?|zodat de lezer begrijpt waarom de tip zinvol is|zodat de tekst langer wordt§De uitleg is er om de lezer te overtuigen, niet om de lengte.|omdat de lezer de tip anders niet mag gebruiken§De lezer mag de tip altijd gebruiken.|zodat het een verhaal wordt§Het blijft een adviserende tekst, geen verhaal.`)
+  `Je schrijft een tekst met tips voor je broertje. Waarom leg je bij elke tip uit waarom die helpt?|zodat de lezer begrijpt waarom de tip zinvol is|zodat de tekst langer wordt§De uitleg is er om de lezer te overtuigen, niet om de lengte.|omdat de lezer de tip anders niet mag gebruiken§De lezer mag de tip altijd gebruiken.|zodat het een verhaal wordt§Het blijft een adviserende tekst, geen verhaal.`)
 ]);
 
 EXTRA_OPDR('Z9.schrijfopdracht',[

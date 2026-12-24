@@ -58,6 +58,52 @@ function normTekst(s,ld={}){
   if(!ld.leesteken) t=t.replace(/[.!?;:,]+$/,'').trim();
   return t;
 }
+// vrij herschrijven (stijl): elke goede herschrijving telt, maar het moet een echte herschrijving zijn van dit stuk.
+// Niet: het foute stuk zelf, onzin ('asdf'), of iets wat niets met de zin te maken heeft (keuring 23-12)
+// vrij herschrijven (Saboteur, M23 + keuring 23-12): goed als de fout weg is, de zin grotendeels de juiste woorden heeft
+// (minstens 60%, en niet veel langer of korter) en er geen tikfout in een woord van de juiste zin staat.
+function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}).replace(/[^\p{L}\s'-]/gu,' ').split(/\s+/).filter(Boolean);
+  const t=normTekst(getypt,{}), fw=normTekst(sb.fw,{}); if(t.length<3||t===fw||fw.includes(t)) return false;
+  const tw=woorden(getypt); if(!tw.length||!tw.every(w=>/[aeiouyáéíóúëïöü]/.test(w))) return false;
+  const fz=woorden((sb.stappen||[])[sb.fout]||''); const goedLijst=[sb.juist].concat(sb.alt||[]).map(woorden);
+  if(goedLijst.some(g=>g.join(' ')===fz.join(' '))) return false;   // de fout zit in een leesteken: dan alleen de precieze zin
+  const alleGoed=new Set([].concat(...goedLijst)); const foutDeel=fz.filter(w=>!alleGoed.has(w));
+  const lcs=(a,b)=>{ const d=Array(b.length+1).fill(0); for(const x of a){ let vorig=0; for(let j=1;j<=b.length;j++){ const tmp=d[j]; d[j]=x===b[j-1]?vorig+1:Math.max(d[j],d[j-1]); vorig=tmp } } return d[b.length] };
+  if(fz.length&&lcs(fz,tw)===fz.length&&!goedLijst.some(g=>lcs(fz,g)===fz.length)) return false;   // de hele foute zin staat er nog in (ook met iets erachter)
+  const bijna=(a,b)=>{ if(a===b||Math.abs(a.length-b.length)>1) return false; let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) };
+  if(tw.some(w=>w.length>=4&&!alleGoed.has(w)&&!fz.includes(w)&&[...alleGoed].some(g=>g.length>=4&&bijna(w,g)))) return false;   // tikfout
+  // per goede zin (zak met woorden), keuring 23-12 r3/r4 en PR 153:
+  // - alleen hele goede zinnen tellen (niet de korte kern van een alternatief);
+  // - elk woord van de goede zin moet erin; alleen een bezittelijk woord aan het begin (Haar opa → Opa) en om/er mogen ontbreken;
+  // - hoogstens één woord extra: om, te, er, of een woord uit de foute zin dat niet zelf de fout is; nooit niet/geen/wel/nog/al/ook/nooit;
+  // - ontbreekt er een woord én staat er een woord extra, dan alleen via een vaste ruil (ze voor zij/hen, wie voor iedereen die, en voor zowel … als);
+  // - een zin met omdat/doordat: de oorzaak moet ook in de nieuwe zin de oorzaak blijven (na omdat/want, vóór daarom/dus/daardoor).
+  const zak=a=>{ const m=new Map(); a.forEach(w=>m.set(w,(m.get(w)||0)+1)); return m };
+  const BEGIN=new Set(['haar','zijn','hun','mijn']), OVERAL=new Set(['om','er']), MAGEXTRA=new Set(['om','te','er']), NOOIT=/^(niet|geen|wel|nog|al|ook|nooit)$/;
+  const RUIL=[[['zij'],['ze']],[['hen'],['ze']],[['iedereen','die'],['wie']],[['zowel','als'],['en']]];
+  const OORZAAK=new Set(['omdat','doordat','want','daarom','dus','daardoor']);
+  const ruw=[sb.juist].concat(sb.alt||[]).map(x=>zonderHtml(x)), maxLen=Math.max(...goedLijst.map(g=>g.length));
+  const fout=new Set(foutDeel);
+  return goedLijst.some((g,gi)=>{ if(!g.length||g.length<maxLen*.8) return false; const T=zak(tw), G=zak(g);
+    let mist=[], extra=[]; G.forEach((n,w)=>{ for(let i=0;i<n-(T.get(w)||0);i++) mist.push(w) }); T.forEach((n,w)=>{ for(let i=0;i<n-(G.get(w)||0);i++) extra.push(w) });
+    let geruild=false;
+    for(const [m,e] of RUIL) while(m.every(w=>mist.includes(w))&&e.every(w=>extra.includes(w))){ m.forEach(w=>mist.splice(mist.indexOf(w),1)); e.forEach(w=>extra.splice(extra.indexOf(w),1)); geruild=true }
+    // oorzaak en gevolg: welke woorden staan na omdat/doordat in de goede zin?
+    const om=ruw[gi].match(/\b(?:omdat|doordat)\s+([^,.;:!?]+)/i); let oorzaakOk=null;
+    if(om){ const oz=woorden(om[1]), wv=tw.findIndex(w=>OORZAAK.has(w)); if(wv<0) return false;
+      const vw=tw[wv]; if(vw==='want'&&wv===0) return false;   // want begint geen zin
+      const pos=oz.map(w=>tw.indexOf(w)); if(pos.some(p=>p<0)) return false;
+      const na=pos.every(p=>p>wv&&p<=wv+oz.length+1), voor=pos.every(p=>p<wv&&p>=wv-oz.length-1);   // de oorzaak staat direct na omdat/want of direct vóór daarom/dus
+      oorzaakOk=(/^(omdat|doordat|want)$/.test(vw)&&na)||(/^(daarom|dus|daardoor)$/.test(vw)&&voor); if(!oorzaakOk) return false;
+      const nieuwVw=extra.filter(w=>OORZAAK.has(w)), weg=mist.filter(w=>OORZAAK.has(w));   // omdat → want/daarom/dus geldt als ruil als de richting klopt
+      if(nieuwVw.length===1&&weg.length===1){ extra.splice(extra.indexOf(nieuwVw[0]),1); mist.splice(mist.indexOf(weg[0]),1); geruild=true } }
+    const kort=g.length<=5&&!mist.length&&!extra.length&&tw[tw.length-1]===g[g.length-1];   // korte zin met precies dezelfde woorden: volgorde vrij (Vroeger was zij tekenlerares.)
+    if(!kort&&!oorzaakOk&&lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders, maar niet helemaal door elkaar
+    if(oorzaakOk&&lcs(g,tw)/g.length<.35) return false;
+    if(mist.length>1||mist.some(w=>!(OVERAL.has(w)||BEGIN.has(w)&&g[0]===w&&tw[0]===g[1]))) return false;   // alleen "Haar opa" → "Opa" aan het begin
+    if(mist.length&&extra.length) return false;   // een woord vervangen mag alleen via een vaste ruil
+    if(extra.length>1) return false;
+    return extra.every(w=>!fout.has(w)&&!NOOIT.test(w)&&(fz.includes(w)||MAGEXTRA.has(w))) }) }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
@@ -119,7 +165,8 @@ function maakItem(ldId,opt={}){
     it.check={vraag:w.vraag,opties:it.r.shuffle(w.opties.map((t,i)=>({t,goed:i===0})))} }
   if(vorm==='faded2'){ const kand=it.stappen.map((s,i)=>i).filter(i=>typeof it.stappen[i][1]==='string'&&it.stappen[i][1]!=='');
     const midden=kand.filter(i=>i<it.stappen.length-1);
-    it.leeg=(midden.length&&it.r.f()<.6)?it.r.pick(midden):kand[kand.length-1] }
+    // leegEerst: de eerste invulstap is de kern (verlengen, stam); als die al ingevuld staat, verklapt hij het antwoord (checkronde 17-12)
+    it.leeg=(ld.leegEerst&&midden.length)?midden[0]:(midden.length&&it.r.f()<.6)?it.r.pick(midden):kand[kand.length-1] }
   if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[];
     it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
   if(vorm==='sab') it.sab=ld.sab(v);
@@ -199,7 +246,7 @@ function itemHtml(it){
     case 'sab':
       h=`${tekstBlok(it)}<div class="vraag">${it.sab.intro||it.vraag}</div><p class="zacht">In één zin zit een fout. Tik op die zin en schrijf het goede woord of de goede woordgroep op.</p>`+
         `<div class="sabstappen">${it.sab.stappen.map((s,i)=>`<button class="sabstap" data-i="${i}" onclick="kiesSab(${i})"><span class="nr">${i+1}</span><span>${s}</span></button>`).join('')}</div>`+
-        `<div id="sabverb" hidden><label class="label">${esc(it.sab.vraag||'Hoe moet het wel?')}</label>${invoerVak('antw')}</div>`;
+        `<div id="sabverb" hidden><label class="label">${it.sab.vrij?'Herschrijf het foute stuk zodat het goed is.':'Hoe moet het wel?'}</label> ${invoerVak('antw')}</div>`;
       break;
     case 'volgorde':
       h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div>${/^Maak (een zin|het woord)/.test(it.vvraag||'')?'':'<p class="zacht">Tik de delen aan in de goede volgorde.</p>'}<div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
@@ -306,12 +353,12 @@ function nakijk(){
       juist=zonderHtml(l.find(o=>o.goed).t);
       break; }
     case 'faded2': {
-      const s=it.stappen[it.leeg]; gegeven=$('#antw').value.trim(); goed=tekstGelijk(gegeven,s[1],ld); juist=s[1];
+      const s=it.stappen[it.leeg]; gegeven=$('#antw').value.trim(); goed=tekstGelijk(gegeven,[s[1]].concat(Array.isArray(s[2])?s[2]:[]),ld); juist=s[1];   // s[2]: andere goede vormen (kort/korte klank)
       if(!goed) fb=`In deze stap hoort <b>${esc(s[1])}</b>.`;
       break; }
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{})));
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&vrijHerschreven(getypt,sb));
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg}`;

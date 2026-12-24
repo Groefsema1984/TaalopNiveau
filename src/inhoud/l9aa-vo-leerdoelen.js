@@ -6,7 +6,7 @@
 (function(){
   const erbij=(id,regels)=>{ const ld=LD[id]; if(!ld||!ld.pool||!ld.pool.length) throw new Error('Ronde 9 VO: onbekend leerdoel '+id);
     const gezien=new Set(ld.pool.map(q=>q.vraag+'|'+q.goed));
-    for(const x of regels){ const q=parseMC(x); if(ld.pool[0].uitleg&&!q.uitleg) q.uitleg=ld.pool[0].uitleg; const k=q.vraag+'|'+q.goed; if(gezien.has(k)) throw new Error('Ronde 9 VO: dubbel in '+id+': '+q.vraag); gezien.add(k); ld.pool.push(q) } };
+    for(const x of regels){ const q=parseMC(x); if(q.uitleg) q.eigen=true; if(ld.pool[0].uitleg&&!ld.pool[0].eigen&&!q.uitleg) q.uitleg=ld.pool[0].uitleg; const k=q.vraag+'|'+q.goed; if(gezien.has(k)) throw new Error('Ronde 9 VO: dubbel in '+id+': '+q.vraag); gezien.add(k); ld.pool.push(q) } };
 
   erbij('Z5.zinsbouw',[
     'Welke zin is goed?|Na het eten speelden we een spelletje.|Na het eten we speelden een spelletje.§Begin je met "na het eten", dan komt de persoonsvorm direct daarna: speelden we.|Na het eten een spelletje we speelden.§De persoonsvorm (speelden) staat op de tweede plaats.|We na het eten speelden een spelletje.§In een gewone zin staat de persoonsvorm op de tweede plaats: we speelden.',

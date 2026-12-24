@@ -188,7 +188,7 @@ woordenschat(9,[
  'expliciet|duidelijk en letterlijk gezegd|De regels staan ~ in het reglement.||impliciet',
  'tendens|een ontwikkeling of richting die je ziet|Er is een ~ dat jongeren minder boeken lezen.|trend|',
  'ambigu|op meer manieren uit te leggen|De zin is ~: wie had de verrekijker?|dubbelzinnig|eenduidig',
- 'premisse|een uitgangspunt waarop een redenering is gebouwd|De ~ van zijn betoog is dat iedereen gelijke kansen heeft.|vooronderstelling|',
+ 'premisse|een uitgangspunt waarop een redenering is gebouwd|Hij bouwt zijn betoog op de ~ dat iedereen gelijke kansen verdient.|vooronderstelling|',
  'paradox|iets wat tegenstrijdig lijkt, maar toch waar kan zijn|Het is een ~: hoe meer keuze, hoe moeilijker het kiezen wordt.||',
  'efficiënt|zonder verspilling van tijd of moeite|Ze werkt heel ~.|doelmatig|inefficiënt',
  'marginaal|heel klein, bijna niet van belang|Het verschil is ~.|gering|aanzienlijk',
@@ -334,14 +334,14 @@ P({id:'W5.vorming',niv:5,dom:'W',sub:'vorming',naam:'Woordfamilies',
 ]);
 P({id:'W6.vorming',niv:6,dom:'W',sub:'vorming',naam:'Van werkwoord naar zelfstandig naamwoord',
   uitleg:'Van een werkwoord maak je vaak een zelfstandig naamwoord. Zoals beslissen → de beslissing, groeien → de groei. In zakelijke teksten komt dat veel voor.'},[
- 'Welk zelfstandig naamwoord hoort bij <b>beslissen</b>?|beslissing|beslisser§Dat is de persoon die beslist.|beslist§Beslist is een vorm van het werkwoord.|beslissend§Beslissend is een bijvoeglijk naamwoord.',
- 'Welk zelfstandig naamwoord hoort bij <b>groeien</b>?|groei|groeiing§Dat woord bestaat niet.|gegroeid§Gegroeid is een vorm van het werkwoord.|groeier§Groeier bestaat niet als gewoon woord.',
- 'Welk zelfstandig naamwoord hoort bij <b>verbeteren</b>?|verbetering|verbeterd§Verbeterd is een vorm van het werkwoord.|verbeter§Verbeter is de stam van het werkwoord.|verbeteraar§Verbeteraar is geen gewoon woord. Het gaat om de handeling.',
- 'Welk zelfstandig naamwoord hoort bij <b>kiezen</b>?|keuze|kiezing§Dat woord bestaat niet.|gekozen§Gekozen is een vorm van het werkwoord.|kiezer§Dat is de persoon die kiest.',
- 'Welk zelfstandig naamwoord hoort bij <b>vergelijken</b>?|vergelijking|vergelijker§Vergelijker is geen gewoon woord. Het gaat om de handeling.|vergeleken§Vergeleken is een vorm van het werkwoord.|vergelijkend§Vergelijkend is een bijvoeglijk naamwoord.',
- 'Welk zelfstandig naamwoord hoort bij <b>vertrekken</b>?|vertrek|vertrekking§Dat woord bestaat niet.|vertrokken§Vertrokken is een vorm van het werkwoord.|vertrekker§Vertrekker is geen gewoon woord. Het gaat om de handeling.',
- 'Welk zelfstandig naamwoord hoort bij <b>ontwikkelen</b>?|ontwikkeling|ontwikkeld§Ontwikkeld is een vorm van het werkwoord.|ontwikkelaar§Dat is de persoon of het bedrijf.|ontwikkelend§Ontwikkelend is een vorm van het werkwoord.',
- 'Welk zelfstandig naamwoord hoort bij <b>bewijzen</b>?|bewijs|bewijzing§Dat woord bestaat niet.|bewezen§Bewezen is een vorm van het werkwoord.|bewijzer§Bewijzer is geen gewoon woord. Het gaat om wat je laat zien.',
+ 'Welk zelfstandig naamwoord hoort bij <b>beslissen</b>? Het is geen persoon.|beslissing|beslisser§Dat is de persoon die beslist.|beslist§Beslist is een vorm van het werkwoord.|beslissend§Beslissend is een bijvoeglijk naamwoord.',
+ 'Welk zelfstandig naamwoord hoort bij <b>groeien</b>? Het is geen persoon.|groei|groeiing§Dat woord bestaat niet.|gegroeid§Gegroeid is een vorm van het werkwoord.|groeier§Groeier bestaat niet als gewoon woord.',
+ 'Welk zelfstandig naamwoord hoort bij <b>verbeteren</b>? Het is geen persoon.|verbetering|verbeterd§Verbeterd is een vorm van het werkwoord.|verbeter§Verbeter is de stam van het werkwoord.|verbeteraar§Verbeteraar is geen gewoon woord. Het gaat om de handeling.',
+ 'Welk zelfstandig naamwoord hoort bij <b>kiezen</b>? Het is geen persoon.|keuze|kiezing§Dat woord bestaat niet.|gekozen§Gekozen is een vorm van het werkwoord.|kiezer§Dat is de persoon die kiest.',
+ 'Welk zelfstandig naamwoord hoort bij <b>vergelijken</b>? Het is geen persoon.|vergelijking|vergelijker§Vergelijker is geen gewoon woord. Het gaat om de handeling.|vergeleken§Vergeleken is een vorm van het werkwoord.|vergelijkend§Vergelijkend is een bijvoeglijk naamwoord.',
+ 'Welk zelfstandig naamwoord hoort bij <b>vertrekken</b>? Het is geen persoon.|vertrek|vertrekking§Dat woord bestaat niet.|vertrokken§Vertrokken is een vorm van het werkwoord.|vertrekker§Vertrekker is geen gewoon woord. Het gaat om de handeling.',
+ 'Welk zelfstandig naamwoord hoort bij <b>ontwikkelen</b>? Het is geen persoon.|ontwikkeling|ontwikkeld§Ontwikkeld is een vorm van het werkwoord.|ontwikkelaar§Dat is de persoon of het bedrijf.|ontwikkelend§Ontwikkelend is een vorm van het werkwoord.',
+ 'Welk zelfstandig naamwoord hoort bij <b>bewijzen</b>? Het is geen persoon.|bewijs|bewijzing§Dat woord bestaat niet.|bewezen§Bewezen is een vorm van het werkwoord.|bewijzer§Bewijzer is geen gewoon woord. Het gaat om wat je laat zien.',
 ]);
 P({id:'W7.vorming',niv:7,dom:'W',sub:'vorming',naam:'Voorvoegsels uit het Latijn en Grieks (1)',
   uitleg:'Veel schoolwoorden hebben een voorvoegsel uit het Latijn of Grieks: anti- (tegen), inter- (tussen), pre- (voor), post- (na), tele- (ver), auto- (zelf), bio- (leven), micro- (klein).'},[
@@ -468,13 +468,13 @@ P({id:'W7.figuurlijk',niv:7,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen en beel
 ]);
 P({id:'W8.figuurlijk',niv:8,dom:'W',sub:'figuurlijk',naam:'Vaste combinaties en uitdrukkingen',
   uitleg:'Sommige woorden horen vast bij elkaar: je "neemt" een besluit, je "levert" kritiek, je "stelt" een vraag. Een ander werkwoord klinkt fout, ook al is de betekenis duidelijk.'},[
- 'Welk werkwoord hoort erbij? "Een besluit ~."|nemen|maken§In het Nederlands neem je een besluit.|doen§Je neemt een besluit. "Een besluit doen" bestaat niet.|geven§Je neemt een besluit. "Een besluit geven" bestaat niet.',
- 'Welk werkwoord hoort erbij? "Kritiek ~."|leveren|maken§Je levert kritiek, niet maken. Dat is een vaste combinatie.|doen§Je levert kritiek, niet doen. Dat is een vaste combinatie.|zeggen§Je kunt wel zeggen dat je kritiek hebt, maar de vaste combinatie is kritiek leveren.',
- 'Welk werkwoord hoort erbij? "Een vraag ~."|stellen|maken§Je stelt een vraag. "Een vraag maken" kan bij een toets, maar hier hoort stellen.|doen§Je doet een voorstel, maar je stelt een vraag.|leggen§Je stelt een vraag. "Een vraag leggen" bestaat niet.',
- 'Welk werkwoord hoort erbij? "Een beroep ~ op iemand."|doen|maken§Je doet een beroep op iemand. Dat is een vaste combinatie.|stellen§Je doet een beroep op iemand, niet stellen.|leggen§Je doet een beroep op iemand, niet leggen.',
- 'Welk werkwoord hoort erbij? "Rekening ~ met iets."|houden|nemen§Je houdt rekening met iets. "Rekening nemen" bestaat niet.|maken§Je houdt rekening met iets, niet maken.|geven§Je houdt rekening met iets, niet geven.',
- 'Welk werkwoord hoort erbij? "Aandacht ~ aan iets."|besteden|geven aan§Je geeft aandacht, maar je besteedt aandacht aan iets.|maken§Je besteedt aandacht aan iets. "Aandacht maken" bestaat niet.|nemen§Je besteedt aandacht aan iets. "Aandacht nemen" bestaat niet.',
- 'Welk werkwoord hoort erbij? "Een rol ~."|spelen|doen§Je speelt een rol. Dat is een vaste combinatie.|maken§Je speelt een rol, niet maken.|houden§Je speelt een rol. "Een rol houden" bestaat niet.',
+ 'Welk werkwoord hoort erbij? "Een besluit …"|nemen|maken§In het Nederlands neem je een besluit.|doen§Je neemt een besluit. "Een besluit doen" bestaat niet.|geven§Je neemt een besluit. "Een besluit geven" bestaat niet.',
+ 'Welk werkwoord hoort erbij? "Kritiek …"|leveren|maken§Je levert kritiek, niet maken. Dat is een vaste combinatie.|doen§Je levert kritiek, niet doen. Dat is een vaste combinatie.|zeggen§Je kunt wel zeggen dat je kritiek hebt, maar de vaste combinatie is kritiek leveren.',
+ 'Welk werkwoord hoort erbij? "Een eis …"|stellen|maken§Je stelt een eis. "Een eis maken" bestaat niet.|doen§Je doet een belofte, maar je stelt een eis.|leggen§Je stelt een eis. "Een eis leggen" bestaat niet.',
+ 'Welk werkwoord hoort erbij? "Een beroep … op iemand."|doen|maken§Je doet een beroep op iemand. Dat is een vaste combinatie.|stellen§Je doet een beroep op iemand, niet stellen.|leggen§Je doet een beroep op iemand, niet leggen.',
+ 'Welk werkwoord hoort erbij? "Rekening … met iets."|houden|nemen§Je houdt rekening met iets. "Rekening nemen" bestaat niet.|maken§Je houdt rekening met iets, niet maken.|geven§Je houdt rekening met iets, niet geven.',
+ 'Welk werkwoord hoort erbij? "Aandacht … aan iets."|besteden|geven aan§Je geeft aandacht, maar je besteedt aandacht aan iets.|maken§Je besteedt aandacht aan iets. "Aandacht maken" bestaat niet.|nemen§Je besteedt aandacht aan iets. "Aandacht nemen" bestaat niet.',
+ 'Welk werkwoord hoort erbij? "Een rol …"|spelen|doen§Je speelt een rol. Dat is een vaste combinatie.|maken§Je speelt een rol, niet maken.|houden§Je speelt een rol. "Een rol houden" bestaat niet.',
  'Wat betekent: "Ergens een stokje voor steken"?|ervoor zorgen dat iets niet (meer) gebeurt|iets stevig vastmaken met een stok§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een lange wandeling maken§Het gaat niet over wandelen, maar over zorgen dat iets stopt.|iemand helpen die het moeilijk heeft§Het gaat niet over helpen, maar over iets tegenhouden.',
 ]);
 P({id:'W9.figuurlijk',niv:9,dom:'W',sub:'figuurlijk',naam:'Beeldspraak en stijlfiguren',
@@ -485,8 +485,9 @@ P({id:'W9.figuurlijk',niv:9,dom:'W',sub:'figuurlijk',naam:'Beeldspraak en stijlf
  'Welke stijlfiguur is: "Zij is een wandelende encyclopedie"?|metafoor|vergelijking§Er staat geen "als" of "zoals".|overdrijving§Het is wel overdreven, maar het is vooral een metafoor: ze ís een encyclopedie, zonder "als".|personificatie§Bij personificatie krijgt een ding menselijke eigenschappen. Hier wordt een mens een ding genoemd.',
  'Welke stijlfiguur is: "Dat was niet geheel ongevaarlijk" (over een heel riskante stunt)?|understatement|overdrijving§Een overdrijving maakt iets groter. Hier wordt het juist kleiner gemaakt.|vergelijking§Er staat geen "als" of "zoals".|metafoor§Er wordt niets met een ander woord genoemd: het wordt kleiner gemaakt dan het is.',
  'Welke stijlfiguur is: "De stad slaapt nog"?|personificatie|understatement§Een understatement maakt iets kleiner. Hier doet de stad iets wat mensen doen.|vergelijking§Er staat geen "als" of "zoals".|eufemisme§Een eufemisme verzacht iets naars. Hier krijgt de stad een menselijke eigenschap.',
- 'Wat is een <b>eufemisme</b>?|een verzachtende omschrijving, zoals "ontslapen"|een overdrijving om iets te benadrukken§Een overdrijving maakt iets groter, een eufemisme maakt iets zachter.|een vergelijking met het woord "als"§Een vergelijking met "als" is iets anders: een eufemisme verzacht.|een herhaling van hetzelfde woord§Een herhaling is iets anders: een eufemisme verzacht iets naars.',
- 'Welke stijlfiguur is: "Het regende pijpenstelen"?|overdrijving (en vaste uitdrukking)|understatement (afzwakking)§Een understatement maakt iets kleiner. Hier wordt het juist groter gemaakt.|personificatie (vermenselijking)§Bij personificatie doet een ding iets menselijks. Dat gebeurt hier niet.|vergelijking (met als)§Er staat geen "als" of "zoals".',
+ 'Welke stijlfiguur is: "Opa is vorig jaar ontslapen"?|eufemisme|overdrijving§Een overdrijving maakt iets groter. Hier wordt iets ergs juist zachter gezegd.|personificatie§Er doet geen ding iets menselijks. Ontslapen is een zachte manier om sterven te zeggen.|vergelijking§Er staat geen "als" of "zoals".',
+
+ 'Welke stijlfiguur is: "Het regende pijpenstelen"?|overdrijving|understatement (afzwakking)§Een understatement maakt iets kleiner. Hier wordt het juist groter gemaakt.|personificatie (vermenselijking)§Bij personificatie doet een ding iets menselijks. Dat gebeurt hier niet.|vergelijking (met als)§Er staat geen "als" of "zoals".',
 ]);
 P({id:'W10.figuurlijk',niv:10,dom:'W',sub:'figuurlijk',naam:'Ironie, sarcasme en toon',
   uitleg:'Bij ironie zeg je het omgekeerde van wat je bedoelt; de context laat zien wat je echt bedoelt. Sarcasme is scherpe, kwetsende ironie. Let op de situatie en de toon.'},[
@@ -601,7 +602,7 @@ P({id:'W10.schooltaal',niv:10,dom:'W',sub:'schooltaal',naam:'Abstracte begrippen
  'Wat betekent <b>relevant</b>?|van belang voor de vraag of het onderwerp|nieuw en nog niet eerder bekend§Nieuw is iets anders: iets kan oud en toch relevant zijn.|moeilijk om te begrijpen of uit te leggen§Moeilijk is iets anders.|waar en met bewijs gecontroleerd§Iets kan waar zijn en toch niet relevant.',
 ]);
 P({id:'W11.schooltaal',niv:11,dom:'W',sub:'schooltaal',naam:'Begrippen bij onderzoek en bronnen',
-  uitleg:'Bij bronnenonderzoek: betrouwbaar (klopt het?), representatief (geldt het voor de hele groep?), valide (meet je wat je wilt meten?), primair (eigen onderzoek) en secundair (bewerkt door een ander).'},[
+  uitleg:'Bij bronnenonderzoek: betrouwbaar (klopt het?), representatief (geldt het voor de hele groep?), valide (meet je wat je wilt meten?), een primaire bron (uit de tijd zelf of je eigen onderzoek, zoals een dagboek of je eigen metingen) en een secundaire bron (een ander beschrijft of bewerkt die informatie).'},[
  'Wat betekent <b>representatief</b> bij een onderzoek?|de groep die is onderzocht lijkt op de hele groep waarover je iets wilt zeggen|het onderzoek is mooi en duidelijk gepresenteerd in een verslag§Het gaat niet om de presentatie, maar om of de groep een goede afspiegeling is.|het onderzoek kostte veel geld en duurde lang§De prijs zegt niets over representativiteit.|het onderzoek is nieuw en nog niet eerder gedaan door anderen§Nieuw of oud zegt niets over representativiteit.',
  'Wat is een <b>primaire bron</b>?|een bron uit die tijd, zoals een dagboek|een schoolboek dat uitlegt wat er toen gebeurde§Een schoolboek beschrijft wat anderen ontdekten: secundair.|een samenvatting op internet van wat anderen schreven§Een samenvatting op internet is secundair.|een krantenartikel dat een onderzoek van anderen beschrijft§Een krantenartikel over een onderzoek beschrijft het onderzoek: secundair.',
  'Wat is een <b>secundaire bron</b>?|een bron die informatie van anderen beschrijft of bewerkt|een ooggetuigenverslag van iemand die erbij was§Een ooggetuige was er zelf bij: primair.|een foto die op het moment zelf is gemaakt§Een foto uit die tijd is een primaire bron.|eigen metingen die je in je onderzoek deed§Eigen metingen zijn een primaire bron.',
