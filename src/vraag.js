@@ -100,12 +100,15 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
     // rollen: een voorzetsel met een persoon erachter (voor haar, met hen) moet zo blijven; "voor hem" in plaats van "voor haar" is een andere betekenis (keuring PR 153 r2)
     const VZ=new Set(['voor','met','aan','naar','bij','van','door','over','tegen','zonder']), PERS=new Set(['hem','haar','hen','hun','ze','zij','hij','mij','me','jou','je','ons','u','jullie','zich']), GELIJK={hen:['ze'],zij:['ze']};
     for(let i=0;i<g.length-1;i++) if(VZ.has(g[i])&&PERS.has(g[i+1])){ const ok=[g[i+1]].concat(GELIJK[g[i+1]]||[]); if(!tw.some((w,j)=>w===g[i]&&ok.includes(tw[j+1]))) return false }
-    // verwisseld (keuring PR 154): twee woorden die van plek ruilen geven een andere zin (de begroting opende de vergadering)
-    if(tw.length===g.length){ const v=[]; tw.forEach((w,i)=>{ if(w!==g[i]) v.push(i) }); if(v.length===2&&tw[v[0]]===g[v[1]]&&tw[v[1]]===g[v[0]]&&tw[v[0]].length>=5&&tw[v[1]].length>=5) return false }   // alleen inhoudswoorden: "We gaan meestal" mag
-    // vergelijking: wat in de goede zin na "dan" staat, moet ook na "dan" blijven (online lessen ↔ lessen in de klas)
-    const dg=g.indexOf('dan'), dt=tw.indexOf('dan');
-    if(dg>=0&&g.indexOf('dan',dg+1)<0){ if(dt<0) return false; const naG=new Set(g.slice(dg+1)), voorG=new Set(g.slice(0,dg));
-      if(tw.slice(dt+1).some(w=>voorG.has(w)&&!naG.has(w))||tw.slice(0,dt).some(w=>naG.has(w)&&!voorG.has(w))) return false }
+    // verwisseld (keuring PR 154/155): twee zelfstandige naamwoorden die van plek ruilen geven een andere zin (de begroting opende de vergadering).
+    // Alleen als beide woorden in de goede zin achter een lidwoord, bezittelijk woord of bijvoeglijk woord op -e staan, niet vlak naast elkaar
+    // en niet in een opsomming (zowel … als, en, of): vals fout is erger dan vals goed.
+    const DET=/^(de|het|een|mijn|jouw|zijn|haar|ons|onze|hun|jullie|beide|deze|dit|elke|ieder|iedere)$/, nwVoor=k=>k>0&&(DET.test(g[k-1])||g[k-1].length>=4&&/e$/.test(g[k-1]));
+    if(tw.length===g.length){ const v=[]; tw.forEach((w,i)=>{ if(w!==g[i]) v.push(i) });
+      if(v.length===2&&tw[v[0]]===g[v[1]]&&tw[v[1]]===g[v[0]]&&v[1]-v[0]>=3&&nwVoor(v[0])&&nwVoor(v[1])&&!g.slice(v[0]+1,v[1]).every(w=>/^(en|of|als|zowel|noch)$/.test(w))) return false }
+    // vergelijking (meer/minder/liever/anders of -er vlak vóór "dan"): wat in de goede zin na "dan" staat, mag niet vóór "dan" komen
+    const dg=g.indexOf('dan'), dt=tw.indexOf('dan'), vergelijk=dg>0&&g.slice(Math.max(0,dg-3),dg).some(w=>/^(meer|minder|liever|anders)$/.test(w)||w.length>=4&&/er$/.test(w));
+    if(vergelijk&&g.indexOf('dan',dg+1)<0&&dt>=0){ const voorG=new Set(g.slice(0,dg)); if(tw.slice(0,dt).some(w=>g.slice(dg+1).includes(w)&&!voorG.has(w))) return false }
     const kort=g.length<=5&&!mist.length&&!extra.length&&tw[tw.length-1]===g[g.length-1];   // korte zin met precies dezelfde woorden: volgorde vrij (Vroeger was zij tekenlerares.)
     if(!kort&&!oorzaakOk&&lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders, maar niet helemaal door elkaar
     if(oorzaakOk&&lcs(g,tw)/g.length<.35) return false;
