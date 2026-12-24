@@ -27,6 +27,9 @@ zaak('Desondanks heeft de gemeente daarom besloten extra fietsenstallingen te bo
   ['Desondanks heeft de gemeente besloten extra fietsenstallingen te bouwen.','Daarom heeft de gemeente besloten tienduizend fietsenstallingen te bouwen.']);
 zaak('Hierdoor ontstaat een sfeer die zowel beklemmend alsook poëtisch is.',['Hierdoor ontstaat een sfeer die beklemmend en poëtisch is.'],
   ['Hierdoor ontstaat een sfeer die zowel vrolijk als poëtisch is.','Hierdoor ontstaat een sfeer die zowel beklemmend en poëtisch is.']);
+zaak('Online lessen waren volgens hen minder effectief als lessen in de klas.',[],['Lessen in de klas waren volgens hen minder effectief dan online lessen.']);
+zaak('De voorzitter opende de vergadering en werd daarna de begroting besproken.',['De voorzitter opende de vergadering en daarna werd de begroting besproken.'],['De begroting opende de vergadering en daarna werd de voorzitter besproken.']);
+zaak('Beide argumenten zijn daarom even sterk.',['Beide argumenten verdienen serieuze aandacht.'],['Beide aandacht verdienen serieuze argumenten.']);
 zaak('De openingstijden van de bibliotheek is aangepast.',[],['De openingstijden van de bibliotheek zijn niet aangepast.','De openingstijden van de bibliotheek waren aangepast.','De openingstijden van bibliotheek zijn aangepast.']);
 zaak('Echter worden de conclusies niet onderbouwd.',[],['De conclusies worden echter wel niet onderbouwd.','De conclusies worden echter onderbouwd.']);
 zaak('Zij hebben daarom een plan gemaakt.',['Ze heeft daarom een plan gemaakt.'],['Zij heeft gemaakt.','Zij heeft daarom geen plan gemaakt.']);
