@@ -21,14 +21,18 @@ const HOKJES=k=>`<span style="display:inline-flex;gap:4px;vertical-align:middle"
 // klanken die op elkaar lijken: daarmee maken we een woord dat bijna goed is (één hokje klopt niet)
 const LIJKT={m:'n',n:'m',r:'v',v:'r',s:'z',z:'s',p:'b',b:'p',d:'b',t:'p',k:'t',i:'e',e:'i',aa:'a',a:'aa',oo:'oe',oe:'oo',ee:'e',h:'g',w:'v',ie:'i',ui:'eu',j:'g',l:'r',ei:'ui',ij:'ui',uu:'u',u:'uu',g:'h',f:'v',o:'oo',ou:'oe',au:'oe',eu:'ui',ch:'k',sch:'s',ng:'nk',nk:'ng'};
 const en=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' en '+l[l.length-1];
-function bijnaWoord(k,r){ const i=r.int(0,k.length-1); const n=k.slice(); n[i]=LIJKT[k[i]]||'m'; return n }
+// alleen klanken die het kind al kent (checkronde 17-12: in blok 3 stond "b oe t", terwijl oe pas in blok 4 komt)
+function bijnaWoord(k,r,bek){ const i=r.int(0,k.length-1); const n=k.slice(); const x=k[i];
+  const opties=bek?[...bek].filter(y=>y!==x&&KLINKER.has(y)===KLINKER.has(x)&&y.length<=2):[];
+  n[i]=(!bek||bek.has(LIJKT[x]))&&LIJKT[x]?LIJKT[x]:(opties.length?r.pick(opties):'m'); return n }
 
 LEESBLOKKEN.filter(b=>b.woorden.length>=2).forEach(b=>{
   const alle=LEESBLOKKEN.filter(x=>x.nr<=b.nr).flatMap(x=>x.woorden);
   const dub=[...new Set(alle.flatMap(x=>x[1]).filter(k=>k.length>1))];   // klanken met twee letters die het kind al kent
+  const bek=b.nieuw?new Set(LEESBLOKKEN.filter(x=>x.nr<=b.nr&&x.nieuw).flatMap(x=>x.nieuw)):null;   // letters die het kind al kent (blok 9-10: alle)
   L({id:'L0.blok'+b.nr,niv:1,begin:b.nr<=3,dom:'L',sub:'woordlezen',naam:`Leesblok ${b.nr}: lees en maak het woord`,
     uitleg:`${/^twee/.test(b.letters)?`Nieuw in blok ${b.nr}: ${b.letters.replace(/: /,'. Zoals ')}`:`Nieuwe letters: ${b.letters}`}.${b.nr>1?' Je leest ook de letters van eerdere blokken.':''} Elke klank heeft een eigen hokje. ${b.nr>=9?`Twee medeklinkers zijn twee klanken. Dus twee hokjes: ${b.nr===9?"s | t | oe | l":"h | o | n | d"}.`:`Samen in één hokje: ${dub.slice(-3).join(', ')}.`}`,
-    gen:r=>{ const [w,k,e]=r.pick(b.woorden); const fout=bijnaWoord(k,r); const anders=alle.filter(x=>x[0]!==w&&x[1].join('')!==fout.join('')); const ander=r.pick(anders.filter(x=>x[1].length===k.length))||r.pick(anders); return {w,k,e,fout,ander} },
+    gen:r=>{ const [w,k,e]=r.pick(b.woorden); const fout=bijnaWoord(k,r,bek); const anders=alle.filter(x=>x[0]!==w&&x[1].join('')!==fout.join('')); const ander=r.pick(anders.filter(x=>x[1].length===k.length))||r.pick(anders); return {w,k,e,fout,ander} },
     vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span><br>Welk woord is het?`,
     opties:v=>[[HOKJES(v.k),true],[HOKJES(v.fout),false,`Eén hokje klopt niet. Zeg het woord langzaam: ${v.k.join(' - ')}. Kijk dan naar elk hokje.`,'klank'],[HOKJES(v.ander[1]),false,`Hier staat ${v.ander[0]}. Lees de hokjes één voor één. Plak de klanken aan elkaar.`,'woord']],
     antw:v=>v.w,

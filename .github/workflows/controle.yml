@@ -122,6 +122,8 @@ jobs:
         run: node tools/gelijkeuitlegcheck.js
       - name: Vrij herschrijven nakijken (goede vormen goed, andere betekenis fout)
         run: node tools/herschrijftest.js
+      - name: Saboteur - de fout staat niet steeds in dezelfde zin
+        run: node tools/saboteurspreiding.js
       - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
       - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
