@@ -73,6 +73,7 @@ jobs:
           sleep 1
           node tools/apptest.js
           node tools/afwisseltest.js
+          node tools/toetsafwisseltest.js
           node tools/noodremtest.js
           node tools/filmtest.js
           node tools/tweelingtest.js 8765
