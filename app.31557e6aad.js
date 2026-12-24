@@ -222,43 +222,63 @@ globalThis.OPN_GROEP = (() => { try {
   const open = window.open; window.open = function (u) { return magLink(String(u || '')) ? open.apply(window, arguments) : null; };
 })();
 
-// ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
+// ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand; de code zelf wordt niet bewaard) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
-// - Intypen kan in elk docent-inlogveld. Daarna blijft dit apparaat ontgrendeld (localStorage 'gs-master').
-//   Alle apps op groefsema1984.github.io delen die opslag: één keer inloggen opent ze allemaal.
-// - Leerlinggegevens blijven op de server beveiligd: daar staat dezelfde code als scripteigenschap MASTER_CODE.
-// - Nieuwe code? node tools/masterhash.js "nieuwe code" en vervang GS_MASTER hieronder in elke app.
+// - Intypen kan in elk docent-inlogveld. Daarna blijft dit apparaat ontgrendeld.
+// - De code staat NIET leesbaar in localStorage (keuring 16 P09, 24-12-2026; eerst gebouwd in Digitaal, 64eb26d).
+//   Bewaard wordt een sleutel (CryptoKey, extractable:false) in IndexedDB: de browser kan ermee rekenen, maar niemand kan hem uitlezen.
+//   In localStorage 'opn-master-sleutel' staat alleen 'aan'. Bij ELKE keer laden rekent de app de sleutel na. Klopt hij niet of is hij er niet,
+//   dan gaat alles meteen weer op slot. De vlag in sessionStorage voorkomt alleen dat een goed apparaat steeds twee keer laadt.
+// - Nieuwe code? node tools/masterhash.js "nieuwe code" en vervang GS_MASTER hieronder in elke app (ook Digitaal): apps op hetzelfde adres
+//   met dezelfde opslagnaam moeten dezelfde GS_MASTER hebben, anders vergrendelt de ene app de andere.
 const GS_MASTER = { zout:'53f9cf2edac16f4de9305d71fdc2f092', rondes:310000, hash:'41f70387e1bb11cb9e56b02b26b86c39e4dff6f9023a4f742132232142dabbea' };
-const GS_MASTER_KEY = 'gs-master';
+const GS_MASTER_KEY = 'opn-master-sleutel', GS_MASTER_OUD = 'gs-master';   // gedeelde naam in alle vakken (en Digitaal); 'gs-master' was de oude, leesbare code
 const gsMasterNorm = c => String(c||'').trim().toLowerCase();
-async function gsMasterCheck(code){
+const gsMasterSleutel = code => crypto.subtle.importKey('raw',new TextEncoder().encode(gsMasterNorm(code)),'PBKDF2',false,['deriveBits']);
+async function gsMasterCheck(code){ try{ return !!gsMasterNorm(code)&&!!(window.crypto&&crypto.subtle)&&await gsSleutelKlopt(await gsMasterSleutel(code)) }catch(e){ return false } }
+async function gsSleutelKlopt(sleutel){
   try{
-    const c=gsMasterNorm(code); if(!c||!(window.crypto&&crypto.subtle)) return false;
     const zout=new Uint8Array(GS_MASTER.zout.match(/../g).map(h=>parseInt(h,16)));
-    const sleutel=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']);
     const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:zout,iterations:GS_MASTER.rondes},sleutel,256);
     return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('')===GS_MASTER.hash;
   }catch(e){ return false }
 }
-// code op dit apparaat (alleen gezet na een geslaagde controle)
-const gsMasterCode = () => { try{ return localStorage.getItem(GS_MASTER_KEY)||'' }catch(e){ return '' } };
-const gsMaster = () => !!gsMasterCode();
-// controleert de code; klopt hij, dan wordt dit apparaat ontgrendeld en geeft hij true
+// de sleutel in IndexedDB; lukt dat niet (bijvoorbeeld in een privévenster), dan geldt de inlog alleen voor dit tabblad
+function gsOpslag(doe){ return new Promise((ok,mis)=>{ const r=indexedDB.open('opn-master',1); r.onupgradeneeded=()=>r.result.createObjectStore('s'); r.onerror=()=>mis(r.error);
+  r.onblocked=()=>mis(new Error('bezet')); r.onsuccess=()=>{ const db=r.result; try{ const t=db.transaction('s','readwrite'), q=doe(t.objectStore('s')); t.oncomplete=()=>{ db.close(); ok(q&&q.result) }; t.onerror=()=>{ db.close(); mis(t.error) } }catch(e){ db.close(); mis(e) } } }) }
+const GS_MASTER_OK = 'opn-master-ok';
+const gsLees = (o,k) => { try{ return o().getItem(k)||'' }catch(e){ return '' } };
+const gsMaster = () => gsLees(()=>localStorage,GS_MASTER_KEY)==='aan'&&gsLees(()=>sessionStorage,GS_MASTER_OK)==='1';
+// controleert de code; klopt hij, dan wordt dit apparaat ontgrendeld en geeft hij true. De code staat daarna alleen nog in het geheugen van deze pagina.
+let _gsCode='';
+const gsMasterCode = () => _gsCode;
 async function gsMasterIn(code){
   if(!await gsMasterCheck(code)) return false;
-  try{ localStorage.setItem(GS_MASTER_KEY,gsMasterNorm(code)) }catch(e){}
+  _gsCode=gsMasterNorm(code);
+  try{ const s=await gsMasterSleutel(code); await gsOpslag(o=>o.put(s,'m')) }catch(e){}
+  try{ localStorage.setItem(GS_MASTER_KEY,'aan'); sessionStorage.setItem(GS_MASTER_OK,'1') }catch(e){}
   return true;
 }
-// vergrendelt dit apparaat weer (in alle apps tegelijk)
-function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} }
+// vergrendelt dit apparaat weer
+function gsMasterUit(){ _gsCode=''; try{ localStorage.removeItem(GS_MASTER_KEY); sessionStorage.removeItem(GS_MASTER_OK) }catch(e){} try{ gsOpslag(o=>o.delete('m')).catch(()=>{}) }catch(e){} }
+// Elke keer laden: de sleutel narekenen. Zelf een vlag in de opslag zetten helpt dus niet: zonder geldige sleutel gaat het apparaat op slot.
+// Geen antwoord binnen 5 seconden telt als fout: dan ook op slot.
+const gsNarekenen = () => Promise.race([gsOpslag(o=>o.get('m')).then(s=>!!s&&gsSleutelKlopt(s)).catch(()=>false),new Promise(ok=>setTimeout(()=>ok(false),5000))]);
+{ const oud=gsLees(()=>localStorage,GS_MASTER_OUD);   // een eerdere versie bewaarde de code leesbaar: die verdwijnt
+  if(oud){ try{ localStorage.removeItem(GS_MASTER_OUD) }catch(e){} } }
+if(gsMaster()) gsNarekenen().then(goed=>{ if(!goed){ gsMasterUit(); location.reload() } });
+else if(gsLees(()=>localStorage,GS_MASTER_KEY)){   // nieuw tabblad op een ontgrendeld apparaat: eerst narekenen, dan pas de app starten
+  gsNarekenen().then(goed=>{ if(goed){ try{ sessionStorage.setItem(GS_MASTER_OK,'1') }catch(e){} } else gsMasterUit(); location.reload() });
+  throw new Error('De inlog wordt gecontroleerd');
+}
 // Makerstoegang vanaf het startscherm van de Op Niveau-app: het startscherm opent het vak met #gsm=<code>.
-// De code gaat meteen uit het adres. Is hij nieuw op dit apparaat, dan stopt de app even (de rest van dit script
+// De code gaat meteen uit het adres. Is dit tabblad nog niet ontgrendeld, dan stopt de app even (de rest van dit script
 // draait niet, zodat het vak niet doorstuurt), wordt de code gecontroleerd tegen GS_MASTER en laadt de pagina opnieuw.
 if(/^#gsm=/.test(location.hash)){
   const c=gsMasterNorm(decodeURIComponent(location.hash.slice(5)));
   history.replaceState(null,'',location.pathname+location.search);
-  if(c!==gsMasterCode()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('De code wordt gecontroleerd'); }
+  if(!gsMaster()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('De code wordt gecontroleerd'); }
 }
 
 // Taal op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
@@ -270,7 +290,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'c50282b65b';
+const BOUW = '31557e6aad';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -283,7 +303,7 @@ const VER = 2;                            // versie van de opgeslagen staat (zel
 // In de ontwikkelaarsmodus gaat er niets naar de server.
 (()=>{ try{ const m=location.search.match(/[?&]proef=(\d+)/); if(!m||!/^(raw\.githack\.com|127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
   localStorage.setItem('taalniveau-dev','1'); sessionStorage.setItem('proef-groep',m[1]) }catch(e){} })();
-const DEV_VLAG='taalniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
+const DEV_VLAG='taalniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return gsMaster()&&v!=='0' }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'taalniveau-dev-staat' : 'taalniveau-v1';
 const OUTBOX = 'taalniveau-outbox';
 const IDLE_MS = 90*1000;
@@ -695,6 +715,10 @@ function normTekst(s,ld={}){
 // Niet: het foute stuk zelf, onzin ('asdf'), of iets wat niets met de zin te maken heeft (keuring 23-12)
 // vrij herschrijven (Saboteur, M23 + keuring 23-12): goed als de fout weg is, de zin grotendeels de juiste woorden heeft
 // (minstens 60%, en niet veel langer of korter) en er geen tikfout in een woord van de juiste zin staat.
+// woorden die in een vrij-herschrijfopdracht niet van plek mogen ruilen (rolwissel geeft een andere betekenis), keuring PR 155
+const ROLWISSEL=[['opende','voorzitter','begroting'],['opende','voorzitter','vergadering'],['opende','vergadering','begroting'],['verdienen','argumenten','aandacht'],
+  ['samengaat','docenten','leerlingen'],['samengaat','motivatie','autonomie'],['blijkt','ontbijten','cijfers'],['honderdduizend','woningen','gebouwd'],['kocht','tante','jas'],
+  ['scoort','daan','doelpunt'],['mee','kinderen','briefje'],['passen','kosten','begroting'],['onderzoek','omzet','stad'],['gekocht','opa','hem'],['verspreidt','informatie','gevolg'],['doorgetrokken','metafoor','station'],['kreeg','cadeau','boek']];   // [woord dat de opdracht herkent, wissel a, wissel b]
 function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}).replace(/[^\p{L}\s'-]/gu,' ').split(/\s+/).filter(Boolean);
   const t=normTekst(getypt,{}), fw=normTekst(sb.fw,{}); if(t.length<3||t===fw||fw.includes(t)) return false;
   const tw=woorden(getypt); if(!tw.length||!tw.every(w=>/[aeiouyáéíóúëïöü]/.test(w))) return false;
@@ -733,6 +757,14 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
     // rollen: een voorzetsel met een persoon erachter (voor haar, met hen) moet zo blijven; "voor hem" in plaats van "voor haar" is een andere betekenis (keuring PR 153 r2)
     const VZ=new Set(['voor','met','aan','naar','bij','van','door','over','tegen','zonder']), PERS=new Set(['hem','haar','hen','hun','ze','zij','hij','mij','me','jou','je','ons','u','jullie','zich']), GELIJK={hen:['ze'],zij:['ze']};
     for(let i=0;i<g.length-1;i++) if(VZ.has(g[i])&&PERS.has(g[i+1])){ const ok=[g[i+1]].concat(GELIJK[g[i+1]]||[]); if(!tw.some((w,j)=>w===g[i]&&ok.includes(tw[j+1]))) return false }
+    // rolwissel (keuring PR 154/155): geen algemene ruilregel meer (die gaf vals fout bij opsommingen en inversie), maar per opdracht
+    // de woorden die niet van plek mogen ruilen. Telt alleen als het antwoord precies de goede zin is met die twee woorden verwisseld.
+    for(const [k,a,b] of ROLWISSEL) if(g.includes(k)&&g.includes(a)&&g.includes(b)){ const r=g.map(w=>w===a?b:w===b?a:w); if(r.join(' ')===tw.join(' ')) return false }
+    // vergelijking (meer/minder/liever/anders of een vergrotende trap vlak vóór "dan"): het begin van het vergeleken deel moet direct na "dan" blijven
+    const LID=/^(de|het|een|mijn|jouw|zijn|haar|hun|onze|ons)$/, dg=g.indexOf('dan'), dt=tw.indexOf('dan');
+    const vergelijk=dg>0&&g.indexOf('dan',dg+1)<0&&!g.slice(0,dg).includes('als')&&!/^(als|wanneer|zodra|is)$/.test(g[0])&&!/,\s*dan\b/i.test(ruw[gi])&&g.slice(Math.max(0,dg-3),dg).some(w=>/^(meer|minder|liever|anders)$/.test(w)||w.length>=5&&/er$/.test(w)&&!/^(later|vader|moeder|winter|zomer|water|eerder|verder|achter|zuster|lekker|wonder)$/.test(w));
+    if(vergelijk){ if(dt<0) return false; const naG=g.slice(dg+1).filter(w=>!LID.test(w)), naT=tw.slice(dt+1).filter(w=>!LID.test(w));
+      const n=g.slice(0,dg).includes(naG[0])?2:1; if(naG.slice(0,n).join(' ')!==naT.slice(0,n).join(' ')) return false }
     const kort=g.length<=5&&!mist.length&&!extra.length&&tw[tw.length-1]===g[g.length-1];   // korte zin met precies dezelfde woorden: volgorde vrij (Vroeger was zij tekenlerares.)
     if(!kort&&!oorzaakOk&&lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders, maar niet helemaal door elkaar
     if(oorzaakOk&&lcs(g,tw)/g.length<.35) return false;
@@ -12173,7 +12205,7 @@ let DOC={code:'',data:null,klas:''};
 function metStaat(st,f){ const oud=S; S=Object.assign(nieuweStaat(),st); try{ return f() } finally { S=oud } }
 
 SCHERMEN.docentLogin=function(){
-  if(gsMaster()&&DATA_ENDPOINT_URL&&!DOC.data&&!DOC.masterBezig){ DOC.masterBezig=true; setTimeout(()=>masterIn(gsMasterCode(),true),0) }
+  if(gsMaster()&&gsMasterCode()&&DATA_ENDPOINT_URL&&!DOC.data&&!DOC.masterBezig){ DOC.masterBezig=true; setTimeout(()=>masterIn(gsMasterCode(),true),0) }
   return `<div class="wrap" style="max-width:520px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Docent</span><h2 style="margin:6px 0 10px">Docentendashboard</h2>
    ${serverModus()?`<label class="label">Docentcode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop vol" onclick="docentIn()">Inloggen</button></div>`:
    `<p class="zacht">Testmodus: er is nog geen server ingesteld. Je ziet alleen de leerling op dit apparaat.</p><div class="voet"><button class="knop vol" onclick="docentLokaal()">Bekijk leerling op dit apparaat</button></div>
