@@ -290,7 +290,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '5fdf9d4b8a';
+const BOUW = '8fafad7b0a';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -714,6 +714,10 @@ function normTekst(s,ld={}){
 // Niet: het foute stuk zelf, onzin ('asdf'), of iets wat niets met de zin te maken heeft (keuring 23-12)
 // vrij herschrijven (Saboteur, M23 + keuring 23-12): goed als de fout weg is, de zin grotendeels de juiste woorden heeft
 // (minstens 60%, en niet veel langer of korter) en er geen tikfout in een woord van de juiste zin staat.
+// woorden die in een vrij-herschrijfopdracht niet van plek mogen ruilen (rolwissel geeft een andere betekenis), keuring PR 155
+const ROLWISSEL=[['opende','voorzitter','begroting'],['opende','voorzitter','vergadering'],['opende','vergadering','begroting'],['verdienen','argumenten','aandacht'],
+  ['samengaat','docenten','leerlingen'],['samengaat','motivatie','autonomie'],['blijkt','ontbijten','cijfers'],['honderdduizend','woningen','gebouwd'],['kocht','tante','jas'],
+  ['scoort','daan','doelpunt'],['mee','kinderen','briefje'],['passen','kosten','begroting'],['onderzoek','omzet','stad'],['gekocht','opa','hem'],['verspreidt','informatie','gevolg'],['doorgetrokken','metafoor','station'],['kreeg','cadeau','boek']];   // [woord dat de opdracht herkent, wissel a, wissel b]
 function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}).replace(/[^\p{L}\s'-]/gu,' ').split(/\s+/).filter(Boolean);
   const t=normTekst(getypt,{}), fw=normTekst(sb.fw,{}); if(t.length<3||t===fw||fw.includes(t)) return false;
   const tw=woorden(getypt); if(!tw.length||!tw.every(w=>/[aeiouyáéíóúëïöü]/.test(w))) return false;
@@ -752,6 +756,14 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
     // rollen: een voorzetsel met een persoon erachter (voor haar, met hen) moet zo blijven; "voor hem" in plaats van "voor haar" is een andere betekenis (keuring PR 153 r2)
     const VZ=new Set(['voor','met','aan','naar','bij','van','door','over','tegen','zonder']), PERS=new Set(['hem','haar','hen','hun','ze','zij','hij','mij','me','jou','je','ons','u','jullie','zich']), GELIJK={hen:['ze'],zij:['ze']};
     for(let i=0;i<g.length-1;i++) if(VZ.has(g[i])&&PERS.has(g[i+1])){ const ok=[g[i+1]].concat(GELIJK[g[i+1]]||[]); if(!tw.some((w,j)=>w===g[i]&&ok.includes(tw[j+1]))) return false }
+    // rolwissel (keuring PR 154/155): geen algemene ruilregel meer (die gaf vals fout bij opsommingen en inversie), maar per opdracht
+    // de woorden die niet van plek mogen ruilen. Telt alleen als het antwoord precies de goede zin is met die twee woorden verwisseld.
+    for(const [k,a,b] of ROLWISSEL) if(g.includes(k)&&g.includes(a)&&g.includes(b)){ const r=g.map(w=>w===a?b:w===b?a:w); if(r.join(' ')===tw.join(' ')) return false }
+    // vergelijking (meer/minder/liever/anders of een vergrotende trap vlak vóór "dan"): het begin van het vergeleken deel moet direct na "dan" blijven
+    const LID=/^(de|het|een|mijn|jouw|zijn|haar|hun|onze|ons)$/, dg=g.indexOf('dan'), dt=tw.indexOf('dan');
+    const vergelijk=dg>0&&g.indexOf('dan',dg+1)<0&&!g.slice(0,dg).includes('als')&&!/^(als|wanneer|zodra|is)$/.test(g[0])&&!/,\s*dan\b/i.test(ruw[gi])&&g.slice(Math.max(0,dg-3),dg).some(w=>/^(meer|minder|liever|anders)$/.test(w)||w.length>=5&&/er$/.test(w)&&!/^(later|vader|moeder|winter|zomer|water|eerder|verder|achter|zuster|lekker|wonder)$/.test(w));
+    if(vergelijk){ if(dt<0) return false; const naG=g.slice(dg+1).filter(w=>!LID.test(w)), naT=tw.slice(dt+1).filter(w=>!LID.test(w));
+      const n=g.slice(0,dg).includes(naG[0])?2:1; if(naG.slice(0,n).join(' ')!==naT.slice(0,n).join(' ')) return false }
     const kort=g.length<=5&&!mist.length&&!extra.length&&tw[tw.length-1]===g[g.length-1];   // korte zin met precies dezelfde woorden: volgorde vrij (Vroeger was zij tekenlerares.)
     if(!kort&&!oorzaakOk&&lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders, maar niet helemaal door elkaar
     if(oorzaakOk&&lcs(g,tw)/g.length<.35) return false;
