@@ -270,7 +270,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'a3f2a3b729';
+const BOUW = '7be8ac2313';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -5165,7 +5165,7 @@ P(S_('S7.hoofdletters',7,'leestekens','Hoofdletters: aardrijkskunde, instellinge
 SB(S_('S7.saboteur',7,'werkwoorden','Zoek de fout in een zakelijke tekst','Controleer de werkwoorden: onderwerp, tijd en voltooid deelwoord. Lees de zin zonder bijzinnen om het onderwerp te vinden.',{tag:'dt'}),[
  'Lees het bericht van de school.|Beste ouders, # Volgende week {word→wordt} het schoolplein opnieuw ingericht. # De kinderen spelen die week op het grasveld. # Wij danken u voor uw begrip.|Het schoolplein is het onderwerp: stam + t, wordt.|dt',
  'Lees de recensie.|Gisteren ging ik naar de bioscoop. # De film duurt twee uur. # Toch {verveeld→verveelt} hij geen moment. # De muziek is spannend. # Ik raad hem iedereen aan.|Hij (de film) + stam + t: verveelt. Het is geen voltooid deelwoord.|dt',
- 'Lees de tekst.|In onze stad staat een oud museum. # Het museum was een jaar dicht. # Het gebouw is helemaal {verbouwt→verbouwd}. # Er is een nieuwe zaal bij gekomen. # De toegang is gratis voor kinderen.|Na "is" volgt een voltooid deelwoord: het verbouwde museum, dus een d.|kofschip',
+ 'Lees de tekst.|In onze stad staat een oud museum. # Het museum was een jaar dicht. # Het gebouw is helemaal {verbouwt→verbouwd}. # Er is een nieuwe zaal bijgekomen. # De toegang is gratis voor kinderen.|Na "is" volgt een voltooid deelwoord: het verbouwde museum, dus een d.|kofschip',
  'Lees de mail.|Geachte heer Jansen, # Hierbij {stuurt→stuur} ik u mijn verslag. # Ik hoop dat u het met plezier leest. # Met vriendelijke groet, # Lotte de Vries|Bij ik: alleen de stam, stuur.|dt',
  'Lees de tekst over sport.|Veel kinderen zitten te veel stil. # Dat is jammer. # Sporten is goed voor je gezondheid. # Wie veel {beweegd→beweegt}, slaapt beter. # Ook voel je je vaak vrolijker. # Begin dus vandaag nog!|Wie is het onderwerp (enkelvoud): stam + t, beweegt.|dt',
  'Lees het verslag.|Op dinsdag {bezochte→bezochten} wij de rechtbank. # Een rechter vertelde over haar werk. # Daarna mochten we een zitting bijwonen. # Het was een leerzame dag.|Bezoeken is een sterk werkwoord: bezocht, meervoud bezochten.|kofschip']);
@@ -5238,7 +5238,7 @@ SB(S_('S9.saboteur',9,'werkwoorden','Zoek de fout in een betoog','Lees als een r
  'Lees het fragment uit een betoog.|Veel scholen verbieden de telefoon in de klas. # Dat is volgens mij een goede zaak. # Een leerling die steeds op zijn telefoon {kijkt→kijkt} raakt afgeleid. # Onderzoek {toond→toont} aan dat de concentratie dan daalt. # Bovendien worden er minder ruzies gemaakt.|Onderzoek + stam + t: toont.|dt',
  'Lees het fragment.|De gemeente heeft besloten de bibliotheek te sluiten. # Volgens de wethouder {word→wordt} de bieb te weinig bezocht. # Bewoners zijn het daar niet mee eens. # Zij hebben een petitie aangeboden.|De bieb is het onderwerp: wordt.|dt',
  'Lees het fragment.|Sinds de invoering van de nieuwe regel {zijn→is} het aantal ongelukken gedaald. # Dat blijkt uit cijfers van de politie. # Toch willen sommige politici de regel afschaffen. # Dat lijkt mij onverstandig.|Het onderwerp is het aantal (enkelvoud): is gedaald.|stijl',
- 'Lees het fragment.|Elk kind gaat in Nederland naar school. # Iedereen {heb→heeft} recht op goed onderwijs. # Dat staat in de grondwet. # Toch is niet elke school even goed. # Daarom moet de overheid meer investeren.|Iedereen is enkelvoud: heeft.|dt',
+ 'Lees het fragment.|Elk kind gaat in Nederland naar school. # Iedereen {heb→heeft} recht op goed onderwijs. # Daar zijn bijna alle Nederlanders het over eens. # Toch is niet elke school even goed. # Daarom moet de overheid meer investeren.|Iedereen is enkelvoud: heeft.|dt',
  'Lees het fragment.|Gisteren was er een ouderavond over het nieuwe rooster. # De directeur {beantwoorde→beantwoordde} alle vragen van de ouders. # Hij legde uit waarom het rooster verandert. # De meeste ouders waren tevreden. # Een paar ouders willen nog een gesprek.|Verleden tijd: stam beantwoord + de: beantwoordde.|kofschip',
  'Lees het fragment.|Vorige week stond er een harde wind. # Bomen waaiden om en daken raakten beschadigd. # De storm {veroorzaakde→veroorzaakte} een grote stroomstoring. # Duizenden huizen zaten zonder licht. # De netbeheerder werkte de hele nacht door. # Pas de volgende ochtend was alles hersteld.|Veroorzaken: de stam is veroorzaak. De k zit in \'t kofschip, dus veroorzaakte.|kofschip'].map(x=>x.replace('{kijkt→kijkt}','kijkt')));
 
