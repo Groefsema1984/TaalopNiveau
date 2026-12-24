@@ -495,6 +495,7 @@ MORFOLOGIK_RULE_NL_NL | bene- | Goed is bene- of eu-.
 MORFOLOGIK_RULE_NL_NL | bene- | bene- betekent goed, niet fout.
 MORFOLOGIK_RULE_NL_NL | ber | Kijk naar het plaatje: ⛰️ ber?
 MORFOLOGIK_RULE_NL_NL | beweegd | 2 Wie veel beweegd, slaapt beter.
+MORFOLOGIK_RULE_NL_NL | beweegd | 4 Wie veel beweegd, slaapt beter.
 MORFOLOGIK_RULE_NL_NL | bi-bli-o-theek | De goede spelling is bibliotheek. Met th: bi-bli-o-theek.
 MORFOLOGIK_RULE_NL_NL | bo- | De klankgroep bo- eindigt op een lange klank: dan schrijf je één letter.
 MORFOLOGIK_RULE_NL_NL | boeks | Bij boek zeg je boeken, niet boeks.
@@ -613,6 +614,7 @@ MORFOLOGIK_RULE_NL_NL | gee-maild | Zonder streepjes lees je gee-maild. De stree
 MORFOLOGIK_RULE_NL_NL | gepunctueerd | Welke zin is het best gepunctueerd?
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | geüpdated | 1 Het programma is gisteren geüpdated.
+MORFOLOGIK_RULE_NL_NL | geüpdated | 3 Het programma is gisteren geüpdated.
 MORFOLOGIK_RULE_NL_NL | grafiektruc | Welke grafiektruc zie je hier?
 MORFOLOGIK_RULE_NL_NL | gu-zin | Hoe schrijf je het? "Ons ___ (gu-zin) heeft vier kinderen."
 MORFOLOGIK_RULE_NL_NL | gurk | Kijk naar het plaatje: 🥒 ?gurk
@@ -653,6 +655,7 @@ MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d 
 MORFOLOGIK_RULE_NL_NL | koninginnedag | Tussen-n: schrijf -en- als het eerste deel een meervoud op alleen -en heeft (pannen → pannenkoek, boeken → boekenkast). Heeft het eerste deel ook of alleen een 
 MORFOLOGIK_RULE_NL_NL | koninginnedag | Uitzondering: koninginnedag.
 MORFOLOGIK_RULE_NL_NL | koopd | 2 Mijn vader koopd daar altijd vis.
+MORFOLOGIK_RULE_NL_NL | koopd | 3 Mijn vader koopd daar altijd vis.
 MORFOLOGIK_RULE_NL_NL | kr | In blok 9 lees je woorden met twee medeklinkers vooraan: st, sl, sp, br, kr, dr, zw en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee 
 MORFOLOGIK_RULE_NL_NL | kr | Na kr schrijf je één i: kritiek.
 MORFOLOGIK_RULE_NL_NL | kr | Nieuw in blok 9: twee medeklinkers vooraan. Zoals st, sl, sp, br, kr, dr, zw. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Twe
@@ -848,6 +851,7 @@ MORFOLOGIK_RULE_NL_NL | per-ren | Met rr wordt de klank kort: per-ren.
 MORFOLOGIK_RULE_NL_NL | personaal | personaal: zij-vorm, maar je kijkt mee met Emma
 MORFOLOGIK_RULE_NL_NL | personale | Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. 
 MORFOLOGIK_RULE_NL_NL | proefte | 1 De connaisseur proefte de wijn met gesloten ogen.
+MORFOLOGIK_RULE_NL_NL | proefte | 2 De connaisseur proefte de wijn met gesloten ogen.
 MORFOLOGIK_RULE_NL_NL | ps | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | ps | Psychologie begint met ps.
 MORFOLOGIK_RULE_NL_NL | pseudo | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (

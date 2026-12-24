@@ -19,7 +19,7 @@ zaak('Meestal gaan we altijd met de auto.',['We gaan meestal met de auto.','Mees
 zaak('Omdat het nieuw is, daarom wil iedereen erop klimmen.',['Het is nieuw, daarom wil iedereen erop klimmen.','Iedereen wil erop klimmen, omdat het nieuw is.','Iedereen wil erop klimmen, want het is nieuw.'],
   ['Het is nieuw, want iedereen wil erop klimmen.','Daarom is het nieuw, iedereen wil erop klimmen.','Omdat iedereen erop wil klimmen, is het nieuw.','Omdat het nieuw is, wil daarom iedereen erop klimmen.','Omdat het nieuw is, wil niemand erop klimmen.','Want het is nieuw, iedereen wil erop klimmen.']);
 zaak('Haar opa die heeft hem voor haar gekocht.',['Opa heeft hem voor haar gekocht.','Hem heeft haar opa voor haar gekocht.'],
-  ['Haar oma heeft hem voor haar gekocht.','Haar opa heeft hem niet voor haar gekocht.','Haar opa heeft hem voor hem gekocht.','Haar opa heeft hem voor gekocht.','Opa die heeft hem voor haar gekocht.','Haar opa die heeft hem gekocht.']);
+  ['Haar oma heeft hem voor haar gekocht.','Haar opa heeft hem niet voor haar gekocht.','Haar opa heeft hem voor hem gekocht.','Haar opa heeft hem voor gekocht.','Haar opa heeft haar voor hem gekocht.','Opa die heeft hem voor haar gekocht.','Haar opa die heeft hem gekocht.']);
 zaak('Ik reed met hun mee naar Groningen.',['Naar Groningen reed ik met hen mee.','Ik reed met ze mee naar Groningen.'],
   ['Ik reed niet met hen mee naar Groningen.','Ik reed met hen mee naar Utrecht.','Met hun reed ik mee naar Groningen.']);
 zaak('Iedereen die wil zwemmen die betaalt vier euro.',['Wie wil zwemmen, betaalt vier euro.'],['Iedereen die wil zwemmen betaalt vijf euro.','Niemand die wil zwemmen betaalt vier euro.']);

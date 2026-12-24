@@ -97,6 +97,9 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
       oorzaakOk=(/^(omdat|doordat|want)$/.test(vw)&&na)||(/^(daarom|dus|daardoor)$/.test(vw)&&voor); if(!oorzaakOk) return false;
       const nieuwVw=extra.filter(w=>OORZAAK.has(w)), weg=mist.filter(w=>OORZAAK.has(w));   // omdat → want/daarom/dus geldt als ruil als de richting klopt
       if(nieuwVw.length===1&&weg.length===1){ extra.splice(extra.indexOf(nieuwVw[0]),1); mist.splice(mist.indexOf(weg[0]),1); geruild=true } }
+    // rollen: een voorzetsel met een persoon erachter (voor haar, met hen) moet zo blijven; "voor hem" in plaats van "voor haar" is een andere betekenis (keuring PR 153 r2)
+    const VZ=new Set(['voor','met','aan','naar','bij','van','door','over','tegen','zonder']), PERS=new Set(['hem','haar','hen','hun','ze','zij','hij','mij','me','jou','je','ons','u','jullie','zich']), GELIJK={hen:['ze'],zij:['ze']};
+    for(let i=0;i<g.length-1;i++) if(VZ.has(g[i])&&PERS.has(g[i+1])){ const ok=[g[i+1]].concat(GELIJK[g[i+1]]||[]); if(!tw.some((w,j)=>w===g[i]&&ok.includes(tw[j+1]))) return false }
     const kort=g.length<=5&&!mist.length&&!extra.length&&tw[tw.length-1]===g[g.length-1];   // korte zin met precies dezelfde woorden: volgorde vrij (Vroeger was zij tekenlerares.)
     if(!kort&&!oorzaakOk&&lcs(g,tw)/g.length<(g.length<=3?1:g.length<6?.6:.5)) return false;   // volgorde mag anders, maar niet helemaal door elkaar
     if(oorzaakOk&&lcs(g,tw)/g.length<.35) return false;
