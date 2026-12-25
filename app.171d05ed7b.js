@@ -397,7 +397,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'c798d7aaa3';
+const BOUW = '171d05ed7b';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -937,6 +937,17 @@ function volgWaarom(it,volg){
 }
 
 // ---------- opgave maken ----------
+// De opdracht past bij de vorm. Bij keuzes zegt de vraag niet "Schrijf", "Typ" of "Vul in" (het kind kiest),
+// bij een invulvak blijft "Schrijf …" staan. Getest door tools/opdrachtvormcheck.js.
+function opdrachtBijKeuzes(q){
+  q=String(q||'');
+  let m=q.match(/^Schrijf (.+?)\. Welk antwoord is het best\?$/);
+  if(m) return `De opdracht is: schrijf ${m[1]}. Welk antwoord past het best bij die opdracht?`;
+  m=q.match(/^Schrijf in letters: (.+)$/);
+  if(m) return `Hoe schrijf je ${m[1]} in letters?`;
+  if(/^Vul in: /.test(q)) return q.replace(/^Vul in: /,'Welk woord past op de lege plek? ');
+  return q.replace(/^(Schrijf|Typ) (de|het|een) /,'Kies $2 ');
+}
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
   const ld=LD[ldId]; const seed=opt.seed||nieuweSeed(); const r=RNG(seed); const v=ld.gen(r);
@@ -960,6 +971,7 @@ function maakItem(ldId,opt={}){
   it.dictee = ld.dictee?ld.dictee(v):'';
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = '';
+  if(vorm==='mc') it.vraag=opdrachtBijKeuzes(it.vraag);   // bij keuzes schrijft het kind niets: "Kies …" of een vraag (scan opdracht-vorm 25-12)
   if(vorm==='mc'){
     if(ld.opties) it.opties=it.r.shuffle(ld.opties(v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||'',tag:o[3]||''})));
     else { // meerkeuze uit het goede antwoord en de bekende fouten
