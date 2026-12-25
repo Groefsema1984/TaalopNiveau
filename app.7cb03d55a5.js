@@ -397,7 +397,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '171d05ed7b';
+const BOUW = '7cb03d55a5';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1215,7 +1215,7 @@ function nakijk(){
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg}`;
-      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je verbetering klopt nog niet.`;
+      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je verbetering klopt nog niet. Een goede verbetering: <b>${esc(sb.juist)}</b>.`;   // laat zien hoe het wel moet (scan 25-12)
       else fb=sb.uitleg+(sb.vrij?` Een mogelijke verbetering: <b>${esc(sb.juist)}</b>.`:'');
       if(!goed) mis=sb.tag||'';
       break; }
@@ -5611,7 +5611,7 @@ P(S_('S10.leestekens',10,'leestekens','Puntkomma, dubbele punt en gedachtestreep
  'Welke zin is goed?|De oorzaak is bekend: een kortsluiting.|De oorzaak is bekend; een kortsluiting.§Er volgt een uitleg: dubbele punt.|De oorzaak is bekend, een kortsluiting;§Voor een uitleg zet je een dubbele punt, geen komma.|De oorzaak: is bekend een kortsluiting.§De dubbele punt staat na bekend, niet midden in de zin.',
  'uitleg:Dubbele punt: er komt iets aan. Puntkomma: twee volledige, nauw verwante zinnen. Gedachtestreepje: uitweiding of wending.']);
 SB(S_('S10.saboteur',10,'werkwoorden','Redigeren: zoek de fout in een zakelijke tekst','Redigeer de tekst: controleer elke persoonsvorm, elk voltooid deelwoord en de verleden tijd.',{tag:'dt'}),[
- 'Lees de alinea uit een verslag.|Het onderzoek is uitgevoerd onder 400 leerlingen. # Uit de resultaten {blijkt→blijkt} dat de meeste leerlingen te weinig slapen. # Een kwart van de ondervraagden {geeft→geeft} aan na middernacht naar bed te gaan. # Dit {heeft→hebben} gevolgen voor de schoolprestaties.|Dit is het onderwerp (enkelvoud): heeft.|dt',
+ 'Lees de alinea uit een verslag.|Het onderzoek is uitgevoerd onder 400 leerlingen. # Uit de resultaten {blijkt→blijkt} dat de meeste leerlingen te weinig slapen. # Een kwart van de ondervraagden {geeft→geeft} aan na middernacht naar bed te gaan. # Dit {hebben→heeft} gevolgen voor de schoolprestaties.|Dit is het onderwerp (enkelvoud): heeft.|dt',
  'Lees de alinea.|De school {heeft→heeft} een nieuw beleid opgesteld. # Leerlingen die drie keer te laat {komt→komen}, moeten zich melden. # Ouders worden daarover ingelicht. # Het beleid wordt na een jaar geëvalueerd.|Die verwijst naar leerlingen: meervoud, komen.|dt',
  'Lees de alinea.|De commissie {heeft→heeft} het voorstel {beoordeelt→beoordeeld}. # Zij concludeert dat het plan haalbaar is. # Wel {wordt→wordt} aangeraden de kosten opnieuw te berekenen. # Een definitief besluit volgt in juni.|Voltooid deelwoord: het beoordeelde voorstel, dus een d.|kofschip',
  'Lees de alinea.|De resultaten zijn {representatief→representatief} voor alle scholen. # Toch {moet→moeten} we voorzichtig zijn met conclusies. # De steekproef was namelijk klein. # Vervolgonderzoek {is→is} daarom {noodzakelijk→noodzakelijk}.|We is meervoud: moeten.|dt',
@@ -6047,7 +6047,7 @@ V3(Z_('Z9.betoog',9,'schrijven','Een betoog opbouwen: standpunt en argumenten','
  'Je schrijft de inleiding van een betoog tegen vuurwerk door particulieren.|Elk jaar raken rond de jaarwisseling veel mensen gewond door vuurwerk, onder wie kinderen. Tijd voor een verbod.|Vuurwerk is een onderwerp waar veel mensen iets van vinden, en daarom ga ik er in dit betoog over schrijven.§Je noemt het onderwerp, maar niet je standpunt, en je trekt geen aandacht.|Vuurwerk is stom en wie het afsteekt is gewoon dom, dat vind ik al jaren en dat blijf ik vinden.§Dat is een aanval op mensen, geen goede inleiding.|Trek de aandacht met een feit.;Noem je standpunt.;Blijf zakelijk.',
  'Welke zin weerlegt het tegenargument "Een telefoonverbod is lastig voor ouders die hun kind willen bereiken"?|Ouders kunnen in noodgevallen altijd de school bellen.|Een telefoonverbod zorgt ervoor dat leerlingen beter opletten.§Dat is een argument voor het verbod, maar het weerlegt het tegenargument niet.|Ouders bellen toch bijna nooit, en anders hebben ze pech.§Dat is geen weerlegging, maar een botte opmerking.|Een weerlegging gaat in op het tegenargument.;Laat zien waarom het minder zwaar weegt.;Blijf zakelijk.',
  'Met welk signaalwoord begin je het best het slot van een betoog?|Kortom|Ten eerste§Ten eerste gebruik je voor je eerste argument.|Bijvoorbeeld§Bijvoorbeeld leidt een voorbeeld in, geen slot.|Het slot vat samen.;Kortom en dus passen bij een conclusie.;Ten eerste hoort bij het middenstuk.']);
-P(Z_('Z9.betrekkelijk',9,'woordsoorten','Betrekkelijke voornaamwoorden: die, dat, wat, wie, waar-','Na een de-woord: die. Na een het-woord: dat. Na alles, iets, niets, het enige, het mooiste: meestal wat (dat mag daar ook). Na een voorzetsel bij personen: wie (de man met wie). Bij zaken: waar + voorzetsel (het mes waarmee).',{tag:'stijl',verwar:['Z7.hunhen']}),[
+P(Z_('Z9.betrekkelijk',9,'woordsoorten','Betrekkelijke voornaamwoorden: die, dat, wat, wie, waar-','Na een de-woord: die. Na een het-woord: dat. Na alles, iets, niets, het enige, het mooiste: wat of dat (allebei goed, wat is het gewoonst). Na een voorzetsel bij personen: wie (de man met wie). Bij zaken: waar + voorzetsel (het mes waarmee).',{tag:'stijl',verwar:['Z7.hunhen']}),[
  'Welk woord past? <i>Het mooiste ___ ik ooit zag, was het noorderlicht.</i>|wat|wie§Wie gebruik je bij een persoon, na een voorzetsel.|die§Na een overtreffende trap (het mooiste) gebruik je wat (of dat), niet die.|waar§Waar gebruik je bij een plaats.',
  'Welk woord past? <i>De vriendin met ___ ik op vakantie ging, woont in Gent.</i>|wie|die§Na een voorzetsel bij personen: wie.|wat§Wat gebruik je niet na een voorzetsel bij een persoon.|waar§Waar gebruik je bij een plaats.',
  'Welk woord past? <i>Het mes ___ ik het brood snijd, is bot.</i>|waarmee|met wat§Bij zaken gebruik je waar + voorzetsel.|met die§Met die zeg je niet. Na een voorzetsel bij een ding gebruik je waarmee.|dat§Je snijdt met het mes. Dan heb je waarmee nodig, niet alleen dat.',
@@ -6055,7 +6055,7 @@ P(Z_('Z9.betrekkelijk',9,'woordsoorten','Betrekkelijke voornaamwoorden: die, dat
  'Welk woord past? <i>Het meisje ___ naast mij zit, heet Fenna.</i>|dat|die§Meisje is een het-woord: dat.|wat§Na een het-woord (het meisje) gebruik je dat.|wie§Wie gebruik je na een voorzetsel. Hier staat geen voorzetsel.',
  'Welk woord past? <i>De stad ___ ik woon, is erg druk.</i>|waar|die§Bij een plaats gebruik je waar.|wat§Wat gebruik je niet bij een plaats.|dat§Bij een plaats gebruik je waar.',
  'Welk woord past? <i>Het enige ___ telt, is dat je je best doet.</i>|wat|die§Na het enige gebruik je wat (of dat), niet die.|wie§Wie gebruik je bij een persoon, na een voorzetsel.|waar§Waar gebruik je bij een plaats.',
- 'uitleg:de-woord → die, het-woord → dat, alles/iets/niets/het enige/overtreffende trap → wat (dat mag ook), voorzetsel + persoon → wie, voorzetsel + zaak → waar-.']);
+ 'uitleg:de-woord → die, het-woord → dat, alles/iets/niets/het enige/overtreffende trap → wat of dat (allebei goed), voorzetsel + persoon → wie, voorzetsel + zaak → waar-.']);
 
 // ---------- Niveau 10 (vwo 4 / 3F) ----------
 P(Z_('Z10.zinsbouw',10,'zinsbouw','Zinsconstructie: foute samentrekking en dangling modifier','Foute samentrekking: je laat een woord weg dat in de twee delen een andere functie heeft ("Ik kocht een nieuwe fiets en werd een week later gestolen": niet ik werd gestolen, maar de fiets). Dangling modifier: de beknopte bijzin hoort niet bij het onderwerp ("Fietsend door het park begon het te regenen": het regende niet fietsend).',{tag:'stijl'}),[
@@ -10186,6 +10186,11 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
     else if(pt.length>=5) ld.koppel=(v,r)=>({vraag:'Koppel elk woord aan het tegenovergestelde.',paren:r.shuffle(pt).slice(0,4)});
     if(ld.koppel) kp++ }
   if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__vormenExtra={open,verbeter:verb,koppel:kp};
+})();
+// Z9.betrekkelijk zelf typen: na alles/iets/niets, het enige en een overtreffende trap zijn "wat" en "dat" allebei goed
+// (scan uitleg-alle-antwoorden 25-12; de uitleg zegt "dat mag ook", dus het nakijken moet dat ook goed rekenen).
+(function(){ const ld=LD['Z9.betrekkelijk']; if(!ld) return;
+  ld.alt=v=>String(v.goed||'').replace(/<[^>]*>/g,'').trim()==='wat'?['dat']:[];
 })();
 
 // ===== Koppelen bij leerdoelen die alleen meerkeuze hadden (standaardroutine vraagvormen, 3-12-2026) =====
