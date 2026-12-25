@@ -1,4 +1,4 @@
-#meldwoorden 2 taal
+#meldwoorden 3 taal
 #blok
 account
 adres
@@ -402,6 +402,7 @@ alizée
 alkmaar
 alla
 allan
+alleen
 allegra
 allene
 alli
@@ -556,6 +557,7 @@ andeee
 andel
 andelst
 anderea
+anderen
 andi
 andie
 andijk
@@ -825,6 +827,7 @@ asma
 asmae
 asmin
 asperen
+assen
 assendelft
 assia
 assiya
@@ -1074,6 +1077,7 @@ belva
 belvia
 bemelen
 bemmel
+ben
 bendite
 beneden-leeuwen
 benedetta
@@ -1096,6 +1100,7 @@ benoit
 benoite
 benoît
 benschop
+bent
 bente
 bentelo
 benthe
@@ -1164,6 +1169,7 @@ bes
 bess
 bessie
 bessy
+best
 beth
 bethanne
 bethany
@@ -1413,6 +1419,7 @@ britteny
 brittne
 brittney
 brittni
+broek
 broekhuizen
 broekhuizenvorst
 broekland
@@ -1464,6 +1471,7 @@ bunny
 bunschoten-spakenburg
 burak
 burdaard
+buren
 burgerbrug
 burgerveen
 burgh-haamstede
@@ -2078,6 +2086,7 @@ daisy
 dakota
 dale
 dalem
+dalen
 dalenna
 dalerpeel
 dalerveen
@@ -2186,6 +2195,7 @@ dax
 dayle
 dayna
 ddene
+de
 dean
 deana
 deane
@@ -2321,6 +2331,7 @@ diena
 diepenheim
 diepenveen
 dierdre
+dieren
 diessen
 diete
 dieter
@@ -2329,6 +2340,7 @@ diever
 dieverbrug
 diewke
 diffelen
+dijken
 dikra
 dila
 dilan
@@ -2364,6 +2376,7 @@ dodewaard
 dodi
 dodie
 dody
+doe
 doenrade
 doesburg
 doetinchem
@@ -2408,6 +2421,7 @@ donni
 donnie
 donny
 donovan
+door
 doorn
 doornenburg
 doornspijk
@@ -2564,6 +2578,7 @@ ebonee
 ebony
 ebru
 ece
+echt
 echteld
 echten
 echtenerbrug
@@ -2606,6 +2621,7 @@ eelderwolde
 eemdijk
 eemnes
 eemshaven
+een
 een-west
 eenrum
 eenum
@@ -2708,6 +2724,7 @@ elizabeth
 elizan
 elize
 elka
+elke
 elkenrade
 ell
 ella
@@ -2892,6 +2909,7 @@ erichem
 ericka
 erik
 erika
+erin
 erina
 erinn
 erinna
@@ -3674,6 +3692,7 @@ han
 hana
 hanae
 hanane
+handel
 hank
 hanna
 hannah
@@ -3696,6 +3715,7 @@ harbrinkhoek
 hardenberg
 harderwijk
 hardinxveld-giessendam
+haren
 harfsen
 harich
 haringhuizen
@@ -3775,6 +3795,7 @@ hedwiga
 hedy
 hee
 heeg
+heel
 heelsum
 heelweg
 heemserveen
@@ -3798,6 +3819,7 @@ hegebeintum
 hegelsom
 heibloem
 heida
+heide
 heidi
 heidie
 heijen
@@ -3815,6 +3837,7 @@ hekendorp
 helaina
 helaine
 helden
+helder
 heleen
 helen
 helen-elizabeth
@@ -3835,6 +3858,7 @@ heloise
 helsa
 helvoirt
 helyn
+hem
 hemelum
 hemmen
 hempens
@@ -3867,6 +3891,7 @@ hernen
 herpen
 herpt
 herta
+herten
 hertha
 hertme
 herveld
@@ -3978,6 +4003,7 @@ horst
 hortense
 hortensia
 houda
+houten
 houtigehage
 houwerzijl
 hugo
@@ -3985,6 +4011,7 @@ huijbergen
 huisduinen
 huisseling
 huissen
+huizen
 huizinge
 hulda
 hulsberg
@@ -4032,6 +4059,7 @@ idriss
 idsegahuizum
 idskenhuizen
 idzega
+ie
 iebe
 iens
 ignace
@@ -4625,6 +4653,7 @@ jul
 jule
 julee
 jules
+juli
 julia
 julian
 juliana
@@ -4898,6 +4927,7 @@ kelsi
 kelsy
 kelvin
 kemal
+ken
 kenan
 kendra
 kendre
@@ -4974,6 +5004,7 @@ kinderdijk
 kinna
 kinnum
 kiona
+kip
 kipp
 kippie
 kippy
@@ -5012,6 +5043,7 @@ klarrisa
 klazienaveen
 klazienaveen-noord
 klijndijk
+klimmen
 kloetinge
 kloosterburen
 kloosterhaar
@@ -5251,6 +5283,7 @@ ledeacker
 lee
 leeann
 leeanne
+leek
 leela
 leelah
 leen
@@ -5267,6 +5300,7 @@ leeuwarden
 legemeer
 legra
 leia
+leiden
 leiderdorp
 leidschendam
 leigh
@@ -5310,6 +5344,7 @@ lenny
 lenora
 lenore
 lent
+lente
 lentel
 lenthe
 lentl
@@ -5614,6 +5649,7 @@ lorry
 lory
 losdorp
 losser
+lot
 lothar
 lotta
 lotte
@@ -6532,6 +6568,7 @@ morgana
 morgane
 morganica
 morganne
+morgen
 moria
 mories
 moris
@@ -6643,6 +6680,7 @@ nariko
 narjis
 nasim
 nassim
+nat
 nata
 natacha
 natala
@@ -6688,6 +6726,7 @@ nedi
 neede
 neel
 neely
+neer
 neerijnen
 neeritter
 neerkant
@@ -7098,6 +7137,7 @@ opal
 opalina
 opaline
 opeinde
+opende
 ophelia
 ophelie
 ophemert
@@ -7265,6 +7305,7 @@ peins
 peize
 pelin
 pelle
+pen
 penelopa
 penelope
 penni
@@ -7274,6 +7315,7 @@ peperga
 pepi
 pepijn
 pepita
+per
 peri
 peria
 perl
@@ -7285,6 +7327,7 @@ perry
 persingen
 persis
 pesse
+pet
 peta
 peter
 petra
@@ -7293,6 +7336,7 @@ petronella
 petronia
 petronilla
 petronille
+petten
 petunia
 phaedra
 phaidra
@@ -7603,6 +7647,7 @@ riethoven
 rietmolen
 riham
 rihanna
+rijen
 rijkevoort
 rijnsaterwoude
 rijnsburg
@@ -7689,6 +7734,7 @@ rolde
 romain
 romaisa
 romaissa
+roman
 romane
 romanie
 romaysa
@@ -7712,6 +7758,7 @@ ronnie
 ronny
 roobbie
 roodeschool
+roos
 roosendaal
 roosteren
 rora
@@ -8257,6 +8304,7 @@ slijkenburg
 slochteren
 slootdorp
 sloten
+sluis
 sluiskil
 smakt
 smallebrugge
@@ -8309,6 +8357,7 @@ spanga
 spankeren
 spannum
 spaubeek
+spier
 spierdijk
 spijk
 spijkenisse
@@ -8330,6 +8379,7 @@ stampersgat
 stan
 standdaarbuiten
 staphorst
+star
 starla
 starlene
 starlin
@@ -8398,6 +8448,7 @@ stoddard
 stokkum
 stolwijk
 stompetoren
+storm
 stormi
 stormie
 stormy
@@ -8865,6 +8916,7 @@ utrecht
 vaals
 vaassen
 vadim
+val
 valaree
 valaria
 valburg
@@ -8895,6 +8947,7 @@ valry
 valthe
 valthermond
 valérie
+van
 vanda
 vanessa
 vania
@@ -9082,6 +9135,7 @@ waaksens
 waal
 waalre
 waalwijk
+waarde
 waardenburg
 waarder
 waardhuizen
@@ -9267,6 +9321,7 @@ windraak
 windy
 wini
 winifred
+winkel
 winna
 winnah
 winne
@@ -9281,6 +9336,7 @@ winschoten
 winssen
 winsum
 wintelre
+winter
 winterswijk
 wirdum
 wissal
@@ -9298,6 +9354,7 @@ woensdrecht
 woerden
 wognum
 woldendorp
+wolf
 wolfheze
 wolphaartsdijk
 wolsum
@@ -9514,6 +9571,7 @@ zenia
 zenna
 zennewijnen
 zeno
+zetten
 zevenaar
 zevenbergen
 zevenhoven
@@ -9828,7 +9886,6 @@ alternatieven
 altijd
 alvast
 alweer
-alwetend
 alwetende
 ambiesjeus
 ambigu
@@ -9968,7 +10025,6 @@ bad
 badeend
 badeent
 baden
-badenkaarten
 badkamer
 bak
 bakblik
@@ -10187,7 +10243,6 @@ bescherming
 beschermt
 beschikbaar
 beschilderd
-beschouwen
 beschouwing
 beschrijf
 beschrijft
@@ -10278,7 +10333,6 @@ betoog
 betreft
 betrekkelijk
 betrekken
-betrokkenheid
 betrouwbaar
 betrouwbaarder
 betrouwbare
@@ -10770,7 +10824,6 @@ concrete
 concreter
 concretter
 concurrentie
-condities
 conflict
 conjunctuur
 connaiseur
@@ -10852,7 +10905,6 @@ dak
 daken
 dakgoot
 dakje
-dal
 dalen
 daling
 dames
@@ -11084,7 +11136,6 @@ draden
 dragen
 drai
 draken
-dramatisch
 dran
 drangk
 drank
@@ -12205,7 +12256,6 @@ hek
 hekel
 helaas
 held
-helder
 heldere
 hele
 helemaal
@@ -12448,7 +12498,6 @@ ijstijd
 ijsvogel
 ijsvogels
 ijzer
-ik-perspectief
 ik-verteller
 ik-vorm
 illegaal
@@ -12759,7 +12808,6 @@ kijkt
 kijktijd
 kikker
 kikkervisje
-kilo
 kilogram
 kilometer
 kind
@@ -13510,7 +13558,6 @@ meter
 methode
 meting
 metingen
-metonymia
 meubels
 meus
 mev
@@ -13770,7 +13817,6 @@ nice
 niemand
 nier
 niet
-niet-chronologisch
 niets
 nieuw
 nieuwe
@@ -14419,7 +14465,6 @@ periode
 perren
 pers
 perseptie
-personaal
 personage
 personages
 personen
@@ -14522,7 +14567,6 @@ plot
 plotselinge
 pluis
 pluriform
-plussers
 podcast
 podcasts
 poek
@@ -15149,7 +15193,6 @@ see
 seep
 seizoen
 seizoenen
-selectie
 selectief
 sentrum
 serieus
@@ -15170,7 +15213,6 @@ signaalwoorden
 significant
 significante
 simpel
-simpelste
 sinaasappelsap
 sinchroon
 sinds
@@ -15868,9 +15910,7 @@ tijdschrift
 tijdschriften
 tijdsprong
 tijdstip
-tijdsversnelling
 tijdvak
-tijdvertraging
 tijger
 tik-tik
 tikkertje
@@ -15934,7 +15974,6 @@ tou
 touw
 touwtje
 tov
-toveren
 toverij
 traag
 traagbaar
@@ -16814,7 +16853,6 @@ vredeoverleg
 vredesoverleg
 vreemd
 vreemde
-vreemds
 vrekkig
 vreselijk
 vreselijke
@@ -17322,7 +17360,6 @@ zinnigs
 zinsconstructie
 zinsdeel
 zintuig
-zintuigen
 zinvol
 zit
 ziten
@@ -17344,7 +17381,6 @@ zoekend
 zoekmachine
 zoekmachines
 zoekt
-zoekwoord
 zoet
 zoetwatermeer
 zoetwatervissen
@@ -17461,3 +17497,621 @@ zyl
 óf
 überhaupt
 überhoupt
+#groep
+'s avonds
+'s nachts
+aan zijn antwoord
+aanbrengen van kanttekeningen
+aantal gevallen neemt toe
+aanwijzend voornaamwoord
+ad hoc
+afgekapte y-as
+afsluitende vooruitblik
+al met al
+ali komt iets brengen
+alle tanden zijn goed
+alleen knopen
+als je klaar bent
+anderhalf uur
+anders komt het terug
+anders worden
+angst voor spinnen
+anti-amerikaanse houding
+argument over eerlijkheid
+argument tegen het standpunt
+argument tegen jouw standpunt
+b a d
+b a l
+b a nk
+b e d
+b ee n
+b ee r
+b oe k
+b oo m
+b oo t
+b r ie f
+b u s
+baby huilt
+bakker bakt veel brood
+bakker bakt vers brood
+bakker bakte vers brood
+bal is rood
+barst in de viool
+beelden vastleggen met licht
+beetje teleurgesteld
+bekende reden
+belangrijk voor het onderwerp
+belangrijkste punten
+bespelen van het publiek
+bestuur door het volk
+bestuur sluit de afdeling
+betrekkelijk voornaamwoord
+bij de rivier
+bij ijmuiden
+bij rotterdam
+bij zware storm
+bijstelling bij het onderwerp
+bijvoeglijk naamwoord
+bijvoeglijke bepaling
+bijwoordelijke bepaling
+binnen een minuut
+bleek erg spannend
+blijft kalm
+bloem is geel
+boom is groot
+brief met argumenten
+bron b
+bus stopt
+bus was vertrokken
+cijfers kun je controleren
+citaat zonder context
+conclusie uit het voorgaande
+controleren of iets klopt
+d r aa k
+d ui m
+daar komt water uit
+dan is het droog
+dan met een rits
+dank je wel
+dat boek
+dat heeft geen zin
+dat hij later kwam
+dat is anna's fiets
+dat is echt vervelend
+dat is gaaf
+dat is peters fiets
+dat je luistert
+definitief verslagen worden
+die is te simpel
+die is weerlegd
+doel en hypothese
+doet er veel toe
+donderdag twaalf juni
+door een golf
+doordat het groen verdwijnt
+doven en slechthorenden
+drie kabouters
+drie keer
+driekwart is een breuk
+duidelijk en letterlijk gezegd
+echt waar
+eigen ideeën en redenen
+eindelijk terug
+ella koopt een kaartje
+en c
+er groeien nieuwe bladeren
+er is weinig eten
+er komt een tegenstelling
+er niets van weten
+er zijn geen bessen
+ermee stoppen
+europa is een continent
+filmpje of reclame
+formele standaardtaal
+formulier wordt niet verwerkt
+foto is misleidend gekozen
+fout vergeven en vergeten
+fries paard
+fruit uitdelen
+g ei t
+ga zwemmen
+gaat de tocht door
+geachte heer de wit
+gebiedende zin
+geheel nieuw argument
+gerechtvaardigd of wettig zijn
+geschikte deskundige zoeken
+gesloten einde
+gespannen sfeer doorbreken
+gezonde kinderen leren beter
+goed opletten
+goede kant van iets
+graag anderen helpen
+grappig verhaal
+groene bak
+h a r t
+h o n d
+h oe d
+h ui s
+haar laarzen
+had moeten worden gemaakt
+hebben gebakken
+heeft geen zin
+heeft laten repareren
+heel blij zijn
+heel diep en wezenlijk
+heel kleine stukjes plastic
+heel precies
+heel precies en netjes
+heel veel geluk hebben
+heel zacht praten
+hele einde verklappen
+helemaal nieuw argument
+hella haasse
+hellend vlak
+herman gorter
+hij belde de dierentuin
+hij draait mee
+hij gebruikt een eufemisme
+hij geeft het op
+hij heeft gemengde gevoelens
+hij heeft strepen
+hij is bijna klaar
+hij is heel trots
+hij is te lui
+hij is vaak traag
+hij kan bijten
+hij knipt haar
+hij laat water binnenstromen
+hij praat heel veel
+hij voelde zich onzeker
+hij weerlegt het
+hij wil wandelen
+hij wordt snel boos
+hij wordt steeds korter
+historische roman
+hoe de ijsvogel vist
+hoe een huisjesslak leeft
+hoe een rits werkt
+hoe je limonade maakt
+hoe laat is het
+hoge huur en energieprijzen
+hond blaft
+hond blaft niet
+honden zijn handige hulpdieren
+hoofdzin en een bijzin
+huisje van een vogel
+hunebed is heel oud
+iemand die schrijft
+iemand moed inspreken
+iets goed kunnen
+iets kopen dat tegenvalt
+iets onder woorden brengen
+iets uitstellen
+iets uitstellen of tegenhouden
+iets verzinnen
+iets zeggen
+in de conclusie
+in de dierentuin
+in de grond
+in de gymzaal
+in de heg
+in de herfst
+in de hondenmand
+in de keuken
+in de lente
+in de tuin
+in de verleden tijd
+in de winter
+in een mand
+in engeland
+in limburg
+in pieterburen in groningen
+in principe
+in spanje
+ineens boos worden
+informatieve tekst
+informeren en laten nadenken
+informeren over planeten
+instructie met tips
+is een frans woord
+is koud
+is uitgesteld
+is vandaag dinsdag
+is verpleegkundige
+is ziek
+j a s
+jaar heeft twaalf maanden
+je eet dan gezonder
+je geeft de oorzaak
+je knuffel
+je kunt het betalen
+je kunt het buigen
+je kunt het drinken
+je kunt het eten
+je kunt het herkennen
+je kunt het horen
+je kunt het opvouwen
+je kunt het verplaatsen
+je kunt het voorspellen
+je kunt niet mee
+je neus
+je slaapt vaak slechter
+je vindt iets eng
+je ziet hoopjes aarde
+jesse zuchtte
+joost van den vondel
+jouw schoenen
+juist tegenovergesteld
+k a t
+k aa s
+k i p
+k r oo n
+kaas en yoghurt
+kalfjes eten geven
+kan niet
+kan van vorm veranderen
+kat is zwart
+kat slaapt
+kenmerk of eigenschap
+kind leest een boek
+kleiner dan vijf millimeter
+klimtoren is niet veilig
+koe geeft melk
+koe is een zoogdier
+koeien melken
+kom je ook
+kondigt een toegeving aan
+kritiek hebben op kleinigheden
+kritisch maar genuanceerd
+kun jij goed zwemmen
+lang geleden
+laten afvloeien
+lezer een advies geven
+licht ironisch en zelfkritisch
+lijdend voorwerp
+lijkt makkelijk
+lijkt moe
+lisa eet een peer
+lisa plant een zaadje
+logisch samenhangend
+lucht werd heel donker
+luisteraar nieuwsgierig maken
+m aa n
+m e l k
+m e s
+m ie r
+m ui s
+m uu r
+maak je tandenborstel nat
+maakt de theorie concreet
+maakt die aanname onzeker
+maakt een probleem urgent
+max havelaar
+mededelende zin
+meervoudig én onderschikkend
+mees speelt buiten
+meewerkend voorwerp
+mensen helpen
+merel was erg nieuwsgierig
+met aardbeien
+met de hand overgeschreven
+met dezelfde woorden
+met een oorzaak-gevolgrelatie
+met een spiegeltje
+met grote vaart
+met het werkwoord
+met je gegevens
+met onderzoek uit oostenrijk
+met tegenstrijdige gevoelens
+met veel verschillende soorten
+met vier hoeken
+met zonlicht en bladgroen
+middel dat ongedierte doodt
+mila wordt wakker
+minder dan nodig is
+minder worden
+minder zwerfafval
+minstens vijftien centimeter
+moeder van yasmin
+moet werken
+mogelijk misverstand voorkomen
+muis is klein
+museum ligt in zuid-holland
+na drie weken
+na een lange tijd
+na een week
+na het eten
+naar achteren
+naar de uitleg
+naar dit moment
+naar een pretpark
+naar het publiek
+naar karim
+naast ravi
+nederlands-duitse grens
+nee zeggen
+niet breed
+niet dik
+niet nodig
+niet schoon
+niet te begrijpen
+niet tevreden
+niet warm
+nieuw woord
+nieuwe auto
+nieuwe boom
+nieuwe leerling
+nieuwe zwembad
+nog later
+noor pakt een pan
+noord-holland en friesland
+of het gaat sneeuwen
+om de beurt praten
+om half negen
+om te graven
+om tien uur
+omdat het regent
+omhoog naar boven
+onbepaald voornaamwoord
+onder de grond
+onder een berg bladeren
+onder haar bed
+onderschikkend voegwoord
+onderwerp introduceren
+onderwerp kiezen
+onderzoek zelf opzoeken
+ongeveer een maand
+ons team
+ontbijten is belangrijk
+ontduiken van de bewijslast
+ontmaskerd worden
+onvoltooid tegenwoordige tijd
+onvoltooid verleden tijd
+oordeel met redenen
+oorzaak en gevolg
+oost-europese landen
+op de boerderij
+op de bus
+op de keeper
+op de schutting
+op de veluwe
+op een natte dag
+op het bed
+op het etiket kijken
+op het grasveld
+op jouw hulp
+op woensdagmiddag en zaterdag
+op zijn rug
+op zondagochtend
+open einde
+open je mailprogramma
+oplossing voorstellen
+opnieuw schrijven
+opvallend feit of voorbeeld
+oud-minister jansen
+oude kranten
+ouders moeten zelf kiezen
+over de plannen
+overhaaste generalisatie
+p aa r d
+p au w
+p e n
+p e t
+p ee r
+paard rent
+paard rent hard
+paard rent snel
+paddenstoel is een organisme
+papier dubbel vouwen
+percentage zelf opzoeken
+periode van honderd jaar
+personage in het verhaal
+persoonlijke aanval
+pil van suiker
+pinnen kan niet
+plan gaat niet door
+plek om je heen
+pro-europese partijen
+probeert op te lossen
+probleem flink aanpakken
+probleem van de hoofdpersoon
+r i ng
+raakte de paal
+rechter deed vandaag uitspraak
+reden voor het advies
+reden waardoor iets gebeurt
+regent en het vriest
+regent en het waait
+regent hard
+rekenen en gym
+retorische vraag
+rij dingen achter elkaar
+rijn stroomt door duitsland
+rouw en gemis
+ruim je kamer op
+ruim tweehonderd
+rups eet veel blaadjes
+s l a k
+s o k
+s p i n
+s t e r
+sam heeft een bal
+sam heeft een hond
+samen werken aan iets
+sch aa p
+sch oe n
+scherpe tweedeling
+schijnbaar intellectueel
+schijnbaar tegenstrijdig
+schoolplein moet groener
+sem is jarig
+slakken en wormen
+slapende vulkanen
+slecht beleid
+slechte kant van iets
+slechte ontwikkeling omdraaien
+sneeuwt en het waait
+snel kapot of gewond
+soldaten waren erg moe
+spannend verhaal
+spannende hoogtepunt
+spanning blijft onopgelost
+standpunt van de schrijver
+steeds anders zijn
+steeds meer mensen fietsen
+stemleeftijd moet naar zestien
+stevige schoenen
+stoelen waren al weg
+stukje van een ziekteverwekker
+sui generis
+taart met kaarsjes
+tandjes haken in elkaar
+te gevoelig
+te laat
+tegenargument weerleggen
+tekst die iets uitlegt
+ten tweede
+thee met honing
+tien cent
+tien tot twintig minuten
+tim heeft een kat
+tim loopt naar huis
+tot slot
+tot stilstand komen
+trias politica
+twaalf jaar
+twee bovenhoeken
+twee feiten naast elkaar
+twee hoofdzinnen
+twee keer
+tweede wereldoorlog
+uit het engels
+uitleggen wat iets betekent
+uitleggende tekst
+v aa s
+v i s
+v o r k
+v o s
+v oe t
+v uu r
+vals dilemma
+van beslissend belang
+van chocolade
+van hout
+vandaag eten we pannenkoeken
+vanuit noor
+vanwege de regen
+veel eten
+veel ophef om niets
+ver boven de grond
+verandering in het dna
+verbouwing kost veel geld
+verhoging klinkt neutraler
+verkeerd beroep op autoriteit
+verleden tijd
+verwisselde fiets
+via rivieren
+vice versa
+vijf minuten te vroeg
+vijf tot tien keer
+vis zwemt
+vlak personage
+vogel vliegt weg
+vol water
+volgend voorjaar
+volgens de wet toegestaan
+voltooid tegenwoordige tijd
+voltooid verleden tijd
+voorstel of idee
+vroeger en nu
+w e b
+w o l k
+waait of spoelt erin
+waarde van herinneringen
+waardoor iets gebeurt
+waarom denk je dat
+waarom het restafval daalt
+waarvoor iets dient
+wanneer ben je jarig
+wanneer ben jij jarig
+was je handen
+wat ben jij snel
+wat de hoeveelheid betreft
+wat de kwaliteit betreft
+wat een mooie dag
+wat een spannende film
+wat je wilt bereiken
+water erin doen
+we moeten nu beslissen
+website van het rivm
+wederkerend voornaamwoord
+wederkerig voornaamwoord
+wel twintig keer
+welk spel het is
+werd gepresenteerd
+wie de winnaar is
+wij gaan naar utrecht
+wij liepen naar huis
+wij speelden buiten
+wij spelen een spel
+wij verbeteren de website
+wij zingen een lied
+wij zongen een lied
+winkel wil snoep verkopen
+word dierenarts
+wordt koud
+wordt uitgezonden
+z ee p
+z o n
+z ou t
+z w aa n
+zakelijke brief
+zal nakijken
+zand en klei
+ze begint te huilen
+ze beperkt het placebo-effect
+ze bestuiven bloemen
+ze blijven lang goed
+ze eten een ijsje
+ze hebben honger
+ze is jarig
+ze kunnen alsnog uitbarsten
+ze kunnen ziektes overbrengen
+ze liep naar beneden
+ze noemt oplossingen
+ze oefenen elke week
+ze plant alles strakker
+ze schamen zich
+ze spreekt vloeiend frans
+ze timmeren alles vast
+ze vindt hem lief
+ze vindt het leuk
+ze vindt negen eieren
+ze werd rustiger
+ze worden teruggevonden
+zeehond kan bijten
+zelfstandig gebruikt werkwoord
+zelfstandig werkwoord
+zeventiende eeuw
+zij hebben
+zijn gekomen
+zijn hart bonsde
+zijn muts
+zijn vrienden
+zodat het gesprek doorgaat
+zomervakantie is te lang
+zomervakantie komt eraan
+zon is warm
+zon lacht naar ons
+zonder doel nadenken
+zonder draad
+zonder einde
+zonder geld
+zonder geluid
+zonder hulp van anderen
+zonder pijn
+zonder tanden
+zonder werk
+zuid-afrikaanse schrijver
+zwakke plek
