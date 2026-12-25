@@ -33,6 +33,8 @@ jobs:
         run: node tools/motortest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
+      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
+        run: node tools/meldgegeventest.js
       - name: Foute spellingkeuzes zijn geen bestaande woorden (OpenTaal-lijst)
         run: node tools/woordcheck.js
       - name: Goed antwoord is niet vaak het langste (lengtecheck, grens 40%)
@@ -109,6 +111,7 @@ jobs:
           python3 -m http.server 8797 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           POORT=8797 node tools/slimbloktest.js
+          node tools/koppelkoptest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
