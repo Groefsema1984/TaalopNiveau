@@ -206,7 +206,7 @@ function opnSlimBalk() {
     /* niet meer zwevend: zwevend viel de klok over de naamknop (iPad) en over antwoorden (iPhone, meldingen 25-12) */
     b.onclick = e => { if (Date.now() < opnSlimTot()) { e.preventDefault(); return; } b.href = klaarUrl(); try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); localStorage.removeItem('opn-slimrest-vak'); } catch (x) { } };
     /* Een strook in de pagina, direct onder de kop: zo dekt het klokje nooit een antwoord af (melding 25-12, iPhone: knop lag over antwoord C) */
-    const kop = document.querySelector('body > header, body > .topnav, body > .app-kop');
+    const kop = document.querySelector('body>header,body>.topnav,body>.app-kop');
     if (kop && kop.parentNode === document.body) kop.after(b); else document.body.insertBefore(b, document.body.firstChild);
     setInterval(opnSlimBalk, 20000);
   }
@@ -396,7 +396,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '7f1071f78f';
+const BOUW = 'a3431d5a07';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
