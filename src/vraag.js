@@ -144,6 +144,17 @@ function volgWaarom(it,volg){
 }
 
 // ---------- opgave maken ----------
+// De opdracht past bij de vorm. Bij keuzes zegt de vraag niet "Schrijf", "Typ" of "Vul in" (het kind kiest),
+// bij een invulvak blijft "Schrijf …" staan. Getest door tools/opdrachtvormcheck.js.
+function opdrachtBijKeuzes(q){
+  q=String(q||'');
+  let m=q.match(/^Schrijf (.+?)\. Welk antwoord is het best\?$/);
+  if(m) return `De opdracht is: schrijf ${m[1]}. Welk antwoord past het best bij die opdracht?`;
+  m=q.match(/^Schrijf in letters: (.+)$/);
+  if(m) return `Hoe schrijf je ${m[1]} in letters?`;
+  if(/^Vul in: /.test(q)) return q.replace(/^Vul in: /,'Welk woord past op de lege plek? ');
+  return q.replace(/^(Schrijf|Typ) (de|het|een) /,'Kies $2 ');
+}
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 /* Verbetervraag (sab): het foute stuk van de foute zin mag tussen [ ] staan, bijv. "*Het idee met de [minste] stemmen won."
    Dan telt naast de lijst met goede antwoorden ook een goede woordgroep of de hele verbeterde zin goed: elk stuk van de
@@ -195,6 +206,7 @@ function maakItem(ldId,opt={}){
   it.dictee = ld.dictee?ld.dictee(v):'';
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = '';
+  if(vorm==='mc') it.vraag=opdrachtBijKeuzes(it.vraag);   // bij keuzes schrijft het kind niets: "Kies …" of een vraag (scan opdracht-vorm 25-12)
   if(vorm==='mc'){
     if(ld.opties) it.opties=it.r.shuffle(ld.opties(v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||'',tag:o[3]||''})));
     else { // meerkeuze uit het goede antwoord en de bekende fouten
