@@ -163,7 +163,7 @@ function maakItem(ldId,opt={}){
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
   it.vraag = ld.vraag?ld.vraag(v):'';
   it.tekst = ld.tekst?ld.tekst(v):'';
-  it.fig = ld.fig?ld.fig(v):'';
+  it.fig = ld.fig&&vorm!=='volgorde'&&vorm!=='koppel'?ld.fig(v):'';   // het plaatje hoort bij de vraag zelf, niet bij een tijdlijn of koppelvraag (25-12)
   it.dictee = ld.dictee?ld.dictee(v):'';
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = '';
@@ -182,7 +182,7 @@ function maakItem(ldId,opt={}){
     const midden=kand.filter(i=>i<it.stappen.length-1);
     // leegEerst: de eerste invulstap is de kern (verlengen, stam); als die al ingevuld staat, verklapt hij het antwoord (checkronde 17-12)
     it.leeg=(ld.leegEerst&&midden.length)?midden[0]:(midden.length&&it.r.f()<.6)?it.r.pick(midden):kand[kand.length-1] }
-  if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[];
+  if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[]; it.kring=!!g.kring;
     it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
   if(vorm==='sab') it.sab=ld.sab(v);
   if(vorm==='tik') it.tik=schudTik(ld.tik(v),it.r);
@@ -387,7 +387,7 @@ function nakijk(){
   switch(it.vorm){
     case 'open': case 'schema': {
       gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
-      goed=tekstGelijk(gegeven,alle,ld); juist=it.antw;
+      goed=tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
@@ -401,7 +401,7 @@ function nakijk(){
       juist=zonderHtml(l.find(o=>o.goed).t);
       break; }
     case 'faded2': {
-      const s=it.stappen[it.leeg]; gegeven=$('#antw').value.trim(); goed=tekstGelijk(gegeven,[s[1]].concat(Array.isArray(s[2])?s[2]:[]),ld); juist=s[1];   // s[2]: andere goede vormen (kort/korte klank)
+      const s=it.stappen[it.leeg]; gegeven=$('#antw').value.trim(); goed=tekstGelijk(gegeven,[s[1]].concat(Array.isArray(s[2])?s[2]:[]),ld)||getalGelijk(gegeven,s[1],ld,it.vraag); juist=s[1];   // s[2]: andere goede vormen (kort/korte klank)
       if(!goed) fb=`In deze stap hoort <b>${esc(s[1])}</b>.`;
       break; }
     case 'sab': {
@@ -415,7 +415,7 @@ function nakijk(){
       if(!goed) mis=sb.tag||'';
       break; }
     case 'volgorde': {
-      const ok=[it.stappen.map((s,i)=>i)].concat(it.ook||[]); goed=ok.some(o=>o.length===Q.volg.length&&o.every((x,i)=>x===Q.volg[i]));
+      const ok=[it.stappen.map((s,i)=>i)].concat(it.ook||[]).concat(it.kring?kringRotaties(it.stappen.length):[]);   /* kringloop: elke draaiing goed */ goed=ok.some(o=>o.length===Q.volg.length&&o.every((x,i)=>x===Q.volg[i]));
       gegeven=Q.volg.map(x=>zonderHtml(it.stappen[x][0])).join(' / '); juist=it.stappen.map(s=>zonderHtml(s[0])).join(' / ');
       if(!goed) fb=volgWaarom(it,Q.volg)+' De goede volgorde staat hieronder.';
       break; }
