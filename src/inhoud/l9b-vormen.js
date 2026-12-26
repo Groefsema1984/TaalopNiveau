@@ -98,3 +98,8 @@
     if(ld.koppel) kp++ }
   if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__vormenExtra={open,verbeter:verb,koppel:kp};
 })();
+// Z9.betrekkelijk zelf typen: na alles/iets/niets, het enige en een overtreffende trap zijn "wat" en "dat" allebei goed
+// (scan uitleg-alle-antwoorden 25-12; de uitleg zegt "dat mag ook", dus het nakijken moet dat ook goed rekenen).
+(function(){ const ld=LD['Z9.betrekkelijk']; if(!ld) return;
+  ld.alt=v=>String(v.goed||'').replace(/<[^>]*>/g,'').trim()==='wat'?['dat']:[];
+})();
