@@ -397,7 +397,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '7cb03d55a5';
+const BOUW = 'e6ee2b4a8a';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -5978,8 +5978,8 @@ P(Z_('Z7.hunhen',7,'formuleren','Hun, hen of zij; die of dat','Hun en hen gaan o
  'Welk woord past? <i>De film ___ we zagen, was eng.</i>|die|dat§Film is een de-woord: die.|wat§Na een de-woord (de film) gebruik je die, niet wat.',
  'Welk woord past? <i>De kinderen pakken ___ jassen.</i>|hun|hen§Bezit: hun.|zij§Bij van wie iets is, gebruik je hun.',
  'Welk woord past? <i>Dit cadeau is voor ___.</i>|hen|hun§Na een voorzetsel (voor): hen.|zij§Na voor komt hen, niet zij. Zij is alleen voor het onderwerp.',
- 'Welk woord past? <i>Alles ___ hij zei, was waar.</i>|wat|die§Na alles gebruik je wat, niet die.|wie§Wie gebruik je bij een persoon, na een voorzetsel.',
- 'uitleg:Onderwerp: zij. Na een voorzetsel: hen. Meewerkend voorwerp en bezit: hun. De-woord: die, het-woord: dat, na alles/iets/niets: wat.']);
+ 'Welk woord past? <i>Alles ___ hij zei, was waar.</i>|wat|die§Na alles gebruik je wat (of dat), niet die.|wie§Wie gebruik je bij een persoon, na een voorzetsel.',
+ 'uitleg:Onderwerp: zij. Na een voorzetsel: hen. Meewerkend voorwerp en bezit: hun. De-woord: die, het-woord: dat, na alles/iets/niets: wat (dat mag ook).']);
 V3(Z_('Z7.schrijven',7,'schrijven','Formeel schrijven: e-mail en brief','In een formele e-mail gebruik je u, een nette aanhef (Geachte … of Beste …), een duidelijke vraag en een nette afsluiting (Met vriendelijke groet). Je schrijft volledige zinnen zonder spreektaal.'),[
  'Je mailt je mentor dat je morgen niet kunt komen vanwege de tandarts.|Beste meneer Bakker, morgen heb ik om 10.00 uur een afspraak bij de tandarts. Daardoor mis ik het tweede en derde uur. Ik haal het werk zelf in. Met vriendelijke groet, Lotte Visser (2b)|Beste meneer Bakker, morgen kan ik niet op school zijn, want ik moet naar de tandarts. Ik hoop dat dat goed is. Met vriendelijke groet, Lotte Visser (2b)§Netjes, maar je noemt niet hoe laat, welke lessen je mist en hoe je het inhaalt.|Yo meneer, morgen tandarts dus ben er niet xx|Noem wanneer, waarom en wat je mist.;Gebruik een formele aanhef en afsluiting en spreek de mentor aan met u.;Geen spreektaal of afkortingen.',
  'Je klaagt bij een webwinkel over een kapotte koptelefoon.|Geachte heer/mevrouw, op 3 maart heb ik een koptelefoon (bestelnummer 48211) bij u gekocht. Het rechteroortje werkt niet. Ik wil de koptelefoon graag ruilen. Met vriendelijke groet, Sam de Jong|Geachte heer/mevrouw, ik heb een koptelefoon bij u gekocht en die werkt niet goed. Wat kunt u daaraan doen? Ik hoor graag van u. Met vriendelijke groet, Sam de Jong§De toon is goed, maar je noemt geen datum, geen bestelnummer en niet wat er kapot is. Je zegt ook niet wat je wilt.|Belachelijk dat jullie kapotte spullen verkopen!!! Ik wil mijn geld terug!!!|Noem de feiten: wat, wanneer, bestelnummer, probleem.;Zeg duidelijk wat je wilt.;Blijf beleefd, ook als je boos bent.',
@@ -10189,9 +10189,10 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
 })();
 // Z9.betrekkelijk zelf typen: na alles/iets/niets, het enige en een overtreffende trap zijn "wat" en "dat" allebei goed
 // (scan uitleg-alle-antwoorden 25-12; de uitleg zegt "dat mag ook", dus het nakijken moet dat ook goed rekenen).
-(function(){ const ld=LD['Z9.betrekkelijk']; if(!ld) return;
+// Ook Z7.hunhen ("Alles ___ hij zei"; keuring 16, 25-12).
+['Z9.betrekkelijk','Z7.hunhen'].forEach(id=>{ const ld=LD[id]; if(!ld) return;
   ld.alt=v=>String(v.goed||'').replace(/<[^>]*>/g,'').trim()==='wat'?['dat']:[];
-})();
+});
 
 // ===== Koppelen bij leerdoelen die alleen meerkeuze hadden (standaardroutine vraagvormen, 3-12-2026) =====
 // Alleen vaste patronen waarbij elk paar maar op één manier klopt:
