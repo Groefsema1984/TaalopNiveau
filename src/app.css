@@ -608,3 +608,4 @@ body.filmopen{overflow:hidden}
 .filmtegel{cursor:default}
 .filmtegel .filmvideo{border-radius:0}
 .filmtegel span{padding:8px 10px}
+.sabkies{display:grid;gap:8px;margin-top:10px}   /* verbetervraag: kiezen uit drie (27-12) */
