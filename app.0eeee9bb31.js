@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'd0dc77e8d2';
+const BOUW = '0eeee9bb31';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -4713,7 +4713,7 @@ woordenschat(1,[
  'fluisteren|heel zacht praten|In de bibliotheek moet je ~.||schreeuwen',
  'springen|met je voeten van de grond omhoog gaan|De kikker kan ver ~.||',
  'lachen|geluid maken omdat iets grappig is|Om die grap moet ik ~.||huilen',
- 'dun|niet dik|Je kijkt door het papier. Het is heel ~.||dik',
+ 'dun|niet dik|Je kijkt door het papier. Het is heel ~.||dik|doorzichtig',
  'vies|niet schoon|Mijn handen zijn ~ van de modder.||schoon|vuil',
  'hoog|ver boven de grond|De toren is heel ~.||laag',
  'koud|niet warm|In de winter is het buiten ~.||warm',
@@ -4721,15 +4721,15 @@ woordenschat(1,[
 woordenschat(2,[
  'verdrietig|je bent niet blij en je wilt huilen|Lisa is ~ omdat haar konijn ziek is.|bedroefd|blij',
  'eerlijk|je liegt niet en je speelt niet vals|Bij een spel moet je ~ zijn.||oneerlijk',
- 'nieuwsgierig|je wilt graag iets weten|Ik ben ~ wat er in het pakje zit.|benieuwd|',
+ 'nieuwsgierig|je wilt graag iets weten|Wat zit er in het pakje? Ik ben heel ~.|benieuwd|',
  'verlegen|je durft weinig te zeggen tegen anderen|Het nieuwe meisje is nog een beetje ~.||',
  'buurman|de man die naast je woont|Onze ~ heeft een grote hond.|||buurvrouw,buurjongen,buurmeisje,broer',
  'wolk|een grijze of witte plek in de lucht|Er komt een donkere ~ aan.||',
  'pad|een smalle weg om op te lopen|We lopen over een ~ door het bos.||',
- 'schuilen|ergens onder gaan staan tegen de regen|Bij de bushalte gaan we ~ voor de regen.||',
+ 'schuilen|ergens onder gaan staan tegen de regen|Het regent. We gaan ~ bij de bushalte.|||staan',
  'klimmen|met handen en voeten omhoog gaan|De jongen gaat in de boom ~.||',
  'bouwen|iets maken, zoals een huis of een hut|We gaan een hut ~ van takken.|maken|slopen',
- 'verstoppen|iets ergens neerleggen waar niemand het ziet|Ik ga de paaseieren ~, zodat niemand ze ziet.|||verbergen',
+ 'verstoppen|iets ergens neerleggen waar niemand het ziet|Ik ga de paaseieren ~. Niemand mag ze zien.|||verbergen',
  'rij|mensen of dingen achter elkaar|Bij de kassa staat een lange ~.||',
  'stil|zonder geluid|Niemand praat. Het is ~ in de klas.|rustig|lawaaierig',
  'smal|niet breed|Er past maar één fiets op de brug. Hij is heel ~.||breed',
@@ -4764,7 +4764,7 @@ woordenschat(3,[
 ]);
 woordenschat(4,[
  'oorzaak|de reden waardoor iets gebeurt|De ~ van het ongeluk was het gladde wegdek.|reden|gevolg',
- 'gevolg|wat er gebeurt door iets anders|Een ~ van te laat naar bed gaan is dat je moe bent.||oorzaak',
+ 'gevolg|wat er gebeurt door iets anders|Je bent moe. Dat is een ~ van te laat naar bed gaan.||oorzaak',
  'beweren|iets zeggen alsof het zeker waar is|Mijn broer blijft ~ dat hij sneller kan zwemmen.||',
  'bewijs|iets waaruit blijkt dat iets waar is|De politie zoekt ~ tegen de dief.||',
  'ontdekken|iets vinden wat je nog niet wist|Onderzoekers hopen een nieuwe diersoort te ~.||',
