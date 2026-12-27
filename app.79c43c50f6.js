@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'd9265cab21';
+const BOUW = '79c43c50f6';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -11037,9 +11037,9 @@ home(){
       ${st==='check'?`<span class="status check">${klaarTekst(n)}</span>`:st==='herkansing'?'<span class="status herk">Terug naar oefenen</span>':''}</div></div>
       <div class="dkvoet"><button class="knop klein" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="go('domein',{dom:'${d.id}'})">Bekijk je voortgang</button><button class="knop zacht klein" onclick="startOefen({modus:'domein',dom:'${d.id}'})">Oefen</button></div></div>` };
   const toets = S.diplomas[n] ? `<p>Je hebt de taaltoets van Niveau ${n} gehaald. 🎓</p>` :
-    (klaarVoorToets(n)&&toetsOpSlot()) ? `<p>Alle onderdelen staan op 80% of hoger. Je juf of meester zet de toets open.</p>` :
+    (klaarVoorToets(n)&&toetsOpSlot()) ? `<p>Alle onderdelen staan op 80% of hoger.</p>` :
     toetsOpen(n) ? `<p>Alle onderdelen staan op 80% of hoger. Je mag de taaltoets van Niveau ${n} maken.</p><button class="knop vol" onclick="go('toetsIntro',{niv:${n}})">Start de taaltoets</button>` :
-    `<p class="zacht klein">De taaltoets van Niveau ${n} gaat open als alle vier de onderdelen op 80% staan.</p>${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
+    `<p class="zacht klein">De taaltoets van Niveau ${n} gaat open als alle vier de onderdelen op 80% staan.${toetsOpSlot()?' Daarna zet je juf of meester hem open.':''}</p>${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
   return `<section class="foto niveaukop" style="${foto('start',1800)}"><div class="in">
      <div><span class="eyebrow">Niveau ${n} · ${esc(N.ref)}</span><h1>Hallo ${esc(S.naam.trim().split(/\s+/)[0])}!</h1><p><b class="niveautitel">${esc(N.titel)}</b><br>${esc(N.sub)}</p>
      <div class="ladder">${NIVEAUS.map(x=>`<span class="${x.n<n||S.diplomas[x.n]?'af':x.n===n?'nu':''}" title="Niveau ${x.n}">${S.diplomas[x.n]?'✓':x.n}</span>`).join('')}</div></div>
@@ -11981,7 +11981,7 @@ const klaarVoorToets = (n=S.niv) => !!n && toetsDomeinen(n).every(d=>domB(n,d.id
 const nogOnderdelen = (n=S.niv) => toetsDomeinen(n).filter(d=>domB(n,d.id)<DREMPEL).length;
 // keuring 16: zet de leerkracht de toets op slot, dan zegt het dashboard dat ook (zoals toetsOpen)
 const toetsOpSlot = () => !!(S.klasinst&&S.klasinst.toetsVrij===false);
-const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); if(!k&&toetsOpSlot()) return 'Klaar. Je juf of meester zet de toets open.'; return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
+const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); if(toetsOpSlot()) return !k?'Klaar. Je juf of meester zet de toets open.':`Klaar. Nog ${k===1?'1 onderdeel':k+' onderdelen'}, dan zet je juf of meester de toets open.`; return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
 // Groei deze week: de stand bij het eerste bezoek van de week onthouden. Alleen vooruitgang wordt getoond, nooit een min.
 function groeiWeek(){
   const w=weekId(), p=opWeg();
