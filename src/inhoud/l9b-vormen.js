@@ -104,3 +104,30 @@
 ['Z9.betrekkelijk','Z7.hunhen'].forEach(id=>{ const ld=LD[id]; if(!ld) return;
   ld.alt=v=>String(v.goed||'').replace(/<[^>]*>/g,'').trim()==='wat'?['dat']:[];
 });
+// Andere goede antwoorden bij zelf typen (ronde 27-12, keuring 16). Regel: een goed antwoord mag nooit fout tellen.
+(function(){
+  const kaalT=x=>String(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+  // per leerdoel: goed antwoord -> ook goed
+  const WOORD={'W6.vorming':{keuze:['keus']},
+    'Z9.betrekkelijk':{waarin:['waar'],waarop:['waar'],waar:['waarin']}};   // het huis waar/waarin ik ben geboren (Taaladvies: allebei goed)
+  // zin verbeteren: de fout is ook op een andere goede manier weg
+  const ZIN={'Daarna aten we een ijsje.':['Daarna aten wij een ijsje.'],'Later op de dag gingen we zwemmen.':['Later op de dag gingen wij zwemmen.'],
+    'Omdat het regende, bleven we binnen.':['Omdat het regende, bleven wij binnen.'],'Dat heeft geen zin.':['Dat heeft geen nut.'],
+    'Ondanks de regen gingen we wandelen.':['Ondanks het regenen gingen we wandelen.'],
+    'Niemand twijfelt eraan dat het klimaat verandert.':['Niemand betwijfelt dat het klimaat verandert.'],
+    'Zowel de inhoud als de vorm schiet tekort.':['Zowel de inhoud als de vorm schieten tekort.']};
+  for(const ld of LDS){
+    const w=WOORD[ld.id], zin=ld.verbeter&&ld.dom==='Z';
+    if(!w&&!zin) continue;
+    const oud=ld.alt;
+    ld.alt=v=>{ const g=kaalT(v.goed), uit=(oud?oud(v):[]).concat(w&&w[g]||[]);
+      if(zin){ const z=[g].concat(ZIN[g]||[]);
+        z.forEach(x=>{ uit.push(x);
+          const k=x.replace(/, (omdat|doordat|als|toen|wanneer|terwijl)\b/g,' $1'); if(k!==x) uit.push(k);   // komma voor een bijzin mag weg (Taaladvies)
+        });
+        // de punt aan het eind is bij Zinnen niet waar het om gaat: zonder slotpunt telt ook goed
+        uit.slice().forEach(x=>{ if(/\.$/.test(x)) uit.push(x.slice(0,-1)) });
+      }
+      return uit.filter((x,i,a)=>x&&x!==g&&a.indexOf(x)===i) };
+  }
+})();
