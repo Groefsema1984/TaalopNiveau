@@ -91,6 +91,7 @@ jobs:
           node tools/schoolkaartjetest.js
           node tools/itemtest.js
           node tools/schematest.js
+          node tools/schemavormtest.js 8765
           node tools/vloeiendtest.js
           node tools/bewijstest.js
           node tools/tweedevormtest.js
