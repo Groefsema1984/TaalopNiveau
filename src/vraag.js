@@ -119,6 +119,16 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
     if(mist.length&&extra.length) return false;   // een woord vervangen mag alleen via een vaste ruil
     if(extra.length>1) return false;
     return extra.every(w=>!fout.has(w)&&!NOOIT.test(w)&&(fz.includes(w)||MAGEXTRA.has(w))) }) }
+// zelf getypt antwoord goed? Het goede antwoord, de andere goede antwoorden (ld.alt) en een getal in een andere schrijfwijze.
+// Een lidwoord (of "twee" bij een meervoud) vooraan is geen fout als er naar één woord gevraagd wordt: "de kip", "het deurtje" (ronde 27-12).
+// Getest door tools/andersgoedtest.js.
+function openGoed(it,gegeven,ld){
+  const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
+  if(tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag)) return true;
+  if(/\s/.test(String(it.antw).trim())) return false;
+  const m=String(gegeven).trim().match(/^(de|het|een|'t|twee)\s+(\S+)$/i);
+  return !!(m&&(m[1].toLowerCase()!=='twee'||/\btwee\b/i.test(zonderHtml(it.vraag)))&&tekstGelijk(m[2],alle,ld));
+}
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
@@ -437,8 +447,8 @@ function nakijk(){
   const it=Q.it, ld=LD[it.ld]; let goed=false, gegeven='', fb='', mis='', juist='';
   switch(it.vorm){
     case 'open': case 'schema': {
-      gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
-      goed=tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag); juist=it.antw;
+      gegeven=$('#antw').value.trim();
+      goed=openGoed(it,gegeven,ld); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';

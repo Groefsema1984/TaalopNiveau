@@ -4,7 +4,9 @@
 // één klank zijn (aa, oo, oe) staan in één hokje. Bij woord maken tikt het kind de klanken in de goede volgorde.
 const NIEUW_BLOK_LDS=LDS.length;
 // [woord, klanken, plaatje]: woorden van minstens drie klanken, zonder dubbele klank (dan is de tikvolgorde eenduidig) en met een plaatje dat maar één ding kan zijn
-// Sleutelplaatjes die twee namen kunnen hebben (🌹 roos/bloem, 🕸️ web/spinnenweb, 🐈 kat/poes) zijn vervangen: bij klankvragen telt het woord dat het kind zelf bedenkt.
+// Sleutelplaatjes bij de klankvragen hebben één naam (🌹 roos/bloem is vervangen): daar telt het woord dat het kind zelf bedenkt.
+// Bij de leesblokken staan nog plaatjes met een tweede naam (🐈 kat/poes, 🕸️ web/spinnenweb ...). Bij zelf typen telt die tweede naam
+// ook goed (ANDERE_NAAM, ronde 27-12); bij meerkeuze en hokjes kiest het kind uit geschreven woorden, dus daar is er maar één goed.
 const LEESBLOKKEN=[
   {nr:1,nieuw:['i','k','m','s','p'],letters:'i, k, m, s, p',woorden:[]},
   {nr:2,nieuw:['aa','r','e','v','n'],letters:'aa, r, e, v, n',woorden:[['vis',['v','i','s'],'🐟'],['vaas',['v','aa','s'],'🏺'],['mes',['m','e','s'],'🔪'],['kip',['k','i','p'],'🐔'],['pen',['p','e','n'],'🖊️'],['kaas',['k','aa','s'],'🧀'],['maan',['m','aa','n'],'🌙']]},
@@ -26,6 +28,8 @@ function bijnaWoord(k,r,bek){ const i=r.int(0,k.length-1); const n=k.slice(); co
   const opties=bek?[...bek].filter(y=>y!==x&&KLINKER.has(y)===KLINKER.has(x)&&y.length<=2):[];
   n[i]=(!bek||bek.has(LIJKT[x]))&&LIJKT[x]?LIJKT[x]:(opties.length?r.pick(opties):'m'); return n }
 
+const ANDERE_NAAM={kat:['poes'],web:['spinnenweb'],brief:['envelop','enveloppe'],muur:['steen','stenen','baksteen','bakstenen'],vork:['bestek'],
+  boot:['zeilboot'],vaas:['kruik'],melk:['glas'],schoen:['gymschoen','gympen','sportschoen'],geit:['bok']};
 LEESBLOKKEN.filter(b=>b.woorden.length>=2).forEach(b=>{
   const alle=LEESBLOKKEN.filter(x=>x.nr<=b.nr).flatMap(x=>x.woorden);
   const dub=[...new Set(alle.flatMap(x=>x[1]).filter(k=>k.length>1))];   // klanken met twee letters die het kind al kent
@@ -35,7 +39,7 @@ LEESBLOKKEN.filter(b=>b.woorden.length>=2).forEach(b=>{
     gen:r=>{ const [w,k,e]=r.pick(b.woorden); const fout=bijnaWoord(k,r,bek); const anders=alle.filter(x=>x[0]!==w&&x[1].join('')!==fout.join('')); const ander=r.pick(anders.filter(x=>x[1].length===k.length))||r.pick(anders); return {w,k,e,fout,ander} },
     vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span><br>Welk woord is het?`,
     opties:v=>[[HOKJES(v.k),true],[HOKJES(v.fout),false,`Eén hokje klopt niet. Zeg het woord langzaam: ${v.k.join(' - ')}. Kijk dan naar elk hokje.`,'klank'],[HOKJES(v.ander[1]),false,`Hier staat ${v.ander[0]}. Lees de hokjes één voor één. Plak de klanken aan elkaar.`,'woord']],
-    antw:v=>v.w,
+    antw:v=>v.w, alt:v=>ANDERE_NAAM[v.w]||[],
     fouten:v=>[[v.fout.join(''),`Eén klank klopt niet. Zeg het woord langzaam: ${v.k.join(' - ')}.`,'klank'],[v.k.slice(0,-1).join(''),'Je bent de laatste klank vergeten. Zeg het woord tot het eind.','klank']],
     volg:v=>({vraag:`Maak het woord bij het plaatje <span style="font-size:1.8em;line-height:1">${v.e}</span>. Tik de klanken aan in de goede volgorde.`,delen:v.k}),
     goedUitleg:v=>`Goed: ${v.k.join(' - ')} is ${v.w} ${v.e}`

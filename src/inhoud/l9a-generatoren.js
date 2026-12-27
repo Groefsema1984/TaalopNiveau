@@ -13,7 +13,7 @@
       ld.pool.push(q) } };
 
   // ---------- W1.vorming: twee woorden worden één woord ----------
-  const SAMEN=[['regen','jas'],['boom','hut'],['zon','bril'],['ijs','beer'],['school','tas'],['brood','trommel'],['vuur','toren'],['kerst','boom'],['sneeuw','pop'],['hand','doek'],['bad','kamer'],['fiets','bel'],['tuin','hek'],['vis','kom'],['melk','fles'],['deur','bel'],['appel','taart'],['speel','tuin'],['boek','winkel'],['zand','kasteel'],['hoofd','pijn'],['dak','goot'],['kaas','plank'],['vlinder','net']];
+  const SAMEN=[['regen','jas'],['boom','hut'],['bloem','pot'],['ijs','beer'],['school','tas'],['brood','trommel'],['vuur','toren'],['kerst','boom'],['sneeuw','pop'],['hand','doek'],['bad','kamer'],['fiets','bel'],['tuin','hek'],['vis','kom'],['melk','fles'],['deur','bel'],['appel','taart'],['speel','tuin'],['boek','winkel'],['zand','kasteel'],['hoofd','pijn'],['dak','goot'],['kaas','plank'],['vlinder','net']];
   erbij('W1.vorming',SAMEN.map(([a,b])=>`Welk woord maak je van <b>${a}</b> + <b>${b}</b>?|${a}${b}|${b}${a}§Het eerste stukje komt vooraan: ${a} + ${b}.|${a} ${b}§Van twee woorden maak je één woord. Je schrijft het aan elkaar.|${a}§Er hoort nog ${b} bij: ${a} + ${b}.`));
 
   // ---------- W4.vorming: -baar, -loos, -heid ----------
