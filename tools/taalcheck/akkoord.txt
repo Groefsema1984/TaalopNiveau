@@ -1131,6 +1131,7 @@ NL_SIMPLE_REPLACE___ | …. | De berichten over de wedstrijd waren t….
 NL_SIMPLE_REPLACE___ | …. | De fout in de berekening was e….
 NL_SIMPLE_REPLACE___ | …. | De grens van achttien jaar is enigszins a….
 NL_SIMPLE_REPLACE___ | …. | De handleiding van de printer is erg i….
+NL_SIMPLE_REPLACE___ | …. | De juf helpt iedereen en is altijd v….
 NL_SIMPLE_REPLACE___ | …. | De juf is altijd v….
 NL_SIMPLE_REPLACE___ | …. | De meester gaat de regels nog t….
 NL_SIMPLE_REPLACE___ | …. | De strijd om de grondstoffen onder de Noordpool is een kwestie van g….
@@ -1158,6 +1159,7 @@ NL_SIMPLE_REPLACE___ | …. | In het oude Athene ontstond een vroege vorm van d�
 NL_SIMPLE_REPLACE___ | …. | Japan kampte jarenlang met d….
 NL_SIMPLE_REPLACE___ | …. | Met humor kun je een tegenvaller beter r….
 NL_SIMPLE_REPLACE___ | …. | Met signaalwoorden maak je je tekst c….
+NL_SIMPLE_REPLACE___ | …. | Mijn broer helpt iedereen. Hij is altijd b….
 NL_SIMPLE_REPLACE___ | …. | Mijn broer is altijd b….
 NL_SIMPLE_REPLACE___ | …. | Mijn glas is v….
 NL_SIMPLE_REPLACE___ | …. | Montesquieu schreef over de t….

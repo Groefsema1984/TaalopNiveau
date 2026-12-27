@@ -119,6 +119,18 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
     if(mist.length&&extra.length) return false;   // een woord vervangen mag alleen via een vaste ruil
     if(extra.length>1) return false;
     return extra.every(w=>!fout.has(w)&&!NOOIT.test(w)&&(fz.includes(w)||MAGEXTRA.has(w))) }) }
+// zelf getypt antwoord goed? Het goede antwoord, de andere goede antwoorden (ld.alt) en een getal in een andere schrijfwijze.
+// Een lidwoord (of "twee" bij een meervoud) vooraan is geen fout als er naar één woord gevraagd wordt: "de kip", "het deurtje" (ronde 27-12).
+// Getest door tools/andersgoedtest.js.
+const GEEN_LIDWOORD_WEG=new Set(['de','het','een','die','dat','deze','dit','wat','wie','welk','welke','waar','waarin','waarop','waarmee','waarover','hun','hen','zij','ze','wij','we','jij','je','u','hij','ik','mij','me','ons','onze','jouw','jullie','haar','hem','zijn','mijn']);
+function openGoed(it,gegeven,ld){
+  const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
+  if(tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag)) return true;
+  const a=String(it.antw).trim().toLowerCase();
+  if(/\s/.test(a)||GEEN_LIDWOORD_WEG.has(a)) return false;   // bij een lidwoord of voornaamwoord als antwoord ("het", "dat", "hun") telt het woord ervoor wel (keuring PR 174)
+  const m=String(gegeven).trim().match(/^(de|het|een|'t|twee)\s+(\S+)$/i);
+  return !!(m&&(m[1].toLowerCase()!=='twee'||/\btwee\b/i.test(zonderHtml(it.vraag)))&&tekstGelijk(m[2],alle,ld));
+}
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
@@ -160,6 +172,9 @@ function opdrachtBijKeuzes(q){
    Dan telt naast de lijst met goede antwoorden ook een goede woordgroep of de hele verbeterde zin goed: elk stuk van de
    verbeterde zin waar het goede antwoord helemaal in staat ("de meeste stemmen", "Het idee met de meeste stemmen won.").
    Zonder [ ] blijft alleen de lijst gelden: de plek van de fout raden is niet betrouwbaar genoeg (keuring 16, 25-12). */
+// Eigen vraag (bijv. Geschiedenis: "Bij welk tijdvak hoort die zin wel?"): geen verbetering van de zin zelf. Burgerschap vraagt
+// "Hoe moet het wel?": dat is wel een verbetering (keuring 16 B1, 27-12).
+const sabEigen = sb => !!(sb&&sb.vraag&&!/^hoe moet het wel\b/i.test(String(sb.vraag).trim()));
 function sabMetStuk(sb){
   if(!sb||typeof sb.fw!=='string') return sb;
   /* [stuk]{alt1/alt2}: alleen die antwoorden passen op de plek van het stuk (keuring 16 batch J). Zonder {…} past
@@ -437,8 +452,8 @@ function nakijk(){
   const it=Q.it, ld=LD[it.ld]; let goed=false, gegeven='', fb='', mis='', juist='';
   switch(it.vorm){
     case 'open': case 'schema': {
-      gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
-      goed=tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag); juist=it.antw;
+      gegeven=$('#antw').value.trim();
+      goed=openGoed(it,gegeven,ld); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
@@ -457,12 +472,12 @@ function nakijk(){
       break; }
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout; Q.sabStapGoed=stapGoed;
-      const goedTxt=sb.vraag?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
+      const goedTxt=sabEigen(sb)?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
       const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&vrijHerschreven(getypt,sb))||sabZinGoed(getypt,sb);
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;
-      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je ${sb.vraag?'antwoord':'verbetering'} klopt nog niet. ${goedTxt}: <b>${esc(sb.juist)}</b>.`;   /* keuring 16, 25-12: altijd het goede antwoord laten zien */
+      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je ${sabEigen(sb)?'antwoord':'verbetering'} klopt nog niet. ${goedTxt}: <b>${esc(sb.juist)}</b>.`;   /* keuring 16, 25-12: altijd het goede antwoord laten zien */
       else fb=sb.uitleg+(sb.vrij?` Een mogelijke verbetering: <b>${esc(sb.juist)}</b>.`:'');
       if(!goed) mis=sb.tag||'';
       break; }

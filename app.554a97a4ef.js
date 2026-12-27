@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'e41ad2d0b4';
+const BOUW = '554a97a4ef';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -938,6 +938,18 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
     if(mist.length&&extra.length) return false;   // een woord vervangen mag alleen via een vaste ruil
     if(extra.length>1) return false;
     return extra.every(w=>!fout.has(w)&&!NOOIT.test(w)&&(fz.includes(w)||MAGEXTRA.has(w))) }) }
+// zelf getypt antwoord goed? Het goede antwoord, de andere goede antwoorden (ld.alt) en een getal in een andere schrijfwijze.
+// Een lidwoord (of "twee" bij een meervoud) vooraan is geen fout als er naar één woord gevraagd wordt: "de kip", "het deurtje" (ronde 27-12).
+// Getest door tools/andersgoedtest.js.
+const GEEN_LIDWOORD_WEG=new Set(['de','het','een','die','dat','deze','dit','wat','wie','welk','welke','waar','waarin','waarop','waarmee','waarover','hun','hen','zij','ze','wij','we','jij','je','u','hij','ik','mij','me','ons','onze','jouw','jullie','haar','hem','zijn','mijn']);
+function openGoed(it,gegeven,ld){
+  const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
+  if(tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag)) return true;
+  const a=String(it.antw).trim().toLowerCase();
+  if(/\s/.test(a)||GEEN_LIDWOORD_WEG.has(a)) return false;   // bij een lidwoord of voornaamwoord als antwoord ("het", "dat", "hun") telt het woord ervoor wel (keuring PR 174)
+  const m=String(gegeven).trim().match(/^(de|het|een|'t|twee)\s+(\S+)$/i);
+  return !!(m&&(m[1].toLowerCase()!=='twee'||/\btwee\b/i.test(zonderHtml(it.vraag)))&&tekstGelijk(m[2],alle,ld));
+}
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
@@ -979,6 +991,9 @@ function opdrachtBijKeuzes(q){
    Dan telt naast de lijst met goede antwoorden ook een goede woordgroep of de hele verbeterde zin goed: elk stuk van de
    verbeterde zin waar het goede antwoord helemaal in staat ("de meeste stemmen", "Het idee met de meeste stemmen won.").
    Zonder [ ] blijft alleen de lijst gelden: de plek van de fout raden is niet betrouwbaar genoeg (keuring 16, 25-12). */
+// Eigen vraag (bijv. Geschiedenis: "Bij welk tijdvak hoort die zin wel?"): geen verbetering van de zin zelf. Burgerschap vraagt
+// "Hoe moet het wel?": dat is wel een verbetering (keuring 16 B1, 27-12).
+const sabEigen = sb => !!(sb&&sb.vraag&&!/^hoe moet het wel\b/i.test(String(sb.vraag).trim()));
 function sabMetStuk(sb){
   if(!sb||typeof sb.fw!=='string') return sb;
   /* [stuk]{alt1/alt2}: alleen die antwoorden passen op de plek van het stuk (keuring 16 batch J). Zonder {…} past
@@ -1256,8 +1271,8 @@ function nakijk(){
   const it=Q.it, ld=LD[it.ld]; let goed=false, gegeven='', fb='', mis='', juist='';
   switch(it.vorm){
     case 'open': case 'schema': {
-      gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
-      goed=tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag); juist=it.antw;
+      gegeven=$('#antw').value.trim();
+      goed=openGoed(it,gegeven,ld); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
@@ -1276,12 +1291,12 @@ function nakijk(){
       break; }
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout; Q.sabStapGoed=stapGoed;
-      const goedTxt=sb.vraag?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
+      const goedTxt=sabEigen(sb)?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
       const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&vrijHerschreven(getypt,sb))||sabZinGoed(getypt,sb);
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;
-      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je ${sb.vraag?'antwoord':'verbetering'} klopt nog niet. ${goedTxt}: <b>${esc(sb.juist)}</b>.`;   /* keuring 16, 25-12: altijd het goede antwoord laten zien */
+      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je ${sabEigen(sb)?'antwoord':'verbetering'} klopt nog niet. ${goedTxt}: <b>${esc(sb.juist)}</b>.`;   /* keuring 16, 25-12: altijd het goede antwoord laten zien */
       else fb=sb.uitleg+(sb.vrij?` Een mogelijke verbetering: <b>${esc(sb.juist)}</b>.`:'');
       if(!goed) mis=sb.tag||'';
       break; }
@@ -1950,7 +1965,10 @@ function woordenschat(niv,regels){
     gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w',99).filter(w=>w[0].toLowerCase()!==e.w[0].toLowerCase()).slice(0,3)} },   // geen afleider met dezelfde beginletter: die kan ook passen (vol/vies)
     vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}`,
     opties:v=>[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${w}" past hier niet. Kijk naar de betekenis van de hele zin.`,'woord'])),
-    antw:v=>v.e.w, alt:v=>[v.e.syn].concat(v.e.niet).filter(x=>x&&x[0]===v.e.w[0]&&!/\s/.test(x)),   // ander goed woord met dezelfde beginletter (tijdperk/tijdvak) telt ook goed
+    antw:v=>v.e.w, alt:v=>{ const w=[v.e.w].concat([v.e.syn].concat(v.e.niet).filter(x=>x&&x[0]===v.e.w[0]&&!/\s/.test(x)));   // ander goed woord met dezelfde beginletter (tijdperk/tijdvak) telt ook goed
+      // ronde 27-12: de beginletter staat er al, dus alleen de rest typen telt ook goed; woordenschat is geen spelling, dus zonder trema/accent ook goed
+      const zonderTeken=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      return w.slice(1).concat(w.map(x=>x.slice(1)).filter(x=>x.length>=2)).concat(w.map(zonderTeken).filter(x=>!w.includes(x))) },
     fouten:v=>v.f.map(w=>[w,`"${w}" past hier niet. Het goede woord betekent: ${HB(v.e.bet)}.`,'woord']),
     goedUitleg:v=>`${esc(v.e.w)}: ${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
@@ -2265,7 +2283,9 @@ LDS.slice(NIEUW_BEGIN_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10) });
 // één klank zijn (aa, oo, oe) staan in één hokje. Bij woord maken tikt het kind de klanken in de goede volgorde.
 const NIEUW_BLOK_LDS=LDS.length;
 // [woord, klanken, plaatje]: woorden van minstens drie klanken, zonder dubbele klank (dan is de tikvolgorde eenduidig) en met een plaatje dat maar één ding kan zijn
-// Sleutelplaatjes die twee namen kunnen hebben (🌹 roos/bloem, 🕸️ web/spinnenweb, 🐈 kat/poes) zijn vervangen: bij klankvragen telt het woord dat het kind zelf bedenkt.
+// Sleutelplaatjes bij de klankvragen hebben één naam (🌹 roos/bloem is vervangen): daar telt het woord dat het kind zelf bedenkt.
+// Bij de leesblokken staan nog plaatjes met een tweede naam (🐈 kat/poes, 🕸️ web/spinnenweb ...). Bij zelf typen telt die tweede naam
+// ook goed (ANDERE_NAAM, ronde 27-12); bij meerkeuze en hokjes kiest het kind uit geschreven woorden, dus daar is er maar één goed.
 const LEESBLOKKEN=[
   {nr:1,nieuw:['i','k','m','s','p'],letters:'i, k, m, s, p',woorden:[]},
   {nr:2,nieuw:['aa','r','e','v','n'],letters:'aa, r, e, v, n',woorden:[['vis',['v','i','s'],'🐟'],['vaas',['v','aa','s'],'🏺'],['mes',['m','e','s'],'🔪'],['kip',['k','i','p'],'🐔'],['pen',['p','e','n'],'🖊️'],['kaas',['k','aa','s'],'🧀'],['maan',['m','aa','n'],'🌙']]},
@@ -2287,6 +2307,8 @@ function bijnaWoord(k,r,bek){ const i=r.int(0,k.length-1); const n=k.slice(); co
   const opties=bek?[...bek].filter(y=>y!==x&&KLINKER.has(y)===KLINKER.has(x)&&y.length<=2):[];
   n[i]=(!bek||bek.has(LIJKT[x]))&&LIJKT[x]?LIJKT[x]:(opties.length?r.pick(opties):'m'); return n }
 
+const ANDERE_NAAM={kat:['poes'],web:['spinnenweb'],brief:['envelop','enveloppe'],muur:['steen','stenen','baksteen','bakstenen'],vork:['bestek'],
+  boot:['zeilboot'],vaas:['kruik'],melk:['glas'],schoen:['gymschoen','gympen','sportschoen'],geit:['bok']};
 LEESBLOKKEN.filter(b=>b.woorden.length>=2).forEach(b=>{
   const alle=LEESBLOKKEN.filter(x=>x.nr<=b.nr).flatMap(x=>x.woorden);
   const dub=[...new Set(alle.flatMap(x=>x[1]).filter(k=>k.length>1))];   // klanken met twee letters die het kind al kent
@@ -2296,7 +2318,7 @@ LEESBLOKKEN.filter(b=>b.woorden.length>=2).forEach(b=>{
     gen:r=>{ const [w,k,e]=r.pick(b.woorden); const fout=bijnaWoord(k,r,bek); const anders=alle.filter(x=>x[0]!==w&&x[1].join('')!==fout.join('')); const ander=r.pick(anders.filter(x=>x[1].length===k.length))||r.pick(anders); return {w,k,e,fout,ander} },
     vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span><br>Welk woord is het?`,
     opties:v=>[[HOKJES(v.k),true],[HOKJES(v.fout),false,`Eén hokje klopt niet. Zeg het woord langzaam: ${v.k.join(' - ')}. Kijk dan naar elk hokje.`,'klank'],[HOKJES(v.ander[1]),false,`Hier staat ${v.ander[0]}. Lees de hokjes één voor één. Plak de klanken aan elkaar.`,'woord']],
-    antw:v=>v.w,
+    antw:v=>v.w, alt:v=>ANDERE_NAAM[v.w]||[],
     fouten:v=>[[v.fout.join(''),`Eén klank klopt niet. Zeg het woord langzaam: ${v.k.join(' - ')}.`,'klank'],[v.k.slice(0,-1).join(''),'Je bent de laatste klank vergeten. Zeg het woord tot het eind.','klank']],
     volg:v=>({vraag:`Maak het woord bij het plaatje <span style="font-size:1.8em;line-height:1">${v.e}</span>. Tik de klanken aan in de goede volgorde.`,delen:v.k}),
     goedUitleg:v=>`Goed: ${v.k.join(' - ')} is ${v.w} ${v.e}`
@@ -4682,11 +4704,11 @@ woordenschat(1,[
  'boos|kwaad|Mama is ~ omdat ik de vaas brak.|kwaad|',
  'bang|je vindt iets eng|Mijn zusje is ~ in het donker.||dapper',
  'snel|met grote vaart|De haas rent heel ~.|vlug|langzaam|hard',
- 'zacht|fijn om aan te voelen, niet hard|De kat heeft een ~ vacht.||hard',
+ 'zacht|fijn om aan te voelen, niet hard|De vacht van de kat voelt heel ~.||hard',
  'nat|vol water|Na de regen is het gras ~.||droog',
  'vol|er kan niets meer bij|Mijn glas is ~.||leeg',
  'moe|je wilt graag rusten of slapen|Na het zwemmen ben ik erg ~.||uitgerust',
- 'stoep|het stuk naast de straat waar je loopt|Ik loop op de ~ naar school.||',
+ 'stoep|het stuk naast de straat waar je loopt|Ik loop op de ~ naar school.|||straat',
  'kraan|daar komt water uit|Ik draai de ~ open.||',
  'nest|het huisje van een vogel|De vogel bouwt een ~ in de boom.||',
  'schelp|het harde huisje van een zeedier|Op het strand vind ik een mooie ~.||',
@@ -4694,30 +4716,30 @@ woordenschat(1,[
  'fluisteren|heel zacht praten|In de bibliotheek moet je ~.||schreeuwen',
  'springen|met je voeten van de grond omhoog gaan|De kikker kan ver ~.||',
  'lachen|geluid maken omdat iets grappig is|Om die grap moet ik ~.||huilen',
- 'dun|niet dik|Het papier is heel ~.||dik',
- 'vies|niet schoon|Mijn handen zijn ~ van de modder.||schoon',
+ 'dun|niet dik|Je kijkt door het papier. Het is heel ~.||dik|doorzichtig',
+ 'vies|niet schoon|Mijn handen zijn ~ van de modder.||schoon|vuil',
  'hoog|ver boven de grond|De toren is heel ~.||laag',
  'koud|niet warm|In de winter is het buiten ~.||warm',
 ]);
 woordenschat(2,[
  'verdrietig|je bent niet blij en je wilt huilen|Lisa is ~ omdat haar konijn ziek is.|bedroefd|blij',
  'eerlijk|je liegt niet en je speelt niet vals|Bij een spel moet je ~ zijn.||oneerlijk',
- 'nieuwsgierig|je wilt graag iets weten|Ik ben ~ wat er in het pakje zit.|benieuwd|',
+ 'nieuwsgierig|je wilt graag iets weten|Wat zit er in het pakje? Ik ben heel ~.|benieuwd|',
  'verlegen|je durft weinig te zeggen tegen anderen|Het nieuwe meisje is nog een beetje ~.||',
- 'buurman|de man die naast je woont|Onze ~ heeft een grote hond.||',
+ 'buurman|de man die naast je woont|Onze ~ heeft een grote hond.|||buurvrouw,buurjongen,buurmeisje,broer',
  'wolk|een grijze of witte plek in de lucht|Er komt een donkere ~ aan.||',
  'pad|een smalle weg om op te lopen|We lopen over een ~ door het bos.||',
- 'schuilen|ergens onder gaan staan tegen de regen|Bij de bushalte gaan we ~ voor de regen.||',
+ 'schuilen|ergens onder gaan staan tegen de regen|Het regent. We gaan ~ bij de bushalte.|||staan',
  'klimmen|met handen en voeten omhoog gaan|De jongen gaat in de boom ~.||',
  'bouwen|iets maken, zoals een huis of een hut|We gaan een hut ~ van takken.|maken|slopen',
- 'verstoppen|iets ergens neerleggen waar niemand het ziet|Ik ga de paaseieren ~ in de tuin.||',
+ 'verstoppen|iets ergens neerleggen waar niemand het ziet|Ik ga de paaseieren ~. Niemand mag ze zien.|||verbergen',
  'rij|mensen of dingen achter elkaar|Bij de kassa staat een lange ~.||',
- 'stil|zonder geluid|Het is ~ in de klas.|rustig|lawaaierig',
- 'smal|niet breed|De brug is heel ~.||breed',
+ 'stil|zonder geluid|Niemand praat. Het is ~ in de klas.|rustig|lawaaierig',
+ 'smal|niet breed|Er past maar één fiets op de brug. Hij is heel ~.||breed',
  'zwaar|met veel gewicht, moeilijk om op te tillen|De boodschappentas is ~.||licht',
- 'vriendelijk|aardig en lief voor anderen|De juf is altijd ~.|aardig|onvriendelijk',
+ 'vriendelijk|aardig en lief voor anderen|De juf helpt iedereen en is altijd ~.|aardig|onvriendelijk|vrolijk',
  'stal|een huis voor dieren op de boerderij|Het paard staat in de ~.||',
- 'dapper|je durft iets wat eng is|Het ~ meisje redde de kat uit de sloot.|moedig|bang',
+ 'dapper|je durft iets wat eng is|Het meisje was ~. Ze redde de kat uit de sloot.|moedig|bang',
  'beloning|iets wat je krijgt voor iets goeds|Als ~ krijgt de hond een koekje.||straf',
  'oud|al heel lang bestaan of geleefd|Mijn opa is al heel ~.||jong',
 ]);
@@ -4733,19 +4755,19 @@ woordenschat(3,[
  'opvallend|zo dat je het meteen ziet|Ze draagt een ~ rode jas.||',
  'tevreden|blij met wat je hebt of hebt gedaan|Ik ben ~ met mijn tekening.||ontevreden',
  'afspraak|iets wat je samen hebt afgesproken|We hebben een ~ om drie uur.||',
- 'behulpzaam|graag anderen helpen|Mijn broer is altijd ~.||',
+ 'behulpzaam|graag anderen helpen|Mijn broer helpt iedereen. Hij is altijd ~.||',
  'verzamelen|dingen bij elkaar brengen en bewaren|Ik vind het leuk om voetbalplaatjes te ~.||',
  'grens|de lijn waar een land of gebied ophoudt|Bij de ~ met Duitsland stoppen we even.||',
- 'kwetsbaar|snel kapot of gewond|Een pasgeboren vogeltje is erg ~.||sterk',
+ 'kwetsbaar|snel kapot of gewond|Een pasgeboren vogeltje raakt snel gewond. Het is erg ~.||sterk|klein',
  'eenzaam|alleen zijn en je daar niet fijn bij voelen|Zonder vrienden voelt Tim zich ~.||',
  'ontsnappen|ergens uit weg weten te komen|De hamster probeert uit zijn kooi te ~.||',
- 'gierig|niet graag geld of spullen weggeven|De ~ koning wilde niets delen.||vrijgevig',
+ 'gierig|niet graag geld of spullen weggeven|De koning was ~ en wilde niets delen.||vrijgevig|gemeen,gulzig',
  'vaart|snelheid|De trein rijdt met grote ~ voorbij.|snelheid|',
  'zorgvuldig|heel precies en netjes|Ze plakt de foto ~ in haar boek.|nauwkeurig|slordig',
 ]);
 woordenschat(4,[
  'oorzaak|de reden waardoor iets gebeurt|De ~ van het ongeluk was het gladde wegdek.|reden|gevolg',
- 'gevolg|wat er gebeurt door iets anders|Een ~ van te laat naar bed gaan is dat je moe bent.||oorzaak',
+ 'gevolg|wat er gebeurt door iets anders|Je bent moe. Dat is een ~ van te laat naar bed gaan.||oorzaak',
  'beweren|iets zeggen alsof het zeker waar is|Mijn broer blijft ~ dat hij sneller kan zwemmen.||',
  'bewijs|iets waaruit blijkt dat iets waar is|De politie zoekt ~ tegen de dief.||',
  'ontdekken|iets vinden wat je nog niet wist|Onderzoekers hopen een nieuwe diersoort te ~.||',
@@ -4758,7 +4780,7 @@ woordenschat(4,[
  'overzicht|alles op een rijtje, zodat je het geheel ziet|Maak een ~ van wat je nodig hebt.||',
  'stijgen|omhoog gaan|Het vliegtuig begint te ~.||dalen',
  'afnemen|minder worden|De pijn zal snel ~.|verminderen|toenemen',
- 'eigenwijs|altijd denken dat je het zelf beter weet|Mijn ~ broertje luistert nooit naar goede raad.||',
+ 'eigenwijs|altijd denken dat je het zelf beter weet|Mijn broertje is ~ en luistert nooit naar goede raad.|||eigenzinnig',
  'gewoonte|iets wat je vaak op dezelfde manier doet|Tanden poetsen voor het slapen is een goede ~.||',
  'schaars|er is maar weinig van|In de woestijn is water ~.||overvloedig',
  'bewoner|iemand die ergens woont|Elke ~ van de flat kreeg een brief.||',
@@ -4767,11 +4789,11 @@ woordenschat(4,[
 ]);
 woordenschat(5,[
  'aanleiding|de gebeurtenis waardoor iets begint|De ruzie was de ~ voor een goed gesprek.||',
- 'betrouwbaar|je kunt erop rekenen dat het klopt of dat iemand doet wat hij zegt|Een goede vriend is ~.||onbetrouwbaar',
- 'doel|wat je wilt bereiken|Mijn ~ is om in het eerste team te spelen.||',
+ 'betrouwbaar|je kunt erop rekenen dat het klopt of dat iemand doet wat hij zegt|Een goede vriend houdt zich aan zijn woord. Hij is ~.||onbetrouwbaar',
+ 'doel|wat je wilt bereiken|Mijn ~ is om in het eerste team te spelen.|||droom',
  'toekomst|de tijd die nog moet komen|In de ~ wil ik dierenarts worden.||verleden',
  'gebeurtenis|iets wat er gebeurt|De opening van het zwembad was een grote ~ in het dorp.||',
- 'voldoende|genoeg|Neem ~ water mee op de wandeltocht.|genoeg|onvoldoende',
+ 'voldoende|genoeg|Neem ~ water mee op de wandeltocht.|genoeg|onvoldoende|veel',
  'onderzoek|zoeken naar antwoorden door goed te kijken, te meten of te vragen|Uit ~ blijkt dat lezen goed is voor je woordenschat.||',
  'bron|de plek waar informatie vandaan komt|Noem altijd de ~ van je informatie.||',
  'beïnvloeden|ervoor zorgen dat iets of iemand verandert|Reclame probeert ons te ~.||',
@@ -4780,7 +4802,7 @@ woordenschat(5,[
  'tijdelijk|maar voor een korte tijd|De weg is ~ afgesloten.||blijvend',
  'verschil|waarin twee dingen niet hetzelfde zijn|Zie jij het ~ tussen de twee tekeningen?||overeenkomst',
  'overeenkomst|waarin twee dingen hetzelfde zijn|Een ~: een kat en een leeuw hebben allebei snorharen.||verschil',
- 'zelfstandig|zonder hulp van anderen|Mijn zusje kan al ~ fietsen.||',
+ 'zelfstandig|zonder hulp van anderen|Mijn zusje kan al ~ fietsen.|||zelf',
  'vermoeden|een idee dat iets zo is, zonder dat je het zeker weet|De politie heeft een ~ wie de dader is.|||veronderstelling',
  'inwoner|iemand die in een plaats of land woont|Elke ~ van het dorp kreeg een uitnodiging.||',
  'opmerkelijk|zo bijzonder dat het opvalt|Het is ~ dat hij nooit ziek is.|opvallend|gewoon',
@@ -4802,7 +4824,7 @@ woordenschat(6,[
  'tegenstrijdig|het ene zegt het omgekeerde van het andere|De berichten over de wedstrijd waren ~.||',
  'waarschijnlijk|goed mogelijk, maar niet zeker|Het wordt morgen ~ droog.|vermoedelijk|onwaarschijnlijk',
  'ervaring|wat je hebt meegemaakt en waarvan je hebt geleerd|Met veel ~ los je een probleem sneller op.||',
- 'bezorgd|ongerust omdat er misschien iets mis is|Mijn moeder is ~ als ik laat thuiskom.|ongerust|gerust',
+ 'bezorgd|ongerust omdat er misschien iets mis is|Mijn moeder is ~ als ik laat thuiskom. Ze is bang dat er iets is gebeurd.|ongerust|gerust|bang',
  'tijdperk|een lange periode in de geschiedenis|In het ~ van de ridders bestonden er nog geen auto\'s.|||tijdvak',
  'verspreiden|over een groot gebied of onder veel mensen laten komen|Het nieuws begon zich snel te ~.||',
  'noodzakelijk|het moet echt, je kunt niet zonder|Water is ~ om te leven.|nodig|overbodig',
@@ -8328,7 +8350,7 @@ leesLeerdoelen();
       ld.pool.push(q) } };
 
   // ---------- W1.vorming: twee woorden worden één woord ----------
-  const SAMEN=[['regen','jas'],['boom','hut'],['zon','bril'],['ijs','beer'],['school','tas'],['brood','trommel'],['vuur','toren'],['kerst','boom'],['sneeuw','pop'],['hand','doek'],['bad','kamer'],['fiets','bel'],['tuin','hek'],['vis','kom'],['melk','fles'],['deur','bel'],['appel','taart'],['speel','tuin'],['boek','winkel'],['zand','kasteel'],['hoofd','pijn'],['dak','goot'],['kaas','plank'],['vlinder','net']];
+  const SAMEN=[['regen','jas'],['boom','hut'],['bloem','pot'],['ijs','beer'],['school','tas'],['brood','trommel'],['vuur','toren'],['kerst','boom'],['sneeuw','pop'],['hand','doek'],['bad','kamer'],['fiets','bel'],['tuin','hek'],['vis','kom'],['melk','fles'],['deur','bel'],['appel','taart'],['speel','tuin'],['boek','winkel'],['zand','kasteel'],['hoofd','pijn'],['dak','goot'],['kaas','plank'],['vlinder','net']];
   erbij('W1.vorming',SAMEN.map(([a,b])=>`Welk woord maak je van <b>${a}</b> + <b>${b}</b>?|${a}${b}|${b}${a}§Het eerste stukje komt vooraan: ${a} + ${b}.|${a} ${b}§Van twee woorden maak je één woord. Je schrijft het aan elkaar.|${a}§Er hoort nog ${b} bij: ${a} + ${b}.`));
 
   // ---------- W4.vorming: -baar, -loos, -heid ----------
@@ -10259,6 +10281,33 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
 ['Z9.betrekkelijk','Z7.hunhen'].forEach(id=>{ const ld=LD[id]; if(!ld) return;
   ld.alt=v=>String(v.goed||'').replace(/<[^>]*>/g,'').trim()==='wat'?['dat']:[];
 });
+// Andere goede antwoorden bij zelf typen (ronde 27-12, keuring 16). Regel: een goed antwoord mag nooit fout tellen.
+(function(){
+  const kaalT=x=>String(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+  // per leerdoel: goed antwoord -> ook goed
+  const WOORD={'W6.vorming':{keuze:['keus']},
+    'Z9.betrekkelijk':{waarin:['waar'],waarop:['waar'],waar:['waarin']}};   // het huis waar/waarin ik ben geboren (Taaladvies: allebei goed)
+  // zin verbeteren: de fout is ook op een andere goede manier weg
+  const ZIN={'Daarna aten we een ijsje.':['Daarna aten wij een ijsje.'],'Later op de dag gingen we zwemmen.':['Later op de dag gingen wij zwemmen.'],
+    'Omdat het regende, bleven we binnen.':['Omdat het regende, bleven wij binnen.'],'Dat heeft geen zin.':['Dat heeft geen nut.'],
+    'Ondanks de regen gingen we wandelen.':['Ondanks het regenen gingen we wandelen.'],
+    'Niemand twijfelt eraan dat het klimaat verandert.':['Niemand betwijfelt dat het klimaat verandert.'],
+    'Zowel de inhoud als de vorm schiet tekort.':['Zowel de inhoud als de vorm schieten tekort.']};
+  for(const ld of LDS){
+    const w=WOORD[ld.id], zin=ld.verbeter&&ld.dom==='Z';
+    if(!w&&!zin) continue;
+    const oud=ld.alt;
+    ld.alt=v=>{ const g=kaalT(v.goed), uit=(oud?oud(v):[]).concat(w&&w[g]||[]);
+      if(zin){ const z=[g].concat(ZIN[g]||[]);
+        z.forEach(x=>{ uit.push(x);
+          const k=x.replace(/, (omdat|doordat|als|toen|wanneer|terwijl)\b/g,' $1'); if(k!==x) uit.push(k);   // komma voor een bijzin mag weg (Taaladvies)
+        });
+        // de punt aan het eind is bij Zinnen niet waar het om gaat: zonder slotpunt telt ook goed
+        uit.slice().forEach(x=>{ if(/\.$/.test(x)) uit.push(x.slice(0,-1)) });
+      }
+      return uit.filter((x,i,a)=>x&&x!==g&&a.indexOf(x)===i) };
+  }
+})();
 
 // ===== Koppelen bij leerdoelen die alleen meerkeuze hadden (standaardroutine vraagvormen, 3-12-2026) =====
 // Alleen vaste patronen waarbij elk paar maar op één manier klopt:
@@ -11202,7 +11251,9 @@ function indienenRest(it,res){
 function hintMogelijk(it){ if(it.vorm==='sab') return !!(SES&&SES.soort==='oefen'&&Q&&Q.sabStapGoed&&it.bron!=='spiegel');   // verbetervraag: goede zin gekozen, verbetering nog niet goed: nog één poging (27-12)
   const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&(it.vorm==='open'||it.vorm==='schema')&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
 function hintTekst(it,res){
-  if(it.vorm==='sab') return `<p>Goed gezien: zin ${it.sab.fout+1} is fout. Maar je ${it.sab.vraag?'antwoord':'verbetering'} klopt nog niet. Lees de zin nog eens: wat is er niet waar?</p>`;
+  if(it.vorm==='sab'){ const sb=it.sab;   // keuring 16 K3/K4: in Taal en Engels gaat het om de vorm van het woord; groep 3-4 kort
+    if((it.niv||9)<=2) return `<p>Goed gezien. Lees de zin nog eens.</p>`;
+    return `<p>Goed gezien: zin ${sb.fout+1} is fout. Maar je ${sabEigen(sb)?'antwoord':'verbetering'} klopt nog niet. ${typeof sabRuim==='function'||sabEigen(sb)?'Lees de zin nog eens: wat is er niet waar?':'Kijk nog eens goed naar de spelling of de vorm van het woord.'}</p>` }
   const ld=LD[it.ld];
   if(res.fb&&res.mis&&res.mis!=='eenheid') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
   if(res.fb) return `<p>${res.fb}</p>`;
@@ -11229,7 +11280,7 @@ function toonFeedback(it,res){
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
     const zf=res.zeker===true&&it.bron!=='spiegel'?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
-    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?"":"."}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'&&uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)?`<p>${uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
+    fb.innerHTML=`<div class="fb fout"><b>${Q&&Q.sabKozenGoed?'Goed gekozen.':'Nog niet goed.'}</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?"":"."}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'&&uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)?`<p>${uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>${typeof filmNaFout==='function'?filmNaFout(it):''}`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
     let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)) }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
@@ -11322,14 +11373,19 @@ function zetRustig(aan){ S.rustig=aan; bewaar(false); hulpstandToepassen(); meld
 // Het telt als fout (de eerste poging telt); daarna de gewone feedback met het goede antwoord en een spiegelvraag.
 function sabKiesDrie(it,res){
   Q.sabKeuze=true; const sb=it.sab, kaal=t=>zonderHtml(String(t||'')).trim(), juist=kaal(sb.juist), fout=kaal(sb.stuk?sb.stuk.fout:sb.fw);
-  let ander=''; for(let n=1;n<12&&!ander;n++){ try{ const x=maakItem(it.ld,{vorm:'sab',trede:3,seed:it.seed+n*7919}); const j=x.sab&&kaal(x.sab.juist); if(j&&normTekst(j,{})!==normTekst(juist,{})&&normTekst(j,{})!==normTekst(fout,{})) ander=j }catch(e){} }
-  const opties=it.r.shuffle([juist,fout,ander].filter((x,i,l)=>x&&l.findIndex(y=>normTekst(y,{})===normTekst(x,{}))===i));
+  /* keuring 16 K1 (27-12): een derde keuze ook uit andere leerdoelen met een verbetervraag, eerst uit hetzelfde onderwerp.
+     Verschillen het goede en het foute antwoord alleen in hoofdletters (saturday/Saturday), dan hoofdlettergevoelig vergelijken. */
+  const sleutel=normTekst(juist,{})===normTekst(fout,{})?(x=>String(x).trim()):(x=>normTekst(x,{})), kan=j=>j&&j.split(' ').length<=6&&sleutel(j)!==sleutel(juist)&&sleutel(j)!==sleutel(fout)&&normTekst(j,{})!==normTekst(juist,{});
+  let ander=''; const romp=String(it.ld).replace(/[.\-_]?[^.\-_]*$/,''), lds=[it.ld].concat(Object.keys(LD).filter(k=>k!==it.ld&&LD[k].sab).sort((a,b)=>b.startsWith(romp)-a.startsWith(romp)));
+  for(const ld of lds.slice(0,25)){ for(let n=1;n<(ld===it.ld?12:3)&&!ander;n++){ try{ const x=maakItem(ld,{vorm:'sab',trede:3,seed:it.seed+n*7919}); const j=x.sab&&kaal(x.sab.juist); if(kan(j)) ander=j }catch(e){} } if(ander) break }
+  const opties=it.r.shuffle([juist,fout,ander].filter((x,i,l)=>x&&l.findIndex(y=>sleutel(y)===sleutel(x))===i));
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
-  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>Nog niet goed. Kies ${sb.vraag?'het goede antwoord':'de goede verbetering'} voor zin ${sb.fout+1}:</b><div class="sabkies">${opties.map((o,i)=>`<button type="button" class="optie" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>Nog niet goed. Kies ${sabEigen(sb)?'het goede antwoord':'de goede verbetering'} voor zin ${sb.fout+1}:</b><div class="sabkies">${opties.map((o,i)=>`<button type="button" class="optie" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
   $('#qknoppen').innerHTML='';
   $$('.sabkies>.optie').forEach(b=>b.addEventListener('click',()=>{ if(Q.sabGekozen) return; Q.sabGekozen=true; const o=opties[+b.dataset.i], goed=o===juist;
     $$('.sabkies>.optie').forEach((x,i)=>{ x.disabled=true; if(opties[i]===juist) x.classList.add('goed'); else if(x===b) x.classList.add('fout') });
-    res.fb=(goed?'Goed gekozen: dat is een goede verbetering. ':'Dat is niet de goede verbetering. ')+(res.fb||'');
+    Q.sabKozenGoed=goed;   // keuring 16 K2: na een goede keuze geen 'Nog niet goed' of 'klopt nog niet'
+    res.fb=goed?`Deze vraag komt later terug. ${sb.uitleg||''}`:`Dat is niet ${sabEigen(sb)?'het goede antwoord':'de goede verbetering'}. ${sabEigen(sb)?'Het goede antwoord':'De goede verbetering'} is <b>${esc(juist)}</b>. ${sb.uitleg||''}`;
     setTimeout(()=>indienenRest(it,res),goed?700:1100) })) }
 
 // ===== Thuis met ouderaccount (ouderabonnement) =====

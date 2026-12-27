@@ -155,6 +155,8 @@ jobs:
         run: node tools/rangcheck.js
       - name: Opdrachtvormcheck - opdracht past bij keuzes of invulvak
         run: node tools/opdrachtvormcheck.js
+      - name: Andersgoedtest - een ander goed antwoord telt niet fout
+        run: node tools/andersgoedtest.js
       - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
       - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
