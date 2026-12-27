@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'e69e73fa94';
+const BOUW = 'e9012691ef';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1032,7 +1032,7 @@ function maakItem(ldId,opt={}){
   }
   if(vorm==='faded2'&&!heeftInvulstap(ld,v)) vorm=ld.antw?'open':'mc';
   // het beslisschema hoort bij oefenen; in een toets of instaptoets wordt het een open vraag
-  if(vorm==='schema'&&(!ld.schema||!ld.antw||!['oefen','nieuw','onderhoud','herhaal'].includes(opt.bron||'oefen'))) vorm=ld.antw?'open':'mc';
+  if(vorm==='schema'&&(!ld.schema||!ld.antw||!['oefen','nieuw','onderhoud','herhaal','spiegel'].includes(opt.bron||'oefen'))) vorm=ld.antw?'open':'mc';
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
   if(ld.proef&&typeof proefGroep==='function'){ const a=proefGroep(ldId,ld.proef); if(a){ it.proef={[ld.proef]:a}; it.pi=v&&v.proefItem&&vorm!=='volgorde'&&vorm!=='koppel'?1:0 } }   /* werkvormen meten; bij volgorde of koppel geen plaatje */
   it.vraag = ld.vraag?ld.vraag(v):'';
@@ -1063,11 +1063,13 @@ function maakItem(ldId,opt={}){
   if(vorm==='tik') it.tik=schudTik(ld.tik(v),it.r);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; if(k.kop) it.kop=k.kop; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
-  if(vorm==='schema') it.schema=ld.schema(v).map(x=>{ const o=x.opties.map(o=>({t:o[0],goed:!!o[1],fb:o[2]||''})); return {vraag:x.vraag,opties:x.vast?o:it.r.shuffle(o)} });
+  if(vorm==='schema'){ const sc=ld.schema(v); if(!sc||!sc.length) it.vorm=ld.antw?'open':'mc'; }   // geen schema voor deze opgave: gewone vraag
+  if(it.vorm==='schema') it.schema=ld.schema(v).map(x=>{ const o=x.opties.map(o=>({t:o[0],goed:!!o[1],fb:o[2]||''})); return {vraag:x.vraag,opties:x.vast?o:it.r.shuffle(o)} });
   return it;
 }
 function heeftInvulstap(ld,v){ try{ return !!ld.stappen&&ld.stappen(v).some(s=>typeof s[1]==='string'&&s[1]!=='') }catch(e){ return false } }
-const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].antw?'open':(LD[it.ld].opties?'mc':null),bron});
+// spiegelvraag na een fout: met het beslisschema als het leerdoel er een heeft (stap voor stap de regel nog eens doorlopen)
+const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].schema&&LD[it.ld].antw&&bron==='spiegel'?'schema':LD[it.ld].antw?'open':(LD[it.ld].opties?'mc':null),bron});
 
 // ---------- tonen ----------
 // Korte leeropdracht (alle niveaus): bij een nieuw leerdoel eerst de uitleg met een uitgewerkt voorbeeld, daarna zelf proberen.
@@ -1337,7 +1339,7 @@ function uitwerkingHtml(it){
 function vormModel(){ return '' }
 function modelHtml(){ return '' }
 function andersHtml(it){
-  const ld=LD[it.ld]; if(!ld.anders) return `<p>${ld.uitleg}</p>`;
+  const ld=LD[it.ld]; if(!ld.anders) return typeof document!=='undefined'&&document.querySelector('#qbody .modelsteun')?'':`<p>${ld.uitleg}</p>`;   // de regel staat al boven de vraag: niet twee keer dezelfde tekst (melding Engels 27-12)
   const a=ld.anders(it.v); return `<p>${typeof a==='string'?a:a.tekst}</p>`;
 }
 // Zelfuitleg bij het uitgewerkte voorbeeld: "Iemand schrijft X. Welke fout is dat?" (uit fouten(v) van het leerdoel)
@@ -11225,7 +11227,7 @@ function indienen(zeker){
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
-  if(!res.goed&&!Q.hint&&hintMogelijk(it)) return toonHint(it,res);
+  if(!res.goed&&!Q.hint&&(hintMogelijk(it)||bijnaVorm(it,res))){ if(bijnaVorm(it,res)) res.zeker=null; return toonHint(it,res) }   // andere woordvorm: telt niet als zekere fout
   // verbetervraag: na een tweede foute verbetering kiest het kind uit drie verbeteringen (de eerste poging telt; 27-12)
   if(!res.goed&&it.vorm==='sab'&&Q.hint&&Q.sabStapGoed&&!Q.sabKeuze&&SES&&SES.soort==='oefen'&&it.sab) return sabKiesDrie(it,res);
   indienenRest(it,res);
@@ -11250,12 +11252,15 @@ function indienenRest(it,res){
 // opgave komt terug in de foutenbank. De itemanalyse gebruikt alleen de eerste poging.
 function hintMogelijk(it){ if(it.vorm==='sab') return !!(SES&&SES.soort==='oefen'&&Q&&Q.sabStapGoed&&it.bron!=='spiegel');   // verbetervraag: goede zin gekozen, verbetering nog niet goed: nog één poging (27-12)
   const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&(it.vorm==='open'||it.vorm==='schema')&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
+// Bijna goed: het goede woord in een andere vorm (fouten-regel met tag 'woordvorm', bijv. Engels winning/win). Nog één poging,
+// zonder 'bekende denkfout' en niet als zekere fout (melding Engels 27-12).
+function bijnaVorm(it,res){ return !!(res&&res.mis==='woordvorm'&&res.fb&&SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.bron!=='spiegel') }
 function hintTekst(it,res){
   if(it.vorm==='sab'){ const sb=it.sab;   // keuring 16 K3/K4: in Taal en Engels gaat het om de vorm van het woord; groep 3-4 kort
     if((it.niv||9)<=2) return `<p>Goed gezien. Lees de zin nog eens.</p>`;
     return `<p>Goed gezien: zin ${sb.fout+1} is fout. Maar je ${sabEigen(sb)?'antwoord':'verbetering'} klopt nog niet. ${typeof sabRuim==='function'||sabEigen(sb)?'Lees de zin nog eens: wat is er niet waar?':/^herschrijf\b/i.test(String(sb.vraag||''))?'Lees de zin nog eens: wat kan er beter?':'Kijk nog eens goed naar de spelling of de vorm van het woord.'}</p>` }
   const ld=LD[it.ld];
-  if(res.fb&&res.mis&&res.mis!=='eenheid') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
+  if(res.fb&&res.mis&&res.mis!=='eenheid'&&res.mis!=='woordvorm') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
   if(res.fb) return `<p>${res.fb}</p>`;
   let st=[]; try{ st=ld.stappen(it.v) }catch(e){}
   const eerste=st.find(x=>x&&x[0]); if(!eerste) return '';
@@ -11281,7 +11286,7 @@ function toonFeedback(it,res){
   } else {
     const zf=res.zeker===true&&it.bron!=='spiegel'&&!(Q&&Q.sabKozenGoed)?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>${Q&&Q.sabKozenGoed?'Goed gekozen.':'Nog niet goed.'}</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?"":"."}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'&&uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)?`<p>${uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
-      <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>${typeof filmNaFout==='function'?filmNaFout(it):''}`;
+      ${andersHtml(it)||uitwerkingHtml(it)?`<div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`:''}${typeof filmNaFout==='function'?filmNaFout(it):''}`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
     let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)) }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1' && !!sp && !(sp.vorm==='mc'&&tweeKeerMc());
