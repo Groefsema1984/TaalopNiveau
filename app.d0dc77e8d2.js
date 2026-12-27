@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'c1d3eb7a8a';
+const BOUW = 'd0dc77e8d2';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -941,10 +941,12 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
 // zelf getypt antwoord goed? Het goede antwoord, de andere goede antwoorden (ld.alt) en een getal in een andere schrijfwijze.
 // Een lidwoord (of "twee" bij een meervoud) vooraan is geen fout als er naar één woord gevraagd wordt: "de kip", "het deurtje" (ronde 27-12).
 // Getest door tools/andersgoedtest.js.
+const GEEN_LIDWOORD_WEG=new Set(['de','het','een','die','dat','deze','dit','wat','wie','welk','welke','waar','waarin','waarop','waarmee','waarover','hun','hen','zij','ze','wij','we','jij','je','u','hij','ik','mij','me','ons','onze','jouw','jullie','haar','hem','zijn','mijn']);
 function openGoed(it,gegeven,ld){
   const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
   if(tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag)) return true;
-  if(/\s/.test(String(it.antw).trim())) return false;
+  const a=String(it.antw).trim().toLowerCase();
+  if(/\s/.test(a)||GEEN_LIDWOORD_WEG.has(a)) return false;   // bij een lidwoord of voornaamwoord als antwoord ("het", "dat", "hun") telt het woord ervoor wel (keuring PR 174)
   const m=String(gegeven).trim().match(/^(de|het|een|'t|twee)\s+(\S+)$/i);
   return !!(m&&(m[1].toLowerCase()!=='twee'||/\btwee\b/i.test(zonderHtml(it.vraag)))&&tekstGelijk(m[2],alle,ld));
 }
@@ -4699,7 +4701,7 @@ woordenschat(1,[
  'boos|kwaad|Mama is ~ omdat ik de vaas brak.|kwaad|',
  'bang|je vindt iets eng|Mijn zusje is ~ in het donker.||dapper',
  'snel|met grote vaart|De haas rent heel ~.|vlug|langzaam|hard',
- 'zacht|fijn om aan te voelen, niet hard|De vacht van de kat is heel ~.||hard',
+ 'zacht|fijn om aan te voelen, niet hard|De vacht van de kat voelt heel ~.||hard',
  'nat|vol water|Na de regen is het gras ~.||droog',
  'vol|er kan niets meer bij|Mijn glas is ~.||leeg',
  'moe|je wilt graag rusten of slapen|Na het zwemmen ben ik erg ~.||uitgerust',
@@ -4711,7 +4713,7 @@ woordenschat(1,[
  'fluisteren|heel zacht praten|In de bibliotheek moet je ~.||schreeuwen',
  'springen|met je voeten van de grond omhoog gaan|De kikker kan ver ~.||',
  'lachen|geluid maken omdat iets grappig is|Om die grap moet ik ~.||huilen',
- 'dun|niet dik|Het papier is zo ~ dat je erdoorheen kunt kijken.||dik',
+ 'dun|niet dik|Je kijkt door het papier. Het is heel ~.||dik',
  'vies|niet schoon|Mijn handen zijn ~ van de modder.||schoon|vuil',
  'hoog|ver boven de grond|De toren is heel ~.||laag',
  'koud|niet warm|In de winter is het buiten ~.||warm',
@@ -4721,20 +4723,20 @@ woordenschat(2,[
  'eerlijk|je liegt niet en je speelt niet vals|Bij een spel moet je ~ zijn.||oneerlijk',
  'nieuwsgierig|je wilt graag iets weten|Ik ben ~ wat er in het pakje zit.|benieuwd|',
  'verlegen|je durft weinig te zeggen tegen anderen|Het nieuwe meisje is nog een beetje ~.||',
- 'buurman|de man die naast je woont|Onze ~ heeft een grote hond.|||buurvrouw',
+ 'buurman|de man die naast je woont|Onze ~ heeft een grote hond.|||buurvrouw,buurjongen,buurmeisje,broer',
  'wolk|een grijze of witte plek in de lucht|Er komt een donkere ~ aan.||',
  'pad|een smalle weg om op te lopen|We lopen over een ~ door het bos.||',
  'schuilen|ergens onder gaan staan tegen de regen|Bij de bushalte gaan we ~ voor de regen.||',
  'klimmen|met handen en voeten omhoog gaan|De jongen gaat in de boom ~.||',
  'bouwen|iets maken, zoals een huis of een hut|We gaan een hut ~ van takken.|maken|slopen',
- 'verstoppen|iets ergens neerleggen waar niemand het ziet|Ik ga de paaseieren ~ in de tuin.|||verbergen',
+ 'verstoppen|iets ergens neerleggen waar niemand het ziet|Ik ga de paaseieren ~, zodat niemand ze ziet.|||verbergen',
  'rij|mensen of dingen achter elkaar|Bij de kassa staat een lange ~.||',
  'stil|zonder geluid|Niemand praat. Het is ~ in de klas.|rustig|lawaaierig',
- 'smal|niet breed|De brug is zo ~ dat er maar één fiets over kan.||breed',
+ 'smal|niet breed|Er past maar één fiets op de brug. Hij is heel ~.||breed',
  'zwaar|met veel gewicht, moeilijk om op te tillen|De boodschappentas is ~.||licht',
  'vriendelijk|aardig en lief voor anderen|De juf helpt iedereen en is altijd ~.|aardig|onvriendelijk|vrolijk',
  'stal|een huis voor dieren op de boerderij|Het paard staat in de ~.||',
- 'dapper|je durft iets wat eng is|Het meisje was ~ en redde de kat uit de sloot.|moedig|bang',
+ 'dapper|je durft iets wat eng is|Het meisje was ~. Ze redde de kat uit de sloot.|moedig|bang',
  'beloning|iets wat je krijgt voor iets goeds|Als ~ krijgt de hond een koekje.||straf',
  'oud|al heel lang bestaan of geleefd|Mijn opa is al heel ~.||jong',
 ]);
@@ -4753,10 +4755,10 @@ woordenschat(3,[
  'behulpzaam|graag anderen helpen|Mijn broer helpt iedereen. Hij is altijd ~.||',
  'verzamelen|dingen bij elkaar brengen en bewaren|Ik vind het leuk om voetbalplaatjes te ~.||',
  'grens|de lijn waar een land of gebied ophoudt|Bij de ~ met Duitsland stoppen we even.||',
- 'kwetsbaar|snel kapot of gewond|Een pasgeboren vogeltje raakt snel gewond. Het is erg ~.||sterk',
+ 'kwetsbaar|snel kapot of gewond|Een pasgeboren vogeltje raakt snel gewond. Het is erg ~.||sterk|klein',
  'eenzaam|alleen zijn en je daar niet fijn bij voelen|Zonder vrienden voelt Tim zich ~.||',
  'ontsnappen|ergens uit weg weten te komen|De hamster probeert uit zijn kooi te ~.||',
- 'gierig|niet graag geld of spullen weggeven|De koning was ~ en wilde niets delen.||vrijgevig',
+ 'gierig|niet graag geld of spullen weggeven|De koning was ~ en wilde niets delen.||vrijgevig|gemeen,gulzig',
  'vaart|snelheid|De trein rijdt met grote ~ voorbij.|snelheid|',
  'zorgvuldig|heel precies en netjes|Ze plakt de foto ~ in haar boek.|nauwkeurig|slordig',
 ]);
@@ -4775,7 +4777,7 @@ woordenschat(4,[
  'overzicht|alles op een rijtje, zodat je het geheel ziet|Maak een ~ van wat je nodig hebt.||',
  'stijgen|omhoog gaan|Het vliegtuig begint te ~.||dalen',
  'afnemen|minder worden|De pijn zal snel ~.|verminderen|toenemen',
- 'eigenwijs|altijd denken dat je het zelf beter weet|Mijn broertje is ~ en luistert nooit naar goede raad.||',
+ 'eigenwijs|altijd denken dat je het zelf beter weet|Mijn broertje is ~ en luistert nooit naar goede raad.|||eigenzinnig',
  'gewoonte|iets wat je vaak op dezelfde manier doet|Tanden poetsen voor het slapen is een goede ~.||',
  'schaars|er is maar weinig van|In de woestijn is water ~.||overvloedig',
  'bewoner|iemand die ergens woont|Elke ~ van de flat kreeg een brief.||',

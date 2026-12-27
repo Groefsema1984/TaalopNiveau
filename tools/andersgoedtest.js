@@ -33,6 +33,10 @@ const GEVALLEN=[
   [['Z8.stijlfouten'],'Dat heeft geen zin.','',['Dat heeft geen nut.'],['Dat heeft geen nut zin.']],
   [['Z12.formuleren'],'Zowel de inhoud als de vorm schiet tekort.','',['Zowel de inhoud als de vorm schieten tekort.'],['Zowel de inhoud en de vorm schiet tekort.']],
   [['Z3.zinsbouw'],'Ik blijf thuis, omdat ik ziek ben.','',['Ik blijf thuis omdat ik ziek ben.','Ik blijf thuis, omdat ik ziek ben'],['Ik blijf thuis, omdat ik ben ziek.']],
+  [['W2.context'],'verstoppen','',['verbergen'],['verven','verzamelen']],
+  [['Z2.lidwoord'],'Het','',['Het'],['de Het','De']],
+  [['Z9.betrekkelijk'],'dat','',['dat'],['de dat','die']],
+  [['Z7.hunhen'],'hun','',['hun'],['de hun','hen']],
 ];
 let fout=0, getest=0;
 for(const [ids,antw,stuk,goed,mis] of GEVALLEN){

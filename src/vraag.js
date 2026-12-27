@@ -122,10 +122,12 @@ function vrijHerschreven(getypt,sb){ const woorden=x=>normTekst(zonderHtml(x),{}
 // zelf getypt antwoord goed? Het goede antwoord, de andere goede antwoorden (ld.alt) en een getal in een andere schrijfwijze.
 // Een lidwoord (of "twee" bij een meervoud) vooraan is geen fout als er naar één woord gevraagd wordt: "de kip", "het deurtje" (ronde 27-12).
 // Getest door tools/andersgoedtest.js.
+const GEEN_LIDWOORD_WEG=new Set(['de','het','een','die','dat','deze','dit','wat','wie','welk','welke','waar','waarin','waarop','waarmee','waarover','hun','hen','zij','ze','wij','we','jij','je','u','hij','ik','mij','me','ons','onze','jouw','jullie','haar','hem','zijn','mijn']);
 function openGoed(it,gegeven,ld){
   const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
   if(tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag)) return true;
-  if(/\s/.test(String(it.antw).trim())) return false;
+  const a=String(it.antw).trim().toLowerCase();
+  if(/\s/.test(a)||GEEN_LIDWOORD_WEG.has(a)) return false;   // bij een lidwoord of voornaamwoord als antwoord ("het", "dat", "hun") telt het woord ervoor wel (keuring PR 174)
   const m=String(gegeven).trim().match(/^(de|het|een|'t|twee)\s+(\S+)$/i);
   return !!(m&&(m[1].toLowerCase()!=='twee'||/\btwee\b/i.test(zonderHtml(it.vraag)))&&tekstGelijk(m[2],alle,ld));
 }
