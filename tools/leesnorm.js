@@ -18,7 +18,7 @@ const {LDS,maakItem}=ctx;
 const NORM={1:8,2:8,3:12,4:12,5:15,6:15}, N=+(process.env.LEESNORM_N||300), basisPad=path.join(__dirname,'leesnorm-basis.txt');
 const txt=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&[a-z#0-9]+;/g,'x').replace(/\s+/g,' ').trim();
 // zinnen: knip na . ! ? ; ook na : als daarna een hoofdletter komt (dan is het een nieuwe zin)
-const zinnen=s=>String(s||'').replace(/<\/(div|p|li|h\d)>|<br\s*\/?>/gi,'\n').split('\n').map(txt).join('\n').split(/\n+|\s\/\s|(?<=[.!?…]["”]?)\s+|(?<=:)\s+(?=[A-Z"„“])/).map(z=>z.trim()).filter(Boolean);
+const zinnen=s=>String(s||'').replace(/<\/(div|p|li|h\d)>|<br\s*\/?>/gi,'\n').split('\n').map(txt).join('\n').split(/\n+|\s\/\s|(?<=[.!?]["”]?)\s+|(?<=…["”]?)\s+(?=[A-Z"„“])|(?<=:)\s+(?=[A-Z"„“])/).map(z=>z.trim()).filter(Boolean);
 const woorden=z=>z.replace(/[„"“”'‘’()…]/g,' ').split(/\s+/).filter(w=>/[A-Za-zÀ-ÿ0-9]/.test(w)).length;
 const basis={}; if(fs.existsSync(basisPad)) fs.readFileSync(basisPad,'utf8').split('\n').forEach(r=>{ const m=r.match(/^(\S+)\s+(\d+)/); if(m) basis[m[1]]=+m[2] });
 const uit={}, perNiv={}, verklapt=[];

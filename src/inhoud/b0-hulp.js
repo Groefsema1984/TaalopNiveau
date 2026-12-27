@@ -183,7 +183,10 @@ function woordenschat(niv,regels){
     gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w',99).filter(w=>w[0].toLowerCase()!==e.w[0].toLowerCase()).slice(0,3)} },   // geen afleider met dezelfde beginletter: die kan ook passen (vol/vies)
     vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}`,
     opties:v=>[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${w}" past hier niet. Kijk naar de betekenis van de hele zin.`,'woord'])),
-    antw:v=>v.e.w, alt:v=>[v.e.syn].concat(v.e.niet).filter(x=>x&&x[0]===v.e.w[0]&&!/\s/.test(x)),   // ander goed woord met dezelfde beginletter (tijdperk/tijdvak) telt ook goed
+    antw:v=>v.e.w, alt:v=>{ const w=[v.e.w].concat([v.e.syn].concat(v.e.niet).filter(x=>x&&x[0]===v.e.w[0]&&!/\s/.test(x)));   // ander goed woord met dezelfde beginletter (tijdperk/tijdvak) telt ook goed
+      // ronde 27-12: de beginletter staat er al, dus alleen de rest typen telt ook goed; woordenschat is geen spelling, dus zonder trema/accent ook goed
+      const zonderTeken=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      return w.slice(1).concat(w.map(x=>x.slice(1)).filter(x=>x.length>=2)).concat(w.map(zonderTeken).filter(x=>!w.includes(x))) },
     fouten:v=>v.f.map(w=>[w,`"${w}" past hier niet. Het goede woord betekent: ${HB(v.e.bet)}.`,'woord']),
     goedUitleg:v=>`${esc(v.e.w)}: ${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
