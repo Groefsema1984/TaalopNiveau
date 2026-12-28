@@ -94,9 +94,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await c3.close(); delete props.MASTER_CODE;
   // uitbreiding: luisteren (voorgelezen, alleen oefenen), schema's en spreken
   ok(await p.evaluate(()=>{ for(let n=1;n<=12;n++) for(const d of ['L','W','S','Z']) if(toetsLds(n,d).some(l=>l.oefen)) return false; return LDS.filter(l=>l.sub==='luisteren').length===12 }),'luisteren: 12 leerdoelen, nooit in instaptoets of niveautoets');
-  await p.evaluate(()=>{ window._gesproken=[]; spreek=t=>window._gesproken.push(t); startOefen({modus:'ld',ld:'L6.luisteren',niv:6}) }); await p.waitForTimeout(700);
+  await p.evaluate(()=>{ window._gesproken=[]; spreek=t=>window._gesproken.push(t); /* geen vorige ronde: anders kan de motor eerst een tussenvraag van een ander leerdoel geven (nooit 3x meerkeuze, leerroute 28-12) */ SES=null; startOefen({modus:'ld',ld:'L6.luisteren',niv:6}) }); await p.waitForTimeout(700);
   ok(await p.evaluate(()=>!!document.querySelector('.dicteeknop')&&!document.querySelector('#qbody .leestekst')&&window._gesproken.length===1&&window._gesproken[0].length>100),'luisteren: fragment wordt voorgelezen, tekst niet in beeld');
-  await p.evaluate(()=>{ startOefen({modus:'ld',ld:'L5.schema',niv:5}) }); await p.waitForTimeout(400);
+  await p.evaluate(()=>{ SES=null; startOefen({modus:'ld',ld:'L5.schema',niv:5}) }); await p.waitForTimeout(400);
   ok(await p.evaluate(()=>!!document.querySelector('#qbody .leestekst table, #qbody .leestekst .staaf')),'schema: tabel of grafiek staat in beeld');
   // instaptoets: 20 vragen uit alle vier domeinen, elke vraag wordt getoond; alles goed = omhoog, alles fout = laagste niveau
   const instap=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit=[];
