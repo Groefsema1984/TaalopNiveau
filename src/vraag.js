@@ -523,7 +523,16 @@ function nakijk(){
 }
 // Taal: een tikfout telt alleen goed bij Woordenschat en Lezen, en nooit bij ld.spelStreng (leerroute 28-12). Zelfde naam als in N&T, Burg en Gesch (overtiktest).
 const TAAL_TIKFOUT_DOM=['L','W'];
-function tikfoutGoed(g,a){ return bijnaGoed(g,a) }
+// Een tikfout telt alleen goed als het getypte woord zelf geen ander bestaand woord uit de app is ("band" bij "bang", "hoop" bij
+// "hoog"): bij woordenschat is juist dat de verwarring die je wilt zien (keuring 16, Taal PR 188). De woordenset komt één keer uit alle
+// teksten van de leerdoelen en uit gemaakte antwoorden (~70 ms, pas bij de eerste bijna-goede poging).
+let TAAL_WOORDSET=null;
+function taalWoordset(){ if(TAAL_WOORDSET) return TAAL_WOORDSET; const set=new Set(), voeg=t=>{ for(const w of String(t).toLowerCase().split(/[^a-zà-ÿ]+/)) if(w.length>=3) set.add(w) };
+  const loop=(o,d)=>{ if(d>6||o==null) return; if(typeof o==='string') voeg(o); else if(Array.isArray(o)) o.forEach(x=>loop(x,d+1)); else if(typeof o==='object') for(const k in o) loop(o[k],d+1) };
+  loop(LD,0); for(const k of Object.keys(LD)) for(let i=1;i<=12;i++){ try{ voeg(maakItem(k,{vorm:'open',trede:3,seed:i*7919}).antw) }catch(e){} }
+  return TAAL_WOORDSET=set }
+function tikfoutGoed(g,a){ if(!bijnaGoed(g,a)) return false; const ws=taalWoordset(), aw=new Set(normTekst(a).split(' '));
+  return !normTekst(g).split(' ').some(w=>!aw.has(w)&&ws.has(w)) }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
   let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }

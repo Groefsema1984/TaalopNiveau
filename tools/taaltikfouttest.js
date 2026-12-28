@@ -15,7 +15,10 @@ const POORT = process.env.POORT || 8793;
       let res; try { res = nakijk() } catch (e) { document.querySelector('#antw').remove(); continue } document.querySelector('#antw').remove();
       if (ld.spelStreng || !TAAL_TIKFOUT_DOM.includes(ld.dom)) { uit.streng++; if (res.goed) { uit.strengGoed++; uit.voorbeeld = k + ': ' + tik } } else { uit.mag++; if (res.goed && res.spelling) uit.magGoed++ } }
     return uit });
-  ok(r.mag >= 10 && r.magGoed / r.mag >= .9, `Woordenschat en Lezen: tikfout telt goed (${r.magGoed} van ${r.mag})`);
+  const echt = await p.evaluate(() => [['band','bang'],['hoop','hoog'],['rand','rang'],['bamg','bang'],['hooh','hoog']].map(([g, a]) => tikfoutGoed(g, a)));
+  ok(!echt[0] && !echt[1] && !echt[2], 'ander bestaand woord (band bij bang, hoop bij hoog, rand bij rang) telt niet als tikfout: ' + echt.slice(0, 3));
+  ok(echt[3] && echt[4], 'gewone tikfout (bamg, hooh) telt wel: ' + echt.slice(3));
+  ok(r.mag >= 10 && r.magGoed / r.mag >= .8, `Woordenschat en Lezen: tikfout telt goed (${r.magGoed} van ${r.mag})`);
   ok(r.streng >= 10 && r.strengGoed === 0, `spelStreng, Spelling en Grammatica: tikfout telt fout (${r.streng} gecontroleerd${r.voorbeeld ? ', toch goed: ' + r.voorbeeld : ''})`);
   await b.close(); console.log(fout ? fout + ' fout(en)' : 'Tikfout per domein klopt'); process.exit(fout ? 1 : 0);
 })();
