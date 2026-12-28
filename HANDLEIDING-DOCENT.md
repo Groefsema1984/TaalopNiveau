@@ -25,7 +25,7 @@ eindniveau vmbo (2F), niveau 11 eindniveau havo (3F), niveau 12 eindniveau vwo (
 ## Voor leerlingen
 1. Open de app op de iPad (tip: Deel › Zet op beginscherm). Kies "Nieuw account", vul je naam in en kies je groep of klas. Schrijf je
    **leerling-ID** en **herstelcode** op.
-2. Maak de **instaptoets** (20 opgaven, past zich aan). Daarna oefen je met **Verder oefenen**; bij elk antwoord kies je **Zeker** of **Gok**.
+2. Maak de **instaptoets** (20 opgaven, past zich aan). Daarna oefen je met **Verder oefenen**; bij elk antwoord kies je **Zeker** of **Twijfel**.
 3. Staan alle vier domeinen op 80%, dan gaat de **taaltoets** voor het volgende niveau open.
 4. **Taalflits (2 minuten):** snel woordbeelden en werkwoordvormen herkennen. Goed als start van de les.
 5. **Regelkaart:** aan te zetten bij Account. Tijdens het oefenen staan de spellingregels dan bij de hand (handig bij dyslexie).

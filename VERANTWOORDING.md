@@ -49,7 +49,7 @@ De motor is dezelfde als die van Rekenen op Niveau (zie [../VERANTWOORDING.md](.
 
 ## Algemene leerprincipes (zoals in Rekenen op Niveau)
 Ophaaloefening (retrieval practice), gespreide herhaling, uitgewerkte voorbeelden met afnemende ondersteuning (fading), interleaving van
-verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Gok om overmoedige fouten zichtbaar te maken.
+verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Twijfel om overmoedige fouten zichtbaar te maken.
 
 ## Wat de app (nog) niet kan claimen
 - De niveaus en toetsen zijn nog **niet geijkt** op een normgroep of vergeleken met de doorstroomtoets; een gehaald niveau is een indicatie.
