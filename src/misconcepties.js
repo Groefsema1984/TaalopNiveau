@@ -35,6 +35,7 @@ const MISCONCEPTIES = [
    tip:'Laat de zin hardop lezen en vragen: kan het korter? Waar verwijst dit woord naar? Klopt enkelvoud of meervoud met het onderwerp?'},
 ];
 function misTag(fb,tag){
+  if(tag==='woordvorm') return 'Woordvorm (betekenis goed)';   // geen spelling: het woord klopt, de vorm niet
   if(tag){ const m=MISCONCEPTIES.find(x=>x.id===tag); if(m) return m.naam }
   const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase(); if(!t.trim()) return '';
   const m=MISCONCEPTIES.find(x=>x.re.test(t)); return m?m.naam:'Overige denkfout';
