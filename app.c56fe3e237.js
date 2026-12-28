@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '226afd4738';
+const BOUW = 'c56fe3e237';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -10044,7 +10044,7 @@ function leesMeeKlaar(){
   const k=$('#lmKlaar'); if(k){ const p=document.createElement('p'); p.className='lmgoed'; p.textContent='Goed gedaan! Beantwoord nu de vraag.'; k.replaceWith(p) }
   const v=$('#lmRest .vraag'); if(v){ v.setAttribute('tabindex','-1'); try{ v.focus() }catch(e){} }
 }
-// Zeker en Gok verschijnen pas na het hardop lezen. naRender staat in ui.js (verderop in de bundel; ontbreekt in de controletools).
+// Zeker en Twijfel verschijnen pas na het hardop lezen. naRender staat in ui.js (verderop in de bundel; ontbreekt in de controletools).
 const _naRenderLm=typeof naRender==='function'?naRender:null;
 if(_naRenderLm) naRender=function(){ const r=_naRenderLm.apply(this,arguments); const rest=$('#lmRest'); if(rest&&rest.hidden) $$('.zekerknop,.gokknop').forEach(b=>b.style.display='none'); return r };
 // Het vangnet in ui.js (rendertGoed) kijkt of de keuzes zichtbaar zijn. Bij Lees mee staan ze nog verborgen tot na het hardop lezen:
@@ -11263,7 +11263,7 @@ function opgaveOverslaan(){
   if(SES.soort==='instap') SES.blok[SES.bi]=nieuw; else if(SES.items) SES.items[SES.i]=nieuw;
   setTimeout(()=>toonItem(nieuw),0);
 }
-// Enter is geen keuze: de leerling kiest zelf Zeker of Gok (anders klopt "Zeker én fout" niet)
+// Enter is geen keuze: de leerling kiest zelf Zeker of Twijfel (anders klopt "Zeker én fout" niet)
 function enterGedrukt(){
   if(!Q||Q.klaar) return; if(Q.it.vorm==='faded1'||Q.it.vorm==='v3'||Q.it.vorm==='opdracht') return;
   const k=$$('.zekerknop,.gokknop'); k.forEach(b=>{ b.classList.toggle('pols',false); void b.offsetWidth; b.classList.add('pols') }); if(k[0]) k[0].focus();
@@ -11462,9 +11462,12 @@ function sabKiesDrie(it,res){
     res.fb=goed?`Deze vraag komt later terug. ${sb.uitleg||''}`:`Dat is niet ${sabEigen(sb)?'het goede antwoord':'de goede verbetering'}. ${sabEigen(sb)?'Het goede antwoord':'De goede verbetering'} is <b>${esc(juist)}</b>. ${sb.uitleg||''}`;
     setTimeout(()=>indienenRest(it,res),goed?700:1100) })) }
 // Zeker en Twijfel (Sander 28-12): bij de allereerste vraag met deze knoppen staat één keer de uitleg erbij. Daarna hoort het kind hem bij voorlezen.
-function twijfelUitleg(it){ if(it.vorm==='faded1'||it.vorm==='v3'||S.twijfelUitleg) return ''; S.twijfelUitleg=1;
+function twijfelUitleg(it){ if(it.vorm==='faded1'||it.vorm==='v3'||S.twijfelUitleg) return '';
+  // pas onthouden als de knoppen echt in beeld staan; anders de uitleg weer weghalen (keuring 16)
+  setTimeout(()=>{ const g=document.querySelector('.gokknop'); if(g&&g.offsetParent!==null){ S.twijfelUitleg=1; try{ bewaar() }catch(e){} } else { const p=document.querySelector('.twijfeluitleg'); if(p) p.remove() } },60);
   return '<p class="zacht klein nietlezen nietvoorlezen twijfeluitleg" style="margin-top:12px">Weet je het niet zeker? Kies dan <b>? Twijfel</b>.</p>' }
-function twijfelVoorlees(){ return document.querySelector('.gokknop:not([disabled])')?' Weet je het niet zeker? Kies dan Twijfel.':'' }
+// alleen bij de eerste 3 vragen van een ronde, anders wordt het voorlezen lang en saai (keuring 16)
+function twijfelVoorlees(){ return document.querySelector('.gokknop:not([disabled])')&&typeof SES!=='undefined'&&SES&&(SES.i||0)<3?' Weet je het niet zeker? Kies dan Twijfel.':'' }
 
 // ===== Thuis met ouderaccount (ouderabonnement) =====
 // De ouder maakt op op-niveau.nl (account) een koppelcode. Op het apparaat van het kind vult het kind (of de ouder) die code in,
@@ -12220,7 +12223,7 @@ function instapAntwoord(res){
   const it=Q.it; SES.log.push({niv:it.instapK!=null?it.instapK:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker,it,res}); SES.res.push(res.goed); SES.i++;
   if(SES.jong){ const J=SES.jong;
     // groep 3-4: omhoog na 3x zeker goed op rij (4x op rij als het naar boven de eigen groep gaat), nooit boven het plafond;
-    // omlaag na 2 fouten op rij. Gok-goed telt niet mee en breekt beide reeksen (op rij = zonder iets ertussen).
+    // omlaag na 2 fouten op rij. Twijfel-goed telt niet mee en breekt beide reeksen (op rij = zonder iets ertussen).
     if(res.goed&&res.zeker!==false){ J.fout=0; SES.reeks++; const nodig=SES.k>=J.eigen?4:3; if(SES.reeks>=nodig&&SES.k<instapPlafond(J)){ SES.k++; SES.reeks=0 } }
     else if(!res.goed){ SES.reeks=0; J.fout++; if(J.fout>=2&&SES.k>instapLaagste()){ SES.k--; J.fout=0 } }
     else { SES.reeks=0; J.fout=0 } }
