@@ -64,7 +64,7 @@ L({id:'W0.groep',niv:1,begin:true,dom:'W',sub:'betekenis',naam:'Welk plaatje hoo
     return t==='is'?{t,g,mv,goed:r.pick(lijst),f:[r.pick(ander[2]),r.pick(ander2[2])]}:{t,g,mv,goed:r.pick(ander[2]),f:r.shuffle(lijst).slice(0,3)} },
   vraag:v=>v.t==='is'?`Welk plaatje is ${v.g}?`:`Welk plaatje hoort er niet bij?`,
   opties:v=>[[EMO(v.goed[0])+' '+v.goed[1],true]].concat(v.f.map(x=>[EMO(x[0])+' '+x[1],false,v.t==='is'?`${x[1][0].toUpperCase()+x[1].slice(1)} hoort er niet bij.`:`Ook ${x[1]} is ${v.g}.`,'betekenis'])),
-  goedUitleg:v=>v.t==='is'?`Goed: ${v.goed[1]} hoort bij ${v.mv}.`:`Goed: de andere zijn ${v.mv}. ${v.goed[1][0].toUpperCase()+v.goed[1].slice(1)} hoort daar niet bij.`
+  goedUitleg:v=>v.t==='is'?`Goed! ${v.goed[1][0].toUpperCase()+v.goed[1].slice(1)} hoort bij ${v.mv}.`:`Goed! De andere zijn ${v.mv}. ${v.goed[1][0].toUpperCase()+v.goed[1].slice(1)} hoort daar niet bij.`
 });
 // Welke klank hoor je vooraan? hoort ook bij het begin van groep 3
 if(LD['S1.beginklank']) LD['S1.beginklank'].begin=true;

@@ -6,7 +6,7 @@
 
 P({id:'Z4.samendenken',niv:4,dom:'Z',sub:'mondeling',naam:'Samen denken in een gesprek',kdExtra:['4B'],
   uitleg:'In een groepje los je samen iets op. Dan is het belangrijk dat iedereen zijn idee zegt en uitlegt waarom. Je luistert naar elkaar en vraagt door. Samen kies je de beste aanpak.'},[
- 'uitleg:Samen denken doe je zo: zeg je idee, leg uit waarom, luister naar de ander en kies samen.',
+ 'uitleg:Samen denken doe je zo. Zeg je idee en leg uit waarom. Luister naar de ander en kies samen.',
  'Je groepje moet een poster maken. Wat doe je eerst?|samen bespreken wat er op de poster komt|meteen gaan tekenen§Dan weet niemand wat de anderen willen.|alleen je eigen plan uitvoeren zonder iets te vragen§Een poster maak je samen, dus je overlegt eerst.|wachten tot de juf het zegt§Je groepje kan zelf beginnen met overleggen.',
  'Sam zegt: "Ik denk dat we beter klein kunnen beginnen." Wat is een goede reactie?|Waarom denk je dat?|Nee, dat is dom.§Zo stop je het gesprek. Vraag liever door.|Ik wil iets anders.§Je zegt niet waarom, en je luistert niet naar Sam.|Oké, maakt niet uit.§Dan denk je niet echt mee.',
  'Wat betekent <i>doorvragen</i>?|nog een vraag stellen om het beter te begrijpen|steeds dezelfde vraag herhalen§Dan leer je niets nieuws.|iemand onderbreken§Dan laat je de ander niet uitpraten.|zelf alvast het antwoord geven voordat de ander iets zegt§Dan hoor je niet wat de ander denkt.',

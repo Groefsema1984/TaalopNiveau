@@ -35,6 +35,8 @@ jobs:
         run: node tools/woordvormmotortest.js
       - name: Zeker en Twijfel (geen Gok meer, uitleg en voorlezen)
         run: node tools/twijfeltest.js
+      - name: Leerroute (instapplaatsing, plaatsingscontrole, zwak/sterk kind, Vooruit)
+        run: node tools/leerroutetest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
@@ -168,6 +170,8 @@ jobs:
         run: node tools/opdrachtvormcheck.js
       - name: Andersgoedtest - een ander goed antwoord telt niet fout
         run: node tools/andersgoedtest.js
+      - name: Woordenschat-keuzes niet op te lossen met de beginletter, S12 met de zin erbij
+        run: node tools/keuzevormtest.js
       - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
       - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
