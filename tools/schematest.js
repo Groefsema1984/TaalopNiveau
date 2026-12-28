@@ -63,7 +63,15 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>!JSON.stringify(S).includes('dag zonder huiswerk')&&!JSON.stringify(localStorage).includes('dag zonder huiswerk')),'de tekst van het kind wordt nergens bewaard');
   ok(await p.evaluate(()=>/hoofdletter/.test(opdrAppCheck('ik ga naar school. daarna ga ik spelen.',{check:['Ik gebruik volgordewoorden.'],min:5}))&&/eerst/.test(opdrAppCheck('Ik ga naar school. Ik speel.',{check:['Ik gebruik volgordewoorden, zoals eerst en daarna.'],min:3}))),'de check ziet ontbrekende hoofdletters en volgordewoorden');
   // 28-12 (Sander): bovenaan welke onderdelen erin moeten, een planvakje per onderdeel; "daarom" telt als conclusiewoord
-  ok(await p.evaluate(()=>{ const n=Q.it.opdr.check.length; return document.querySelectorAll('.opdrkaart li').length===n&&document.querySelectorAll('.planveld').length===Q.it.opdr.check.filter(c=>!OPDR_VORM.test(c)).length }),'schrijfopdracht: onderdelen bovenaan en een planvakje per onderdeel');
+  ok(await p.evaluate(()=>{ const kp=opdrKaartPlan(Q.it.opdr,Q.it.ld); return kp.kaart.length>0&&document.querySelectorAll('.opdrkaart li').length===kp.kaart.length&&document.querySelectorAll('.planveld').length===kp.plan.length }),'schrijfopdracht: onderdelen bovenaan en een planvakje per onderdeel');
+  ok(await p.evaluate(()=>{ const mis=[]; for(const id in OPDR_TAKEN){ const kort=/^Z[34]\./.test(id)||/spreek/.test(id); for(const o of OPDR_TAKEN[id]){
+      if(kort) opdrDelen(o).forEach(d=>{ if(!(d in PLAN_LABEL)) mis.push(d) });
+      const kp=opdrKaartPlan(o,id); if(!kp.plan.length) mis.push('leeg plan '+id);
+      if(kort) kp.kaart.concat(kp.plan).forEach(l=>{ if(l.split(/\s+/).length>8) mis.push('te lang: '+l) });
+      if(o.soort==='spreek') kp.plan.forEach(l=>{ if(/^Ik (bleef|praatte|sprak|gaf|zei|vertelde)\b/.test(l)) mis.push('verleden tijd: '+l) }) } }
+    if(mis.length) console.log(mis.slice(0,10)); return !mis.length }),'schrijfopdracht groep 3-4 en spreken: korte labels (max 8 woorden) op de kaart en in het plan');
+  ok(await p.evaluate(()=>{ const o=OPDR_TAKEN['Z11.schrijfopdracht'].concat(OPDR_TAKEN['Z9.schrijfopdracht']).find(o=>o.check.some(c=>/sterke en zwakke punten|positieve en negatieve punten/.test(c)));
+    return !o||opdrKaartPlan(o,'Z11.schrijfopdracht').plan.some(l=>/punten/.test(l)) }),'"sterke en zwakke punten" is inhoud en staat in het plan');
   ok(await p.evaluate(()=>{ const o={check:['Ik eindig met een conclusie, bijvoorbeeld met "daarom".'],min:5};
     return !/daarom|kortom/.test(opdrAppCheck('Het regent vandaag. Daarom blijf ik binnen.',o))&&/daarom/.test(opdrAppCheck('Het regent vandaag. Ik blijf binnen.',o)) }),'check van de app: "daarom" telt als conclusie, en de app noemt het woord uit de checklist');
   ok(await p.evaluate(()=>{ const e=$('#eigen'); e.disabled=false; e.value='Het regent. dus ik blijf binnen.'; opdrTel(); const a=$('#opdrApp').innerText; e.value='Het regent. Dus ik blijf binnen.'; opdrTel(); return /hoofdletter/.test(a)&&!/hoofdletter/.test($('#opdrApp').innerText) }),'check van de app volgt de tekst na verbeteren');

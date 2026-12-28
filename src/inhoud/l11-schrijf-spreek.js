@@ -31,7 +31,7 @@ TREDE_LABEL.opdracht='Zelf schrijven of spreken';
 const _itemHtmlOpdr=itemHtml;
 itemHtml=function(it){
   if(it.vorm!=='opdracht') return _itemHtmlOpdr(it);
-  const o=it.opdr, spreek=o.soort==='spreek', delen=opdrDelen(o), planDelen=delen.filter(d=>!OPDR_VORM.test(d)).length?delen.filter(d=>!OPDR_VORM.test(d)):delen;
+  const o=it.opdr, spreek=o.soort==='spreek', {kaart:delen,plan:planDelen}=opdrKaartPlan(o,it.ld);
   // duidelijke opdracht (Sander 28-12): bovenaan wat je maakt en welke onderdelen erin moeten; het voorbeeld mag je als hulp
   // gebruiken; het plan heeft een vakje per onderdeel, zodat het plan meteen de opbouw van je tekst is
   return `<div class="vraag">${o.taak}</div>
@@ -71,7 +71,18 @@ function opdrTel(){ const t=$('#eigen'), n=$('#opdrTel'); if(t&&n){ const k=zcWo
   const app=$('#opdrApp'); if(t&&app&&app.innerHTML&&Q&&Q.it&&Q.it.opdr&&Q.it.opdr.soort!=='spreek') app.innerHTML=opdrAppCheck((t.value||'').trim(),Q.it.opdr) }
 // de onderdelen van een opdracht = de punten van de checklist, zonder opmaak en slotpunt
 // punten over de vorm (hoofdletters, punten, spelling, nalezen) horen niet in het plan, wel in de checklist
-const OPDR_VORM=/hoofdletter|leesteken|\bpunt(en)?\b|spelling|spelfout|komma|nalezen|lees .*\bna\b|hardop|overbodige|schrap/i;
+const OPDR_VORM=/hoofdletter|leesteken|eindigt met een punt|dubbele punt|spelling|spelfout|komma|nalezen|lees .*\bna\b|hardop|overbodige|schrap/i;
+// kaart en plan: groep 3-4 en spreken krijgen korte labels (PLAN_LABEL, l11f); anders de hele zin, vormpunten niet in het plan
+function opdrKaartPlan(o,ldId){
+  const delen=opdrDelen(o), kort=o.soort==='spreek'||/^Z[34]\./.test(String(ldId||''));
+  if(kort&&delen.every(d=>typeof PLAN_LABEL!=='undefined'&&d in PLAN_LABEL)){
+    const lab=delen.flatMap(d=>String(PLAN_LABEL[d]).split('|')).filter(Boolean), kaart=[...new Set(lab.map(l=>l.replace(/^~/,'')))];
+    const plan=[...new Set(lab.filter(l=>l[0]!=='~'))];
+    return {kaart,plan:plan.length?plan:kaart};
+  }
+  const plan=delen.filter(d=>!OPDR_VORM.test(d));
+  return {kaart:delen,plan:plan.length?plan:delen};
+}
 function opdrDelen(o){ return (o.check||[]).map(c=>String(c).replace(/<[^>]+>/g,'').replace(/[.!?]$/,'')) }
 // Gratis check door de app (gedeelde zelfcheck van Op Niveau): lengte, signaalwoorden en hoofdletters/punten.
 // Telt nooit mee voor het niveau; de tekst wordt niet bewaard of verstuurd (alleen hier op het scherm gelezen).
