@@ -580,6 +580,8 @@ body.filmopen{overflow:hidden}
 /* schrijfopdracht in stappen: plannen, schrijven, nakijken (ronde 9) */
 .opdrstap{margin:10px 0;font-size:16px}
 .opdrstap textarea{margin-top:6px}
+.opdrkaart{margin:10px 0;font-size:16px}.opdrkaart ol{margin:6px 0 0;padding-left:22px}.opdrkaart li{margin:3px 0}
+.planrij{display:block;margin-top:8px}.planrij span{display:block;font-size:15px;margin-bottom:3px}.planrij input{width:100%;box-sizing:border-box}
 .terugblik{margin-top:14px;padding:12px 14px;border:2px solid var(--lijn);border-radius:12px}
 .terugblik input{width:100%;margin-top:6px}
 .vglstap{margin:8px 0 14px;padding:12px 14px;border:2px solid var(--lijn);border-radius:12px}
