@@ -40,7 +40,8 @@ ok(/\(S\.rec\|\|\[\]\)\.slice\(-2\)\.join\(''\)==='11'/.test(ad),'2 keer goed op
 ok(/domB\(niv,doms\[0\]\)>=DREMPEL&&Math\.random\(\)<\.3/.test(ad)&&/it\.vooruit=true/.test(ad)&&/Vooruit · alvast een stapje verder/.test(ui),'Vooruit: 30% kans op niveau+1 in een domein op 80%, met label');
 ok(/it\.niv===S\.niv&&it\.trede===3&&it\.bron!=='spiegel'/.test(ad),'Vooruit-opgaven tellen niet mee voor het niveau (alleen eigen niveau in S.rec)');
 // punten uit Engels
-ok(/vormen:\(vormenVan\|\|vorigeVormen\(\)\)\.slice\(-2\),tw:vorigeTw\(\),/.test(ui),'vormen en tweelingen tellen door over de rondegrens');
+ok(/vormen:\(vormenVan\|\|vorigeVormen\(\)\)\.slice\(-2\),tw:vorigeTw\(\),/.test(ui)||/LAATSTE_VORMEN\.h/.test(ui)&&/LAATSTE_TW\.tw/.test(ui),   /* Taal heeft een eigen versie: alleen binnen 15 minuten en niet bij een gekozen leerdoel */
+  'vormen en tweelingen tellen door over de rondegrens');
 const bg=vr.match(/function bijnaGoed\(a,b\)\{[\s\S]*?\n\n/);
 if(bg){ const normTekst=x=>String(x).toLowerCase().trim(), soepelTekst=x=>x; const bijnaGoed=eval('('+bg[0]+')');
   ok(bijnaGoed('affodr','afford'),'verwisselde buurletters: bijna goed'); ok(bijnaGoed('afford','aford'),'letter te weinig: bijna goed'); ok(!bijnaGoed('abcd','dcba'),'door elkaar: niet bijna') }
