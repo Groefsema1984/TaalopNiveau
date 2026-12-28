@@ -474,6 +474,9 @@ function nakijk(){
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       // dyslexiemodus: bij Lezen en Woordenschat telt een kleine spelfout (één letter) niet mee; bij Spelling en Grammatica wel
       if(!goed&&(!mis||mis==='woordvorm')&&leesSteun()&&['L','W'].includes(it.dom)&&normTekst(it.antw).length>=5&&bijnaGoed(gegeven,it.antw)){ goed=true; fb=''; Q.spelHint=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.` }
+      // tikfout bij woordenschat en lezen telt goed voor het begrip: één keer overtikken en later nog eens terug (leerroute 28-12, keuring 16).
+      // Niet bij ld.spelStreng (spelling, zinnen verbeteren, dictee, woordlezen, verwarwoorden, woordvorming: Taal PR 184).
+      if(!goed&&(!mis||mis==='woordvorm')&&!ld.spelStreng&&TAAL_TIKFOUT_DOM.includes(it.dom)&&normTekst(it.antw).length>=4&&!/\d/.test(gegeven)&&tikfoutGoed(gegeven,it.antw)){ goed=true; fb=''; Q.spelling=true; Q.spelHint=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.` }
       break; }
     case 'mc': case 'faded1': {
       const l=it.vorm==='mc'?it.opties:it.check.opties; const o=l[Q.keuze]; goed=o.goed; gegeven=zonderHtml(o.t);
@@ -516,8 +519,11 @@ function nakijk(){
       if(!goed) fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · ');
       break; }
   }
-  return {goed,gegeven,juist:zonderHtml(juist),fb,mis};
+  return {goed,gegeven,juist:zonderHtml(juist),fb,mis,spelling:!!Q.spelling};
 }
+// Taal: een tikfout telt alleen goed bij Woordenschat en Lezen, en nooit bij ld.spelStreng (leerroute 28-12). Zelfde naam als in N&T, Burg en Gesch (overtiktest).
+const TAAL_TIKFOUT_DOM=['L','W'];
+function tikfoutGoed(g,a){ return bijnaGoed(g,a) }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
   let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }

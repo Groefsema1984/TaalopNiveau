@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'bc7a07cf5f';
+const BOUW = '275867ec39';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1293,6 +1293,9 @@ function nakijk(){
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       // dyslexiemodus: bij Lezen en Woordenschat telt een kleine spelfout (één letter) niet mee; bij Spelling en Grammatica wel
       if(!goed&&(!mis||mis==='woordvorm')&&leesSteun()&&['L','W'].includes(it.dom)&&normTekst(it.antw).length>=5&&bijnaGoed(gegeven,it.antw)){ goed=true; fb=''; Q.spelHint=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.` }
+      // tikfout bij woordenschat en lezen telt goed voor het begrip: één keer overtikken en later nog eens terug (leerroute 28-12, keuring 16).
+      // Niet bij ld.spelStreng (spelling, zinnen verbeteren, dictee, woordlezen, verwarwoorden, woordvorming: Taal PR 184).
+      if(!goed&&(!mis||mis==='woordvorm')&&!ld.spelStreng&&TAAL_TIKFOUT_DOM.includes(it.dom)&&normTekst(it.antw).length>=4&&!/\d/.test(gegeven)&&tikfoutGoed(gegeven,it.antw)){ goed=true; fb=''; Q.spelling=true; Q.spelHint=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.` }
       break; }
     case 'mc': case 'faded1': {
       const l=it.vorm==='mc'?it.opties:it.check.opties; const o=l[Q.keuze]; goed=o.goed; gegeven=zonderHtml(o.t);
@@ -1335,8 +1338,11 @@ function nakijk(){
       if(!goed) fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · ');
       break; }
   }
-  return {goed,gegeven,juist:zonderHtml(juist),fb,mis};
+  return {goed,gegeven,juist:zonderHtml(juist),fb,mis,spelling:!!Q.spelling};
 }
+// Taal: een tikfout telt alleen goed bij Woordenschat en Lezen, en nooit bij ld.spelStreng (leerroute 28-12). Zelfde naam als in N&T, Burg en Gesch (overtiktest).
+const TAAL_TIKFOUT_DOM=['L','W'];
+function tikfoutGoed(g,a){ return bijnaGoed(g,a) }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
   let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }
@@ -1559,7 +1565,7 @@ function verwerk(it,res){
   onderhoudBij(it,res,x);
   x.l=nu; x.u=nu; S.ld[it.ld]=x;
   // 3. foutenbank
-  if(it.trede===3||it.bron==='spiegel') foutenbank(it,res.metHint&&res.goed&&!res.woordvorm?Object.assign({},res,{goed:false,zeker:res.zeker1}):res);
+  if(it.trede===3||it.bron==='spiegel') foutenbank(it,(res.metHint||res.spelling)&&res.goed&&!res.woordvorm?Object.assign({},res,{goed:false,zeker:res.metHint?res.zeker1:false}):res);   // met hint of met een spelfout goed: komt later nog eens terug (27-12)
   // 4. tellers, recente resultaten (voor niveau omlaag), domeinstatus
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
   if(it.niv===S.niv&&it.trede===3&&it.bron!=='spiegel'){ if(S.recNiv!==S.niv){S.rec=[];S.recNiv=S.niv} S.rec=S.rec.concat([res.goed?1:0]).slice(-24) }
@@ -11422,8 +11428,10 @@ function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
     const extra = res.woordvorm&&res.goed?'Goed! Nu klopt de vorm ook.':res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
-    fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${Q.spelHint?`<p>${Q.spelHint}</p>`:''}${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
+    const ot=res.spelling&&it.vorm==='open'&&!!it.antw&&SES&&SES.soort==='oefen'&&typeof overtikToon==='function';   // tikfout bij een begrip: eerst overtikken (leerroute 28-12)
+    fb.innerHTML=`<div class="fb goed"><b>${ot?'Goed!':extra}</b>${Q.spelHint&&!ot?`<p>${Q.spelHint}</p>`:''}${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
+    if(ot){ kn.innerHTML=''; overtikToon(fb.querySelector('.fb.goed')||fb,it,res,()=>{ kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`; const v=kn.querySelector('button'); if(v) v.focus() }) }
   } else {
     const zf=res.zeker===true&&it.bron!=='spiegel'&&!(Q&&Q.sabKozenGoed)?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>${Q&&Q.sabKozenGoed?'Goed gekozen.':'Nog niet goed.'}</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?"":"."}${ookGoedTekst(it)?' '+ookGoedTekst(it):''}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'&&uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)?`<p>${uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
@@ -11534,6 +11542,78 @@ function sabKiesDrie(it,res){
     Q.sabKozenGoed=goed;   // keuring 16 K2: na een goede keuze geen 'Nog niet goed' of 'klopt nog niet'
     res.fb=goed?`Deze vraag komt later terug. ${sb.uitleg||''}`:`Dat is niet ${sabEigen(sb)?'het goede antwoord':'de goede verbetering'}. ${sabEigen(sb)?'Het goede antwoord':'De goede verbetering'} is <b>${esc(juist)}</b>. ${sb.uitleg||''}`;
     setTimeout(()=>indienenRest(it,res),goed?700:1100) })) }
+
+// ===== Spelfout bij een begrip: goed rekenen, één keer goed overtikken, later nog eens terug (27-12, voorstel + keuring 16) =====
+// Een open antwoord met één tikfout (tikfoutGoed in vraag.js) telt goed voor het begrip. Het kind ziet de foute letters gemarkeerd en
+// tikt het woord één keer goed over voordat het verder kan ("copy, cover, compare"). Niveau 1-4 (groep 3-6): in vakjes, één per letter,
+// zoals in Topo. Vanaf groep 7: het hele woord typen; gaat dat mis, dan alsnog vakjes. Bij een begrip van meer woorden alleen het foute
+// woord. Komt de vraag later terug (bron herhaal): nooit vakjes, dan haalt het kind het woord zelf op. Gelijk in Burgerschap, N&T, Geschiedenis en Taal (alleen leerdoelen zonder ld.spelStreng).
+const otKaal = t => String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const otZacht = t => otKaal(t).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+// plekken in het goede woord b die anders zijn dan in het getypte woord a (zelfde begin en eind eraf)
+function otFoutPlekken(a, b) {
+  const x = Array.from(otZacht(a)), y = Array.from(otZacht(b)); let p = 0, s = 0;
+  while (p < x.length && p < y.length && x[p] === y[p]) p++;
+  while (s < x.length - p && s < y.length - p && x[x.length - 1 - s] === y[y.length - 1 - s]) s++;
+  const uit = []; for (let i = p; i < y.length - s; i++) uit.push(i);
+  if (!uit.length) uit.push(Math.min(p, y.length - 1), Math.max(0, p - 1));   // een letter te veel getypt: de letters eromheen
+  return uit;
+}
+// welk woord van het goede antwoord is anders? {voor, woord, na, fout}; lukt dat niet, dan het hele antwoord
+function otDelen(gegeven, juist) {
+  const wj = otKaal(juist).split(' '); let wg = otKaal(gegeven).split(' ');
+  if (wg.length === wj.length + 1 && /^(de|het|een|'t)$/i.test(wg[0]) && !/^(de|het|een|'t)$/i.test(wj[0])) wg = wg.slice(1);
+  if (wg.length === wj.length) {
+    const d = wj.map((w, k) => otZacht(w) !== otZacht(wg[k]) ? k : -1).filter(k => k >= 0);
+    if (d.length === 1) { const i = d[0]; return { voor: wj.slice(0, i).join(' '), woord: wj[i], na: wj.slice(i + 1).join(' '), fout: otFoutPlekken(wg[i], wj[i]) }; }
+  }
+  return { voor: '', woord: otKaal(juist), na: '', fout: otFoutPlekken(gegeven, juist) };
+}
+const otLetter = c => /[\p{L}\p{N}]/u.test(c);
+function otMarkeer(woord, fout) { return Array.from(woord).map((c, i) => fout.includes(i) ? `<mark class="spelfout">${esc(c)}</mark>` : esc(c)).join(''); }
+function overtikToon(doos, it, res, klaar) {
+  const d = otDelen(res.gegeven, it.antw), herhaal = it.bron === 'herhaal';
+  const heel = (d.voor ? esc(d.voor) + ' ' : '') + `<b>${otMarkeer(d.woord, d.fout)}</b>` + (d.na ? ' ' + esc(d.na) : '');
+  // keuring 16 U1/U2/K4: 'Je kent het begrip!'; komt de vraag later terug, dan het goede woord pas laten zien na een fout; groep 3-4 kort
+  const jong = (it.niv || 9) <= 2;
+  doos.insertAdjacentHTML('beforeend', `<div class="overtik"><p><b>Je kent het begrip!</b> ${herhaal ? 'Alleen de spelling is net anders.' : jong ? heel : 'Alleen de spelling is net anders: ' + heel}</p><div class="otvak"></div></div>`);
+  const alle = doos.querySelectorAll('.otvak'), vak = alle[alle.length - 1];
+  const vakjes = () => otVakjes(vak, d.woord, klaar, jong);
+  if (!herhaal && it.niv <= 4) return vakjes();
+  vak.innerHTML = `<label class="klein" for="otin">Typ ${d.voor || d.na ? 'het woord' : 'het'} goed over:</label><div class="reken taalin"><input type="text" id="otin" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typ ${esc(d.woord)} goed over"></div><button class="knop klein" type="button">Klaar</button><p class="otmelding klein" role="status"></p>`;
+  const inp = vak.querySelector('#otin'), kn = vak.querySelector('button'), m = vak.querySelector('.otmelding');
+  const kijk = () => {
+    if (!inp.value.trim()) return;
+    if (otZacht(inp.value) === otZacht(d.woord) && otKaal(inp.value).length === otKaal(d.woord).length) { inp.disabled = true; kn.remove(); m.textContent = 'Goed geschreven!'; return klaar(); }
+    if (herhaal) { m.innerHTML = `Nog niet goed. Zo schrijf je het: ${heel}. Probeer het nog eens.`; inp.select(); return; }
+    m.textContent = 'Nog niet goed. Typ het nu letter voor letter in de vakjes.'; setTimeout(vakjes, 900);
+  };
+  kn.addEventListener('click', kijk); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); kijk(); } });
+  setTimeout(() => inp.focus(), 50);
+}
+// één vakje per letter; alleen de goede letter komt in het vakje (zoals de spellingsoefening in Topo)
+function otVakjes(vak, woord, klaar, jong) {
+  const tekens = Array.from(woord), basis = c => otZacht(c); let pos = 0;
+  const volgende = () => { while (pos < tekens.length && !otLetter(tekens[pos])) pos++; };
+  vak.innerHTML = `<p class="klein">${jong ? '<b>Typ het woord in de vakjes.</b>' : `<b>Schrijf het goed:</b> typ de ${tekens.filter(otLetter).length} letters in de vakjes.`}</p><div class="vakjes">` +
+    tekens.map((c, i) => otLetter(c) ? `<span class="vakje" data-i="${i}"></span>` : `<span class="otvast">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('') +
+    `<input class="otvakin" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typ de letters van ${esc(woord)}"></div>`;
+  const inp = vak.querySelector('.otvakin'), cel = i => vak.querySelector(`.vakje[data-i="${i}"]`);
+  const teken = () => vak.querySelectorAll('.vakje').forEach(v => v.classList.toggle('nu', +v.dataset.i === pos));
+  volgende(); teken();
+  inp.addEventListener('input', () => {
+    const typ = Array.from(inp.value); inp.value = '';
+    for (const c of typ) {
+      if (pos >= tekens.length) break; if (!otLetter(c)) continue;
+      const v = cel(pos);
+      if (basis(c) === basis(tekens[pos])) { v.textContent = tekens[pos]; v.classList.add('goed'); pos++; volgende(); }
+      else { v.classList.remove('mis'); void v.offsetWidth; v.classList.add('mis'); break; }
+    }
+    teken();
+    if (pos >= tekens.length) { inp.disabled = true; vak.querySelector('.vakjes').classList.add('klaar'); klaar(); }
+  });
+  setTimeout(() => inp.focus(), 50);
+}
 
 // ===== Thuis met ouderaccount (ouderabonnement) =====
 // De ouder maakt op op-niveau.nl (account) een koppelcode. Op het apparaat van het kind vult het kind (of de ouder) die code in,
