@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '761f7f138b';
+const BOUW = '1f0e24cd71';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -2004,8 +2004,10 @@ function parseWoord(x){ const [w,bet,zin,syn,teg,niet]=x.split('|').map(y=>(y||'
 const WS_SOORT=(()=>{ const m={}, z={
   zn:'stoep kraan nest schelp jas buurman wolk pad rij stal beloning herinnering uitvinding voordeel omgeving afspraak grens vaart oorzaak gevolg bewijs mening gebied uitleg overzicht gewoonte bewoner aanleiding doel toekomst gebeurtenis onderzoek bron verschil overeenkomst vermoeden inwoner samenwerking verandering conclusie argument bewering oorsprong voorwaarde tekort invloed ervaring tijdperk kritiek hypothese aspect consequentie prioriteit motief context discussie suggestie prestatie doelgroep mentaliteit maatregel beperking inspraak concurrentie klacht verplichting nadeel gemeenschap argumentatie nuance tendens premisse paradox fenomeen stelling motivatie connotatie interpretatie dilemma consensus subsidie criterium polarisatie implicatie autonomie retoriek compromis prognose legitimiteit causaliteit correlatie generalisatie ethiek vooringenomenheid discrepantie nuancering paradigma sanctie ideologie cohesie dichotomie deductie inductie eufemisme ironie hegemonie falsificatie ambiguïteit relativisme anachronisme hiërarchie kwintessens',
   ww:'fluisteren springen lachen schuilen klimmen bouwen verstoppen overleggen waarschuwen verzamelen ontsnappen beweren ontdekken vergelijken stijgen afnemen beschermen beïnvloeden overtuigen verspreiden analyseren vermijden reageren evalueren aanvaarden tegenvallen stimuleren onderbouwen relativeren anticiperen stagneren legitimeren verifiëren impliceren',
-  bn:'blij boos bang snel zacht nat vol moe dun vies hoog koud verdrietig eerlijk nieuwsgierig verlegen stil smal zwaar vriendelijk dapper oud verbaasd onrustig opvallend tevreden behulpzaam kwetsbaar eenzaam gierig zorgvuldig voorzichtig belangrijk eigenwijs schaars gevaarlijk betrouwbaar voldoende nauwkeurig tijdelijk zelfstandig opmerkelijk objectief subjectief ingewikkeld verantwoordelijk tegenstrijdig waarschijnlijk bezorgd noodzakelijk gevarieerd relevant essentieel frequent globaal overbodig ambitieus aanzienlijk beperkt informatief legaal duurzaam aantrekkelijk specifiek toegankelijk controversieel impliciet expliciet ambigu efficiënt marginaal legitiem consistent cruciaal kwalitatief kwantitatief pragmatisch fundamenteel selectief coherent evident tolerant empirisch ambivalent substantieel inherent opportunistisch repressief suggestief dogmatisch pejoratief cynisch eloquent paradoxaal'};
+  bn:'blij boos bang snel zacht nat vol moe dun vies hoog koud verdrietig eerlijk nieuwsgierig verlegen stil smal zwaar vriendelijk dapper oud verbaasd onrustig opvallend tevreden behulpzaam kwetsbaar eenzaam gierig zorgvuldig voorzichtig belangrijk eigenwijs schaars gevaarlijk betrouwbaar voldoende nauwkeurig tijdelijk zelfstandig opmerkelijk objectief subjectief ingewikkeld verantwoordelijk tegenstrijdig waarschijnlijk bezorgd noodzakelijk gevarieerd relevant essentieel globaal overbodig ambitieus aanzienlijk beperkt informatief legaal duurzaam aantrekkelijk specifiek toegankelijk controversieel impliciet expliciet ambigu efficiënt marginaal legitiem consistent cruciaal kwalitatief kwantitatief pragmatisch fundamenteel selectief coherent evident tolerant empirisch ambivalent substantieel inherent opportunistisch repressief suggestief dogmatisch pejoratief cynisch eloquent paradoxaal',
+  bw:'frequent'};   // bijwoord in de zin ("Hij komt ~ te laat"): eigen soort, geen afleider bij bijvoeglijke naamwoorden (keuring 28-12)
   for(const k in z) z[k].split(' ').forEach(w=>m[w]=k); return m })();
+const WS_BW_ANDERS=[{w:'expres',bet:'met opzet'},{w:'meteen',bet:'zonder te wachten'},{w:'samen',bet:'met z’n allen tegelijk'}];   // bijwoorden als foute keuze bij een bijwoord (frequent)
 const WS_ALLE=[];   // alle woorden van alle niveaus, met hun niveau (aanvulling als een niveau te weinig woorden van een soort heeft)
 function woordenschat(niv,regels){
   const lijst=regels.map(parseWoord);
@@ -2030,6 +2032,7 @@ function woordenschat(niv,regels){
       const mag=x=>x.w!==e.w&&x.bet!==e.bet&&x.w!==e.syn&&x.w!==e.teg&&x.syn!==e.w&&!e.niet.includes(x.w)&&WS_SOORT[x.w]===soort;
       const kand=r.shuffle(WS_ALLE.filter(mag)).sort((a,b)=>Math.abs(a.niv-niv)-Math.abs(b.niv-niv));
       const f=[]; for(const x of kand){ if(f.length>=3) break; if(!f.some(y=>y.bet===x.bet)) f.push(x) }
+      if(soort==='bw') for(const x of WS_BW_ANDERS){ if(f.length>=3) break; if(x.w!==e.teg&&!f.some(y=>y.bet===x.bet)) f.push(x) }   // te weinig bijwoorden in de lijst
       // de goede betekenis staat er na een fout al ("Het goede antwoord is …"); als zin erbij alleen als die binnen de leesnorm blijft
       const uitlegZin=`${e.w} betekent: ${e.bet}.`, maxW=niv<=2?8:niv<=4?12:niv<=6?15:20;
       return {vraag:`Wat betekent <b>${esc(e.w)}</b> in deze zin?<br><i>${esc(e.zin.replace('~',e.w))}</i>`,
