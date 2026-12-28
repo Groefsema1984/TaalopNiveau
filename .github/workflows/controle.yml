@@ -47,6 +47,8 @@ jobs:
         run: node tools/verbodencheck.js
       - name: Zelfcheck open opdrachten (gedeelde module, bewaart en verstuurt niets)
         run: node tools/zelfchecktest.js
+      - name: Zelfcheck herkent korte kernwoorden, woorddelen en gescheiden werkwoorden (keuring 16, 27-12)
+        run: node tools/zelfcheckkerntest.js
       - name: Begrippenlijst taal (vorm en lengte uitleg)
         run: node tools/begrippencheck.js
       - name: Woordenschat in drie zinnen
@@ -120,12 +122,16 @@ jobs:
           # opdracht past bij de vorm (keuring 16, 25-12); lat = bekende gevallen die de vakthread herschrijft, alleen omlaag
           POORT=8797 node tools/opdrachtvormcheck.js --max 30
           POORT=8797 node tools/tikkoptest.js
+      - name: Keuzeletters botsen niet met letters in plaatje, tabel of keuzes (keuring 16, 27-12)
+        run: node tools/keuzelettertest.js
       - name: Overtikken bij een spelfout, hersteld-balkje en verbetervraag (Sander 27-12)
         run: |
           python3 -m http.server 8793 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           POORT=8793 node tools/overtiktest.js
           POORT=8793 node tools/verbeterruimtest.js
+      - name: Melding bewaart de getoonde vraag (kwaliteitsronde 27-12)
+        run: node tools/meldvraagtest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
