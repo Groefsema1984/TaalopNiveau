@@ -67,7 +67,7 @@ function leesMeeKlaar(){
   const k=$('#lmKlaar'); if(k){ const p=document.createElement('p'); p.className='lmgoed'; p.textContent='Goed gedaan! Beantwoord nu de vraag.'; k.replaceWith(p) }
   const v=$('#lmRest .vraag'); if(v){ v.setAttribute('tabindex','-1'); try{ v.focus() }catch(e){} }
 }
-// Zeker en Gok verschijnen pas na het hardop lezen. naRender staat in ui.js (verderop in de bundel; ontbreekt in de controletools).
+// Zeker en Twijfel verschijnen pas na het hardop lezen. naRender staat in ui.js (verderop in de bundel; ontbreekt in de controletools).
 const _naRenderLm=typeof naRender==='function'?naRender:null;
 if(_naRenderLm) naRender=function(){ const r=_naRenderLm.apply(this,arguments); const rest=$('#lmRest'); if(rest&&rest.hidden) $$('.zekerknop,.gokknop').forEach(b=>b.style.display='none'); return r };
 // Het vangnet in ui.js (rendertGoed) kijkt of de keuzes zichtbaar zijn. Bij Lees mee staan ze nog verborgen tot na het hardop lezen:

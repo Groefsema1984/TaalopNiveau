@@ -128,9 +128,18 @@ function openGoed(it,gegeven,ld){
   if(tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag)) return true;
   const a=String(it.antw).trim().toLowerCase();
   if(/\s/.test(a)||GEEN_LIDWOORD_WEG.has(a)) return false;   // bij een lidwoord of voornaamwoord als antwoord ("het", "dat", "hun") telt het woord ervoor wel (keuring PR 174)
+  // een korte inleiding ervoor ("Het is een kip.", "het woord is kenmerk") bij een antwoord van één woord (scan 28-12)
+  const zonderIn=String(gegeven).trim().replace(/[.!]$/,'').replace(/^(het|dat|dit) (is|was) (een |de |het )?|^het woord is |^ik denk /i,'');
+  if(zonderIn!==String(gegeven).trim().replace(/[.!]$/,'')&&zonderIn&&!/\s/.test(zonderIn)&&tekstGelijk(zonderIn,alle,ld)) return true;
   const m=String(gegeven).trim().match(/^(de|het|een|'t|twee)\s+(\S+)$/i);
   return !!(m&&(m[1].toLowerCase()!=='twee'||/\btwee\b/i.test(zonderHtml(it.vraag)))&&tekstGelijk(m[2],alle,ld));
 }
+// na een fout: een ander goed woord noemen (scan 28-12), niet de rest na de beginletter of de vorm zonder trema
+function ookGoedTekst(it){ const ld=LD[it.ld]; if(!ld||!ld.alt||it.vorm!=='open'||/\s/.test(String(it.antw||'').trim())) return '';
+  const a=String(it.antw).toLowerCase(), kaal=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  let al=[]; try{ al=ld.alt(it.v)||[] }catch(e){}
+  const ook=[...new Set(al.map(x=>String(x).trim()).filter(x=>x.length>=3&&!/\s/.test(x)&&kaal(x)!==kaal(a)&&!kaal(a).endsWith(kaal(x))&&!al.some(y=>kaal(y).slice(1)===kaal(x))))];
+  return ook.length?`Ook goed: ${ook.slice(0,3).map(x=>`<b>${esc(x)}</b>`).join(', ')}.`:'' }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // waarom de volgorde niet klopt (ronde 6): het leerdoel kan een eigen uitleg geven, anders kijken we naar begin en eind
@@ -261,6 +270,8 @@ function leeropdrachtHtml(it){
   if(!it.leeropdracht) return ''; const ld=LD[it.ld]; let vb='';
   if(ld.dom!=='L') try{
     let ex=null; for(let k=0;k<6;k++){ const n=maakItem(it.ld,{seed:it.seed+101+k*37,trede:3,vorm:(ld.dictee||!ld.antw)?'mc':'open',bron:'voorbeeld'}); if(!zonderHtml(n.vraag).trim()&&!n.fig) continue; if(zonderHtml(n.vraag)!==zonderHtml(it.vraag)){ ex=n; break } }
+    if(ex&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&typeof tweelingSleutels==='function'){   // het voorbeeld uit de uitleg komt in deze ronde niet terug als vraag (ronde 28-12)
+      const k=tweelingSleutels(ex), tw=(SES.tw=SES.tw||[]); if(k.length&&!tw.some(x=>x[0]===k[0])){ tw.push(k); if(typeof onthoudTw==='function') onthoudTw() } }
     if(ex){ const goed=ld.antw?ex.antw:((ex.opties||[]).find(o=>o.goed)||{}).t||'';
       const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`:'';
       vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is: ${ld.antw?esc(goed):goed}</b></p>`:''}` }
@@ -434,7 +445,7 @@ function tekenKoppel(){
   Object.entries(Q.paar).forEach(([l,r])=>{ const c=kl[+l%kl.length]; const bl=$(`.kp.links[data-i="${l}"]`), br=$(`.kp.rechts[data-i="${r}"]`); [bl,br].forEach(b=>{b.style.borderColor=c;b.insertAdjacentHTML('afterbegin',`<i class="kb" style="background:${c}" aria-hidden="true">${+l+1}</i>`)}); bl.setAttribute('aria-label',zonderHtmlKp(bl)+', paar '+(+l+1)); br.setAttribute('aria-label',zonderHtmlKp(br)+', paar '+(+l+1)) });
 }
 
-// is er iets ingevuld? (voordat Zeker/Gok werkt)
+// is er iets ingevuld? (voordat Zeker/Twijfel werkt)
 function heeftAntwoord(){
   const it=Q.it;
   switch(it.vorm){
@@ -509,7 +520,7 @@ function nakijk(){
 }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
-  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }
+  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))   /* twee buurletters verwisseld: affodr (melding Engels 28-12) */ }
 
 // uitwerking van een opgave en andere uitleg
 function uitwerkingHtml(it){
@@ -521,9 +532,12 @@ function uitwerkingHtml(it){
 }
 function vormModel(){ return '' }
 function modelHtml(){ return '' }
-function andersHtml(it){
+function andersHtml(it,fb){
   const ld=LD[it.ld], a=ld.anders?ld.anders(it.v):null, t=a==null?'':typeof a==='string'?a:a.tekst;
-  if(!ld.anders||t===ld.uitleg) return typeof document!=='undefined'&&document.querySelector('#qbody .modelsteun')?'':`<p>${ld.uitleg}</p>`;   // de regel staat al boven de vraag: niet twee keer dezelfde tekst (melding Engels 27-12; ook als anders = uitleg, keuring 16 r2)
+  const gelijk=x=>fb&&zonderHtml(x).replace(/\s+/g,' ').trim()===zonderHtml(fb).replace(/\s+/g,' ').trim();   // de andere uitleg herhaalt niet de feedback (speelronde 28-12)
+  if(ld.anders&&t&&gelijk(t)) return '';
+  if(!ld.anders||!t||t===ld.uitleg){ if(gelijk(ld.uitleg)) return ''; return typeof document!=='undefined'&&document.querySelector('#qbody .modelsteun')?'':`<p>${ld.uitleg}</p>`;   // de regel staat al boven de vraag: niet twee keer dezelfde tekst (melding Engels 27-12; ook als anders = uitleg, keuring 16 r2)
+  }
   return `<p>${t}</p>`;
 }
 // Zelfuitleg bij het uitgewerkte voorbeeld: "Iemand schrijft X. Welke fout is dat?" (uit fouten(v) van het leerdoel)

@@ -13,7 +13,7 @@
   TV(3,'Woorden uit andere talen',
     'Veel Nederlandse woorden komen uit een andere taal. Die noem je leenwoorden. Pizza komt uit het Italiaans en sushi uit het Japans. Cadeau komt uit het Frans. Vaak zie je het nog aan de spelling of de klank.',
     {vraag:'Koppel elk woord aan de taal waar het vandaan komt.',paren:[['pizza','Italiaans'],['sushi','Japans'],['cadeau','Frans'],['computer','Engels'],['spaghetti','Italiaans'],['karaoke','Japans'],['trottoir','Frans'],['weekend','Engels']]},[
-    'uitleg:Een leenwoord is een woord dat het Nederlands uit een andere taal heeft overgenomen.',
+    'uitleg:Een leenwoord komt uit een andere taal. Het Nederlands heeft het overgenomen.',
     'Uit welke taal komt het woord <b>pizza</b>?|Italiaans|Engels§Pizza komt uit Italië en uit het Italiaans.|Frans§In het Frans zeggen ze ook pizza. Maar het woord komt uit het Italiaans.|Spaans§Pizza is een Italiaans gerecht met een Italiaanse naam.',
     'Uit welke taal komt het woord <b>sushi</b>?|Japans|Chinees§Sushi is een Japans gerecht met een Japans woord.|Engels§Het Engels heeft sushi ook geleend, uit het Japans.|Italiaans§Italiaanse woorden zijn bijvoorbeeld pizza en pasta.',
     'Uit welke taal komt het woord <b>cadeau</b>?|Frans|Engels§In het Engels heet een cadeau a present of a gift.|Duits§In het Duits heet een cadeau ein Geschenk.|Italiaans§Cadeau is Frans: je ziet het aan de letters -eau.',
@@ -66,7 +66,7 @@
   TV(5,'Talen en streektalen in Nederland',
     'In Nederland is Nederlands de officiële taal. In de provincie Friesland is ook het Fries een officiële taal. Limburgs en Nedersaksisch zijn erkende streektalen. De Nederlandse Gebarentaal is erkend als taal. Veel mensen spreken thuis ook een andere taal. Een dialect is de manier van praten in een bepaalde streek.',
     {vraag:'Koppel elke taal aan wat erbij past.',paren:[['Fries','officiële taal in Friesland'],['Limburgs','erkende streektaal in het zuiden'],['Nedersaksisch','erkende streektaal in het oosten en noorden'],['Nederlandse Gebarentaal','taal met handen en gezicht'],['Nederlands','officiële taal van heel Nederland']]},[
-    'uitleg:Nederland heeft één officiële taal voor het hele land (Nederlands), een tweede officiële taal in Friesland (Fries), erkende streektalen en de Nederlandse Gebarentaal.',
+    'uitleg:Nederland heeft één officiële taal voor het hele land: het Nederlands. In Friesland is het Fries de tweede officiële taal. Daarnaast zijn er erkende streektalen en de Nederlandse Gebarentaal.',
     'Welke taal is naast het Nederlands een officiële taal in de provincie Friesland?|Fries|Limburgs§Limburgs is een erkende streektaal, vooral in Limburg.|Engels§Engels is geen officiële taal in Friesland.|Duits§Duits is de taal van ons buurland.',
     'Wat is de officiële taal van heel Nederland?|Nederlands|Fries§Fries is officieel in de provincie Friesland, niet in heel Nederland.|Engels§Engels is geen officiële taal van Nederland.|Limburgs§Limburgs is een streektaal.',
     'Waar wordt Limburgs vooral gesproken?|in Limburg|in Friesland§Daar spreken veel mensen Fries.|in Zeeland§In Zeeland spreken mensen Zeeuws.|in Groningen§In Groningen spreken mensen Gronings.',

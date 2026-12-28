@@ -29,7 +29,7 @@ const GEVALLEN=[
   [['W1.vorming'],'bloempot','',['bloempot','de bloempot'],['bloem pot','zonbril']],
   [['Z9.betrekkelijk'],'waarin','huis',['waar','waarin'],['dat','in dat']],
   [['Z9.betrekkelijk'],'waar','stad',['waarin'],['die']],
-  [['Z3.leesbaar'],'Daarna aten we een ijsje.','',['Daarna aten wij een ijsje.','Daarna aten we een ijsje'],['Daarna aten wij we een ijsje.','daarna aten we een ijsje.']],
+  [['Z3.leesbaar'],'Daarna aten we een ijsje.','',['Daarna aten wij een ijsje.','Daarna aten we een ijsje','daarna aten we een ijsje.'],['Daarna aten wij we een ijsje.','daarna aten wij we een ijsje.']],
   [['Z8.stijlfouten'],'Dat heeft geen zin.','',['Dat heeft geen nut.'],['Dat heeft geen nut zin.']],
   [['Z12.formuleren'],'Zowel de inhoud als de vorm schiet tekort.','',['Zowel de inhoud als de vorm schieten tekort.'],['Zowel de inhoud en de vorm schiet tekort.']],
   [['Z3.zinsbouw'],'Ik blijf thuis, omdat ik ziek ben.','',['Ik blijf thuis omdat ik ziek ben.','Ik blijf thuis, omdat ik ziek ben'],['Ik blijf thuis, omdat ik ben ziek.']],
@@ -37,6 +37,12 @@ const GEVALLEN=[
   [['Z2.lidwoord'],'Het','',['Het'],['de Het','De']],
   [['Z9.betrekkelijk'],'dat','',['dat'],['de dat','die']],
   [['Z7.hunhen'],'hun','',['hun'],['de hun','hen']],
+  // ronde 28-12: inleiding ervoor, rest na de beginletter, kleine letter bij verbeteren, andere namen bij leeswoorden
+  [['W4.context'],'eigenwijs','',['het is eigenwijs','Het is eigenwijs.','igenwijs'],['het is eigenzin','wijs']],
+  [['L0.blok2','L0.blok3','L0.blok4','L0.blok5','L0.blok6','L0.blok7','L0.blok8','L0.blok9','L0.blok10'],'kip','',['Het is een kip.','dat is een kip','hen'],['het is een kop']],
+  [['L0.blok2','L0.blok3','L0.blok4','L0.blok5','L0.blok6','L0.blok7','L0.blok8','L0.blok9','L0.blok10'],'sok','',['sokken'],['sik']],
+  [['L0.blok2','L0.blok3','L0.blok4','L0.blok5','L0.blok6','L0.blok7','L0.blok8','L0.blok9','L0.blok10'],'pen','',['balpen'],['pan']],
+  [['W3.woordenlijn-schooltaal'],'kenmerk','',['enmerk','kenmerk'],['merk','kenmerken van']],
 ];
 let fout=0, getest=0;
 for(const [ids,antw,stuk,goed,mis] of GEVALLEN){
