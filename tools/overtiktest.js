@@ -2,7 +2,7 @@
 // 1. Een begrip met één tikfout telt goed, het kind tikt het woord over (vakjes t/m niveau 4, anders het hele woord; bij een herhaling
 //    nooit vakjes) en kan pas daarna verder; de vraag gaat als 'met hulp goed' de foutenbank in (komt later terug).
 // 2. Een fout gevolgd door een goede spiegelvraag kleurt het streepje in het balkje 'hersteld' (gestreept); een foute spiegelvraag niet.
-// Gebruik: POORT=8797 node tools/overtiktest.js   (Rekenen, Taal en Engels: alleen deel 2)
+// Gebruik: POORT=8797 node tools/overtiktest.js   (Rekenen en Engels: alleen deel 2; Taal: alleen Woordenschat en Lezen zonder ld.spelStreng)
 const { chromium } = require('playwright');
 const TOON = 'if(typeof scherm!=="undefined"&&scherm!=="quiz"){ try{ if(typeof introKlaar==="function") introKlaar() }catch(e){} Q={it:it,keuze:null,klaar:false,start:Date.now()}; go("quiz") }';   // uitleg vooraf (thema) overslaan
 const POORT = process.env.POORT || 8797;
@@ -15,18 +15,20 @@ const POORT = process.env.POORT || 8797;
   const sessie = () => p.evaluate(() => { if (!S) { S = nieuweStaat(); S.id = 'TEST-OT'; S.naam = 'Test'; S.demo = true } if (typeof KLASSEN !== 'undefined' && !KLASSEN.includes(S.klas)) S.klas = KLASSEN[Math.min(5, KLASSEN.length - 1)]; if (!S.niv) S.niv = 4; SES = { soort: 'oefen', n: 10, res: [], i: 0, recent: [], titel: 'Test', ctx: { modus: 'vrij' }, tw: [] }; });
   // zoek een begrip: open vraag, één woord van 7+ letters zonder hoofdletter, plus een van twee woorden
   const zoek = (minNiv, maxNiv, tweeWoorden) => p.evaluate(([a, z, twee]) => {
-    for (const k of Object.keys(LD)) { const ld = LD[k]; if (!ld.antw || !ld.gen || ld.streng || ld.niv < a || ld.niv > z) continue;
+    for (const k of Object.keys(LD)) { const ld = LD[k]; if (!ld.antw || !ld.gen || ld.streng || ld.spelStreng || (typeof TAAL_TIKFOUT_DOM !== 'undefined' && !TAAL_TIKFOUT_DOM.includes(ld.dom)) || ld.niv < a || ld.niv > z) continue;
       for (let s = 1; s < 6; s++) { let it; try { it = maakItem(k, { vorm: 'open', trede: 3, seed: s * 7919 }) } catch (e) { continue }
         const w = String(it.antw || ''); if (/[\dA-Z<]/.test(w) || (twee ? !/^[a-z]{4,} [a-z]{7,}$/.test(w) && !/^[a-z]{7,} [a-z]{4,}$/.test(w) : !/^[a-z]{7,}$/.test(w))) continue;
         const woorden = w.split(' '), i = woorden.findIndex(x => x.length >= 7), x = woorden[i];
         for (let j = 2; j < x.length - 1; j++) { const tik = woorden.map((y, n) => n === i ? x.slice(0, j) + x.slice(j + 1) : y).join(' ');
           const alle = [it.antw].concat(ld.alt ? ld.alt(it.v) : []);
-          if (!tekstGelijk(tik, alle, ld) && !vormGelijk(tik, alle, ld) && alle.some(a => tikfoutGoed(tik, a, alle))) return { k, seed: s * 7919, tik, juist: w, woord: x, niv: ld.niv } } } }
+          if (!tekstGelijk(tik, alle, ld) && !(typeof vormGelijk === 'function' && vormGelijk(tik, alle, ld)) && alle.some(a => tikfoutGoed(tik, a, alle))) return { k, seed: s * 7919, tik, juist: w, woord: x, niv: ld.niv } } } }
     return null }, [minNiv, maxNiv, !!tweeWoorden]);
   const speel = async (g, bron) => { await sessie();
-    await p.evaluate(([k, seed, bron, t]) => { const it = maakItem(k, { vorm: 'open', trede: 3, seed, bron }); S.fb = S.fb || {}; delete S.fb[k]; toonItem(it); eval(t) }, [g.k, g.seed, bron || 'oefen', TOON]);
+    const antw = await p.evaluate(([k, seed, bron, t]) => { const it = maakItem(k, { vorm: 'open', trede: 3, seed, bron }); S.fb = S.fb || {}; delete S.fb[k]; toonItem(it); eval(t); return String(it.antw) }, [g.k, g.seed, bron || 'oefen', TOON]);
+    let tik = g.tik; if (antw !== g.juist) { const w = antw.split(' '), i = w.findIndex(x => x.length >= 5); tik = w.map((x, n) => n === i ? x.slice(0, 2) + x.slice(3) : x).join(' ') }   // Taal: een herhaling kan een ander woord van hetzelfde leerdoel geven
     const dbg = await p.evaluate(() => [scherm, !!document.querySelector('#antw'), document.querySelector('#antw') && getComputedStyle(document.querySelector('#antw')).visibility, document.body.className, document.body.innerText.slice(0,300), location.href]); if (process.env.DBG) console.log(dbg);
-    await p.waitForSelector('#antw'); await p.fill('#antw', g.tik); await p.evaluate(() => indienen(true)); await p.waitForTimeout(200) };
+    await p.waitForSelector('#antw'); await p.fill('#antw', tik); await p.evaluate(() => indienen(true)); await p.waitForTimeout(200);
+    const w = antw.split(' ').find(x => x.length >= 5) || antw; return { woord: antw === g.juist ? g.woord : w } };
   const stand = () => p.evaluate(() => ({ goed: !!document.querySelector('#qfb .fb.goed'), vakjes: !!document.querySelector('#qfb .vakjes'), veld: !!document.querySelector('#otin'),
     volgende: /naVraag/.test(document.querySelector('#qknoppen').innerHTML), mark: !!document.querySelector('#qfb mark.spelfout'), res: SES.res.slice() }));
   if (heeftOvertik) {
@@ -45,7 +47,7 @@ const POORT = process.env.POORT || 8797;
       await p.fill('#otin', oud.tik.split(' ').find(x => !oud.juist.split(' ').includes(x)) || oud.tik); await p.click('#qfb .overtik .knop'); await p.waitForTimeout(1100); s = await stand();
       ok(s.vakjes && !s.volgende, 'weer fout overgetikt: alsnog vakjes');
       await p.locator('.otvakin').pressSequentially(oud.woord); s = await stand(); ok(s.volgende, 'na de vakjes verschijnt Volgende');
-      await speel(oud); await p.fill('#otin', oud.woord.toUpperCase()); await p.press('#otin', 'Enter'); s = await stand(); ok(s.volgende, 'hele woord goed (hoofdletters tellen niet): Volgende') }
+      const sp = await speel(oud); await p.fill('#otin', sp.woord.toUpperCase()); await p.press('#otin', 'Enter'); s = await stand(); ok(s.volgende, 'hele woord goed (hoofdletters tellen niet): Volgende') }
     if (twee) { await speel(twee); const w = await p.evaluate(() => [...document.querySelectorAll('#qfb .vakje,#otin')].length);
       const n = twee.niv <= 4 ? twee.woord.length : 1; ok(w === n, `twee woorden ("${twee.juist}"): alleen het foute woord overtikken`) }
     // een ander woord blijft fout: een bestaand ander antwoord uit hetzelfde onderdeel telt niet als tikfout (zie soepeltest)
