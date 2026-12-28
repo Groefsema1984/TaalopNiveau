@@ -157,15 +157,18 @@ MORFOLOGIK_RULE_NL_NL | -ch | Je hoort -uh, maar schrijft het anders. Aan het ei
 MORFOLOGIK_RULE_NL_NL | -cht | g of ch, en woorden met -cht
 MORFOLOGIK_RULE_NL_NL | -cide | -cide betekent doden, niet voeden.
 MORFOLOGIK_RULE_NL_NL | -cide | -cide betekent doden. Het is geen ziekte.
+MORFOLOGIK_RULE_NL_NL | -cide | -graaf/-grafie (schrijven, tekenen), -scoop (kijken), -meter (meten), -cide (doden)
 MORFOLOGIK_RULE_NL_NL | -cide | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -cide | Angst is -fobie, niet -cide.
 MORFOLOGIK_RULE_NL_NL | -cie | Woorden met -ig, -lijk en -isch, woorden met -tie, -sie en -cie, en de eerste werkwoordspelling.
 MORFOLOGIK_RULE_NL_NL | -cie | Woorden met -tie, -sie en -cie
+MORFOLOGIK_RULE_NL_NL | -cratie | -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor)
 MORFOLOGIK_RULE_NL_NL | -cratie | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -cratie | Angst is -fobie, niet -cratie.
 MORFOLOGIK_RULE_NL_NL | -cratie | Leer is -logie, niet -cratie.
 MORFOLOGIK_RULE_NL_NL | -cratie | Schrijven is -grafie, niet -cratie.
 MORFOLOGIK_RULE_NL_NL | -cratie | Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf
+MORFOLOGIK_RULE_NL_NL | -d | 4 stam op -d + t (hij beantwoordt)
 MORFOLOGIK_RULE_NL_NL | -dde | Lastige vormen: -de/-te, -dde/-tte en de bijvoeglijke vorm
 MORFOLOGIK_RULE_NL_NL | -de | 't kofschip: d → -de.
 MORFOLOGIK_RULE_NL_NL | -de | 't kofschip: l → -de.
@@ -217,13 +220,16 @@ MORFOLOGIK_RULE_NL_NL | -etje | Na een korte klank en een l komt -etje: balletje
 MORFOLOGIK_RULE_NL_NL | -etje | Na een korte klank komt -etje.
 MORFOLOGIK_RULE_NL_NL | -etje | Na een korte klank komt -etje. De l wordt dubbel: balletje.
 MORFOLOGIK_RULE_NL_NL | -etje | Na een korte klank met een l komt -etje, en de l wordt dubbel: balletje.
+MORFOLOGIK_RULE_NL_NL | -fobie | -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor)
 MORFOLOGIK_RULE_NL_NL | -fobie | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -fobie | Angst is -fobie, niet -cide.
 MORFOLOGIK_RULE_NL_NL | -fobie | Angst is -fobie, niet -cratie.
 MORFOLOGIK_RULE_NL_NL | -fobie | Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf
 MORFOLOGIK_RULE_NL_NL | -graaf | -graaf betekent schrijven of vastleggen, niet maken.
+MORFOLOGIK_RULE_NL_NL | -graaf | -graaf/-grafie (schrijven, tekenen), -scoop (kijken), -meter (meten), -cide (doden)
 MORFOLOGIK_RULE_NL_NL | -graaf | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -graaf | Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf
+MORFOLOGIK_RULE_NL_NL | -grafie | -graaf/-grafie (schrijven, tekenen), -scoop (kijken), -meter (meten), -cide (doden)
 MORFOLOGIK_RULE_NL_NL | -grafie | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -grafie | Schrijven is -grafie, niet -cratie.
 MORFOLOGIK_RULE_NL_NL | -heid | -baar maakt geen zelfstandig naamwoord. Bij schoon hoort -heid: de schoonheid.
@@ -291,6 +297,7 @@ MORFOLOGIK_RULE_NL_NL | -lijk | Het einde klinkt anders dan je het schrijft. Je 
 MORFOLOGIK_RULE_NL_NL | -lijk | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig kri
 MORFOLOGIK_RULE_NL_NL | -lijk | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig). Je hoort -luhk bij -lijk (vrolijk). En -isch klinkt als -ies (logisch). Een
 MORFOLOGIK_RULE_NL_NL | -lijk | Woorden met -ig, -lijk en -isch, woorden met -tie, -sie en -cie, en de eerste werkwoordspelling.
+MORFOLOGIK_RULE_NL_NL | -logie | -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor)
 MORFOLOGIK_RULE_NL_NL | -logie | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -logie | Leer is -logie, niet -cratie.
 MORFOLOGIK_RULE_NL_NL | -logie | Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf
@@ -305,6 +312,7 @@ MORFOLOGIK_RULE_NL_NL | -loos | Achtervoegsels: -heid, -baar, -loos, -ig, -lijk
 MORFOLOGIK_RULE_NL_NL | -loos | Een achtervoegsel maakt van een woord een ander soort woord. -heid maakt een zelfstandig naamwoord (vrij → vrijheid). -baar betekent "het kan" (eetbaar = je kun
 MORFOLOGIK_RULE_NL_NL | -luhk | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig), -lijk als -luhk (vrolijk) en -isch als -ies (logisch). Een woord op -ig kri
 MORFOLOGIK_RULE_NL_NL | -luhk | Je hoort -uh, maar schrijft het anders. Aan het eind klinkt -ig als -uhg (gezellig). Je hoort -luhk bij -lijk (vrolijk). En -isch klinkt als -ies (logisch). Een
+MORFOLOGIK_RULE_NL_NL | -meter | -graaf/-grafie (schrijven, tekenen), -scoop (kijken), -meter (meten), -cide (doden)
 MORFOLOGIK_RULE_NL_NL | -meter | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -pje | Bekijk het antwoord boompje. Na een m komt vaak -pje: boompje, bloempje.
 MORFOLOGIK_RULE_NL_NL | -pje | Een verkleinwoord krijgt -je (huisje) of -tje (stoeltje). Of met -pje (boompje) of -etje (balletje). Lange klank en m? Dan -pje: boompje. Korte klank en m? Dan 
@@ -335,6 +343,7 @@ MORFOLOGIK_RULE_NL_NL | -s | Na een e komt gewoon -s, zonder apostrof.
 MORFOLOGIK_RULE_NL_NL | -s | Tussen-n: kijk naar het eerste deel. Heeft dat alleen een meervoud op -en? Schrijf dan -en- (pannen → pannenkoek, boeken → boekenkast). Heeft het ook een meervo
 MORFOLOGIK_RULE_NL_NL | -s | Tussen-n: schrijf -en- als het eerste deel een meervoud op alleen -en heeft (pannen → pannenkoek, boeken → boekenkast). Heeft het eerste deel ook of alleen een 
 MORFOLOGIK_RULE_NL_NL | -s | Woorden die eindigen op a, o, u, i of y krijgen in het meervoud 's: auto's, opa's, menu's, baby's. Zo blijft de klank lang. Bij -e is het gewoon -s: tantes. Bez
+MORFOLOGIK_RULE_NL_NL | -scoop | -graaf/-grafie (schrijven, tekenen), -scoop (kijken), -meter (meten), -cide (doden)
 MORFOLOGIK_RULE_NL_NL | -scoop | Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken
 MORFOLOGIK_RULE_NL_NL | -sie | Aan het eind hoor je vaak /sie/ of /tsie/. Meestal schrijf je dan -tie: vakantie, politie, informatie. Na een r schrijf je vaak -sie: versie, excursie. Er zijn 
 MORFOLOGIK_RULE_NL_NL | -sie | Aan het eind hoor je vaak /sie/. Je schrijft dan -tie: vakantie, politie, informatie. Na een r of l schrijf je meestal -sie: versie, excursie, emulsie. Na een d
@@ -406,6 +415,7 @@ MORFOLOGIK_RULE_NL_NL | Bra-ve | Bra-ve: de a staat achteraan, dus één a.
 MORFOLOGIK_RULE_NL_NL | Charybdis | Wat betekent: "Tussen Scylla en Charybdis"?
 MORFOLOGIK_RULE_NL_NL | Dangling | Foute samentrekking: je laat een woord weg dat in de twee delen een andere functie heeft ("Ik ga naar school en mijn zus ook naar school"). Dangling modifier: d
 MORFOLOGIK_RULE_NL_NL | Dangling | Foute samentrekking: je laat een woord weg dat in de twee delen een andere functie heeft ("Ik kocht een nieuwe fiets en werd een week later gestolen": niet ik w
+MORFOLOGIK_RULE_NL_NL | Dangling | Foute samentrekking: je laat een woord weg dat in de twee delen een andere functie heeft. Voorbeeld: "Ik kocht een nieuwe fiets en werd een week later gestolen.
 MORFOLOGIK_RULE_NL_NL | Desastre | Desastre is geen Nederlands woord.
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Flexner | 1In 1939 publiceerde de Amerikaanse onderwijsvernieuwer Abraham Flexner een essay met de paradoxale titel "The Usefulness of Useless Knowledge". Zijn stelling: 
@@ -431,6 +441,7 @@ MORFOLOGIK_RULE_NL_NL | Mini-college | 🎧 Mini-college: het geheugen (uitleg)
 MORFOLOGIK_RULE_NL_NL | Nevenschikken | Nevenschikken en onderschikken
 MORFOLOGIK_RULE_NL_NL | Nominalisaties | Een lijdende zin (Het besluit werd genomen) verbergt wie iets doet. Gebruik bedrijvend (De raad nam het besluit) als de handelende persoon belangrijk is. Nomina
 MORFOLOGIK_RULE_NL_NL | Nominalisaties | Met modale woorden (misschien, waarschijnlijk, zeker, kunnen, moeten, zullen, blijken, schijnen) geeft een schrijver aan hoe zeker iets is of hoe verplichtend. 
+MORFOLOGIK_RULE_NL_NL | Nominalisaties | Met modale woorden geeft een schrijver aan hoe zeker iets is of hoe verplichtend. Voorbeelden: misschien, waarschijnlijk, zeker, kunnen, moeten, zullen, blijken
 MORFOLOGIK_RULE_NL_NL | Noord-brabant | Hij woont in Noord-brabant.
 MORFOLOGIK_RULE_NL_NL | Ondanken | Ondanken bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
@@ -512,6 +523,7 @@ MORFOLOGIK_RULE_NL_NL | ch | Acht schrijf je met ch: achttien.
 MORFOLOGIK_RULE_NL_NL | ch | Als de laatste letter van de stam in 't kofschip zit (t, k, f, s, ch, p).
 MORFOLOGIK_RULE_NL_NL | ch | Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld. Schrijf het woord en bedek het. Schrijf het opnieuw
 MORFOLOGIK_RULE_NL_NL | ch | Bij ei/ij, au/ou en g/ch is er geen regel: je hoort hetzelfde. Dit zijn weetwoorden. Onthoud het woordbeeld: schrijf het woord, bedek het, schrijf het opnieuw e
+MORFOLOGIK_RULE_NL_NL | ch | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden. Voorbeelden: psychologie (ps), theorie (th), synthese (y), chaos (ch als 
 MORFOLOGIK_RULE_NL_NL | ch | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | ch | Chauffeur komt uit het Frans. De sj-klank schrijf je met ch.
 MORFOLOGIK_RULE_NL_NL | ch | De goede spelling is synchroon. Met y en ch.
@@ -560,6 +572,7 @@ MORFOLOGIK_RULE_NL_NL | cht | Sommige klanken schrijf je met meer letters. Denk 
 MORFOLOGIK_RULE_NL_NL | cht | sch, ng, nk en cht
 MORFOLOGIK_RULE_NL_NL | co-ö-pe-ra-tie | Zonder trema lees je coo als één klank. Het trema laat zien: co-ö-pe-ra-tie.
 MORFOLOGIK_RULE_NL_NL | con- | Meer voorvoegsels: de- (weg, ont-), re- (opnieuw, terug), co-/con- (samen), sub- (onder), super- (boven), trans- (over, door), multi- (veel), mono- (één), poly-
+MORFOLOGIK_RULE_NL_NL | con- | de- (weg, ont-), re- (opnieuw, terug), co-/con- (samen)
 MORFOLOGIK_RULE_NL_NL | con-cre-ter | Aan het eind van een klankgroep schrijf je één e: con-cre-ter.
 MORFOLOGIK_RULE_NL_NL | coo | Zonder trema lees je coo als één klank. Het trema laat zien: co-ö-pe-ra-tie.
 MORFOLOGIK_RULE_NL_NL | dangling | Zinsconstructie: foute samentrekking en dangling modifier
@@ -567,6 +580,7 @@ MORFOLOGIK_RULE_NL_NL | dansden | 2 De kinderen dansden op muziek.
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
 MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.
 MORFOLOGIK_RULE_NL_NL | dys | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
+MORFOLOGIK_RULE_NL_NL | dys | neo (nieuw), retro (terug), quasi (schijnbaar), eu (goed), dys (slecht, moeilijk)
 MORFOLOGIK_RULE_NL_NL | e-ven-tu-eel | De goede spelling is eventueel. e-ven-tu-eel.
 MORFOLOGIK_RULE_NL_NL | eau | Leenwoorden komen uit een andere taal en houden vaak hun eigen spelling: cadeau (Frans), computer (Engels), taxi. Leer het woordbeeld en let op de letters die j
 MORFOLOGIK_RULE_NL_NL | eau | Leenwoorden komen uit een andere taal. Ze houden vaak hun eigen spelling: cadeau (Frans), computer (Engels), taxi. Leer het woordbeeld. Let op letters die je an
@@ -599,6 +613,7 @@ MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: n - eu - s. Aan het begin h
 MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: n - eu - s. In het midden hoor je eu, niet a.
 MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: n - eu - s. In het midden hoor je eu, niet i.
 MORFOLOGIK_RULE_NL_NL | eu | Zeg het woord langzaam: v - uu - r. In het midden hoor je uu, niet eu.
+MORFOLOGIK_RULE_NL_NL | eu | neo (nieuw), retro (terug), quasi (schijnbaar), eu (goed), dys (slecht, moeilijk)
 MORFOLOGIK_RULE_NL_NL | eu | oe, ie, ui, eu, ei en ou
 MORFOLOGIK_RULE_NL_NL | eu- | Goed is bene- of eu-.
 MORFOLOGIK_RULE_NL_NL | f-gat | 1Het was de viool van zijn grootvader geweest, en daarvóór van diens vader. Toen Elias hem als twaalfjarige kreeg, zat er een barst in het blad, van de kam tot 
@@ -679,14 +694,17 @@ MORFOLOGIK_RULE_NL_NL | ma-nen | Klap het woord in klankgroepen. Eindigt de klan
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.
 MORFOLOGIK_RULE_NL_NL | ma-nen | Maan heeft een lange klank: geen dubbele n, en één a: ma-nen.
 MORFOLOGIK_RULE_NL_NL | male | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
+MORFOLOGIK_RULE_NL_NL | male | bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht)
 MORFOLOGIK_RULE_NL_NL | man-nen | Klap het woord in klankgroepen: man-nen.
 MORFOLOGIK_RULE_NL_NL | man-nen | Klap het woord: man-nen. De eerste klankgroep heeft een korte klank, dus een dubbele medeklinker.
 MORFOLOGIK_RULE_NL_NL | modifier | Foute samentrekking: je laat een woord weg dat in de twee delen een andere functie heeft ("Ik ga naar school en mijn zus ook naar school"). Dangling modifier: d
 MORFOLOGIK_RULE_NL_NL | modifier | Foute samentrekking: je laat een woord weg dat in de twee delen een andere functie heeft ("Ik kocht een nieuwe fiets en werd een week later gestolen": niet ik w
+MORFOLOGIK_RULE_NL_NL | modifier | Foute samentrekking: je laat een woord weg dat in de twee delen een andere functie heeft. Voorbeeld: "Ik kocht een nieuwe fiets en werd een week later gestolen.
 MORFOLOGIK_RULE_NL_NL | modifier | Zinsconstructie: foute samentrekking en dangling modifier
 MORFOLOGIK_RULE_NL_NL | nd | In blok 10 lees je woorden met twee medeklinkers achteraan: nd, lk, rd, rt, rk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee medek
 MORFOLOGIK_RULE_NL_NL | nd | Nieuw in blok 10: twee medeklinkers achteraan. Zoals nd, lk, rd, rt, rk. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Twee med
 MORFOLOGIK_RULE_NL_NL | neo | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
+MORFOLOGIK_RULE_NL_NL | neo | neo (nieuw), retro (terug), quasi (schijnbaar), eu (goed), dys (slecht, moeilijk)
 MORFOLOGIK_RULE_NL_NL | neo- | Nieuw is neo-.
 MORFOLOGIK_RULE_NL_NL | ng | Eén hokje klopt niet. Zeg het woord langzaam: r - i - ng. Kijk dan naar elk hokje.
 MORFOLOGIK_RULE_NL_NL | ng | Eén hokje klopt niet. Zeg het woord langzaam: s - l - a - ng. Kijk dan naar elk hokje.
@@ -852,9 +870,11 @@ MORFOLOGIK_RULE_NL_NL | personaal | personaal: zij-vorm, maar je kijkt mee met E
 MORFOLOGIK_RULE_NL_NL | personale | Chronologisch vertellen: in de volgorde waarin het gebeurde. Flashback (terugblik): een sprong naar het verleden. Vooruitwijzing: een hint naar wat later komt. 
 MORFOLOGIK_RULE_NL_NL | proefte | 1 De connaisseur proefte de wijn met gesloten ogen.
 MORFOLOGIK_RULE_NL_NL | proefte | 2 De connaisseur proefte de wijn met gesloten ogen.
+MORFOLOGIK_RULE_NL_NL | ps | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden. Voorbeelden: psychologie (ps), theorie (th), synthese (y), chaos (ch als 
 MORFOLOGIK_RULE_NL_NL | ps | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | ps | Psychologie begint met ps.
 MORFOLOGIK_RULE_NL_NL | pseudo | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
+MORFOLOGIK_RULE_NL_NL | pseudo | bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht)
 MORFOLOGIK_RULE_NL_NL | pseudo- | pseudo- betekent onecht, niet oud.
 MORFOLOGIK_RULE_NL_NL | psy-cho-lo-gie | Na psych komt een o: psy-cho-lo-gie.
 MORFOLOGIK_RULE_NL_NL | qu | Quiz begint met qu en eindigt op z.
@@ -868,6 +888,7 @@ MORFOLOGIK_RULE_NL_NL | reviewed | Bij A staat wetenschappelijk artikel (peer re
 MORFOLOGIK_RULE_NL_NL | reviewed | Wat betekent ‘peer reviewed’?
 MORFOLOGIK_RULE_NL_NL | reviewed | wetenschappelijk artikel (peer reviewed)
 MORFOLOGIK_RULE_NL_NL | rhaal | Hoe schrijf je het? "De juf leest een ___ (v_rhaal) voor."
+MORFOLOGIK_RULE_NL_NL | rhythme | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden. Voorbeelden: psychologie (ps), theorie (th), synthese (y), chaos (ch als 
 MORFOLOGIK_RULE_NL_NL | rhythme | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | rk | In blok 10 lees je woorden met twee medeklinkers achteraan: nd, lk, rd, rt, rk en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Twee medek
 MORFOLOGIK_RULE_NL_NL | rk | Nieuw in blok 10: twee medeklinkers achteraan. Zoals nd, lk, rd, rt, rk. Je leest ook de letters van eerdere blokken. Elke klank heeft een eigen hokje. Twee med
@@ -927,6 +948,7 @@ MORFOLOGIK_RULE_NL_NL | subargument | Welk signaalwoord wijst vaak op een subarg
 MORFOLOGIK_RULE_NL_NL | ta | Kijk naar het plaatje: 🔧 ta?
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | tele | Wat betekent tele in "telescoop"?
+MORFOLOGIK_RULE_NL_NL | th | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden. Voorbeelden: psychologie (ps), theorie (th), synthese (y), chaos (ch als 
 MORFOLOGIK_RULE_NL_NL | th | Bij woorden uit het Latijn en Grieks blijft de oorspronkelijke spelling vaak behouden: psychologie (ps), theorie (th), synthese (y), chaos (ch als k). Soms is e
 MORFOLOGIK_RULE_NL_NL | th | De goede spelling is bibliotheek. Met th: bi-bli-o-theek.
 MORFOLOGIK_RULE_NL_NL | th | Hypothese schrijf je met th.
@@ -1189,7 +1211,9 @@ NL_SIMPLE_REPLACE___DE | + de | Staat de vorm vóór een zelfstandig naamwoord (
 NL_SIMPLE_REPLACE___DE | + de | Verleden tijd van een zwak werkwoord: neem de stam. De medeklinkers van 't kofschip zijn t, k, f, s, ch, p. Zit de laatste letter van de stam daarin? Dan stam +
 NL_SIMPLE_REPLACE___DE | + de | Verleden tijd van een zwak werkwoord: neem de stam. Zit de laatste letter van de stam in 't kofschip (t, k, f, s, ch, p)? Dan stam + te. Anders stam + de. Meerv
 NOTA_BENE | : bene | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
+NOTA_BENE | bene | bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht)
 NOU | nou | "Wat weet jij nou van politiek? Je bent pas zestien." Welke drogreden is dit?
+N_PERSOONS | 1 persoonsvorm | 1 persoonsvorm, 2 onderwerp, 3 gezegde (werkwoordelijk of naamwoordelijk)
 N_PERSOONS | 1 persoonsvorm | Ontleed in vaste volgorde: 1 persoonsvorm, 2 onderwerp, 3 gezegde (werkwoordelijk of naamwoordelijk), 4 lijdend voorwerp, 5 meewerkend voorwerp, 6 voorzetselvoo
 N_PERSOONS | Twee persoonsvormen | Twee persoonsvormen naast elkaar (is, gaan): komma ertussen.
 N_PERSOONS | twee persoonsvormen | Je zet een komma tussen twee persoonsvormen die naast elkaar staan: "Als het regent, blijf ik thuis." Ook bij een uitbreiding of een uitroep: "Sara, kom je?", "
@@ -1208,6 +1232,7 @@ T | t | Bekijk het antwoord wordt. De stam is word. Bij hij komt er een t bij: w
 T | t | Bij jij achter de persoonsvorm valt de t weg: heb jij.
 T | t | Concreet heeft een lange e: je verdubbelt de t niet.
 T | t | Congruentie: de persoonsvorm past bij het onderwerp. Let op: bij "het aantal leerlingen" is aantal het hoofdwoord, dus enkelvoud (bij "een groot aantal leerling
+T | t | Congruentie: de persoonsvorm past bij het onderwerp. Let op: bij "het aantal leerlingen" is aantal het hoofdwoord, dus enkelvoud. Bij "een groot aantal leerling
 T | t | De berichten over de wedstrijd waren t….
 T | t | De meester gaat de regels nog t….
 T | t | De stam van beantwoorden is beantwoord, met een d. Die d blijft staan, en daar komt een t achter: beantwoordt.
@@ -1259,6 +1284,7 @@ T | t | Kijk naar het plaatje: 🪢 t?w
 T | t | Kun je je antwoord t… met een voorbeeld?
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Let op: bij een vraag met je achter de persoonsvorm valt de t weg, maar alleen als je het onderwerp is ("Word je moe?"). Bij "Wordt je broer moe?" is je broer h
+T | t | Let op: staat je achter de persoonsvorm, dan valt de t weg. Dat geldt alleen als je het onderwerp is ("Word je moe?"). Bij "Wordt je broer moe?" is je broer het
 T | t | Letters 3: t ee b oo d
 T | t | Maak de verleden tijd. Hoor je -te, dan eindigt het deelwoord op een t: gefietst. Hoor je -de, dan op een d: gespeeld.
 T | t | Montesquieu schreef over de t….
@@ -1332,6 +1358,7 @@ T2 | 't | Deze zin is goed. Tip voor de foute zin: Fietsen: stam fiets, s zit in
 T2 | 't | Deze zin is goed. Tip voor de foute zin: Proeven heeft in het hele werkwoord een v, en de v zit niet in 't kofschip: proefde.
 T2 | 't | Deze zin is goed. Tip voor de foute zin: Updaten: stam update. De laatste klank is een t, en die zit in 't kofschip: geüpdatet.
 T2 | 't | Eindigt de stam op een letter uit 't kofschip (t, k, f, s, ch, p), dan schrijf je -te of -ten: ik fietste. Anders -de of -den: ik speelde.
+T2 | 't | Engelse werkwoorden vervoeg je volgens de Nederlandse regels. Neem de Nederlandse stam (updaten → update). Gebruik 't kofschip met de laatste letter die je hoor
 T2 | 't | Groep 7 en 8: verleden tijd met 't kofschip, het voltooid deelwoord en jij en je.
 T2 | 't | Je hoort aan het eind van de stam een m (game): niet in 't kofschip, dus d.
 T2 | 't | Kijk naar 't kofschip: de laatste letter van de stam bepaalt -te of -de.
@@ -1356,6 +1383,7 @@ T2 | 't | Werkwoordspelling oefenen op het eigen niveau: d, t of dt, 't kofschip
 T2 | 't | Werkwoordspelling: d, t of dt, 't kofschip en het voltooid deelwoord.
 U | U | Deze zin is goed. Tip voor de foute zin: U is enkelvoud: leverde, zonder n.
 VERHUISD_HIJ | verveeld | 2 Toch verveeld hij geen moment.
+VINDT_IK | Hoort | Congruentie: de persoonsvorm past bij het onderwerp. Let op: bij "het aantal leerlingen" is aantal het hoofdwoord, dus enkelvoud. Bij "een groot aantal leerling
 VINDT_IK | Staat | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam.
 VINDT_IK | Staat | Staat jij of je achter de persoonsvorm? Dan geen t: alleen de stam. Het onderwerp is enkelvoud: dus niet het hele werkwoord.
 VINDT_IK | Staat | Staat jij of je vóór de persoonsvorm? Dan stam + t.

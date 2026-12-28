@@ -30,6 +30,8 @@ function wlWanneer(w){
   const wl=wlStaat(); const x=wl&&wl[w]; if(!x||x.s<0) return '';
   const d=WL_DAGEN[x.s]; return d===1?'Dit woord komt morgen terug.':`Dit woord komt over ${d} dagen terug.`;
 }
+// werkwoord (uitleggen: "vertellen hoe …") of zelfstandig naamwoord: de keuzes komen uit dezelfde soort
+const wlSoort=x=>/en$/.test(x.w)&&/^[a-zë]+en\b/.test(x.bet)?'ww':'zn';
 function WOORDENLIJN(niv,soort,regels){
   const lijst=regels.map(x=>{ const [w,bet,zin,vak]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,vak} });
   const gat=(e,z)=>esc(z||e.zin).replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
@@ -48,24 +50,30 @@ function WOORDENLIJN(niv,soort,regels){
       const modus=ctx(e)&&r.f()<1/3?'gebruik':(r.ja()?'zin':'bet');
       if(modus==='gebruik') return {e,modus,z,goedZin:vol(r.pick(zs),e.w),f:ctx(e).fout.slice()};
       const n=modus==='zin'?'w':'bet';
-      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders bij voorkeur uit hetzelfde vak
+      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).sort((a,b)=>(wlSoort(b)===wlSoort(e))-(wlSoort(a)===wlSoort(e))).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders uit dezelfde woordsoort (keuring 28-12), daarna uit hetzelfde vak
     vraag:v=>v.modus==='gebruik'?`In welke zin is <b>${esc(v.e.w)}</b> goed gebruikt?${vakTekst(v.e)}`
       :v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e,v.z)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(vol(v.z||v.e.zin,v.e.w))}</i>`,
     opties:v=>v.modus==='gebruik'
       ?[[esc(v.goedZin),true]].concat(v.f.map(z=>[esc(z),false,`In deze zin klopt "${esc(v.e.w)}" niet. Het woord betekent: ${esc(HB(v.e.bet))}.`,'woord']))
       :v.modus==='zin'
       ?[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${esc(w)}" past hier niet. Zoek het woord met deze betekenis. ${esc(v.e.bet.charAt(0).toUpperCase()+v.e.bet.slice(1))}.`,'woord']))
-      :[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'])),
+      :[[esc(v.e.bet),true]].concat(v.f.map(b=>{ const x=lijst.find(y=>y.bet===b);   // elke foute keuze een eigen uitleg: welk woord betekent dit wel (keuring 28-12)
+        return [esc(b),false,x?`Dat is de betekenis van "${esc(x.w)}". "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`:`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'] })),
     antw:v=>v.e.w,
-    alt:v=>zonderAccent(v.e.w)!==v.e.w?[zonderAccent(v.e.w)]:[],
+    // de beginletter staat er al: alleen de rest typen telt ook goed (scan 28-12, net als bij W*.context)
+    alt:v=>{ const w=v.e.w, z=zonderAccent(w), a=[]; if(z!==w) a.push(z); if(!/\s/.test(w)&&w.length>=3){ a.push(w.slice(1)); if(z!==w) a.push(z.slice(1)) } return a },
     fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${HB(x.bet)}. Hier past een woord met deze betekenis: ${HB(v.e.bet)}.`,'woord']),
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:[v.e].concat(r.shuffle(lijst.filter(x=>x!==v.e&&(v.e.vak==='geschiedenis'||!/Holocaust/.test(x.w)))).slice(0,3)).map(x=>[esc(x.w),esc(x.bet)])}),
-    goedUitleg:v=>`<b>${esc(v.e.w)}</b>: ${esc(v.e.bet)}. ${wlWanneer(v.e.w)}`});
+    goedUitleg:v=>`<b>${esc(v.e.w)}</b> betekent:<br>${esc(v.e.bet)}. ${wlWanneer(v.e.w)}`});
 }
 // open vraag: altijd de zin met de open plek (bij 'wat betekent' kun je niet typen)
 const _maakItemWl=maakItem;
 maakItem=function(id,opt={}){ const it=_maakItemWl(id,opt); const ld=LD[id];
   if(ld&&ld.woordenlijn&&it.vorm==='open'&&it.v.modus!=='zin'){ it.v=Object.assign({},it.v,{modus:'zin'}); if(!it.v.z) it.v.z=it.v.e.zin; it.vraag=ld.vraag(it.v) }
+  // meerkeuze met een open plek: de beginletter verklapt het antwoord (keuring 28-12). Dan de betekenis in de zin.
+  if(ld&&ld.woordenlijn&&it.vorm==='mc'&&it.v.modus==='zin'){ const bet=it.v.f.map(w=>(ld.lijst.find(x=>x.w===w)||{}).bet).filter(Boolean);
+    it.v=Object.assign({},it.v,{modus:'bet',f:bet}); it.vraag=ld.vraag(it.v);
+    it.opties=it.r.shuffle(ld.opties(it.v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||'',tag:o[3]||''}))) }
   return it };
 // na elk antwoord: de planning van dit woord bijwerken (niet bij koppelen: daar zitten vier woorden in)
 const _verwerkWl=verwerk;

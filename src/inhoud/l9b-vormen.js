@@ -24,7 +24,9 @@
     const a=String(q.vraag).match(/"([^"]{2,70})"/); return a?a[1].trim():'' };
   const lev=(a,b)=>{ if(Math.abs(a.length-b.length)>6) return 99; const d=Array.from({length:b.length+1},(_,i)=>i);
     for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t } } return d[b.length] };
-  const ZIN_VRAAG=/^Welke? (zin|schrijfwijze|notatie)[^?]*\?$|^Welke zin is (goed|correct)/i;
+  // alleen een vraag zonder eigen inhoud ("Welke zin is goed?"): staat er iets in de stam ("Welke zin zegt dat alle …"),
+  // dan valt die stam weg bij overtypen en is de opdracht niet meer eenduidig (keuring 28-12, S12.leestekens)
+  const ZIN_VRAAG=/^Welke? (zin|schrijfwijze|notatie)( van een bedrag| voor een groot getal)? is (het best gepunctueerd|het best|goed geschreven|goed|correct)\?$/i;
   // "Welke zin betekent ...?" en "Welke zin bevat een fout?": daar is de andere zin niet fout of juist wél het antwoord, dus geen zin verbeteren
   const NIET_VERBETER=/betekent|bevat|fout/i;
   // de foute zin die het dichtst bij de goede ligt (1 tot 4 tekens anders), anders geen
@@ -83,7 +85,7 @@
   maakItem=function(id,opt={}){ let it=_maakItemVorm(id,opt); const ld=LD[id];
     if(ld&&ld.openOk&&(it.vorm==='open'||it.vorm==='faded2')&&!ld.openOk(it.v)) it=_maakItemVorm(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
     if(ld&&ld.typVerwar&&it.vorm==='open'){ const twee=[kaal(it.v.goed),kaal(it.v.fout[0][0])].sort((a,b)=>a.localeCompare(b,'nl'));
-      it.vraag=String(it.vraag).replace('Kies het goede woord','Typ het goede woord')+`<br><i>Kies uit: ${esc(twee[0])} of ${esc(twee[1])}</i>` }
+      it.vraag=String(it.vraag).replace('Kies het goede woord','Typ het goede woord')+`<br><i>Typ ${esc(twee[0])} of ${esc(twee[1])}.</i>` }   // geen "Kies uit": er zijn geen knoppen (scan 28-12)
     if(ld&&ld.verbeter&&it.vorm==='open'){ it.vraag=`Deze zin bevat een fout. Typ de zin goed over.<span class="breedvak"></span><br><i>${esc(bijnaZin(it.v))}</i>` }
     return it };
   // synoniemen en tegenstellingen: koppelen met de woordenlijst van het niveau (verzameld uit de generator)
@@ -127,6 +129,8 @@
         });
         // de punt aan het eind is bij Zinnen niet waar het om gaat: zonder slotpunt telt ook goed
         uit.slice().forEach(x=>{ if(/\.$/.test(x)) uit.push(x.slice(0,-1)) });
+        // ook de hoofdletter aan het begin is bij Zinnen niet de gevraagde fout (zinsbouw, stijl): met kleine letter telt ook goed (scan 28-12)
+        uit.slice().forEach(x=>{ const k=x.charAt(0).toLowerCase()+x.slice(1); if(k!==x) uit.push(k) });
       }
       return uit.filter((x,i,a)=>x&&x!==g&&a.indexOf(x)===i) };
   }
