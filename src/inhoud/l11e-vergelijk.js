@@ -211,7 +211,7 @@ itemHtml=function(it){
   const v=it.v, t=it.opdr, i=h.indexOf('<div class="opdrstap">'); if(i<0) return h;
   const keuzes=t.check.map((c,k)=>[c,k]).filter(([c,k])=>!VGL_NIET_ZICHTBAAR.test(c)&&!t.zwakNiet.includes(k));
   const blok=`<div class="kaart vglstap" id="vglStap"><p class="klein"><b>Zo pak je het aan:</b> vergelijk, plan, schrijf, kijk na en kijk terug.</p>
-    <p><b>Eerst · Vergelijk.</b> Hier staan twee teksten bij deze opdracht. Welke is beter?</p>${vglTeksten(v)}
+    <p><b>Eerst · Vergelijk.</b> Hier staan twee voorbeeldteksten bij deze opdracht. Je mag ze straks gebruiken als hulp. Welke is beter?</p>${vglTeksten(v)}
     <div class="vglknoppen" id="vglKies"><button type="button" class="knop zacht" onclick="vglKies('A')">Tekst A is beter</button> <button type="button" class="knop zacht" onclick="vglKies('B')">Tekst B is beter</button></div>
     <div id="vglWaarom" hidden><p class="label">Wat mist er in de andere tekst?</p>${keuzes.map(([c,k])=>`<button type="button" class="knop zacht klein vglpunt" onclick="vglPunt(${k})">${esc(kortPunt(c))}</button>`).join(' ')}</div>
     <div id="vglFb" aria-live="polite"></div></div>`;
