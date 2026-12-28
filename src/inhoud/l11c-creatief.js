@@ -110,7 +110,7 @@
   ]);
 
   CR(8,'Creatief schrijven: column, gedicht en een verrassende wending',
-   'In creatieve teksten speel je met de verwachting van de lezer: met humor, herhaling of een wending die niemand zag aankomen. Lees eerst het voorbeeld en kijk hoe de schrijver de lezer verrast.',[
+   'In creatieve teksten speel je met de verwachting van de lezer. Dat doe je met humor, herhaling of een wending die niemand zag aankomen. Lees eerst het voorbeeld en kijk hoe de schrijver de lezer verrast.',[
    OPS(`Schrijf een korte column over iets kleins dat je ergert. Schrijf met een knipoog.`,
     `Ze bestaan echt: mensen die in de trein hun muziek laten horen zonder oortjes. Gisteren zat er zo iemand naast me. Ik kreeg een gratis concert, of ik wilde of niet. Na drie haltes kende ik het hele album. Misschien moet ik hem bedanken. Of misschien koop ik voor hem een setje oortjes.`,
     [`Ik schrijf over één klein, herkenbaar onderwerp.`,`Ik geef mijn eigen mening.`,`Ik gebruik humor of overdrijving.`,`Mijn slotzin is sterk: grappig, verrassend of om over na te denken.`],60,

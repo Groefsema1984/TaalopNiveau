@@ -166,6 +166,8 @@ jobs:
         run: node tools/opdrachtvormcheck.js
       - name: Andersgoedtest - een ander goed antwoord telt niet fout
         run: node tools/andersgoedtest.js
+      - name: Woordenschat-keuzes niet op te lossen met de beginletter, S12 met de zin erbij
+        run: node tools/keuzevormtest.js
       - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
       - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)

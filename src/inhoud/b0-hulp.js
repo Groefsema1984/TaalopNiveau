@@ -88,9 +88,14 @@ function ZD(def,rol,zinnen){
             const ext=v.t.map((x,i)=>i).filter(i=>idx.includes(i)||v.t[i].g===gr).map(i=>v.t[i].w.replace(/[.,!?:;"]+$/,'')).join(' ');
             if(ext.toLowerCase()!==g.toLowerCase()){ if(fout.length>=3) fout.pop(); fout.push([ext,false,'Je neemt te veel woorden mee. '+def.uitleg,'zinsdeel']) } } } }
       return [[g,true]].concat(fout) },
-    goedUitleg:()=>def.uitleg
+    goedUitleg:()=>def.uitleg,
+    // andere uitleg: de zoekvraag toegepast op deze zin (speelronde 28-12: daar stond twee keer dezelfde regel)
+    anders:v=>{ const g=v.t.filter(x=>doel.includes(x.rol)).map(x=>x.w.replace(/[.,!?:;"]+$/,'')).join(' ');
+      return g&&ZD_VRAAG[rol]?`Zo vind je het in deze zin. Vraag: ${ZD_VRAAG[rol]} Het antwoord is: <b>${esc(g)}</b>.`:null }
   },def));
 }
+const ZD_VRAAG={pv:'welk werkwoord komt vooraan als je er een vraag van maakt?',o:'wie of wat doet het?',wg:'welke woorden zijn werkwoorden?',
+  lv:'wie of wat + gezegde + onderwerp?',mv:'aan wie of voor wie?',bb:'wanneer, waar, hoe of waarom?',ng:'wat zegt het koppelwerkwoord over het onderwerp?',vv:'welk deel begint met het vaste voorzetsel?'};
 // ---------- saboteur: een korte tekst met één fout ----------
 function parseSab(regel){
   const [intro,zinnen,uitleg,tag]=regel.split('|').map(x=>(x||'').trim());
@@ -167,8 +172,17 @@ function V3(def,regels){
 // regel: 'woord|betekenis|voorbeeldzin met ~ op de plek van het woord|synoniem|tegenstelling'
 // optioneel zesde veld: woorden (met komma's) die hier ook goed zouden zijn en dus nooit afleider mogen zijn (snel: hard)
 function parseWoord(x){ const [w,bet,zin,syn,teg,niet]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,syn,teg,niet:niet?niet.split(',').map(y=>y.trim()):[]} }
+// woordsoort van elk woord uit de lijsten (keuring 28-12): de keuzes bij "wat betekent het woord in deze zin?" komen uit
+// dezelfde woordsoort, zodat je ze niet al aan de vorm van de betekenis kunt wegstrepen
+const WS_SOORT=(()=>{ const m={}, z={
+  zn:'stoep kraan nest schelp jas buurman wolk pad rij stal beloning herinnering uitvinding voordeel omgeving afspraak grens vaart oorzaak gevolg bewijs mening gebied uitleg overzicht gewoonte bewoner aanleiding doel toekomst gebeurtenis onderzoek bron verschil overeenkomst vermoeden inwoner samenwerking verandering conclusie argument bewering oorsprong voorwaarde tekort invloed ervaring tijdperk kritiek hypothese aspect consequentie prioriteit motief context discussie suggestie prestatie doelgroep mentaliteit maatregel beperking inspraak concurrentie klacht verplichting nadeel gemeenschap argumentatie nuance tendens premisse paradox fenomeen stelling motivatie connotatie interpretatie dilemma consensus subsidie criterium polarisatie implicatie autonomie retoriek compromis prognose legitimiteit causaliteit correlatie generalisatie ethiek vooringenomenheid discrepantie nuancering paradigma sanctie ideologie cohesie dichotomie deductie inductie eufemisme ironie hegemonie falsificatie ambiguïteit relativisme anachronisme hiërarchie kwintessens',
+  ww:'fluisteren springen lachen schuilen klimmen bouwen verstoppen overleggen waarschuwen verzamelen ontsnappen beweren ontdekken vergelijken stijgen afnemen beschermen beïnvloeden overtuigen verspreiden analyseren vermijden reageren evalueren aanvaarden tegenvallen stimuleren onderbouwen relativeren anticiperen stagneren legitimeren verifiëren impliceren',
+  bn:'blij boos bang snel zacht nat vol moe dun vies hoog koud verdrietig eerlijk nieuwsgierig verlegen stil smal zwaar vriendelijk dapper oud verbaasd onrustig opvallend tevreden behulpzaam kwetsbaar eenzaam gierig zorgvuldig voorzichtig belangrijk eigenwijs schaars gevaarlijk betrouwbaar voldoende nauwkeurig tijdelijk zelfstandig opmerkelijk objectief subjectief ingewikkeld verantwoordelijk tegenstrijdig waarschijnlijk bezorgd noodzakelijk gevarieerd relevant essentieel frequent globaal overbodig ambitieus aanzienlijk beperkt informatief legaal duurzaam aantrekkelijk specifiek toegankelijk controversieel impliciet expliciet ambigu efficiënt marginaal legitiem consistent cruciaal kwalitatief kwantitatief pragmatisch fundamenteel selectief coherent evident tolerant empirisch ambivalent substantieel inherent opportunistisch repressief suggestief dogmatisch pejoratief cynisch eloquent paradoxaal'};
+  for(const k in z) z[k].split(' ').forEach(w=>m[w]=k); return m })();
+const WS_ALLE=[];   // alle woorden van alle niveaus, met hun niveau (aanvulling als een niveau te weinig woorden van een soort heeft)
 function woordenschat(niv,regels){
   const lijst=regels.map(parseWoord);
+  lijst.forEach(e=>WS_ALLE.push(Object.assign({niv},e)));
   const anderen=(r,e,veld,n=3)=>[...new Set(r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e[veld]&&x[veld]!==e.syn&&x[veld]!==e.teg&&!e.niet.includes(x[veld]))).map(x=>x[veld]))].slice(0,n);
   const gat=e=>e.zin.replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
   L({id:`W${niv}.betekenis`,niv,dom:'W',sub:'betekenis',naam:'Wat betekent het woord?',flits:true,
@@ -179,23 +193,33 @@ function woordenschat(niv,regels){
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:r.shuffle(lijst).slice(0,4).map(x=>[esc(x.w),esc(x.bet)])}),
     goedUitleg:v=>`Bijvoorbeeld: ${esc(v.e.zin.replace('~',v.e.w))}`});
   L({id:`W${niv}.context`,niv,dom:'W',sub:'context',naam:'Het goede woord in de zin',
-    uitleg:'Lees de hele zin. Welk woord past in de zin? De eerste letter staat er al.',
+    uitleg:'Lees de hele zin. Waar gaat de zin over? Zet het woord in de zin. Klopt de zin dan? Bij typen krijg je de eerste letter.',
     gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w',99).filter(w=>w[0].toLowerCase()!==e.w[0].toLowerCase()).slice(0,3)} },   // geen afleider met dezelfde beginletter: die kan ook passen (vol/vies)
     vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}`,
     opties:v=>[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${w}" past hier niet. Kijk naar de betekenis van de hele zin.`,'woord'])),
+    // meerkeuze (ook in de toetsen): de beginletter zou het antwoord verklappen (keuring 28-12). Dan de vraag wat het woord in
+    // deze zin betekent, met betekenissen van woorden van dezelfde woordsoort, en bij elke foute keuze de goede betekenis.
+    betInZin:v=>{ const e=v.e, soort=WS_SOORT[e.w], r=RNG([...e.w].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,niv));
+      const mag=x=>x.w!==e.w&&x.bet!==e.bet&&x.w!==e.syn&&x.w!==e.teg&&x.syn!==e.w&&!e.niet.includes(x.w)&&WS_SOORT[x.w]===soort;
+      const kand=r.shuffle(WS_ALLE.filter(mag)).sort((a,b)=>Math.abs(a.niv-niv)-Math.abs(b.niv-niv));
+      const f=[]; for(const x of kand){ if(f.length>=3) break; if(!f.some(y=>y.bet===x.bet)) f.push(x) }
+      // de goede betekenis staat er na een fout al ("Het goede antwoord is …"); als zin erbij alleen als die binnen de leesnorm blijft
+      const uitlegZin=`${e.w} betekent: ${e.bet}.`, maxW=niv<=2?8:niv<=4?12:niv<=6?15:20;
+      return {vraag:`Wat betekent <b>${esc(e.w)}</b> in deze zin?<br><i>${esc(e.zin.replace('~',e.w))}</i>`,
+        opties:[[esc(e.bet),true]].concat(f.map(x=>[esc(x.bet),false,`Dat betekent ${esc(x.w)}.`+(uitlegZin.split(' ').length<=maxW?` ${esc(uitlegZin)}`:''),'woord']))} },
     antw:v=>v.e.w, alt:v=>{ const w=[v.e.w].concat([v.e.syn].concat(v.e.niet).filter(x=>x&&x[0]===v.e.w[0]&&!/\s/.test(x)));   // ander goed woord met dezelfde beginletter (tijdperk/tijdvak) telt ook goed
       // ronde 27-12: de beginletter staat er al, dus alleen de rest typen telt ook goed; woordenschat is geen spelling, dus zonder trema/accent ook goed
       const zonderTeken=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
       return w.slice(1).concat(w.map(x=>x.slice(1)).filter(x=>x.length>=2)).concat(w.map(zonderTeken).filter(x=>!w.includes(x))) },
     fouten:v=>v.f.map(w=>[w,`"${w}" past hier niet. Het goede woord betekent: ${HB(v.e.bet)}.`,'woord']),
-    goedUitleg:v=>`${esc(v.e.w)}: ${esc(v.e.bet)}.`});
+    goedUitleg:v=>`<b>${esc(v.e.w)}</b> betekent:<br>${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(rel.length>=4) L({id:`W${niv}.relaties`,niv,dom:'W',sub:'relaties',naam:'Hetzelfde of juist het tegenovergestelde',flits:true,
     uitleg:'Een synoniem betekent (bijna) hetzelfde. Een tegenstelling betekent het omgekeerde. Zet het woord in een zin. Klopt de zin nog? Dan is het een synoniem. Zegt hij het omgekeerde? Dan is het een tegenstelling.',
     gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; return {e,soort,f:anderen(r,e,soort).concat(anderen(r,e,soort==='syn'?'teg':'syn')).filter((x,i,a)=>x!==e[soort]&&a.indexOf(x)===i).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als <b>${esc(v.e.w)}</b>?`:`Wat is het tegenovergestelde van <b>${esc(v.e.w)}</b>?`,
-    opties:v=>[[esc(v.e[v.soort]),true]].concat(v.f.map(w=>[esc(w),false,v.soort==='syn'?`"${w}" betekent iets anders. "${v.e.w}" betekent: ${HB(v.e.bet)}.`:`"${w}" is niet het omgekeerde van "${v.e.w}".`,'woord'])),
-    goedUitleg:v=>`${esc(v.e.w)}: ${esc(v.e.bet)}.`});
+    opties:v=>[[esc(v.e[v.soort]),true]].concat(v.f.map(w=>[esc(w),false,v.soort==='syn'?`"${w}" betekent iets anders. "${v.e.w}" betekent: ${HB(v.e.bet)}.`:`"${w}" is niet het omgekeerde van "${v.e.w}". "${v.e.w}" betekent: ${HB(v.e.bet)}.`,'woord'])),
+    goedUitleg:v=>`<b>${esc(v.e.w)}</b> betekent:<br>${esc(v.e.bet)}.`});
   return lijst;
 }
 
@@ -219,6 +243,11 @@ function SP(def,cat,regels){
 }
 // in de flits en bij meerkeuze is de vraag: welk woord past in de zin en is goed geschreven? (dictee alleen bij open)
 // Afleiders zijn bij voorkeur geen bestaande woorden; is een afleider wel een woord (bomen/bommen), dan mag het niet in de zin passen.
+// woordenschat-meerkeuze: betekenis in de zin in plaats van een open plek met beginletter (keuring 28-12)
+const _maakItemBz=maakItem;
+maakItem=function(id,opt={}){ const it=_maakItemBz(id,opt); const ld=LD[id];
+  if(ld&&ld.betInZin&&it.vorm==='mc'){ const b=ld.betInZin(it.v); it.vraag=b.vraag; it.opties=it.r.shuffle(b.opties.map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||'',tag:o[3]||''}))) }
+  return it };
 const _maakItemSp=maakItem;
 maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord past en is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
 // losse woorden in de goede volgorde: geen meerkeuze maar zelf de zin maken door de woorden aan te tikken (ook in de toetsen; niet in de flits)
