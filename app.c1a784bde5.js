@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '9922bcf041';
+const BOUW = 'c1a784bde5';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -3448,12 +3448,15 @@ TREDE_LABEL.opdracht='Zelf schrijven of spreken';
 const _itemHtmlOpdr=itemHtml;
 itemHtml=function(it){
   if(it.vorm!=='opdracht') return _itemHtmlOpdr(it);
-  const o=it.opdr, spreek=o.soort==='spreek';
+  const o=it.opdr, spreek=o.soort==='spreek', delen=opdrDelen(o), planDelen=delen.filter(d=>!OPDR_VORM.test(d)).length?delen.filter(d=>!OPDR_VORM.test(d)):delen;
+  // duidelijke opdracht (Sander 28-12): bovenaan wat je maakt en welke onderdelen erin moeten; het voorbeeld mag je als hulp
+  // gebruiken; het plan heeft een vakje per onderdeel, zodat het plan meteen de opbouw van je tekst is
   return `<div class="vraag">${o.taak}</div>
-    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld.</summary><div class="leestekst">${o.voorbeeld}</div></details>
-    <div class="opdrstap"><b>Stap 1 · Plan.</b> ${spreek?'Bedenk wat je gaat zeggen.':'Bedenk wat je gaat schrijven.'} Voor wie is het? Wat wil je vertellen? Kies twee of drie punten. In welke volgorde vertel je ze?
-      <textarea id="plan" rows="2" placeholder="Mijn plan in steekwoorden (mag ook leeg)…" aria-label="Mijn plan"></textarea></div>
-    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Typ nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
+    <div class="kaart opdrkaart"><b>${spreek?'Dit vertel je:':'Dit moet in je tekst:'}</b><ol>${delen.map(d=>`<li>${esc(d)}</li>`).join('')}</ol></div>
+    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld. Je mag het gebruiken als hulp.</summary><div class="leestekst">${o.voorbeeld}</div></details>
+    <div class="opdrstap"><b>Stap 1 · Plan.</b> Schrijf bij elk onderdeel een paar steekwoorden. Dan heb je de opbouw al. Mag ook leeg.
+      ${planDelen.map((d,i)=>`<label class="planrij"><span>${i+1}. ${esc(d)}</span><input type="text" class="planveld"${i?'':' id="plan"'} maxlength="200" autocomplete="off" placeholder="Steekwoorden…"></label>`).join('')}</div>
+    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Vertel de onderdelen in de volgorde van je plan. Typ hier je steekwoorden (mag ook leeg).':'Typ nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'. Schrijf de onderdelen in de volgorde van je plan.'}</label>
     <textarea id="eigen" rows="${spreek?3:6}" placeholder="${spreek?'Mijn steekwoorden…':'Mijn tekst…'}" autocapitalize="sentences" oninput="opdrTel()"></textarea>
     ${spreek?'':'<p class="klein zacht" id="opdrTel" aria-hidden="true">0 woorden</p>'}
     <p class="klein zacht">Je plan en je tekst blijven op dit scherm. We bewaren ze niet en sturen ze nergens heen.</p>
@@ -3465,7 +3468,7 @@ function opdrachtStap(){
   if(Q.ofase===1){
     const tekst=($('#eigen').value||'').trim(), n=tekst?tekst.split(/\s+/).length:0;
     if(o.soort!=='spreek'&&n<(o.min||10)){ Q.ofase=0; melding(`Schrijf eerst je tekst: minstens ${o.min||10} woorden (nu ${n}).`); return }
-    $('#eigen').disabled=true; if($('#plan')) $('#plan').disabled=true; $('#opdrCheck').hidden=false; $('#kCheck').textContent='Klaar met nakijken';
+    $('#eigen').disabled=true; $$('.planveld').forEach(x=>x.disabled=true); $('#opdrCheck').hidden=false; $('#kCheck').textContent='Klaar met nakijken';
     if(o.soort!=='spreek') $('#opdrApp').innerHTML=opdrAppCheck(tekst,o); return;
   }
   const vink=$$('#opdrCheck input'); const aantal=vink.filter(x=>x.checked).length, alles=aantal===vink.length;
@@ -3480,13 +3483,22 @@ function opdrachtStap(){
   opdrachtAf();
 }
 // Woorden tellen tijdens het schrijven
-function opdrTel(){ const t=$('#eigen'), n=$('#opdrTel'); if(t&&n){ const k=zcWoorden(t.value).length; n.textContent=k+(k===1?' woord':' woorden') } }
+function opdrTel(){ const t=$('#eigen'), n=$('#opdrTel'); if(t&&n){ const k=zcWoorden(t.value).length; n.textContent=k+(k===1?' woord':' woorden') }
+  // de check van de app volgt de tekst: verbeter je na de check, dan kijkt de app opnieuw (melding Sander 28-12: oude check bleef staan)
+  const app=$('#opdrApp'); if(t&&app&&app.innerHTML&&Q&&Q.it&&Q.it.opdr&&Q.it.opdr.soort!=='spreek') app.innerHTML=opdrAppCheck((t.value||'').trim(),Q.it.opdr) }
+// de onderdelen van een opdracht = de punten van de checklist, zonder opmaak en slotpunt
+// punten over de vorm (hoofdletters, punten, spelling, nalezen) horen niet in het plan, wel in de checklist
+const OPDR_VORM=/hoofdletter|leesteken|\bpunt(en)?\b|spelling|spelfout|komma|nalezen|lees .*\bna\b|hardop|overbodige|schrap/i;
+function opdrDelen(o){ return (o.check||[]).map(c=>String(c).replace(/<[^>]+>/g,'').replace(/[.!?]$/,'')) }
 // Gratis check door de app (gedeelde zelfcheck van Op Niveau): lengte, signaalwoorden en hoofdletters/punten.
 // Telt nooit mee voor het niveau; de tekst wordt niet bewaard of verstuurd (alleen hier op het scherm gelezen).
 const OPDR_KERN=[[/volgordewoorden|eerst, dan|eerst, daarna|tot slot/i,'eerst|daarna|dan|vervolgens|tot slot|ten slotte'],[/aanhef/i,'beste|lieve|geachte|hoi|hallo'],
-  [/groet/i,'groet|groeten|groetjes|liefs'],[/want|omdat|reden/i,'want|omdat|doordat|daarom|dus'],[/maar|tegenargument|andere kant/i,'maar|echter|toch|hoewel'],[/conclusie|kortom|samenvat/i,'kortom|dus|concluderend|samenvattend'],[/met "u"/i,'u|uw']];
+  [/groet/i,'groet|groeten|groetjes|liefs'],[/want|omdat|reden/i,'want|omdat|doordat|daarom|dus'],[/maar|tegenargument|andere kant/i,'maar|echter|toch|hoewel'],[/conclusie|kortom|samenvat/i,'kortom|daarom|dus|concluderend|samenvattend'],[/met "u"/i,'u|uw']];
 function opdrAppCheck(tekst,o){
-  const kern=[]; OPDR_KERN.forEach(([re,k])=>{ if(o.check.some(c=>re.test(c))&&!kern.includes(k)) kern.push(k) });
+  const kern=[]; OPDR_KERN.forEach(([re,k])=>{ const c=o.check.find(c=>re.test(c)); if(!c) return;
+    // noemt de checklist zelf een woord ("bijvoorbeeld met \"daarom\""), dan noemt de app dat woord als eerste
+    const lijst=k.split('|'), genoemd=(String(c).match(/"([^"]+)"/g)||[]).map(x=>x.slice(1,-1).toLowerCase()).filter(x=>lijst.includes(x));
+    const k2=genoemd.concat(lijst.filter(x=>!genoemd.includes(x))).join('|'); if(!kern.includes(k2)) kern.push(k2) });
   const r=zcBeoordeel(tekst,{kern,min:o.min||0,max:o.max||0}); const zin=zcAdvies(r,{min:o.min,max:o.max},[]).filter(z=>!/^Sterk!/.test(z));
   const zinnen=knipNa(tekst,/[.!?]$/,/\s+/g).map(z=>z.trim()).filter(Boolean);
   const zonderHoofdletter=zinnen.filter(z=>/^[a-zà-ÿ]/.test(z)&&!/^'s /.test(z)).length, zonderPunt=/[.!?"”)]$/.test(String(tekst).trim())?0:1;
@@ -4582,7 +4594,7 @@ itemHtml=function(it){
   const v=it.v, t=it.opdr, i=h.indexOf('<div class="opdrstap">'); if(i<0) return h;
   const keuzes=t.check.map((c,k)=>[c,k]).filter(([c,k])=>!VGL_NIET_ZICHTBAAR.test(c)&&!t.zwakNiet.includes(k));
   const blok=`<div class="kaart vglstap" id="vglStap"><p class="klein"><b>Zo pak je het aan:</b> vergelijk, plan, schrijf, kijk na en kijk terug.</p>
-    <p><b>Eerst · Vergelijk.</b> Hier staan twee teksten bij deze opdracht. Welke is beter?</p>${vglTeksten(v)}
+    <p><b>Eerst · Vergelijk.</b> Hier staan twee voorbeeldteksten bij deze opdracht. Je mag ze straks gebruiken als hulp. Welke is beter?</p>${vglTeksten(v)}
     <div class="vglknoppen" id="vglKies"><button type="button" class="knop zacht" onclick="vglKies('A')">Tekst A is beter</button> <button type="button" class="knop zacht" onclick="vglKies('B')">Tekst B is beter</button></div>
     <div id="vglWaarom" hidden><p class="label">Wat mist er in de andere tekst?</p>${keuzes.map(([c,k])=>`<button type="button" class="knop zacht klein vglpunt" onclick="vglPunt(${k})">${esc(kortPunt(c))}</button>`).join(' ')}</div>
     <div id="vglFb" aria-live="polite"></div></div>`;

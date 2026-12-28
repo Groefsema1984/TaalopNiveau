@@ -62,6 +62,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(/Check van de app/.test(await p.locator('#opdrApp').innerText()),'na het schrijven: gratis check van de app (telt niet mee)');
   ok(await p.evaluate(()=>!JSON.stringify(S).includes('dag zonder huiswerk')&&!JSON.stringify(localStorage).includes('dag zonder huiswerk')),'de tekst van het kind wordt nergens bewaard');
   ok(await p.evaluate(()=>/hoofdletter/.test(opdrAppCheck('ik ga naar school. daarna ga ik spelen.',{check:['Ik gebruik volgordewoorden.'],min:5}))&&/eerst/.test(opdrAppCheck('Ik ga naar school. Ik speel.',{check:['Ik gebruik volgordewoorden, zoals eerst en daarna.'],min:3}))),'de check ziet ontbrekende hoofdletters en volgordewoorden');
+  // 28-12 (Sander): bovenaan welke onderdelen erin moeten, een planvakje per onderdeel; "daarom" telt als conclusiewoord
+  ok(await p.evaluate(()=>{ const n=Q.it.opdr.check.length; return document.querySelectorAll('.opdrkaart li').length===n&&document.querySelectorAll('.planveld').length===Q.it.opdr.check.filter(c=>!OPDR_VORM.test(c)).length }),'schrijfopdracht: onderdelen bovenaan en een planvakje per onderdeel');
+  ok(await p.evaluate(()=>{ const o={check:['Ik eindig met een conclusie, bijvoorbeeld met "daarom".'],min:5};
+    return !/daarom|kortom/.test(opdrAppCheck('Het regent vandaag. Daarom blijf ik binnen.',o))&&/daarom/.test(opdrAppCheck('Het regent vandaag. Ik blijf binnen.',o)) }),'check van de app: "daarom" telt als conclusie, en de app noemt het woord uit de checklist');
+  ok(await p.evaluate(()=>{ const e=$('#eigen'); e.disabled=false; e.value='Het regent. dus ik blijf binnen.'; opdrTel(); const a=$('#opdrApp').innerText; e.value='Het regent. Dus ik blijf binnen.'; opdrTel(); return /hoofdletter/.test(a)&&!/hoofdletter/.test($('#opdrApp').innerText) }),'check van de app volgt de tekst na verbeteren');
   const vk=p.locator('#opdrCheck input'); for(let i=0;i<await vk.count()-1;i++) await vk.nth(i).check();
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/schrijfopdracht.png',fullPage:true});
   await p.locator('#kCheck').click(); await p.waitForTimeout(200);
