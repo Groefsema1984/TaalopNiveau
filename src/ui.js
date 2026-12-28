@@ -214,7 +214,7 @@ let SES=null;
 function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vorige ronde (Slimme Start: nooit 3x meerkeuze over de rondegrens)
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
   const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
-  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||(Date.now()-LAATSTE_VORMEN.t<15*60e3?LAATSTE_VORMEN.h:[])).slice(-2),tw:(['slim','sub','domein'].includes(ctx.modus)&&!ctx.opdracht&&Date.now()-LAATSTE_TW.t<15*60e3?LAATSTE_TW.tw.slice():[]),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
+  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||(['slim','sub','domein'].includes(ctx.modus)&&!ctx.opdracht&&Date.now()-LAATSTE_VORMEN.t<15*60e3?LAATSTE_VORMEN.h:[])).slice(-2),tw:(['slim','sub','domein'].includes(ctx.modus)&&!ctx.opdracht&&Date.now()-LAATSTE_TW.t<15*60e3?LAATSTE_TW.tw.slice():[]),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
 function volgendeItem(){
