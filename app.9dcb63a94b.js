@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '68798350f3';
+const BOUW = '9dcb63a94b';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -11103,8 +11103,15 @@ function zcBeoordeel(tekst, o) {
   const r = { woorden: n, kern: kern.length, kernGoed: kern.length - mist.length, mist: mist.map(k => String(k).split('|')[0]) };
   r.teKort = !o.spreken && o.min ? n < o.min : false;
   r.teLang = !o.spreken && o.max ? n > o.max : false;
+  // Alleen losse kernwoorden, of "niet" vlak voor een kernwoord, is nog geen antwoord (vraag BL/16, ronde 28-12): dan geen "Sterk!"
+  const isKern = x => kern.some(k => zcBevat([x], k));
+  r.nietKern = w.some((x, i) => x === 'niet' && i + 1 < n && isKern(w[i + 1]));
+  const zin = w.filter(x => ZC_ZINWOORD.has(x)).length, kw = w.filter(isKern).length;
+  r.geenZin = !o.spreken && n >= 4 && (zin === 0 || (kw / n >= .5 && zin / n < .15));
   return r;
 }
+// Woorden die in een gewone zin bijna altijd voorkomen (lidwoorden, voornaamwoorden, hulpwerkwoorden, voegwoorden, voorzetsels). "niet" en "geen" tellen niet mee.
+const ZC_ZINWOORD = new Set(['de', 'het', 'een', 'is', 'zijn', 'was', 'waren', 'wordt', 'worden', 'werd', 'heeft', 'hebben', 'had', 'kan', 'kunnen', 'moet', 'moeten', 'gaat', 'gaan', 'ze', 'hij', 'zij', 'het', 'die', 'dat', 'dit', 'deze', 'er', 'ik', 'je', 'jij', 'we', 'wij', 'u', 'hun', 'hen', 'zich', 'en', 'of', 'maar', 'want', 'omdat', 'dus', 'als', 'dan', 'doordat', 'zodat', 'in', 'op', 'met', 'van', 'voor', 'naar', 'door', 'bij', 'om', 'te', 'aan', 'uit', 'over', 'ook', 'wel', 'nog', 'al', 'zo', 'veel', 'meer', 'wat', 'wie', 'waar', 'waarom', 'hoe']);
 
 // Kort advies, hoogstens drie zinnen, het belangrijkste eerst
 function zcAdvies(r, o, open) {
@@ -11117,6 +11124,7 @@ function zcAdvies(r, o, open) {
   }
   if (open.length) zinnen.push('Kijk nog eens naar dit punt van de lijst: "' + open[0].replace(/\.$/, '') + '".');
   if (r.teLang && zinnen.length < 3) zinnen.push(`Maak het wat korter: hoogstens ${o.max} woorden.`);
+  if ((r.geenZin || r.nietKern) && zinnen.length < 3) zinnen.push('Schrijf het in een hele zin. Vertel wat er gebeurt en waarom.');
   if (!zinnen.length) zinnen.push(o.spreken ? 'Goed gedaan! Je hebt alles van de lijst gedaan.' : 'Sterk! Je gebruikte de belangrijke woorden en je antwoord is goed van lengte.');
   return zinnen.slice(0, 3);
 }
