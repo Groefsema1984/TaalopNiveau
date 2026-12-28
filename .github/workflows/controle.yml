@@ -138,6 +138,7 @@ jobs:
           sleep 1
           POORT=8793 node tools/overtiktest.js
           POORT=8793 node tools/lagerniveautest.js
+          POORT=8793 node tools/toetsbalktest.js
           POORT=8793 node tools/taaltikfouttest.js
           POORT=8793 node tools/verbeterruimtest.js
       - name: Melding bewaart de getoonde vraag (kwaliteitsronde 27-12)
