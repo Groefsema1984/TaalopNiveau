@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '4624ee2372';
+const BOUW = '68798350f3';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -3473,12 +3473,15 @@ TREDE_LABEL.opdracht='Zelf schrijven of spreken';
 const _itemHtmlOpdr=itemHtml;
 itemHtml=function(it){
   if(it.vorm!=='opdracht') return _itemHtmlOpdr(it);
-  const o=it.opdr, spreek=o.soort==='spreek';
+  const o=it.opdr, spreek=o.soort==='spreek', {kaart:delen,plan:planDelen}=opdrKaartPlan(o,it.ld);
+  // duidelijke opdracht (Sander 28-12): bovenaan wat je maakt en welke onderdelen erin moeten; het voorbeeld mag je als hulp
+  // gebruiken; het plan heeft een vakje per onderdeel, zodat het plan meteen de opbouw van je tekst is
   return `<div class="vraag">${o.taak}</div>
-    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld.</summary><div class="leestekst">${o.voorbeeld}</div></details>
-    <div class="opdrstap"><b>Stap 1 · Plan.</b> ${spreek?'Bedenk wat je gaat zeggen.':'Bedenk wat je gaat schrijven.'} Voor wie is het? Wat wil je vertellen? Kies twee of drie punten. In welke volgorde vertel je ze?
-      <textarea id="plan" rows="2" placeholder="Mijn plan in steekwoorden (mag ook leeg)…" aria-label="Mijn plan"></textarea></div>
-    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Typ hier je steekwoorden (mag ook leeg).':'Typ nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'.'}</label>
+    <div class="kaart opdrkaart"><b>${spreek?'Dit vertel je:':'Dit moet in je tekst:'}</b><ol>${delen.map(d=>`<li>${esc(d)}</li>`).join('')}</ol></div>
+    <details class="voorbeeld" open><summary>Bekijk eerst het voorbeeld. Je mag het gebruiken als hulp.</summary><div class="leestekst">${o.voorbeeld}</div></details>
+    <div class="opdrstap"><b>Stap 1 · Plan.</b> Schrijf bij elk onderdeel een paar steekwoorden. Dan heb je de opbouw al. Mag ook leeg.
+      ${planDelen.map((d,i)=>`<label class="planrij"><span>${i+1}. ${esc(d)}</span><input type="text" class="planveld"${i?'':' id="plan"'} maxlength="200" autocomplete="off" placeholder="Steekwoorden…"></label>`).join('')}</div>
+    <label class="label"><b>Stap 2 · ${spreek?'Oefen':'Schrijf'}.</b> ${spreek?'Zeg het hardop: tegen iemand of tegen jezelf. Vertel de onderdelen in de volgorde van je plan. Typ hier je steekwoorden (mag ook leeg).':'Typ nu je eigen tekst'+(o.min?` (minstens ${o.min} woorden)`:'')+'. Schrijf de onderdelen in de volgorde van je plan.'}</label>
     <textarea id="eigen" rows="${spreek?3:6}" placeholder="${spreek?'Mijn steekwoorden…':'Mijn tekst…'}" autocapitalize="sentences" oninput="opdrTel()"></textarea>
     ${spreek?'':'<p class="klein zacht" id="opdrTel" aria-hidden="true">0 woorden</p>'}
     <p class="klein zacht">Je plan en je tekst blijven op dit scherm. We bewaren ze niet en sturen ze nergens heen.</p>
@@ -3490,7 +3493,7 @@ function opdrachtStap(){
   if(Q.ofase===1){
     const tekst=($('#eigen').value||'').trim(), n=tekst?tekst.split(/\s+/).length:0;
     if(o.soort!=='spreek'&&n<(o.min||10)){ Q.ofase=0; melding(`Schrijf eerst je tekst: minstens ${o.min||10} woorden (nu ${n}).`); return }
-    $('#eigen').disabled=true; if($('#plan')) $('#plan').disabled=true; $('#opdrCheck').hidden=false; $('#kCheck').textContent='Klaar met nakijken';
+    $('#eigen').disabled=true; $$('.planveld').forEach(x=>x.disabled=true); $('#opdrCheck').hidden=false; $('#kCheck').textContent='Klaar met nakijken';
     if(o.soort!=='spreek') $('#opdrApp').innerHTML=opdrAppCheck(tekst,o); return;
   }
   const vink=$$('#opdrCheck input'); const aantal=vink.filter(x=>x.checked).length, alles=aantal===vink.length;
@@ -3505,13 +3508,33 @@ function opdrachtStap(){
   opdrachtAf();
 }
 // Woorden tellen tijdens het schrijven
-function opdrTel(){ const t=$('#eigen'), n=$('#opdrTel'); if(t&&n){ const k=zcWoorden(t.value).length; n.textContent=k+(k===1?' woord':' woorden') } }
+function opdrTel(){ const t=$('#eigen'), n=$('#opdrTel'); if(t&&n){ const k=zcWoorden(t.value).length; n.textContent=k+(k===1?' woord':' woorden') }
+  // de check van de app volgt de tekst: verbeter je na de check, dan kijkt de app opnieuw (melding Sander 28-12: oude check bleef staan)
+  const app=$('#opdrApp'); if(t&&app&&app.innerHTML&&Q&&Q.it&&Q.it.opdr&&Q.it.opdr.soort!=='spreek') app.innerHTML=opdrAppCheck((t.value||'').trim(),Q.it.opdr) }
+// de onderdelen van een opdracht = de punten van de checklist, zonder opmaak en slotpunt
+// punten over de vorm (hoofdletters, punten, spelling, nalezen) horen niet in het plan, wel in de checklist
+const OPDR_VORM=/hoofdletter|leesteken|eindigt met een punt|dubbele punt|spelling|spelfout|komma|nalezen|lees .*\bna\b|hardop|overbodige|schrap/i;
+// kaart en plan: groep 3-4 en spreken krijgen korte labels (PLAN_LABEL, l11f); anders de hele zin, vormpunten niet in het plan
+function opdrKaartPlan(o,ldId){
+  const delen=opdrDelen(o), kort=o.soort==='spreek'||/^Z[34]\./.test(String(ldId||''));
+  if(kort&&delen.every(d=>typeof PLAN_LABEL!=='undefined'&&d in PLAN_LABEL)){
+    const lab=delen.flatMap(d=>String(PLAN_LABEL[d]).split('|')).filter(Boolean), kaart=[...new Set(lab.map(l=>l.replace(/^~/,'')))];
+    const plan=[...new Set(lab.filter(l=>l[0]!=='~'))];
+    return {kaart,plan:plan.length?plan:kaart};
+  }
+  const plan=delen.filter(d=>!OPDR_VORM.test(d));
+  return {kaart:delen,plan:plan.length?plan:delen};
+}
+function opdrDelen(o){ return (o.check||[]).map(c=>String(c).replace(/<[^>]+>/g,'').replace(/[.!?]$/,'')) }
 // Gratis check door de app (gedeelde zelfcheck van Op Niveau): lengte, signaalwoorden en hoofdletters/punten.
 // Telt nooit mee voor het niveau; de tekst wordt niet bewaard of verstuurd (alleen hier op het scherm gelezen).
 const OPDR_KERN=[[/volgordewoorden|eerst, dan|eerst, daarna|tot slot/i,'eerst|daarna|dan|vervolgens|tot slot|ten slotte'],[/aanhef/i,'beste|lieve|geachte|hoi|hallo'],
-  [/groet/i,'groet|groeten|groetjes|liefs'],[/want|omdat|reden/i,'want|omdat|doordat|daarom|dus'],[/maar|tegenargument|andere kant/i,'maar|echter|toch|hoewel'],[/conclusie|kortom|samenvat/i,'kortom|dus|concluderend|samenvattend'],[/met "u"/i,'u|uw']];
+  [/groet/i,'groet|groeten|groetjes|liefs'],[/want|omdat|reden/i,'want|omdat|doordat|daarom|dus'],[/maar|tegenargument|andere kant/i,'maar|echter|toch|hoewel'],[/conclusie|kortom|samenvat/i,'kortom|daarom|dus|concluderend|samenvattend'],[/met "u"/i,'u|uw']];
 function opdrAppCheck(tekst,o){
-  const kern=[]; OPDR_KERN.forEach(([re,k])=>{ if(o.check.some(c=>re.test(c))&&!kern.includes(k)) kern.push(k) });
+  const kern=[]; OPDR_KERN.forEach(([re,k])=>{ const c=o.check.find(c=>re.test(c)); if(!c) return;
+    // noemt de checklist zelf een woord ("bijvoorbeeld met \"daarom\""), dan noemt de app dat woord als eerste
+    const lijst=k.split('|'), genoemd=(String(c).match(/"([^"]+)"/g)||[]).map(x=>x.slice(1,-1).toLowerCase()).filter(x=>lijst.includes(x));
+    const k2=genoemd.concat(lijst.filter(x=>!genoemd.includes(x))).join('|'); if(!kern.includes(k2)) kern.push(k2) });
   const r=zcBeoordeel(tekst,{kern,min:o.min||0,max:o.max||0}); const zin=zcAdvies(r,{min:o.min,max:o.max},[]).filter(z=>!/^Sterk!/.test(z));
   const zinnen=knipNa(tekst,/[.!?]$/,/\s+/g).map(z=>z.trim()).filter(Boolean);
   const zonderHoofdletter=zinnen.filter(z=>/^[a-zà-ÿ]/.test(z)&&!/^'s /.test(z)).length, zonderPunt=/[.!?"”)]$/.test(String(tekst).trim())?0:1;
@@ -4607,7 +4630,7 @@ itemHtml=function(it){
   const v=it.v, t=it.opdr, i=h.indexOf('<div class="opdrstap">'); if(i<0) return h;
   const keuzes=t.check.map((c,k)=>[c,k]).filter(([c,k])=>!VGL_NIET_ZICHTBAAR.test(c)&&!t.zwakNiet.includes(k));
   const blok=`<div class="kaart vglstap" id="vglStap"><p class="klein"><b>Zo pak je het aan:</b> vergelijk, plan, schrijf, kijk na en kijk terug.</p>
-    <p><b>Eerst · Vergelijk.</b> Hier staan twee teksten bij deze opdracht. Welke is beter?</p>${vglTeksten(v)}
+    <p><b>Eerst · Vergelijk.</b> Hier staan twee voorbeeldteksten bij deze opdracht. Je mag ze straks gebruiken als hulp. Welke is beter?</p>${vglTeksten(v)}
     <div class="vglknoppen" id="vglKies"><button type="button" class="knop zacht" onclick="vglKies('A')">Tekst A is beter</button> <button type="button" class="knop zacht" onclick="vglKies('B')">Tekst B is beter</button></div>
     <div id="vglWaarom" hidden><p class="label">Wat mist er in de andere tekst?</p>${keuzes.map(([c,k])=>`<button type="button" class="knop zacht klein vglpunt" onclick="vglPunt(${k})">${esc(kortPunt(c))}</button>`).join(' ')}</div>
     <div id="vglFb" aria-live="polite"></div></div>`;
@@ -4632,6 +4655,285 @@ function vglPunt(k){
 // naRender staat in ui.js (later in dezelfde bundel, maar als functie al bekend); in de controletools ontbreekt ui.js
 const _naRenderVgl=typeof naRender==='function'?naRender:null;
 if(_naRenderVgl) naRender=function(){ const r=_naRenderVgl.apply(this,arguments); const k=$('#kCheck'), rest=$('#opdrRest'); if(k&&rest&&rest.hidden) k.style.display='none'; return r };
+
+// Korte labels voor de kaart "Dit moet in je tekst" en de planvakjes (keuring 16, 28-12).
+// Groep 3-4 (Z3/Z4) en alle spreekopdrachten: de nakijkzin is te lang of staat in de verleden tijd.
+// 'a|b' = meer vakjes; '~label' = vormpunt: wel op de kaart, niet in het plan. '' = procespunt (spreken): alleen in de checklist.
+// De checklist zelf houdt altijd de hele zin.
+const PLAN_LABEL={
+'Alle regels gaan over de winter':'Over de winter',
+'Daarna schrijf ik de stappen met nummers':'De stappen, met nummers',
+'De ander snapte mijn uitleg (ik vroeg: is het duidelijk?)':'',
+'De eerste letters van mijn regels vormen samen het woord':'~Eerste letters vormen het woord',
+'De kat en de muis zeggen allebei minstens twee keer iets':'Wat de kat en de muis zeggen',
+'Elk klankwoord past bij het ding dat het geluid maakt':'Wat maakt welk geluid',
+'Elke regel begint met dezelfde woorden':'~Elke regel: dezelfde woorden vooraan',
+'Elke regel gaat over hetzelfde onderwerp':'Mijn onderwerp',
+'Elke regel noemt iets anders':'Wat noem ik per regel',
+'Elke regel past bij het woord':'Wat past bij het woord',
+'Elke stap begint met een werkwoord, zoals doe of pak':'~Elke stap: een doe-woord vooraan',
+'Elke zin begint met een hoofdletter en eindigt met een punt':'~Hoofdletter en punt',
+'Er gebeurt daarna iets wat de lezer niet verwacht':'De verrassing',
+'Er gebeurt iets anders dan in het echte sprookje':'Wat is anders dan in het sprookje',
+'Er gebeurt iets en dat wordt opgelost':'Het probleem en de oplossing',
+'Er is een probleem: de hond raakt de weg kwijt':'Het probleem: de hond is zoek',
+'Het laatste woord zegt wat ik ervan vind of voel':'Wat ik voel (laatste woord)',
+'Het probleem wordt op een nieuwe manier opgelost':'De nieuwe oplossing',
+'Iemand anders kan het nadoen met mijn uitleg':'',
+'Ik bedankte de ander aan het eind':'Bedanken',
+'Ik bedankte de medewerker':'Bedanken',
+'Ik begin bij de deur en loop zo door de kamer':'Van de deur door de kamer',
+'Ik begin met de zin uit de opdracht':'De zin uit de opdracht',
+'Ik begin met een aanhef, zoals "Hoi Fleur,"':'Aanhef',
+'Ik begin met een aanhef, zoals "Lieve oma,"':'Aanhef',
+'Ik begin met een nette aanhef':'Aanhef',
+'Ik begin meteen met iets spannends':'Spannend begin',
+'Ik begin vriendelijk, bijvoorbeeld met "Beterschap!"':'Vriendelijk begin',
+'Ik begon bij het begin: de school':'Begin: de school',
+'Ik begon met een groet':'Groet',
+'Ik begon met een opening die de aandacht pakt':'Opening die de aandacht pakt',
+'Ik begon met een opening die de aandacht trekt':'Opening die de aandacht trekt',
+'Ik begon met een vraag aan het publiek':'Vraag aan het publiek',
+'Ik begon met het dier waarover ik vertelde':'Welk dier',
+'Ik begon met iets wat goed ging (top)':'Wat goed ging (top)',
+'Ik benoemde de zorgen van mijn ouders':'De zorgen van mijn ouders',
+'Ik benoemde een beperking van mijn onderzoek':'Beperking van mijn onderzoek',
+'Ik beschreef het probleem met een concreet gegeven':'Het probleem, met een feit',
+'Ik beschrijf hoe de kat eruitziet':'Hoe de kat eruitziet',
+'Ik beschrijf wat ik hoor en ruik':'Wat ik hoor en ruik',
+'Ik beschrijf wat ik proef en voel':'Wat ik proef en voel',
+'Ik beschrijf wat ik zie':'Wat ik zie',
+'Ik beschrijf één dier':'Welk dier',
+'Ik bleef beleefd en verwijtte de docent niets':'',
+'Ik bleef ongeveer binnen de tijd':'',
+'Ik bleef rustig en stelde een vraag terug':'',
+'Ik bleef rustig en vriendelijk':'',
+'Ik bleef vriendelijk en eerlijk':'',
+'Ik bleef vriendelijk en liet anderen ook praten':'',
+'Ik bleef zakelijk, ook als ik het oneens was':'',
+'Ik bood een oplossing voor hun bezwaar':'Oplossing voor hun bezwaar',
+'Ik bracht de discussie terug naar mijn eigen standpunt':'Terug naar mijn standpunt',
+'Ik deed een concreet voorstel':'Mijn voorstel',
+'Ik deed een duidelijk voorstel met een reden':'Mijn voorstel en de reden',
+'Ik deed een voorstel voor een oplossing':'Mijn voorstel voor een oplossing',
+'Ik deed een voorstel waar meer mensen mee kunnen leven':'Voorstel voor iedereen',
+'Ik eindig met de vraag: Wat ben ik':'Slot: Wat ben ik?',
+'Ik eindig met een zin die mijn mening herhaalt':'Slot: mijn mening nog eens',
+'Ik eindigde met een duidelijke oproep':'Slot: mijn oproep',
+'Ik eindigde met een vraag of uitnodiging':'Slot: vraag of uitnodiging',
+'Ik erkende dat de vraag terecht was':'',
+'Ik erkende een punt van de tegenpartij ("je hebt een punt dat …")':'Een punt van de ander erkennen',
+'Ik gaf aan hoe het beter zou kunnen':'Hoe het beter kan',
+'Ik gaf de resultaten met getallen':'De resultaten, met getallen',
+'Ik gaf direct mijn standpunt':'Mijn standpunt',
+'Ik gaf een concreet voorbeeld':'Een voorbeeld',
+'Ik gaf een concrete tip':'Mijn tip',
+'Ik gaf een eerlijk en concreet antwoord':'Mijn antwoord',
+'Ik gaf een handige tip':'Mijn tip',
+'Ik gaf een interessant detail of voorbeeld':'Een leuk detail of voorbeeld',
+'Ik gaf een vergelijking of voorbeeld':'Een vergelijking of voorbeeld',
+'Ik gaf een voorbeeld als bewijs':'Voorbeeld als bewijs',
+'Ik gaf haalbare oplossingen voor verschillende partijen':'Oplossingen voor iedere partij',
+'Ik gaf iemand het woord':'',
+'Ik gaf mijn mening met een reden':'Mijn mening en de reden',
+'Ik gaf mijn sterkste argument met uitleg':'Mijn sterkste argument',
+'Ik gaf minstens één reden':'Mijn reden',
+'Ik gebruik korte zinnen om het spannend te maken':'~Korte zinnen',
+'Ik gebruik minstens drie klankwoorden':'Drie klankwoorden',
+'Ik gebruik minstens drie vergelijkingen met "zo ... als" of "als een"':'Drie vergelijkingen',
+'Ik gebruik minstens één gevoel of wens van de fiets':'Gevoel of wens van de fiets',
+'Ik gebruik precies elf woorden: 1, 2, 3, 4 en 1':'~Elf woorden: 1, 2, 3, 4, 1',
+'Ik gebruik voor elke letter één regel':'~Eén regel per letter',
+'Ik gebruik woorden als eerst, dan, daarna en tot slot':'~Eerst, dan, daarna, tot slot',
+'Ik gebruik woorden als ook, bovendien of daarom':'~Ook, bovendien, daarom',
+'Ik gebruik woorden als toen en daarna':'~Toen en daarna',
+'Ik gebruikte een ik-boodschap ("Ik vind het vervelend dat …")':'Mijn ik-boodschap',
+'Ik gebruikte eenvoudige woorden':'',
+'Ik gebruikte makkelijke woorden voor een jonger kind':'',
+'Ik gebruikte woorden als boven, onder, links en rechts':'',
+'Ik gebruikte woorden als links, rechts en rechtdoor':'',
+'Ik geef een reden met "omdat"':'Mijn reden (omdat)',
+'Ik geef minstens drie hints':'Drie hints',
+'Ik geef minstens twee redenen':'Twee redenen',
+'Ik herhaalde de afspraak ter controle':'De afspraak herhalen',
+'Ik herhaalde het antwoord, zodat ik het goed onthield':'Het antwoord herhalen',
+'Ik herhaalde kort het argument van de tegenpartij':'Het argument van de ander',
+'Ik hield oogcontact met mijn publiek (of keek in de spiegel)':'',
+'Ik keek naar het publiek en niet alleen naar de dia':'',
+'Ik lees het hardop en luister of het lekker klinkt':'~Hardop lezen',
+'Ik lees het hardop en maak de geluiden na':'~Hardop lezen',
+'Ik lees mijn bericht na op hoofdletters en punten':'~Nalezen',
+'Ik lees mijn gedicht hardop en kijk of het lekker loopt':'~Hardop lezen',
+'Ik lees mijn gedicht hardop voor':'~Hardop lezen',
+'Ik leg uit hoe het spel begint':'Hoe het spel begint',
+'Ik legde de methode kort uit':'De methode',
+'Ik legde de oorzaken uit':'De oorzaken',
+'Ik legde de stappen in de goede volgorde uit':'De stappen op volgorde',
+'Ik legde uit waarom die ervaring past bij het bedrijf':'Waarom dat past bij het bedrijf',
+'Ik legde uit waarom ik het vroeg':'Waarom ik het vraag',
+'Ik legde uit wat er op de assen staat':'Wat er op de assen staat',
+'Ik liet de belangrijkste plekken zien en zei waarvoor ze zijn':'De plekken en waarvoor ze zijn',
+'Ik liet merken dat ik de beoordeling wilde begrijpen':'',
+'Ik liet merken dat ik naar een ander had geluisterd':'',
+'Ik liet zien waarom het niet klopt of minder zwaar weegt':'Waarom het niet klopt',
+'Ik luisterde goed en liet de ander uitpraten':'',
+'Ik maakte de luisteraars nieuwsgierig':'Nieuwsgierig maken',
+'Ik nam een tegenargument alvast weg':'Een tegenargument weerleggen',
+'Ik noem de regels in een logische volgorde':'De regels op volgorde',
+'Ik noem eerst welk spel ik uitleg':'Welk spel',
+'Ik noem geen naam':'~Geen naam noemen',
+'Ik noem het ding niet bij zijn naam':'~Niet de naam noemen',
+'Ik noem iets wat ik leuk vond of heb geleerd':'Leuk of geleerd',
+'Ik noem mijn lievelingsdier in de eerste zin':'Mijn lievelingsdier',
+'Ik noem per vak kort wat we gedaan hebben':'Per vak wat we deden',
+'Ik noemde concreet wat de resultaten wel en niet zeggen':'Wat de resultaten wel en niet zeggen',
+'Ik noemde concrete argumenten':'Mijn argumenten',
+'Ik noemde de belangrijkste trend':'De belangrijkste trend',
+'Ik noemde de onderzoeksvraag duidelijk':'De onderzoeksvraag',
+'Ik noemde de titel en waar het boek over gaat':'Titel en waar het over gaat',
+'Ik noemde de vraag en de spelregels':'De vraag en de spelregels',
+'Ik noemde dingen die je onderweg ziet, zoals de bakker':'Wat je onderweg ziet',
+'Ik noemde een beperking van het onderzoek':'Beperking van het onderzoek',
+'Ik noemde een concrete ervaring':'Mijn ervaring',
+'Ik noemde een echte zwakte, geen verkapte sterkte':'Een echte zwakte',
+'Ik noemde eerst welk begrip ik uitlegde':'Welk begrip',
+'Ik noemde eigenschappen die bij de baan passen':'Eigenschappen voor de baan',
+'Ik noemde iets persoonlijks en concreets':'Iets persoonlijks',
+'Ik noemde kleuren':'Kleuren',
+'Ik noemde mijn naam en de reden van mijn telefoontje':'Mijn naam en waarom ik bel',
+'Ik noemde mijn naam en klas':'Mijn naam en klas',
+'Ik noemde mijn standpunt in de eerste zin':'Mijn standpunt',
+'Ik noemde precies over welk onderdeel het ging':'Over welk onderdeel',
+'Ik onderbouwde het met argumenten':'Mijn argumenten',
+'Ik opende de vergadering en noemde de agenda':'Opening en agenda',
+'Ik praatte rustig en keek de ander aan':'',
+'Ik praatte rustig en keek naar de ander':'',
+'Ik praatte rustig en niet te snel':'',
+'Ik praatte rustig, zodat de ander het kon volgen':'',
+'Ik reageerde op een andere mening (ik snap wel dat …, maar …)':'Reageren op een andere mening',
+'Ik reageerde op wat de ander zei':'',
+'Ik schrijf alsof mijn knuffel de kaart schrijft':'~Mijn knuffel schrijft',
+'Ik schrijf beleefd, met "u" en "dank u wel"':'~Beleefd, met u',
+'Ik schrijf eerst wat je nodig hebt':'Wat je nodig hebt',
+'Ik schrijf hoe je je kunt aanmelden':'Hoe je je aanmeldt',
+'Ik schrijf in de ik-vorm, alsof ik de fiets ben':'~Ik ben de fiets',
+'Ik schrijf waar en wanneer we samenkomen':'Waar en wanneer',
+'Ik schrijf waar het is':'Waar',
+'Ik schrijf waarvoor ik iemand bedank':'Waarvoor ik bedank',
+'Ik schrijf wanneer het is: de datum en de tijd':'Datum en tijd',
+'Ik schrijf wat de ander morgen moet meenemen of doen':'Wat moet je meenemen of doen',
+'Ik schrijf wat de buren moeten doen als ze de kat zien':'Wat moeten de buren doen',
+'Ik schrijf wat er aan de hand is':'Wat is er aan de hand',
+'Ik schrijf wat niet mag en wanneer het spel stopt':'Wat niet mag en het einde',
+'Ik schrijf wat we gaan doen en wie we zoeken':'Wat we doen en wie we zoeken',
+'Ik schrijf wie er praat':'~Wie praat er',
+'Ik schrijf wie ik uitnodig en waarvoor':'Wie en waarvoor',
+'Ik sloot af met een advies voor wie het boek geschikt is':'Slot: voor wie is het boek',
+'Ik sloot af met een conclusie of vervolgstap':'Slot: conclusie of vervolg',
+'Ik sloot af met een duidelijke wens of dank':'Slot: wens of dank',
+'Ik sloot af met een krachtige conclusie':'Slot: conclusie',
+'Ik sloot af, bijvoorbeeld met een vraag aan de luisteraars':'Slot: vraag aan de luisteraars',
+'Ik sloot beleefd af':'Slot',
+'Ik sloot duidelijk af':'Slot',
+'Ik sloot het gesprek vriendelijk af':'Slot',
+'Ik sluit af met een groet':'Groet',
+'Ik sluit af met een groet en mijn naam':'Groet en naam',
+'Ik sprak de juiste personen aan in de opening':'Wie spreek ik aan',
+'Ik sprak hard genoeg en duidelijk':'',
+'Ik sprak overtuigend en zonder de tegenpartij persoonlijk aan te vallen':'',
+'Ik sprak rustig en duidelijk':'',
+'Ik sprak rustig en in volledige zinnen':'',
+'Ik sprak rustig en zelfverzekerd':'',
+'Ik sprak vrij met steekwoorden en las geen hele zinnen voor':'',
+'Ik stelde duidelijke vragen':'Mijn vragen',
+'Ik stelde een besluit voor (bijvoorbeeld stemmen)':'Een besluit voorstellen',
+'Ik stelde een duidelijke vraag':'Mijn vraag',
+'Ik stelde een duidelijke vraag of gaf een afspraak':'Vraag of afspraak',
+'Ik stelde mezelf voor':'Mezelf voorstellen',
+'Ik stelde mijn vraag beleefd ("Zou ik misschien …?")':'Mijn vraag',
+'Ik stelde mijn vraag duidelijk: wat, wanneer':'Mijn vraag: wat, wanneer',
+'Ik stelde open vragen (hoe, wat, waarom)':'Open vragen',
+'Ik stop op een moment dat de lezer verder wil lezen':'Spannend einde',
+'Ik vatte de discussie samen':'Samenvatten',
+'Ik vatte de standpunten tussendoor samen':'Standpunten samenvatten',
+'Ik vatte het aan het eind kort samen':'Slot: kort samenvatten',
+'Ik vatte samen wat een ander zei':'Samenvatten wat een ander zei',
+'Ik verdeelde het woord eerlijk':'',
+'Ik verklapte het einde niet':'~Het einde niet verklappen',
+'Ik vertel hoe de persoon eruitziet':'Hoe ziet de persoon eruit',
+'Ik vertel hoe de persoon is: aardig, druk, grappig of rustig':'Hoe is de persoon',
+'Ik vertel hoe groot de kamer is en welke kleur hij heeft':'Grootte en kleur',
+'Ik vertel hoe het dier eruitziet':'Hoe ziet het dier eruit',
+'Ik vertel minstens twee nieuwe dingen over de klas':'Twee nieuwe dingen',
+'Ik vertel over één ding: wat, wie en waar':'Wat, wie en waar',
+'Ik vertel waar de knuffel is en wat hij doet':'Waar is de knuffel',
+'Ik vertel wat de fiets ziet, voelt of meemaakt':'Wat de fiets meemaakt',
+'Ik vertel wat de hoofdpersoon hoort, ziet of voelt':'Wat de hoofdpersoon merkt',
+'Ik vertel wat de persoon vaak doet':'Wat doet de persoon',
+'Ik vertel wat er zo verrassend was':'Wat was verrassend',
+'Ik vertel wat het dier doet of eet':'Wat doet of eet het dier',
+'Ik vertel wat we deden en waar het was':'Wat en waar',
+'Ik vertel wie erbij was':'Wie',
+'Ik vertelde het in de goede volgorde: eerst, toen, op het eind':'Eerst, toen, op het eind',
+'Ik vertelde hoe je wint':'Hoe win je',
+'Ik vertelde kort waar het boek over gaat':'Waar gaat het boek over',
+'Ik vertelde minstens drie dingen over het dier':'Drie dingen over het dier',
+'Ik vertelde waar en wanneer het was':'Waar en wanneer',
+'Ik vertelde wat er gebeurde, in de goede volgorde':'Wat gebeurde er',
+'Ik vertelde wat ik eraan doe':'Wat ik eraan doe',
+'Ik vertelde wat ik het leukst vond':'Wat ik het leukst vond',
+'Ik vertelde wat mijn hobby is en wat ik ervoor doe':'Mijn hobby',
+'Ik vraag of de ander laat weten of die komt':'Laat je weten of je komt?',
+'Ik vroeg door op een antwoord':'Doorvragen',
+'Ik vroeg eerst of het een goed moment was':'Is het een goed moment?',
+'Ik vroeg eerst of ik iets mocht vragen':'Mag ik iets vragen?',
+'Ik vroeg hoe het met de ander ging':'Hoe gaat het?',
+'Ik vroeg naar de mening van anderen':'De mening van anderen',
+'Ik vroeg of het kind het begreep':'Snap je het?',
+'Ik vroeg wat de anderen ervan vonden':'Wat vinden de anderen?',
+'Ik was vriendelijk en vroeg iets aan het nieuwe kind':'Een vraag aan het nieuwe kind',
+'Ik weerlegde een tegenargument':'Een tegenargument weerleggen',
+'Ik wees op wat opvalt en gaf een mogelijke verklaring':'Wat opvalt en waarom',
+'Ik zeg in de eerste zin wat ik vind':'Wat ik vind',
+'Ik zeg waar de dingen staan: links, rechts, boven of onder':'Waar staan de dingen',
+'Ik zei de stappen in de goede volgorde':'De stappen op volgorde',
+'Ik zei duidelijk wat mijn mening is':'Mijn mening',
+'Ik zei eerst wat er in het groot op het plaatje staat':'Wat staat er op het plaatje',
+'Ik zei eerst welk spel ik ging uitleggen':'Welk spel',
+'Ik zei eerst wie ik was':'Wie ben ik',
+'Ik zei hoe het beter kan, niet alleen wat er mis was':'Hoe het beter kan',
+'Ik zei waaraan je het huis herkent':'Hoe herken je het huis',
+'Ik zei waarom het mijn mooiste dag was':'Waarom was het mooi',
+'Ik zei waarom ik belde':'Waarom ik bel',
+'Ik zei waarom ik het leuk vond':'Waarom ik het leuk vond',
+'Ik zei wat ik ervan vond en waarom':'Wat ik ervan vind en waarom',
+'Ik zei wat ik zag, zonder iemand de schuld te geven':'Wat ik zag',
+'Ik zei wie ik ben en wat ik zoek':'Wie ik ben en wat ik zoek',
+'Ik zet de dingen in de goede volgorde':'~De goede volgorde',
+'Ik zet de stappen in de goede volgorde':'~De goede volgorde',
+'Ik zocht naar een oplossing waar iedereen mee kan leven':'Een oplossing voor iedereen',
+'Mijn dier bestaat uit twee echte dieren':'Welke twee dieren',
+'Mijn einde begint waar de wolf in het bed van oma ligt':'Begin: de wolf in het bed',
+'Mijn elfje heeft vijf regels':'~Vijf regels',
+'Mijn gedicht heeft minstens vier regels':'~Vier regels',
+'Mijn gedicht heeft vier regels':'~Vier regels',
+'Mijn hints kloppen bij het ding':'Mijn ding',
+'Mijn kaart begint met een groet en eindigt met een naam':'Groet en naam',
+'Mijn oproep heeft een kop die opvalt':'Mijn kop',
+'Mijn presentatie had een duidelijke opbouw en een sterk slot':'',
+'Mijn presentatie had een inleiding, een kern en een slot':'Inleiding|Kern: wat ik vertel|Slot',
+'Mijn recept is grappig, maar je snapt wat je moet doen':'~Grappig maar duidelijk',
+'Mijn toon paste bij de gelegenheid':'',
+'Mijn vergelijkingen passen bij het dier':'~Vergelijkingen passen bij het dier',
+'Mijn verhaal begint met de gegeven zin':'Begin: de gegeven zin',
+'Mijn verhaal begint met wie de hond is en waar hij is':'Wie is de hond en waar',
+'Mijn verhaal heeft een duidelijk einde':'Het einde',
+'Mijn verhaal heeft een duidelijk slot':'Het slot',
+'Mijn verhaal heeft een einde waarin het probleem wordt opgelost':'Het einde: opgelost',
+'Na "zegt" zet ik een dubbele punt':'~Dubbele punt na zegt',
+'Regel 2 en regel 4 rijmen':'~Regel 2 en 4 rijmen',
+'Wat iemand zegt, zet ik tussen aanhalingstekens':'~Aanhalingstekens',
+};
 
 // ===== Vloeiend lezen groep 4 t/m 6 (niveau 2-4) =====
 // Verbeterronde 3, stap 5 (akkoord Sander 11-12). Na groep 3 moet het woordlezen vlot en automatisch worden.
