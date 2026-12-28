@@ -414,7 +414,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '826ab97e6b';
+const BOUW = 'a24d45900a';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1133,7 +1133,7 @@ function itemHtml(it){
   switch(it.vorm){
     case 'open': h=vraag+invoerVak('antw'); break;
     case 'mc':
-      h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABCDEF'[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
+      h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${keuzeLabels(vraag,it.opties)[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
       break;
     case 'faded1':
       h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p>${ld.leestip?`<p class="leestip">${esc(ld.leestip)}</p>`:''}</div>`+vraag+
@@ -1353,6 +1353,24 @@ function foutAnalyseVraag(ld,v,r){
 }
 // dictee: het woord of de zin laten horen (zonder het in beeld te zetten)
 function spreekDictee(){ try{ if(Q&&Q.it&&Q.it.dictee) spreek(Q.it.dictee) }catch(e){} }
+
+/* Keuzeletters (keuring 16, 27-12; gelijk in de zes motorvakken). Staan er losse letters in het plaatje (svg-tekst), in een
+   tabelcel of in de keuzes zelf ("Toren C", "B", "Land A"), dan krijgen de keuzeknoppen cijfers, zodat knop A nooit "Toren C" is. */
+function keuzeLabels(html, opties){
+  /* Keuzeletters A-F botsen niet met letters die in de vraag of de keuzes al iets betekenen (keuring 16 punt 6, 27-12):
+     een letter in de tekening of een tabel, "woord + losse letter" (Standpunt A, Tekst B, Land C, Spreker A, "A:"),
+     of een keuze met een losse letter ("B, want", "Alleen A klopt"). Dan cijfers. Het Engelse lidwoord ("A dog") telt niet. */
+  const h=String(html||''), kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ');
+  const los=/^\s*(?:[A-F]|(?![Vv]itamines?\s)[\p{L}]+\s+[A-F])\s*$/u;
+  const naamLetter=/(?:^|[^\p{L}])(?![Vv]itamines?\s)[\p{L}]{3,}\s+[A-F](?![\p{L}\p{N}'’-])/u;
+  const losInZin=/^\s*(?:[B-F]|A(?=\s*[,.:;)!?]|\s+(?:en|of|klopt|kloppen|is|zijn|want|heeft|zegt)\b))(?=\s*$|[\s,.:;)!?])/u;   // keuze begint met een losse letter
+  const dubbelpunt=/(?:^|\s)[A-F]:/;
+  if(/<svg[\s\S]*>\s*[A-F]\s*<\/text>/.test(h)) return '123456';
+  if(/<t[dh][^>]*>\s*(?:[\p{L}]+\s+)?[A-F]\s*<\/t[dh]>/u.test(h)) return '123456';
+  const tekst=kaal(h); if(naamLetter.test(tekst)||dubbelpunt.test(tekst)) return '123456';
+  if(Array.isArray(opties)&&opties.some(o=>{ const t=kaal(o&&o.t!==undefined?o.t:o); return los.test(t)||losInZin.test(t)||naamLetter.test(t)||dubbelpunt.test(t) })) return '123456';
+  return 'ABCDEF';
+}
 
 // ===== Adaptieve engine: beheersing, treden, foutenbank (spaced repetition), vraagkeuze en niveau omhoog/omlaag =====
 // Gewichten van de beheersing (lopend gemiddelde). Een fout weegt iets minder zwaar dan vroeger (.40/.30), zodat één
@@ -10627,14 +10645,49 @@ function zcNorm(t) { return String(t || '').toLowerCase().normalize('NFD').repla
 function zcWoorden(t) { return zcNorm(t).split(/\s+/).filter(Boolean); }
 
 // Komt een kernwoord voor? Ook verbogen vormen tellen (planten, plantje, verdampt): de stam moet aan het begin van een woord staan.
+// Een samenstelling telt alleen als ze in de kernlijst staat (keuring 16, punt 5 r3): 'cel|eicel|zaadcel', 'geld|zakgeld'.
+// Een vrije regel voor woorddelen achteraan gaf te vaak een vals goed (scheidsrechter/echter, controleren/leren, voorbeelden/beelden).
 function zcBevat(woorden, kern) {
   return String(kern).split('|').some(k => {
     const delen = zcWoorden(k); if (!delen.length) return false;
-    const stam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
-    if (delen.length === 1) { const s = stam(delen[0]); return woorden.some(w => w === delen[0] || (s.length >= 4 && w.startsWith(s))); }
-    const zin = ' ' + woorden.join(' ') + ' ';
-    return zin.includes(' ' + delen.join(' ') + ' ');   // woordgroep: precies zo
+    if (delen.length > 1) { const zin = ' ' + woorden.join(' ') + ' '; return zin.includes(' ' + delen.join(' ') + ' '); }   // woordgroep: precies zo
+    const d = delen[0], s = zcStam(d), vormen = zcVormen(d), stamMag = s.length >= 4 && !ZC_VOEGWOORD.has(d);
+    return woorden.some(w => vormen.has(w) || (stamMag && w.startsWith(s))) || zcScheidbaar(woorden, d);
   });
+}
+const zcStam = w => w.length >= 6 ? w.slice(0, w.length - 2) : w;
+// Functiewoorden: alleen als heel woord (geen vormen, geen stam): dans/dan, Alkmaar/maar, echt/echter.
+const ZC_VOEGWOORD = new Set(['dan', 'dus', 'maar', 'want', 'en', 'of', 'als', 'omdat', 'doordat', 'zodat', 'terwijl', 'toen', 'tenzij', 'hoewel', 'noch', 'echter', 'toch']);
+// Vormen van een kernwoord (keuring 16, 27-12): meervoud en verkleinwoord ook bij korte woorden (bus: bussen, busje, busjes)
+// en meervoud met klinkerwissel (vraag: vragen, staat: staten). Een voegwoord heeft geen vormen (dan/dans, want/wanten).
+// Verkleinwoord: -tje na een klinker of na een lange klank + l/n/r (stoeltje, deurtje), -etje na een korte klank + l/m/n/r
+// (balletje, pennetje), anders -je (gasje, busje). Niet "gastje".
+function zcVormen(d) {
+  const v = new Set([d]); if (ZC_VOEGWOORD.has(d)) return v;
+  [d + 's', d + 'en', d + 'je', d + 'jes'].forEach(x => v.add(x));
+  if (/[aeiouy]$|[aeiou]{2}[lnr]$|[lnr]$/.test(d) && !/^(.*[^aeiou])?[aeiou][lnr]$/.test(d)) { v.add(d + 'tje'); v.add(d + 'tjes'); }
+  const kort = d.match(/^(.*[^aeiou])?([aeiou])([bdfgklmnprst])$/); if (kort) { const dd = d + kort[3]; v.add(dd + 'en'); if (/[lmnr]/.test(kort[3])) { v.add(dd + 'etje'); v.add(dd + 'etjes'); } }
+  const lang = d.match(/^(.*?)([aeou])\2([^aeiou])$/); if (lang) { const z = { f: 'v', s: 'z' }[lang[3]] || lang[3]; v.add((lang[1] || '') + lang[2] + z + 'en'); v.add((lang[1] || '') + lang[2] + lang[3] + 'en'); }
+  if (/[aeiou][fs]$/.test(d)) v.add(d.slice(0, -1) + (d.endsWith('f') ? 'v' : 'z') + 'en');   // brief: brieven, huis: huizen
+  return v;
+}
+// Gescheiden werkwoord (keuring 16, 27-12): "anders gooien ze het weg" telt voor weggooien/weggegooid. Alleen bij een werkwoord
+// (kernwoord op -en of een voltooid deelwoord), alleen met echte vervoegingen van de rest (gooi, gooit, gooien, gooide, gegooid)
+// en het partikel staat ná die vorm, zoals in een gewone zin ("Na het eten delen ze" is geen nadelen, punt 5 r3).
+// Ook als één woord met ge- binnenin: opgelost, weggegooid, opgeruimd.
+const ZC_PARTIKELS = ['terug', 'samen', 'door', 'over', 'weg', 'aan', 'uit', 'mee', 'toe', 'vast', 'los', 'op', 'af', 'in', 'om', 'na'];
+function zcScheidbaar(woorden, d) {
+  const p = ZC_PARTIKELS.find(x => d.startsWith(x) && d.length - x.length >= 4); if (!p) return false;
+  let rest = d.slice(p.length); const deelwoord = /^ge[^e]/.test(rest) && /[dt]$/.test(rest);
+  if (!deelwoord && !/en$/.test(rest)) return false;   // geen werkwoord: afweer, afstand, insect, aanmelding
+  if (deelwoord) rest = rest.slice(2);   // weggegooid: gegooid -> gooid
+  const stam = rest.replace(/(en|d|t)$/, '').replace(/([^aeiou])\1$/, '$1'), stammen = new Set([stam]);
+  const cvc = stam.match(/^(.*[^aeiou])?([aeou])([^aeiou])$/); if (cvc && /en$/.test(rest) && !/([^aeiou])\1en$/.test(rest)) stammen.add((cvc[1] || '') + cvc[2] + cvc[2] + cvc[3]);   // eten: eet
+  // verleden tijd met 't kofschip: -te/-ten na t, k, f, s, ch, p, anders -de/-den (ruimde, niet ruimte)
+  const vormen = new Set(), heel = new Set(); stammen.forEach(x => { const t = /(t|k|f|s|ch|p)$/.test(x) ? 't' : 'd'; ['', 't', 'en', t + 'e', t + 'en'].forEach(u => vormen.add(x + u)); vormen.add('ge' + x + t); vormen.add('ge' + x + 'en'); heel.add(p + 'ge' + x + t); heel.add(p + 'ge' + x + 'en'); });
+  vormen.add(rest);
+  if (woorden.some(w => heel.has(w))) return true;
+  return woorden.some((w, i) => w !== p && vormen.has(w) && woorden.indexOf(p, i + 1) > i);
 }
 
 // De check zelf: alleen getallen en lijsten met kernwoorden, nooit de tekst
@@ -11869,9 +11922,26 @@ function meldLijst(){
   return MELD_LIJST;
 }
 const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+// Kwaliteitsronde 27-12 (16): de melding bewaart de vraag zoals het kind hem zag. Bij een koppel-, volgorde-, tik-,
+// verbeter- of stappenvraag staat die niet in it.vraag maar in een eigen veld.
+function meldVraagTekst(it){ if(!it) return '';
+  /* de vraag zoals het kind hem op het scherm zag (keuring 16 punt 7): bij een tikvraag met het aantal (tikVraagMetAantal) en de
+     woorden om aan te tikken, bij 'twee' de inleiding met beide deelvragen, bij een schrijfopdracht de taak */
+  if(it.vorm==='tik'&&it.tik){ const t=it.tik, q=typeof tikVraagMetAantal==='function'&&Array.isArray(t.goed)?tikVraagMetAantal(t):t.vraag;
+    const w=(t.woorden||[]).map(String), g=Array.isArray(t.goed)?t.goed:[];
+    /* hele zinnen om aan te tikken (bewijszinnen): eerst de goede, anders valt die bij 400 tekens weg (keuring 16 punt 7 r2) */
+    if(!t.zin&&w.join(' | ').length+String(q||'').length>300&&g.length) return [q,'Goed: '+g.map(i=>w[i]).filter(Boolean).join(' | '),'Andere: '+w.filter((x,i)=>!g.includes(i)).join(' | ')].filter(x=>typeof x==='string'&&x.trim()).join(' ');
+    return [q,w.join(t.zin?' ':' | ')].filter(x=>typeof x==='string'&&x.trim()).join(' ') }
+  if(it.vorm==='twee'&&it.twee) return [it.twee.intro].concat((it.twee.delen||[]).map((d,k)=>(k+1)+'. '+d.vraag)).filter(x=>typeof x==='string'&&x.trim()).join(' ');
+  if(it.vorm==='opdracht'&&it.opdr&&typeof it.opdr.taak==='string') return it.opdr.taak;
+  const v=[it.sab&&it.sab.intro, it.vorm==='volgorde'&&it.vvraag, it.vorm==='koppel'&&it.kvraag,
+  it.v3&&it.v3.vraag, it.vraag].find(x=>typeof x==='string'&&x.trim()); return meldVraagVoor(v||'') }
+/* een lange vraag met eerst een tekst (Taal schrijfopdracht, Engels L11): de vraagzin zelf vooraan, anders valt hij bij 400 tekens weg */
+function meldVraagVoor(t){ const plat=String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); if(plat.length<=400) return t;
+  const m=/([^.!?:]{3,}\?)[^?]*$/.exec(plat); return m?m[1].trim()+' · '+plat:t }
 function meldStuur(){
   if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
-  const vc=vraagCode(it), reden=r?r.value:'antwoord', vraag=meldTekst(it.vraag,400), opties=it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'';
+  const vc=vraagCode(it), reden=r?r.value:'antwoord', vraag=meldTekst(meldVraagTekst(it),400), opties=it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'';
   const basis={vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden,vraag,opties};
   const anoniem=!S||!S.id||S.demo||demoModus||!serverModus();
   const gewoon=()=>{ if(anoniem) meldAnoniem(basis); else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden,vraag,opties,
@@ -12312,7 +12382,7 @@ function startFit(){
 function fitVolgende(){
   const ld=FIT.lds[Math.floor(Math.random()*FIT.lds.length)]; let it; try{ it=maakItem(ld.id,{trede:3,vorm:'mc',bron:'flits'}) }catch(e){ return fitVolgende() }
   FIT.it=it; $('#fitSom').innerHTML=it.vraag;
-  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('');
+  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[i]}</span><span>${o.t}</span></button>`).join('');   // zelfde letters of cijfers als in het oefenen (keuring 16)
 }
 function fitTik(){ const over=Math.max(0,FIT_TIJD-(Date.now()-FIT.start)/1000); const b=$('#fitBalk'); if(!b){ clearInterval(FIT.tik); return } b.style.width=(100*over/FIT_TIJD)+'%'; $('#fitTijd').textContent=Math.ceil(over)+' s'; if(over<=0) fitKlaar() }
 function fitAntw(i){
@@ -12995,7 +13065,7 @@ function bordOpgave(ldId,i){
   const el=document.createElement('div'); el.id='bord'; el.className='bord';
   el.innerHTML=`<div class="wrap"><span class="eyebrow">${esc(naam||'Uitlegopgave')} · Niveau ${ld.niv} · ${esc(ld.naam)}</span>
     ${it.tekst?`<div class="leestekst">${it.tekst}</div>`:''}<div class="vraag" style="margin-top:12px">${it.vraag}${it.dictee?` <span class="zacht">(dictee: ${esc(it.dictee)})</span>`:''}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
-    ${it.vorm==='mc'?`<ol type="A" class="vraag" style="font-size:clamp(18px,2vw,26px)">${it.opties.map(o=>`<li>${o.t}</li>`).join('')}</ol>`:''}
+    ${it.vorm==='mc'?`<ol type="${keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[0]==='1'?'1':'A'}" class="vraag" style="font-size:clamp(18px,2vw,26px)">${it.opties.map(o=>`<li>${o.t}</li>`).join('')}</ol>`:''}
     <div id="bordUit" hidden style="margin-top:18px"><div class="fb goed"><b>Antwoord: ${juist||'zie de uitwerking'}</b></div>${uitwerkingHtml(it)||`<p>${ld.uitleg}</p>`}${contrastHtml(it)}</div>
     <div class="bordvoet"><button class="knop" onclick="const u=$('#bordUit');u.hidden=!u.hidden;this.textContent=u.hidden?'Toon de uitwerking':'Verberg de uitwerking'">Toon de uitwerking</button><button class="knop zacht" onclick="bordOpgave('${ldId}',${i})">Andere opgave</button><button class="knop zacht" onclick="$('#bord').remove()">Sluiten</button></div></div>`;
   document.body.appendChild(el); try{ toegankelijk(el) }catch(e){}
