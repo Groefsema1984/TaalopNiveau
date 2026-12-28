@@ -291,7 +291,7 @@ const MONDUITLEG={
   spreek:'Een spreekbeurt heeft een begin: waar gaat het over? Dan komt het middenstuk. In het slot vat je kort samen en beantwoord je vragen. Gebruik een spiekbriefje met steekwoorden. Kijk naar je publiek en praat rustig.',
   laag:'In een gesprek luister je naar elkaar. Je wacht op je beurt. Kijk de ander aan. Snap je iets niet? Vraag dan door. Reageer op wat de ander zegt.',
   midden:'Een goede presentatie heeft een inleiding met onderwerp en opbouw. Dan volgen de kern en een slot met een samenvatting of conclusie. In een discussie reageer je op de ander. Geef gelijk waar het kan. Noem dan je eigen argument.',
-  hoog:'In een debat of formeel gesprek gebruik je het juiste register, onderbouw je je standpunt, vat je de ander correct samen voordat je reageert en houd je rekening met doel en publiek.'
+  hoog:'In een debat of formeel gesprek gebruik je het juiste register en onderbouw je je standpunt. Vat de ander correct samen voordat je reageert. Houd rekening met doel en publiek.'
 };
 const MOND=(id,niv,naam,regels)=>P(Z_(id,niv,'mondeling',naam,id==='Z4.spreekbeurt'?MONDUITLEG.spreek:niv<=4?MONDUITLEG.laag:niv<=8?MONDUITLEG.midden:MONDUITLEG.hoog,{tag:'mondeling'}),regels);
 MOND('Z2.gesprek',2,'Samen praten: luisteren en je beurt',[
