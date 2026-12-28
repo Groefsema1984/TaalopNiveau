@@ -49,6 +49,8 @@ jobs:
         run: node tools/zelfchecktest.js
       - name: Zelfcheck herkent korte kernwoorden, woorddelen en gescheiden werkwoorden (keuring 16, 27-12)
         run: node tools/zelfcheckkerntest.js
+      - name: Zelfcheck geen Sterk bij losse kernwoorden
+        run: node tools/zelfcheckzintest.js
       - name: Begrippenlijst taal (vorm en lengte uitleg)
         run: node tools/begrippencheck.js
       - name: Woordenschat in drie zinnen
