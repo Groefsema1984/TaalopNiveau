@@ -13,9 +13,9 @@ ok(bijnaVorm({vorm:'open',bron:'spiegel'},{mis:'woordvorm',fb:'x'})===false,'nie
 SES={soort:'toets'}; ok(bijnaVorm(it,{mis:'woordvorm',fb:'x'})===false,'niet in een toets');
 ok(/res\.mis!=='woordvorm'\)/.test(ui),'geen "bekende denkfout" bij woordvorm');
 ok(/if\(bijnaVorm\(it,res\)\) res\.zeker=null;/.test(ui),'woordvorm telt niet als zekere fout');
-ok(/\$\{andersHtml\(it\)\|\|uitwerkingHtml\(it\)\?`<div class="anders">/.test(ui),'blok "Andere uitleg" valt weg als het leeg is');
+ok(/\$\{andersHtml\(it(,res\.fb)?\)\|\|uitwerkingHtml\(it\)\?`<div class="anders">/.test(ui),'blok "Andere uitleg" valt weg als het leeg is');
 ok(/querySelector\('#qbody \.modelsteun'\)\?'':/.test(vr),'geen tweede keer de regel als die al boven de vraag staat');
-ok(/t===ld\.uitleg\) return/.test(vr)||/o\.tekst===ld\.uitleg&&!o\.svg&&!o\.tabel\) return/.test(vr),'anders gelijk aan uitleg telt als geen andere uitleg (keuring 16 r2, Gesch C.1-C.50)');
+ok(/t===ld\.uitleg\)(\{ if\(gelijk\(ld\.uitleg\)\) return ''; )?return/.test(vr)||/o\.tekst===ld\.uitleg&&!o\.svg&&!o\.tabel\) return/.test(vr),'anders gelijk aan uitleg telt als geen andere uitleg (keuring 16 r2, Gesch C.1-C.50)');
 const ad=fs.readFileSync(path.join(__dirname,'..','src','adaptief.js'),'utf8'), mc=fs.readFileSync(path.join(__dirname,'..','src','misconcepties.js'),'utf8');
 ok(/vorm:res\.mis==='woordvorm'/.test(ui)&&/if\(Q\.hint\.vorm\) res\.woordvorm=true/.test(ui),'tweede poging na een woordvorm is gemarkeerd');
 ok(/Bijna! Probeer het nog één keer\./.test(ui)&&/Goed! Nu klopt de vorm ook\./.test(ui),'kop "Bijna!" en "Nu klopt de vorm ook"');

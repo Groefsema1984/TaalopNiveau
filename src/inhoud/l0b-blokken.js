@@ -29,7 +29,8 @@ function bijnaWoord(k,r,bek){ const i=r.int(0,k.length-1); const n=k.slice(); co
   n[i]=(!bek||bek.has(LIJKT[x]))&&LIJKT[x]?LIJKT[x]:(opties.length?r.pick(opties):'m'); return n }
 
 const ANDERE_NAAM={kat:['poes'],web:['spinnenweb'],brief:['envelop','enveloppe'],muur:['steen','stenen','baksteen','bakstenen'],vork:['bestek'],
-  boot:['zeilboot'],vaas:['kruik'],melk:['glas'],schoen:['gymschoen','gympen','sportschoen'],geit:['bok']};
+  boot:['zeilboot'],vaas:['kruik'],melk:['glas'],schoen:['gymschoen','gympen','sportschoen'],geit:['bok'],
+  sok:['sokken'],pen:['balpen'],bal:['voetbal'],bank:['bankstel'],kip:['hen']};   // scan 28-12
 LEESBLOKKEN.filter(b=>b.woorden.length>=2).forEach(b=>{
   const alle=LEESBLOKKEN.filter(x=>x.nr<=b.nr).flatMap(x=>x.woorden);
   const dub=[...new Set(alle.flatMap(x=>x[1]).filter(k=>k.length>1))];   // klanken met twee letters die het kind al kent
@@ -81,7 +82,7 @@ LETTERBLOKKEN.forEach(b=>{
     vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span>${ZEG(v.w+'.')} <button type="button" class="knop zacht klein luisterknop" onclick="spreek('${v.w}')">🔊 Luister</button><br>Welke klank hoor je ${PLEK[v.plek]}?`,
     opties:v=>[[HOKJES([v.l]),true]].concat(v.f.map(x=>[HOKJES([x]),false,`Zeg het woord langzaam: ${v.k.join(' - ')}. ${PLEK[v.plek][0].toUpperCase()+PLEK[v.plek].slice(1)} hoor je ${v.l}, niet ${x}.`,'klank'])),
     koppel:v=>({vraag:'Zeg elk woord langzaam. Koppel het plaatje aan de eerste klank.',paren:v.paren.map(x=>[`<span style="font-size:1.8em;line-height:1">${SLEUTEL[x][1]}</span>${ZEG(SLEUTEL[x][0]+'.')}`,HOKJES([x])])}),
-    goedUitleg:v=>`Goed: in ${v.w} ${v.e} hoor je ${PLEK[v.plek]} de ${v.l}.`
+    goedUitleg:v=>`Goed! De ${v.l} hoor je ${PLEK[v.plek]}: ${v.w}.`   // korte zinnen voor groep 3 (leesnorm 8 woorden, scan 28-12)
   });
 });
 LDS.slice(NIEUW_LETTER_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,20) });

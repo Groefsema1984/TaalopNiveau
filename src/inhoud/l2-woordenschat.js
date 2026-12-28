@@ -344,7 +344,7 @@ P({id:'W6.vorming',niv:6,dom:'W',sub:'vorming',naam:'Van werkwoord naar zelfstan
  'Welk zelfstandig naamwoord hoort bij <b>bewijzen</b>? Het is geen persoon.|bewijs|bewijzing§Dat woord bestaat niet.|bewezen§Bewezen is een vorm van het werkwoord.|bewijzer§Bewijzer is geen gewoon woord. Het gaat om wat je laat zien.',
 ]);
 P({id:'W7.vorming',niv:7,dom:'W',sub:'vorming',naam:'Voorvoegsels uit het Latijn en Grieks (1)',
-  uitleg:'Veel schoolwoorden hebben een voorvoegsel uit het Latijn of Grieks: anti- (tegen), inter- (tussen), pre- (voor), post- (na), tele- (ver), auto- (zelf), bio- (leven), micro- (klein).'},[
+  uitleg:'Veel schoolwoorden hebben een voorvoegsel uit het Latijn of Grieks.<br>anti- (tegen), inter- (tussen), pre- (voor), post- (na)<br>tele- (ver), auto- (zelf), bio- (leven), micro- (klein)'},[
  'Wat betekent <b>anti</b> in "antivirus"?|tegen|voor§Een antivirusprogramma werkt juist tegen virussen.|samen§Samen is co-.|klein§Klein is micro-.',
  'Wat betekent <b>inter</b> in "internationaal"?|tussen|binnen§Dat is intra-.|zonder§Zonder is a- of -loos.|na§Na is post-.',
  'Wat betekent <b>tele</b> in "telescoop"?|ver|klein§Dat is micro-.|groot§Groot is macro- of mega-.|zelf§Zelf is auto-.',
@@ -355,7 +355,7 @@ P({id:'W7.vorming',niv:7,dom:'W',sub:'vorming',naam:'Voorvoegsels uit het Latijn
  'Wat betekent <b>pre</b> in "prehistorie"?|voor|na§Dat is post-.|tegen§Tegen is anti-.|tijdens§pre- betekent "voor": de tijd voor er geschreven werd.',
 ]);
 P({id:'W8.vorming',niv:8,dom:'W',sub:'vorming',naam:'Voorvoegsels uit het Latijn en Grieks (2)',
-  uitleg:'Meer voorvoegsels: de- (weg, ont-), re- (opnieuw, terug), co-/con- (samen), sub- (onder), super- (boven), trans- (over, door), multi- (veel), mono- (één), poly- (veel).'},[
+  uitleg:'Meer voorvoegsels:<br>de- (weg, ont-), re- (opnieuw, terug), co-/con- (samen)<br>sub- (onder), super- (boven), trans- (over, door)<br>multi- (veel), mono- (één), poly- (veel)'},[
  'Wat betekent <b>re</b> in "recycling"?|opnieuw|tegen§Tegen is anti-.|zonder§Zonder is a-.|veel§Veel is multi- of poly-.',
  'Wat betekent <b>co</b> in "coproductie"?|samen|tegen§Tegen is anti- of contra-.|één§Eén is mono-.|onder§Onder is sub-.',
  'Wat betekent <b>sub</b> in "subtitel"?|onder|boven§Dat is super-.|na§Na is post-.|samen§Samen is co-.',
@@ -366,7 +366,7 @@ P({id:'W8.vorming',niv:8,dom:'W',sub:'vorming',naam:'Voorvoegsels uit het Latijn
  'Wat betekent <b>super</b> in "supermacht"?|boven, groter dan|onder, kleiner dan§Onder is sub-.|half, niet helemaal§Half is semi-.|zonder, het ontbreekt§Zonder is a-.',
 ]);
 P({id:'W9.vorming',niv:9,dom:'W',sub:'vorming',naam:'Stammen in vakwoorden: -logie, -cratie, -fobie, -graaf',
-  uitleg:'Achtervoegsels uit het Grieks: -logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor), -graaf/-grafie (schrijven, tekenen), -scoop (kijken), -meter (meten), -cide (doden).'},[
+  uitleg:'Achtervoegsels uit het Grieks:<br>-logie (leer, wetenschap van), -cratie (bestuur, macht), -fobie (angst voor)<br>-graaf/-grafie (schrijven, tekenen), -scoop (kijken), -meter (meten), -cide (doden)'},[
  'Wat betekent <b>democratie</b> letterlijk?|bestuur door het volk|angst voor het volk§Angst is -fobie, niet -cratie.|leer van het volk§Leer is -logie, niet -cratie.|het volk schrijft§Schrijven is -grafie, niet -cratie.',
  'Wat is <b>arachnofobie</b>?|angst voor spinnen|de leer van spinnen§Dat is arachnologie.|liefde voor spinnen§-fobie betekent angst, geen liefde.|een spinnenweb§-fobie betekent angst. Het is geen ding.',
  'Wat bestudeert een <b>psycholoog</b>?|de geest en het gedrag van mensen|het lichaam en de spieren van mensen§Psyche betekent geest, niet lichaam.|de aarde en de stenen in de bodem§De aarde is geo-.|oude teksten en talen uit het verleden§Oude teksten bestudeert een filoloog.',
@@ -388,7 +388,7 @@ P({id:'W10.vorming',niv:10,dom:'W',sub:'vorming',naam:'Betekenis afleiden uit wo
  'Wat betekent <b>polyglot</b>?|iemand die veel talen spreekt|iemand die veel en ver reist§Poly betekent veel, glot betekent taal. Het gaat niet over reizen.|een figuur met heel veel hoeken§Een veelhoek is een polygoon.|een politicus met veel partijen§Een politicus heeft niets met poly- te maken.',
 ]);
 P({id:'W11.vorming',niv:11,dom:'W',sub:'vorming',naam:'Latijnse en Griekse stammen in zakelijke teksten',
-  uitleg:'Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (goed), dys (slecht, moeilijk).'},[
+  uitleg:'Stammen die je vaak tegenkomt:<br>bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht)<br>neo (nieuw), retro (terug), quasi (schijnbaar), eu (goed), dys (slecht, moeilijk)'},[
  'Wat betekent <b>pseudowetenschap</b>?|onechte wetenschap die echt lijkt|nieuwe wetenschap die net bestaat§Nieuw is neo-.|oude wetenschap die niet meer klopt§pseudo- betekent onecht, niet oud.|goede wetenschap met veel bewijs§Goed is bene- of eu-.',
  'Wat betekent <b>homogeen</b>?|gelijksoortig, overal hetzelfde|verschillend, overal anders§Verschillend is heterogeen.|mannelijk, van een man§homo- betekent gelijk, niet mannelijk.|tijdelijk, maar even§homo- betekent gelijk, niet tijdelijk.',
  'Wat betekent <b>heterogeen</b>?|gemengd, ongelijk|gelijk, overal hetzelfde§Dat is homogeen.|geheel, helemaal compleet§Geheel betekent compleet, niet gemengd.|tegelijk, op hetzelfde moment§Tegelijk gaat over tijd, niet over soort.',
@@ -478,7 +478,7 @@ P({id:'W8.figuurlijk',niv:8,dom:'W',sub:'figuurlijk',naam:'Vaste combinaties en 
  'Wat betekent: "Ergens een stokje voor steken"?|ervoor zorgen dat iets niet (meer) gebeurt|iets stevig vastmaken met een stok§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een lange wandeling maken§Het gaat niet over wandelen, maar over zorgen dat iets stopt.|iemand helpen die het moeilijk heeft§Het gaat niet over helpen, maar over iets tegenhouden.',
 ]);
 P({id:'W9.figuurlijk',niv:9,dom:'W',sub:'figuurlijk',naam:'Beeldspraak en stijlfiguren',
-  uitleg:'Stijlfiguren: een vergelijking (zo sterk als een beer), een metafoor (hij is een beer), een personificatie (de wind fluit), een overdrijving (ik heb het al duizend keer gezegd) en een understatement (dat was niet heel slim, voor iets heel doms).'},[
+  uitleg:'Stijlfiguren:<br>vergelijking: zo sterk als een beer<br>metafoor: hij is een beer<br>personificatie: de wind fluit<br>overdrijving: ik heb het al duizend keer gezegd<br>understatement: dat was niet heel slim (voor iets heel doms)'},[
  'Welke stijlfiguur is: "De zon lachte ons toe"?|personificatie|vergelijking§Bij een vergelijking staat er "als" of "zoals".|overdrijving§Een overdrijving maakt iets groter dan het is. Hier doet de zon iets wat mensen doen.|understatement§Een understatement maakt iets kleiner. Hier krijgt de zon een menselijke eigenschap.',
  'Welke stijlfiguur is: "Ik heb je al duizend keer gezegd…"?|overdrijving|metafoor§Een metafoor noemt iets met een ander woord. Hier wordt het aantal veel groter gemaakt.|personificatie§Bij personificatie doet een ding iets menselijks. Hier wordt overdreven.|understatement§Een understatement maakt iets kleiner. Duizend keer maakt het juist groter.',
  'Welke stijlfiguur is: "Hij is zo sterk als een beer"?|vergelijking|metafoor§Bij een metafoor ontbreekt "als".|personificatie§Bij personificatie doet een ding iets menselijks. Hier wordt vergeleken met "als".|eufemisme§Een eufemisme verzacht iets. Hier wordt vergeleken met "als".',
@@ -512,7 +512,7 @@ P({id:'W11.figuurlijk',niv:11,dom:'W',sub:'figuurlijk',naam:'Uitdrukkingen in be
  'Wat betekent: "Roomser dan de paus zijn"?|strenger in de leer zijn dan nodig|heel gelovig zijn en vaak bidden§Het gaat niet over echt geloven, maar over strenger zijn dan nodig.|de baas spelen over anderen§Het gaat niet over de baas spelen, maar over overdreven streng zijn.|naar Rome reizen om de paus te zien§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.',
 ]);
 P({id:'W12.figuurlijk',niv:12,dom:'W',sub:'figuurlijk',naam:'Toespelingen en klassieke beelden',
-  uitleg:'Schrijvers verwijzen vaak naar bekende verhalen uit de Bijbel, de oudheid of de geschiedenis. Ken je het verhaal, dan begrijp je de verwijzing: een "pyrrusoverwinning" is een overwinning die zoveel kost dat het bijna een nederlaag is.'},[
+  uitleg:'Schrijvers verwijzen vaak naar bekende verhalen uit de Bijbel, de oudheid of de geschiedenis. Ken je het verhaal, dan begrijp je de verwijzing. Een "pyrrusoverwinning" is een overwinning die zoveel kost dat het bijna een nederlaag is.'},[
  'Wat is een <b>pyrrusoverwinning</b>?|een overwinning die bijna een verlies is|een grote, makkelijke overwinning§Dat is het omgekeerde: de overwinning kostte juist heel veel.|een overwinning met vuur en wapens§Het heeft niets met vuur te maken; het komt van koning Pyrrhus.|een overwinning uit de oudheid§Het woord komt uit de oudheid, maar het betekent een overwinning die te veel kost.',
  'Wat betekent: "Een paard van Troje"?|iets onschuldigs dat van binnenuit schade doet|een groot cadeau voor een vijand§Het lijkt een cadeau, maar het richt juist schade aan.|een sterk paard dat oorlog voert§Dat is de letterlijke betekenis. Een uitdrukking bedoel je niet letterlijk.|een goede verdediging tegen aanvallen§Dat is het omgekeerde: het paard bracht de vijand juist binnen.',
  'Wat betekent: "Zijn Waterloo vinden"?|definitief verslagen worden|een stad ontdekken§Waterloo is een plaats, maar de uitdrukking gaat over Napoleons nederlaag daar.|een overwinning behalen§Dat is het omgekeerde: Napoleon werd bij Waterloo verslagen.|verhuizen§Het gaat niet over verhuizen, maar over definitief verslagen worden.',
@@ -580,7 +580,7 @@ P({id:'W8.schooltaal',niv:8,dom:'W',sub:'schooltaal',naam:'Woorden voor tekstana
  'Wat is een <b>recensie</b>?|een beoordeling van een boek of film|een samenvatting van een boek of film§Een samenvatting geeft geen oordeel; een recensie wel.|een nieuwsbericht over een voorstelling§Een nieuwsbericht informeert over iets wat gebeurd is.|een advertentie voor een nieuwe film§Een advertentie wil iets verkopen.',
 ]);
 P({id:'W9.schooltaal',niv:9,dom:'W',sub:'schooltaal',naam:'Begrippen bij argumentatie',
-  uitleg:'Bij argumentatie: standpunt (wat vind je), argument (waarom), tegenargument (wat zeggen anderen), weerlegging (waarom klopt dat tegenargument niet), onderbouwing (bewijs of voorbeeld).'},[
+  uitleg:'Bij argumentatie:<br>standpunt (wat vind je), argument (waarom), tegenargument (wat zeggen anderen)<br>weerlegging (waarom klopt dat tegenargument niet), onderbouwing (bewijs of voorbeeld)'},[
  'Wat is een <b>weerlegging</b>?|een reactie die laat zien dat een tegenargument niet klopt|een herhaling van je eigen standpunt aan het eind§Je standpunt herhalen is geen weerlegging.|een tegenargument dat je zelf in de tekst noemt§Het tegenargument zelf is wat je weerlegt.|een bron die je gebruikt om je mening te steunen§Een bron is waar informatie vandaan komt.',
  'Wat is een <b>tegenargument</b>?|een argument tegen het standpunt|een argument vóór het standpunt§Dat is een argument, geen tegenargument.|een voorbeeld§Een voorbeeld ondersteunt een argument.|een conclusie§Een conclusie staat aan het eind.',
  'Wat is <b>onderbouwing</b>?|bewijs of voorbeelden die een argument steunen|de titel en de tussenkopjes van een betoog§De titel is geen bewijs.|een mening zonder feiten of voorbeelden§Een mening is geen bewijs.|een tegenargument tegen je eigen standpunt§Een tegenargument gaat er juist tegenin.',
@@ -602,7 +602,7 @@ P({id:'W10.schooltaal',niv:10,dom:'W',sub:'schooltaal',naam:'Abstracte begrippen
  'Wat betekent <b>relevant</b>?|van belang voor de vraag of het onderwerp|nieuw en nog niet eerder bekend§Nieuw is iets anders: iets kan oud en toch relevant zijn.|moeilijk om te begrijpen of uit te leggen§Moeilijk is iets anders.|waar en met bewijs gecontroleerd§Iets kan waar zijn en toch niet relevant.',
 ]);
 P({id:'W11.schooltaal',niv:11,dom:'W',sub:'schooltaal',naam:'Begrippen bij onderzoek en bronnen',
-  uitleg:'Bij bronnenonderzoek: betrouwbaar (klopt het?), representatief (geldt het voor de hele groep?), valide (meet je wat je wilt meten?), een primaire bron (uit de tijd zelf of je eigen onderzoek, zoals een dagboek of je eigen metingen) en een secundaire bron (een ander beschrijft of bewerkt die informatie).'},[
+  uitleg:'Bij bronnenonderzoek:<br>betrouwbaar: klopt het?<br>representatief: geldt het voor de hele groep?<br>valide: meet je wat je wilt meten?<br>primaire bron: uit de tijd zelf of uit je eigen onderzoek, zoals een dagboek of je eigen metingen<br>secundaire bron: een ander beschrijft of bewerkt die informatie'},[
  'Wat betekent <b>representatief</b> bij een onderzoek?|de groep die is onderzocht lijkt op de hele groep waarover je iets wilt zeggen|het onderzoek is mooi en duidelijk gepresenteerd in een verslag§Het gaat niet om de presentatie, maar om of de groep een goede afspiegeling is.|het onderzoek kostte veel geld en duurde lang§De prijs zegt niets over representativiteit.|het onderzoek is nieuw en nog niet eerder gedaan door anderen§Nieuw of oud zegt niets over representativiteit.',
  'Wat is een <b>primaire bron</b>?|een bron uit die tijd, zoals een dagboek|een schoolboek dat uitlegt wat er toen gebeurde§Een schoolboek beschrijft wat anderen ontdekten: secundair.|een samenvatting op internet van wat anderen schreven§Een samenvatting op internet is secundair.|een krantenartikel dat een onderzoek van anderen beschrijft§Een krantenartikel over een onderzoek beschrijft het onderzoek: secundair.',
  'Wat is een <b>secundaire bron</b>?|een bron die informatie van anderen beschrijft of bewerkt|een ooggetuigenverslag van iemand die erbij was§Een ooggetuige was er zelf bij: primair.|een foto die op het moment zelf is gemaakt§Een foto uit die tijd is een primaire bron.|eigen metingen die je in je onderzoek deed§Eigen metingen zijn een primaire bron.',
@@ -613,7 +613,7 @@ P({id:'W11.schooltaal',niv:11,dom:'W',sub:'schooltaal',naam:'Begrippen bij onder
  'Wat betekent <b>significant</b> in een onderzoek?|het verschil is zo groot dat het waarschijnlijk geen toeval is|het verschil is zo klein dat je het niet merkt§Een klein verschil is meestal juist niet significant.|het onderzoek is belangrijk voor veel mensen§Significant betekent hier niet belangrijk, maar: geen toeval.|het resultaat klopt niet door een fout in de meting§Significant zegt niets over fout of goed.',
 ]);
 P({id:'W12.schooltaal',niv:12,dom:'W',sub:'schooltaal',naam:'Academisch taalgebruik',
-  uitleg:'In wetenschappelijke teksten staan woorden die een precieze functie hebben: derhalve (daarom), evenwel (toch), daarentegen (juist tegenovergesteld), mitsdien (dus), ofschoon (hoewel), teneinde (om te).'},[
+  uitleg:'In wetenschappelijke teksten staan woorden met een precieze functie.<br>derhalve (daarom), evenwel (toch), daarentegen (juist tegenovergesteld)<br>mitsdien (dus), ofschoon (hoewel), teneinde (om te)'},[
  'Wat betekent <b>derhalve</b>?|daarom|toch§Toch geeft een tegenstelling; derhalve een gevolg.|hoewel§Hoewel geeft een tegenstelling.|bovendien§Bovendien voegt iets toe.',
  'Wat betekent <b>evenwel</b>?|toch, echter|daarom§Daarom geeft een gevolg; evenwel een tegenstelling.|ook§Ook voegt iets toe.|bijvoorbeeld§Bijvoorbeeld leidt een voorbeeld in.',
  'Wat betekent <b>daarentegen</b>?|juist tegenovergesteld|daarom, als gevolg§Daarom geeft een gevolg.|bovendien, ook nog§Bovendien voegt iets toe.|daarna, later in de tijd§Daarna gaat over tijd.',

@@ -312,6 +312,12 @@ function nietMcItem(ctx,gehad){ const niv=ctx.niv||S.niv, recent=ctx.recent||[];
   for(const l of kand.slice(0,8)){ let x=null; try{ x=afgewisseld(itemVoor(l.id)) }catch(e){}
     if(x&&x.vorm!=='mc'&&!tweelingSleutels(x).some(k=>(gehad||[]).includes(k))) return x }
   return null }
+// de laatste vormen over de rondegrens heen: "Verder oefenen" start een nieuwe ronde, maar voor het kind is het één rij vragen (speelronde 28-12)
+let LAATSTE_VORMEN={h:[],t:0};
+// tweelingvragen ook over de rondegrens (ronde 28-12): wat in de vorige ronde (binnen 15 minuten) kwam, komt niet meteen terug als spiegel- of herhaalvraag
+let LAATSTE_TW={tw:[],t:0};
+function onthoudVormen(){ const h=oefenVormen(); if(h) LAATSTE_VORMEN={h:h.slice(-2),t:Date.now()} }   // afwisselregel ook over de rondegrens (ronde 28-12)
+function onthoudTw(){ if(typeof SES!=='undefined'&&SES&&SES.tw) LAATSTE_TW={tw:SES.tw.slice(-RONDE_TW),t:Date.now()} }
 function vormGetoond(it){ const h=oefenVormen(); if(h&&it){ h.push(it.vorm); if(h.length>10) h.shift();
   // één leerdoel oefenen: een getoonde vraag uit een ander leerdoel is een tussenvraag (label, telt niet mee); tel hoeveel vragen sindsdien
   if(SES.ctx&&SES.ctx.modus==='ld'&&SES.ctx.ld){ if(it.ld!==SES.ctx.ld) it.tussen=true; SES.sindsTussen=it.tussen?0:(SES.sindsTussen==null?99:SES.sindsTussen)+1 } } }

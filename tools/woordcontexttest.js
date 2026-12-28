@@ -27,6 +27,7 @@ for(const l of ctx.LDS) if(l.woordenlijn&&l.niv>=3&&l.niv<=12) for(let i=0;i<120
   if(it.vorm==='mc'){ const g=(it.opties||[]).filter(o=>o.goed||o[1]===true).length; if(it.opties&&g!==1) meld(`${l.id}: ${g} goede opties`) }
   if(it.v.modus==='gebruik'){ gebruik++; if(!/goed gebruikt/.test(it.vraag)) meld(`${l.id}: gebruik-vraag mist vraagzin`) }
 }
-if(!soorten.gebruik||!soorten.zin||!soorten.bet) meld('niet alle vraagsoorten gezien: '+JSON.stringify(soorten));
+if(!soorten.gebruik||!soorten.bet) meld('niet alle vraagsoorten gezien: '+JSON.stringify(soorten));
+if(soorten.zin) meld('meerkeuze met een open plek in de zin (op te lossen met de beginletter, ronde 28-12): '+soorten.zin+'x');
 console.log(`woordcontexttest: ${Object.keys(ctx.WL_CONTEXT).length} woorden met drie zinnen, soorten ${JSON.stringify(soorten)}: ${fout} fouten`);
 process.exit(fout?1:0);

@@ -1,2 +1,13 @@
-# Leerdoelen (niveau 1-6) met zinnen boven de leesnorm; getal = aantal te lange zinnen (mag niet stijgen). Wordt per ronde kleiner.
-
+# Leerdoelen met zinnen boven de leesnorm (alleen nog voorbeeld- en modelteksten in het VO); getal = aantal te lange zinnen (mag niet stijgen). Wordt per ronde kleiner.
+Z8.samenvatten 2
+Z9.betoog 5
+Z10.schrijven 4
+Z11.formuleren 2
+Z11.schrijven 5
+Z12.redactie 3
+Z12.schrijven 9
+L9.fictie 1
+L10.fictie 1
+L12.fictie 2
+L10.argumentatie 1
+Z9.zinsbouw 3
