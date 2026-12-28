@@ -426,7 +426,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'f3bddd5a48';
+const BOUW = 'c4b24bca22';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -1718,7 +1718,9 @@ function plaatjesVraag(ctx,niv,recent,inScope){
   // (N&T: soms maar 1-2 schema's per leerdoel). Groep 'o' krijgt meteen de vraag zonder plaatje. Geen nieuw plaatje te vinden: niet sturen.
   for(const l of kand.sort(()=>Math.random()-0.5)){
     const x=ldS(l.id), opt={trede:x.tr||3,vorm:'mc',bron:x.tr===0?'nieuw':'oefen'};
-    if(zonder(l)){ const it=maakItem(l.id,opt); it.plaatjesBeurt=true; return it }
+    if(zonder(l)){   // groep 'o': alleen sturen als groep 'n' hier ook een nieuw plaatje zou krijgen (keuring 16), zodat beide groepen even vaak gestuurd worden
+      const pg=proefGroep; let kan=false; try{ proefGroep=()=>'n'; for(let p=0;p<8&&!kan;p++) kan=!!nieuwFig(maakItem(l.id,opt)) } finally{ proefGroep=pg }
+      if(!kan) continue; const it=maakItem(l.id,opt); it.plaatjesBeurt=true; return it }
     for(let p=0;p<8;p++){ const it=maakItem(l.id,opt); if(nieuwFig(it)){ it.plaatjesBeurt=true; return it } }
   }
   return null;
