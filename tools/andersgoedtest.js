@@ -43,6 +43,17 @@ const GEVALLEN=[
   [['L0.blok2','L0.blok3','L0.blok4','L0.blok5','L0.blok6','L0.blok7','L0.blok8','L0.blok9','L0.blok10'],'sok','',['sokken'],['sik']],
   [['L0.blok2','L0.blok3','L0.blok4','L0.blok5','L0.blok6','L0.blok7','L0.blok8','L0.blok9','L0.blok10'],'pen','',['balpen'],['pan']],
   [['W3.woordenlijn-schooltaal'],'kenmerk','',['enmerk','kenmerk'],['merk','kenmerken van']],
+  // kwaliteitscontrole 1-1-2027: "Het antwoord is ...", ander goed woord, deelwoord na werd
+  [['L0.blok2','L0.blok3','L0.blok4','L0.blok5','L0.blok6','L0.blok7','L0.blok8','L0.blok9','L0.blok10'],'kip','',['Het antwoord is kip','het goede antwoord is kip.'],['Het antwoord is kop']],
+  [['W12.vorming'],'desastreuze','',['dramatische'],['desastre']],
+  [['S10.ww-lastig'],'gepresenteerd','commissie',['gepresenteerd'],['gepresenteert','gepresenteerde']],
+  [['W10.verwar'],'insinueert','gemene',['impliceert'],['interpreteert']],
+  [['W8.woordenlijn-vaktaal'],'revolutie','',['revolutie'],['evolutie']],   // rest na beginletter die zelf een woord is telt niet (kwaliteitscontrole 1-1-2027)
+  [['W8.context'],'aanvaarden','',['aannemen'],['afwijzen']],
+  [['W9.context'],'marginaal','',['minimaal','miniem'],['maximaal']],
+  [['W9.context'],'efficiënt','',[],['effectief','eerlijk']],   // effectief = het werkt, efficiënt = zonder verspilling (keuring 16)
+  [['W10.context'],'coherent','',[],['consistent','compleet']],   // consistent = zonder tegenspraak (keuring 16)
+  [['S1.beginklank'],'d','dak',['met d','Met de d.'],['zonder d','met t']],   // voorzetsel uit de vraag (kwaliteitscontrole 1-1-2027)
 ];
 let fout=0, getest=0;
 for(const [ids,antw,stuk,goed,mis] of GEVALLEN){

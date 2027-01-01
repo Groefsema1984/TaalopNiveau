@@ -6,7 +6,7 @@ const FRAG = (t) => `<span class="fragment"><i>${t}</i></span><br>`;
 P({id:'L1.fictie',niv:1,dom:'L',sub:'fictie',naam:'Wie is er in het verhaal?',flits:true,
   uitleg:'Een verhaal gaat over de hoofdpersoon. Over wie gaat het? Wat doet die?'},[
  FRAG('Sam zit in de zandbak. Hij bouwt een hoge toren.')+'Wie zit in de zandbak?|Sam|de juf§De juf staat er niet in.|een hond§Er staat geen hond in het verhaal.',
- FRAG('Mia heeft een rode bal. Ze gooit de bal naar Bo.')+'Wie heeft de bal?|Mia|Bo§Bo krijgt de bal, maar Mia heeft hem.|mama§Mama staat er niet in.',
+ FRAG('Mia heeft een rode bal. Ze gooit de bal naar Bo.')+'Wie gooit de bal?|Mia|Bo§Bo krijgt de bal. Mia gooit.|mama§Mama staat er niet in.',
  FRAG('De kat is op het dak. Opa haalt een ladder.')+'Wie haalt de ladder?|opa|de kat§De kat zit op het dak.|oma§Oma staat er niet in.',
  FRAG('Tim is jarig. Hij krijgt een fiets.')+'Wie is jarig?|Tim|de fiets§Een fiets kan niet jarig zijn.|papa§Papa staat er niet in.',
  FRAG('Een vos loopt in het bos. Hij zoekt eten.')+'Wie zoekt eten?|de vos|het bos§Een bos zoekt geen eten.|een uil§Er staat geen uil in.',
@@ -71,7 +71,7 @@ P({id:'L6.fictie',niv:6,dom:'L',sub:'fictie',naam:'Wie vertelt het verhaal?',
 ]);
 P({id:'L7.fictie',niv:7,dom:'L',sub:'fictie',naam:'Genres: thriller, fantasy, historische roman en meer',
   uitleg:'Een genre is een soort verhaal met vaste kenmerken. Thriller: spanning en gevaar. Fantasy: een magische wereld. Sciencefiction: de toekomst en techniek. Historische roman: speelt in het verleden met echte geschiedenis. Detective: een misdaad die wordt opgelost.'},[
- FRAG('In het jaar 2190 ontdekt een ruimteschip een planeet waar de lucht ademend lijkt te leven.')+'Bij welk genre past dit?|sciencefiction|fantasy§Fantasy heeft magie; hier gaat het om toekomst en ruimtevaart.|historische roman',
+ FRAG('In het jaar 2190 ontdekt een ruimteschip een planeet waar de lucht lijkt te leven en te ademen.')+'Bij welk genre past dit?|sciencefiction|fantasy§Fantasy heeft magie; hier gaat het om toekomst en ruimtevaart.|historische roman',
  FRAG('Amsterdam, 1943. De elfjarige Hanna moet onderduiken op een zolder in de Jordaan.')+'Bij welk genre past dit?|historische roman|sciencefiction|detective',
  FRAG('Met een zwaai van zijn staf liet de elfenprins de rivier stilstaan.')+'Bij welk genre past dit?|fantasy|sciencefiction§Een toverstaf en elfen zijn magie, geen techniek.|thriller',
  FRAG('Inspecteur De Wit bekeek de voetafdrukken bij het raam. De dader moest linkshandig zijn.')+'Bij welk genre past dit?|detective|fantasy|historische roman',
