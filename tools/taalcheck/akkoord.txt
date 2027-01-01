@@ -471,6 +471,7 @@ MORFOLOGIK_RULE_NL_NL | Veelste | Veelste bestaat niet. Veel wordt meer, meest.
 MORFOLOGIK_RULE_NL_NL | Veiligbaar | -baar betekent "het kan". Veiligbaar bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Verbaasdt | Verbaasdt bestaat niet. Het is verbaasd, met een d.
 MORFOLOGIK_RULE_NL_NL | Verbaasdt | Verbaasdt bestaat niet. Hier schrijf je verbaast, met een t.
+MORFOLOGIK_RULE_NL_NL | Vijverlaan | Op donderdag 4 juli hield onze school de sportdag in het park aan de Vijverlaan. Ik deed mee met verspringen en ik werd tweede! Daar was ik superblij mee. Mijn 
 MORFOLOGIK_RULE_NL_NL | Vrijbaar | -baar betekent "het kan". Vrijbaar bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Vrijig | Vrijig bestaat niet. -heid maakt een zelfstandig naamwoord.
 MORFOLOGIK_RULE_NL_NL | Weiniger | Weiniger bestaat niet. Weinig wordt minder.
@@ -1003,6 +1004,7 @@ MORFOLOGIK_RULE_NL_NL | volw | gezinskaart (2 volw. + 2 kind.)
 MORFOLOGIK_RULE_NL_NL | voorbrein | 3Hoe kan een klein brein zo slim zijn? Het geheim zit in de dichtheid. In de hersenen van een kraai zitten de zenuwcellen veel dichter op elkaar dan bij zoogdie
 MORFOLOGIK_RULE_NL_NL | voorbrein | Lang werd gedacht dat alleen mensapen echt slim zijn. Vogels hadden immers een klein brein: het scheldwoord "kippenbrein" zegt genoeg. Onderzoek van de laatste 
 MORFOLOGIK_RULE_NL_NL | vur-haal | Hoe schrijf je het? "De juf leest een ___ (vur-haal) voor."
+MORFOLOGIK_RULE_NL_NL | wij- | Ik schrijf zakelijk en in de wij- of ik-vorm. Dat zit in allebei de teksten. Zoek wat in één tekst mist.
 MORFOLOGIK_RULE_NL_NL | woordig | De goede spelling is tegenwoordig. tegen + woordig.
 MORFOLOGIK_RULE_NL_NL | woordsoortenspel | Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).
 MORFOLOGIK_RULE_NL_NL | ze-ker | Klap het woord in klankgroepen: ze-ker.

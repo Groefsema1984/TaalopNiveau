@@ -176,6 +176,8 @@ jobs:
         run: node tools/foutuitlegmeting.js --min-keuze 98.5 --max-kaal 0 --max-weinig 3 --max-algemeen 1
       - name: Elke foute keuze een eigen uitleg binnen één vraag (schema, woorden lezen, L1-L4 op 0)
         run: node tools/gelijkeuitlegcheck.js
+      - name: Vergelijkteksten zonder gokken op lengte of kopie
+        run: node tools/vergelijkcheck.js
       - name: Vrij herschrijven nakijken (goede vormen goed, andere betekenis fout)
         run: node tools/herschrijftest.js
       - name: Saboteur - de fout staat niet steeds in dezelfde zin
