@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '946f53de06';
+const BOUW = 'ed25fa5b0a';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -11661,6 +11661,7 @@ const voetSociaal=()=>((typeof SCHOOL!=='undefined'&&SCHOOL)||(typeof S!=='undef
 
 let scherm='welkom', param={};
 function go(naam,p={}){
+  if(naam!=='quiz'){ if(!TOETS_HERVAT.gevraagd){ TOETS_HERVAT.gevraagd=true; if(typeof toetsHervat==='function'&&toetsHervat()) return } toetsWis() }   // toets hervatten na herladen (toets.js)
   if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
   if(naam!=='quiz') oefenActief=false;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
@@ -11874,6 +11875,7 @@ function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vor
 }
 function volgendeItem(){
   if(SES.i>=SES.n) return eindeSessie();
+  toetsBewaar();   // toets hervatten na herladen (toets.js)
   if(SES.soort==='oefen'&&typeof opnSlimVoorbij==='function'&&opnSlimVoorbij(SES)) return eindeSessie();   /* Slimme Start: tijd om, de ronde stopt na de vraag van nu */
   let it;
   if(SES.soort==='oefen'){ if(SES.noodrem&&(SES.ctx.modus!=='ld'||(SES.sindsTussen==null?99:SES.sindsTussen)>=2)){ const ld=SES.noodrem; SES.noodrem=null; for(let p=0;p<4&&!it;p++){ let x=succesItem(SES.ctx,ld); if(x&&SES.ctx.modus==='ld'&&x.vorm==='mc') x=andereVorm(x); if(x&&!rondeTweeling(x)) it=x } }   /* bij één leerdoel is de succesvraag een tussenvraag: dan geen meerkeuze */   // ook de succesvraag niet als tweeling (keuring 16 C4)
@@ -13193,6 +13195,21 @@ function instapNivKaart(){
   const d=new Date(p.tijd), dat=d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear();
   return `<div class="kaart instapniv" style="margin-bottom:18px"><span class="eyebrow" style="color:var(--knop)">Instaptoets ✓</span><h3 style="margin:6px 0">Je startte op ${esc(instapNivNaam(p.niv))}</h3><p class="zacht">Gemaakt op ${dat}. Je had ${p.goed} van de ${p.vragen} goed. Omhoog? Haal de toets van je niveau.</p></div>`;
 }
+// ---------- Toets hervatten na herladen (kwaliteitscontrole 1-1-2027, keuze Sander) ----------
+// Een niveautoets, oefentoets of instaptoets wordt na elke vraag op dit toestel bewaard (localStorage, sleutel opn-toets-<vak>),
+// hoogstens één dag, zonder naam of getypte tekst buiten de toets zelf. Na herladen vraagt de app één keer of het kind verder wil.
+// Weg bij de uitslag, bij Stoppen of bij elk ander scherm. De tijd van een oefentoets loopt niet door terwijl de app dicht is.
+const TOETS_HERVAT={gevraagd:false};
+const toetsSleutel=()=>'opn-toets-'+((typeof OPN_VAK!=='undefined'&&OPN_VAK.id)||'vak');
+function toetsWis(){ try{ localStorage.removeItem(toetsSleutel()) }catch(e){} }
+function toetsBewaar(){ if(!SES||!['toets','instap'].includes(SES.soort)||SES.meting||!S) return;
+  try{ localStorage.setItem(toetsSleutel(),JSON.stringify({v:1,t:Date.now(),id:S.id||'',niv:S.niv||0,nT:(S.toetsen||[]).length,rest:SES.eind?Math.max(0,SES.eind-Date.now()):0,ses:SES})) }catch(e){} }
+function toetsHervat(){ let x=null; try{ x=JSON.parse(localStorage.getItem(toetsSleutel())||'null') }catch(e){}
+  if(!x) return false;
+  const geldig=x.v===1&&x.ses&&S&&Date.now()-x.t<864e5&&(x.id||'')===(S.id||'')&&(x.niv||0)===(S.niv||0)&&x.nT===(S.toetsen||[]).length&&['toets','instap'].includes(x.ses.soort)&&x.ses.i<x.ses.n;
+  if(!geldig||!confirm('Je was bezig met de '+String(x.ses.titel||'toets').replace(/^./,c=>c.toLowerCase())+'. Wil je verder gaan waar je was?')){ toetsWis(); return false }
+  SES=x.ses; if(SES.eind) SES.eind=Date.now()+Math.max(60000,x.rest||0);
+  volgendeItem(); if(SES.eind&&typeof toetsKlokStart==='function') toetsKlokStart(); return true }
 
 // ===== Taalflits: automatiseringsronde van 2 minuten (spelling, werkwoorden, woorden: snel en foutloos) =====
 // Snel en foutloos herkennen van woordbeelden en werkwoordvormen maakt het werkgeheugen vrij voor lezen en schrijven.
