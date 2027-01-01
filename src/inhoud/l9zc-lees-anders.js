@@ -13,9 +13,10 @@
     [/feit|een mening\b|controleren/i,'Een feit kun je controleren. Een mening is wat iemand vindt.'],
     [/bedoelt .* met/i,'Lees de zinnen om deze woorden heen. Wat bedoelt de schrijver echt?'],
     [/standpunt|argument|voor of tegen|bewering|reageert|mening van|vindt de schrijver/i,'Het standpunt is wat de schrijver vindt. Een argument is een reden voor dat standpunt.'],
+    [/wie vertelt|vanuit wie|wat voor verteller|ik-verteller/i,'Kijk naar de woorden ik en hij of zij. Vertelt iemand uit het verhaal het? Of iemand die erbuiten staat?'],
     [/loopt .* af|verhaal|trainer/i,'Lees het slot nog eens. Wat is er aan het eind anders dan aan het begin?'],
     [/doel|bedoeling|wil de schrijver|waarom schreef|wat voor tekst|soort tekst|instructie|informeren of overtuigen/i,'Vraag je af wat de schrijver wil. Informeren, overtuigen, amuseren of uitleggen hoe iets moet?'],
-    [/waarom noemt|voorzichtig|hoe schrijft|laatste zin|nadeel/i,'Vraag je af waarom de schrijver dit erbij zet. Maakt het iets duidelijk? Of wil hij je overtuigen?']
+    [/waarom noemt|voorzichtig|hoe schrijft|laatste zin/i,'Vraag je af waarom de schrijver dit erbij zet. Maakt het iets duidelijk? Of wil hij je overtuigen?']
   ];
   const kies=(lijst,vraag)=>{ const t=String(vraag||'').replace(/<[^>]*>/g,'').trim(); const m=lijst.find(([re])=>re.test(t)); return m?m[1]:null };
   LDS.filter(l=>/^L\d+\.(verbanden|kritisch)$/.test(l.id)&&!l.anders).forEach(l=>{

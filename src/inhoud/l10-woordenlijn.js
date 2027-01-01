@@ -185,7 +185,7 @@ WOORDENLIJN(6,'schooltaal',[
  'criterium|een eis waaraan iets moet voldoen|Het belangrijkste ~ voor een goed verslag is dat alles klopt.'
 ]);
 WOORDENLIJN(6,'vaktaal',[
- 'continent|een heel groot stuk land met veel landen erop|Afrika is na Azië het grootste ~.|aardrijkskunde',
+ 'continent|een werelddeel: een heel groot stuk land|Afrika is na Azië het grootste ~.|aardrijkskunde',
  'evenaar|de denkbeeldige lijn precies halverwege de Noordpool en de Zuidpool|Bij de ~ is het het hele jaar warm.|aardrijkskunde',
  'export|het verkopen van producten aan het buitenland|Nederland verdient veel geld met de ~ van bloemen.|aardrijkskunde',
  'vluchteling|iemand die zijn land moet verlaten omdat het er gevaarlijk is|Een ~ moest zijn land uit omdat er oorlog was.|aardrijkskunde',

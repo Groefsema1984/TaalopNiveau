@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '0e51ad2fd5';
+const BOUW = '1d2fd965ad';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -3073,7 +3073,7 @@ WOORDENLIJN(6,'schooltaal',[
  'criterium|een eis waaraan iets moet voldoen|Het belangrijkste ~ voor een goed verslag is dat alles klopt.'
 ]);
 WOORDENLIJN(6,'vaktaal',[
- 'continent|een heel groot stuk land met veel landen erop|Afrika is na Azië het grootste ~.|aardrijkskunde',
+ 'continent|een werelddeel: een heel groot stuk land|Afrika is na Azië het grootste ~.|aardrijkskunde',
  'evenaar|de denkbeeldige lijn precies halverwege de Noordpool en de Zuidpool|Bij de ~ is het het hele jaar warm.|aardrijkskunde',
  'export|het verkopen van producten aan het buitenland|Nederland verdient veel geld met de ~ van bloemen.|aardrijkskunde',
  'vluchteling|iemand die zijn land moet verlaten omdat het er gevaarlijk is|Een ~ moest zijn land uit omdat er oorlog was.|aardrijkskunde',
@@ -11275,9 +11275,10 @@ for(const id of Object.keys(LD)){ const ld=LD[id];
     [/feit|een mening\b|controleren/i,'Een feit kun je controleren. Een mening is wat iemand vindt.'],
     [/bedoelt .* met/i,'Lees de zinnen om deze woorden heen. Wat bedoelt de schrijver echt?'],
     [/standpunt|argument|voor of tegen|bewering|reageert|mening van|vindt de schrijver/i,'Het standpunt is wat de schrijver vindt. Een argument is een reden voor dat standpunt.'],
+    [/wie vertelt|vanuit wie|wat voor verteller|ik-verteller/i,'Kijk naar de woorden ik en hij of zij. Vertelt iemand uit het verhaal het? Of iemand die erbuiten staat?'],
     [/loopt .* af|verhaal|trainer/i,'Lees het slot nog eens. Wat is er aan het eind anders dan aan het begin?'],
     [/doel|bedoeling|wil de schrijver|waarom schreef|wat voor tekst|soort tekst|instructie|informeren of overtuigen/i,'Vraag je af wat de schrijver wil. Informeren, overtuigen, amuseren of uitleggen hoe iets moet?'],
-    [/waarom noemt|voorzichtig|hoe schrijft|laatste zin|nadeel/i,'Vraag je af waarom de schrijver dit erbij zet. Maakt het iets duidelijk? Of wil hij je overtuigen?']
+    [/waarom noemt|voorzichtig|hoe schrijft|laatste zin/i,'Vraag je af waarom de schrijver dit erbij zet. Maakt het iets duidelijk? Of wil hij je overtuigen?']
   ];
   const kies=(lijst,vraag)=>{ const t=String(vraag||'').replace(/<[^>]*>/g,'').trim(); const m=lijst.find(([re])=>re.test(t)); return m?m[1]:null };
   LDS.filter(l=>/^L\d+\.(verbanden|kritisch)$/.test(l.id)&&!l.anders).forEach(l=>{
