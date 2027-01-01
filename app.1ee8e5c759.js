@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'f9a35df572';
+const BOUW = '1ee8e5c759';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -11154,8 +11154,8 @@ for(const id of Object.keys(LD)){ const ld=LD[id];
       ['Iedereen in de klas vindt het leuk.','Iedereen in de klas vind het leuk.','Iedereen is enkelvoud: stam vind + t = vindt.'],
       ['Rijd jij morgen mee naar het strand?','Rijdt jij morgen mee naar het strand?','Jij staat achter de persoonsvorm. Dan komt er geen t: rijd jij.'],
       ['Het meisje met de rode jas houdt van paarden.','Het meisje met de rode jas houd van paarden.','Het onderwerp is het meisje: enkelvoud. Stam houd + t = houdt.'],
-      ['Hij praat veel te hard.','Hij praatt veel te hard.','De stam praat eindigt al op een t. Er komt geen tweede t bij.'],
-      ['Wacht je even op mij?','Wachtt je even op mij?','De stam wacht eindigt al op een t. Er komt geen tweede t bij.']
+      ['Houd jij ook van ijs?','Houdt jij ook van ijs?','Jij staat achter de persoonsvorm. Dan komt er geen t: houd jij.'],
+      ['De juf meldt het aan de directeur.','De juf meld het aan de directeur.','De juf is zij: stam meld + t = meldt.']
     ],
     // groep 8: bijvoeglijk gebruikt voltooid deelwoord of verleden tijd (max 15 woorden)
     'S6.ww-bn':[

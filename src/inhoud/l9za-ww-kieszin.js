@@ -64,8 +64,8 @@
       ['Iedereen in de klas vindt het leuk.','Iedereen in de klas vind het leuk.','Iedereen is enkelvoud: stam vind + t = vindt.'],
       ['Rijd jij morgen mee naar het strand?','Rijdt jij morgen mee naar het strand?','Jij staat achter de persoonsvorm. Dan komt er geen t: rijd jij.'],
       ['Het meisje met de rode jas houdt van paarden.','Het meisje met de rode jas houd van paarden.','Het onderwerp is het meisje: enkelvoud. Stam houd + t = houdt.'],
-      ['Hij praat veel te hard.','Hij praatt veel te hard.','De stam praat eindigt al op een t. Er komt geen tweede t bij.'],
-      ['Wacht je even op mij?','Wachtt je even op mij?','De stam wacht eindigt al op een t. Er komt geen tweede t bij.']
+      ['Houd jij ook van ijs?','Houdt jij ook van ijs?','Jij staat achter de persoonsvorm. Dan komt er geen t: houd jij.'],
+      ['De juf meldt het aan de directeur.','De juf meld het aan de directeur.','De juf is zij: stam meld + t = meldt.']
     ],
     // groep 8: bijvoeglijk gebruikt voltooid deelwoord of verleden tijd (max 15 woorden)
     'S6.ww-bn':[
