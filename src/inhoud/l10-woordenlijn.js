@@ -32,8 +32,11 @@ function wlWanneer(w){
 }
 // werkwoord (uitleggen: "vertellen hoe …") of zelfstandig naamwoord: de keuzes komen uit dezelfde soort
 const wlSoort=x=>/en$/.test(x.w)&&/^[a-zë]+en\b/.test(x.bet)?'ww':'zn';
+const WL_OOK={};   // andere goede woorden in de zinnen van de woordenlijn. Revolte niet: Franse en industriële revolutie zijn vaste namen, en een revolte is alleen een opstand (keuring 16, 1-1-2027)
+const WL_WOORDEN=new Set();   // alle woorden uit de woordenlijnen: een rest na de beginletter die zelf een woord is (r + evolutie), telt niet als goed
 function WOORDENLIJN(niv,soort,regels){
   const lijst=regels.map(x=>{ const [w,bet,zin,vak]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,vak} });
+  lijst.forEach(x=>WL_WOORDEN.add(x.w.toLowerCase()));
   const gat=(e,z)=>esc(z||e.zin).replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
   // drie zinnen per woord (l10b-woorden-context.js): de vraag kiest er één, zodat het woord in steeds een andere zin terugkomt
   const ctx=e=>(typeof WL_CONTEXT!=='undefined'&&WL_CONTEXT[e.w])||null;
@@ -61,7 +64,7 @@ function WOORDENLIJN(niv,soort,regels){
         return [esc(b),false,x?`Dat is de betekenis van "${esc(x.w)}". "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`:`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'] })),
     antw:v=>v.e.w,
     // de beginletter staat er al: alleen de rest typen telt ook goed (scan 28-12, net als bij W*.context)
-    alt:v=>{ const w=v.e.w, z=zonderAccent(w), a=[]; if(z!==w) a.push(z); if(!/\s/.test(w)&&w.length>=3){ a.push(w.slice(1)); if(z!==w) a.push(z.slice(1)) } return a },
+    alt:v=>{ const w=v.e.w, z=zonderAccent(w), a=(WL_OOK[w]||[]).slice(); if(z!==w) a.push(z); if(!/\s/.test(w)&&w.length>=3){ const rest=w.slice(1).toLowerCase(); const woord=WL_WOORDEN.has(rest)||(typeof WS_ALLE!=='undefined'&&WS_ALLE.some(y=>y&&String(y.w).toLowerCase()===rest)); if(!woord){ a.push(w.slice(1)); if(z!==w) a.push(z.slice(1)) } } return a },
     fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${HB(x.bet)}. Hier past een woord met deze betekenis: ${HB(v.e.bet)}.`,'woord']),
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:[v.e].concat(r.shuffle(lijst.filter(x=>x!==v.e&&(v.e.vak==='geschiedenis'||!/Holocaust/.test(x.w)))).slice(0,3)).map(x=>[esc(x.w),esc(x.bet)])}),
     goedUitleg:v=>`<b>${esc(v.e.w)}</b> betekent:<br>${esc(v.e.bet)}. ${wlWanneer(v.e.w)}`});
@@ -182,7 +185,7 @@ WOORDENLIJN(6,'schooltaal',[
  'criterium|een eis waaraan iets moet voldoen|Het belangrijkste ~ voor een goed verslag is dat alles klopt.'
 ]);
 WOORDENLIJN(6,'vaktaal',[
- 'continent|een heel groot stuk land, zoals Europa of Afrika|Afrika is na Azië het grootste ~.|aardrijkskunde',
+ 'continent|een werelddeel: een heel groot stuk land|Afrika is na Azië het grootste ~.|aardrijkskunde',
  'evenaar|de denkbeeldige lijn precies halverwege de Noordpool en de Zuidpool|Bij de ~ is het het hele jaar warm.|aardrijkskunde',
  'export|het verkopen van producten aan het buitenland|Nederland verdient veel geld met de ~ van bloemen.|aardrijkskunde',
  'vluchteling|iemand die zijn land moet verlaten omdat het er gevaarlijk is|Een ~ moest zijn land uit omdat er oorlog was.|aardrijkskunde',
@@ -327,7 +330,7 @@ WOORDENLIJN(11,'schooltaal',[
  'pluriform|veelvormig, met veel verschillende soorten|Nederland heeft een ~ medialandschap.'
 ]);
 WOORDENLIJN(11,'vaktaal',[
- 'begrotingstekort|het tekort als de overheid meer uitgeeft dan ze ontvangt|Door de crisis liep het ~ op.|economie',
+ 'begrotingstekort|het bedrag dat de overheid meer uitgeeft dan ze ontvangt|Door de crisis liep het ~ op.|economie',
  'protectionisme|het beschermen van de eigen economie, bijvoorbeeld met invoerheffingen|Door ~ worden buitenlandse producten duurder.|economie',
  'coalitie|een samenwerking van partijen die samen de regering vormen|Na de verkiezingen vormden drie partijen een ~.|maatschappij',
  'referendum|een volksstemming over één onderwerp|In 2005 stemden de Nederlanders in een ~ tegen de Europese grondwet.|geschiedenis',

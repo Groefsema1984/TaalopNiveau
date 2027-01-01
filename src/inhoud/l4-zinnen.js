@@ -111,7 +111,7 @@ P(Z_('Z2.verbinden',2,'schrijven','Zinnen verbinden: en, maar, want','Met <b>en<
  'uitleg:en = erbij, maar = tegenstelling, want = reden.']);
 
 // ---------- Niveau 3 (groep 5) ----------
-VG(Z_('Z3.verhaal',3,'schrijven','Een verhaal in de goede volgorde','Een verhaal heeft een begin: wie, waar en wanneer. Dan komt het middenstuk: wat gebeurt er? Het slot vertelt hoe het afloopt.'),[
+VG(Z_('Z3.verhaal',3,'schrijven','Een verhaal in de goede volgorde','Een verhaal heeft een begin: wie, waar en wanneer. Dan komt het middenstuk: wat gebeurt er? Het slot vertelt hoe het afloopt. Bij een proefje schrijf je eerst wat je nodig hebt. Daarna komt wat je doet.'),[
  'Zet het verhaal in de goede volgorde.|Op een zonnige dag ging Mila naar het park. # Ze speelde met haar bal bij de vijver. # Opeens rolde de bal in het water. # Een eend duwde de bal met zijn snavel naar de kant. # Mila bedankte de eend en ging blij naar huis.',
  'Zet het verhaal in de goede volgorde.|Daan kreeg voor zijn verjaardag een vlieger. # Hij ging meteen naar het strand. # De vlieger vloog hoger en hoger. # Toen brak het touw. # Gelukkig landde de vlieger in de duinen en vond Daan hem terug.',
  'Zet het verhaal in de goede volgorde.|Er was eens een kleine muis die in een oude schuur woonde. # Op een nacht rook hij heerlijke kaas. # Hij liep voorzichtig naar de keuken van de boer. # Daar zat de kat te wachten. # De muis rende snel terug en bleef voortaan in de schuur.',
