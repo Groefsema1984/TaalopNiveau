@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'a6f0bd0137';
+const BOUW = '0e51ad2fd5';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -2920,7 +2920,7 @@ function wlWanneer(w){
 }
 // werkwoord (uitleggen: "vertellen hoe …") of zelfstandig naamwoord: de keuzes komen uit dezelfde soort
 const wlSoort=x=>/en$/.test(x.w)&&/^[a-zë]+en\b/.test(x.bet)?'ww':'zn';
-const WL_OOK={revolutie:['revolte']};   // andere goede woorden in de zinnen van de woordenlijn (kwaliteitscontrole 1-1-2027)
+const WL_OOK={};   // andere goede woorden in de zinnen van de woordenlijn. Revolte niet: Franse en industriële revolutie zijn vaste namen, en een revolte is alleen een opstand (keuring 16, 1-1-2027)
 const WL_WOORDEN=new Set();   // alle woorden uit de woordenlijnen: een rest na de beginletter die zelf een woord is (r + evolutie), telt niet als goed
 function WOORDENLIJN(niv,soort,regels){
   const lijst=regels.map(x=>{ const [w,bet,zin,vak]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,vak} });
@@ -5390,7 +5390,7 @@ woordenschat(9,[
  'ambigu|op meer manieren uit te leggen|De zin is ~: wie had de verrekijker?|dubbelzinnig|eenduidig',
  'premisse|een uitgangspunt waarop een redenering is gebouwd|Hij bouwt zijn betoog op de ~ dat iedereen gelijke kansen verdient.|vooronderstelling|',
  'paradox|iets wat tegenstrijdig lijkt, maar toch waar kan zijn|Het is een ~: hoe meer keuze, hoe moeilijker het kiezen wordt.||',
- 'efficiënt|zonder verspilling van tijd of moeite|Ze werkt heel ~.|doelmatig|inefficiënt|effectief',
+ 'efficiënt|zonder verspilling van tijd of moeite|Ze werkt heel ~.|doelmatig|inefficiënt',
  'marginaal|heel klein, bijna niet van belang|Het verschil is ~.|gering|aanzienlijk|minimaal,miniem',
  'fenomeen|een verschijnsel|Het noorderlicht is een prachtig ~.|verschijnsel|',
  'stelling|een bewering waarover je kunt discussiëren|De ~ luidt: huiswerk moet worden afgeschaft.||',
@@ -5415,7 +5415,7 @@ woordenschat(10,[
  'polarisatie|het groter worden van de tegenstelling tussen groepen|Sociale media kunnen ~ versterken.||',
  'selectief|waarbij je maar een deel uitkiest|Hij gebruikt de cijfers erg ~.||',
  'implicatie|een gevolg dat uit iets voortvloeit|Een belangrijke ~ van het besluit is dat de school langer opengaat.||',
- 'coherent|samenhangend, logisch opgebouwd|Een goed betoog is ~.|samenhangend|onsamenhangend|consistent',
+ 'coherent|samenhangend, logisch opgebouwd|Een goed betoog is ~.|samenhangend|onsamenhangend',
  'autonomie|zelfstandigheid, zelf mogen beslissen|Jongeren willen meer ~.|zelfstandigheid|afhankelijkheid',
  'retoriek|de kunst van overtuigend spreken of schrijven|De politicus gebruikte veel ~ in zijn toespraak.||',
  'evident|overduidelijk|Het is ~ dat de oplossing niet werkt.|duidelijk|twijfelachtig',

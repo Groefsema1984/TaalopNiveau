@@ -48,11 +48,11 @@ const GEVALLEN=[
   [['W12.vorming'],'desastreuze','',['dramatische'],['desastre']],
   [['S10.ww-lastig'],'gepresenteerd','commissie',['gepresenteerd'],['gepresenteert','gepresenteerde']],
   [['W10.verwar'],'insinueert','gemene',['impliceert'],['interpreteert']],
-  [['W8.woordenlijn-vaktaal'],'revolutie','',['revolte'],['evolutie']],   // rest na beginletter die zelf een woord is telt niet (kwaliteitscontrole 1-1-2027)
+  [['W8.woordenlijn-vaktaal'],'revolutie','',['revolutie'],['evolutie']],   // rest na beginletter die zelf een woord is telt niet (kwaliteitscontrole 1-1-2027)
   [['W8.context'],'aanvaarden','',['aannemen'],['afwijzen']],
   [['W9.context'],'marginaal','',['minimaal','miniem'],['maximaal']],
-  [['W9.context'],'efficiënt','',['effectief'],['eerlijk']],
-  [['W10.context'],'coherent','',['consistent'],['compleet']],
+  [['W9.context'],'efficiënt','',[],['effectief','eerlijk']],   // effectief = het werkt, efficiënt = zonder verspilling (keuring 16)
+  [['W10.context'],'coherent','',[],['consistent','compleet']],   // consistent = zonder tegenspraak (keuring 16)
   [['S1.beginklank'],'d','dak',['met d','Met de d.'],['zonder d','met t']],   // voorzetsel uit de vraag (kwaliteitscontrole 1-1-2027)
 ];
 let fout=0, getest=0;
