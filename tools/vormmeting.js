@@ -19,7 +19,7 @@ vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThi
 const {LDS,vormen}=ctx;
 const tel={}, mee=LDS.filter(l=>!UITGEZONDERD.includes(l.dom));
 let alleen=[], mcAandeel=0;
-for(const ld of mee){ const v=vormen(ld); const mc=v.filter(x=>x==='mc').length/v.length; mcAandeel+=mc; if(mc===1) alleen.push(ld.id);
+for(const ld of mee){ const v=vormen(ld); const mc=v.filter(x=>x==='mc'||x==='zinkeus').length/v.length; mcAandeel+=mc; if(mc===1) alleen.push(ld.id);
   new Set(v).forEach(x=>tel[x]=(tel[x]||0)+1) }
 const pA=alleen.length/mee.length, pM=mcAandeel/mee.length, pct=x=>Math.round(100*x)+'%';
 console.log(`${LDS.length} leerdoelen, ${mee.length} met norm (zonder ${UITGEZONDERD.join(', ')})`);
