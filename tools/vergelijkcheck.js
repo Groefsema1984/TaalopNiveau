@@ -13,6 +13,8 @@ const zinnen=s=>String(s).replace(/<br>/g,' ').replace(/<[^>]+>/g,' ').split(/(?
 const fout=[]; let n=0, lang=0;
 for(const id in ctx.VERGELIJK){ let l=0, m=0;
   for(const [taak,zwak] of ctx.VERGELIJK[id]){ const t=ctx.OPDR_TAKEN[id].find(x=>x.taak===taak); m++; n++;
+    // gaat de zwakke tekst over een woordgrens uit de checklist, dan moet dat het gemiste punt zijn (keuring 16)
+    t.check.forEach((c,k)=>{ const g=String(c).match(/(?:niet meer dan|maximaal|hoogstens) (\d+) woorden/i); if(g&&woorden(zwak)>+g[1]&&k!==t.zwakMist) fout.push(`${id}: zwakke tekst heeft ${woorden(zwak)} woorden (max ${g[1]}), maar het gemiste punt is een ander (${taak.slice(0,50)})`) });
     if(woorden(t.voorbeeld)>woorden(zwak)){ l++; lang++ }
     const g=new Set(zinnen(t.voorbeeld)); const zelfde=zinnen(zwak).filter(x=>g.has(x));
     if(zelfde.length>1) fout.push(`${id}: zwakke tekst heeft ${zelfde.length} zinnen uit de goede tekst (${taak.slice(0,50)})`) }
