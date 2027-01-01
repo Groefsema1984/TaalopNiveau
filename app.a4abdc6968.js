@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'da2cb7a671';
+const BOUW = 'a4abdc6968';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -7060,7 +7060,7 @@ P({id:'W9.gevoelswaarde',niv:9,dom:'W',sub:'relaties',naam:'Gevoelswaarde: posit
 ]);
 P({id:'W10.verwar',niv:10,dom:'W',sub:'context',naam:'Verwarwoorden op 3F-niveau',
   uitleg:'Let op woorden die op elkaar lijken:<br>impliceren (iets volgt eruit) en insinueren (iets negatiefs suggereren)<br>adequaat (passend, voldoende) en accuraat (nauwkeurig)<br>respectievelijk (in die volgorde) en respectief<br>eventueel (misschien) en uiteindelijk (ten slotte)<br>evident (overduidelijk) en eminent (uitstekend)'},[
- 'Kies het goede woord: "Met die gemene opmerking ___ je, zonder bewijs, dat ik heb gespiekt."|insinueert|impliceert§Impliceren = iets volgt logisch uit. Hier wordt iemand gemeen iets verweten zonder bewijs: insinueren.|illustreert§Illustreren is iets laten zien met een voorbeeld. Insinueren is iets beweren zonder het direct te zeggen.',
+ 'Kies het goede woord: "Met die gemene opmerking ___ je, zonder bewijs, dat ik heb gespiekt."|insinueert|interpreteert§Interpreteren is uitleggen wat iets betekent. Hier wordt iemand gemeen iets verweten zonder bewijs: insinueren.|illustreert§Illustreren is iets laten zien met een voorbeeld. Insinueren is iets beweren zonder het direct te zeggen.',
  'Kies het goede woord: "Meer werk ___ minder vrije tijd."|impliceert|insinueert§Insinueren is iets negatiefs suggereren over iemand.|implementeert§Implementeren is iets invoeren. Impliceren is: het betekent ook.',
  'Kies het goede woord: "De metingen moeten heel ___ zijn: tot op de millimeter."|accuraat|adequaat§Adequaat = passend, voldoende.|actueel§Actueel betekent van nu. Heel precies is accuraat.',
  'Kies het goede woord: "De gemeente reageerde ___ op de klacht: snel en passend."|adequaat|accuraat§Accuraat betekent nauwkeurig, niet passend.|abstract§Abstract betekent niet tastbaar. Passend is adequaat.',
@@ -10779,7 +10779,7 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
 (function(){
   const kaalT=x=>String(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
   // per leerdoel: goed antwoord -> ook goed
-  const WOORD={'W6.vorming':{keuze:['keus']},
+  const WOORD={'W6.vorming':{keuze:['keus']},'W10.verwar':{insinueert:['impliceert']},   // keuring 1-1-2027: wie impliceert typt, is ook goed te verdedigen
     'Z9.betrekkelijk':{waarin:['waar'],waarop:['waar'],waar:['waarin']}};   // het huis waar/waarin ik ben geboren (Taaladvies: allebei goed)
   // zin verbeteren: de fout is ook op een andere goede manier weg
   const ZIN={'Daarna aten we een ijsje.':['Daarna aten wij een ijsje.'],'Later op de dag gingen we zwemmen.':['Later op de dag gingen wij zwemmen.'],

@@ -110,7 +110,7 @@
 (function(){
   const kaalT=x=>String(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
   // per leerdoel: goed antwoord -> ook goed
-  const WOORD={'W6.vorming':{keuze:['keus']},
+  const WOORD={'W6.vorming':{keuze:['keus']},'W10.verwar':{insinueert:['impliceert']},   // keuring 1-1-2027: wie impliceert typt, is ook goed te verdedigen
     'Z9.betrekkelijk':{waarin:['waar'],waarop:['waar'],waar:['waarin']}};   // het huis waar/waarin ik ben geboren (Taaladvies: allebei goed)
   // zin verbeteren: de fout is ook op een andere goede manier weg
   const ZIN={'Daarna aten we een ijsje.':['Daarna aten wij een ijsje.'],'Later op de dag gingen we zwemmen.':['Later op de dag gingen wij zwemmen.'],
