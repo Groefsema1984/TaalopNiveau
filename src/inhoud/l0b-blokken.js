@@ -77,7 +77,9 @@ LETTERBLOKKEN.forEach(b=>{
       const anders=r.shuffle(bekend.filter(x=>x!==l&&!k.includes(x))); const zelfde=anders.filter(x=>KLINKER.has(x)===KLINKER.has(l));
       const f=[...new Set([LIJKT[l]].filter(x=>x&&anders.includes(x)).concat(zelfde,anders))].slice(0,2);
       const beg=r.shuffle(b.nieuw.filter(x=>SLEUTEL[x][3]==='begin')).concat(r.shuffle(eerder.filter(x=>SLEUTEL[x][3]==='begin'))); const paren=[]; const gezien=new Set();
-      for(const x of beg){ if(paren.length<3&&!gezien.has(SLEUTEL[x][0])){ gezien.add(SLEUTEL[x][0]); paren.push(x) } }
+      // niet twee klanken die op elkaar lijken in één koppelvraag: schaap (sch) en sok (s) beginnen allebei met een s (kwaliteitscontrole 1-1-2027)
+      const botst=x=>paren.some(y=>x!==y&&(x.startsWith(y)||y.startsWith(x)));
+      for(const x of beg){ if(paren.length<3&&!gezien.has(SLEUTEL[x][0])&&!botst(x)){ gezien.add(SLEUTEL[x][0]); paren.push(x) } }
       return {l,w,e,k,plek,f,paren} },
     vraag:v=>`Kijk naar het plaatje: <span style="font-size:2.2em;line-height:1">${v.e}</span>${ZEG(v.w+'.')} <button type="button" class="knop zacht klein luisterknop" onclick="spreek('${v.w}')">🔊 Luister</button><br>Welke klank hoor je ${PLEK[v.plek]}?`,
     opties:v=>[[HOKJES([v.l]),true]].concat(v.f.map(x=>[HOKJES([x]),false,`Zeg het woord langzaam: ${v.k.join(' - ')}. ${PLEK[v.plek][0].toUpperCase()+PLEK[v.plek].slice(1)} hoor je ${v.l}, niet ${x}.`,'klank'])),
