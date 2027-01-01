@@ -53,7 +53,7 @@ BEWIJS(2,'Eieren rapen',[['Klik op de zin waaruit blijkt hoeveel eieren Sara vin
 BEWIJS(2,'De trekker',[['Klik op de zin waaruit blijkt hoe groot de trekker is.','hoger dan Tim']]);
 
 // ---------- niveau 3 (groep 5) ----------
-BEWIJS(3,'De egel',[['Klik op de zin waaruit blijkt hoe een egel zich beschermt als hij schrikt.','rolt hij zich op'],['Klik op de zin die uitlegt waarom de egel een winterslaap houdt.','Daarom houdt de egel']]);
+BEWIJS(3,'De egel',[['Klik op de zin waaruit blijkt hoe een egel zich beschermt als hij schrikt.','rolt hij zich op'],['Klik op de zin die uitlegt waarom de egel een winterslaap houdt.','In de winter is er weinig eten']]);
 BEWIJS(3,'De verloren knuffel',[['Klik op de zin waaruit blijkt hoe papa de knuffel terugvindt.','Hij belde de dierentuin'],['Klik op de zin waaruit blijkt dat Flap goed is verzorgd.','strikje']]);
 BEWIJS(3,'Spelregels: Stoelendans',[['Klik op de zin waaruit blijkt wanneer je af bent.','Wie geen stoel heeft'],['Klik op de zin waaruit blijkt hoeveel stoelen je neerzet.','één stoel minder']]);
 BEWIJS(3,'Waarom hebben zebra’s strepen?',[['Klik op de zin waaruit blijkt dat het eerste idee over de strepen niet klopte.','Maar leeuwen zien'],['Klik op de zin die zegt waarom minder steken belangrijk is.','ziektes overbrengen']]);
