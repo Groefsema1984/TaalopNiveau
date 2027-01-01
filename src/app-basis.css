@@ -203,6 +203,7 @@ body[data-scherm=quiz] .topnav{position:static}
 .vraag.lang{font:500 17px/1.55 var(--tekst,inherit)}
 .opties{display:grid;gap:10px}
 .optie{border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:14px 16px;text-align:left;font-size:17px;display:flex;gap:14px;align-items:center;min-height:58px;transition:border-color .1s,background .1s}
+.optie span{overflow-wrap:anywhere;min-width:0}   /* lange url of woord past in beeld (kwaliteitscontrole 1-1-2027) */
 .optie:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--lijn))}
 .optie .l{font:800 15px/1 var(--kop);color:var(--ink);min-width:34px;height:34px;display:grid;place-items:center;border-radius:6px;background:var(--bg);flex:none}
 .optie.kies{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--kaart))}

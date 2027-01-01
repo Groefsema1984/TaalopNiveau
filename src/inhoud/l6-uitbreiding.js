@@ -363,7 +363,7 @@ P({id:'Z7.bijzin',niv:7,dom:'Z',sub:'zinsbouw',naam:'Hoofdzin en bijzin',tag:'zi
  'Welke zin is goed?|Ik weet niet of hij komt.|Ik weet niet of komt hij.§In een bijzin staat de persoonsvorm achteraan.|Ik weet niet of hij komt niet.§Niet hoort voor komt: of hij niet komt. Hier staat het dubbel.',
 ]);
 VG({id:'Z8.verslag',niv:8,dom:'Z',sub:'schrijven',naam:'Een verslag of werkstuk opbouwen',
-  uitleg:'Een verslag of werkstuk heeft een vaste opbouw:<br>titelpagina, inhoudsopgave, inleiding (onderwerp, deelvragen, aanpak)<br>kern (hoofdstukken per deelvraag), conclusie (antwoord op de hoofdvraag)<br>eventueel discussie, en een bronnenlijst<br> Een samenvatting staat vaak vooraan of achteraan.'},[
+  uitleg:'Een verslag of werkstuk heeft een vaste opbouw:<br>titelpagina, inhoudsopgave, inleiding (onderwerp, deelvragen, aanpak)<br>kern (hoofdstukken per deelvraag), conclusie (antwoord op de hoofdvraag)<br>eventueel discussie, en een bronnenlijst<br> Een samenvatting staat vaak vooraan of achteraan.<br>Een practicumverslag heeft: doel en hypothese, materialen, werkwijze, resultaten, conclusie en discussie.'},[
  'Zet de delen van een werkstuk in de goede volgorde.|Titelpagina # Inhoudsopgave # Inleiding # Hoofdstukken (kern) # Conclusie # Bronnenlijst',
  'Zet de onderdelen van een inleiding in de goede volgorde.|Het onderwerp introduceren # Waarom het onderwerp belangrijk is # De hoofdvraag # De deelvragen # Hoe het verslag is opgebouwd|ook=1,0,2,3,4',
  'Zet de stappen van een onderzoek doen in volgorde.|Een onderwerp kiezen # Een hoofdvraag en deelvragen formuleren # Bronnen zoeken en beoordelen # Informatie verwerken in hoofdstukken # Een conclusie schrijven',
