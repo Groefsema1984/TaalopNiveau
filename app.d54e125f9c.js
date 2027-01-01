@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'f151d42b4b';
+const BOUW = 'd54e125f9c';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -11763,7 +11763,7 @@ instapIntro(){
   const opnieuw=!!S.plaatsing;
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
-   <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de vier domeinen: <b>Lezen</b>, <b>Woordenschat</b>, <b>Spelling</b> en <b>Grammatica en schrijven</b>. Gaat het goed? Dan worden de vragen moeilijker. Gaat het fout? Dan worden ze makkelijker. Weet je iets niet? Dat is niet erg. Je mag tussendoor stoppen.</p>
+   <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de vier domeinen: <b>Lezen</b>, <b>Woordenschat</b>, <b>Spelling</b> en <b>Grammatica en schrijven</b>. Gaat het goed? Dan worden de vragen moeilijker. Gaat het fout? Dan worden ze makkelijker. Weet je iets niet? Dat is niet erg. Wil je stoppen? Dat mag. Je begint dan later opnieuw.</p>
    <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Twijfel (?)</b>. Twijfel je? Zeg het gerust. Dan oefenen we het later nog een keer.</li><li>Lees elke vraag en elke tekst rustig. Bij een dictee hoor je het woord met 🔊.</li></ul>
    ${opnieuw?`<p class="zacht">${(S.gezin||S.pilot)?'Je niveau gaat hierdoor nooit omlaag. Kom je hoger uit? Dan ga je omhoog. Je mag de toets dan meteen nog eens doen. Anders kan het weer over een maand.':'Je huidige niveau wordt vervangen door de uitslag van deze toets.'} Wat je al geoefend hebt, blijft bewaard.</p>`:''}
    <div class="voet"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div></div></div>`;
@@ -12462,7 +12462,7 @@ const INST_STAPPEN={
   ios:['iPad of iPhone (Safari)',[
     `Open deze pagina in <b>Safari</b>.`,
     `Tik op het deel-icoon ${INST_DEEL} (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.`,
-    `Veeg omlaag en kies <b>Zet op beginscherm</b> ${INST_PLUS}.`,
+    `Scrol naar beneden en kies <b>Zet op beginscherm</b> ${INST_PLUS}.`,
     `Laat de naam staan en tik op <b>Voeg toe</b>. Het icoon van ${'{APP}'} staat nu tussen je apps en opent zonder adresbalk.`,
     `Open de app via het nieuwe icoon en koppel of log <b>daar</b> in, niet in Safari.`]],
   'ios-ander':['iPad of iPhone (Chrome, Edge of Firefox)',[
