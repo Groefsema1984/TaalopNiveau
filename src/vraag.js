@@ -46,6 +46,7 @@ function vormen(ld){
   if(ld.antw) v.push('open','open');
   if(ld.sab) v.push('sab'); if(ld.volg) v.push('volgorde'); if(ld.tik) v.push('tik','tik');
   if(ld.koppel) v.push('koppel'); if(ld.v3) v.push('v3');
+  if(ld.zinKeus) v.push('zinkeus');   // werkwoordspelling: kies de zin waarin het werkwoord goed is (wordt getoond als meerkeuze, telt mee in de afwisselregel)
   if(ld.schema&&ld.antw) v.push('schema');   // keuring 16: hooguit één op de vijf, en alleen zolang het leerdoel nog niet beheerst is (zie maakItem)
   return v;
 }
@@ -209,7 +210,7 @@ function sabZinGoed(getypt,sb){
     for(let i=0;i<=b;i++){ const j=i+T.length; if(j<e||j>C.length) continue; if(T.every((x,n)=>C[i+n]===x)) return true }
     return false }) }
 function maakItem(ldId,opt={}){
-  const ld=LD[ldId]; const seed=opt.seed||nieuweSeed(); const r=RNG(seed); const v=ld.gen(r);
+  const ld=LD[ldId]; const seed=opt.seed||nieuweSeed(); const r=RNG(seed); let v=ld.gen(r);
   const trede=opt.trede||3;
   let vorm=opt.vorm;
   if(!vorm){
@@ -223,6 +224,7 @@ function maakItem(ldId,opt={}){
       vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
   }
   if(vorm==='faded2'&&!heeftInvulstap(ld,v)) vorm=ld.antw?'open':'mc';
+  if(vorm==='zinkeus'){ if(ld.zinKeus){ v=ld.zinKeus(RNG(seed+13)); vorm='mc' } else vorm=ld.antw?'open':'mc' }   // eigen opgave (v.zk); de functies van het leerdoel herkennen v.zk
   // het beslisschema hoort bij oefenen; in een toets of instaptoets wordt het een open vraag
   if(vorm==='schema'&&(!ld.schema||!ld.antw||!['oefen','nieuw','onderhoud','herhaal','spiegel'].includes(opt.bron||'oefen'))) vorm=ld.antw?'open':'mc';
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
@@ -543,7 +545,8 @@ function uitwerkingHtml(it){
   if(it.vorm==='sab') return it.sab.goed?`<ol class="stappen klein">${it.sab.goed.map(s=>`<li>${s}</li>`).join('')}</ol>`:'';
   if(it.vorm==='volgorde') return `<ol class="stappen klein">${it.stappen.map(s=>`<li>${s[0]}</li>`).join('')}</ol>`;
   if(!ld.stappen) return '';
-  return `<ol class="stappen klein">${ld.stappen(it.v).map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`;
+  const st=ld.stappen(it.v)||[]; if(!st.length) return '';   // geen stappen (bv. kies de goede zin): geen leeg uitklapblok
+  return `<ol class="stappen klein">${st.map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`;
 }
 function vormModel(){ return '' }
 function modelHtml(){ return '' }

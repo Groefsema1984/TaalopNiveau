@@ -1204,6 +1204,11 @@ NL_SIMPLE_REPLACE___ | …. | Zijn keuze was nogal o….
 NL_SIMPLE_REPLACE___ | …. | Zijn stelling verdient enige n….
 NL_SIMPLE_REPLACE___ | …. | Zo is de berg o….
 NL_SIMPLE_REPLACE___ | …. | Zonder vrienden voelt Tim zich e….
+NL_SIMPLE_REPLACE___DE | + de | Deze zin is fout. Dit is de verleden tijd van redden: stam red + de = redde.
+NL_SIMPLE_REPLACE___DE | + de | Deze zin is fout. Dit is de verleden tijd: stam antwoord + de = antwoordde.
+NL_SIMPLE_REPLACE___DE | + de | Deze zin is fout. Dit is de verleden tijd: stam land + de = landde.
+NL_SIMPLE_REPLACE___DE | + de | Deze zin is fout. Dit is de verleden tijd: stam verbrand + de = verbrandde.
+NL_SIMPLE_REPLACE___DE | + de | Deze zin is fout. Stam antwoord + de = antwoordde, met twee keer een d.
 NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Tip voor de foute zin: Beantwoorden: stam beantwoord. De d zit niet in 't kofschip: beantwoord + de = beantwoordde.
 NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Tip voor de foute zin: Verleden tijd: stam beantwoord + de: beantwoordde.
 NL_SIMPLE_REPLACE___DE | + de | Deze zin is goed. Verleden tijd: stam beantwoord + de: beantwoordde.
@@ -1226,6 +1231,10 @@ STAM_ZONDER_IK | is rijd | De stam van rijden is rijd, met een d. Die d blijft s
 STAM_ZONDER_IK | is rijd | De stam van rijden is rijd, met een d. Die d blijft staan.
 STAM_ZONDER_IK | is snijd | De stam van snijden is snijd, met een d. Die d blijft staan, en daar komt een t achter: snijdt.
 STAM_ZONDER_IK | is vind | De stam van vinden is vind, met een d.
+STAM_ZONDER_IK | stam huil | Deze zin is fout. De stam huil eindigt op een l. Die zit niet in 't kofschip: huilde.
+STAM_ZONDER_IK | stam maak | Deze zin is fout. De stam maak eindigt op een k. Die zit in 't kofschip: gemaakt.
+STAM_ZONDER_IK | stam oefen | Deze zin is fout. De stam oefen eindigt op een n. Die zit niet in 't kofschip: geoefend.
+STAM_ZONDER_IK | stam speel | Deze zin is fout. De stam speel eindigt op een l. Die zit niet in 't kofschip: speelde.
 T | t | Aan het eind hoor je altijd een t. Maak het woord langer: hond wordt honden. Hoor je dan een d? Dan schrijf je d. Hoor je een t, zoals in voeten? Dan schrijf je
 T | t | Bekijk het antwoord B. De stam is vind, en bij hij komt er een t bij: vindt.
 T | t | Bekijk het antwoord wordt. De stam is word. Bij hij komt er een t bij: wordt.
@@ -1242,6 +1251,10 @@ T | t | De stam van snijden is snijd, met een d. Die d blijft staan, en daar kom
 T | t | De stam van verbranden is verbrand, met een d. Die d blijft staan, en daar komt een t achter: verbrandt.
 T | t | De stam van worden is word, met een d. Die d blijft staan, en daar komt een t achter: wordt.
 T | t | Dertien schrijf je met een t: der-tien.
+T | t | Deze zin is fout. De stam wacht eindigt al op een t. Er komt geen tweede t bij.
+T | t | Deze zin is fout. Jij staat achter de persoonsvorm. Dan komt er geen t: rijd jij.
+T | t | Deze zin is fout. Jij staat achter de persoonsvorm. Dan komt er geen t: vind jij.
+T | t | Deze zin is fout. Jij staat achter de persoonsvorm. Dan komt er geen t: word jij.
 T | t | Deze zin is goed. Tip voor de foute zin: Bij u krijgt de persoonsvorm een t, ook als u erachter staat: wordt u.
 T | t | Deze zin is goed. Tip voor de foute zin: Updaten: stam update. De laatste klank is een t, en die zit in 't kofschip: geüpdatet.
 T | t | Door de t… heeft niemand alle macht in handen.
@@ -1349,6 +1362,26 @@ T2 | 't | De laatste letter van de stam is s. Die zit wél in 't kofschip, dus -
 T2 | 't | De laatste letter van de stam is z (kijk bij v en z naar het hele werkwoord). Die zit niet in 't kofschip, dus -de.
 T2 | 't | De laatste letter van de stam is z. Kijk bij v en z naar het hele werkwoord. Die zit niet in 't kofschip, dus -de.
 T2 | 't | De stam eindigt op de klank s: 't kofschip, -t, + e.
+T2 | 't | Deze zin is fout. De stam blaf eindigt op een f. Die zit in 't kofschip: blafte.
+T2 | 't | Deze zin is fout. De stam fiets eindigt op een s. Die zit in 't kofschip: fietste.
+T2 | 't | Deze zin is fout. De stam fiets eindigt op een s. Die zit in 't kofschip: gefietst.
+T2 | 't | Deze zin is fout. De stam huil eindigt op een l. Die zit niet in 't kofschip: huilde.
+T2 | 't | Deze zin is fout. De stam maak eindigt op een k. Die zit in 't kofschip: gemaakt.
+T2 | 't | Deze zin is fout. De stam oefen eindigt op een n. Die zit niet in 't kofschip: geoefend.
+T2 | 't | Deze zin is fout. De stam pak eindigt op een k. Die zit in 't kofschip: gepakt.
+T2 | 't | Deze zin is fout. De stam rook eindigt op een k. Die zit in 't kofschip: rookte.
+T2 | 't | Deze zin is fout. De stam ruim eindigt op een m. Die zit niet in 't kofschip: opgeruimd.
+T2 | 't | Deze zin is fout. De stam smeer eindigt op een r. Die zit niet in 't kofschip: gesmeerd.
+T2 | 't | Deze zin is fout. De stam sneeuw eindigt op een w. Die zit niet in 't kofschip: gesneeuwd.
+T2 | 't | Deze zin is fout. De stam speel eindigt op een l. Die zit niet in 't kofschip: speelde.
+T2 | 't | Deze zin is fout. De stam stop eindigt op een p. Die zit in 't kofschip: stopte.
+T2 | 't | Deze zin is fout. Lenen: de n zit niet in 't kofschip, dus geleend. Met een e erachter: geleende.
+T2 | 't | Deze zin is fout. Leven heeft een v. De v zit niet in 't kofschip: leefde.
+T2 | 't | Deze zin is fout. Na het woord is komt het voltooid deelwoord. De r zit niet in 't kofschip: gebeurd.
+T2 | 't | Deze zin is fout. Plakken: de k zit in 't kofschip, dus geplakt. Met een e erachter: geplakte.
+T2 | 't | Deze zin is fout. Verhuizen heeft een z. De z zit niet in 't kofschip: verhuisd.
+T2 | 't | Deze zin is fout. Verhuizen heeft een z. De z zit niet in 't kofschip: verhuisden.
+T2 | 't | Deze zin is fout. Waarschuwen: de w zit niet in 't kofschip, dus gewaarschuwd. Met een e erachter: gewaarschuwde.
 T2 | 't | Deze zin is goed. Dansen: stam dans, s zit in 't kofschip, dus dansten.
 T2 | 't | Deze zin is goed. Fietsen: stam fiets, s zit in 't kofschip: fietste, meervoud fietsten.
 T2 | 't | Deze zin is goed. Tip voor de foute zin: Beantwoorden: stam beantwoord. De d zit niet in 't kofschip: beantwoord + de = beantwoordde.
