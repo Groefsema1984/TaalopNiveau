@@ -5,13 +5,16 @@ const FOTO={start:'1481627834876-b7833e8f5570',L:'1512820790803-83ca734da794',W:
 // Paginakoppen zijn laag (210–260 px): dan vragen we ook een lage foto op, dat scheelt ongeveer de helft aan downloaden.
 // foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
 const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
-const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
+// geen foto's van Unsplash in de schoolomgeving of pilot: dan gaat het IP-adres van een leerling niet naar een andere partij (thread 19, 1-1-2027)
+const fotoUit=()=>{ try{ return !!((typeof SCHOOL!=='undefined'&&SCHOOL)||(typeof S!=='undefined'&&S&&(S.pilot||S.school))||(typeof schoolthema==='function'&&schoolthema())) }catch(e){ return true } };
+const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]&&!fotoUit()?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
 const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="150" height="44"><span>© 2026 Op Niveau${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span><nav class="voetlinks" aria-label="Voettekst"><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/contact.html">Contact</a><a href="https://op-niveau.nl/privacy.html">Privacy</a><a href="https://op-niveau.nl/voorwaarden.html">Voorwaarden</a></nav>${voetSociaal()}</div></footer>`;
 // socialemediaknoppen (src/sociaal.js), niet in de schoolomgeving: daar alleen de app zelf
 const voetSociaal=()=>((typeof SCHOOL!=='undefined'&&SCHOOL)||(typeof S!=='undefined'&&S&&S.pilot)||(typeof schoolthema==='function'&&schoolthema()))?'':sociaalKnoppen();
 
 let scherm='welkom', param={};
 function go(naam,p={}){
+  if(naam!=='quiz'){ if(!TOETS_HERVAT.gevraagd){ TOETS_HERVAT.gevraagd=true; if(typeof toetsHervat==='function'&&toetsHervat()) return } toetsWis() }   // toets hervatten na herladen (toets.js)
   if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
   if(naam!=='quiz') oefenActief=false;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
@@ -225,6 +228,7 @@ function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vor
 }
 function volgendeItem(){
   if(SES.i>=SES.n) return eindeSessie();
+  toetsBewaar();   // toets hervatten na herladen (toets.js)
   if(SES.soort==='oefen'&&typeof opnSlimVoorbij==='function'&&opnSlimVoorbij(SES)) return eindeSessie();   /* Slimme Start: tijd om, de ronde stopt na de vraag van nu */
   let it;
   if(SES.soort==='oefen'){ if(SES.noodrem&&(SES.ctx.modus!=='ld'||(SES.sindsTussen==null?99:SES.sindsTussen)>=2)){ const ld=SES.noodrem; SES.noodrem=null; for(let p=0;p<4&&!it;p++){ let x=succesItem(SES.ctx,ld); if(x&&SES.ctx.modus==='ld'&&x.vorm==='mc') x=andereVorm(x); if(x&&!rondeTweeling(x)) it=x } }   /* bij één leerdoel is de succesvraag een tussenvraag: dan geen meerkeuze */   // ook de succesvraag niet als tweeling (keuring 16 C4)
@@ -403,7 +407,7 @@ function toonFeedback(it,res){
   } else {
     const zf=res.zeker===true&&it.bron!=='spiegel'&&!(Q&&Q.sabKozenGoed)?`<p class="zf">${kortZin()?'Je was zeker, maar het was fout. Deze komt vaker terug.':'Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.'}</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>${Q&&Q.sabKozenGoed?'Goed gekozen.':'Nog niet goed.'}</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?"":"."}${ookGoedTekst(it)?' '+ookGoedTekst(it):''}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'&&!koppelZonderUitleg(it)&&uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)?`<p>${uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
-      ${andersHtml(it,res.fb)||uitwerkingHtml(it)?`<div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it,res.fb)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`:''}${typeof filmNaFout==='function'?filmNaFout(it):''}`;
+      ${andersHtml(it,res.fb)||uitwerkingHtml(it)?`<div class="anders"><span class="eyebrow" style="color:var(--knop)">${LD[it.ld].anders?'Andere uitleg':'Uitleg'}</span>${andersHtml(it,res.fb)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`:''}${typeof filmNaFout==='function'?filmNaFout(it):''}`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
     let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)); if(x&&it.vooruit) x.vooruit=true }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1' && !!sp && !(sp.vorm==='mc'&&tweeKeerMc());
