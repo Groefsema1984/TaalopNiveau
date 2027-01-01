@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '57fde0310b';
+const BOUW = 'd4aec1853c';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -972,7 +972,7 @@ function openGoed(it,gegeven,ld){
   const a=String(it.antw).trim().toLowerCase();
   if(/\s/.test(a)||GEEN_LIDWOORD_WEG.has(a)) return false;   // bij een lidwoord of voornaamwoord als antwoord ("het", "dat", "hun") telt het woord ervoor wel (keuring PR 174)
   // een korte inleiding ervoor ("Het is een kip.", "het woord is kenmerk") bij een antwoord van één woord (scan 28-12)
-  const zonderIn=String(gegeven).trim().replace(/[.!]$/,'').replace(/^(het|dat|dit) (is|was) (een |de |het )?|^het woord is |^ik denk /i,'');
+  const zonderIn=String(gegeven).trim().replace(/[.!]$/,'').replace(/^(het|dat|dit) (is|was) (een |de |het )?|^het woord is |^het (goede )?antwoord is |^ik denk /i,'');
   if(zonderIn!==String(gegeven).trim().replace(/[.!]$/,'')&&zonderIn&&!/\s/.test(zonderIn)&&tekstGelijk(zonderIn,alle,ld)) return true;
   const m=String(gegeven).trim().match(/^(de|het|een|'t|twee)\s+(\S+)$/i);
   return !!(m&&(m[1].toLowerCase()!=='twee'||/\btwee\b/i.test(zonderHtml(it.vraag)))&&tekstGelijk(m[2],alle,ld));
@@ -2033,18 +2033,20 @@ const ZD_VRAAG={pv:'welk werkwoord komt vooraan als je er een vraag van maakt?',
   lv:'wie of wat + gezegde + onderwerp?',mv:'aan wie of voor wie?',bb:'wanneer, waar, hoe of waarom?',ng:'wat zegt het koppelwerkwoord over het onderwerp?',vv:'welk deel begint met het vaste voorzetsel?'};
 // ---------- saboteur: een korte tekst met één fout ----------
 function parseSab(regel){
-  const [intro,zinnen,uitleg,tag]=regel.split('|').map(x=>(x||'').trim());
+  const [intro,zinnen,uitleg,tag,ook]=regel.split('|').map(x=>(x||'').trim());   // ook: andere goede verbeteringen, gescheiden door §
   const z=zinnen.split('#').map(x=>x.trim()); let fout=-1, juist='', fw='';
   const toon=z.map((s,i)=>s.replace(/\{([^}→]*)→([^}]*)\}/,(m,a,b)=>{ fout=i; fw=a; juist=b; return a }));
   const goed=z.map(s=>s.replace(/\{([^}→]*)→([^}]*)\}/,(m,a,b)=>`<b>${b}</b>`));
-  return {intro,zinnen:toon,goed,fout,juist,fw,uitleg,tag};
+  return {intro,zinnen:toon,goed,fout,juist,fw,uitleg,tag,ook:ook?ook.split('§').map(x=>x.trim()).filter(Boolean):[]};
 }
 // ook goed: de hele verbeterde zin, of alleen de woorden die veranderen (gemeenschappelijk begin en eind weggelaten)
 function sabAlt(v){
   const zin=v.goed[v.fout].replace(/<[^>]+>/g,'').replace(/[.!?]+$/,''), alt=[zin];
   const a=v.fw.split(/\s+/), b=v.juist.split(/\s+/); let i=0; while(i<a.length&&i<b.length&&a[i]===b[i]) i++;
   let j=0; while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j]) j++;
-  const kern=b.slice(i,b.length-j).join(' ').replace(/[,.;:]+$/,''); if(kern&&kern!==v.juist) alt.push(kern);
+  const kern=b.slice(i,b.length-j).join(' ').replace(/[,.;:]+$/,''); const inFout=kern&&v.fw.replace(/[,.;:]/g,'').split(/\s+/).join(' ').includes(kern);   // alleen weghalen: het stuk dat blijft is geen verbetering
+  if(kern&&kern!==v.juist&&!inFout) alt.push(kern);
+  (v.ook||[]).forEach(x=>{ const k=x.replace(/[.!?]+$/,''); if(alt.indexOf(k)<0) alt.push(k) });
   return alt;
 }
 function SB(def,regels){
@@ -2132,7 +2134,7 @@ function woordenschat(niv,regels){
   L({id:`W${niv}.context`,niv,dom:'W',sub:'context',naam:'Het goede woord in de zin',
     uitleg:'Lees de hele zin. Waar gaat de zin over? Zet het woord in de zin. Klopt de zin dan? Bij typen krijg je de eerste letter.',
     gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w',99).filter(w=>w[0].toLowerCase()!==e.w[0].toLowerCase()).slice(0,3)} },   // geen afleider met dezelfde beginletter: die kan ook passen (vol/vies)
-    vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}`,
+    vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}${/\s/.test(v.e.w)?'':`<br><i>Het woord heeft ${v.e.w.length} letters.</i>`}`,   // beginletter alleen stuurt niet genoeg (kwaliteitscontrole 1-1-2027)
     opties:v=>[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${w}" past hier niet. Kijk naar de betekenis van de hele zin.`,'woord'])),
     // meerkeuze (ook in de toetsen): de beginletter zou het antwoord verklappen (keuring 28-12). Dan de vraag wat het woord in
     // deze zin betekent, met betekenissen van woorden van dezelfde woordsoort, en bij elke foute keuze de goede betekenis.
@@ -2264,7 +2266,7 @@ function WWT(def,regels,personen=PERS){
   return L(Object.assign({sub:'werkwoorden',schema:wwSchemaTT,flits:true,
     uitleg:'Tegenwoordige tijd: zoek het onderwerp. Bij <b>ik</b> schrijf je de stam. Bij <b>hij, zij, het, u</b> en een naam: stam + t. Ook bij <b>jij/je</b> vóór de persoonsvorm. Staat <b>jij/je</b> áchter de persoonsvorm: alleen de stam. Meervoud: het hele werkwoord.',
     gen:r=>{ const w=r.pick(lijst), ps=r.pick(personen), z=zinTT(w,ps,r), g=vormTT(w,ps.p,z.inv); return {w,ps,z,goed:z.tekst.startsWith('___')?Cap(g):g} }, // aan het begin van de zin met een hoofdletter (nakijken is niet hoofdlettergevoelig)
-    vraag:v=>`Schrijf de goede vorm van het werkwoord.<br><i>${esc(v.z.tekst)}</i>`,
+    vraag:v=>`Schrijf het werkwoord in de tegenwoordige tijd.<br><i>${esc(v.z.tekst)}</i>`,
     antw:v=>v.goed, fouten:v=>wwTTFouten(v),
     opties:v=>[[v.goed,true]].concat(wwTTFouten(v).slice(0,3).map(f=>[f[0],false,f[1],f[2]])),
     leegEerst:true,
@@ -2935,7 +2937,7 @@ function WOORDENLIJN(niv,soort,regels){
       const n=modus==='zin'?'w':'bet';
       const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).sort((a,b)=>(wlSoort(b)===wlSoort(e))-(wlSoort(a)===wlSoort(e))).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders uit dezelfde woordsoort (keuring 28-12), daarna uit hetzelfde vak
     vraag:v=>v.modus==='gebruik'?`In welke zin is <b>${esc(v.e.w)}</b> goed gebruikt?${vakTekst(v.e)}`
-      :v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e,v.z)}</i>`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(vol(v.z||v.e.zin,v.e.w))}</i>`,
+      :v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e,v.z)}</i>${/\s/.test(v.e.w)?'':`<br><i>Het woord heeft ${v.e.w.length} letters.</i>`}`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(vol(v.z||v.e.zin,v.e.w))}</i>`,
     opties:v=>v.modus==='gebruik'
       ?[[esc(v.goedZin),true]].concat(v.f.map(z=>[esc(z),false,`In deze zin klopt "${esc(v.e.w)}" niet. Het woord betekent: ${esc(HB(v.e.bet))}.`,'woord']))
       :v.modus==='zin'
@@ -4180,7 +4182,7 @@ EXTRA_OPDR('Z7.spreekopdracht',[
  OPP(`Houd een korte boekpresentatie (anderhalve minuut). Begin met een vraag aan je publiek.`,
   `Wie van jullie heeft weleens iets gedaan waar hij later spijt van had? ... Dat overkomt Tim, de hoofdpersoon van het boek dat ik ga bespreken. Tim plaatst een grap over een klasgenoot online, en die grap gaat rond in de hele school. Het boek laat zien hoe snel zoiets uit de hand loopt. Wat ik sterk vond: je leest het verhaal om en om vanuit Tim en vanuit de klasgenoot. Zo snap je allebei. Ik raad het aan aan iedereen vanaf twaalf.`,
   [`Ik begon met een vraag aan het publiek.`,`Ik vertelde kort waar het boek over gaat.`,`Ik gaf mijn mening met een reden.`,`Ik sloot af met een advies voor wie het boek geschikt is.`],
-  `Waarom begin je een presentatie met een vraag aan het publiek?|zodat het publiek meteen meedenkt en let op|zodat je zelf minder hoeft te zeggen§Het gaat om de aandacht van het publiek.|omdat elke presentatie zo moet beginnen§Het hoeft niet, maar het werkt vaak goed.|zodat het publiek de presentatie overneemt§Je stelt één vraag; daarna praat jij verder.`),
+  `Waarom begin je een presentatie met een vraag aan het publiek?|zodat het publiek meteen meedenkt en oplet|zodat je zelf minder hoeft te zeggen§Het gaat om de aandacht van het publiek.|omdat elke presentatie zo moet beginnen§Het hoeft niet, maar het werkt vaak goed.|zodat het publiek de presentatie overneemt§Je stelt één vraag; daarna praat jij verder.`),
  OPP(`Geef een klasgenoot feedback op zijn presentatie. Noem een top en een tip. Oefen wat je zegt.`,
   `Ik vond je opening heel sterk: met die vraag had je meteen mijn aandacht. Ook je voorbeelden waren duidelijk. Een tip: je keek vaak naar je blaadje. Als je meer naar ons kijkt, komt je verhaal nog beter over.`,
   [`Ik begon met iets wat goed ging (top).`,`Ik gaf een concrete tip.`,`Ik zei hoe het beter kan, niet alleen wat er mis was.`,`Ik bleef vriendelijk en eerlijk.`],
@@ -5755,7 +5757,7 @@ P({id:'W7.schooltaal',niv:7,dom:'W',sub:'schooltaal',naam:'Woorden uit zaakvakke
  'Wat is een <b>periode</b>?|een tijdvak|een plek§Een plek is een plaats, geen tijdvak.|een gebeurtenis§Een gebeurtenis is één moment; een periode duurt langer.|een persoon§Een persoon is geen periode.',
  'Wat betekent <b>factor</b> in: "Het weer is een belangrijke factor"?|iets wat meetelt of invloed heeft|een fabriek waar iets wordt gemaakt§Een fabriek heet een fabriek, niet een factor.|een getal waarmee je vermenigvuldigt§In de wiskunde is een factor wel een getal, maar hier betekent het: iets wat meetelt.|een persoon die het weer voorspelt§Een factor is hier geen persoon, maar iets wat invloed heeft.',
  'Wat is een <b>legenda</b> bij een kaart?|de uitleg van de tekens en kleuren|een oud verhaal over helden§Een sage is een andere betekenis van legende. Bij een kaart is de legenda de uitleg van de tekens.|de titel die boven de kaart staat§De titel van de kaart staat boven de kaart.|de schaal onderaan de kaart§De schaal geeft de afstand aan, niet de betekenis van de tekens.',
- 'Wat betekent <b>gemiddeld</b>?|in het midden, als je alles samen deelt|het hoogste getal van alle getallen§Het hoogste is het maximum, niet het gemiddelde.|het getal dat het vaakst voorkomt§Wat het meest voorkomt, heet de modus.|het laagste getal van alle getallen§Het laagste is het minimum.',
+ 'Wat betekent <b>gemiddeld</b>?|alles bij elkaar opgeteld en dan eerlijk verdeeld|het hoogste getal van alle getallen§Het hoogste is het maximum, niet het gemiddelde.|het getal dat het vaakst voorkomt§Wat het meest voorkomt, heet de modus.|het laagste getal van alle getallen§Het laagste is het minimum.',
  'Wat is een <b>conclusie</b>?|wat je uit de gegevens afleidt|een nieuwe vraag voor onderzoek§Een vraag stel je aan het begin; de conclusie komt aan het eind.|de bron waar je iets vond§Een bron is waar informatie vandaan komt.|het begin van een verslag§Een conclusie staat aan het eind, niet aan het begin.',
  'Wat is een <b>tijdlijn</b>?|een lijn met gebeurtenissen in volgorde van tijd|een klok die de tijd aangeeft op school§Een klok geeft de tijd aan, maar zet geen gebeurtenissen in volgorde.|een rooster met je lessen van de week§Een rooster is een planning, geen overzicht van de geschiedenis.|een kaart met plaatsen uit de geschiedenis§Een kaart laat plaatsen zien, geen volgorde in de tijd.',
  'Wat betekent <b>ontwikkeling</b>?|hoe iets in de loop van de tijd verandert|een foto laten afdrukken bij een winkel§Een foto ontwikkelen is een andere betekenis.|een uitvinding die iets nieuws mogelijk maakt§Een uitvinding is één nieuw ding; een ontwikkeling is een verandering over tijd.|een probleem dat je moet oplossen§Een probleem is iets anders.',
@@ -6162,7 +6164,7 @@ P(S_('S9.ww-lastig',9,'werkwoorden','Lastige werkwoordsvormen','Let op: staat <b
  'Gisteren ___ (verbranden) ik me aan de pan.|verbrandde|verbrande§Verleden tijd: stam verbrand + de.|verbrand§Dit is de tegenwoordige tijd; de zin gaat over gisteren.|verbrandt§Bij ik nooit stam + t.',
  'uitleg:Is je het onderwerp en staat het achter de persoonsvorm? Dan geen t. Is "je + zelfstandig naamwoord" het onderwerp? Dan wel een t.']);
 SB(S_('S9.saboteur',9,'werkwoorden','Zoek de fout in een betoog','Lees als een redacteur: controleer elke persoonsvorm en elk voltooid deelwoord. Een fout zit vaak in een lange zin met een bijzin.',{tag:'dt'}),[
- 'Lees het fragment uit een betoog.|Veel scholen verbieden de telefoon in de klas. # Dat is volgens mij een goede zaak. # Een leerling die steeds op zijn telefoon {kijkt→kijkt} raakt afgeleid. # Onderzoek {toond→toont} aan dat de concentratie dan daalt. # Bovendien worden er minder ruzies gemaakt.|Onderzoek + stam + t: toont.|dt',
+ 'Lees het fragment uit een betoog.|Veel scholen verbieden de telefoon in de klas. # Dat is volgens mij een goede zaak. # Een leerling die steeds op zijn telefoon kijkt, raakt afgeleid. # Onderzoek {toond→toont} aan dat de concentratie dan daalt. # Bovendien worden er minder ruzies gemaakt.|Onderzoek + stam + t: toont.|dt',
  'Lees het fragment.|De gemeente heeft besloten de bibliotheek te sluiten. # Volgens de wethouder {word→wordt} de bieb te weinig bezocht. # Bewoners zijn het daar niet mee eens. # Zij hebben een petitie aangeboden.|De bieb is het onderwerp: wordt.|dt',
  'Lees het fragment.|Sinds de invoering van de nieuwe regel {zijn→is} het aantal ongelukken gedaald. # Dat blijkt uit cijfers van de politie. # Toch willen sommige politici de regel afschaffen. # Dat lijkt mij onverstandig.|Het onderwerp is het aantal (enkelvoud): is gedaald.|stijl',
  'Lees het fragment.|Elk kind gaat in Nederland naar school. # Iedereen {heb→heeft} recht op goed onderwijs. # Daar zijn bijna alle Nederlanders het over eens. # Toch is niet elke school even goed. # Daarom moet de overheid meer investeren.|Iedereen is enkelvoud: heeft.|dt',
@@ -6176,7 +6178,7 @@ sp('S10.lastig',10,'leenwoorden','Lastige woorden in zakelijke teksten',KAT.LAST
  'pseudoniem|De schrijver gebruikt een ~.|seudoniem,pseudonym|Met ps.','asymmetrisch|De vorm is ~.|asymetrisch,assymmetrisch|a + symmetrisch: één s, dubbel m.','procedure|Volg de ~ stap voor stap.|procedurre,prosedure|pro-ce-du-re.','recensie|Ik lees een ~ van de film.|recentie,resensie|re-cen-sie.',
  'stakeholder|Elke ~ krijgt een stem.|stakehouder,steekholder|Engels leenwoord.','officieel|Het is nu ~.|officiëel,offiecieel|of-fi-ci-eel, zonder trema.']);
 P(S_('S10.ww-lastig',10,'werkwoorden','Werkwoordspelling: de lastigste gevallen','Lastige gevallen:<br>1 het onderwerp staat ver weg of achter de persoonsvorm<br>2 een vorm kan persoonsvorm én voltooid deelwoord zijn (hij verbrandt, hij heeft verbrand)<br>3 Engelse werkwoorden<br>4 stam op -d + t (hij beantwoordt)<br> Werk altijd met het stappenplan.',{tag:'dt',verwar:['S9.ww-lastig']}),[
- 'Het rapport dat gisteren door de commissie ___ (presenteren), bevat veel aanbevelingen.|werd gepresenteerd|werd gepresenteert§Voltooid deelwoord: het gepresenteerde rapport, met een d.|wordt gepresenteerd§De zin gaat over gisteren.|werd presenteerd§Een voltooid deelwoord van presenteren krijgt ge-: gepresenteerd.',
+ 'Het rapport dat gisteren door de commissie werd ___ (presenteren), bevat veel aanbevelingen.|gepresenteerd|gepresenteert§Voltooid deelwoord: het gepresenteerde rapport, met een d.|presenteerd§Een voltooid deelwoord van presenteren krijgt ge-: gepresenteerd.|gepresenteerde§Na werd komt het voltooid deelwoord zonder e aan het eind: gepresenteerd.',
  'Na lang overleg ___ (beslissen) de raad gisteren om de school te sluiten.|besliste|beslisde§De laatste letter van de stam is s: \'t kofschip, -te.|beslist§Gisteren is verleden tijd: besliste.|beslissen§Beslissen is meervoud. De raad is één.',
  'Het ___ (verbazen) mij dat niemand reageert.|verbaast|verbaasd§Het is de persoonsvorm in de tegenwoordige tijd: stam + t.|verbaas§Het is het onderwerp, één ding: stam + t, verbaast.|verbaasdt§Verbaasdt bestaat niet. Hier schrijf je verbaast, met een t.',
  'Ik ben erg ___ (verbazen) over de uitslag.|verbaasd|verbaast§Hier is het een voltooid deelwoord (de verbaasde blik), met een d.|verbaas§Na ik ben komt een voltooid deelwoord: verbaasd. Verleng: verbaasde.|verbaasdt§Verbaasdt bestaat niet. Het is verbaasd, met een d.',
@@ -6456,13 +6458,13 @@ ZD(Z_('Z4.onderwerp',4,'zinsdelen','Het onderwerp vinden',ZINSDEEL_UITLEG.o,{fli
  '[o:De hond] [pv:blaft] [bb:naar de postbode].','[bb:Morgen] [pv:komt] [o:mijn tante] [bb:op bezoek].','[o:Mijn broer en ik] [pv:spelen] [lv:een spel].','[pv:Heb] [o:jij] [lv:mijn pen] [wg:gezien]?',
  '[bb:Op zaterdag] [pv:gaan] [o:wij] [bb:naar de markt].','[o:Het meisje met de rode jas] [pv:zwaait] [bb:naar ons].','[o:De kinderen van groep zes] [pv:maken] [lv:een musical].','[bb:Gisteren] [pv:won] [o:ons team] [lv:de wedstrijd].']);
 T(Z_('Z4.woordsoorten',4,'woordsoorten','Lidwoord, zelfstandig naamwoord of bijvoeglijk naamwoord','Lidwoorden: de, het, een. Een zelfstandig naamwoord is een mens, dier, ding of begrip. Je zet er de of het voor. Een bijvoeglijk naamwoord zegt hoe iets is.',{tag:'woordsoort'}),[
- 'Tik het lidwoord aan.|*Het* konijn eet wortels.|Het is een lidwoord.','Tik het zelfstandig naamwoord aan.|Mijn *vriendin* is lief.|Je kunt zeggen: de vriendin.','Tik het bijvoeglijk naamwoord aan.|We hebben een *gezellig* feest.|Gezellig zegt hoe het feest is.',
+ 'Tik het lidwoord aan.|*Het* konijn eet wortels.|Het lidwoord in deze zin is "Het". Konijn is een zelfstandig naamwoord.','Tik het zelfstandig naamwoord aan.|Mijn *vriendin* is lief.|Je kunt zeggen: de vriendin.','Tik het bijvoeglijk naamwoord aan.|We hebben een *gezellig* feest.|Gezellig zegt hoe het feest is.',
  'Tik het zelfstandig naamwoord aan.|De *vrijheid* is belangrijk.|Ook een begrip is een zelfstandig naamwoord: de vrijheid.','Tik het lidwoord aan.|Ik zie *een* vogel.|Een is een lidwoord.','Tik het bijvoeglijk naamwoord aan.|De taart is *lekker*.|Lekker zegt hoe de taart is.',
  'Tik het zelfstandig naamwoord aan.|Ze heeft veel *verdriet*.|Ook een gevoel is een zelfstandig naamwoord: het verdriet.','Tik het bijvoeglijk naamwoord aan.|Dat is een *moeilijke* som.|Moeilijk zegt hoe de som is.']);
 VG(Z_('Z4.brief',4,'schrijven','Een brief of e-mail opbouwen','Een brief heeft een vaste opbouw. Eerst de aanhef (Beste …) en de inleiding: waarom schrijf je? Dan de kern: wat wil je vragen? Dan het slot en een groet met je naam.'),[
  'Zet de delen van de e-mail in de goede volgorde.|Beste juf Sanne, # Ik schrijf u omdat ik ziek ben. # Ik heb koorts en moet in bed blijven. # Wilt u mijn huiswerk aan mijn broer geven? # Groetjes, Aya',
  'Zet de delen van de brief in de goede volgorde.|Lieve opa, # Bedankt voor het mooie cadeau! # Ik heb de puzzel meteen gemaakt. # Komt u snel weer langs? # Veel liefs, Sem',
- 'Zet de delen van de e-mail in de goede volgorde.|Beste meneer De Boer, # Wij willen graag een rondleiding op uw boerderij. # We zijn met 25 kinderen uit groep 6. # Kan dat op vrijdag 12 juni? # Met vriendelijke groet, Groep 6 van De Regenboog',
+ 'Zet de delen van de e-mail in de goede volgorde.|Beste meneer De Boer, # Wij willen graag een rondleiding op uw boerderij. # We zijn met 25 kinderen uit groep 6. # Kan dat op vrijdag 12 juni? # Met vriendelijke groet, Groep 6 van De Regenboog|ook=0,2,1,3,4',
  'Zet de delen van de e-mail in de goede volgorde.|Beste meester Ruud, # Ik mail u over mijn werkstuk over vulkanen. # Ik kan geen goede boeken vinden in de bibliotheek. # Mag ik ook informatie van een website gebruiken? # Groetjes, Luuk',
  'Zet de delen van de brief in de goede volgorde.|Beste mevrouw Jansen, # Ik wil graag uw hond uitlaten. # Ik ben elf jaar en ik ben dol op honden. # Kunt u mij laten weten of dat mag? # Met vriendelijke groet, Fleur',
  'Zet de delen van de e-mail in de goede volgorde.|Beste juf Mirjam, # Morgen ben ik er niet. # Ik ga namelijk naar de tandarts. # Wilt u mij zeggen welk huiswerk ik moet maken? # Groetjes, Bilal']);
@@ -6555,13 +6557,13 @@ ZD(Z_('Z7.bb',7,'zinsdelen','Bijwoordelijke bepalingen',ZINSDEEL_UITLEG.bb,{verw
  '[o:Wij] [pv:gaan] [bb:morgen] [wg:zwemmen].','[bb:Na school] [pv:speelt] [o:Sem] [lv:voetbal].','[o:De trein] [pv:vertrok] [bb:te laat].','[bb:Vanwege de regen] [pv:werd] [o:de wedstrijd] [wg:afgelast].',
  '[o:Mijn zus] [pv:zingt] [bb:prachtig].','[bb:In Spanje] [pv:is] [o:het] [ng:warm].','[o:Ik] [pv:heb] [bb:hard] [wg:gewerkt].','[o:Opa] [pv:komt] [bb:vanavond].']);
 P(Z_('Z7.hunhen',7,'formuleren','Hun, hen of zij; die of dat','Hun en hen gaan over personen. Onderwerp: zij (Zij lopen). Na een voorzetsel: hen (met hen, voor hen). Meewerkend voorwerp zonder voorzetsel: hun (Ik geef hun een boek). Bezit: hun (hun fiets). Die/dat: de-woord → die (de man die), het-woord → dat (het huis dat).',{tag:'stijl'}),[
- 'Welk woord past? <i>___ hebben de wedstrijd gewonnen.</i>|Zij|Hun§Hun kan geen onderwerp zijn.|Hen§Hen kan geen onderwerp zijn.',
- 'Welk woord past? <i>Ik ga met ___ naar de film.</i>|hen|hun§Na een voorzetsel (met) gebruik je hen.|zij§Na met komt hen, niet zij. Zij is alleen voor het onderwerp.',
- 'Welk woord past? <i>Ik heb ___ een cadeau gegeven.</i>|hun|hen§Meewerkend voorwerp zonder voorzetsel: hun.|zij§Iemand iets geven: dan gebruik je hun.',
+ 'Welk woord past: zij, hun of hen? <i>___ hebben de wedstrijd gewonnen.</i>|Zij|Hun§Hun kan geen onderwerp zijn.|Hen§Hen kan geen onderwerp zijn.',
+ 'Welk woord past: zij, hun of hen? <i>Ik ga met ___ naar de film.</i>|hen|hun§Na een voorzetsel (met) gebruik je hen.|zij§Na met komt hen, niet zij. Zij is alleen voor het onderwerp.',
+ 'Welk woord past: zij, hun of hen? <i>Ik heb ___ een cadeau gegeven.</i>|hun|hen§Meewerkend voorwerp zonder voorzetsel: hun.|zij§Iemand iets geven: dan gebruik je hun.',
  'Welk woord past? <i>Het boek ___ ik lees, is spannend.</i>|dat|die§Boek is een het-woord: dat.|wat§Na een zelfstandig naamwoord gebruik je die of dat.',
  'Welk woord past? <i>De film ___ we zagen, was eng.</i>|die|dat§Film is een de-woord: die.|wat§Na een de-woord (de film) gebruik je die, niet wat.',
- 'Welk woord past? <i>De kinderen pakken ___ jassen.</i>|hun|hen§Bezit: hun.|zij§Bij van wie iets is, gebruik je hun.',
- 'Welk woord past? <i>Dit cadeau is voor ___.</i>|hen|hun§Na een voorzetsel (voor): hen.|zij§Na voor komt hen, niet zij. Zij is alleen voor het onderwerp.',
+ 'Welk woord past: zij, hun of hen? <i>De kinderen pakken ___ jassen.</i>|hun|hen§Bezit: hun.|zij§Bij van wie iets is, gebruik je hun.',
+ 'Welk woord past: zij, hun of hen? <i>Dit cadeau is voor ___.</i>|hen|hun§Na een voorzetsel (voor): hen.|zij§Na voor komt hen, niet zij. Zij is alleen voor het onderwerp.',
  'Welk woord past? <i>Alles ___ hij zei, was waar.</i>|wat|die§Na alles gebruik je wat (of dat), niet die.|wie§Wie gebruik je bij een persoon, na een voorzetsel.',
  'uitleg:Onderwerp: zij. Na een voorzetsel: hen. Meewerkend voorwerp en bezit: hun. De-woord: die, het-woord: dat, na alles/iets/niets: wat (dat mag ook).']);
 V3(Z_('Z7.schrijven',7,'schrijven','Formeel schrijven: e-mail en brief','In een formele e-mail gebruik je u. Je begint met een nette aanhef (Geachte … of Beste …). Je stelt een duidelijke vraag en sluit netjes af (Met vriendelijke groet). Je schrijft volledige zinnen zonder spreektaal.'),[
@@ -6584,7 +6586,7 @@ ZD(Z_('Z8.vv',8,'zinsdelen','Voorzetselvoorwerp',ZINSDEEL_UITLEG.vv,{verwar:['Z7
  '[o:Ik] [pv:wacht] [vv:op de bus].','[o:Wij] [pv:denken] [bb:vaak] [vv:aan opa].','[o:Mila] [pv:houdt] [vv:van chocolade].','[o:De leerlingen] [pv:luisteren] [vv:naar de uitleg].',
  '[o:Hij] [pv:twijfelt] [vv:aan zijn antwoord].','[o:Zij] [pv:rekent] [vv:op jouw hulp].','[o:Ik] [pv:heb] [bb:lang] [vv:naar dit moment] [wg:uitgekeken].','[o:De burgemeester] [pv:sprak] [vv:over de plannen].']);
 P(Z_('Z8.stijlfouten',8,'formuleren','Stijlfouten: contaminatie, pleonasme en verkeerde verwijzing','Contaminatie: twee uitdrukkingen door elkaar (volgens mij + naar mijn mening → "volgens mijn mening"). Pleonasme: dubbelop (een ronde cirkel). Verwijswoorden moeten kloppen: het team → het/zijn, de leerlingen → zij/hun.',{tag:'stijl'}),[
- 'Welke zin is goed?|Dat zegt veel over hem.|Dat zegt veel van hem.§Iets zegt veel over iemand (contaminatie met: dat zegt veel van zijn karakter).|Dat zegt over hem veel van.§Van staat er te veel en de volgorde klopt niet.|Dat zegt veel voor hem.§Iets zegt veel over iemand, niet voor iemand.',
+ 'Welke zin is goed?|Dat zegt veel over hem.|Dat zegt veel aan hem.§Iets zegt veel over iemand, niet aan iemand.|Dat zegt over hem veel van.§Van staat er te veel en de volgorde klopt niet.|Dat zegt veel voor hem.§Iets zegt veel over iemand, niet voor iemand.',
  'Welke zin is goed?|Hij keerde gisteren terug naar huis.|Hij keerde gisteren terug naar huis terug.§Terug staat er twee keer.|Hij keerde gisteren terug naar zijn eigen huis van hem.§Zijn en van hem zeggen hetzelfde: dubbelop.|Hij keerde gisteren terug naar huis, want hij ging naar huis.§De tweede helft zegt hetzelfde nog een keer: dubbelop.',
  'Welke zin is goed?|Het team heeft zijn eerste wedstrijd gewonnen.|Het team heeft hun eerste wedstrijd gewonnen.§Het team is enkelvoud en een het-woord: zijn.|Het team hebben hun eerste wedstrijd gewonnen.§Het team is enkelvoud: heeft.|Het team heeft haar eerste wedstrijd gewonnen.§Team is een het-woord: zijn.',
  'Welke zin is goed?|Dat heeft geen zin.|Dat heeft geen nut zin.§Nut en zin staan er allebei. Kies één woord.|Dat heeft geen zin van nut.§Contaminatie van: dat heeft geen zin + dat is van geen nut.|Dat heeft geen zin niet.§Dubbele ontkenning: geen + niet.',
@@ -6684,7 +6686,7 @@ V3(Z_('Z10.schrijven',10,'schrijven','Argumenteren en register','Op 3F-niveau pa
 
 // ---------- Niveau 11 (vwo 5 / 3F) ----------
 SB(Z_('Z11.formuleren',11,'formuleren','Redigeren: stijl in een beschouwing','Zoek de zin met een stijlfout: contaminatie, pleonasme, foute verwijzing, congruentiefout, onjuiste samentrekking of een verkeerd verbindingswoord.',{tag:'stijl',vrij:true}),[
- 'Lees het fragment uit een beschouwing.|De opkomst van sociale media heeft de politiek veranderd. # Politici kunnen kiezers direct bereiken. # {Dit heeft echter ook tot gevolg gehad dat onjuiste informatie zich snel verspreidt, wat een nadeel van is→Dit heeft echter ook tot gevolg dat onjuiste informatie zich snel verspreidt}. # Factcheckers proberen dat tegen te gaan.|De zin loopt niet: "wat een nadeel van is" is een kromme toevoeging.|stijl',
+ 'Lees het fragment uit een beschouwing.|De opkomst van sociale media heeft de politiek veranderd. # Politici kunnen kiezers direct bereiken. # {Dit heeft echter ook tot gevolg dat onjuiste informatie zich snel verspreidt, wat een nadeel van is→Dit heeft echter ook tot gevolg dat onjuiste informatie zich snel verspreidt}. # Factcheckers proberen dat tegen te gaan.|De zin loopt niet: "wat een nadeel van is" is een kromme toevoeging.|stijl|Dit heeft echter ook tot gevolg dat onjuiste informatie zich snel verspreidt, wat een nadeel is',
  'Lees het fragment.|Het aantal fietsers in de stad stijgt. # {Desondanks heeft de gemeente daarom besloten→Daarom heeft de gemeente besloten} extra fietsenstallingen te bouwen. # De eerste stalling opent in maart. # Er komen ruim tweeduizend plekken.|Desondanks (tegenstelling) en daarom (gevolg) spreken elkaar tegen.|verband',
  'Lees het fragment.|De regering wil de woningnood aanpakken. # {Er worden dit jaar honderdduizend nieuwe woningen bijgebouwd→Er worden dit jaar honderdduizend woningen gebouwd}. # Critici betwijfelen of dat haalbaar is. # Er is immers een tekort aan bouwvakkers.|Nieuwe en bijgebouwd zeggen hier hetzelfde: dubbelop.|stijl',
  'Lees het fragment.|Volgens de onderzoekers is succes op school vooral afhankelijk van motivatie. # {Dit gaat nauw samen met de mate waarin leerlingen autonomie ervaren, en waarvan docenten zich bewust moeten zijn→Docenten moeten zich ervan bewust zijn dat motivatie nauw samengaat met de autonomie die leerlingen ervaren}. # Keuzevrijheid in opdrachten kan daarbij helpen.|De zin is te lang en de verwijzing waarvan is onduidelijk.|stijl',
@@ -6751,7 +6753,7 @@ const FRAG = (t) => `<span class="fragment"><i>${t}</i></span><br>`;
 P({id:'L1.fictie',niv:1,dom:'L',sub:'fictie',naam:'Wie is er in het verhaal?',flits:true,
   uitleg:'Een verhaal gaat over de hoofdpersoon. Over wie gaat het? Wat doet die?'},[
  FRAG('Sam zit in de zandbak. Hij bouwt een hoge toren.')+'Wie zit in de zandbak?|Sam|de juf§De juf staat er niet in.|een hond§Er staat geen hond in het verhaal.',
- FRAG('Mia heeft een rode bal. Ze gooit de bal naar Bo.')+'Wie heeft de bal?|Mia|Bo§Bo krijgt de bal, maar Mia heeft hem.|mama§Mama staat er niet in.',
+ FRAG('Mia heeft een rode bal. Ze gooit de bal naar Bo.')+'Wie gooit de bal?|Mia|Bo§Bo krijgt de bal. Mia gooit.|mama§Mama staat er niet in.',
  FRAG('De kat is op het dak. Opa haalt een ladder.')+'Wie haalt de ladder?|opa|de kat§De kat zit op het dak.|oma§Oma staat er niet in.',
  FRAG('Tim is jarig. Hij krijgt een fiets.')+'Wie is jarig?|Tim|de fiets§Een fiets kan niet jarig zijn.|papa§Papa staat er niet in.',
  FRAG('Een vos loopt in het bos. Hij zoekt eten.')+'Wie zoekt eten?|de vos|het bos§Een bos zoekt geen eten.|een uil§Er staat geen uil in.',
@@ -7064,7 +7066,7 @@ P({id:'W9.gevoelswaarde',niv:9,dom:'W',sub:'relaties',naam:'Gevoelswaarde: posit
 ]);
 P({id:'W10.verwar',niv:10,dom:'W',sub:'context',naam:'Verwarwoorden op 3F-niveau',
   uitleg:'Let op woorden die op elkaar lijken:<br>impliceren (iets volgt eruit) en insinueren (iets negatiefs suggereren)<br>adequaat (passend, voldoende) en accuraat (nauwkeurig)<br>respectievelijk (in die volgorde) en respectief<br>eventueel (misschien) en uiteindelijk (ten slotte)<br>evident (overduidelijk) en eminent (uitstekend)'},[
- 'Kies het goede woord: "Je ___ dat ik heb gespiekt, maar dat is niet waar!"|insinueert|impliceert§Impliceren = iets volgt logisch uit. Hier wordt iets negatiefs gesuggereerd: insinueren.|illustreert§Illustreren is iets laten zien met een voorbeeld. Insinueren is iets beweren zonder het direct te zeggen.',
+ 'Kies het goede woord: "Met die gemene opmerking ___ je, zonder bewijs, dat ik heb gespiekt."|insinueert|interpreteert§Interpreteren is uitleggen wat iets betekent. Hier wordt iemand gemeen iets verweten zonder bewijs: insinueren.|illustreert§Illustreren is iets laten zien met een voorbeeld. Insinueren is iets beweren zonder het direct te zeggen.',
  'Kies het goede woord: "Meer werk ___ minder vrije tijd."|impliceert|insinueert§Insinueren is iets negatiefs suggereren over iemand.|implementeert§Implementeren is iets invoeren. Impliceren is: het betekent ook.',
  'Kies het goede woord: "De metingen moeten heel ___ zijn: tot op de millimeter."|accuraat|adequaat§Adequaat = passend, voldoende.|actueel§Actueel betekent van nu. Heel precies is accuraat.',
  'Kies het goede woord: "De gemeente reageerde ___ op de klacht: snel en passend."|adequaat|accuraat§Accuraat betekent nauwkeurig, niet passend.|abstract§Abstract betekent niet tastbaar. Passend is adequaat.',
@@ -7180,11 +7182,11 @@ PO({id:'S7.bijvnw',niv:7,dom:'S',sub:'regels',vormkeuze:true,naam:'Bijvoeglijk n
  'Vul in: "een ___ beker" (plastic)|plastic|plasticen§Bij woorden uit het Engels die al op -ic eindigen: geen -en.|plastieke§Plastic verandert niet: een plastic beker.',
 ]);
 P({id:'S8.afkort',niv:8,dom:'S',sub:'leestekens',naam:'Afkortingen en symbolen',tag:'hoofdletter',
-  uitleg:'Afkortingen van woorden krijgen een punt (bijv., enz., d.w.z.). Letterwoorden die je als letters uitspreekt (tv, pc, wc) krijgen geen punt. Initiaalwoorden die je als woord uitspreekt (havo, vwo, aids) ook niet. Eenheden en symbolen nooit een punt: km, kg, cm.'},[
+  uitleg:'Afkortingen van woorden krijgen een punt (bijv., enz., d.w.z.). Initiaalwoorden spreek je letter voor letter uit (tv, pc, vwo). Letterwoorden spreek je uit als een woord (havo, aids). Ze krijgen geen punt. Eenheden en symbolen nooit een punt: km, kg, cm.'},[
  'Wat is de goede afkorting van "bijvoorbeeld"?|bijv.|bv§Bv is de afkorting van een besloten vennootschap.|bijv§Na bijv komt een punt: bijv.|Bijv§Midden in een zin schrijf je een kleine letter: bijv.',
  'Wat is de goede afkorting van "dat wil zeggen"?|d.w.z.|dwz§Na elke letter komt een punt: d.w.z.|d.w.z§Na de z ontbreekt de punt: d.w.z.|D.W.Z.§Midden in een zin schrijf je kleine letters: d.w.z.',
  'Hoe schrijf je de afkorting van "kilometer" in een zin?|km|km.§Bij eenheden geen punt.|Km§Maten schrijf je met kleine letters: km.|KM§Maten schrijf je met kleine letters: km.',
- 'Hoe schrijf je de afkorting van "televisie"?|tv|t.v.§Letterwoorden krijgen geen punten meer.|TV.§Tv schrijf je klein en zonder punt.|T.v.§Tv schrijf je klein en zonder punten.',
+ 'Hoe schrijf je de afkorting van "televisie"?|tv|t.v.§Initiaalwoorden krijgen geen punten meer.|TV.§Tv schrijf je klein en zonder punt.|T.v.§Tv schrijf je klein en zonder punten.',
  'Hoe schrijf je de schoolsoort?|havo|h.a.v.o.§Geen punten in letterwoorden.|Havo.§Schoolsoorten schrijf je klein en zonder punt: havo.|H.A.V.O§Schoolsoorten schrijf je klein en zonder punten: havo.',
  'Wat is de goede afkorting van "enzovoort"?|enz.|enz§Na enz komt een punt: enz.|e.z.v.§Enzovoort kort je af als enz., niet e.z.v.|Enz§Midden in een zin schrijf je een kleine letter: enz.',
  'Wat is de goede afkorting van "onder andere"?|o.a.|oa§Na elke letter komt een punt: o.a.|o.a§Na de tweede a ontbreekt de punt: o.a.|O.A.§Midden in een zin schrijf je kleine letters: o.a.',
@@ -7214,7 +7216,7 @@ P({id:'S10.notatie',niv:10,dom:'S',sub:'leestekens',naam:'Getallen, data, bedrag
  'Welke schrijfwijze is correct?|Het aandeel steeg met 12 procent.|Het aandeel steeg met twaalf %.§Een symbool zet je alleen achter cijfers: 12%.|Het aandeel steeg met %12.§Het procentteken komt achter het getal: 12%.|Het aandeel steeg met 12-procent.§Tussen 12 en procent hoort geen streepje.',
 ]);
 P({id:'S11.koppelteken',niv:11,dom:'S',sub:'leenwoorden',naam:'Koppelteken en samenstellingen met cijfers en afkortingen',tag:'tussenn',
-  uitleg:'Een koppelteken zet je:<br>bij een cijfer of afkorting (A4-formaat, 3D-printer, tv-programma, cd-speler)<br>bij klinkerbotsing (zee-egel, auto-ongeluk)<br>bij gelijkwaardige delen (Spaans-Portugees, rood-wit-blauw)<br>als een deel uit meer woorden bestaat (de lange-afstandsloper)<br> Samenstellingen schrijf je verder aan elkaar. Let op: een verkleinwoord van een cijfer of letter krijgt een apostrof (A4\'tje, sms\'je).'},[
+  uitleg:'Een koppelteken zet je:<br>bij een cijfer of afkorting (A4-formaat, 3D-printer, tv-programma, cd-speler)<br>bij klinkerbotsing (zee-egel, auto-ongeluk)<br>bij gelijkwaardige delen (Spaans-Portugees, rood-wit-blauw)<br>Samenstellingen schrijf je verder aan elkaar, ook met een woordgroep (langeafstandsloper). Let op: een verkleinwoord van een cijfer of letter krijgt een apostrof (A4\'tje, sms\'je).'},[
  'Welke schrijfwijze is correct?|een tv-programma|een tvprogramma§Bij een afkorting in een samenstelling: koppelteken.|een tv programma§Tv-programma is één woord, met een streepje na de afkorting.|een TV programma§Tv schrijf je klein, en het hele woord met een streepje: tv-programma.',
  'Welke schrijfwijze is correct?|een 3D-printer|een 3D printer§Samenstelling met een cijfer: koppelteken.|een 3Dprinter§Na een afkorting met een hoofdletter komt een streepje: 3D-printer.|een 3-D printer§3D schrijf je zonder streepje, en printer koppel je eraan: 3D-printer.',
  'Welke schrijfwijze is correct?|een auto-ongeluk|een autoongeluk§Klinkerbotsing (o-o): koppelteken.|een auto ongeluk§Auto-ongeluk is één woord. Omdat o en o botsen, komt er een streepje.|een autoöngeluk§Bij samenstellingen gebruik je een streepje, geen trema: auto-ongeluk.',
@@ -8521,7 +8523,7 @@ BEWIJS(2,'Eieren rapen',[['Klik op de zin waaruit blijkt hoeveel eieren Sara vin
 BEWIJS(2,'De trekker',[['Klik op de zin waaruit blijkt hoe groot de trekker is.','hoger dan Tim']]);
 
 // ---------- niveau 3 (groep 5) ----------
-BEWIJS(3,'De egel',[['Klik op de zin waaruit blijkt hoe een egel zich beschermt als hij schrikt.','rolt hij zich op'],['Klik op de zin die uitlegt waarom de egel een winterslaap houdt.','Daarom houdt de egel']]);
+BEWIJS(3,'De egel',[['Klik op de zin waaruit blijkt hoe een egel zich beschermt als hij schrikt.','rolt hij zich op'],['Klik op de zin die uitlegt waarom de egel een winterslaap houdt.','In de winter is er weinig eten']]);
 BEWIJS(3,'De verloren knuffel',[['Klik op de zin waaruit blijkt hoe papa de knuffel terugvindt.','Hij belde de dierentuin'],['Klik op de zin waaruit blijkt dat Flap goed is verzorgd.','strikje']]);
 BEWIJS(3,'Spelregels: Stoelendans',[['Klik op de zin waaruit blijkt wanneer je af bent.','Wie geen stoel heeft'],['Klik op de zin waaruit blijkt hoeveel stoelen je neerzet.','één stoel minder']]);
 BEWIJS(3,'Waarom hebben zebra’s strepen?',[['Klik op de zin waaruit blijkt dat het eerste idee over de strepen niet klopte.','Maar leeuwen zien'],['Klik op de zin die zegt waarom minder steken belangrijk is.','ziektes overbrengen']]);
@@ -10687,7 +10689,7 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
     'S8.afkort':['Woorden','Afkortingen'],'Z3.tijd':['Nu','Verleden tijd'],'Z7.bijzin':['Zinnen','Bijzinnen'],'W12.schooltaal':['Woorden','Betekenissen']};
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').trim();
   // vraag waarin duidelijk is wat er moet komen: het hele werkwoord of grondwoord staat erbij, of het is een vaste opdracht
-  const OPEN_VRAAG=/___[^(]*\([a-zë .…]+\)|\(([a-zë ]+)\)\s*$|meervoud van|verkleinwoord van|maak je van|zelfstandig naamwoord hoort bij|^Eén [^,]+, (twee|drie|vier|zes|veel) …$/i;
+  const OPEN_VRAAG=/___[^(]*\([a-zë .,…]+\)|\(([a-zë ]+)\)\s*$|meervoud van|verkleinwoord van|maak je van|zelfstandig naamwoord hoort bij|^Eén [^,]+, (twee|drie|vier|zes|veel) …$/i;
   // gesloten keuze die elk kind kent (de/het, hun/hen/zij, die/dat/wat): daar mag een open plek zonder hint
   const GESLOTEN={'Z2.lidwoord':1,'Z7.hunhen':1,'Z9.betrekkelijk':1};
   const NIET_OPEN=/Kies het goede woord|Welke? (zin|notatie|schrijfwijze|teken|leesteken)|afkorting|overtreffende trap/i;
@@ -10783,7 +10785,7 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
 (function(){
   const kaalT=x=>String(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
   // per leerdoel: goed antwoord -> ook goed
-  const WOORD={'W6.vorming':{keuze:['keus']},
+  const WOORD={'W6.vorming':{keuze:['keus']},'W10.verwar':{insinueert:['impliceert']},   // keuring 1-1-2027: wie impliceert typt, is ook goed te verdedigen
     'Z9.betrekkelijk':{waarin:['waar'],waarop:['waar'],waar:['waarin']}};   // het huis waar/waarin ik ben geboren (Taaladvies: allebei goed)
   // zin verbeteren: de fout is ook op een andere goede manier weg
   const ZIN={'Daarna aten we een ijsje.':['Daarna aten wij een ijsje.'],'Later op de dag gingen we zwemmen.':['Later op de dag gingen wij zwemmen.'],
@@ -10868,7 +10870,7 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
   }
   // zelf typen bij "Welk woord past?" (één woord als antwoord)
   const TYPEN=['W10.schooltaal','W12.vorming','Z10.verwijzen'];
-  const OOK_GOED={derhalve:['daardoor','daarom','dus']};
+  const OOK_GOED={derhalve:['daardoor','daarom','dus'],desastreuze:['dramatische']};
   const eenWoord=v=>/^Welk woord past\?/.test(kaal(v.vraag))&&/^[a-zà-ÿ]{3,20}$/i.test(kaal(v.goed));
   let ty=0;
   for(const id of TYPEN){ const ld=LD[id]; if(!ld||ld.antw||!ld.pool) continue;
@@ -11222,6 +11224,27 @@ for(const id of Object.keys(LD)){ const ld=LD[id];
       ld[k]=function(v,...rest){ if(v&&v.zk) return h[k]?h[k](v):(k in LEEG?LEEG[k]:''); return oud.call(this,v,...rest) };
     }
   }
+})();
+
+// ---------- werkwoordspelling: de tijd staat erbij (kwaliteitscontrole 1-1-2027) ----------
+// Zonder tijdwoord in de zin is "speelde" net zo goed als "speelt". Daarom staat de tijd bij het werkwoord,
+// als de zin zelf de tijd niet laat zien. Niet bij een gebiedende zin (Raad eens!) en niet bij een deelwoord.
+(function(){
+  const CUE=/gisteren|vorige|vroeger|\btoen\b|morgen|straks|elke|altijd|vandaag|afgelopen|verleden|tegenwoordige tijd|volgende|vorig|\bnu\b|jaar|maandelijks|wekelijks|dagelijks/i;
+  const GEEN_TIJD=/^(verbaasd|geüpdatete|geoutsourcete)$/;
+  const metTijd=v=>{
+    if(!v||typeof v.vraag!=='string') return v;
+    const t=v.vraag.replace(/<[^>]*>/g,'');
+    if(!/___ ?\([a-zë ]+\)/.test(t)||CUE.test(t)) return v;
+    if(GEEN_TIJD.test(v.goed||'')) return v;
+    if(/^___/.test(t.trim())&&/!\s*$/.test(t)) return v;
+    return Object.assign({},v,{vraag:v.vraag.replace(/___ ?\(([a-zë ]+)\)/,'___ ($1, tegenwoordige tijd)')});
+  };
+  ['S8.ww-zin','S9.ww-lastig','S10.ww-lastig','S11.ww','S12.ww'].forEach(id=>{
+    const ld=LDS.find(l=>l.id===id); if(!ld||!ld.gen) return;
+    const gen=ld.gen; ld.gen=r=>metTijd(gen(r));
+    ld.wwTijd=metTijd;
+  });
 })();
 
 // ===== Zelfcheck: open opdracht zelf nakijken (gedeeld bestand, in elk vak gelijk) =====
@@ -11964,19 +11987,24 @@ function toonHint(it,res){
   try{ woordenMarkeren($('#qfb')) }catch(e){}
 }
 // uitleg na een fout: zinnen die de keuze-uitleg al zegt, niet nog een keer (keuring 23-12)
-function uitlegZonderFb(u,fb){ u=String(u||''); if(!fb) return u; const f=String(fb).replace(/<[^>]+>/g,'').trim(); if(u.trim()===f) return '';
+// na een fout geen lof: "Goed gelezen: vis" wordt "Er staat: vis", "Goed gezocht: in deze zin ..." wordt "In deze zin ..." (kwaliteitscontrole 1-1-2027)
+function zonderLof(u){ u=String(u||''); if(/^Goed gelezen:\s*/.test(u)) return u.replace(/^Goed gelezen:\s*/,'Er staat: ');
+  const k=u.replace(/^Goed( [a-z]+)?[!:.]\s*/,''); return k===u?u:k.charAt(0).toUpperCase()+k.slice(1) }
+// bij een koppelvraag met letters, rijm of woorden hoort de uitleg bij één woord, niet bij de hele koppelvraag
+function koppelZonderUitleg(it){ return it.vorm==='koppel'&&/^(L0|S0\.rijm|W)/.test(it.ld) }
+function uitlegZonderFb(u,fb){ u=zonderLof(u); if(!fb) return u; const f=String(fb).replace(/<[^>]+>/g,'').trim(); if(u.trim()===f) return '';
   const zinnen=u.match(/[^.!?]+[.!?]*\s*/g)||[u]; return zinnen.filter(z=>!f.includes(z.trim())).join('').trim() }
 function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
     const extra = res.woordvorm&&res.goed?'Goed! Nu klopt de vorm ook.':res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
     const ot=res.spelling&&it.vorm==='open'&&!!it.antw&&SES&&SES.soort==='oefen'&&typeof overtikToon==='function';   // tikfout bij een begrip: eerst overtikken (leerroute 28-12)
-    fb.innerHTML=`<div class="fb goed"><b>${ot?'Goed!':extra}</b>${Q.spelHint&&!ot?`<p>${Q.spelHint}</p>`:''}${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
+    fb.innerHTML=`<div class="fb goed"><b>${ot?'Goed!':extra}</b>${Q.spelHint&&!ot?`<p>${Q.spelHint}</p>`:''}${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'&&!koppelZonderUitleg(it)?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(ot){ kn.innerHTML=''; overtikToon(fb.querySelector('.fb.goed')||fb,it,res,()=>{ kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`; const v=kn.querySelector('button'); if(v) v.focus() }) }
   } else {
     const zf=res.zeker===true&&it.bron!=='spiegel'&&!(Q&&Q.sabKozenGoed)?`<p class="zf">${kortZin()?'Je was zeker, maar het was fout. Deze komt vaker terug.':'Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.'}</p>`:'';
-    fb.innerHTML=`<div class="fb fout"><b>${Q&&Q.sabKozenGoed?'Goed gekozen.':'Nog niet goed.'}</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?"":"."}${ookGoedTekst(it)?' '+ookGoedTekst(it):''}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'&&uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)?`<p>${uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
+    fb.innerHTML=`<div class="fb fout"><b>${Q&&Q.sabKozenGoed?'Goed gekozen.':'Nog niet goed.'}</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?"":"."}${ookGoedTekst(it)?' '+ookGoedTekst(it):''}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'&&!koppelZonderUitleg(it)&&uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)?`<p>${uitlegZonderFb(LD[it.ld].goedUitleg(it.v),res.fb)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       ${andersHtml(it,res.fb)||uitwerkingHtml(it)?`<div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it,res.fb)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`:''}${typeof filmNaFout==='function'?filmNaFout(it):''}`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
     let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)); if(x&&it.vooruit) x.vooruit=true }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
