@@ -835,6 +835,8 @@ MORFOLOGIK_RULE_NL_NL | ou | Goud schrijf je met ou. Au en ou klinken hetzelfde,
 MORFOLOGIK_RULE_NL_NL | ou | Goud schrijf je met ou. Au en ou klinken hetzelfde. Onthoud dit woord.
 MORFOLOGIK_RULE_NL_NL | ou | In blok 6 lees je woorden met de letters g, f, o, ou, eu en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoal
 MORFOLOGIK_RULE_NL_NL | ou | In blok 6 lees je woorden met de letters ie, l, ou, uu, g en de letters van de blokken ervoor. Elke klank heeft een eigen hokje. Een klank met meer letters, zoa
+MORFOLOGIK_RULE_NL_NL | ou | Je koos goed tussen au en ou. Kijk naar het eind: oud. Tip: verleng: oude.
+MORFOLOGIK_RULE_NL_NL | ou | Je koos goed tussen au en ou. Kijk naar het eind: zout.
 MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ou | Kous schrijf je met ou. Au en ou klinken hetzelfde, dus dit woord moet je onthouden.
 MORFOLOGIK_RULE_NL_NL | ou | Kous schrijf je met ou. Au en ou klinken hetzelfde. Onthoud dit woord.
@@ -1060,6 +1062,7 @@ NL_SIMPLE_REPLACE_EEN_KLEIN_E | een klein e | Een vijver is een klein e….
 NL_SIMPLE_REPLACE_ENDE | ende | Middeleeuwen: ridders, heiligen, moraal (Karel ende Elegast). Renaissance: klassieke oudheid, de mens centraal (Hooft, Vondel). Verlichting: rede en opvoeding. 
 NL_SIMPLE_REPLACE_EN_T | en t | Hoor je aan het eind een t, maar twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.
 NL_SIMPLE_REPLACE_EN_T | en t | Hoor je aan het eind een t? Twijfel je tussen d en t (of b en p)? Maak het woord langer: hond → honden, dus hond met d. Kat → katten, dus kat met t.
+NL_SIMPLE_REPLACE_EN_T | en t | Twijfelt uw kind tussen d en t? Gebruik dan een ander werkwoord waarbij u het wel hoort, zoals "lopen": hij loopt, dus hij wordt.
 NL_SIMPLE_REPLACE_FF | ff | Aan het eind van een woord staat nooit ff. Je schrijft lief met één f.
 NL_SIMPLE_REPLACE_FF | ff | Aan het eind van een woord staat nooit ff. Je schrijft neef met één f.
 NL_SIMPLE_REPLACE_FF | ff | Achteraan staat nooit ff. Je schrijft lief met één f.
