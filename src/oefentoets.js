@@ -6,7 +6,7 @@ const EXAMENS=[
   {id:'doorstroom',naam:'Doorstroomtoets groep 8 · taal',ref:'1F/2F',niveaus:[5,6],n:30,min:50,voor:'Voor groep 7 en 8',info:'Opgebouwd zoals het taaldeel van de doorstroomtoets: ongeveer de helft leesvragen bij teksten, de rest taalverzorging (spelling, werkwoorden, leestekens, zinsbouw) en woordenschat. Je krijgt een uitslag voor 1F en voor 2F.',
     verdeling:{L:.5,W:.1,S:.25,Z:.15},refNiv:{5:'1F',6:'2F'}},
   {id:'2F',naam:'Oefentoets op 2F-niveau',ref:'2F',niveaus:[7,8],n:30,min:60,voor:'Voor vmbo en de onderbouw van havo en vwo',info:'Leesteksten, woordenschat, spelling en grammatica op 2F-niveau, het eindniveau van het vmbo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
-  {id:'3F',naam:'Oefentoets op 3F-niveau',ref:'3F',niveaus:[10,11],n:30,min:75,voor:'Voor havo bovenbouw',info:'Zakelijke teksten en betogen, verwarwoorden, werkwoordspelling en formuleren op 3F-niveau, het eindniveau van havo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
+  {id:'3F',naam:'Oefentoets op 3F-niveau',ref:'3F',niveaus:[10,11],n:30,min:75,voor:'Voor havo bovenbouw',info:'Zakelijke teksten en betogen, woorden die je makkelijk verwart, werkwoordspelling en formuleren op 3F-niveau, het eindniveau van havo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
   {id:'4F',naam:'Oefentoets op 4F-niveau',ref:'4F',niveaus:[12],n:30,min:90,voor:'Voor vwo bovenbouw',info:'Complexe betogen analyseren en beoordelen, precies formuleren en taalverzorging op 4F-niveau, het eindniveau van vwo.',verdeling:{L:.55,W:.1,S:.15,Z:.2}},
 ];
 SCHERMEN.oefentoets=function(){

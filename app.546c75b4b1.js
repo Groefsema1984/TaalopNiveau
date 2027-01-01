@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'ed25fa5b0a';
+const BOUW = '546c75b4b1';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -468,7 +468,7 @@ const NIVEAUS = [
   {n:7,ref:'2F',titel:'Stevig 2F',                        sub:'Tekstsoorten, feit en mening, voorzetsels en verwijzingen'},
   {n:8,ref:'2F',titel:'Niveau 2F',                        sub:'Alle onderdelen van 2F door elkaar: eindniveau vmbo'},
   {n:9,ref:'2F → 3F',titel:'Op weg naar 3F',              sub:'Argumentatie, tekststructuren, formuleren en stijl'},
-  {n:10,ref:'3F',titel:'3F in aanloop',                   sub:'Betogen analyseren, verwarwoorden, zinsontleding'},
+  {n:10,ref:'3F',titel:'3F in aanloop',                   sub:'Betogen analyseren, woorden die je verwart, zinsontleding'},
   {n:11,ref:'3F',titel:'3F-eindniveau havo',              sub:'Samenvatten, drogredenen, publieksgericht schrijven'},
   {n:12,ref:'4F',titel:'4F-eindniveau vwo',               sub:'Complexe betogen, precisie, academisch taalgebruik'}
 ];
@@ -14088,7 +14088,7 @@ const EXAMENS=[
   {id:'doorstroom',naam:'Doorstroomtoets groep 8 · taal',ref:'1F/2F',niveaus:[5,6],n:30,min:50,voor:'Voor groep 7 en 8',info:'Opgebouwd zoals het taaldeel van de doorstroomtoets: ongeveer de helft leesvragen bij teksten, de rest taalverzorging (spelling, werkwoorden, leestekens, zinsbouw) en woordenschat. Je krijgt een uitslag voor 1F en voor 2F.',
     verdeling:{L:.5,W:.1,S:.25,Z:.15},refNiv:{5:'1F',6:'2F'}},
   {id:'2F',naam:'Oefentoets op 2F-niveau',ref:'2F',niveaus:[7,8],n:30,min:60,voor:'Voor vmbo en de onderbouw van havo en vwo',info:'Leesteksten, woordenschat, spelling en grammatica op 2F-niveau, het eindniveau van het vmbo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
-  {id:'3F',naam:'Oefentoets op 3F-niveau',ref:'3F',niveaus:[10,11],n:30,min:75,voor:'Voor havo bovenbouw',info:'Zakelijke teksten en betogen, verwarwoorden, werkwoordspelling en formuleren op 3F-niveau, het eindniveau van havo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
+  {id:'3F',naam:'Oefentoets op 3F-niveau',ref:'3F',niveaus:[10,11],n:30,min:75,voor:'Voor havo bovenbouw',info:'Zakelijke teksten en betogen, woorden die je makkelijk verwart, werkwoordspelling en formuleren op 3F-niveau, het eindniveau van havo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
   {id:'4F',naam:'Oefentoets op 4F-niveau',ref:'4F',niveaus:[12],n:30,min:90,voor:'Voor vwo bovenbouw',info:'Complexe betogen analyseren en beoordelen, precies formuleren en taalverzorging op 4F-niveau, het eindniveau van vwo.',verdeling:{L:.55,W:.1,S:.15,Z:.2}},
 ];
 SCHERMEN.oefentoets=function(){
