@@ -24,7 +24,7 @@
   }
   // zelf typen bij "Welk woord past?" (één woord als antwoord)
   const TYPEN=['W10.schooltaal','W12.vorming','Z10.verwijzen'];
-  const OOK_GOED={derhalve:['daardoor','daarom','dus']};
+  const OOK_GOED={derhalve:['daardoor','daarom','dus'],desastreuze:['dramatische']};
   const eenWoord=v=>/^Welk woord past\?/.test(kaal(v.vraag))&&/^[a-zà-ÿ]{3,20}$/i.test(kaal(v.goed));
   let ty=0;
   for(const id of TYPEN){ const ld=LD[id]; if(!ld||ld.antw||!ld.pool) continue;

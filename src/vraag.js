@@ -130,7 +130,7 @@ function openGoed(it,gegeven,ld){
   const a=String(it.antw).trim().toLowerCase();
   if(/\s/.test(a)||GEEN_LIDWOORD_WEG.has(a)) return false;   // bij een lidwoord of voornaamwoord als antwoord ("het", "dat", "hun") telt het woord ervoor wel (keuring PR 174)
   // een korte inleiding ervoor ("Het is een kip.", "het woord is kenmerk") bij een antwoord van één woord (scan 28-12)
-  const zonderIn=String(gegeven).trim().replace(/[.!]$/,'').replace(/^(het|dat|dit) (is|was) (een |de |het )?|^het woord is |^ik denk /i,'');
+  const zonderIn=String(gegeven).trim().replace(/[.!]$/,'').replace(/^(het|dat|dit) (is|was) (een |de |het )?|^het woord is |^het (goede )?antwoord is |^ik denk /i,'');
   if(zonderIn!==String(gegeven).trim().replace(/[.!]$/,'')&&zonderIn&&!/\s/.test(zonderIn)&&tekstGelijk(zonderIn,alle,ld)) return true;
   const m=String(gegeven).trim().match(/^(de|het|een|'t|twee)\s+(\S+)$/i);
   return !!(m&&(m[1].toLowerCase()!=='twee'||/\btwee\b/i.test(zonderHtml(it.vraag)))&&tekstGelijk(m[2],alle,ld));

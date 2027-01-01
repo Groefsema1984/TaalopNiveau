@@ -14,7 +14,7 @@
     'S8.afkort':['Woorden','Afkortingen'],'Z3.tijd':['Nu','Verleden tijd'],'Z7.bijzin':['Zinnen','Bijzinnen'],'W12.schooltaal':['Woorden','Betekenissen']};
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').trim();
   // vraag waarin duidelijk is wat er moet komen: het hele werkwoord of grondwoord staat erbij, of het is een vaste opdracht
-  const OPEN_VRAAG=/___[^(]*\([a-zë .…]+\)|\(([a-zë ]+)\)\s*$|meervoud van|verkleinwoord van|maak je van|zelfstandig naamwoord hoort bij|^Eén [^,]+, (twee|drie|vier|zes|veel) …$/i;
+  const OPEN_VRAAG=/___[^(]*\([a-zë .,…]+\)|\(([a-zë ]+)\)\s*$|meervoud van|verkleinwoord van|maak je van|zelfstandig naamwoord hoort bij|^Eén [^,]+, (twee|drie|vier|zes|veel) …$/i;
   // gesloten keuze die elk kind kent (de/het, hun/hen/zij, die/dat/wat): daar mag een open plek zonder hint
   const GESLOTEN={'Z2.lidwoord':1,'Z7.hunhen':1,'Z9.betrekkelijk':1};
   const NIET_OPEN=/Kies het goede woord|Welke? (zin|notatie|schrijfwijze|teken|leesteken)|afkorting|overtreffende trap/i;
@@ -110,7 +110,7 @@
 (function(){
   const kaalT=x=>String(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
   // per leerdoel: goed antwoord -> ook goed
-  const WOORD={'W6.vorming':{keuze:['keus']},
+  const WOORD={'W6.vorming':{keuze:['keus']},'W10.verwar':{insinueert:['impliceert']},   // keuring 1-1-2027: wie impliceert typt, is ook goed te verdedigen
     'Z9.betrekkelijk':{waarin:['waar'],waarop:['waar'],waar:['waarin']}};   // het huis waar/waarin ik ben geboren (Taaladvies: allebei goed)
   // zin verbeteren: de fout is ook op een andere goede manier weg
   const ZIN={'Daarna aten we een ijsje.':['Daarna aten wij een ijsje.'],'Later op de dag gingen we zwemmen.':['Later op de dag gingen wij zwemmen.'],
