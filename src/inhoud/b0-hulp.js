@@ -98,18 +98,20 @@ const ZD_VRAAG={pv:'welk werkwoord komt vooraan als je er een vraag van maakt?',
   lv:'wie of wat + gezegde + onderwerp?',mv:'aan wie of voor wie?',bb:'wanneer, waar, hoe of waarom?',ng:'wat zegt het koppelwerkwoord over het onderwerp?',vv:'welk deel begint met het vaste voorzetsel?'};
 // ---------- saboteur: een korte tekst met één fout ----------
 function parseSab(regel){
-  const [intro,zinnen,uitleg,tag]=regel.split('|').map(x=>(x||'').trim());
+  const [intro,zinnen,uitleg,tag,ook]=regel.split('|').map(x=>(x||'').trim());   // ook: andere goede verbeteringen, gescheiden door §
   const z=zinnen.split('#').map(x=>x.trim()); let fout=-1, juist='', fw='';
   const toon=z.map((s,i)=>s.replace(/\{([^}→]*)→([^}]*)\}/,(m,a,b)=>{ fout=i; fw=a; juist=b; return a }));
   const goed=z.map(s=>s.replace(/\{([^}→]*)→([^}]*)\}/,(m,a,b)=>`<b>${b}</b>`));
-  return {intro,zinnen:toon,goed,fout,juist,fw,uitleg,tag};
+  return {intro,zinnen:toon,goed,fout,juist,fw,uitleg,tag,ook:ook?ook.split('§').map(x=>x.trim()).filter(Boolean):[]};
 }
 // ook goed: de hele verbeterde zin, of alleen de woorden die veranderen (gemeenschappelijk begin en eind weggelaten)
 function sabAlt(v){
   const zin=v.goed[v.fout].replace(/<[^>]+>/g,'').replace(/[.!?]+$/,''), alt=[zin];
   const a=v.fw.split(/\s+/), b=v.juist.split(/\s+/); let i=0; while(i<a.length&&i<b.length&&a[i]===b[i]) i++;
   let j=0; while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j]) j++;
-  const kern=b.slice(i,b.length-j).join(' ').replace(/[,.;:]+$/,''); if(kern&&kern!==v.juist) alt.push(kern);
+  const kern=b.slice(i,b.length-j).join(' ').replace(/[,.;:]+$/,''); const inFout=kern&&v.fw.replace(/[,.;:]/g,'').split(/\s+/).join(' ').includes(kern);   // alleen weghalen: het stuk dat blijft is geen verbetering
+  if(kern&&kern!==v.juist&&!inFout) alt.push(kern);
+  (v.ook||[]).forEach(x=>{ const k=x.replace(/[.!?]+$/,''); if(alt.indexOf(k)<0) alt.push(k) });
   return alt;
 }
 function SB(def,regels){
@@ -197,7 +199,7 @@ function woordenschat(niv,regels){
   L({id:`W${niv}.context`,niv,dom:'W',sub:'context',naam:'Het goede woord in de zin',
     uitleg:'Lees de hele zin. Waar gaat de zin over? Zet het woord in de zin. Klopt de zin dan? Bij typen krijg je de eerste letter.',
     gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w',99).filter(w=>w[0].toLowerCase()!==e.w[0].toLowerCase()).slice(0,3)} },   // geen afleider met dezelfde beginletter: die kan ook passen (vol/vies)
-    vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}`,
+    vraag:v=>`Welk woord past op de open plek?<br>${gat(v.e)}${/\s/.test(v.e.w)?'':`<br><i>Het woord heeft ${v.e.w.length} letters.</i>`}`,   // beginletter alleen stuurt niet genoeg (kwaliteitscontrole 1-1-2027)
     opties:v=>[[esc(v.e.w),true]].concat(v.f.map(w=>[esc(w),false,`"${w}" past hier niet. Kijk naar de betekenis van de hele zin.`,'woord'])),
     // meerkeuze (ook in de toetsen): de beginletter zou het antwoord verklappen (keuring 28-12). Dan de vraag wat het woord in
     // deze zin betekent, met betekenissen van woorden van dezelfde woordsoort, en bij elke foute keuze de goede betekenis.
@@ -329,7 +331,7 @@ function WWT(def,regels,personen=PERS){
   return L(Object.assign({sub:'werkwoorden',schema:wwSchemaTT,flits:true,
     uitleg:'Tegenwoordige tijd: zoek het onderwerp. Bij <b>ik</b> schrijf je de stam. Bij <b>hij, zij, het, u</b> en een naam: stam + t. Ook bij <b>jij/je</b> vóór de persoonsvorm. Staat <b>jij/je</b> áchter de persoonsvorm: alleen de stam. Meervoud: het hele werkwoord.',
     gen:r=>{ const w=r.pick(lijst), ps=r.pick(personen), z=zinTT(w,ps,r), g=vormTT(w,ps.p,z.inv); return {w,ps,z,goed:z.tekst.startsWith('___')?Cap(g):g} }, // aan het begin van de zin met een hoofdletter (nakijken is niet hoofdlettergevoelig)
-    vraag:v=>`Schrijf de goede vorm van het werkwoord.<br><i>${esc(v.z.tekst)}</i>`,
+    vraag:v=>`Schrijf het werkwoord in de tegenwoordige tijd.<br><i>${esc(v.z.tekst)}</i>`,
     antw:v=>v.goed, fouten:v=>wwTTFouten(v),
     opties:v=>[[v.goed,true]].concat(wwTTFouten(v).slice(0,3).map(f=>[f[0],false,f[1],f[2]])),
     leegEerst:true,

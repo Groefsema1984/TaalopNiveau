@@ -14,7 +14,7 @@
     'S8.afkort':['Woorden','Afkortingen'],'Z3.tijd':['Nu','Verleden tijd'],'Z7.bijzin':['Zinnen','Bijzinnen'],'W12.schooltaal':['Woorden','Betekenissen']};
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').trim();
   // vraag waarin duidelijk is wat er moet komen: het hele werkwoord of grondwoord staat erbij, of het is een vaste opdracht
-  const OPEN_VRAAG=/___[^(]*\([a-zë .…]+\)|\(([a-zë ]+)\)\s*$|meervoud van|verkleinwoord van|maak je van|zelfstandig naamwoord hoort bij|^Eén [^,]+, (twee|drie|vier|zes|veel) …$/i;
+  const OPEN_VRAAG=/___[^(]*\([a-zë .,…]+\)|\(([a-zë ]+)\)\s*$|meervoud van|verkleinwoord van|maak je van|zelfstandig naamwoord hoort bij|^Eén [^,]+, (twee|drie|vier|zes|veel) …$/i;
   // gesloten keuze die elk kind kent (de/het, hun/hen/zij, die/dat/wat): daar mag een open plek zonder hint
   const GESLOTEN={'Z2.lidwoord':1,'Z7.hunhen':1,'Z9.betrekkelijk':1};
   const NIET_OPEN=/Kies het goede woord|Welke? (zin|notatie|schrijfwijze|teken|leesteken)|afkorting|overtreffende trap/i;

@@ -6,7 +6,7 @@ const FRAG = (t) => `<span class="fragment"><i>${t}</i></span><br>`;
 P({id:'L1.fictie',niv:1,dom:'L',sub:'fictie',naam:'Wie is er in het verhaal?',flits:true,
   uitleg:'Een verhaal gaat over de hoofdpersoon. Over wie gaat het? Wat doet die?'},[
  FRAG('Sam zit in de zandbak. Hij bouwt een hoge toren.')+'Wie zit in de zandbak?|Sam|de juf§De juf staat er niet in.|een hond§Er staat geen hond in het verhaal.',
- FRAG('Mia heeft een rode bal. Ze gooit de bal naar Bo.')+'Wie heeft de bal?|Mia|Bo§Bo krijgt de bal, maar Mia heeft hem.|mama§Mama staat er niet in.',
+ FRAG('Mia heeft een rode bal. Ze gooit de bal naar Bo.')+'Wie gooit de bal?|Mia|Bo§Bo krijgt de bal. Mia gooit.|mama§Mama staat er niet in.',
  FRAG('De kat is op het dak. Opa haalt een ladder.')+'Wie haalt de ladder?|opa|de kat§De kat zit op het dak.|oma§Oma staat er niet in.',
  FRAG('Tim is jarig. Hij krijgt een fiets.')+'Wie is jarig?|Tim|de fiets§Een fiets kan niet jarig zijn.|papa§Papa staat er niet in.',
  FRAG('Een vos loopt in het bos. Hij zoekt eten.')+'Wie zoekt eten?|de vos|het bos§Een bos zoekt geen eten.|een uil§Er staat geen uil in.',
