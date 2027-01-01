@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = 'd54e125f9c';
+const BOUW = '622929540e';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -468,7 +468,7 @@ const NIVEAUS = [
   {n:7,ref:'2F',titel:'Stevig 2F',                        sub:'Tekstsoorten, feit en mening, voorzetsels en verwijzingen'},
   {n:8,ref:'2F',titel:'Niveau 2F',                        sub:'Alle onderdelen van 2F door elkaar: eindniveau vmbo'},
   {n:9,ref:'2F → 3F',titel:'Op weg naar 3F',              sub:'Argumentatie, tekststructuren, formuleren en stijl'},
-  {n:10,ref:'3F',titel:'3F in aanloop',                   sub:'Betogen analyseren, verwarwoorden, zinsontleding'},
+  {n:10,ref:'3F',titel:'3F in aanloop',                   sub:'Betogen analyseren, woorden die je verwart, zinsontleding'},
   {n:11,ref:'3F',titel:'3F-eindniveau havo',              sub:'Samenvatten, drogredenen, publieksgericht schrijven'},
   {n:12,ref:'4F',titel:'4F-eindniveau vwo',               sub:'Complexe betogen, precisie, academisch taalgebruik'}
 ];
