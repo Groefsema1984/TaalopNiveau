@@ -436,6 +436,7 @@ MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/o
 MORFOLOGIK_RULE_NL_NL | Leesheid | -heid betekent niet "het kan". Leesheid bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Leeslijk | Leeslijk bestaat niet. -baar betekent "het kan".
 MORFOLOGIK_RULE_NL_NL | Leesloos | -loos betekent "zonder". Leesloos bestaat niet.
+MORFOLOGIK_RULE_NL_NL | Madocke | Bron: Willem die Madocke maecte (dertiende eeuw). Wat laat maecte zien?
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mini-college | 🎧 Mini-college: het geheugen (uitleg)
@@ -695,6 +696,7 @@ MORFOLOGIK_RULE_NL_NL | ma-nen | Aan het eind van een klankgroep schrijf je éé
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één kli
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.
 MORFOLOGIK_RULE_NL_NL | ma-nen | Maan heeft een lange klank: geen dubbele n, en één a: ma-nen.
+MORFOLOGIK_RULE_NL_NL | maecte | Bron: Willem die Madocke maecte (dertiende eeuw). Wat laat maecte zien?
 MORFOLOGIK_RULE_NL_NL | male | Stammen die je vaak tegenkomt: bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht), neo (nieuw), retro (terug), quasi (schijnbaar), eu (
 MORFOLOGIK_RULE_NL_NL | male | bene (goed), male (slecht), homo (gelijk), hetero (anders), pseudo (onecht)
 MORFOLOGIK_RULE_NL_NL | man-nen | Klap het woord in klankgroepen: man-nen.
