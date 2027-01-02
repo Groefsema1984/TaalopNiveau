@@ -415,6 +415,14 @@
    ],
    "ref": "2F"
   },
+  "Z10.creatief": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z11.creatief": {
+   "kd": [],
+   "ref": "3F"
+  },
   "L2.vloeiend": {
    "kd": [
     "PO-2A"
@@ -1493,6 +1501,52 @@
   "L12.argumentatie": {
    "kd": [],
    "ref": "4F"
+  },
+  "L10.feitwaarde": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.aanvaardbaar": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L8.overtuigen": {
+   "kd": [
+    "VO-2B",
+    "VO-2C",
+    "VO-6D"
+   ],
+   "ref": "2F"
+  },
+  "L8.drama": {
+   "kd": [
+    "VO-9A",
+    "VO-9B"
+   ],
+   "ref": "2F"
+  },
+  "W10.taalverandering": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L11.literatuurgeschiedenis": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z8.digitaal": {
+   "kd": [
+    "VO-3A",
+    "VO-6B"
+   ],
+   "ref": "2F"
+  },
+  "Z10.digitaal": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L10.genre": {
+   "kd": [],
+   "ref": "3F"
   },
   "W1.groep": {
    "kd": [
