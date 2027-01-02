@@ -438,7 +438,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '44c659f9fd';
+const BOUW = '09d35445cc';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -7230,7 +7230,7 @@ P({id:'L10.genre',niv:10,dom:'L',sub:'kritisch',naam:'Genres herkennen aan genre
  'Waarom lezen mensen een recensie?|Ze willen weten of iets de moeite waard is.|Ze willen vooral weten waar het verhaal over gaat.§Een recensie vertelt wel iets over de inhoud, maar het doel is het oordeel.|Ze willen de neutrale feiten over een film of boek.§Een recensie geeft juist een eigen oordeel.',
  'Welk signaalwoord past het best in een beschouwing?|daar staat tegenover|kortom, dus moeten we§Dat sluit af met een standpunt, zoals in een betoog.|draai vervolgens de dop los§Dat hoort bij een handleiding.',
  'Een schrijver schrijft elke week op dezelfde plek in de krant, onder eigen naam, over iets wat hem opviel. Welk genre is dat?|column|reportage§Een reportage verschijnt niet wekelijks op een vaste plek.|interview§Een interview bestaat uit vragen en antwoorden van een ander.',
- 'Waarom kan een tekst twee communicatieve doelen hebben?|Een schrijver wil soms meer bereiken, zoals amuseren én overtuigen.|Omdat het tekstdoel per lezer verschilt.§Het doel is wat de schrijver wil bereiken, niet wat de lezer ermee doet.|Omdat de lezer zelf kiest welk doel hij eruit haalt.§Het doel ligt bij de schrijver, niet bij de lezer.'
+ 'Waarom kan een tekst twee communicatieve doelen hebben?|Omdat een schrijver soms meer wil bereiken, zoals amuseren én overtuigen.|Omdat het tekstdoel per lezer verschilt.§Het doel is wat de schrijver wil bereiken, niet wat de lezer ermee doet.|Omdat de lezer zelf kiest welk doel hij eruit haalt.§Het doel ligt bij de schrijver, niet bij de lezer.'
 ]);
 
 // ===== Uitbreiding: extra leerdoelen woordenschat, spelling en grammatica/schrijven =====
