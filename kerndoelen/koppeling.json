@@ -415,6 +415,14 @@
    ],
    "ref": "2F"
   },
+  "Z10.creatief": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z11.creatief": {
+   "kd": [],
+   "ref": "3F"
+  },
   "L2.vloeiend": {
    "kd": [
     "PO-2A"
@@ -1522,6 +1530,21 @@
    "ref": "3F"
   },
   "L11.literatuurgeschiedenis": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "Z8.digitaal": {
+   "kd": [
+    "VO-3A",
+    "VO-6B"
+   ],
+   "ref": "2F"
+  },
+  "Z10.digitaal": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "L10.genre": {
    "kd": [],
    "ref": "3F"
   },
