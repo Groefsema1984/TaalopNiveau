@@ -29,7 +29,7 @@
   erbij('Z8.verslag',[
     'Zet de stappen van een enquête houden in volgorde.|Bepalen wat je wilt weten # Vragen opstellen # De vragenlijst testen bij een paar mensen # De vragenlijst afnemen # De antwoorden verwerken in tabellen',
     'Zet de onderdelen van een bronvermelding (APA) van een boek in volgorde.|Naam van de auteur # Jaar van uitgave # Titel van het boek # Uitgever',
-    'Zet de stappen van een interview voor je werkstuk in volgorde.|Een geschikte deskundige zoeken # Een afspraak maken # Vragen voorbereiden # Het interview afnemen # Het interview uitwerken in je werkstuk'
+    'Zet de stappen van een interview voor je werkstuk in volgorde.|Een geschikte deskundige zoeken # Een afspraak maken # Vragen voorbereiden # Het interview afnemen # Het interview uitwerken in je werkstuk|ook=0,2,1,3,4'
   ]);
 
   // ---------- Zoek de zin die niet goed loopt (saboteur) ----------

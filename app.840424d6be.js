@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '6be927ff5f';
+const BOUW = '840424d6be';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -2093,7 +2093,7 @@ function vgEerst(o){
 function vgHussel(delen){ const r=RNG([...delen.join('')].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)); let h=r.shuffle(delen); if(h.every((d,i)=>d===delen[i])) h.push(h.shift()); return h }   // echt husselen; alleen de goede volgorde zelf niet tonen
 // uitleg bij een deel dat niet eerst komt: per soort tekst (keuring 23-12)
 const VG_RANG=['eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste'];
-const vgLater=(v,i)=>{ const q=String(v.vraag||''); const basis=/brief|e-mail/i.test(q)?'Een brief begint met de aanhef.':/alinea/i.test(q)?'Een alinea begint met de kernzin. Die noemt het onderwerp.':/verhaal/i.test(q)?'Een verhaal begint met wie, waar en wanneer.':'Wat moet er eerst gebeuren of staan?';
+const vgLater=(v,i)=>{ const q=String(v.vraag||''); const basis=/\bstappen\b/i.test(q)?'Wat moet je als eerste doen?':/brief|e-mail/i.test(q)?'Een brief begint met de aanhef.':/alinea/i.test(q)?'Een alinea begint met de kernzin. Die noemt het onderwerp.':/verhaal/i.test(q)?'Een verhaal begint met wie, waar en wanneer.':'Wat moet er eerst gebeuren of staan?';
   return `${basis} Dit deel komt pas als ${VG_RANG[i]||'later'}.` };   // per keuze anders: de plek van dit deel (keuring 23-12)
 function VG(def,regels){
   const pool=regels.map(x=>{ const [vraag,delen,ook]=x.split('|').map(y=>(y||'').trim()); return {vraag,delen:delen.split('#').map(y=>y.trim()),ook:ook?ook.replace(/^ook=/,'').split(';').map(o=>o.split(',').map(Number)):[]} });
@@ -2590,9 +2590,10 @@ function printCertificaat(){
   el=document.createElement('div'); el.id='printcert';
   el.innerHTML=`<div class="pc-rand"><h1>Lettercertificaat</h1><p class="pc-kop">Deze letters heb ik geleerd:</p>${FEESTBLOKKEN.map(b=>`<p class="pc-rij">${b.nieuw.join('&nbsp;&nbsp;&nbsp;')}</p>`).join('')}
     <p class="pc-feest">🎉</p><p class="pc-lijn">Naam: ..............................................</p><p class="pc-lijn">Datum: ............................................</p><p class="pc-voet">Taal op Niveau</p></div>
-    <div class="pc-knoppen"><button class="knop" onclick="window.print()">Printen</button> <button class="knop zacht" onclick="document.getElementById('printcert').remove()">Sluiten</button></div>`;
-  document.body.appendChild(el);
+    <div class="pc-knoppen"><button class="knop" onclick="window.print()">Printen</button> <button class="knop zacht" onclick="sluitCertificaat()">Sluiten</button></div>`;
+  document.body.appendChild(el); document.body.classList.add('printcert-open');
 }
+function sluitCertificaat(){ const el=document.getElementById('printcert'); if(el) el.remove(); document.body.classList.remove('printcert-open') }
 BADGES.push({id:'letterfeest',e:'🎉',naam:'Letterfeest',uit:'Alle letters van groep 3 geleerd',test:letterFeest});
 
 // ===== Lezen: teksten met vragen per niveau (Niveau 1 t/m 12) =====
@@ -2818,7 +2819,7 @@ TEKST(9,{titel:'Waarom slapen tieners uit?',tekst:['Ouders klagen er al generati
  ['letterlijk','Hoeveel uur slaap hebben tieners gemiddeld nodig?','negen','zeven§Zeven uur is wat ze doordeweeks slapen.','acht','tien'],
  ['verbanden','Welk verband is er tussen "melatonine wordt later aangemaakt" en "ze worden pas laat moe"?','oorzaak en gevolg','tegenstelling','voorbeeld','doel§Let op het woord "daardoor".'],
  ['hoofdzaak','Welke functie heeft het voorbeeld van de Amerikaanse scholen?','Het laat zien dat later beginnen positieve effecten heeft.','Het laat zien dat Amerikaanse leerlingen luier zijn.§Daar zegt de tekst niets over.','Het weerlegt de biologische verklaring.','Het geeft een tegenargument.'],
- ['afleiden','Waarom is een later beginnende school in Nederland niet eenvoudig?','Andere dingen, zoals busroosters, passen erbij.','Nederlandse leerlingen slapen al genoeg.§Dat staat er niet.','Leraren willen helemaal niet later beginnen.','Het is bij wet verboden om later te beginnen.'],
+ ['afleiden','Waarom is een later beginnende school in Nederland niet eenvoudig?','Andere dingen, zoals busroosters en sporttrainingen, zijn op de schooltijden afgestemd.','Nederlandse leerlingen slapen al genoeg.§Dat staat er niet.','Leraren willen helemaal niet later beginnen.','Het is bij wet verboden om later te beginnen.'],
  ['kritisch','Welk tekstdoel heeft deze tekst vooral?','informeren','overtuigen§De schrijver legt vooral uit; er is geen duidelijk standpunt.','amuseren','een verhaal vertellen'],
  ['verbanden','"want het blauwe licht remt de aanmaak van melatonine nog verder." Wat geeft "want" hier aan?','een reden voor het advies','een tegenstelling met het advies','een gevolg van slaaptekort§Want geeft een reden.','een voorbeeld van blauw licht']]});
 
@@ -2931,7 +2932,9 @@ function wlWanneer(w){
 }
 // werkwoord (uitleggen: "vertellen hoe …") of zelfstandig naamwoord: de keuzes komen uit dezelfde soort
 const wlSoort=x=>/en$/.test(x.w)&&/^[a-zë]+en\b/.test(x.bet)?'ww':'zn';
-const WL_OOK={};   // andere goede woorden in de zinnen van de woordenlijn. Revolte niet: Franse en industriële revolutie zijn vaste namen, en een revolte is alleen een opstand (keuring 16, 1-1-2027)
+// [ander goed woord, stukje van de zin waarin het past] ('' = in alle zinnen van dat woord; controle 2-1-2027, tegen-3-goede-antwoorden)
+const WL_OOK={opsomming:[['overzicht','wat je meeneemt op kamp']],aardplaat:[['aardschol','']],molecuul:[['molecule','is te klein'],['molecule','water bestaat']],
+  marginaal:[['minuscuul','']],benadrukken:[['beklemtonen','']]};   // andere goede woorden in de zinnen van de woordenlijn. Revolte niet: Franse en industriële revolutie zijn vaste namen, en een revolte is alleen een opstand (keuring 16, 1-1-2027)
 const WL_WOORDEN=new Set();   // alle woorden uit de woordenlijnen: een rest na de beginletter die zelf een woord is (r + evolutie), telt niet als goed
 function WOORDENLIJN(niv,soort,regels){
   const lijst=regels.map(x=>{ const [w,bet,zin,vak]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,vak} });
@@ -2952,7 +2955,7 @@ function WOORDENLIJN(niv,soort,regels){
       const modus=ctx(e)&&r.f()<1/3?'gebruik':(r.ja()?'zin':'bet');
       if(modus==='gebruik') return {e,modus,z,goedZin:vol(r.pick(zs),e.w),f:ctx(e).fout.slice()};
       const n=modus==='zin'?'w':'bet';
-      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).sort((a,b)=>(wlSoort(b)===wlSoort(e))-(wlSoort(a)===wlSoort(e))).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders uit dezelfde woordsoort (keuring 28-12), daarna uit hetzelfde vak
+      const ook=(WL_OOK[e.w]||[]).filter(o=>String(z).includes(o[1])).map(o=>o[0]); const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!ook.includes(x.w)&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).sort((a,b)=>(wlSoort(b)===wlSoort(e))-(wlSoort(a)===wlSoort(e))).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders uit dezelfde woordsoort (keuring 28-12), daarna uit hetzelfde vak
     vraag:v=>v.modus==='gebruik'?`In welke zin is <b>${esc(v.e.w)}</b> goed gebruikt?${vakTekst(v.e)}`
       :v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e,v.z)}</i>${/\s/.test(v.e.w)?'':`<br><i>Het woord heeft ${v.e.w.length} letters.</i>`}`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(vol(v.z||v.e.zin,v.e.w))}</i>`,
     opties:v=>v.modus==='gebruik'
@@ -2963,7 +2966,7 @@ function WOORDENLIJN(niv,soort,regels){
         return [esc(b),false,x?`Dat is de betekenis van "${esc(x.w)}". "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`:`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'] })),
     antw:v=>v.e.w,
     // de beginletter staat er al: alleen de rest typen telt ook goed (scan 28-12, net als bij W*.context)
-    alt:v=>{ const w=v.e.w, z=zonderAccent(w), a=(WL_OOK[w]||[]).slice(); if(z!==w) a.push(z); if(!/\s/.test(w)&&w.length>=3){ const rest=w.slice(1).toLowerCase(); const woord=WL_WOORDEN.has(rest)||(typeof WS_ALLE!=='undefined'&&WS_ALLE.some(y=>y&&String(y.w).toLowerCase()===rest)); if(!woord){ a.push(w.slice(1)); if(z!==w) a.push(z.slice(1)) } } return a },
+    alt:v=>{ const w=v.e.w, z=zonderAccent(w), a=(WL_OOK[w]||[]).filter(o=>String(v.z||v.e.zin).includes(o[1])).map(o=>o[0]); if(z!==w) a.push(z); if(!/\s/.test(w)&&w.length>=3){ const rest=w.slice(1).toLowerCase(); const woord=WL_WOORDEN.has(rest)||(typeof WS_ALLE!=='undefined'&&WS_ALLE.some(y=>y&&String(y.w).toLowerCase()===rest)); if(!woord){ a.push(w.slice(1)); if(z!==w) a.push(z.slice(1)) } } return a },
     fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${HB(x.bet)}. Hier past een woord met deze betekenis: ${HB(v.e.bet)}.`,'woord']),
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:[v.e].concat(r.shuffle(lijst.filter(x=>x!==v.e&&(v.e.vak==='geschiedenis'||!/Holocaust/.test(x.w)))).slice(0,3)).map(x=>[esc(x.w),esc(x.bet)])}),
     goedUitleg:v=>`<b>${esc(v.e.w)}</b> betekent:<br>${esc(v.e.bet)}. ${wlWanneer(v.e.w)}`});
@@ -5292,7 +5295,7 @@ woordenschat(4,[
  'gebied|een stuk land of een deel van de wereld|In dit ~ leven veel herten.||',
  'belangrijk|het doet er veel toe|Het is ~ om goed te slapen.||onbelangrijk',
  'uitleg|de woorden waarmee iemand laat begrijpen hoe iets zit|Na de ~ van de meester snapte ik het.||',
- 'overzicht|alles op een rijtje, zodat je het geheel ziet|Maak een ~ van wat je nodig hebt.||',
+ 'overzicht|alles op een rijtje, zodat je het geheel ziet|Maak een ~ van wat je nodig hebt.|||opsomming',
  'stijgen|omhoog gaan|Het vliegtuig begint te ~.||dalen',
  'afnemen|minder worden|De pijn zal snel ~.|verminderen|toenemen',
  'eigenwijs|altijd denken dat je het zelf beter weet|Mijn broertje is ~ en luistert nooit naar goede raad.|||eigenzinnig',
@@ -5355,7 +5358,7 @@ woordenschat(7,[
  'essentieel|heel belangrijk, je kunt niet zonder|Slaap is ~ voor je gezondheid.|wezenlijk|bijkomstig',
  'frequent|vaak|Hij komt ~ te laat.|vaak|zelden',
  'prioriteit|wat het eerst of het meest aandacht krijgt|Mijn ~ is nu het leren voor de toets.||',
- 'globaal|in grote lijnen, niet precies|Lees de tekst eerst ~ door.||nauwkeurig',
+ 'globaal|in grote lijnen, niet precies|Lees de tekst eerst ~ door: alleen de kopjes en de eerste zinnen.||nauwkeurig',
  'motief|de reden waarom iemand iets doet|Wat was het ~ van de dader?|beweegreden|',
  'context|de situatie of de tekst eromheen|Je begrijpt een woord vaak beter als je de ~ leest.|verband|',
  'overbodig|niet nodig|Die laatste zin in je tekst is ~.||noodzakelijk',
@@ -5401,8 +5404,8 @@ woordenschat(9,[
  'ambigu|op meer manieren uit te leggen|De zin is ~: wie had de verrekijker?|dubbelzinnig|eenduidig',
  'premisse|een uitgangspunt waarop een redenering is gebouwd|Hij bouwt zijn betoog op de ~ dat iedereen gelijke kansen verdient.|vooronderstelling|',
  'paradox|iets wat tegenstrijdig lijkt, maar toch waar kan zijn|Het is een ~: hoe meer keuze, hoe moeilijker het kiezen wordt.||',
- 'efficiënt|zonder verspilling van tijd of moeite|Ze werkt heel ~.|doelmatig|inefficiënt',
- 'marginaal|heel klein, bijna niet van belang|Het verschil is ~.|gering|aanzienlijk|minimaal,miniem',
+ 'efficiënt|zonder verspilling van tijd of moeite|Ze werkt heel ~: ze verspilt geen tijd.|doelmatig|inefficiënt',
+ 'marginaal|heel klein, bijna niet van belang|Het verschil is ~.|gering|aanzienlijk|minimaal,miniem,minuscuul',
  'fenomeen|een verschijnsel|Het noorderlicht is een prachtig ~.|verschijnsel|',
  'stelling|een bewering waarover je kunt discussiëren|De ~ luidt: huiswerk moet worden afgeschaft.||',
  'legitiem|terecht, met een goede reden toegestaan|Zijn vraag is volkomen ~.|gerechtvaardigd|',
@@ -5430,7 +5433,7 @@ woordenschat(10,[
  'autonomie|zelfstandigheid, zelf mogen beslissen|Jongeren willen meer ~.|zelfstandigheid|afhankelijkheid',
  'retoriek|de kunst van overtuigend spreken of schrijven|De politicus gebruikte veel ~ in zijn toespraak.||',
  'evident|overduidelijk|Het is ~ dat de oplossing niet werkt.|duidelijk|twijfelachtig',
- 'compromis|een oplossing waarbij beide partijen iets toegeven|Na lang praten sloten ze een ~.||',
+ 'compromis|een oplossing waarbij beide partijen iets toegeven|Na lang praten sloten ze een ~.|||convenant',
  'tolerant|verdraagzaam, anderen in hun waarde laten|Een samenleving die ~ is, accepteert verschillen.|verdraagzaam|intolerant',
  'prognose|een voorspelling op basis van gegevens|De ~ voor het weekend is zonnig.|voorspelling|',
 ]);
@@ -5469,7 +5472,7 @@ woordenschat(12,[
  'falsificatie|het weerleggen van een bewering met een tegenvoorbeeld|Eén zwarte zwaan is genoeg voor ~ van de bewering dat alle zwanen wit zijn.|weerlegging|',
  'ambiguïteit|meerduidigheid, op meer manieren op te vatten|De ~ van de wettekst leidde tot rechtszaken.|dubbelzinnigheid|eenduidigheid',
  'relativisme|de opvatting dat waarheid of moraal afhankelijk is van situatie of cultuur|Volgens het ~ bestaat er geen absolute waarheid.||',
- 'impliceren|als gevolg of betekenis met zich meebrengen|Wat wil je daarmee ~?|inhouden|',
+ 'impliceren|als gevolg of betekenis met zich meebrengen|Wat wil je daarmee ~?|inhouden||insinueren',
  'anachronisme|iets wat niet past in de tijd waarin het geplaatst is|Een smartphone in een film over de middeleeuwen is een ~.||',
  'pejoratief|met een ongunstige, negatieve bijbetekenis|"Bemoeial" is een ~ woord.|ongunstig|',
  'hiërarchie|een rangorde van hoog naar laag|In het leger is een strenge ~.|rangorde|',
@@ -6407,19 +6410,19 @@ VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees eerst alle 
  'Zet de woorden in de goede volgorde.|De # hond # rent # door # het # park.',
  'Zet de woorden in de goede volgorde.|Kun # jij # goed # zwemmen?']);
 P(Z_('Z2.lidwoord',2,'woordsoorten','De of het?','Voor een naamwoord staat de, het of een. Een verkleinwoord is altijd een het-woord: het huisje. Meervoud is altijd de: de huizen.',{flits:true,tag:'woordsoort'}),[
- 'Welk woord past? ___ huis is groot.|Het|De§Huis is een het-woord.|Een§Een zegt niet welk huis.',
- 'Welk woord past? ___ tafel is rond.|De|Het§Tafel is een de-woord.|Dat§Tafel is een de-woord. Dus: die tafel.',
- 'Welk woord past? ___ boompje groeit.|Het|De§Een verkleinwoord is altijd een het-woord.|Des§Des gebruik je bijna nooit meer. Bij een woord op -je hoort het.',
- 'Welk woord past? ___ kinderen spelen.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
- 'Welk woord past? ___ paard eet hooi.|Het|De§Paard is een het-woord.|Die§Paard is een het-woord. Dus: dat paard.',
- 'Welk woord past? ___ appel is rood.|De|Het§Appel is een de-woord.|Des§Des gebruik je bijna nooit meer. Bij appel hoort de.',
- 'Welk woord past? ___ meisje lacht.|Het|De§Meisje is een verkleinwoord: het.|Die§Meisje is een het-woord. Dus: dat meisje.',
- 'Welk woord past? ___ boeken liggen op tafel.|De|Het§Meervoud is altijd de.|Een§Een gebruik je bij één ding. Boeken zijn er meer.',
- 'Welk woord past? ___ fiets staat buiten.|De|Het§Fiets is een de-woord.|Dat§Fiets is een de-woord. Dus: die fiets.',
- 'Welk woord past? ___ konijntje slaapt.|Het|De§Een verkleinwoord is altijd een het-woord.|Die§Konijntje is een het-woord: dat konijntje.',
- 'Welk woord past? ___ boek ligt op tafel.|Het|De§Boek is een het-woord.|Die§Boek is een het-woord. Dus: dat boek.',
- 'Welk woord past? ___ schoenen zijn nat.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
- 'Welk woord past? ___ water is koud.|Het|De§Water is een het-woord.|Die§Water is een het-woord: dat water.',
+ 'De of het? ___ huis is groot.|Het|De§Huis is een het-woord.|Een§Een zegt niet welk huis.',
+ 'De of het? ___ tafel is rond.|De|Het§Tafel is een de-woord.|Dat§Tafel is een de-woord. Dus: die tafel.',
+ 'De of het? ___ boompje groeit.|Het|De§Een verkleinwoord is altijd een het-woord.|Des§Des gebruik je bijna nooit meer. Bij een woord op -je hoort het.',
+ 'De of het? ___ kinderen spelen.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
+ 'De of het? ___ paard eet hooi.|Het|De§Paard is een het-woord.|Die§Paard is een het-woord. Dus: dat paard.',
+ 'De of het? ___ appel is rood.|De|Het§Appel is een de-woord.|Des§Des gebruik je bijna nooit meer. Bij appel hoort de.',
+ 'De of het? ___ meisje lacht.|Het|De§Meisje is een verkleinwoord: het.|Die§Meisje is een het-woord. Dus: dat meisje.',
+ 'De of het? ___ boeken liggen op tafel.|De|Het§Meervoud is altijd de.|Een§Een gebruik je bij één ding. Boeken zijn er meer.',
+ 'De of het? ___ fiets staat buiten.|De|Het§Fiets is een de-woord.|Dat§Fiets is een de-woord. Dus: die fiets.',
+ 'De of het? ___ konijntje slaapt.|Het|De§Een verkleinwoord is altijd een het-woord.|Die§Konijntje is een het-woord: dat konijntje.',
+ 'De of het? ___ boek ligt op tafel.|Het|De§Boek is een het-woord.|Die§Boek is een het-woord. Dus: dat boek.',
+ 'De of het? ___ schoenen zijn nat.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
+ 'De of het? ___ water is koud.|Het|De§Water is een het-woord.|Die§Water is een het-woord: dat water.',
  'uitleg:Verkleinwoord: het. Meervoud: de. De rest leer je door veel te lezen.']);
 T(Z_('Z2.werkwoord',2,'woordsoorten','Tik het werkwoord aan','Een werkwoord zegt wat iemand doet of is. Je zet er "ik" voor: ik loop.',{tag:'woordsoort'}),[
  'Tik het werkwoord aan.|De hond *rent* in de tuin.|Rennen is iets wat je doet.','Tik het werkwoord aan.|Ik *drink* melk.|Drinken is iets wat je doet.',
@@ -6483,14 +6486,14 @@ ZD(Z_('Z4.onderwerp',4,'zinsdelen','Het onderwerp vinden',ZINSDEEL_UITLEG.o,{fli
  '[bb:Op zaterdag] [pv:gaan] [o:wij] [bb:naar de markt].','[o:Het meisje met de rode jas] [pv:zwaait] [bb:naar ons].','[o:De kinderen van groep zes] [pv:maken] [lv:een musical].','[bb:Gisteren] [pv:won] [o:ons team] [lv:de wedstrijd].']);
 T(Z_('Z4.woordsoorten',4,'woordsoorten','Lidwoord, zelfstandig naamwoord of bijvoeglijk naamwoord','Lidwoorden: de, het, een. Een zelfstandig naamwoord is een mens, dier, ding of begrip. Je zet er de of het voor. Een bijvoeglijk naamwoord zegt hoe iets is.',{tag:'woordsoort'}),[
  'Tik het lidwoord aan.|*Het* konijn eet wortels.|Het lidwoord in deze zin is "Het". Konijn is een zelfstandig naamwoord.','Tik het zelfstandig naamwoord aan.|Mijn *vriendin* is lief.|Je kunt zeggen: de vriendin.','Tik het bijvoeglijk naamwoord aan.|We hebben een *gezellig* feest.|Gezellig zegt hoe het feest is.',
- 'Tik het zelfstandig naamwoord aan.|De *vrijheid* is belangrijk.|Ook een begrip is een zelfstandig naamwoord: de vrijheid.','Tik het lidwoord aan.|Ik zie *een* vogel.|Een is een lidwoord.','Tik het bijvoeglijk naamwoord aan.|De taart is *lekker*.|Lekker zegt hoe de taart is.',
+ 'Tik het zelfstandig naamwoord aan.|De *vrijheid* is belangrijk.|Ook een begrip is een zelfstandig naamwoord: de vrijheid.','Tik het lidwoord aan.|Ik zie *een* vogel.|Het woord "een" is een lidwoord.','Tik het bijvoeglijk naamwoord aan.|De taart is *lekker*.|Lekker zegt hoe de taart is.',
  'Tik het zelfstandig naamwoord aan.|Ze heeft veel *verdriet*.|Ook een gevoel is een zelfstandig naamwoord: het verdriet.','Tik het bijvoeglijk naamwoord aan.|Dat is een *moeilijke* som.|Moeilijk zegt hoe de som is.']);
 VG(Z_('Z4.brief',4,'schrijven','Een brief of e-mail opbouwen','Een brief heeft een vaste opbouw. Eerst de aanhef (Beste …) en de inleiding: waarom schrijf je? Dan de kern: wat wil je vragen? Dan het slot en een groet met je naam.'),[
  'Zet de delen van de e-mail in de goede volgorde.|Beste juf Sanne, # Ik schrijf u omdat ik ziek ben. # Ik heb koorts en moet in bed blijven. # Wilt u mijn huiswerk aan mijn broer geven? # Groetjes, Aya',
  'Zet de delen van de brief in de goede volgorde.|Lieve opa, # Bedankt voor het mooie cadeau! # Ik heb de puzzel meteen gemaakt. # Komt u snel weer langs? # Veel liefs, Sem',
  'Zet de delen van de e-mail in de goede volgorde.|Beste meneer De Boer, # Wij willen graag een rondleiding op uw boerderij. # We zijn met 25 kinderen uit groep 6. # Kan dat op vrijdag 12 juni? # Met vriendelijke groet, Groep 6 van De Regenboog|ook=0,2,1,3,4',
  'Zet de delen van de e-mail in de goede volgorde.|Beste meester Ruud, # Ik mail u over mijn werkstuk over vulkanen. # Ik kan geen goede boeken vinden in de bibliotheek. # Mag ik ook informatie van een website gebruiken? # Groetjes, Luuk',
- 'Zet de delen van de brief in de goede volgorde.|Beste mevrouw Jansen, # Ik wil graag uw hond uitlaten. # Ik ben elf jaar en ik ben dol op honden. # Kunt u mij laten weten of dat mag? # Met vriendelijke groet, Fleur',
+ 'Zet de delen van de brief in de goede volgorde.|Beste mevrouw Jansen, # Ik wil graag uw hond uitlaten. # Ik ben elf jaar en ik ben dol op honden. # Kunt u mij laten weten of dat mag? # Met vriendelijke groet, Fleur|ook=0,2,1,3,4',
  'Zet de delen van de e-mail in de goede volgorde.|Beste juf Mirjam, # Morgen ben ik er niet. # Ik ga namelijk naar de tandarts. # Wilt u mij zeggen welk huiswerk ik moet maken? # Groetjes, Bilal']);
 P(Z_('Z4.verbinden',4,'formuleren','Signaalwoorden in je eigen tekst','Signaalwoorden laten zien hoe zinnen verbonden zijn. Daarom is gevolg en omdat is reden. Maar is tegenstelling, ook is opsomming. Eerst en daarna gaan over tijd.',{tag:'verband'}),[
  'Welk woord past? <i>Het regende hard. ___ bleven we binnen.</i>|Daarom|Omdat§Omdat geeft een reden; hier volgt een gevolg.|Maar§Er is geen tegenstelling.|Bijvoorbeeld§Bijvoorbeeld geeft een voorbeeld. Hier komt een gevolg: daarom.',
@@ -6730,9 +6733,9 @@ P(Z_('Z11.zinsbouw',11,'zinsbouw','Bedrijvend en lijdend, nominalisaties','Een l
  'Welke zin is het helderst?|We moeten het afval beter scheiden.|Er dient te worden gezorgd voor betere afvalscheiding.§Lijdend en een nominalisatie: wie moet wat doen?|Het beter scheiden van afval moet gebeuren.§Omslachtig. Zeg wie wat moet doen.|Afvalscheiding dient verbeterd gedaan te worden.§Verbeterd gedaan te worden klopt niet.',
  'uitleg:Schrijf bedrijvend en met werkwoorden; gebruik lijdend alleen als de handelende persoon er niet toe doet.']);
 V3(Z_('Z11.schrijven',11,'schrijven','Beschouwen en concluderen op 3F-niveau','In een beschouwing belicht je een onderwerp van meerdere kanten en kom je tot een afgewogen conclusie. Je gebruikt bronnen, nuanceert en laat de lezer zien hoe je tot je oordeel komt.'),[
- 'Welke conclusie past bij een beschouwing over kunstmatige intelligentie in het onderwijs?|AI kan leerlingen gericht ondersteunen, maar vraagt om duidelijke afspraken over gebruik en controle. Scholen doen er goed aan om AI-vaardigheden expliciet te onderwijzen.|AI is de toekomst en kan leerlingen goed helpen, dus scholen moeten het zo snel mogelijk overal gaan gebruiken, ook bij toetsen en bij het huiswerk.§Deze conclusie is niet afgewogen: de nadelen en de afspraken ontbreken.|AI is gevaarlijk en moet verboden worden, want leerlingen gaan dan alleen nog maar spieken.|Een afgewogen conclusie noemt voor- en nadelen.;Ze geeft een onderbouwd oordeel of advies.;Geen ongenuanceerde of eenzijdige uitspraak.',
- 'Welke alinea is het best opgebouwd?|Een eerste voordeel van deeltijdwerk is de betere balans tussen werk en privé. Uit cijfers van het CBS blijkt dat deeltijders minder vaak burn-outklachten hebben. Dit draagt bij aan een gezondere beroepsbevolking.|Deeltijdwerk heeft voordelen. Zo hebben deeltijders minder vaak een burn-out. Ook is er meer tijd voor hobby\'s en familie, en dat vinden veel mensen fijn. Werkgevers zijn er soms minder blij mee.§De alinea springt van het ene punt naar het andere en noemt geen bron.|Mijn moeder werkt in deeltijd en dat vindt ze fijn, maar mijn tante niet, en zij werkt bij een bank in Utrecht.|Kernzin, onderbouwing met bron, en een afronding.;De alinea gaat over één gedachte.;Persoonlijke anekdotes zijn geen bewijs.',
- 'Welke bronvermelding is volgens de regels?|Volgens het Centraal Bureau voor de Statistiek (2024) woont een op de vijf jongeren nog thuis na hun 30e.|Ik heb ergens op internet gelezen dat best veel jongeren na hun dertigste nog thuis wonen.§De bron is onduidelijk: noem wie het heeft onderzocht en wanneer.|Iedereen weet dat jongeren langer thuis wonen (internet).|Noem de bron en het jaar.;De informatie is concreet en controleerbaar.;"Internet" of "ergens" is geen bron.',
+ 'Schrijf een afgewogen conclusie bij een beschouwing over kunstmatige intelligentie in het onderwijs.|AI kan leerlingen gericht ondersteunen, maar vraagt om duidelijke afspraken over gebruik en controle. Scholen doen er goed aan om AI-vaardigheden expliciet te onderwijzen.|AI is de toekomst en kan leerlingen goed helpen, dus scholen moeten het zo snel mogelijk overal gaan gebruiken, ook bij toetsen en bij het huiswerk.§Deze conclusie is niet afgewogen: de nadelen en de afspraken ontbreken.|AI is gevaarlijk en moet verboden worden, want leerlingen gaan dan alleen nog maar spieken.|Een afgewogen conclusie noemt voor- en nadelen.;Ze geeft een onderbouwd oordeel of advies.;Geen ongenuanceerde of eenzijdige uitspraak.',
+ 'Schrijf een alinea over een voordeel van deeltijdwerk. Begin met een kernzin en onderbouw die met een bron.|Een eerste voordeel van deeltijdwerk is de betere balans tussen werk en privé. Uit cijfers van het CBS blijkt dat deeltijders minder vaak burn-outklachten hebben. Dit draagt bij aan een gezondere beroepsbevolking.|Deeltijdwerk heeft voordelen. Zo hebben deeltijders minder vaak een burn-out. Ook is er meer tijd voor hobby\'s en familie, en dat vinden veel mensen fijn. Werkgevers zijn er soms minder blij mee.§De alinea springt van het ene punt naar het andere en noemt geen bron.|Mijn moeder werkt in deeltijd en dat vindt ze fijn, maar mijn tante niet, en zij werkt bij een bank in Utrecht.|Kernzin, onderbouwing met bron, en een afronding.;De alinea gaat over één gedachte.;Persoonlijke anekdotes zijn geen bewijs.',
+ 'Schrijf een zin met een bron over jongeren die na hun dertigste nog thuis wonen.|Volgens het Centraal Bureau voor de Statistiek (2024) woont een op de vijf jongeren nog thuis na hun 30e.|Ik heb ergens op internet gelezen dat best veel jongeren na hun dertigste nog thuis wonen.§De bron is onduidelijk: noem wie het heeft onderzocht en wanneer.|Iedereen weet dat jongeren langer thuis wonen (internet).|Noem de bron en het jaar.;De informatie is concreet en controleerbaar.;"Internet" of "ergens" is geen bron.',
  'Schrijf een afgewogen conclusie bij een beschouwing over cameratoezicht.|Cameratoezicht kan de veiligheid op specifieke plekken vergroten, maar het effect is beperkt en de inbreuk op de privacy aanzienlijk; gericht en tijdelijk gebruik lijkt daarom het meest verantwoord.|Cameratoezicht heeft voor- en nadelen. Het kan de veiligheid vergroten, maar het is ook slecht voor de privacy. Iedereen moet daar zelf maar een mening over vormen.§Je noemt voor- en nadelen, maar je weegt ze niet tegen elkaar af.|Camera\'s zijn eng en moeten weg.|Een beschouwing weegt beide kanten.;Kom tot een oordeel dat uit de afweging volgt.;"Er zijn voor- en nadelen" is geen conclusie.',
  'Verwerk een bron correct in je tekst.|Volgens het CBS (2024) heeft ruim een kwart van de jongeren last van slaapproblemen.|Ruim een kwart van de jongeren heeft slaapproblemen.§De bron ontbreekt.|Ik las een keer ergens op internet dat heel veel jongeren slecht slapen.§De bron is niet te controleren, en "heel veel" is vaag.|Noem de bron en het jaar.;Geef het gegeven precies weer.;"Ergens op internet" is geen bron.',
  'Nuanceer de bewering: "Sociale media maken jongeren ongelukkig."|Intensief gebruik van sociale media gaat bij een deel van de jongeren samen met minder welbevinden, al is niet duidelijk wat oorzaak en gevolg is.|Sociale media maken sommige jongeren ongelukkig, vooral als ze er elke dag vele uren achter elkaar mee bezig zijn op hun telefoon.§Je zwakt het af, maar je zegt nog steeds dat sociale media de oorzaak zijn.|Sociale media zijn slecht voor iedereen.|Maak duidelijk voor wie en wanneer iets geldt.;Onderscheid samenhang van oorzaak.;Vermijd generalisaties.',
@@ -7090,7 +7093,7 @@ P({id:'W9.gevoelswaarde',niv:9,dom:'W',sub:'relaties',naam:'Gevoelswaarde: posit
 ]);
 P({id:'W10.verwar',niv:10,dom:'W',sub:'context',naam:'Verwarwoorden op 3F-niveau',
   uitleg:'Let op woorden die op elkaar lijken:<br>impliceren (iets volgt eruit) en insinueren (iets negatiefs suggereren)<br>adequaat (passend, voldoende) en accuraat (nauwkeurig)<br>respectievelijk (in die volgorde) en respectief<br>eventueel (misschien) en uiteindelijk (ten slotte)<br>evident (overduidelijk) en eminent (uitstekend)'},[
- 'Kies het goede woord: "Met die gemene opmerking ___ je, zonder bewijs, dat ik heb gespiekt."|insinueert|interpreteert§Interpreteren is uitleggen wat iets betekent. Hier wordt iemand gemeen iets verweten zonder bewijs: insinueren.|illustreert§Illustreren is iets laten zien met een voorbeeld. Insinueren is iets beweren zonder het direct te zeggen.',
+ 'Kies het goede woord: "Met die gemene opmerking ___ hij, zonder bewijs, dat ik heb gespiekt."|insinueert|interpreteert§Interpreteren is uitleggen wat iets betekent. Hier wordt iemand gemeen iets verweten zonder bewijs: insinueren.|illustreert§Illustreren is iets laten zien met een voorbeeld. Insinueren is iets beweren zonder het direct te zeggen.',
  'Kies het goede woord: "Meer werk ___ minder vrije tijd."|impliceert|insinueert§Insinueren is iets negatiefs suggereren over iemand.|implementeert§Implementeren is iets invoeren. Impliceren is: het betekent ook.',
  'Kies het goede woord: "De metingen moeten heel ___ zijn: tot op de millimeter."|accuraat|adequaat§Adequaat = passend, voldoende.|actueel§Actueel betekent van nu. Heel precies is accuraat.',
  'Kies het goede woord: "De gemeente reageerde ___ op de klacht: snel en passend."|adequaat|accuraat§Accuraat betekent nauwkeurig, niet passend.|abstract§Abstract betekent niet tastbaar. Passend is adequaat.',
@@ -7228,7 +7231,7 @@ P({id:'S9.hoofdletters',niv:9,dom:'S',sub:'leestekens',naam:'Hoofdletters: talen
  'Welke zin is goed?|Hij woont in Noord-Brabant.|Hij woont in Noord-brabant.§Bij aardrijkskundige namen met een koppelteken: beide delen een hoofdletter.|Hij woont in noord-Brabant.§Noord-Brabant is een naam: Noord krijgt ook een hoofdletter.',
  'Welke zin is goed?|Mijn verjaardag is op dinsdag 4 mei.|Mijn verjaardag is op Dinsdag 4 Mei.§Dagen en maanden: kleine letter.|Mijn verjaardag is op dinsdag 4 Mei.§Maanden schrijf je met een kleine letter: mei.',
 ]);
-P({id:'S10.notatie',niv:10,dom:'S',sub:'leestekens',naam:'Getallen, data, bedragen en eenheden noteren',tag:'hoofdletter',alt:v=>[String(v.goed).replace(/(\d)\.(\d\d)\b/,'$1:$2')],
+P({id:'S10.notatie',niv:10,dom:'S',sub:'leestekens',naam:'Getallen, data, bedragen en eenheden noteren',tag:'hoofdletter',alt:v=>{ const g=String(v.goed); return [g.replace(/(\d)\.(\d\d)\b/,'$1:$2'),g.replace(/(\d)\.(\d{3})\b/,'$1 $2'),g.replace(/(\d) procent\b/,'$1%'),g.replace(/(\d) procent\b/,'$1 %')].filter(x=>x!==g) },   // 12% en 35 000 staan zo ook in de uitleg (controle 2-1-2027)
   uitleg:'Bedragen: € 12,50 (met spatie, komma voor de centen). Grote getallen: 12.500 of 12 500. Data: 3 maart 2025 of 03-03-2025. Tijd: 14.30 uur of 14:30 uur. Percentages: 12% of 12 procent. Rangtelwoorden: 1e of 1ste, in tekst liever eerste. In lopende tekst getallen tot twintig en ronde getallen meestal in letters.'},[
  'Welke notatie van een bedrag is correct?|€ 12,50|€12.50§In het Nederlands gebruik je een komma voor de centen.|12,50€§Het euroteken staat vóór het bedrag, met een spatie.|€ 12.50,-§Een punt in plaats van een komma is Engels, en ,- komt er niet achter.',
  'Welke zin is correct?|De les begint om 14.30 uur.|De les begint om 14,30 uur.§Bij tijden een punt of dubbele punt, geen komma.|De les begint om 14u30.§14u30 is Vlaams. In Nederland schrijf je 14.30 uur.|De les begint om 14.30u.§Uur schrijf je voluit en zonder punt.',
@@ -7680,8 +7683,8 @@ SCHEMA(11,'Data in betogen en rapporten beoordelen',[
 SCHEMA(12,'Tabellen en grafieken in wetenschappelijke teksten',[
  {titel:'Resultaten van een experiment: leesbegrip na lezen op papier of scherm',html:tabel(['Conditie','n','Gem. score (0–20)','Standaardafwijking'],[['papier','118','14,2','2,9'],['scherm','121','13,1','3,4']],'Gerandomiseerd experiment; verschil significant (p < 0,05). Effectgrootte d = 0,35. Teksten van ca. 1.500 woorden.'),vragen:[
   'Wat betekent ‘gerandomiseerd’ hier?|De deelnemers zijn door het lot verdeeld over papier en scherm.|De teksten waren willekeurig gekozen uit een grote verzameling.§Het gaat om de verdeling van de deelnemers, niet van de teksten.|De scores zijn afgerond op hele getallen.§Afronden is iets anders. Kijk wie in welke groep kwam.|Iedereen deed beide condities: eerst papier en daarna scherm.§De twee groepen hebben elk een eigen n. Iedereen deed één conditie.|uitleg:Random betekent willekeurig. Het lot bepaalt in welke groep iemand komt, zodat de groepen vergelijkbaar zijn.','Hoe moet je een effectgrootte van 0,35 interpreteren?|als een klein tot middelgroot effect|als een enorm effect§0,35 geldt als klein tot middelgroot.|als geen effect§0,35 is wel een effect, al is het niet groot.|als bewijs dat schermen schadelijk zijn§Een lagere score bij één toets bewijst geen schade.|uitleg:Bij effectgrootte d geldt: 0,2 is klein, 0,5 middelgroot en 0,8 groot. 0,35 ligt tussen klein en middelgroot.','Welke generalisatie gaat te ver?|Lezen op een scherm is altijd slechter voor het begrip.|Bij teksten van zo’n 1.500 woorden scoorden papierlezers gemiddeld hoger.§Dat blijft binnen het onderzoek. Het gaat niet te ver.|Het verschil is statistisch significant.§Dat staat in het bijschrift. Het gaat niet te ver.|De groepen waren ongeveer even groot.§118 en 121 zijn ongeveer even groot. Dat klopt.|uitleg:Het onderzoek ging over teksten van zo’n 1.500 woorden. Het woord altijd gaat verder dan wat er gemeten is.','Wat zegt de grotere standaardafwijking bij ‘scherm’?|De scores liepen bij schermlezers verder uiteen.|Schermlezers scoorden gemiddeld hoger dan papierlezers.§Het gemiddelde is 13,1 tegen 14,2. Dat is lager.|Er deden meer schermlezers dan papierlezers mee.§Dat zegt n, niet de standaardafwijking.|De meting bij schermlezers was onbetrouwbaar.§Spreiding zegt niet dat de meting fout was.|uitleg:De standaardafwijking zegt hoe ver de scores rond het gemiddelde liggen. Hoe groter, hoe meer spreiding.']},
- {titel:'Grafiekbeschrijving in een artikel',html:'<p>“Figuur 2 toont de gemiddelde temperatuur in De Bilt (1900–2020). Tot 1980 schommelt de lijn rond 9,3 °C; daarna stijgt zij vrijwel onafgebroken tot 11,1 °C in 2020. De trendlijn over 1980–2020 heeft een helling van 0,4 °C per decennium.”</p>',vragen:[
-  'Hoeveel graden steeg de temperatuur ongeveer tussen 1980 en 2020?|ongeveer 1,8 °C|ongeveer 0,4 °C§Dat is de stijging per tien jaar.|ongeveer 11 °C§11,1 °C is de temperatuur in 2020, geen stijging.|ongeveer 9 °C§9,3 °C is de temperatuur, geen stijging.|uitleg:Rond 1980 was het 9,3 °C en in 2020 11,1 °C. 11,1 min 9,3 is 1,8 °C.','Wat betekent ‘een helling van 0,4 °C per decennium’?|De temperatuur stijgt gemiddeld 0,4 graad per tien jaar.|Elk jaar wordt het 0,4 graad warmer.§Een decennium is tien jaar, geen jaar.|De grafiek loopt onder een hoek van 0,4 graden.§Helling gaat hier over stijging, niet over een hoek.|De meting is 0,4 graad onnauwkeurig.§Het gaat om de stijging, niet om een meetfout.|uitleg:Een decennium is tien jaar. De helling is de gemiddelde stijging in die tijd.','Wat is de functie van het woord ‘schommelt’?|Het geeft aan dat er tot 1980 geen duidelijke trend is.|Het wijst op een meetfout in de oudere gegevens.§Schommelen is gewoon op en neer gaan. Geen fout.|Het geeft juist een sterke stijging tot 1980 aan.§Tot 1980 blijft het juist rond 9,3 °C.|Het is een beeldspraak die verder geen betekenis heeft.§Het woord zegt wel iets: geen duidelijke stijging.|uitleg:Schommelen is op en neer gaan rond hetzelfde niveau. Er is dan geen stijging of daling.','Welke vervolgvraag is wetenschappelijk het meest relevant?|Wat verklaart de omslag rond 1980?|Waarom is De Bilt gekozen als woonplaats?§De Bilt is een meetstation, geen woonplaats in het onderzoek.|Is 11,1 °C een prettige temperatuur?§Dat is een mening, geen onderzoeksvraag.|Wie heeft de grafiek getekend?§Dat zegt weinig over de oorzaak van de stijging.|uitleg:Rond 1980 verandert de lijn van schommelen naar stijgen. Een onderzoeker wil weten waardoor.']}
+ {titel:'Grafiekbeschrijving in een artikel',html:'<p>“Figuur 2 toont de gemiddelde temperatuur in De Bilt (1900–2020). Tot 1980 schommelt de lijn rond 9,3 °C; daarna stijgt de trendlijn vrijwel onafgebroken tot ongeveer 11,1 °C in 2020. De trendlijn over 1980–2020 heeft een helling van 0,4 °C per decennium.”</p>',vragen:[
+  'Hoeveel graden steeg de temperatuur ongeveer tussen 1980 en 2020?|ongeveer 1,8 °C|ongeveer 0,4 °C§Dat is de stijging per tien jaar.|ongeveer 11 °C§11,1 °C is de temperatuur in 2020, geen stijging.|ongeveer 9 °C§9,3 °C is de temperatuur, geen stijging.|uitleg:Rond 1980 was het 9,3 °C en in 2020 ongeveer 11,1 °C. 11,1 min 9,3 is 1,8 °C.','Wat betekent ‘een helling van 0,4 °C per decennium’?|De temperatuur stijgt gemiddeld 0,4 graad per tien jaar.|Elk jaar wordt het 0,4 graad warmer.§Een decennium is tien jaar, geen jaar.|De grafiek loopt onder een hoek van 0,4 graden.§Helling gaat hier over stijging, niet over een hoek.|De meting is 0,4 graad onnauwkeurig.§Het gaat om de stijging, niet om een meetfout.|uitleg:Een decennium is tien jaar. De helling is de gemiddelde stijging in die tijd.','Wat is de functie van het woord ‘schommelt’?|Het geeft aan dat er tot 1980 geen duidelijke trend is.|Het wijst op een meetfout in de oudere gegevens.§Schommelen is gewoon op en neer gaan. Geen fout.|Het geeft juist een sterke stijging tot 1980 aan.§Tot 1980 blijft het juist rond 9,3 °C.|Het is een beeldspraak die verder geen betekenis heeft.§Het woord zegt wel iets: geen duidelijke stijging.|uitleg:Schommelen is op en neer gaan rond hetzelfde niveau. Er is dan geen stijging of daling.','Welke vervolgvraag is wetenschappelijk het meest relevant?|Wat verklaart de omslag rond 1980?|Waarom is De Bilt gekozen als woonplaats?§De Bilt is een meetstation, geen woonplaats in het onderzoek.|Is 11,1 °C een prettige temperatuur?§Dat is een mening, geen onderzoeksvraag.|Wie heeft de grafiek getekend?§Dat zegt weinig over de oorzaak van de stijging.|uitleg:Rond 1980 verandert de lijn van schommelen naar stijgen. Een onderzoeker wil weten waardoor.']}
 ]);
 
 // ---------------- Spreken en gesprekken (domein Grammatica, schrijven en spreken) ----------------
@@ -8277,11 +8280,11 @@ TEKST(6,{titel:'Zeehonden in de opvang',tekst:['Langs de Nederlandse kust worden
 // Laadt na l8b, zodat de tekst-id's van eerdere teksten gelijk blijven.
 
 // ---------- Niveau 7 (klas 1) ----------
-TEKST(7,{titel:'Waarom geeuwen we?',tekst:['Iedereen geeuwt, gemiddeld een paar keer per uur. Toch weten wetenschappers nog steeds niet precies waarom. Er zijn verschillende verklaringen, maar geen enkele is helemaal bewezen.','Een bekende verklaring is dat geeuwen je hersenen afkoelt. Bij een diepe geeuw stroomt er veel koele lucht naar binnen. Proeven laten zien dat mensen minder geeuwen als ze een koud kompres op hun voorhoofd hebben. Dat past bij die verklaring.','Opvallend is dat geeuwen besmettelijk is. Zie je iemand geeuwen, dan doe je het vaak zelf ook. Dat gebeurt vooral bij mensen die je goed kent. Daarom denken sommige onderzoekers dat geeuwen ook iets met meeleven te maken heeft.'],vragen:[
+TEKST(7,{titel:'Waarom geeuwen we?',tekst:['Iedereen geeuwt, vaak ongeveer tien keer per dag. Toch weten wetenschappers nog steeds niet precies waarom. Er zijn verschillende verklaringen, maar geen enkele is helemaal bewezen.','Een bekende verklaring is dat geeuwen je hersenen afkoelt. Bij een diepe geeuw stroomt er veel koele lucht naar binnen. Proeven laten zien dat mensen minder geeuwen als ze een koud kompres op hun voorhoofd hebben. Dat past bij die verklaring.','Opvallend is dat geeuwen besmettelijk is. Zie je iemand geeuwen, dan doe je het vaak zelf ook. Dat gebeurt vooral bij mensen die je goed kent. Daarom denken sommige onderzoekers dat geeuwen ook iets met meeleven te maken heeft.'],vragen:[
  ['letterlijk','Wanneer geeuwen mensen minder, volgens de proeven?','met een koud kompres op hun voorhoofd','als ze net wakker zijn geworden§Dat staat niet in de tekst.','als ze naar iemand anders kijken§Dan geeuw je juist vaker.','als ze diep in- en uitademen§Dat staat niet in de tekst.'],
  ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','Niemand weet precies waarom we geeuwen.','Geeuwen koelt altijd je hersenen af.§Dat is één verklaring, die niet helemaal bewezen is.','Geeuwen is besmettelijk voor iedereen.§Dat is maar een deel van de tekst.','Je moet geeuwen als je moe bent.§Dat staat niet in de tekst.'],
  ['verbanden','"Dat past bij die verklaring." Bij welke verklaring?','dat geeuwen je hersenen afkoelt','dat geeuwen met meeleven te maken heeft§Die verklaring komt pas in alinea 3.','dat geeuwen besmettelijk is§Dat is geen verklaring, maar iets wat je ziet.','dat je geeuwt als je moe bent§Die verklaring staat niet in de tekst.'],
- ['afleiden','Waarom zou geeuwen met meeleven te maken hebben?','Je neemt het over van mensen die je kent.','Je doet het gemiddeld een paar keer per uur.§Dat zegt niets over meeleven.','Je ademt er veel koele lucht mee naar binnen.§Dat hoort bij de andere verklaring.','Je hersenen worden er juist warmer van.§Dat staat er niet, en het gaat om afkoelen.'],
+ ['afleiden','Waarom zou geeuwen met meeleven te maken hebben?','Je neemt het over van mensen die je kent.','Je doet het ongeveer tien keer per dag.§Dat zegt niets over meeleven.','Je ademt er veel koele lucht mee naar binnen.§Dat hoort bij de andere verklaring.','Je hersenen worden er juist warmer van.§Dat staat er niet, en het gaat om afkoelen.'],
  ['kritisch','Welk woord laat zien dat de schrijver voorzichtig is?','sommige (onderzoekers denken)','iedereen (geeuwt)§Dat is een stellige uitspraak.','opvallend (is dat)§Dat drukt verbazing uit, geen twijfel.','gemiddeld (een paar keer)§Dat gaat over een aantal.']]});
 TEKST(7,{titel:'De fietsenstalling',tekst:['Jesse stond al tien minuten bij de fietsenstalling. Zijn fiets was weg. Hij liep de rijen voor de derde keer langs, maar zijn blauwe fiets met de kapotte bel stond er niet.','Toen zag hij Daan. Daan fietste rustig het plein op, op een blauwe fiets. "Hé!" riep Jesse. Daan remde, keek naar de fiets en werd rood. "Sorry", zei hij. "Ik dacht dat dit de mijne was. Die van mij is precies hetzelfde."','Jesse wees naar de bel. Daan drukte erop. Er kwam geen geluid. Ze moesten allebei lachen. Een week later had Jesse een nieuwe bel, en Daan een sticker op zijn spatbord.'],vragen:[
  ['letterlijk','Hoe kon Jesse zien dat het zijn fiets was?','aan de kapotte bel','aan de blauwe kleur§Daans fiets was ook blauw.','aan het spatbord§Daar kwam pas later een sticker op.','aan de remmen§Dat staat niet in de tekst.'],
@@ -8494,7 +8497,7 @@ TEKST(9,{titel:'De verhuizing van oma',tekst:['Oma had zestig jaar in het huis a
 
 // Taal op Niveau © 2026 Op Niveau. Bewijszin: klik in de tekst op de zin waaruit het antwoord blijkt.
 // Zelfde vorm als Begrijpend Lezen (vorm 'klik', doel 'zin'; daar veld bw = [alinea, zin]). Hier: tik-vraag met alineas.
-// BEWIJS(niv, titel, [[vraag, stukje uit de goede zin, uitleg bij fout (mag leeg)], …])
+// BEWIJS(niv, titel, [[vraag, stukje uit de goede zin, uitleg bij fout (mag leeg), (stukjes van zinnen die geen foute keuze mogen zijn)], …])
 // Het stukje moet in precies één zin van die tekst staan (controleer.js en de opbouw hieronder bewaken dat).
 const BEWIJSVRAGEN=[];
 function bewijsVraag(q){
@@ -8502,7 +8505,7 @@ function bewijsVraag(q){
   m=q.match(/^Klik op de zin die (uitlegt|zegt|verklaart|laat zien|onderbouwt|noemt) (.*?)\.?$/); if(m) return 'Welke zin '+(m[1]==='uitlegt'?'legt uit':m[1])+' '+m[2]+'?';
   return q.replace(/^Klik op de zin/,'Klik op de zin') }
 const bewijsZin=q0=>{ const q=bewijsVraag(q0); return /^Klik/.test(q)?q:'Zoek het bewijs in de tekst. '+q };
-function BEWIJS(niv,titel,vragen){ vragen.forEach(q=>BEWIJSVRAGEN.push({niv,titel,vraag:q[0],stuk:q[1],uitleg:q[2]||''})) }
+function BEWIJS(niv,titel,vragen){ vragen.forEach(q=>BEWIJSVRAGEN.push({niv,titel,vraag:q[0],stuk:q[1],uitleg:q[2]||'',niet:q[3]||[]})) }
 function bewijsZinnen(a){ return knipNa(String(a).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),/[.!?…]["”’']?$/,/\s+(?=["“‘'(]?[A-Z0-9ÉÜ])/g).map(z=>z.trim()).filter(Boolean) }
 function bewijsLeerdoelen(){
   for(let niv=1;niv<=12;niv++){
@@ -8512,7 +8515,9 @@ function bewijsLeerdoelen(){
       const woorden=[], alineas=[]; t.tekst.forEach(a=>{ const p=[]; bewijsZinnen(a).forEach(z=>{ p.push(woorden.length); woorden.push(z) }); alineas.push(p) });
       const goed=woorden.map((z,i)=>z.includes(b.stuk)?i:-1).filter(i=>i>=0);
       if(goed.length!==1) throw new Error('Bewijszin: stukje "'+b.stuk+'" staat in '+goed.length+' zinnen van '+b.titel);
-      pool.push({titel:t.titel,vraag:b.vraag,woorden,alineas,goed,uitleg:b.uitleg});
+      const niet=woorden.map((z,i)=>b.niet.some(n=>z.includes(n))?i:-1).filter(i=>i>=0);   // zwakker bewijs: geen foute keuze (controle 2-1-2027)
+      if(niet.length!==b.niet.length) throw new Error('Bewijszin: niet-stukje niet precies één keer gevonden in '+b.titel);
+      pool.push({titel:t.titel,vraag:b.vraag,woorden,alineas,goed,niet,uitleg:b.uitleg});
     });
     if(pool.length<3) continue;
     L({id:`L${niv}.bewijs`,niv,dom:'L',sub:'bewijs',naam:'Bewijs zoeken in de tekst',ctx:true,
@@ -8522,7 +8527,7 @@ function bewijsLeerdoelen(){
       vraag:v=>bewijsZin(v.vraag),
       tekst:v=>{ const t=TEKSTEN.find(x=>x.niv===niv&&x.titel===v.titel); return tekstHtml(t,niv>=5) },
       // meerkeuze (voor toetsen): de goede zin en drie andere zinnen uit dezelfde tekst, het dichtst erbij
-      opties:v=>{ const g=v.goed[0]; const ander=v.woorden.map((z,i)=>i).filter(i=>i!==g&&v.woorden[i].length>=12).sort((a,b)=>Math.abs(a-g)-Math.abs(b-g)||a-b).slice(0,3);
+      opties:v=>{ const g=v.goed[0]; const ander=v.woorden.map((z,i)=>i).filter(i=>i!==g&&!(v.niet||[]).includes(i)&&v.woorden[i].length>=12).sort((a,b)=>Math.abs(a-g)-Math.abs(b-g)||a-b).slice(0,3);
         return [[esc(v.woorden[g]),true]].concat(ander.map(i=>[esc(v.woorden[i]),false,'Deze zin bewijst dat niet. Lees de vraag nog eens. Zoek het bewijs.','letterlijk'])) },
       tik:v=>({vraag:bewijsZin(v.vraag),titel:v.titel,woorden:v.woorden,alineas:v.alineas,goed:v.goed,tag:'letterlijk',
         uitleg:'Zoek het bewijs in de tekst. '+(v.uitleg||'De goede zin is nu groen: lees hem nog eens.')}),
@@ -8541,7 +8546,7 @@ BEWIJS(2,'Een taart voor papa',[['Klik op de zin waaruit blijkt hoelang de taart
 BEWIJS(2,'De huisjesslak',[['Klik op de zin waaruit blijkt wat een bange slak doet.','Als hij bang is'],['Klik op de zin waaruit blijkt wanneer je veel slakken ziet.','Na een regenbui']]);
 BEWIJS(2,'De egel slaapt',[['Klik op de zin waaruit blijkt waar de egel gaat slapen.','onder een berg bladeren']]);
 BEWIJS(2,'De eekhoorn verstopt nootjes',[['Klik op de zin waaruit blijkt hoe een boom groeit.','vergeten nootje']]);
-BEWIJS(2,'Vogels voeren',[['Klik op de zin waaruit blijkt welke vogel als eerste komt.','koolmees'],['Klik op de zin waaruit blijkt waarom vogels honger hebben.','geen bessen']]);
+BEWIJS(2,'Vogels voeren',[['Klik op de zin waaruit blijkt welke vogel als eerste komt.','koolmees'],['Klik op de zin die zegt dat er weinig eten is.','weinig eten voor vogels']]);
 BEWIJS(2,'De koe geeft melk',[['Klik op de zin waaruit blijkt wat de fabriek maakt.','kaas en yoghurt']]);
 BEWIJS(2,'Eieren rapen',[['Klik op de zin waaruit blijkt hoeveel eieren Sara vindt.','negen eieren'],['Klik op de zin waaruit blijkt dat Sara alle nesten bekijkt.','in elk nest']]);
 BEWIJS(2,'De trekker',[['Klik op de zin waaruit blijkt hoe groot de trekker is.','hoger dan Tim']]);
@@ -8567,7 +8572,7 @@ BEWIJS(4,'De bibliotheekbus',[['Klik op de zin waaruit blijkt wat het kost als j
 BEWIJS(4,'Moeten huisdieren in de klas?',[['Klik op de zin die zegt waarom een vis beter past.','minder last van drukte'],['Klik op de zin waaruit blijkt dat er in de vakantie niemand voor het dier zorgt.','niemand']]);
 BEWIJS(4,'De maan',[['Klik op de zin die uitlegt waarom de voetstappen er nog staan.','geen wind'],['Klik op de zin waaruit blijkt dat de maan zelf geen licht maakt.','geeft zelf geen licht']]);
 BEWIJS(4,'André Kuipers in de ruimte',[['Klik op de zin die uitlegt waarom de slaapzak vastzit.','Anders drijf je weg'],['Klik op de zin waaruit blijkt hoelang Kuipers de tweede keer in de ruimte was.','ruim een half jaar']]);
-BEWIJS(4,'Planeten',[['Klik op de zin die uitlegt waarom je niet op Jupiter kunt staan.','vooral uit gas'],['Klik op de zin waaruit blijkt waarom er op aarde leven kan zijn.','Daardoor kan er leven zijn']]);
+BEWIJS(4,'Planeten',[['Klik op de zin die uitlegt waarom je niet op Jupiter kunt staan.','vooral uit gas'],['Klik op de zin waaruit blijkt dat er op aarde water is.','vloeibaar water']]);
 BEWIJS(4,'De Schijf van Vijf',[['Klik op de zin waaruit blijkt dat je snoep niet nodig hebt.','niet nodig om gezond'],['Klik op de zin waaruit blijkt wat er in het vijfde vak staat.','Het vijfde vak']]);
 BEWIJS(4,'Verstopte suiker',[['Klik op de zin die uitlegt waarom je suiker niet meteen ziet.','andere naam'],['Klik op de zin waaruit blijkt dat ook hartig eten suiker kan bevatten.','ketchup']]);
 BEWIJS(4,'Waarom ontbijten?',[['Klik op de zin waaruit blijkt dat ontbijten helpt bij het opletten in de klas.','beter concentreren'],['Klik op de zin met een tip voor als je haast hebt.','banaan']]);
@@ -8585,7 +8590,7 @@ BEWIJS(5,'Statiegeld op blikjes',[['Klik op de zin waaruit blijkt dat statiegeld
 BEWIJS(5,'Afval scheiden',[['Klik op de zin die zegt wat er gebeurt met afval dat niet gescheiden is.','verbrandingsoven'],['Klik op de zin waaruit blijkt wat je van gft kunt maken.','compost']]);
 
 // ---------- niveau 6 (groep 8) ----------
-BEWIJS(6,'Lichtvervuiling',[['Klik op de zin die uitlegt waarom trekvogels de weg kwijtraken.','oriënteren op de sterren'],['Klik op de zin waaruit blijkt dat het probleem op te lossen is.','alleen naar beneden schijnen'],['Klik op de zin die uitlegt waarom licht in de slaapkamer je slaap verstoort.','minder van dit hormoon']]);
+BEWIJS(6,'Lichtvervuiling',[['Klik op de zin die uitlegt waarom trekvogels de weg kwijtraken.','oriënteren op de sterren'],['Klik op de zin die zegt wat gemeenten kunnen doen.','alleen naar beneden schijnen'],['Klik op de zin die uitlegt waarom licht in de slaapkamer je slaap verstoort.','minder van dit hormoon']]);
 BEWIJS(6,'De wedstrijd',[['Klik op de zin waaruit blijkt dat Isa zich helemaal concentreert.','alsof ze onder water zat'],['Klik op de zin waaruit blijkt dat de misser van vorige week Isa niet losliet.','twintig keer opnieuw'],['Klik op de zin waaruit blijkt hoe Isa de keeper misleidt.','Ze keek naar de linkerhoek']]);
 BEWIJS(6,'Brief aan de gemeente',[['Klik op de zin waarin Yara laat zien dat ze de gemeente ook begrijpt.','Ik begrijp dat het zwembad oud is'],['Klik op de zin met Yara’s eigen oplossing.','geld inzamelen'],['Klik op de zin die uitlegt waarom het andere zwembad voor ouders een probleem is.','te ver']]);
 BEWIJS(6,'Zo werkt een sluis',[['Klik op de zin waaruit blijkt wanneer de voorste deuren opengaan.','even hoog staat'],['Klik op de zin die zegt hoelang het schutten duurt.','tien tot twintig minuten']]);
@@ -8657,7 +8662,7 @@ BEWIJS(12,'Het recht om vergeten te worden',[['Klik op de zin waaruit blijkt dat
 BEWIJS(12,'Beschouwing: Oorlogstaal',[['Klik op de zin die de schaduwkant van oorlogstaal concreet maakt.','niet hard genoeg vocht'],['Klik op de zin met de conclusie van de schrijver.','bewust mogen kiezen']]);
 
 // Bewijsvragen bij de extra korte teksten van niveau 7-9 (l8c2, verbeterronde 5)
-BEWIJS(7,'De eerste schooldag',[['Klik op de zin waaruit blijkt dat Sami zenuwachtig wordt.','wangen warm'],['Klik op de zin waaruit blijkt dat het meisje hetzelfde lokaal zoekt.','hetzelfde rooster']]);
+BEWIJS(7,'De eerste schooldag',[['Klik op de zin waaruit blijkt dat Sami zenuwachtig wordt.','wangen warm'],['Klik op de zin waaruit blijkt dat het meisje hetzelfde lokaal zoekt.','Zoek jij ook 2.14','',['hetzelfde rooster']]]);
 BEWIJS(7,'Waarom is de zee zout?',[['Klik op de zin die uitlegt waarom het zout in zee achterblijft.','Het zout verdampt niet'],['Klik op de zin die uitlegt hoe het zout in het water komt.','lost er een heel klein beetje zout op']]);
 BEWIJS(7,'De neus van een hond',[['Klik op de zin die zegt hoeveel reukcellen een hond heeft.','300 miljoen'],['Klik op de zin waaruit blijkt dat een hond geen arts is.','kan een arts niet vervangen']]);
 BEWIJS(7,'Een schooluniform voor iedereen?',[['Klik op de zin met het standpunt van de schrijver.','zou moeten invoeren'],['Klik op de zin waarin de schrijver het tegenargument deels toegeeft.','Dat klopt']]);
@@ -8666,7 +8671,7 @@ BEWIJS(8,'Waarom verliezen bomen hun bladeren?',[['Klik op de zin die uitlegt wa
 BEWIJS(8,'De Afsluitdijk',[['Klik op de zin die zegt waarom de dijk steeds sterker moet worden.','stijgende zeespiegel'],['Klik op de zin waaruit blijkt wat er achter de dijk met het zoute water gebeurde.','zoetwatermeer']]);
 BEWIJS(8,'Column: De groepsapp',[['Klik op de zin waaruit blijkt hoeveel tijd de schrijver aan berichten kwijt is.','twintig minuten'],['Klik op de zin met de verklaring die de schrijver geeft voor zijn gedrag.','bang zijn om ergens buiten te vallen']]);
 BEWIJS(8,'Gamen: zonde van je tijd?',[['Klik op de zin met het standpunt van de schrijver.','als je het met mate doet'],['Klik op de zin die een nadeel van te veel gamen noemt.','slaapt te weinig']]);
-BEWIJS(8,'De brief',[['Klik op de zin waaruit blijkt dat Yasmin bang is voor wat er in de brief staat.','niet wilde weten'],['Klik op de zin waaruit blijkt dat het kaartje veel voor Yasmin betekent.','las het tien keer']]);
+BEWIJS(8,'De brief',[['Klik op de zin waaruit blijkt dat Yasmin bang is dat er iets naars in de brief staat.','niet wilde weten'],['Klik op de zin waaruit blijkt dat het kaartje veel voor Yasmin betekent.','las het tien keer']]);
 BEWIJS(9,'Microplastics',[['Klik op de zin die noemt waar microplastics zijn gevonden.','menselijk bloed'],['Klik op de zin die uitlegt hoe microplastics in ons voedsel komen.','Vissen en schelpdieren']]);
 BEWIJS(9,'Het placebo-effect',[['Klik op de zin die uitlegt waarom een nep-pil toch kan helpen.','let minder op de pijn'],['Klik op de zin waaruit blijkt wat een placebo niet kan.','geneest geen infectie']]);
 BEWIJS(9,'Column: Het cijfer',[['Klik op de zin waaruit blijkt dat de schrijver de stof wel begreep.','snapte de stof echt'],['Klik op de zin waaruit blijkt dat de schrijver twijfelt aan zijn eigen voorstel.','Ik weet niet of']]);
@@ -8980,7 +8985,7 @@ leesLeerdoelen();
     `De wethouder "zit met de gebakken peren". Wat betekent dat?|hij moet de vervelende gevolgen oplossen|hij heeft te veel fruit gekocht§${LET}|hij kookt graag met fruit§${LET}|hij krijgt een beloning voor zijn werk§Dat is het omgekeerde: hij zit juist met de problemen.`,
     `De nieuwe trainer "zet de puntjes op de i". Wat doet hij?|hij maakt het werk tot in de details af|hij schrijft de letter i netjes op het bord§${LET}|hij begint helemaal opnieuw met het team§Dat is het omgekeerde: hij maakt het juist af.|hij geeft de spelers punten voor hun inzet§Het gaat niet over punten geven, maar over iets heel precies afmaken.`,
     `De gemeente "trekt aan de bel". Wat betekent dat?|ze waarschuwt dat er een probleem is|ze belt aan bij alle huizen in de stad§${LET}|ze geeft een groot feest voor iedereen§Dat heeft niets met de uitdrukking te maken.|ze lost het probleem meteen zelf op§Ze waarschuwt alleen; dat is nog geen oplossing.`,
-    `Het grote plan "loopt met een sisser af". Wat betekent dat?|er komt uiteindelijk weinig van|het wordt een heel groot succes§Dat is het omgekeerde: er komt juist weinig van.|het eindigt met een vuurwerkshow§${LET}|het wordt steeds spannender en luider§Een sisser maakt maar een klein geluidje: er komt weinig van.`,
+    `De ruzie "liep met een sisser af". Wat betekent dat?|het liep beter af dan gedacht|het werd een heel grote ruzie§Dat is het omgekeerde: het viel juist mee.|het eindigde met een vuurwerkshow§${LET}|het werd steeds spannender en luider§Een sisser maakt maar een klein geluidje: het viel mee.`,
     `De burgemeester "neemt geen blad voor de mond". Wat betekent dat?|hij zegt eerlijk wat hij vindt|hij eet geen sla tijdens de lunch§${LET}|hij praat heel zacht en voorzichtig§Dat is het omgekeerde: hij zegt het juist recht voor zijn raap.|hij houdt zijn mening voor zich§Dat is het omgekeerde: hij zegt juist wat hij vindt.`,
     `De gestolen schilderijen "komen boven water". Wat betekent dat?|ze worden teruggevonden|ze dobberen in een rivier§${LET}|ze worden opnieuw gestolen§Dat is het omgekeerde: ze worden juist gevonden.|ze worden nat van de regen§${LET}`,
     `De voetbalclub "komt met de schrik vrij". Wat betekent dat?|het liep net goed af|de spelers waren bang voor de tegenstander§Het gaat om een gevaar dat net goed afloopt.|ze kregen een boete voor hun gedrag§Het is het omgekeerde: ze kwamen er juist zonder straf van af.|ze verloren met heel veel doelpunten§Het liep juist net goed af.`,
@@ -9367,7 +9372,7 @@ leesLeerdoelen();
   erbij('Z8.verslag',[
     'Zet de stappen van een enquête houden in volgorde.|Bepalen wat je wilt weten # Vragen opstellen # De vragenlijst testen bij een paar mensen # De vragenlijst afnemen # De antwoorden verwerken in tabellen',
     'Zet de onderdelen van een bronvermelding (APA) van een boek in volgorde.|Naam van de auteur # Jaar van uitgave # Titel van het boek # Uitgever',
-    'Zet de stappen van een interview voor je werkstuk in volgorde.|Een geschikte deskundige zoeken # Een afspraak maken # Vragen voorbereiden # Het interview afnemen # Het interview uitwerken in je werkstuk'
+    'Zet de stappen van een interview voor je werkstuk in volgorde.|Een geschikte deskundige zoeken # Een afspraak maken # Vragen voorbereiden # Het interview afnemen # Het interview uitwerken in je werkstuk|ook=0,2,1,3,4'
   ]);
 
   // ---------- Zoek de zin die niet goed loopt (saboteur) ----------
@@ -10771,7 +10776,7 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
     const paren=[], links=new Set(), rechts=new Set();
     pool.forEach(q=>{ const t=term(q), g=kaal(q.goed); if(!t||!g||g.length>60||/___|~/.test(q.vraag)||!(vaak.includes(patroon(q))||BETEKENIS.test(kaal(q.vraag)))) return;
       const lk=t.toLowerCase(), rk=g.toLowerCase(); if(links.has(lk)||rechts.has(rk)) return; links.add(lk); rechts.add(rk); paren.push([esc(t),esc(g)]) });
-    if(paren.length>=5){ const kop=KOP_L9B[ld.id]||KOP_L9B[ld.sub]||null; ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:r.shuffle(paren).slice(0,4),kop}); kp++ }
+    if(paren.length>=5){ const kop=KOP_L9B[ld.id]||KOP_L9B[ld.sub]||null; ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:koppelVier(r.shuffle(paren)),kop}); kp++ }
   }
   // 4) leerdoelen die al zelf schrijven hadden (meerkeuze én typen): een vraag die alleen met de keuzes te beantwoorden is
   //    ("Welke spelling is goed?", "Hoe schrijf je het?" zonder het woord of een hint erbij) blijft meerkeuze
@@ -10806,6 +10811,14 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
   ld.alt=v=>String(v.goed||'').replace(/<[^>]*>/g,'').trim()==='wat'?['dat']:[];
 });
 // Andere goede antwoorden bij zelf typen (ronde 27-12, keuring 16). Regel: een goed antwoord mag nooit fout tellen.
+// Koppelen: nooit twee betekenissen in één koppelvraag die hetzelfde kernwoord hebben ("toch, ondanks dat" en "toch, echter";
+// twee keer "niet terug te draaien"): dan zijn ze niet te scheiden (controle 2-1-2027).
+const KOPPEL_STOP=new Set(['niet','een','het','van','voor','iets','heel','met','dat','die','wat','als','bij','aan','naar','door','over','zijn','maar','ook','nog','wel','geen','meer','heeft','wordt','hebt','kan','kunnen','doen','zonder','tussen','waar','elkaar','andere','ander','iemand','alles','niets','zoals','tekst','schrijver','argument','lezer','lezers']);
+function koppelKern(t){ return String(t).toLowerCase().replace(/<[^>]*>/g,' ').split(/[^a-zà-ÿ]+/).filter(w=>w.length>=4&&!KOPPEL_STOP.has(w)||w==='toch') }
+function koppelBotst(a,b){ const x=koppelKern(a); if(koppelKern(b).some(w=>x.some(y=>y===w||Math.min(y.length,w.length)>=5&&(y.startsWith(w)||w.startsWith(y))))) return true;   // terug / teruggedraaid
+  return false }
+function koppelVier(paren,n=4){ const uit=[]; for(const p of paren){ if(uit.length>=n) break; if(uit.some(q=>koppelBotst(q[1],p[1]))) continue; uit.push(p) }
+  return uit.length>=3?uit:paren.slice(0,n) }
 (function(){
   const kaalT=x=>String(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
   // per leerdoel: goed antwoord -> ook goed
@@ -10834,6 +10847,22 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
       return uit.filter((x,i,a)=>x&&x!==g&&a.indexOf(x)===i) };
   }
 })();
+// Werkwoorden: bij houden, rijden, snijden en glijden mag de d in de stam weg (ik hou, hou jij, rij!; Taaladvies / Team Taaladvies
+// "werkwoorden vervoegen 1"). De stam is alleen het goede antwoord bij ik, bij jij/je achter de persoonsvorm en in de gebiedende wijs,
+// dus precies daar telt de vorm zonder d ook goed. Bij jij/hij ervoor blijft het houdt/rijdt (controle 2-1-2027).
+(function(){
+  const ZONDER_D=/^(houd|rijd|snijd|glijd)$/i;
+  for(const ld of LDS){
+    if(ld.dom!=='S'||!/^S\d+\.ww/.test(ld.id)) continue;
+    const oud=ld.alt;
+    ld.alt=v=>{ const uit=(oud?oud(v):[]).slice(); const g=String(v.goed||'').replace(/<[^>]*>/g,'').trim();
+      if(ZONDER_D.test(g)) uit.push(g.slice(0,-1));
+      return uit.filter((x,i,a)=>x&&x!==g&&a.indexOf(x)===i) };
+  }
+})();
+// Stijl verbeteren in een beschouwing of essay (Z11.formuleren, Z12.redactie): een goede herschrijving kan op veel manieren,
+// en geen lijst met varianten dekt ze allemaal. Daarom hier alleen meerkeuze: in welke zin staat de fout (controle 2-1-2027).
+['Z11.formuleren','Z12.redactie'].forEach(id=>{ const ld=LD[id]; if(ld) delete ld.sab });
 
 // ===== Koppelen bij leerdoelen die alleen meerkeuze hadden (standaardroutine vraagvormen, 3-12-2026) =====
 // Alleen vaste patronen waarbij elk paar maar op één manier klopt:
@@ -11254,7 +11283,7 @@ for(const id of Object.keys(LD)){ const ld=LD[id];
 // Zonder tijdwoord in de zin is "speelde" net zo goed als "speelt". Daarom staat de tijd bij het werkwoord,
 // als de zin zelf de tijd niet laat zien. Niet bij een gebiedende zin (Raad eens!) en niet bij een deelwoord.
 (function(){
-  const CUE=/gisteren|vorige|vroeger|\btoen\b|morgen|straks|elke|altijd|vandaag|afgelopen|verleden|tegenwoordige tijd|volgende|vorig|\bnu\b|jaar|maandelijks|wekelijks|dagelijks/i;
+  const CUE=/gisteren|vorige|vroeger|\btoen\b|morgen|straks|vandaag|afgelopen|verleden|tegenwoordige tijd|volgende?|vorig|\bnu\b/i;
   const GEEN_TIJD=/^(verbaasd|geüpdatete|geoutsourcete)$/;
   const metTijd=v=>{
     if(!v||typeof v.vraag!=='string') return v;
