@@ -2,7 +2,7 @@
 // Zonder tijdwoord in de zin is "speelde" net zo goed als "speelt". Daarom staat de tijd bij het werkwoord,
 // als de zin zelf de tijd niet laat zien. Niet bij een gebiedende zin (Raad eens!) en niet bij een deelwoord.
 (function(){
-  const CUE=/gisteren|vorige|vroeger|\btoen\b|morgen|straks|elke|altijd|vandaag|afgelopen|verleden|tegenwoordige tijd|volgende|vorig|\bnu\b|jaar|maandelijks|wekelijks|dagelijks/i;
+  const CUE=/gisteren|vorige|vroeger|\btoen\b|morgen|straks|vandaag|afgelopen|verleden|tegenwoordige tijd|volgende?|vorig|\bnu\b/i;
   const GEEN_TIJD=/^(verbaasd|geüpdatete|geoutsourcete)$/;
   const metTijd=v=>{
     if(!v||typeof v.vraag!=='string') return v;

@@ -32,7 +32,9 @@ function wlWanneer(w){
 }
 // werkwoord (uitleggen: "vertellen hoe …") of zelfstandig naamwoord: de keuzes komen uit dezelfde soort
 const wlSoort=x=>/en$/.test(x.w)&&/^[a-zë]+en\b/.test(x.bet)?'ww':'zn';
-const WL_OOK={};   // andere goede woorden in de zinnen van de woordenlijn. Revolte niet: Franse en industriële revolutie zijn vaste namen, en een revolte is alleen een opstand (keuring 16, 1-1-2027)
+// [ander goed woord, stukje van de zin waarin het past] ('' = in alle zinnen van dat woord; controle 2-1-2027, tegen-3-goede-antwoorden)
+const WL_OOK={opsomming:[['overzicht','wat je meeneemt op kamp']],aardplaat:[['aardschol','']],molecuul:[['molecule','is te klein'],['molecule','water bestaat']],
+  marginaal:[['minuscuul','']],benadrukken:[['beklemtonen','']]};   // andere goede woorden in de zinnen van de woordenlijn. Revolte niet: Franse en industriële revolutie zijn vaste namen, en een revolte is alleen een opstand (keuring 16, 1-1-2027)
 const WL_WOORDEN=new Set();   // alle woorden uit de woordenlijnen: een rest na de beginletter die zelf een woord is (r + evolutie), telt niet als goed
 function WOORDENLIJN(niv,soort,regels){
   const lijst=regels.map(x=>{ const [w,bet,zin,vak]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,vak} });
@@ -53,7 +55,7 @@ function WOORDENLIJN(niv,soort,regels){
       const modus=ctx(e)&&r.f()<1/3?'gebruik':(r.ja()?'zin':'bet');
       if(modus==='gebruik') return {e,modus,z,goedZin:vol(r.pick(zs),e.w),f:ctx(e).fout.slice()};
       const n=modus==='zin'?'w':'bet';
-      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).sort((a,b)=>(wlSoort(b)===wlSoort(e))-(wlSoort(a)===wlSoort(e))).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders uit dezelfde woordsoort (keuring 28-12), daarna uit hetzelfde vak
+      const ook=(WL_OOK[e.w]||[]).filter(o=>String(z).includes(o[1])).map(o=>o[0]); const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!ook.includes(x.w)&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).sort((a,b)=>(wlSoort(b)===wlSoort(e))-(wlSoort(a)===wlSoort(e))).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders uit dezelfde woordsoort (keuring 28-12), daarna uit hetzelfde vak
     vraag:v=>v.modus==='gebruik'?`In welke zin is <b>${esc(v.e.w)}</b> goed gebruikt?${vakTekst(v.e)}`
       :v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e,v.z)}</i>${/\s/.test(v.e.w)?'':`<br><i>Het woord heeft ${v.e.w.length} letters.</i>`}`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(vol(v.z||v.e.zin,v.e.w))}</i>`,
     opties:v=>v.modus==='gebruik'
@@ -64,7 +66,7 @@ function WOORDENLIJN(niv,soort,regels){
         return [esc(b),false,x?`Dat is de betekenis van "${esc(x.w)}". "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`:`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'] })),
     antw:v=>v.e.w,
     // de beginletter staat er al: alleen de rest typen telt ook goed (scan 28-12, net als bij W*.context)
-    alt:v=>{ const w=v.e.w, z=zonderAccent(w), a=(WL_OOK[w]||[]).slice(); if(z!==w) a.push(z); if(!/\s/.test(w)&&w.length>=3){ const rest=w.slice(1).toLowerCase(); const woord=WL_WOORDEN.has(rest)||(typeof WS_ALLE!=='undefined'&&WS_ALLE.some(y=>y&&String(y.w).toLowerCase()===rest)); if(!woord){ a.push(w.slice(1)); if(z!==w) a.push(z.slice(1)) } } return a },
+    alt:v=>{ const w=v.e.w, z=zonderAccent(w), a=(WL_OOK[w]||[]).filter(o=>String(v.z||v.e.zin).includes(o[1])).map(o=>o[0]); if(z!==w) a.push(z); if(!/\s/.test(w)&&w.length>=3){ const rest=w.slice(1).toLowerCase(); const woord=WL_WOORDEN.has(rest)||(typeof WS_ALLE!=='undefined'&&WS_ALLE.some(y=>y&&String(y.w).toLowerCase()===rest)); if(!woord){ a.push(w.slice(1)); if(z!==w) a.push(z.slice(1)) } } return a },
     fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${HB(x.bet)}. Hier past een woord met deze betekenis: ${HB(v.e.bet)}.`,'woord']),
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:[v.e].concat(r.shuffle(lijst.filter(x=>x!==v.e&&(v.e.vak==='geschiedenis'||!/Holocaust/.test(x.w)))).slice(0,3)).map(x=>[esc(x.w),esc(x.bet)])}),
     goedUitleg:v=>`<b>${esc(v.e.w)}</b> betekent:<br>${esc(v.e.bet)}. ${wlWanneer(v.e.w)}`});

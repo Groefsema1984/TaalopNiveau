@@ -72,7 +72,7 @@
     const paren=[], links=new Set(), rechts=new Set();
     pool.forEach(q=>{ const t=term(q), g=kaal(q.goed); if(!t||!g||g.length>60||/___|~/.test(q.vraag)||!(vaak.includes(patroon(q))||BETEKENIS.test(kaal(q.vraag)))) return;
       const lk=t.toLowerCase(), rk=g.toLowerCase(); if(links.has(lk)||rechts.has(rk)) return; links.add(lk); rechts.add(rk); paren.push([esc(t),esc(g)]) });
-    if(paren.length>=5){ const kop=KOP_L9B[ld.id]||KOP_L9B[ld.sub]||null; ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:r.shuffle(paren).slice(0,4),kop}); kp++ }
+    if(paren.length>=5){ const kop=KOP_L9B[ld.id]||KOP_L9B[ld.sub]||null; ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:koppelVier(r.shuffle(paren)),kop}); kp++ }
   }
   // 4) leerdoelen die al zelf schrijven hadden (meerkeuze én typen): een vraag die alleen met de keuzes te beantwoorden is
   //    ("Welke spelling is goed?", "Hoe schrijf je het?" zonder het woord of een hint erbij) blijft meerkeuze
@@ -107,6 +107,14 @@
   ld.alt=v=>String(v.goed||'').replace(/<[^>]*>/g,'').trim()==='wat'?['dat']:[];
 });
 // Andere goede antwoorden bij zelf typen (ronde 27-12, keuring 16). Regel: een goed antwoord mag nooit fout tellen.
+// Koppelen: nooit twee betekenissen in één koppelvraag die hetzelfde kernwoord hebben ("toch, ondanks dat" en "toch, echter";
+// twee keer "niet terug te draaien"): dan zijn ze niet te scheiden (controle 2-1-2027).
+const KOPPEL_STOP=new Set(['niet','een','het','van','voor','iets','heel','met','dat','die','wat','als','bij','aan','naar','door','over','zijn','maar','ook','nog','wel','geen','meer','heeft','wordt','hebt','kan','kunnen','doen','zonder','tussen','waar','elkaar','andere','ander','iemand','alles','niets','zoals','tekst','schrijver','argument','lezer','lezers']);
+function koppelKern(t){ return String(t).toLowerCase().replace(/<[^>]*>/g,' ').split(/[^a-zà-ÿ]+/).filter(w=>w.length>=4&&!KOPPEL_STOP.has(w)||w==='toch') }
+function koppelBotst(a,b){ const x=koppelKern(a); if(koppelKern(b).some(w=>x.some(y=>y===w||Math.min(y.length,w.length)>=5&&(y.startsWith(w)||w.startsWith(y))))) return true;   // terug / teruggedraaid
+  return false }
+function koppelVier(paren,n=4){ const uit=[]; for(const p of paren){ if(uit.length>=n) break; if(uit.some(q=>koppelBotst(q[1],p[1]))) continue; uit.push(p) }
+  return uit.length>=3?uit:paren.slice(0,n) }
 (function(){
   const kaalT=x=>String(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
   // per leerdoel: goed antwoord -> ook goed
@@ -135,3 +143,19 @@
       return uit.filter((x,i,a)=>x&&x!==g&&a.indexOf(x)===i) };
   }
 })();
+// Werkwoorden: bij houden, rijden, snijden en glijden mag de d in de stam weg (ik hou, hou jij, rij!; Taaladvies / Team Taaladvies
+// "werkwoorden vervoegen 1"). De stam is alleen het goede antwoord bij ik, bij jij/je achter de persoonsvorm en in de gebiedende wijs,
+// dus precies daar telt de vorm zonder d ook goed. Bij jij/hij ervoor blijft het houdt/rijdt (controle 2-1-2027).
+(function(){
+  const ZONDER_D=/^(houd|rijd|snijd|glijd)$/i;
+  for(const ld of LDS){
+    if(ld.dom!=='S'||!/^S\d+\.ww/.test(ld.id)) continue;
+    const oud=ld.alt;
+    ld.alt=v=>{ const uit=(oud?oud(v):[]).slice(); const g=String(v.goed||'').replace(/<[^>]*>/g,'').trim();
+      if(ZONDER_D.test(g)) uit.push(g.slice(0,-1));
+      return uit.filter((x,i,a)=>x&&x!==g&&a.indexOf(x)===i) };
+  }
+})();
+// Stijl verbeteren in een beschouwing of essay (Z11.formuleren, Z12.redactie): een goede herschrijving kan op veel manieren,
+// en geen lijst met varianten dekt ze allemaal. Daarom hier alleen meerkeuze: in welke zin staat de fout (controle 2-1-2027).
+['Z11.formuleren','Z12.redactie'].forEach(id=>{ const ld=LD[id]; if(ld) delete ld.sab });

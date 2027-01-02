@@ -11,7 +11,10 @@ const items=new Map();
 for(const ld of ctx.LDS){ if(!/^Z\d+\./.test(ld.id)) continue; for(let s=1;s<=1500;s++){ let it; try{ it=ctx.maakItem(ld.id,{seed:s*31,vorm:'sab'}) }catch(e){continue} if(it&&it.sab&&it.sab.vrij){ const k=it.sab.stappen[it.sab.fout]; if(!items.has(k)) items.set(k,it.sab) } } }
 const goedGerekend=(sb,x)=>ctx.tekstGelijk(x,[sb.juist].concat(sb.alt||[]),{hoofd:false})||!!ctx.vrijHerschreven(x,sb);
 let fout=0, n=0;
-const zaak=(fz,goed,foutLijst)=>{ const sb=items.get(fz); if(!sb){ fout++; console.log('✗ item niet gevonden:',fz); return }
+// Z11.formuleren en Z12.redactie zijn sinds de controle van 2-1-2027 alleen meerkeuze: hun zinnen komen niet meer als typvraag
+const alleenMc=new Set(['Z11.formuleren','Z12.redactie'].flatMap(id=>((ctx.LDS.find(l=>l.id===id)||{}).pool||[]).map(q=>(q.zinnen||[])[q.fout]).filter(Boolean)));
+let mc=0;
+const zaak=(fz,goed,foutLijst)=>{ const sb=items.get(fz); if(!sb&&alleenMc.has(fz)){ mc++; return } if(!sb){ fout++; console.log('✗ item niet gevonden:',fz); return }
   for(const x of goed){ n++; if(!goedGerekend(sb,x)){ fout++; console.log('✗ moet goed |',x) } }
   for(const x of foutLijst){ n++; if(goedGerekend(sb,x)){ fout++; console.log('✗ moet fout |',x) } } };
 zaak('Meestal gaan we altijd met de auto.',['We gaan meestal met de auto.','Meestal gaan we met de auto.'],
