@@ -146,7 +146,7 @@ function vgEerst(o){
 function vgHussel(delen){ const r=RNG([...delen.join('')].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)); let h=r.shuffle(delen); if(h.every((d,i)=>d===delen[i])) h.push(h.shift()); return h }   // echt husselen; alleen de goede volgorde zelf niet tonen
 // uitleg bij een deel dat niet eerst komt: per soort tekst (keuring 23-12)
 const VG_RANG=['eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste'];
-const vgLater=(v,i)=>{ const q=String(v.vraag||''); const basis=/brief|e-mail/i.test(q)?'Een brief begint met de aanhef.':/alinea/i.test(q)?'Een alinea begint met de kernzin. Die noemt het onderwerp.':/verhaal/i.test(q)?'Een verhaal begint met wie, waar en wanneer.':'Wat moet er eerst gebeuren of staan?';
+const vgLater=(v,i)=>{ const q=String(v.vraag||''); const basis=/\bstappen\b/i.test(q)?'Wat moet je als eerste doen?':/brief|e-mail/i.test(q)?'Een brief begint met de aanhef.':/alinea/i.test(q)?'Een alinea begint met de kernzin. Die noemt het onderwerp.':/verhaal/i.test(q)?'Een verhaal begint met wie, waar en wanneer.':'Wat moet er eerst gebeuren of staan?';
   return `${basis} Dit deel komt pas als ${VG_RANG[i]||'later'}.` };   // per keuze anders: de plek van dit deel (keuring 23-12)
 function VG(def,regels){
   const pool=regels.map(x=>{ const [vraag,delen,ook]=x.split('|').map(y=>(y||'').trim()); return {vraag,delen:delen.split('#').map(y=>y.trim()),ook:ook?ook.replace(/^ook=/,'').split(';').map(o=>o.split(',').map(Number)):[]} });
