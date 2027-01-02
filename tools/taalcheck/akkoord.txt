@@ -472,6 +472,10 @@ MORFOLOGIK_RULE_NL_NL | Veiligbaar | -baar betekent "het kan". Veiligbaar bestaa
 MORFOLOGIK_RULE_NL_NL | Verbaasdt | Verbaasdt bestaat niet. Het is verbaasd, met een d.
 MORFOLOGIK_RULE_NL_NL | Verbaasdt | Verbaasdt bestaat niet. Hier schrijf je verbaast, met een t.
 MORFOLOGIK_RULE_NL_NL | Vijverlaan | Op donderdag 4 juli hield onze school de sportdag in het park aan de Vijverlaan. Ik deed mee met verspringen en ik werd tweede! Daar was ik superblij mee. Mijn 
+MORFOLOGIK_RULE_NL_NL | Vonko | Bekijk het filmpje. Je mag terugkijken. De stem zegt: met Vonko voel je je veel fitter. Wat klopt er niet aan de grafiek?
+MORFOLOGIK_RULE_NL_NL | Vonko | Dat je Vonko gaat kopen.
+MORFOLOGIK_RULE_NL_NL | Vonko | Er deden maar 20 mensen mee, en die werken allemaal bij Vonko.
+MORFOLOGIK_RULE_NL_NL | Vonko | Kijk naar de getallen: 7,1 zonder en 7,4 met Vonko.
 MORFOLOGIK_RULE_NL_NL | Vrijbaar | -baar betekent "het kan". Vrijbaar bestaat niet.
 MORFOLOGIK_RULE_NL_NL | Vrijig | Vrijig bestaat niet. -heid maakt een zelfstandig naamwoord.
 MORFOLOGIK_RULE_NL_NL | Weiniger | Weiniger bestaat niet. Weinig wordt minder.

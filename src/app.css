@@ -634,3 +634,4 @@ mark.spelfout{background:#ffd9a8;color:inherit;border-radius:3px;padding:0 1px}
 @media (max-width:420px){.vakje{width:28px;height:36px;font-size:19px}.otvast{font-size:19px}}
 .sabkies{display:grid;gap:8px;margin-top:10px}   /* verbetervraag: kiezen uit drie (27-12) */
 @media (max-width:360px){.vakjes{gap:3px}.vakje{width:24px;height:32px;font-size:17px}.otvast{font-size:17px}}   /* keuring 16 U1 */   /* na de 420px-regel */
+.figuur video.kijkfilm{display:block;width:100%;max-width:560px;height:auto;border-radius:12px;background:#000}
