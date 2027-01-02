@@ -45,6 +45,8 @@ jobs:
         run: node tools/getalwoordtest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
         run: node tools/meldgegeventest.js
+      - name: Meldtekst zonder losse spatie voor een leesteken
+        run: node tools/meldspatietest.js
       - name: Foute spellingkeuzes zijn geen bestaande woorden (OpenTaal-lijst)
         run: node tools/woordcheck.js
       - name: Goed antwoord is niet vaak het langste (lengtecheck, grens 40%)
@@ -94,6 +96,10 @@ jobs:
           POORT=8765 node tools/herstel11test.js
           POORT=8765 node tools/bezigproeftest.js
           POORT=8765 node tools/hervattest.js
+          POORT=8765 node tools/herstel2test.js
+          POORT=8765 node tools/controle2test.js
+          POORT=8765 node tools/tegentest.js
+          POORT=8765 node tools/koppeltest.js
           POORT=8765 node tools/vrijtekstest.js
           POORT=8765 node tools/stemreservetest.js
           node tools/apptest.js

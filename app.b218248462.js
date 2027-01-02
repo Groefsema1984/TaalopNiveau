@@ -183,14 +183,14 @@ function opnNaKoppelen() { if (!OPN_TERUG) return false; try { sessionStorage.re
 // knop "Alle vakken" (in de winkel-app en vanaf het startscherm, alleen op het beginscherm van het vak).
 // reclame: dit scherm is de voorpagina of het koopscherm van het vak (standaard: schermnaam 'voorpagina' of 'kopen').
 function opnKnop(scherm, reclame) {
-  if (opnTestStap(scherm)) return;
-  if (!OPN_SCHIL || typeof document === 'undefined' || !document.body) return;
-  if (OPN_KOPPELEN && scherm !== 'gezinKoppel') {
+  if (OPN_KOPPELEN && OPN_SCHIL && typeof document !== 'undefined' && document.body && scherm !== 'gezinKoppel') {   // eerst koppelen, ook na de proefles (Typen PR 113, tegencontrole 31)
     OPN_KOPPELEN = false;
     const al = typeof S !== 'undefined' && S && S.gezin;
     if (al && opnNaKoppelen()) return;   // al gekoppeld: meteen terug
     if (!al && typeof go === 'function') { setTimeout(() => go('gezinKoppel'), 0); return; }
   }
+  if (opnTestStap(scherm)) return;
+  if (!OPN_SCHIL || typeof document === 'undefined' || !document.body) return;
   if (OPN_SCHIL) {
     // de voorpagina en het koopscherm van een vak (met prijzen en aanmelden) horen niet in de winkel-app: terug naar alle vakken
     if (reclame === undefined ? (scherm === 'voorpagina' || scherm === 'kopen') : reclame) { location.replace(opnStartUrl()); return; }
@@ -217,7 +217,7 @@ function opnKnop(scherm, reclame) {
   opnSchermNu = scherm;
   opnSlimBalk();
   // Slimme Start: ronde klaar, maar het blok van 10 minuten loopt nog: verder in dit vak (zie opnSlimNaRonde)
-  if (scherm === 'uitslag' && typeof SES !== 'undefined' && SES && SES.soort === 'oefen') opnSlimNaRonde(document.querySelector('#app .kaart'), SES);
+  if (scherm === 'uitslag' && typeof SES !== 'undefined' && SES && SES.soort === 'oefen' && !SES.klaarVoorNu) opnSlimNaRonde(document.querySelector('#app .kaart'), SES);
 }
 // Klokje bovenaan (strook onder de kop) tijdens Slimme Start: hoeveel minuten nog, daarna terug naar alle vakken (of door naar deel 2).
 // Na de tijd is het klokje alleen klikbaar buiten een vraag (keuring 16 SR20); in een vraag maakt het kind die eerst af.
@@ -436,7 +436,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '23e7a847af';
+const BOUW = 'b218248462';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -468,7 +468,7 @@ const NIVEAUS = [
   {n:7,ref:'2F',titel:'Stevig 2F',                        sub:'Tekstsoorten, feit en mening, voorzetsels en verwijzingen'},
   {n:8,ref:'2F',titel:'Niveau 2F',                        sub:'Alle onderdelen van 2F door elkaar: eindniveau vmbo'},
   {n:9,ref:'2F → 3F',titel:'Op weg naar 3F',              sub:'Argumentatie, tekststructuren, formuleren en stijl'},
-  {n:10,ref:'3F',titel:'3F in aanloop',                   sub:'Betogen analyseren, verwarwoorden, zinsontleding'},
+  {n:10,ref:'3F',titel:'3F in aanloop',                   sub:'Betogen analyseren, woorden die je verwart, zinsontleding'},
   {n:11,ref:'3F',titel:'3F-eindniveau havo',              sub:'Samenvatten, drogredenen, publieksgericht schrijven'},
   {n:12,ref:'4F',titel:'4F-eindniveau vwo',               sub:'Complexe betogen, precisie, academisch taalgebruik'}
 ];
@@ -1644,7 +1644,7 @@ function foutenbank(it,res){
   if(it.bron==='herhaal'&&f&&!f.opgelost){
     const g=Object.assign({},f,{u:nu});
     if(res.goed&&(g.rij||0)>0&&g.dueT>nu){ S.fb[k]=g; return }   // nog niet aan de beurt (morgen): telt niet als extra keer goed (kwaliteitscontrole 1-1-2027)
-    if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu; if(g.zf) g.na=nu+ZF_NA_DAGEN*864e5 } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
+    if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu; if(g.zf) g.na=nu+ZF_NA_DAGEN*864e5; else if(S.ld){ const x=ldS(k), t=nu+3*864e5; if(!x.hd){ x.h=0; x.hd=t } else if(x.hd>t) x.hd=t } } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
     else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=gegevenVeilig(it,res); g.kz=gegevenKeuze(it,res); g.juist=res.juist; g.keer=(g.keer||1)+1 }
     g.geparkeerd=false; S.fb[k]=g; return;
   }
@@ -1671,8 +1671,8 @@ function succesItem(ctx,nietLd){
 }
 const fbOpen = () => Object.entries(S.fb).filter(([k,f])=>!f.opgelost&&LD[k]);
 const ZF_NA_DAGEN = 7;
-const fbNa = () => Object.entries(S.fb).filter(([k,f])=>f.opgelost&&f.na&&f.na<=Date.now()&&LD[k]);   // opgeloste Zeker-fouten waarvan de week om is
-const fbDue = () => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=Date.now())).concat(fbNa());
+const fbNa = (grens=Date.now()) => Object.entries(S.fb).filter(([k,f])=>f.opgelost&&f.na&&f.na<=grens&&LD[k]);   // opgeloste Zeker-fouten waarvan de week om is
+const fbDue = (grens=Date.now()) => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=grens)||(grens>Date.now()&&!f.dueT)).concat(fbNa(grens));   // met een grens later vandaag (Herhaal nu) telt een verse fout ook mee, net als in herhaalPlanning
 
 // ---------- welke vraag komt nu? ----------
 // ctx: {modus:'slim'|'domein'|'sub'|'ld'|'fouten', niv, dom, sub, ld, recent:[ldIds]}
@@ -1692,14 +1692,15 @@ function volgende(ctx){
     if(l.niv!==niv && !(ctx.modus==='slim'&&l.niv<niv)) return false;
     if(ctx.dom&&l.dom!==ctx.dom) return false; if(ctx.sub&&l.sub!==ctx.sub) return false; return true };
   // 1. foutenbank (Zeker én fout eerst)
-  const due=fbDue().filter(([k])=>inScope(k)).sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t));
+  const grens=ctx.modus==='herhaal'&&typeof dagEinde==='function'?dagEinde():Date.now();   // Herhaal nu: alles van vandaag, net als de knop
+  const due=fbDue(grens).filter(([k])=>inScope(k)).sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t));
   const kans = ctx.modus==='fouten'||ctx.modus==='herhaal'?1 : due.length&&due[0][1].zf?.6:.35;
   // herhaalvraag uit de foutenbank: geen tweeling van een vraag die net in de ronde was (keuring 16 R1, 24-12); anders het volgende leerdoel
   const fbItem=lijst=>{ for(const [k] of lijst.slice(0,4)) for(let p=0;p<3;p++){ const x=maakItem(k,{trede:3,vorm:LD[k].antw?'open':'mc',bron:'herhaal'}); if(!rondeTweeling(x)) return x } return null };
   if(due.length&&Math.random()<kans){ const x=fbItem(due); if(x) return x }
   if(ctx.modus==='fouten'){ const open=fbOpen().filter(([k,f])=>!(f.rij>0&&f.dueT>Date.now()&&recent.includes(k))).sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t)); if(open.length) return fbItem(open)||maakItem(open[0][0],{trede:3,vorm:LD[open[0][0]].antw?'open':'mc',bron:'herhaal'}); return null }
   // 1b. herhaalmomenten (gespreide herhaling van beheerste leerdoelen)
-  if(['slim','domein','herhaal'].includes(ctx.modus)){ const od=onderhoudDue().filter(([k])=>ctx.modus==='herhaal'||(LD[k].niv<=niv&&(!ctx.dom||LD[k].dom===ctx.dom)&&!recent.includes(k)));
+  if(['slim','domein','herhaal'].includes(ctx.modus)){ const od=onderhoudDue(grens).filter(([k])=>ctx.modus==='herhaal'||(LD[k].niv<=niv&&(!ctx.dom||LD[k].dom===ctx.dom)&&!recent.includes(k)));
     if(od.length&&(ctx.modus==='herhaal'||Math.random()<.3)) return maakItem(od[0][0],{trede:3,bron:'onderhoud'}); }
   if(ctx.modus==='herhaal') return null;
   if(ctx.modus==='ld') return itemVoor(ctx.ld);
@@ -2092,7 +2093,7 @@ function vgEerst(o){
 function vgHussel(delen){ const r=RNG([...delen.join('')].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)); let h=r.shuffle(delen); if(h.every((d,i)=>d===delen[i])) h.push(h.shift()); return h }   // echt husselen; alleen de goede volgorde zelf niet tonen
 // uitleg bij een deel dat niet eerst komt: per soort tekst (keuring 23-12)
 const VG_RANG=['eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste'];
-const vgLater=(v,i)=>{ const q=String(v.vraag||''); const basis=/brief|e-mail/i.test(q)?'Een brief begint met de aanhef.':/alinea/i.test(q)?'Een alinea begint met de kernzin. Die noemt het onderwerp.':/verhaal/i.test(q)?'Een verhaal begint met wie, waar en wanneer.':'Wat moet er eerst gebeuren of staan?';
+const vgLater=(v,i)=>{ const q=String(v.vraag||''); const basis=/\bstappen\b/i.test(q)?'Wat moet je als eerste doen?':/brief|e-mail/i.test(q)?'Een brief begint met de aanhef.':/alinea/i.test(q)?'Een alinea begint met de kernzin. Die noemt het onderwerp.':/verhaal/i.test(q)?'Een verhaal begint met wie, waar en wanneer.':'Wat moet er eerst gebeuren of staan?';
   return `${basis} Dit deel komt pas als ${VG_RANG[i]||'later'}.` };   // per keuze anders: de plek van dit deel (keuring 23-12)
 function VG(def,regels){
   const pool=regels.map(x=>{ const [vraag,delen,ook]=x.split('|').map(y=>(y||'').trim()); return {vraag,delen:delen.split('#').map(y=>y.trim()),ook:ook?ook.replace(/^ook=/,'').split(';').map(o=>o.split(',').map(Number)):[]} });
@@ -2589,9 +2590,10 @@ function printCertificaat(){
   el=document.createElement('div'); el.id='printcert';
   el.innerHTML=`<div class="pc-rand"><h1>Lettercertificaat</h1><p class="pc-kop">Deze letters heb ik geleerd:</p>${FEESTBLOKKEN.map(b=>`<p class="pc-rij">${b.nieuw.join('&nbsp;&nbsp;&nbsp;')}</p>`).join('')}
     <p class="pc-feest">🎉</p><p class="pc-lijn">Naam: ..............................................</p><p class="pc-lijn">Datum: ............................................</p><p class="pc-voet">Taal op Niveau</p></div>
-    <div class="pc-knoppen"><button class="knop" onclick="window.print()">Printen</button> <button class="knop zacht" onclick="document.getElementById('printcert').remove()">Sluiten</button></div>`;
-  document.body.appendChild(el);
+    <div class="pc-knoppen"><button class="knop" onclick="window.print()">Printen</button> <button class="knop zacht" onclick="sluitCertificaat()">Sluiten</button></div>`;
+  document.body.appendChild(el); document.body.classList.add('printcert-open');
 }
+function sluitCertificaat(){ const el=document.getElementById('printcert'); if(el) el.remove(); document.body.classList.remove('printcert-open') }
 BADGES.push({id:'letterfeest',e:'🎉',naam:'Letterfeest',uit:'Alle letters van groep 3 geleerd',test:letterFeest});
 
 // ===== Lezen: teksten met vragen per niveau (Niveau 1 t/m 12) =====
@@ -2817,7 +2819,7 @@ TEKST(9,{titel:'Waarom slapen tieners uit?',tekst:['Ouders klagen er al generati
  ['letterlijk','Hoeveel uur slaap hebben tieners gemiddeld nodig?','negen','zeven§Zeven uur is wat ze doordeweeks slapen.','acht','tien'],
  ['verbanden','Welk verband is er tussen "melatonine wordt later aangemaakt" en "ze worden pas laat moe"?','oorzaak en gevolg','tegenstelling','voorbeeld','doel§Let op het woord "daardoor".'],
  ['hoofdzaak','Welke functie heeft het voorbeeld van de Amerikaanse scholen?','Het laat zien dat later beginnen positieve effecten heeft.','Het laat zien dat Amerikaanse leerlingen luier zijn.§Daar zegt de tekst niets over.','Het weerlegt de biologische verklaring.','Het geeft een tegenargument.'],
- ['afleiden','Waarom is een later beginnende school in Nederland niet eenvoudig?','Andere dingen, zoals busroosters, passen erbij.','Nederlandse leerlingen slapen al genoeg.§Dat staat er niet.','Leraren willen helemaal niet later beginnen.','Het is bij wet verboden om later te beginnen.'],
+ ['afleiden','Waarom is een later beginnende school in Nederland niet eenvoudig?','Andere dingen, zoals busroosters en sporttrainingen, zijn op de schooltijden afgestemd.','Nederlandse leerlingen slapen al genoeg.§Dat staat er niet.','Leraren willen helemaal niet later beginnen.','Het is bij wet verboden om later te beginnen.'],
  ['kritisch','Welk tekstdoel heeft deze tekst vooral?','informeren','overtuigen§De schrijver legt vooral uit; er is geen duidelijk standpunt.','amuseren','een verhaal vertellen'],
  ['verbanden','"want het blauwe licht remt de aanmaak van melatonine nog verder." Wat geeft "want" hier aan?','een reden voor het advies','een tegenstelling met het advies','een gevolg van slaaptekort§Want geeft een reden.','een voorbeeld van blauw licht']]});
 
@@ -2930,7 +2932,9 @@ function wlWanneer(w){
 }
 // werkwoord (uitleggen: "vertellen hoe …") of zelfstandig naamwoord: de keuzes komen uit dezelfde soort
 const wlSoort=x=>/en$/.test(x.w)&&/^[a-zë]+en\b/.test(x.bet)?'ww':'zn';
-const WL_OOK={};   // andere goede woorden in de zinnen van de woordenlijn. Revolte niet: Franse en industriële revolutie zijn vaste namen, en een revolte is alleen een opstand (keuring 16, 1-1-2027)
+// [ander goed woord, stukje van de zin waarin het past] ('' = in alle zinnen van dat woord; controle 2-1-2027, tegen-3-goede-antwoorden)
+const WL_OOK={opsomming:[['overzicht','wat je meeneemt op kamp']],aardplaat:[['aardschol','']],molecuul:[['molecule','is te klein'],['molecule','water bestaat']],
+  marginaal:[['minuscuul','']],benadrukken:[['beklemtonen','']]};   // andere goede woorden in de zinnen van de woordenlijn. Revolte niet: Franse en industriële revolutie zijn vaste namen, en een revolte is alleen een opstand (keuring 16, 1-1-2027)
 const WL_WOORDEN=new Set();   // alle woorden uit de woordenlijnen: een rest na de beginletter die zelf een woord is (r + evolutie), telt niet als goed
 function WOORDENLIJN(niv,soort,regels){
   const lijst=regels.map(x=>{ const [w,bet,zin,vak]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,vak} });
@@ -2951,7 +2955,7 @@ function WOORDENLIJN(niv,soort,regels){
       const modus=ctx(e)&&r.f()<1/3?'gebruik':(r.ja()?'zin':'bet');
       if(modus==='gebruik') return {e,modus,z,goedZin:vol(r.pick(zs),e.w),f:ctx(e).fout.slice()};
       const n=modus==='zin'?'w':'bet';
-      const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).sort((a,b)=>(wlSoort(b)===wlSoort(e))-(wlSoort(a)===wlSoort(e))).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders uit dezelfde woordsoort (keuring 28-12), daarna uit hetzelfde vak
+      const ook=(WL_OOK[e.w]||[]).filter(o=>String(z).includes(o[1])).map(o=>o[0]); const f=[...new Set(r.shuffle(lijst.filter(x=>x!==e&&!ook.includes(x.w)&&!/Holocaust/.test(x.w))).sort((a,b)=>(b.vak===e.vak)-(a.vak===e.vak)).sort((a,b)=>(wlSoort(b)===wlSoort(e))-(wlSoort(a)===wlSoort(e))).map(x=>x[n]))].slice(0,3); return {e,modus,z,f} },   // afleiders uit dezelfde woordsoort (keuring 28-12), daarna uit hetzelfde vak
     vraag:v=>v.modus==='gebruik'?`In welke zin is <b>${esc(v.e.w)}</b> goed gebruikt?${vakTekst(v.e)}`
       :v.modus==='zin'?`Welk woord past op de open plek?${vakTekst(v.e)}<br><i>${gat(v.e,v.z)}</i>${/\s/.test(v.e.w)?'':`<br><i>Het woord heeft ${v.e.w.length} letters.</i>`}`:`Wat betekent <b>${esc(v.e.w)}</b>?${vakTekst(v.e)}<br><i>${esc(vol(v.z||v.e.zin,v.e.w))}</i>`,
     opties:v=>v.modus==='gebruik'
@@ -2962,7 +2966,7 @@ function WOORDENLIJN(niv,soort,regels){
         return [esc(b),false,x?`Dat is de betekenis van "${esc(x.w)}". "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`:`Dat is de betekenis van een ander woord. "${esc(v.e.w)}" betekent: ${esc(HB(v.e.bet))}.`,'woord'] })),
     antw:v=>v.e.w,
     // de beginletter staat er al: alleen de rest typen telt ook goed (scan 28-12, net als bij W*.context)
-    alt:v=>{ const w=v.e.w, z=zonderAccent(w), a=(WL_OOK[w]||[]).slice(); if(z!==w) a.push(z); if(!/\s/.test(w)&&w.length>=3){ const rest=w.slice(1).toLowerCase(); const woord=WL_WOORDEN.has(rest)||(typeof WS_ALLE!=='undefined'&&WS_ALLE.some(y=>y&&String(y.w).toLowerCase()===rest)); if(!woord){ a.push(w.slice(1)); if(z!==w) a.push(z.slice(1)) } } return a },
+    alt:v=>{ const w=v.e.w, z=zonderAccent(w), a=(WL_OOK[w]||[]).filter(o=>String(v.z||v.e.zin).includes(o[1])).map(o=>o[0]); if(z!==w) a.push(z); if(!/\s/.test(w)&&w.length>=3){ const rest=w.slice(1).toLowerCase(); const woord=WL_WOORDEN.has(rest)||(typeof WS_ALLE!=='undefined'&&WS_ALLE.some(y=>y&&String(y.w).toLowerCase()===rest)); if(!woord){ a.push(w.slice(1)); if(z!==w) a.push(z.slice(1)) } } return a },
     fouten:v=>lijst.filter(x=>x!==v.e).map(x=>[x.w,`"${x.w}" betekent: ${HB(x.bet)}. Hier past een woord met deze betekenis: ${HB(v.e.bet)}.`,'woord']),
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:[v.e].concat(r.shuffle(lijst.filter(x=>x!==v.e&&(v.e.vak==='geschiedenis'||!/Holocaust/.test(x.w)))).slice(0,3)).map(x=>[esc(x.w),esc(x.bet)])}),
     goedUitleg:v=>`<b>${esc(v.e.w)}</b> betekent:<br>${esc(v.e.bet)}. ${wlWanneer(v.e.w)}`});
@@ -5291,7 +5295,7 @@ woordenschat(4,[
  'gebied|een stuk land of een deel van de wereld|In dit ~ leven veel herten.||',
  'belangrijk|het doet er veel toe|Het is ~ om goed te slapen.||onbelangrijk',
  'uitleg|de woorden waarmee iemand laat begrijpen hoe iets zit|Na de ~ van de meester snapte ik het.||',
- 'overzicht|alles op een rijtje, zodat je het geheel ziet|Maak een ~ van wat je nodig hebt.||',
+ 'overzicht|alles op een rijtje, zodat je het geheel ziet|Maak een ~ van wat je nodig hebt.|||opsomming',
  'stijgen|omhoog gaan|Het vliegtuig begint te ~.||dalen',
  'afnemen|minder worden|De pijn zal snel ~.|verminderen|toenemen',
  'eigenwijs|altijd denken dat je het zelf beter weet|Mijn broertje is ~ en luistert nooit naar goede raad.|||eigenzinnig',
@@ -5354,7 +5358,7 @@ woordenschat(7,[
  'essentieel|heel belangrijk, je kunt niet zonder|Slaap is ~ voor je gezondheid.|wezenlijk|bijkomstig',
  'frequent|vaak|Hij komt ~ te laat.|vaak|zelden',
  'prioriteit|wat het eerst of het meest aandacht krijgt|Mijn ~ is nu het leren voor de toets.||',
- 'globaal|in grote lijnen, niet precies|Lees de tekst eerst ~ door.||nauwkeurig',
+ 'globaal|in grote lijnen, niet precies|Lees de tekst eerst ~ door: alleen de kopjes en de eerste zinnen.||nauwkeurig',
  'motief|de reden waarom iemand iets doet|Wat was het ~ van de dader?|beweegreden|',
  'context|de situatie of de tekst eromheen|Je begrijpt een woord vaak beter als je de ~ leest.|verband|',
  'overbodig|niet nodig|Die laatste zin in je tekst is ~.||noodzakelijk',
@@ -5400,8 +5404,8 @@ woordenschat(9,[
  'ambigu|op meer manieren uit te leggen|De zin is ~: wie had de verrekijker?|dubbelzinnig|eenduidig',
  'premisse|een uitgangspunt waarop een redenering is gebouwd|Hij bouwt zijn betoog op de ~ dat iedereen gelijke kansen verdient.|vooronderstelling|',
  'paradox|iets wat tegenstrijdig lijkt, maar toch waar kan zijn|Het is een ~: hoe meer keuze, hoe moeilijker het kiezen wordt.||',
- 'efficiënt|zonder verspilling van tijd of moeite|Ze werkt heel ~.|doelmatig|inefficiënt',
- 'marginaal|heel klein, bijna niet van belang|Het verschil is ~.|gering|aanzienlijk|minimaal,miniem',
+ 'efficiënt|zonder verspilling van tijd of moeite|Ze werkt heel ~: ze verspilt geen tijd.|doelmatig|inefficiënt',
+ 'marginaal|heel klein, bijna niet van belang|Het verschil is ~.|gering|aanzienlijk|minimaal,miniem,minuscuul',
  'fenomeen|een verschijnsel|Het noorderlicht is een prachtig ~.|verschijnsel|',
  'stelling|een bewering waarover je kunt discussiëren|De ~ luidt: huiswerk moet worden afgeschaft.||',
  'legitiem|terecht, met een goede reden toegestaan|Zijn vraag is volkomen ~.|gerechtvaardigd|',
@@ -5429,7 +5433,7 @@ woordenschat(10,[
  'autonomie|zelfstandigheid, zelf mogen beslissen|Jongeren willen meer ~.|zelfstandigheid|afhankelijkheid',
  'retoriek|de kunst van overtuigend spreken of schrijven|De politicus gebruikte veel ~ in zijn toespraak.||',
  'evident|overduidelijk|Het is ~ dat de oplossing niet werkt.|duidelijk|twijfelachtig',
- 'compromis|een oplossing waarbij beide partijen iets toegeven|Na lang praten sloten ze een ~.||',
+ 'compromis|een oplossing waarbij beide partijen iets toegeven|Na lang praten sloten ze een ~.|||convenant',
  'tolerant|verdraagzaam, anderen in hun waarde laten|Een samenleving die ~ is, accepteert verschillen.|verdraagzaam|intolerant',
  'prognose|een voorspelling op basis van gegevens|De ~ voor het weekend is zonnig.|voorspelling|',
 ]);
@@ -5468,7 +5472,7 @@ woordenschat(12,[
  'falsificatie|het weerleggen van een bewering met een tegenvoorbeeld|Eén zwarte zwaan is genoeg voor ~ van de bewering dat alle zwanen wit zijn.|weerlegging|',
  'ambiguïteit|meerduidigheid, op meer manieren op te vatten|De ~ van de wettekst leidde tot rechtszaken.|dubbelzinnigheid|eenduidigheid',
  'relativisme|de opvatting dat waarheid of moraal afhankelijk is van situatie of cultuur|Volgens het ~ bestaat er geen absolute waarheid.||',
- 'impliceren|als gevolg of betekenis met zich meebrengen|Wat wil je daarmee ~?|inhouden|',
+ 'impliceren|als gevolg of betekenis met zich meebrengen|Wat wil je daarmee ~?|inhouden||insinueren',
  'anachronisme|iets wat niet past in de tijd waarin het geplaatst is|Een smartphone in een film over de middeleeuwen is een ~.||',
  'pejoratief|met een ongunstige, negatieve bijbetekenis|"Bemoeial" is een ~ woord.|ongunstig|',
  'hiërarchie|een rangorde van hoog naar laag|In het leger is een strenge ~.|rangorde|',
@@ -6406,19 +6410,19 @@ VG(Z_('Z2.zinsbouw',2,'zinsbouw','Zinnen in de goede volgorde','Lees eerst alle 
  'Zet de woorden in de goede volgorde.|De # hond # rent # door # het # park.',
  'Zet de woorden in de goede volgorde.|Kun # jij # goed # zwemmen?']);
 P(Z_('Z2.lidwoord',2,'woordsoorten','De of het?','Voor een naamwoord staat de, het of een. Een verkleinwoord is altijd een het-woord: het huisje. Meervoud is altijd de: de huizen.',{flits:true,tag:'woordsoort'}),[
- 'Welk woord past? ___ huis is groot.|Het|De§Huis is een het-woord.|Een§Een zegt niet welk huis.',
- 'Welk woord past? ___ tafel is rond.|De|Het§Tafel is een de-woord.|Dat§Tafel is een de-woord. Dus: die tafel.',
- 'Welk woord past? ___ boompje groeit.|Het|De§Een verkleinwoord is altijd een het-woord.|Des§Des gebruik je bijna nooit meer. Bij een woord op -je hoort het.',
- 'Welk woord past? ___ kinderen spelen.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
- 'Welk woord past? ___ paard eet hooi.|Het|De§Paard is een het-woord.|Die§Paard is een het-woord. Dus: dat paard.',
- 'Welk woord past? ___ appel is rood.|De|Het§Appel is een de-woord.|Des§Des gebruik je bijna nooit meer. Bij appel hoort de.',
- 'Welk woord past? ___ meisje lacht.|Het|De§Meisje is een verkleinwoord: het.|Die§Meisje is een het-woord. Dus: dat meisje.',
- 'Welk woord past? ___ boeken liggen op tafel.|De|Het§Meervoud is altijd de.|Een§Een gebruik je bij één ding. Boeken zijn er meer.',
- 'Welk woord past? ___ fiets staat buiten.|De|Het§Fiets is een de-woord.|Dat§Fiets is een de-woord. Dus: die fiets.',
- 'Welk woord past? ___ konijntje slaapt.|Het|De§Een verkleinwoord is altijd een het-woord.|Die§Konijntje is een het-woord: dat konijntje.',
- 'Welk woord past? ___ boek ligt op tafel.|Het|De§Boek is een het-woord.|Die§Boek is een het-woord. Dus: dat boek.',
- 'Welk woord past? ___ schoenen zijn nat.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
- 'Welk woord past? ___ water is koud.|Het|De§Water is een het-woord.|Die§Water is een het-woord: dat water.',
+ 'De of het? ___ huis is groot.|Het|De§Huis is een het-woord.|Een§Een zegt niet welk huis.',
+ 'De of het? ___ tafel is rond.|De|Het§Tafel is een de-woord.|Dat§Tafel is een de-woord. Dus: die tafel.',
+ 'De of het? ___ boompje groeit.|Het|De§Een verkleinwoord is altijd een het-woord.|Des§Des gebruik je bijna nooit meer. Bij een woord op -je hoort het.',
+ 'De of het? ___ kinderen spelen.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
+ 'De of het? ___ paard eet hooi.|Het|De§Paard is een het-woord.|Die§Paard is een het-woord. Dus: dat paard.',
+ 'De of het? ___ appel is rood.|De|Het§Appel is een de-woord.|Des§Des gebruik je bijna nooit meer. Bij appel hoort de.',
+ 'De of het? ___ meisje lacht.|Het|De§Meisje is een verkleinwoord: het.|Die§Meisje is een het-woord. Dus: dat meisje.',
+ 'De of het? ___ boeken liggen op tafel.|De|Het§Meervoud is altijd de.|Een§Een gebruik je bij één ding. Boeken zijn er meer.',
+ 'De of het? ___ fiets staat buiten.|De|Het§Fiets is een de-woord.|Dat§Fiets is een de-woord. Dus: die fiets.',
+ 'De of het? ___ konijntje slaapt.|Het|De§Een verkleinwoord is altijd een het-woord.|Die§Konijntje is een het-woord: dat konijntje.',
+ 'De of het? ___ boek ligt op tafel.|Het|De§Boek is een het-woord.|Die§Boek is een het-woord. Dus: dat boek.',
+ 'De of het? ___ schoenen zijn nat.|De|Het§Meervoud is altijd de.|Een§Bij meervoud kan geen "een".',
+ 'De of het? ___ water is koud.|Het|De§Water is een het-woord.|Die§Water is een het-woord: dat water.',
  'uitleg:Verkleinwoord: het. Meervoud: de. De rest leer je door veel te lezen.']);
 T(Z_('Z2.werkwoord',2,'woordsoorten','Tik het werkwoord aan','Een werkwoord zegt wat iemand doet of is. Je zet er "ik" voor: ik loop.',{tag:'woordsoort'}),[
  'Tik het werkwoord aan.|De hond *rent* in de tuin.|Rennen is iets wat je doet.','Tik het werkwoord aan.|Ik *drink* melk.|Drinken is iets wat je doet.',
@@ -6482,14 +6486,14 @@ ZD(Z_('Z4.onderwerp',4,'zinsdelen','Het onderwerp vinden',ZINSDEEL_UITLEG.o,{fli
  '[bb:Op zaterdag] [pv:gaan] [o:wij] [bb:naar de markt].','[o:Het meisje met de rode jas] [pv:zwaait] [bb:naar ons].','[o:De kinderen van groep zes] [pv:maken] [lv:een musical].','[bb:Gisteren] [pv:won] [o:ons team] [lv:de wedstrijd].']);
 T(Z_('Z4.woordsoorten',4,'woordsoorten','Lidwoord, zelfstandig naamwoord of bijvoeglijk naamwoord','Lidwoorden: de, het, een. Een zelfstandig naamwoord is een mens, dier, ding of begrip. Je zet er de of het voor. Een bijvoeglijk naamwoord zegt hoe iets is.',{tag:'woordsoort'}),[
  'Tik het lidwoord aan.|*Het* konijn eet wortels.|Het lidwoord in deze zin is "Het". Konijn is een zelfstandig naamwoord.','Tik het zelfstandig naamwoord aan.|Mijn *vriendin* is lief.|Je kunt zeggen: de vriendin.','Tik het bijvoeglijk naamwoord aan.|We hebben een *gezellig* feest.|Gezellig zegt hoe het feest is.',
- 'Tik het zelfstandig naamwoord aan.|De *vrijheid* is belangrijk.|Ook een begrip is een zelfstandig naamwoord: de vrijheid.','Tik het lidwoord aan.|Ik zie *een* vogel.|Een is een lidwoord.','Tik het bijvoeglijk naamwoord aan.|De taart is *lekker*.|Lekker zegt hoe de taart is.',
+ 'Tik het zelfstandig naamwoord aan.|De *vrijheid* is belangrijk.|Ook een begrip is een zelfstandig naamwoord: de vrijheid.','Tik het lidwoord aan.|Ik zie *een* vogel.|Het woord "een" is een lidwoord.','Tik het bijvoeglijk naamwoord aan.|De taart is *lekker*.|Lekker zegt hoe de taart is.',
  'Tik het zelfstandig naamwoord aan.|Ze heeft veel *verdriet*.|Ook een gevoel is een zelfstandig naamwoord: het verdriet.','Tik het bijvoeglijk naamwoord aan.|Dat is een *moeilijke* som.|Moeilijk zegt hoe de som is.']);
 VG(Z_('Z4.brief',4,'schrijven','Een brief of e-mail opbouwen','Een brief heeft een vaste opbouw. Eerst de aanhef (Beste …) en de inleiding: waarom schrijf je? Dan de kern: wat wil je vragen? Dan het slot en een groet met je naam.'),[
  'Zet de delen van de e-mail in de goede volgorde.|Beste juf Sanne, # Ik schrijf u omdat ik ziek ben. # Ik heb koorts en moet in bed blijven. # Wilt u mijn huiswerk aan mijn broer geven? # Groetjes, Aya',
  'Zet de delen van de brief in de goede volgorde.|Lieve opa, # Bedankt voor het mooie cadeau! # Ik heb de puzzel meteen gemaakt. # Komt u snel weer langs? # Veel liefs, Sem',
  'Zet de delen van de e-mail in de goede volgorde.|Beste meneer De Boer, # Wij willen graag een rondleiding op uw boerderij. # We zijn met 25 kinderen uit groep 6. # Kan dat op vrijdag 12 juni? # Met vriendelijke groet, Groep 6 van De Regenboog|ook=0,2,1,3,4',
  'Zet de delen van de e-mail in de goede volgorde.|Beste meester Ruud, # Ik mail u over mijn werkstuk over vulkanen. # Ik kan geen goede boeken vinden in de bibliotheek. # Mag ik ook informatie van een website gebruiken? # Groetjes, Luuk',
- 'Zet de delen van de brief in de goede volgorde.|Beste mevrouw Jansen, # Ik wil graag uw hond uitlaten. # Ik ben elf jaar en ik ben dol op honden. # Kunt u mij laten weten of dat mag? # Met vriendelijke groet, Fleur',
+ 'Zet de delen van de brief in de goede volgorde.|Beste mevrouw Jansen, # Ik wil graag uw hond uitlaten. # Ik ben elf jaar en ik ben dol op honden. # Kunt u mij laten weten of dat mag? # Met vriendelijke groet, Fleur|ook=0,2,1,3,4',
  'Zet de delen van de e-mail in de goede volgorde.|Beste juf Mirjam, # Morgen ben ik er niet. # Ik ga namelijk naar de tandarts. # Wilt u mij zeggen welk huiswerk ik moet maken? # Groetjes, Bilal']);
 P(Z_('Z4.verbinden',4,'formuleren','Signaalwoorden in je eigen tekst','Signaalwoorden laten zien hoe zinnen verbonden zijn. Daarom is gevolg en omdat is reden. Maar is tegenstelling, ook is opsomming. Eerst en daarna gaan over tijd.',{tag:'verband'}),[
  'Welk woord past? <i>Het regende hard. ___ bleven we binnen.</i>|Daarom|Omdat§Omdat geeft een reden; hier volgt een gevolg.|Maar§Er is geen tegenstelling.|Bijvoorbeeld§Bijvoorbeeld geeft een voorbeeld. Hier komt een gevolg: daarom.',
@@ -6729,9 +6733,9 @@ P(Z_('Z11.zinsbouw',11,'zinsbouw','Bedrijvend en lijdend, nominalisaties','Een l
  'Welke zin is het helderst?|We moeten het afval beter scheiden.|Er dient te worden gezorgd voor betere afvalscheiding.§Lijdend en een nominalisatie: wie moet wat doen?|Het beter scheiden van afval moet gebeuren.§Omslachtig. Zeg wie wat moet doen.|Afvalscheiding dient verbeterd gedaan te worden.§Verbeterd gedaan te worden klopt niet.',
  'uitleg:Schrijf bedrijvend en met werkwoorden; gebruik lijdend alleen als de handelende persoon er niet toe doet.']);
 V3(Z_('Z11.schrijven',11,'schrijven','Beschouwen en concluderen op 3F-niveau','In een beschouwing belicht je een onderwerp van meerdere kanten en kom je tot een afgewogen conclusie. Je gebruikt bronnen, nuanceert en laat de lezer zien hoe je tot je oordeel komt.'),[
- 'Welke conclusie past bij een beschouwing over kunstmatige intelligentie in het onderwijs?|AI kan leerlingen gericht ondersteunen, maar vraagt om duidelijke afspraken over gebruik en controle. Scholen doen er goed aan om AI-vaardigheden expliciet te onderwijzen.|AI is de toekomst en kan leerlingen goed helpen, dus scholen moeten het zo snel mogelijk overal gaan gebruiken, ook bij toetsen en bij het huiswerk.§Deze conclusie is niet afgewogen: de nadelen en de afspraken ontbreken.|AI is gevaarlijk en moet verboden worden, want leerlingen gaan dan alleen nog maar spieken.|Een afgewogen conclusie noemt voor- en nadelen.;Ze geeft een onderbouwd oordeel of advies.;Geen ongenuanceerde of eenzijdige uitspraak.',
- 'Welke alinea is het best opgebouwd?|Een eerste voordeel van deeltijdwerk is de betere balans tussen werk en privé. Uit cijfers van het CBS blijkt dat deeltijders minder vaak burn-outklachten hebben. Dit draagt bij aan een gezondere beroepsbevolking.|Deeltijdwerk heeft voordelen. Zo hebben deeltijders minder vaak een burn-out. Ook is er meer tijd voor hobby\'s en familie, en dat vinden veel mensen fijn. Werkgevers zijn er soms minder blij mee.§De alinea springt van het ene punt naar het andere en noemt geen bron.|Mijn moeder werkt in deeltijd en dat vindt ze fijn, maar mijn tante niet, en zij werkt bij een bank in Utrecht.|Kernzin, onderbouwing met bron, en een afronding.;De alinea gaat over één gedachte.;Persoonlijke anekdotes zijn geen bewijs.',
- 'Welke bronvermelding is volgens de regels?|Volgens het Centraal Bureau voor de Statistiek (2024) woont een op de vijf jongeren nog thuis na hun 30e.|Ik heb ergens op internet gelezen dat best veel jongeren na hun dertigste nog thuis wonen.§De bron is onduidelijk: noem wie het heeft onderzocht en wanneer.|Iedereen weet dat jongeren langer thuis wonen (internet).|Noem de bron en het jaar.;De informatie is concreet en controleerbaar.;"Internet" of "ergens" is geen bron.',
+ 'Schrijf een afgewogen conclusie bij een beschouwing over kunstmatige intelligentie in het onderwijs.|AI kan leerlingen gericht ondersteunen, maar vraagt om duidelijke afspraken over gebruik en controle. Scholen doen er goed aan om AI-vaardigheden expliciet te onderwijzen.|AI is de toekomst en kan leerlingen goed helpen, dus scholen moeten het zo snel mogelijk overal gaan gebruiken, ook bij toetsen en bij het huiswerk.§Deze conclusie is niet afgewogen: de nadelen en de afspraken ontbreken.|AI is gevaarlijk en moet verboden worden, want leerlingen gaan dan alleen nog maar spieken.|Een afgewogen conclusie noemt voor- en nadelen.;Ze geeft een onderbouwd oordeel of advies.;Geen ongenuanceerde of eenzijdige uitspraak.',
+ 'Schrijf een alinea over een voordeel van deeltijdwerk. Begin met een kernzin en onderbouw die met een bron.|Een eerste voordeel van deeltijdwerk is de betere balans tussen werk en privé. Uit cijfers van het CBS blijkt dat deeltijders minder vaak burn-outklachten hebben. Dit draagt bij aan een gezondere beroepsbevolking.|Deeltijdwerk heeft voordelen. Zo hebben deeltijders minder vaak een burn-out. Ook is er meer tijd voor hobby\'s en familie, en dat vinden veel mensen fijn. Werkgevers zijn er soms minder blij mee.§De alinea springt van het ene punt naar het andere en noemt geen bron.|Mijn moeder werkt in deeltijd en dat vindt ze fijn, maar mijn tante niet, en zij werkt bij een bank in Utrecht.|Kernzin, onderbouwing met bron, en een afronding.;De alinea gaat over één gedachte.;Persoonlijke anekdotes zijn geen bewijs.',
+ 'Schrijf een zin met een bron over jongeren die na hun dertigste nog thuis wonen.|Volgens het Centraal Bureau voor de Statistiek (2024) woont een op de vijf jongeren nog thuis na hun 30e.|Ik heb ergens op internet gelezen dat best veel jongeren na hun dertigste nog thuis wonen.§De bron is onduidelijk: noem wie het heeft onderzocht en wanneer.|Iedereen weet dat jongeren langer thuis wonen (internet).|Noem de bron en het jaar.;De informatie is concreet en controleerbaar.;"Internet" of "ergens" is geen bron.',
  'Schrijf een afgewogen conclusie bij een beschouwing over cameratoezicht.|Cameratoezicht kan de veiligheid op specifieke plekken vergroten, maar het effect is beperkt en de inbreuk op de privacy aanzienlijk; gericht en tijdelijk gebruik lijkt daarom het meest verantwoord.|Cameratoezicht heeft voor- en nadelen. Het kan de veiligheid vergroten, maar het is ook slecht voor de privacy. Iedereen moet daar zelf maar een mening over vormen.§Je noemt voor- en nadelen, maar je weegt ze niet tegen elkaar af.|Camera\'s zijn eng en moeten weg.|Een beschouwing weegt beide kanten.;Kom tot een oordeel dat uit de afweging volgt.;"Er zijn voor- en nadelen" is geen conclusie.',
  'Verwerk een bron correct in je tekst.|Volgens het CBS (2024) heeft ruim een kwart van de jongeren last van slaapproblemen.|Ruim een kwart van de jongeren heeft slaapproblemen.§De bron ontbreekt.|Ik las een keer ergens op internet dat heel veel jongeren slecht slapen.§De bron is niet te controleren, en "heel veel" is vaag.|Noem de bron en het jaar.;Geef het gegeven precies weer.;"Ergens op internet" is geen bron.',
  'Nuanceer de bewering: "Sociale media maken jongeren ongelukkig."|Intensief gebruik van sociale media gaat bij een deel van de jongeren samen met minder welbevinden, al is niet duidelijk wat oorzaak en gevolg is.|Sociale media maken sommige jongeren ongelukkig, vooral als ze er elke dag vele uren achter elkaar mee bezig zijn op hun telefoon.§Je zwakt het af, maar je zegt nog steeds dat sociale media de oorzaak zijn.|Sociale media zijn slecht voor iedereen.|Maak duidelijk voor wie en wanneer iets geldt.;Onderscheid samenhang van oorzaak.;Vermijd generalisaties.',
@@ -7089,7 +7093,7 @@ P({id:'W9.gevoelswaarde',niv:9,dom:'W',sub:'relaties',naam:'Gevoelswaarde: posit
 ]);
 P({id:'W10.verwar',niv:10,dom:'W',sub:'context',naam:'Verwarwoorden op 3F-niveau',
   uitleg:'Let op woorden die op elkaar lijken:<br>impliceren (iets volgt eruit) en insinueren (iets negatiefs suggereren)<br>adequaat (passend, voldoende) en accuraat (nauwkeurig)<br>respectievelijk (in die volgorde) en respectief<br>eventueel (misschien) en uiteindelijk (ten slotte)<br>evident (overduidelijk) en eminent (uitstekend)'},[
- 'Kies het goede woord: "Met die gemene opmerking ___ je, zonder bewijs, dat ik heb gespiekt."|insinueert|interpreteert§Interpreteren is uitleggen wat iets betekent. Hier wordt iemand gemeen iets verweten zonder bewijs: insinueren.|illustreert§Illustreren is iets laten zien met een voorbeeld. Insinueren is iets beweren zonder het direct te zeggen.',
+ 'Kies het goede woord: "Met die gemene opmerking ___ hij, zonder bewijs, dat ik heb gespiekt."|insinueert|interpreteert§Interpreteren is uitleggen wat iets betekent. Hier wordt iemand gemeen iets verweten zonder bewijs: insinueren.|illustreert§Illustreren is iets laten zien met een voorbeeld. Insinueren is iets beweren zonder het direct te zeggen.',
  'Kies het goede woord: "Meer werk ___ minder vrije tijd."|impliceert|insinueert§Insinueren is iets negatiefs suggereren over iemand.|implementeert§Implementeren is iets invoeren. Impliceren is: het betekent ook.',
  'Kies het goede woord: "De metingen moeten heel ___ zijn: tot op de millimeter."|accuraat|adequaat§Adequaat = passend, voldoende.|actueel§Actueel betekent van nu. Heel precies is accuraat.',
  'Kies het goede woord: "De gemeente reageerde ___ op de klacht: snel en passend."|adequaat|accuraat§Accuraat betekent nauwkeurig, niet passend.|abstract§Abstract betekent niet tastbaar. Passend is adequaat.',
@@ -7227,7 +7231,7 @@ P({id:'S9.hoofdletters',niv:9,dom:'S',sub:'leestekens',naam:'Hoofdletters: talen
  'Welke zin is goed?|Hij woont in Noord-Brabant.|Hij woont in Noord-brabant.§Bij aardrijkskundige namen met een koppelteken: beide delen een hoofdletter.|Hij woont in noord-Brabant.§Noord-Brabant is een naam: Noord krijgt ook een hoofdletter.',
  'Welke zin is goed?|Mijn verjaardag is op dinsdag 4 mei.|Mijn verjaardag is op Dinsdag 4 Mei.§Dagen en maanden: kleine letter.|Mijn verjaardag is op dinsdag 4 Mei.§Maanden schrijf je met een kleine letter: mei.',
 ]);
-P({id:'S10.notatie',niv:10,dom:'S',sub:'leestekens',naam:'Getallen, data, bedragen en eenheden noteren',tag:'hoofdletter',alt:v=>[String(v.goed).replace(/(\d)\.(\d\d)\b/,'$1:$2')],
+P({id:'S10.notatie',niv:10,dom:'S',sub:'leestekens',naam:'Getallen, data, bedragen en eenheden noteren',tag:'hoofdletter',alt:v=>{ const g=String(v.goed); return [g.replace(/(\d)\.(\d\d)\b/,'$1:$2'),g.replace(/(\d)\.(\d{3})\b/,'$1 $2'),g.replace(/(\d) procent\b/,'$1%'),g.replace(/(\d) procent\b/,'$1 %')].filter(x=>x!==g) },   // 12% en 35 000 staan zo ook in de uitleg (controle 2-1-2027)
   uitleg:'Bedragen: € 12,50 (met spatie, komma voor de centen). Grote getallen: 12.500 of 12 500. Data: 3 maart 2025 of 03-03-2025. Tijd: 14.30 uur of 14:30 uur. Percentages: 12% of 12 procent. Rangtelwoorden: 1e of 1ste, in tekst liever eerste. In lopende tekst getallen tot twintig en ronde getallen meestal in letters.'},[
  'Welke notatie van een bedrag is correct?|€ 12,50|€12.50§In het Nederlands gebruik je een komma voor de centen.|12,50€§Het euroteken staat vóór het bedrag, met een spatie.|€ 12.50,-§Een punt in plaats van een komma is Engels, en ,- komt er niet achter.',
  'Welke zin is correct?|De les begint om 14.30 uur.|De les begint om 14,30 uur.§Bij tijden een punt of dubbele punt, geen komma.|De les begint om 14u30.§14u30 is Vlaams. In Nederland schrijf je 14.30 uur.|De les begint om 14.30u.§Uur schrijf je voluit en zonder punt.',
@@ -7679,8 +7683,8 @@ SCHEMA(11,'Data in betogen en rapporten beoordelen',[
 SCHEMA(12,'Tabellen en grafieken in wetenschappelijke teksten',[
  {titel:'Resultaten van een experiment: leesbegrip na lezen op papier of scherm',html:tabel(['Conditie','n','Gem. score (0–20)','Standaardafwijking'],[['papier','118','14,2','2,9'],['scherm','121','13,1','3,4']],'Gerandomiseerd experiment; verschil significant (p < 0,05). Effectgrootte d = 0,35. Teksten van ca. 1.500 woorden.'),vragen:[
   'Wat betekent ‘gerandomiseerd’ hier?|De deelnemers zijn door het lot verdeeld over papier en scherm.|De teksten waren willekeurig gekozen uit een grote verzameling.§Het gaat om de verdeling van de deelnemers, niet van de teksten.|De scores zijn afgerond op hele getallen.§Afronden is iets anders. Kijk wie in welke groep kwam.|Iedereen deed beide condities: eerst papier en daarna scherm.§De twee groepen hebben elk een eigen n. Iedereen deed één conditie.|uitleg:Random betekent willekeurig. Het lot bepaalt in welke groep iemand komt, zodat de groepen vergelijkbaar zijn.','Hoe moet je een effectgrootte van 0,35 interpreteren?|als een klein tot middelgroot effect|als een enorm effect§0,35 geldt als klein tot middelgroot.|als geen effect§0,35 is wel een effect, al is het niet groot.|als bewijs dat schermen schadelijk zijn§Een lagere score bij één toets bewijst geen schade.|uitleg:Bij effectgrootte d geldt: 0,2 is klein, 0,5 middelgroot en 0,8 groot. 0,35 ligt tussen klein en middelgroot.','Welke generalisatie gaat te ver?|Lezen op een scherm is altijd slechter voor het begrip.|Bij teksten van zo’n 1.500 woorden scoorden papierlezers gemiddeld hoger.§Dat blijft binnen het onderzoek. Het gaat niet te ver.|Het verschil is statistisch significant.§Dat staat in het bijschrift. Het gaat niet te ver.|De groepen waren ongeveer even groot.§118 en 121 zijn ongeveer even groot. Dat klopt.|uitleg:Het onderzoek ging over teksten van zo’n 1.500 woorden. Het woord altijd gaat verder dan wat er gemeten is.','Wat zegt de grotere standaardafwijking bij ‘scherm’?|De scores liepen bij schermlezers verder uiteen.|Schermlezers scoorden gemiddeld hoger dan papierlezers.§Het gemiddelde is 13,1 tegen 14,2. Dat is lager.|Er deden meer schermlezers dan papierlezers mee.§Dat zegt n, niet de standaardafwijking.|De meting bij schermlezers was onbetrouwbaar.§Spreiding zegt niet dat de meting fout was.|uitleg:De standaardafwijking zegt hoe ver de scores rond het gemiddelde liggen. Hoe groter, hoe meer spreiding.']},
- {titel:'Grafiekbeschrijving in een artikel',html:'<p>“Figuur 2 toont de gemiddelde temperatuur in De Bilt (1900–2020). Tot 1980 schommelt de lijn rond 9,3 °C; daarna stijgt zij vrijwel onafgebroken tot 11,1 °C in 2020. De trendlijn over 1980–2020 heeft een helling van 0,4 °C per decennium.”</p>',vragen:[
-  'Hoeveel graden steeg de temperatuur ongeveer tussen 1980 en 2020?|ongeveer 1,8 °C|ongeveer 0,4 °C§Dat is de stijging per tien jaar.|ongeveer 11 °C§11,1 °C is de temperatuur in 2020, geen stijging.|ongeveer 9 °C§9,3 °C is de temperatuur, geen stijging.|uitleg:Rond 1980 was het 9,3 °C en in 2020 11,1 °C. 11,1 min 9,3 is 1,8 °C.','Wat betekent ‘een helling van 0,4 °C per decennium’?|De temperatuur stijgt gemiddeld 0,4 graad per tien jaar.|Elk jaar wordt het 0,4 graad warmer.§Een decennium is tien jaar, geen jaar.|De grafiek loopt onder een hoek van 0,4 graden.§Helling gaat hier over stijging, niet over een hoek.|De meting is 0,4 graad onnauwkeurig.§Het gaat om de stijging, niet om een meetfout.|uitleg:Een decennium is tien jaar. De helling is de gemiddelde stijging in die tijd.','Wat is de functie van het woord ‘schommelt’?|Het geeft aan dat er tot 1980 geen duidelijke trend is.|Het wijst op een meetfout in de oudere gegevens.§Schommelen is gewoon op en neer gaan. Geen fout.|Het geeft juist een sterke stijging tot 1980 aan.§Tot 1980 blijft het juist rond 9,3 °C.|Het is een beeldspraak die verder geen betekenis heeft.§Het woord zegt wel iets: geen duidelijke stijging.|uitleg:Schommelen is op en neer gaan rond hetzelfde niveau. Er is dan geen stijging of daling.','Welke vervolgvraag is wetenschappelijk het meest relevant?|Wat verklaart de omslag rond 1980?|Waarom is De Bilt gekozen als woonplaats?§De Bilt is een meetstation, geen woonplaats in het onderzoek.|Is 11,1 °C een prettige temperatuur?§Dat is een mening, geen onderzoeksvraag.|Wie heeft de grafiek getekend?§Dat zegt weinig over de oorzaak van de stijging.|uitleg:Rond 1980 verandert de lijn van schommelen naar stijgen. Een onderzoeker wil weten waardoor.']}
+ {titel:'Grafiekbeschrijving in een artikel',html:'<p>“Figuur 2 toont de gemiddelde temperatuur in De Bilt (1900–2020). Tot 1980 schommelt de lijn rond 9,3 °C; daarna stijgt de trendlijn vrijwel onafgebroken tot ongeveer 11,1 °C in 2020. De trendlijn over 1980–2020 heeft een helling van 0,4 °C per decennium.”</p>',vragen:[
+  'Hoeveel graden steeg de temperatuur ongeveer tussen 1980 en 2020?|ongeveer 1,8 °C|ongeveer 0,4 °C§Dat is de stijging per tien jaar.|ongeveer 11 °C§11,1 °C is de temperatuur in 2020, geen stijging.|ongeveer 9 °C§9,3 °C is de temperatuur, geen stijging.|uitleg:Rond 1980 was het 9,3 °C en in 2020 ongeveer 11,1 °C. 11,1 min 9,3 is 1,8 °C.','Wat betekent ‘een helling van 0,4 °C per decennium’?|De temperatuur stijgt gemiddeld 0,4 graad per tien jaar.|Elk jaar wordt het 0,4 graad warmer.§Een decennium is tien jaar, geen jaar.|De grafiek loopt onder een hoek van 0,4 graden.§Helling gaat hier over stijging, niet over een hoek.|De meting is 0,4 graad onnauwkeurig.§Het gaat om de stijging, niet om een meetfout.|uitleg:Een decennium is tien jaar. De helling is de gemiddelde stijging in die tijd.','Wat is de functie van het woord ‘schommelt’?|Het geeft aan dat er tot 1980 geen duidelijke trend is.|Het wijst op een meetfout in de oudere gegevens.§Schommelen is gewoon op en neer gaan. Geen fout.|Het geeft juist een sterke stijging tot 1980 aan.§Tot 1980 blijft het juist rond 9,3 °C.|Het is een beeldspraak die verder geen betekenis heeft.§Het woord zegt wel iets: geen duidelijke stijging.|uitleg:Schommelen is op en neer gaan rond hetzelfde niveau. Er is dan geen stijging of daling.','Welke vervolgvraag is wetenschappelijk het meest relevant?|Wat verklaart de omslag rond 1980?|Waarom is De Bilt gekozen als woonplaats?§De Bilt is een meetstation, geen woonplaats in het onderzoek.|Is 11,1 °C een prettige temperatuur?§Dat is een mening, geen onderzoeksvraag.|Wie heeft de grafiek getekend?§Dat zegt weinig over de oorzaak van de stijging.|uitleg:Rond 1980 verandert de lijn van schommelen naar stijgen. Een onderzoeker wil weten waardoor.']}
 ]);
 
 // ---------------- Spreken en gesprekken (domein Grammatica, schrijven en spreken) ----------------
@@ -8276,11 +8280,11 @@ TEKST(6,{titel:'Zeehonden in de opvang',tekst:['Langs de Nederlandse kust worden
 // Laadt na l8b, zodat de tekst-id's van eerdere teksten gelijk blijven.
 
 // ---------- Niveau 7 (klas 1) ----------
-TEKST(7,{titel:'Waarom geeuwen we?',tekst:['Iedereen geeuwt, gemiddeld een paar keer per uur. Toch weten wetenschappers nog steeds niet precies waarom. Er zijn verschillende verklaringen, maar geen enkele is helemaal bewezen.','Een bekende verklaring is dat geeuwen je hersenen afkoelt. Bij een diepe geeuw stroomt er veel koele lucht naar binnen. Proeven laten zien dat mensen minder geeuwen als ze een koud kompres op hun voorhoofd hebben. Dat past bij die verklaring.','Opvallend is dat geeuwen besmettelijk is. Zie je iemand geeuwen, dan doe je het vaak zelf ook. Dat gebeurt vooral bij mensen die je goed kent. Daarom denken sommige onderzoekers dat geeuwen ook iets met meeleven te maken heeft.'],vragen:[
+TEKST(7,{titel:'Waarom geeuwen we?',tekst:['Iedereen geeuwt, vaak ongeveer tien keer per dag. Toch weten wetenschappers nog steeds niet precies waarom. Er zijn verschillende verklaringen, maar geen enkele is helemaal bewezen.','Een bekende verklaring is dat geeuwen je hersenen afkoelt. Bij een diepe geeuw stroomt er veel koele lucht naar binnen. Proeven laten zien dat mensen minder geeuwen als ze een koud kompres op hun voorhoofd hebben. Dat past bij die verklaring.','Opvallend is dat geeuwen besmettelijk is. Zie je iemand geeuwen, dan doe je het vaak zelf ook. Dat gebeurt vooral bij mensen die je goed kent. Daarom denken sommige onderzoekers dat geeuwen ook iets met meeleven te maken heeft.'],vragen:[
  ['letterlijk','Wanneer geeuwen mensen minder, volgens de proeven?','met een koud kompres op hun voorhoofd','als ze net wakker zijn geworden§Dat staat niet in de tekst.','als ze naar iemand anders kijken§Dan geeuw je juist vaker.','als ze diep in- en uitademen§Dat staat niet in de tekst.'],
  ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','Niemand weet precies waarom we geeuwen.','Geeuwen koelt altijd je hersenen af.§Dat is één verklaring, die niet helemaal bewezen is.','Geeuwen is besmettelijk voor iedereen.§Dat is maar een deel van de tekst.','Je moet geeuwen als je moe bent.§Dat staat niet in de tekst.'],
  ['verbanden','"Dat past bij die verklaring." Bij welke verklaring?','dat geeuwen je hersenen afkoelt','dat geeuwen met meeleven te maken heeft§Die verklaring komt pas in alinea 3.','dat geeuwen besmettelijk is§Dat is geen verklaring, maar iets wat je ziet.','dat je geeuwt als je moe bent§Die verklaring staat niet in de tekst.'],
- ['afleiden','Waarom zou geeuwen met meeleven te maken hebben?','Je neemt het over van mensen die je kent.','Je doet het gemiddeld een paar keer per uur.§Dat zegt niets over meeleven.','Je ademt er veel koele lucht mee naar binnen.§Dat hoort bij de andere verklaring.','Je hersenen worden er juist warmer van.§Dat staat er niet, en het gaat om afkoelen.'],
+ ['afleiden','Waarom zou geeuwen met meeleven te maken hebben?','Je neemt het over van mensen die je kent.','Je doet het ongeveer tien keer per dag.§Dat zegt niets over meeleven.','Je ademt er veel koele lucht mee naar binnen.§Dat hoort bij de andere verklaring.','Je hersenen worden er juist warmer van.§Dat staat er niet, en het gaat om afkoelen.'],
  ['kritisch','Welk woord laat zien dat de schrijver voorzichtig is?','sommige (onderzoekers denken)','iedereen (geeuwt)§Dat is een stellige uitspraak.','opvallend (is dat)§Dat drukt verbazing uit, geen twijfel.','gemiddeld (een paar keer)§Dat gaat over een aantal.']]});
 TEKST(7,{titel:'De fietsenstalling',tekst:['Jesse stond al tien minuten bij de fietsenstalling. Zijn fiets was weg. Hij liep de rijen voor de derde keer langs, maar zijn blauwe fiets met de kapotte bel stond er niet.','Toen zag hij Daan. Daan fietste rustig het plein op, op een blauwe fiets. "Hé!" riep Jesse. Daan remde, keek naar de fiets en werd rood. "Sorry", zei hij. "Ik dacht dat dit de mijne was. Die van mij is precies hetzelfde."','Jesse wees naar de bel. Daan drukte erop. Er kwam geen geluid. Ze moesten allebei lachen. Een week later had Jesse een nieuwe bel, en Daan een sticker op zijn spatbord.'],vragen:[
  ['letterlijk','Hoe kon Jesse zien dat het zijn fiets was?','aan de kapotte bel','aan de blauwe kleur§Daans fiets was ook blauw.','aan het spatbord§Daar kwam pas later een sticker op.','aan de remmen§Dat staat niet in de tekst.'],
@@ -8493,7 +8497,7 @@ TEKST(9,{titel:'De verhuizing van oma',tekst:['Oma had zestig jaar in het huis a
 
 // Taal op Niveau © 2026 Op Niveau. Bewijszin: klik in de tekst op de zin waaruit het antwoord blijkt.
 // Zelfde vorm als Begrijpend Lezen (vorm 'klik', doel 'zin'; daar veld bw = [alinea, zin]). Hier: tik-vraag met alineas.
-// BEWIJS(niv, titel, [[vraag, stukje uit de goede zin, uitleg bij fout (mag leeg)], …])
+// BEWIJS(niv, titel, [[vraag, stukje uit de goede zin, uitleg bij fout (mag leeg), (stukjes van zinnen die geen foute keuze mogen zijn)], …])
 // Het stukje moet in precies één zin van die tekst staan (controleer.js en de opbouw hieronder bewaken dat).
 const BEWIJSVRAGEN=[];
 function bewijsVraag(q){
@@ -8501,7 +8505,7 @@ function bewijsVraag(q){
   m=q.match(/^Klik op de zin die (uitlegt|zegt|verklaart|laat zien|onderbouwt|noemt) (.*?)\.?$/); if(m) return 'Welke zin '+(m[1]==='uitlegt'?'legt uit':m[1])+' '+m[2]+'?';
   return q.replace(/^Klik op de zin/,'Klik op de zin') }
 const bewijsZin=q0=>{ const q=bewijsVraag(q0); return /^Klik/.test(q)?q:'Zoek het bewijs in de tekst. '+q };
-function BEWIJS(niv,titel,vragen){ vragen.forEach(q=>BEWIJSVRAGEN.push({niv,titel,vraag:q[0],stuk:q[1],uitleg:q[2]||''})) }
+function BEWIJS(niv,titel,vragen){ vragen.forEach(q=>BEWIJSVRAGEN.push({niv,titel,vraag:q[0],stuk:q[1],uitleg:q[2]||'',niet:q[3]||[]})) }
 function bewijsZinnen(a){ return knipNa(String(a).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),/[.!?…]["”’']?$/,/\s+(?=["“‘'(]?[A-Z0-9ÉÜ])/g).map(z=>z.trim()).filter(Boolean) }
 function bewijsLeerdoelen(){
   for(let niv=1;niv<=12;niv++){
@@ -8511,7 +8515,9 @@ function bewijsLeerdoelen(){
       const woorden=[], alineas=[]; t.tekst.forEach(a=>{ const p=[]; bewijsZinnen(a).forEach(z=>{ p.push(woorden.length); woorden.push(z) }); alineas.push(p) });
       const goed=woorden.map((z,i)=>z.includes(b.stuk)?i:-1).filter(i=>i>=0);
       if(goed.length!==1) throw new Error('Bewijszin: stukje "'+b.stuk+'" staat in '+goed.length+' zinnen van '+b.titel);
-      pool.push({titel:t.titel,vraag:b.vraag,woorden,alineas,goed,uitleg:b.uitleg});
+      const niet=woorden.map((z,i)=>b.niet.some(n=>z.includes(n))?i:-1).filter(i=>i>=0);   // zwakker bewijs: geen foute keuze (controle 2-1-2027)
+      if(niet.length!==b.niet.length) throw new Error('Bewijszin: niet-stukje niet precies één keer gevonden in '+b.titel);
+      pool.push({titel:t.titel,vraag:b.vraag,woorden,alineas,goed,niet,uitleg:b.uitleg});
     });
     if(pool.length<3) continue;
     L({id:`L${niv}.bewijs`,niv,dom:'L',sub:'bewijs',naam:'Bewijs zoeken in de tekst',ctx:true,
@@ -8521,7 +8527,7 @@ function bewijsLeerdoelen(){
       vraag:v=>bewijsZin(v.vraag),
       tekst:v=>{ const t=TEKSTEN.find(x=>x.niv===niv&&x.titel===v.titel); return tekstHtml(t,niv>=5) },
       // meerkeuze (voor toetsen): de goede zin en drie andere zinnen uit dezelfde tekst, het dichtst erbij
-      opties:v=>{ const g=v.goed[0]; const ander=v.woorden.map((z,i)=>i).filter(i=>i!==g&&v.woorden[i].length>=12).sort((a,b)=>Math.abs(a-g)-Math.abs(b-g)||a-b).slice(0,3);
+      opties:v=>{ const g=v.goed[0]; const ander=v.woorden.map((z,i)=>i).filter(i=>i!==g&&!(v.niet||[]).includes(i)&&v.woorden[i].length>=12).sort((a,b)=>Math.abs(a-g)-Math.abs(b-g)||a-b).slice(0,3);
         return [[esc(v.woorden[g]),true]].concat(ander.map(i=>[esc(v.woorden[i]),false,'Deze zin bewijst dat niet. Lees de vraag nog eens. Zoek het bewijs.','letterlijk'])) },
       tik:v=>({vraag:bewijsZin(v.vraag),titel:v.titel,woorden:v.woorden,alineas:v.alineas,goed:v.goed,tag:'letterlijk',
         uitleg:'Zoek het bewijs in de tekst. '+(v.uitleg||'De goede zin is nu groen: lees hem nog eens.')}),
@@ -8540,7 +8546,7 @@ BEWIJS(2,'Een taart voor papa',[['Klik op de zin waaruit blijkt hoelang de taart
 BEWIJS(2,'De huisjesslak',[['Klik op de zin waaruit blijkt wat een bange slak doet.','Als hij bang is'],['Klik op de zin waaruit blijkt wanneer je veel slakken ziet.','Na een regenbui']]);
 BEWIJS(2,'De egel slaapt',[['Klik op de zin waaruit blijkt waar de egel gaat slapen.','onder een berg bladeren']]);
 BEWIJS(2,'De eekhoorn verstopt nootjes',[['Klik op de zin waaruit blijkt hoe een boom groeit.','vergeten nootje']]);
-BEWIJS(2,'Vogels voeren',[['Klik op de zin waaruit blijkt welke vogel als eerste komt.','koolmees'],['Klik op de zin waaruit blijkt waarom vogels honger hebben.','geen bessen']]);
+BEWIJS(2,'Vogels voeren',[['Klik op de zin waaruit blijkt welke vogel als eerste komt.','koolmees'],['Klik op de zin die zegt dat er weinig eten is.','weinig eten voor vogels']]);
 BEWIJS(2,'De koe geeft melk',[['Klik op de zin waaruit blijkt wat de fabriek maakt.','kaas en yoghurt']]);
 BEWIJS(2,'Eieren rapen',[['Klik op de zin waaruit blijkt hoeveel eieren Sara vindt.','negen eieren'],['Klik op de zin waaruit blijkt dat Sara alle nesten bekijkt.','in elk nest']]);
 BEWIJS(2,'De trekker',[['Klik op de zin waaruit blijkt hoe groot de trekker is.','hoger dan Tim']]);
@@ -8566,7 +8572,7 @@ BEWIJS(4,'De bibliotheekbus',[['Klik op de zin waaruit blijkt wat het kost als j
 BEWIJS(4,'Moeten huisdieren in de klas?',[['Klik op de zin die zegt waarom een vis beter past.','minder last van drukte'],['Klik op de zin waaruit blijkt dat er in de vakantie niemand voor het dier zorgt.','niemand']]);
 BEWIJS(4,'De maan',[['Klik op de zin die uitlegt waarom de voetstappen er nog staan.','geen wind'],['Klik op de zin waaruit blijkt dat de maan zelf geen licht maakt.','geeft zelf geen licht']]);
 BEWIJS(4,'André Kuipers in de ruimte',[['Klik op de zin die uitlegt waarom de slaapzak vastzit.','Anders drijf je weg'],['Klik op de zin waaruit blijkt hoelang Kuipers de tweede keer in de ruimte was.','ruim een half jaar']]);
-BEWIJS(4,'Planeten',[['Klik op de zin die uitlegt waarom je niet op Jupiter kunt staan.','vooral uit gas'],['Klik op de zin waaruit blijkt waarom er op aarde leven kan zijn.','Daardoor kan er leven zijn']]);
+BEWIJS(4,'Planeten',[['Klik op de zin die uitlegt waarom je niet op Jupiter kunt staan.','vooral uit gas'],['Klik op de zin waaruit blijkt dat er op aarde water is.','vloeibaar water']]);
 BEWIJS(4,'De Schijf van Vijf',[['Klik op de zin waaruit blijkt dat je snoep niet nodig hebt.','niet nodig om gezond'],['Klik op de zin waaruit blijkt wat er in het vijfde vak staat.','Het vijfde vak']]);
 BEWIJS(4,'Verstopte suiker',[['Klik op de zin die uitlegt waarom je suiker niet meteen ziet.','andere naam'],['Klik op de zin waaruit blijkt dat ook hartig eten suiker kan bevatten.','ketchup']]);
 BEWIJS(4,'Waarom ontbijten?',[['Klik op de zin waaruit blijkt dat ontbijten helpt bij het opletten in de klas.','beter concentreren'],['Klik op de zin met een tip voor als je haast hebt.','banaan']]);
@@ -8584,7 +8590,7 @@ BEWIJS(5,'Statiegeld op blikjes',[['Klik op de zin waaruit blijkt dat statiegeld
 BEWIJS(5,'Afval scheiden',[['Klik op de zin die zegt wat er gebeurt met afval dat niet gescheiden is.','verbrandingsoven'],['Klik op de zin waaruit blijkt wat je van gft kunt maken.','compost']]);
 
 // ---------- niveau 6 (groep 8) ----------
-BEWIJS(6,'Lichtvervuiling',[['Klik op de zin die uitlegt waarom trekvogels de weg kwijtraken.','oriënteren op de sterren'],['Klik op de zin waaruit blijkt dat het probleem op te lossen is.','alleen naar beneden schijnen'],['Klik op de zin die uitlegt waarom licht in de slaapkamer je slaap verstoort.','minder van dit hormoon']]);
+BEWIJS(6,'Lichtvervuiling',[['Klik op de zin die uitlegt waarom trekvogels de weg kwijtraken.','oriënteren op de sterren'],['Klik op de zin die zegt wat gemeenten kunnen doen.','alleen naar beneden schijnen'],['Klik op de zin die uitlegt waarom licht in de slaapkamer je slaap verstoort.','minder van dit hormoon']]);
 BEWIJS(6,'De wedstrijd',[['Klik op de zin waaruit blijkt dat Isa zich helemaal concentreert.','alsof ze onder water zat'],['Klik op de zin waaruit blijkt dat de misser van vorige week Isa niet losliet.','twintig keer opnieuw'],['Klik op de zin waaruit blijkt hoe Isa de keeper misleidt.','Ze keek naar de linkerhoek']]);
 BEWIJS(6,'Brief aan de gemeente',[['Klik op de zin waarin Yara laat zien dat ze de gemeente ook begrijpt.','Ik begrijp dat het zwembad oud is'],['Klik op de zin met Yara’s eigen oplossing.','geld inzamelen'],['Klik op de zin die uitlegt waarom het andere zwembad voor ouders een probleem is.','te ver']]);
 BEWIJS(6,'Zo werkt een sluis',[['Klik op de zin waaruit blijkt wanneer de voorste deuren opengaan.','even hoog staat'],['Klik op de zin die zegt hoelang het schutten duurt.','tien tot twintig minuten']]);
@@ -8656,7 +8662,7 @@ BEWIJS(12,'Het recht om vergeten te worden',[['Klik op de zin waaruit blijkt dat
 BEWIJS(12,'Beschouwing: Oorlogstaal',[['Klik op de zin die de schaduwkant van oorlogstaal concreet maakt.','niet hard genoeg vocht'],['Klik op de zin met de conclusie van de schrijver.','bewust mogen kiezen']]);
 
 // Bewijsvragen bij de extra korte teksten van niveau 7-9 (l8c2, verbeterronde 5)
-BEWIJS(7,'De eerste schooldag',[['Klik op de zin waaruit blijkt dat Sami zenuwachtig wordt.','wangen warm'],['Klik op de zin waaruit blijkt dat het meisje hetzelfde lokaal zoekt.','hetzelfde rooster']]);
+BEWIJS(7,'De eerste schooldag',[['Klik op de zin waaruit blijkt dat Sami zenuwachtig wordt.','wangen warm'],['Klik op de zin waaruit blijkt dat het meisje hetzelfde lokaal zoekt.','Zoek jij ook 2.14','',['hetzelfde rooster']]]);
 BEWIJS(7,'Waarom is de zee zout?',[['Klik op de zin die uitlegt waarom het zout in zee achterblijft.','Het zout verdampt niet'],['Klik op de zin die uitlegt hoe het zout in het water komt.','lost er een heel klein beetje zout op']]);
 BEWIJS(7,'De neus van een hond',[['Klik op de zin die zegt hoeveel reukcellen een hond heeft.','300 miljoen'],['Klik op de zin waaruit blijkt dat een hond geen arts is.','kan een arts niet vervangen']]);
 BEWIJS(7,'Een schooluniform voor iedereen?',[['Klik op de zin met het standpunt van de schrijver.','zou moeten invoeren'],['Klik op de zin waarin de schrijver het tegenargument deels toegeeft.','Dat klopt']]);
@@ -8665,7 +8671,7 @@ BEWIJS(8,'Waarom verliezen bomen hun bladeren?',[['Klik op de zin die uitlegt wa
 BEWIJS(8,'De Afsluitdijk',[['Klik op de zin die zegt waarom de dijk steeds sterker moet worden.','stijgende zeespiegel'],['Klik op de zin waaruit blijkt wat er achter de dijk met het zoute water gebeurde.','zoetwatermeer']]);
 BEWIJS(8,'Column: De groepsapp',[['Klik op de zin waaruit blijkt hoeveel tijd de schrijver aan berichten kwijt is.','twintig minuten'],['Klik op de zin met de verklaring die de schrijver geeft voor zijn gedrag.','bang zijn om ergens buiten te vallen']]);
 BEWIJS(8,'Gamen: zonde van je tijd?',[['Klik op de zin met het standpunt van de schrijver.','als je het met mate doet'],['Klik op de zin die een nadeel van te veel gamen noemt.','slaapt te weinig']]);
-BEWIJS(8,'De brief',[['Klik op de zin waaruit blijkt dat Yasmin bang is voor wat er in de brief staat.','niet wilde weten'],['Klik op de zin waaruit blijkt dat het kaartje veel voor Yasmin betekent.','las het tien keer']]);
+BEWIJS(8,'De brief',[['Klik op de zin waaruit blijkt dat Yasmin bang is dat er iets naars in de brief staat.','niet wilde weten'],['Klik op de zin waaruit blijkt dat het kaartje veel voor Yasmin betekent.','las het tien keer']]);
 BEWIJS(9,'Microplastics',[['Klik op de zin die noemt waar microplastics zijn gevonden.','menselijk bloed'],['Klik op de zin die uitlegt hoe microplastics in ons voedsel komen.','Vissen en schelpdieren']]);
 BEWIJS(9,'Het placebo-effect',[['Klik op de zin die uitlegt waarom een nep-pil toch kan helpen.','let minder op de pijn'],['Klik op de zin waaruit blijkt wat een placebo niet kan.','geneest geen infectie']]);
 BEWIJS(9,'Column: Het cijfer',[['Klik op de zin waaruit blijkt dat de schrijver de stof wel begreep.','snapte de stof echt'],['Klik op de zin waaruit blijkt dat de schrijver twijfelt aan zijn eigen voorstel.','Ik weet niet of']]);
@@ -8979,7 +8985,7 @@ leesLeerdoelen();
     `De wethouder "zit met de gebakken peren". Wat betekent dat?|hij moet de vervelende gevolgen oplossen|hij heeft te veel fruit gekocht§${LET}|hij kookt graag met fruit§${LET}|hij krijgt een beloning voor zijn werk§Dat is het omgekeerde: hij zit juist met de problemen.`,
     `De nieuwe trainer "zet de puntjes op de i". Wat doet hij?|hij maakt het werk tot in de details af|hij schrijft de letter i netjes op het bord§${LET}|hij begint helemaal opnieuw met het team§Dat is het omgekeerde: hij maakt het juist af.|hij geeft de spelers punten voor hun inzet§Het gaat niet over punten geven, maar over iets heel precies afmaken.`,
     `De gemeente "trekt aan de bel". Wat betekent dat?|ze waarschuwt dat er een probleem is|ze belt aan bij alle huizen in de stad§${LET}|ze geeft een groot feest voor iedereen§Dat heeft niets met de uitdrukking te maken.|ze lost het probleem meteen zelf op§Ze waarschuwt alleen; dat is nog geen oplossing.`,
-    `Het grote plan "loopt met een sisser af". Wat betekent dat?|er komt uiteindelijk weinig van|het wordt een heel groot succes§Dat is het omgekeerde: er komt juist weinig van.|het eindigt met een vuurwerkshow§${LET}|het wordt steeds spannender en luider§Een sisser maakt maar een klein geluidje: er komt weinig van.`,
+    `De ruzie "liep met een sisser af". Wat betekent dat?|het liep beter af dan gedacht|het werd een heel grote ruzie§Dat is het omgekeerde: het viel juist mee.|het eindigde met een vuurwerkshow§${LET}|het werd steeds spannender en luider§Een sisser maakt maar een klein geluidje: het viel mee.`,
     `De burgemeester "neemt geen blad voor de mond". Wat betekent dat?|hij zegt eerlijk wat hij vindt|hij eet geen sla tijdens de lunch§${LET}|hij praat heel zacht en voorzichtig§Dat is het omgekeerde: hij zegt het juist recht voor zijn raap.|hij houdt zijn mening voor zich§Dat is het omgekeerde: hij zegt juist wat hij vindt.`,
     `De gestolen schilderijen "komen boven water". Wat betekent dat?|ze worden teruggevonden|ze dobberen in een rivier§${LET}|ze worden opnieuw gestolen§Dat is het omgekeerde: ze worden juist gevonden.|ze worden nat van de regen§${LET}`,
     `De voetbalclub "komt met de schrik vrij". Wat betekent dat?|het liep net goed af|de spelers waren bang voor de tegenstander§Het gaat om een gevaar dat net goed afloopt.|ze kregen een boete voor hun gedrag§Het is het omgekeerde: ze kwamen er juist zonder straf van af.|ze verloren met heel veel doelpunten§Het liep juist net goed af.`,
@@ -9366,7 +9372,7 @@ leesLeerdoelen();
   erbij('Z8.verslag',[
     'Zet de stappen van een enquête houden in volgorde.|Bepalen wat je wilt weten # Vragen opstellen # De vragenlijst testen bij een paar mensen # De vragenlijst afnemen # De antwoorden verwerken in tabellen',
     'Zet de onderdelen van een bronvermelding (APA) van een boek in volgorde.|Naam van de auteur # Jaar van uitgave # Titel van het boek # Uitgever',
-    'Zet de stappen van een interview voor je werkstuk in volgorde.|Een geschikte deskundige zoeken # Een afspraak maken # Vragen voorbereiden # Het interview afnemen # Het interview uitwerken in je werkstuk'
+    'Zet de stappen van een interview voor je werkstuk in volgorde.|Een geschikte deskundige zoeken # Een afspraak maken # Vragen voorbereiden # Het interview afnemen # Het interview uitwerken in je werkstuk|ook=0,2,1,3,4'
   ]);
 
   // ---------- Zoek de zin die niet goed loopt (saboteur) ----------
@@ -10770,7 +10776,7 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
     const paren=[], links=new Set(), rechts=new Set();
     pool.forEach(q=>{ const t=term(q), g=kaal(q.goed); if(!t||!g||g.length>60||/___|~/.test(q.vraag)||!(vaak.includes(patroon(q))||BETEKENIS.test(kaal(q.vraag)))) return;
       const lk=t.toLowerCase(), rk=g.toLowerCase(); if(links.has(lk)||rechts.has(rk)) return; links.add(lk); rechts.add(rk); paren.push([esc(t),esc(g)]) });
-    if(paren.length>=5){ const kop=KOP_L9B[ld.id]||KOP_L9B[ld.sub]||null; ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:r.shuffle(paren).slice(0,4),kop}); kp++ }
+    if(paren.length>=5){ const kop=KOP_L9B[ld.id]||KOP_L9B[ld.sub]||null; ld.koppel=(v,r)=>({vraag:'Koppel wat bij elkaar hoort.',paren:koppelVier(r.shuffle(paren)),kop}); kp++ }
   }
   // 4) leerdoelen die al zelf schrijven hadden (meerkeuze én typen): een vraag die alleen met de keuzes te beantwoorden is
   //    ("Welke spelling is goed?", "Hoe schrijf je het?" zonder het woord of een hint erbij) blijft meerkeuze
@@ -10805,6 +10811,14 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
   ld.alt=v=>String(v.goed||'').replace(/<[^>]*>/g,'').trim()==='wat'?['dat']:[];
 });
 // Andere goede antwoorden bij zelf typen (ronde 27-12, keuring 16). Regel: een goed antwoord mag nooit fout tellen.
+// Koppelen: nooit twee betekenissen in één koppelvraag die hetzelfde kernwoord hebben ("toch, ondanks dat" en "toch, echter";
+// twee keer "niet terug te draaien"): dan zijn ze niet te scheiden (controle 2-1-2027).
+const KOPPEL_STOP=new Set(['niet','een','het','van','voor','iets','heel','met','dat','die','wat','als','bij','aan','naar','door','over','zijn','maar','ook','nog','wel','geen','meer','heeft','wordt','hebt','kan','kunnen','doen','zonder','tussen','waar','elkaar','andere','ander','iemand','alles','niets','zoals','tekst','schrijver','argument','lezer','lezers']);
+function koppelKern(t){ return String(t).toLowerCase().replace(/<[^>]*>/g,' ').split(/[^a-zà-ÿ]+/).filter(w=>w.length>=4&&!KOPPEL_STOP.has(w)||w==='toch') }
+function koppelBotst(a,b){ const x=koppelKern(a); if(koppelKern(b).some(w=>x.some(y=>y===w||Math.min(y.length,w.length)>=5&&(y.startsWith(w)||w.startsWith(y))))) return true;   // terug / teruggedraaid
+  return false }
+function koppelVier(paren,n=4){ const uit=[]; for(const p of paren){ if(uit.length>=n) break; if(uit.some(q=>koppelBotst(q[1],p[1]))) continue; uit.push(p) }
+  return uit.length>=3?uit:paren.slice(0,n) }
 (function(){
   const kaalT=x=>String(x||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
   // per leerdoel: goed antwoord -> ook goed
@@ -10833,6 +10847,22 @@ if(_rendertGoedLm) rendertGoed=function(){ const rest=$('#lmRest'), stap=$('#lmS
       return uit.filter((x,i,a)=>x&&x!==g&&a.indexOf(x)===i) };
   }
 })();
+// Werkwoorden: bij houden, rijden, snijden en glijden mag de d in de stam weg (ik hou, hou jij, rij!; Taaladvies / Team Taaladvies
+// "werkwoorden vervoegen 1"). De stam is alleen het goede antwoord bij ik, bij jij/je achter de persoonsvorm en in de gebiedende wijs,
+// dus precies daar telt de vorm zonder d ook goed. Bij jij/hij ervoor blijft het houdt/rijdt (controle 2-1-2027).
+(function(){
+  const ZONDER_D=/^(houd|rijd|snijd|glijd)$/i;
+  for(const ld of LDS){
+    if(ld.dom!=='S'||!/^S\d+\.ww/.test(ld.id)) continue;
+    const oud=ld.alt;
+    ld.alt=v=>{ const uit=(oud?oud(v):[]).slice(); const g=String(v.goed||'').replace(/<[^>]*>/g,'').trim();
+      if(ZONDER_D.test(g)) uit.push(g.slice(0,-1));
+      return uit.filter((x,i,a)=>x&&x!==g&&a.indexOf(x)===i) };
+  }
+})();
+// Stijl verbeteren in een beschouwing of essay (Z11.formuleren, Z12.redactie): een goede herschrijving kan op veel manieren,
+// en geen lijst met varianten dekt ze allemaal. Daarom hier alleen meerkeuze: in welke zin staat de fout (controle 2-1-2027).
+['Z11.formuleren','Z12.redactie'].forEach(id=>{ const ld=LD[id]; if(ld) delete ld.sab });
 
 // ===== Koppelen bij leerdoelen die alleen meerkeuze hadden (standaardroutine vraagvormen, 3-12-2026) =====
 // Alleen vaste patronen waarbij elk paar maar op één manier klopt:
@@ -11253,7 +11283,7 @@ for(const id of Object.keys(LD)){ const ld=LD[id];
 // Zonder tijdwoord in de zin is "speelde" net zo goed als "speelt". Daarom staat de tijd bij het werkwoord,
 // als de zin zelf de tijd niet laat zien. Niet bij een gebiedende zin (Raad eens!) en niet bij een deelwoord.
 (function(){
-  const CUE=/gisteren|vorige|vroeger|\btoen\b|morgen|straks|elke|altijd|vandaag|afgelopen|verleden|tegenwoordige tijd|volgende|vorig|\bnu\b|jaar|maandelijks|wekelijks|dagelijks/i;
+  const CUE=/gisteren|vorige|vroeger|\btoen\b|morgen|straks|vandaag|afgelopen|verleden|tegenwoordige tijd|volgende?|vorig|\bnu\b/i;
   const GEEN_TIJD=/^(verbaasd|geüpdatete|geoutsourcete)$/;
   const metTijd=v=>{
     if(!v||typeof v.vraag!=='string') return v;
@@ -11396,7 +11426,7 @@ function zcAdvies(r, o, open) {
   if (r.teKort) zinnen.push(`Schrijf nog wat meer: minstens ${o.min} woorden. Nu zijn het er ${r.woorden}.`);
   if (r.mist.length) {
     const m = r.mist.slice(0, 2), b = m.map(k => ZC.begrip[k] && ZC.begrip[k].uitleg).find(Boolean);
-    zinnen.push(`Je noemde ${m.map(k => '"' + k + '"').join(' en ')} nog niet.` + (b && (o.begrippen || []).includes(m[0]) ? ` Weet je nog? ${m[0]}: ${b}` : ''));
+    zinnen.push(`Ik zie ${m.map(k => '"' + k + '"').join(' en ')} nog niet. Zei je het in andere woorden? Dat is ook goed, als het hetzelfde betekent.` + (b && (o.begrippen || []).includes(m[0]) ? ` Weet je nog? ${m[0]}: ${b}` : ''));
   }
   if (open.length) zinnen.push('Kijk nog eens naar dit punt van de lijst: "' + open[0].replace(/\.$/, '') + '".');
   if (r.teLang && zinnen.length < 3) zinnen.push(`Maak het wat korter: hoogstens ${o.max} woorden.`);
@@ -11665,7 +11695,12 @@ const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" 
 const voetSociaal=()=>((typeof SCHOOL!=='undefined'&&SCHOOL)||(typeof S!=='undefined'&&S&&S.pilot)||(typeof schoolthema==='function'&&schoolthema()))?'':sociaalKnoppen();
 
 let scherm='welkom', param={};
+const TOETS_STOP={toets:'Wil je stoppen met de toets? Je antwoorden tellen dan niet.',instap:'Wil je stoppen met de instaptoets? Je kunt hem later opnieuw starten.'};
+let goGevraagd=false;
 function go(naam,p={}){
+  // tijdens een toets eerst vragen, ook via het menu of de terugknop (tegencontrole 31, tegen-3:75); de toets zelf gaat naar 'uitslag'
+  if(naam!=='quiz'&&naam!=='uitslag'&&!goGevraagd&&scherm==='quiz'&&typeof SES!=='undefined'&&SES&&TOETS_STOP[SES.soort]&&!SES.meting&&!confirm(TOETS_STOP[SES.soort])) return;
+  goGevraagd=false;
   if(naam!=='quiz'){ if(!TOETS_HERVAT.gevraagd){ TOETS_HERVAT.gevraagd=true; if(typeof toetsHervat==='function'&&toetsHervat()) return } toetsWis() }   // toets hervatten na herladen (toets.js)
   if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
   if(naam!=='quiz') oefenActief=false;
@@ -11755,7 +11790,7 @@ code(){
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id)}</div>
    <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code)}</div>
    <p class="zacht" style="font-size:14px">Je vindt ze later ook onder Account. Je docent kan ze ook opzoeken.</p>
-   <div class="voet" style="justify-content:center"><button class="knop" onclick="go(S.niv?'home':'instapIntro')">Ik heb een screenshot gemaakt</button></div></div></div>`;
+   <div class="voet" style="justify-content:center"><button class="knop" onclick="go(S.niv?'home':'instapIntro')">Ik heb een schermafbeelding gemaakt</button></div></div></div>`;
 },
 instapIntro(){
   { const m=instapMag(); if(!m.mag) return `<div class="wrap smal"><div class="kaart"><h1>Instaptoets opnieuw</h1><p>Je kunt de instaptoets één keer per maand opnieuw maken. Dat kan weer vanaf <b>${instapVanafTekst(m)}</b>.</p><p class="zacht">Ging je niveau de vorige keer omhoog, dan mag het meteen weer. Je ouder kan het ook eerder toestaan.</p><div class="voet"><button class="knop" onclick="go('home')">Verder oefenen</button></div></div></div>` }
@@ -11763,8 +11798,8 @@ instapIntro(){
   const opnieuw=!!S.plaatsing;
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
-   <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de vier domeinen: <b>Lezen</b>, <b>Woordenschat</b>, <b>Spelling</b> en <b>Grammatica en schrijven</b>. Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
-   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Twijfel (?)</b>. Wees eerlijk: een goed antwoord met twijfel telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag en elke tekst rustig. Bij een dictee hoor je het woord met 🔊.</li></ul>
+   <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de vier domeinen: <b>Lezen</b>, <b>Woordenschat</b>, <b>Spelling</b> en <b>Grammatica en schrijven</b>. Gaat het goed? Dan worden de vragen moeilijker. Gaat het fout? Dan worden ze makkelijker. Weet je iets niet? Dat is niet erg. Wil je stoppen? Dat mag. Je begint dan later opnieuw.</p>
+   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Twijfel (?)</b>. Twijfel je? Zeg het gerust. Dan oefenen we het later nog een keer.</li><li>Lees elke vraag en elke tekst rustig. Bij een dictee hoor je het woord met 🔊.</li></ul>
    ${opnieuw?`<p class="zacht">${(S.gezin||S.pilot)?'Je niveau gaat hierdoor nooit omlaag. Kom je hoger uit? Dan ga je omhoog. Je mag de toets dan meteen nog eens doen. Anders kan het weer over een maand.':'Je huidige niveau wordt vervangen door de uitslag van deze toets.'} Wat je al geoefend hebt, blijft bewaard.</p>`:''}
    <div class="voet"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div></div></div>`;
 },
@@ -11793,7 +11828,7 @@ home(){
     <aside class="kaart totaal"><h3 class="kaartkop">Totaaloverzicht</h3>
       ${ringenSvg(DOMEINEN.map(d=>({b:domB(n,d.id),k:d.k})),totaal+'%')}
       <div class="legenda">${DOMEINEN.map(d=>`<span><i style="background:${d.k}"></i>${d.kort} ${domB(n,d.id)}%</span>`).join('')}</div>
-      <div class="cijfers"><div><span class="getal">${S.aantal||0}</span><small>opgaven</small></div><div><span class="getal">${Object.keys(S.diplomas).length}</span><small>toetsen gehaald</small></div><div><span class="getal">${Math.round((S.tijd||0)/60)}</span><small>minuten</small></div></div>
+      <div class="cijfers"><div><span class="getal">${S.aantal||0}</span><small>opgaven</small></div><div><span class="getal">${Object.keys(S.diplomas).length}</span><small>${Object.keys(S.diplomas).length===1?'toets':'toetsen'} gehaald</small></div><div><span class="getal">${Math.round((S.tijd||0)/60)}</span><small>minuten</small></div></div>
     </aside>
     <div class="domgrid">${DOMEINEN.map(domKaart).join('')}</div>
     <aside class="rechterkol">
@@ -11822,7 +11857,7 @@ domein(p){
       <div class="wiellegenda"><span><i style="background:${d.k}"></i>beheerst (80%+)</span><span><i style="background:${d.k};opacity:.62"></i>op weg (50%+)</span><span><i style="background:${d.k};opacity:.32"></i>gestart</span><span><i style="background:var(--ring-leeg)"></i>nog niet gestart</span></div>
       <p class="zacht klein mid">Binnen is Niveau 1, buiten Niveau 12. Tik op een vakje om dat onderdeel en niveau te bekijken.</p>
       <div class="voet" style="justify-content:center"><button class="knop" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="startOefen({modus:'domein',dom:'${p.dom}',niv:${n}})">Oefen ${esc(d.naam.toLowerCase())}${n!==S.niv?' (Niveau '+n+')':''}</button></div></div>
-    <aside class="kaart todokaart"><h3 class="kaartkop">To do · Niveau ${n}</h3>${todo||'<p class="zacht">Geen onderdelen op dit niveau.</p>'}</aside>
+    <aside class="kaart todokaart"><h3 class="kaartkop">Nog te doen · Niveau ${n}</h3>${todo||'<p class="zacht">Geen onderdelen op dit niveau.</p>'}</aside>
    </div></div>${VOET()}`;
 },
 niveaus(){
@@ -11838,7 +11873,7 @@ fouten(){
   const opgelost=Object.entries(S.fb).filter(([k,f])=>f.opgelost&&LD[k]).length;
   return `<section class="foto paginakop" style="${foto('fouten')};border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Foutenbank</span><h1>Fouten zijn er om van te leren</h1></div></section>
    <div class="wrap smal"><div class="kaart">
-   <p>Elke fout komt hier terug, met een andere opgave van dezelfde soort. Na <b>2 keer achter elkaar goed</b> is hij opgelost. Bij <b>Zeker én fout</b> (je dacht dat je het wist) moet het 3 keer goed. ${opgelost?`Je hebt al ${opgelost} fouten opgelost.`:''}</p>
+   <p>Elke fout komt hier terug, met een andere opgave van dezelfde soort. Na <b>2 keer achter elkaar goed</b> is hij opgelost. Koos je <b>Zeker</b>, maar was het fout? Dan moet je het 3 keer goed doen. ${opgelost?`Je hebt al ${opgelost} fouten opgelost.`:''}</p>
    ${open.length?`<div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefen({modus:'fouten'})">Herhaal nu (${Math.min(10,open.length)})</button></div>`:''}
    ${open.map(([k,f])=>{ const l=LD[k]; return `<div class="rij"><span class="fbicoon ${f.zf?'zf':''}">${f.zf?'!':'?'}</span><div style="flex:1"><b>${esc(l.naam)}</b><br><small class="zacht">Niveau ${l.niv} · ${DOM[l.dom].naam} · jouw antwoord: ${esc(f.kz||gegevenTekst(f.gegeven)||'–')} · goed: ${esc(f.juist||'–')} · ${f.rij||0}/${f.nodig} keer goed · terug ${wanneerTekst(f.dueT||Date.now())}</small></div><button class="knop zacht klein" onclick="startOefen({modus:'ld',ld:'${k}',niv:${l.niv}})">Oefen</button></div>` }).join('')||'<p class="zacht">Er staan geen open fouten in je foutenbank.</p>'}
    </div></div>${VOET()}`;
@@ -11911,7 +11946,7 @@ function quizHtml(){
   const dicht = SES.soort!=='oefen';   // toets, instaptoets, meting: pas bij de uitslag goed of fout (Sander 28-12: blauwe streepjes)
   const dots = `<div class="voortgang${dicht?' dicht':''}">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(dicht?'b':SES.res[i]?'g':herst(i)?'h':'f'):i===SES.i?'nu':''}"${i<SES.res.length?` title="${dicht?'gemaakt':SES.res[i]?'goed':herst(i)?'hersteld':'nog fout'}"`:''}></i>`).join('')}</div>`
     + (SES.soort==='oefen'&&SES.res.some(x=>!x)?`<div class="voortgang-uitleg" aria-hidden="true"><span><i class="g"></i>goed</span><span><i class="h"></i>hersteld</span><span><i class="f"></i>nog fout</span></div>`:'');
-  const label = it.vooruit&&it.bron!=='spiegel'?'Vooruit · alvast een stapje verder':it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='film'?'Na het filmpje · probeer het zelf':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':(it.tik&&it.tik.alineas?'Klik op de zin in de tekst':vormLabel(it));
+  const label = it.vooruit&&it.bron!=='spiegel'?'Vooruit · alvast een stapje verder':it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?(ldS(it.ld).b>=DREMPEL?'Even iets wat je al goed kunt':'Even iets makkelijkers'):it.bron==='film'?'Na het filmpje · probeer het zelf':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':(it.tik&&it.tik.alineas?'Klik op de zin in de tekst':vormLabel(it));
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const tk = regelkaartKnop(it);
   const knoppen = (it.vorm==='faded1'||it.vorm==='v3'||it.vorm==='opdracht') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
@@ -11967,8 +12002,8 @@ function enterGedrukt(){
   melding('Kies <b>! Zeker</b> of <b>? Twijfel</b>.',2500);
 }
 function stopSessie(){
-  if(SES&&SES.soort==='toets'&&!confirm('Wil je stoppen met de toets? Je antwoorden tellen dan niet.')) return;
-  if(SES&&SES.soort==='instap'&&!confirm('Wil je stoppen met de instaptoets? Je kunt hem later opnieuw starten.')) return;
+  if(SES&&TOETS_STOP[SES.soort]&&!confirm(TOETS_STOP[SES.soort])) return;
+  goGevraagd=true;   // al gevraagd: go() vraagt niet nog een keer
   try{ if(Q&&!Q.klaar&&Q.it&&Q.t0&&Date.now()-Q.t0>15000) itemEvent(Q.it,{},true) }catch(e){}   // gestopt midden in een opgave = overgeslagen
   bewaar(); go(S.niv?'home':'instapIntro');
 }
@@ -12001,6 +12036,7 @@ function indienenRest(it,res){
   // De eerste poging blijft tellen (SES.res, uitslag, leereffect); alleen de kleur van het streepje verandert.
   if(it.bron!=='spiegel'){ if(!it.tussen){ SES.res.push(res.goed); if(!res.goed) (SES.foutI=SES.foutI||{})[it.key]=SES.res.length-1 } SES.recent.push(it.ld) }
   else if(res.goed&&SES.foutI&&Q.vorigeFout!=null&&SES.foutI[Q.vorigeFout]!=null) (SES.herst=SES.herst||[]).push(SES.foutI[Q.vorigeFout]);
+  if(!it.tussen) SES.foutRij=res.goed?0:(SES.foutRij||0)+(it.bron==='spiegel'?0:1);   // fouten op rij: een goede spiegelvraag telt als goed (tegencontrole 31, expert-gedrag:4)
   toonFeedback(it,res);
 }
 // ---------- hintladder ----------
@@ -12051,7 +12087,7 @@ function uitlegZonderFb(u,fb){ u=zonderLof(u); if(!fb) return u; const f=String(
 function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
-    const extra = res.woordvorm&&res.goed?'Goed! Nu klopt de vorm ook.':res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
+    const extra = res.woordvorm&&res.goed?'Goed! Nu klopt de vorm ook.':res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je twijfelde, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
     const ot=res.spelling&&it.vorm==='open'&&!!it.antw&&SES&&SES.soort==='oefen'&&typeof overtikToon==='function';   // tikfout bij een begrip: eerst overtikken (leerroute 28-12)
     fb.innerHTML=`<div class="fb goed"><b>${ot?'Goed!':extra}</b>${Q.spelHint&&!ot?`<p>${Q.spelHint}</p>`:''}${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'&&!koppelZonderUitleg(it)?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
@@ -12066,11 +12102,16 @@ function toonFeedback(it,res){
     if(!spiegel&&sp&&SES&&SES.soort==='oefen') SES.spiegelLater=it;   // zou het de derde meerkeuzevraag op rij worden: na de volgende vraag met een andere vorm alsnog aanbieden
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel'&&!it.vooruit){   // Vooruit is stof van het volgende niveau: geen noodrem (keuring 16). frustratie-noodrem: niet nog een keer dezelfde stap, eerst weer succes
-      const f=S.fb[it.ld]; if(SES.soort==='oefen') SES.noodrem=it.ld;
-      fb.insertAdjacentHTML('beforeend',(kortZin()?`<p class="noodrem">Deze is nog lastig. Dat is normaal. ${f&&f.geparkeerd?'Over 2 dagen komt hij terug.':'Je oefent hem later nog eens.'} Nu eerst iets wat je al kunt.</p>`:`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} Nu eerst iets wat je al goed kunt.</p>`)) }
+      const f=S.fb[it.ld]; if(SES.soort==='oefen') SES.noodrem=it.ld; const mk=SES.soort!=='oefen'||!!succesItem(SES.ctx,it.ld);   // alleen "iets makkelijkers" beloven als het er is (2e controle 1-1-2027)
+      fb.insertAdjacentHTML('beforeend',(kortZin()?`<p class="noodrem">Deze is nog lastig. Dat is normaal. ${f&&f.geparkeerd?'Over 2 dagen komt hij terug.':'Je oefent hem later nog eens.'} ${mk?'Nu eerst iets makkelijkers.':''}</p>`:`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} ${mk?'Nu eerst iets wat makkelijker is.':''}</p>`)) }
+    else if(SES.soort==='oefen'&&!it.vooruit&&!it.tussen&&(SES.foutRij||0)>=3&&SES.nood3!==SES.res.length){   // noodrem ook na drie fouten op rij (kwaliteitscontrole 31, expert-gedrag)
+      SES.nood3=SES.res.length; SES.foutRij=0; SES.noodrem=it.ld; const mk=!!succesItem(SES.ctx,it.ld);
+      if(Q.spiegel&&!SES.spiegelLater) SES.spiegelLater=it; Q.spiegel=null; SES.spiegelNa=SES.res.length+3;   // na drie fouten geen spiegelvraag (even moeilijk), die komt later; eerst echt iets makkelijkers (2e controle 1-1-2027)
+      fb.insertAdjacentHTML('beforeend',`<p class="noodrem">Drie keer fout op rij. Dat is niet erg.${mk?' Nu eerst iets makkelijkers.':' Lees de uitleg nog eens rustig.'}</p>`);
+      kn.innerHTML=`<button class="knop" onclick="naVraag()">${mk?'Verder met iets makkelijkers →':'Volgende →'}</button> <button class="knop zacht" onclick="SES.klaarVoorNu=true;eindeSessie()">Klaar voor nu</button>` }
   }
   // uitgestelde spiegelvraag: na een vraag met een andere vorm alsnog aanbieden (keuring 16)
-  if(SES&&SES.soort==='oefen'&&SES.spiegelLater&&SES.spiegelLater!==it&&it.vorm!=='mc'&&!kn.querySelector('.spiegelknop')&&!/naarSpiegel/.test(kn.innerHTML)){ const oud=SES.spiegelLater; SES.spiegelLater=null;
+  if(SES&&SES.soort==='oefen'&&SES.spiegelLater&&SES.spiegelLater!==it&&!(SES.spiegelNa&&SES.res.length<SES.spiegelNa)&&it.vorm!=='mc'&&!kn.querySelector('.spiegelknop')&&!/naarSpiegel/.test(kn.innerHTML)){ const oud=SES.spiegelLater; SES.spiegelLater=null;
     let sp2=null; for(let p=0;p<5&&!sp2;p++){ let x=null; try{ x=spiegelVan(oud) }catch(e){} if(x&&!rondeTweeling(x)) sp2=x }
     if(sp2){ Q.spiegel=sp2; Q.spiegelVan=oud; kn.insertAdjacentHTML('afterbegin',`<button class="knop zacht spiegelknop" onclick="naarSpiegel()">Spiegelvraag van daarnet →</button> `) } }
   try{ meldKnop(it,res) }catch(e){}
@@ -12085,7 +12126,10 @@ function naVraag(){
   volgendeItem();
 }
 function eindeSessie(){
-  oefenActief=false; planSync(800,true); try{ opdrachtBijwerken() }catch(e){} const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
+  if(SES&&SES.soort==='oefen'&&!SES.res.length&&!SES.slimTot&&SES.ctx&&['herhaal','fouten'].includes(SES.ctx.modus)){ oefenActief=false; melding('Er is nu niets om te herhalen. Goed bezig!',4000); return go('home') }   // Herhaal nu met niets te herhalen: nooit "0 van de 0 goed" (2e controle 1-1-2027)
+  oefenActief=false; planSync(800,true); try{ opdrachtBijwerken() }catch(e){}
+  if(SES.klaarVoorNu) return go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><div class="groot">🌱</div><h2 style="margin-top:0">Goed dat je het probeerde</h2><p class="zacht">Je fouten komen later terug, met uitleg. Dan lukt het vaak beter.</p><div class="voet" style="justify-content:center"><button class="knop" onclick="go('home')">Klaar</button></div></div></div>`});   // stoppen via de rem: rust, geen cijfer en geen nieuwe ronde (tegencontrole 31, expert-gedrag:2)
+  const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
   const nu=DOMEINEN.map(d=>domB(niv,d.id));
   const rijen=DOMEINEN.map((d,i)=>{ const v=SES.start.b[i], w=nu[i]; return w!==v?`<div class="minirij"><span>${d.kort}</span>${balk(w,d.k)}<b>${w}%</b><small class="${w>v?'plus':'min'}">${w>v?'+':''}${w-v}</small></div>`:'' }).join('');
   const open=toetsOpen(S.niv);
@@ -12122,7 +12166,7 @@ function v3Stap(){
   Q.klaar=true; const res={goed:Q.v3goed,zeker:null,gegeven:'Eigen aanpak: '+['goed','bijna','nog niet'][Q.zelf]+' · '+($('#eigen').value||'').slice(0,120),juist:'',mis:''};
   try{ itemEvent(it,res) }catch(e){}
   if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
-  onthoudBegin(it); verwerk(it,res); if(!it.tussen) SES.res.push(res.goed); SES.recent.push(it.ld);
+  onthoudBegin(it); verwerk(it,res); if(!it.tussen){ SES.res.push(res.goed); SES.foutRij=res.goed?0:(SES.foutRij||0)+1 } SES.recent.push(it.ld);
   $('#qknoppen').innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
 }
 function kiesV3(j,x){ Q.v3k=Q.v3k||{}; Q.v3k[j]=x; $$(`.segment[data-j="${j}"] button`).forEach(b=>b.classList.toggle('kies',+b.dataset.x===x)) }
@@ -12368,8 +12412,8 @@ gezinGesloten(){
    <div class="voet" style="justify-content:center"><button class="knop" onclick="go('gezinKoppel')">Ik heb een nieuwe code</button></div></div></div>${VOET()}`;
   return `<div class="wrap" style="max-width:600px"><div class="kaart mid"><div class="groot">⏸️</div>
    <h2 style="margin-top:0">Even pauze</h2>
-   <p>${st==='opgezegd'||st==='beeindigd'?'Het abonnement is gestopt.':'Het abonnement loopt op dit moment niet.'} Je voortgang is veilig bewaard. Vraag je ouder of verzorger om in te loggen op op-niveau.nl.</p>
-   <div class="voet" style="justify-content:center"><button class="knop" onclick="sync().then(()=>{ if(gezinToegang()) go(S.niv?'home':'instapIntro'); else melding('Het abonnement loopt nog niet weer.') })">Opnieuw proberen</button>
+   <p>${st==='opgezegd'||st==='beeindigd'?'Het abonnement is gestopt.':'Oefenen staat nu even uit.'} Je voortgang is veilig bewaard. Vraag je ouder of verzorger om in te loggen op op-niveau.nl.</p>
+   <div class="voet" style="justify-content:center"><button class="knop" onclick="sync().then(()=>{ if(gezinToegang()) go(S.niv?'home':'instapIntro'); else melding('Oefenen staat nog even uit.') })">Opnieuw proberen</button>
    <a class="knop zacht" href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">Inloggen op op-niveau.nl</a></div></div></div>${VOET()}`;
 },
 });
@@ -12458,7 +12502,7 @@ const INST_STAPPEN={
   ios:['iPad of iPhone (Safari)',[
     `Open deze pagina in <b>Safari</b>.`,
     `Tik op het deel-icoon ${INST_DEEL} (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.`,
-    `Scrol omlaag en kies <b>Zet op beginscherm</b> ${INST_PLUS}.`,
+    `Scrol naar beneden en kies <b>Zet op beginscherm</b> ${INST_PLUS}.`,
     `Laat de naam staan en tik op <b>Voeg toe</b>. Het icoon van ${'{APP}'} staat nu tussen je apps en opent zonder adresbalk.`,
     `Open de app via het nieuwe icoon en koppel of log <b>daar</b> in, niet in Safari.`]],
   'ios-ander':['iPad of iPhone (Chrome, Edge of Firefox)',[
@@ -12726,7 +12770,7 @@ function meldLijst(){
   if(!MELD_LIJST) MELD_LIJST=fetch('meldwoorden.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(meldLijstUitTekst).catch(()=>{MELD_LIJST=null;return null});
   return MELD_LIJST;
 }
-const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/(<\/(?:b|i|em|strong|u|span|mark|small)>)(?=<(?:b|i|em|strong|u|span|mark|small)[\s>])/gi,'$1 ').replace(/<\/?(?:b|i|em|strong|u|span|sub|sup|mark|small)(?:\s[^>]*)?>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 // Kwaliteitsronde 27-12 (16): de melding bewaart de vraag zoals het kind hem zag. Bij een koppel-, volgorde-, tik-,
 // verbeter- of stappenvraag staat die niet in it.vraag maar in een eigen veld.
 function meldVraagTekst(it){ if(!it) return '';
@@ -12772,11 +12816,12 @@ function onderhoudBij(it,res,x){
   if(it.trede!==3||it.bron==='spiegel'||it.bron==='instap') return;
   const nu=Date.now();
   if(it.bron==='onderhoud'){ x.h=res.goed?Math.min((x.h||0)+1,HERHAAL_DAGEN.length-1):0; x.hd=nu+HERHAAL_DAGEN[x.h]*DAG; x.hk=(x.hk||0)+1; if(res.goed&&res.zeker===true&&!res.metHint) x.hg=(x.hg||0)+1; return }
-  if(x.b>=DREMPEL&&!x.hd){ x.h=0; x.hd=nu+HERHAAL_DAGEN[0]*DAG }
+  if(!x.hd&&(x.b>=DREMPEL||(x.b>=.4&&res.goed&&!res.metHint))){ x.h=0; x.hd=nu+HERHAAL_DAGEN[0]*DAG }   // elke opgave die het kind zelf goed maakt (zonder hint) krijgt een herhaalmoment. Let op: x.b loopt van 0 tot 100, dus .4 betekent "meer dan 0". Bewust zo: met 40 komt 10 tot 16% van de stof nooit terug (leerexpert, tegencontrole 31 2-1-2027)
 }
 const zfWeekKlaar = k => { const f=S.fb[k]; return !!(f&&f.opgelost&&((f.na&&f.na<=Date.now())||(f.naGoed&&Date.now()-f.naGoed<DAG))) };   // Zeker-fout komt vandaag al terug (of kwam net terug): geen tweede keer als onderhoud
-const onderhoudDue = () => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=Date.now()&&!(S.fb[k]&&!S.fb[k].opgelost)&&!zfWeekKlaar(k)).sort((a,b)=>a[1].hd-b[1].hd);
-const herhaalNu = () => fbDue().length+onderhoudDue().length;
+const dagEinde = () => { const d=new Date(); d.setHours(0,0,0,0); return d.getTime()+DAG };   // alles wat vandaag aan de beurt is (2e controle 1-1-2027: de knop telde per dag, de ronde per uur)
+const onderhoudDue = (grens=Date.now()) => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=grens&&!(S.fb[k]&&!S.fb[k].opgelost)&&!zfWeekKlaar(k)).sort((a,b)=>a[1].hd-b[1].hd);
+const herhaalNu = () => { const g=dagEinde(); return fbDue(g).length+onderhoudDue(g).length };   // zelfde grens als de knop en de ronde
 // alle geplande herhalingen: foutenbank + onderhoud
 function herhaalPlanning(){
   const nu=Date.now(), p=[];
@@ -12812,7 +12857,7 @@ function planningKaart(){
   const p=herhaalPlanning(); const v=p.filter(x=>dagenTot(x.t)<=0).length, m=p.filter(x=>dagenTot(x.t)===1).length, w=p.filter(x=>dagenTot(x.t)>1&&dagenTot(x.t)<7).length;
   return `<div class="kaart"><h3 class="kaartkop">Herhaalplanning</h3>
     <div class="hteller"><div><b>${v}</b><small>vandaag</small></div><div><b>${m}</b><small>morgen</small></div><div><b>${w}</b><small>deze week</small></div></div>
-    ${p.length?'':'<p class="klein zacht">Nog niets gepland. Beheers je een onderdeel (80%), dan komt het na 2 dagen terug.</p>'}
+    ${p.length?'':'<p class="klein zacht">Nog niets gepland. Heb je een onderdeel zelf goed gedaan, dan komt het na 2 dagen terug.</p>'}
     <div class="voet" style="margin-top:8px">${v?`<button class="knop klein" onclick="startOefen({modus:'herhaal'})">Herhaal nu (${Math.min(10,v)})</button>`:''}<button class="knop zacht klein" onclick="go('planning')">Bekijk planning</button></div></div>`;
 }
 SCHERMEN.planning=()=>{
@@ -12941,6 +12986,7 @@ function instapPlafond(J){ return Math.min(nivMax(),J.klas==='groep 3'?J.eigen:J
 // Plaatsing groep 3-4: groep 3 hooguit de eigen groep; groep 4 alleen op groep 5 als alle vragen op groep-5-stof zeker goed waren (minstens 3).
 function instapNiveauJong(niv){
   const J=SES&&SES.jong; if(!J) return niv;
+  if(J.klas==='groep 4'&&niv<J.eigen&&SES.log.filter(x=>x.goed).length>=9) niv=J.eigen;   // groep 4 met 9 of 10 goed: minstens de eigen groep, ook met Twijfel (tegencontrole 31)
   if(niv<=J.eigen) return niv;
   if(J.klas==='groep 3') return J.eigen;
   const boven=SES.log.filter(x=>x.niv>J.eigen);
@@ -13002,16 +13048,17 @@ function instapNiveau(log){
   // maar nooit boven een niveau waar de helft of meer fout was (minstens 2 vragen op dat niveau).
   const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=x.goed?(x.zeker===false&&(x.vorm||(x.it&&x.it.vorm))==='mc'?.5:1):0 });   // goed met Twijfel telt als goed, behalve bij meerkeuze (daar is Twijfel vaak een gok; keuring 16, kwaliteitscontrole 1-1-2027)
   const laatste=log.slice(-6); let niv=Math.round(laatste.reduce((a,x)=>a+x.niv,0)/Math.max(1,laatste.length));
-  const slecht=Object.keys(st).map(Number).filter(n=>st[n][1]>=2&&st[n][0]/st[n][1]<=.5);
+  const slecht=Object.keys(st).map(Number).filter(n=>st[n][1]>=2&&st[n][0]/st[n][1]<=.5&&log.some(x=>x.niv===n&&!x.goed));   // alleen Twijfel, geen fout: niet slecht (tegencontrole 31, expert-leren:2)
   if(slecht.length) niv=Math.min(niv,Math.min(...slecht));
+  if(log.length&&log.every(x=>x.goed)&&typeof SES!=='undefined'&&SES&&SES.startK) niv=Math.max(niv,SES.startK);   // alles goed: nooit onder het startniveau (tegencontrole 31, tegen-3:25)
   return Math.max(instapMin(),niv);
 }
 // Profiel per domein: op welk niveau zit de leerling in dit domein ongeveer? Hoogste niveau waarop dit domein
 // een (zeker) goed antwoord had, maar nooit hoger dan het plaatsingsniveau; een fout op of onder het plaatsingsniveau
 // zonder goed antwoord daarboven = één niveau lager. Met 5 vragen per domein is dit een indicatie, geen oordeel.
 function instapProfiel(log,niv){
-  const p={}; DOMEINEN.forEach(d=>{ const l=log.filter(x=>x.dom===d.id); if(!l.length){ p[d.id]=niv; return }
-    const goedOp=l.filter(x=>x.goed&&x.zeker!==false).map(x=>x.niv); const foutOnder=l.filter(x=>!x.goed&&x.niv<=niv).map(x=>x.niv);
+  const p={}; DOMEINEN.forEach(d=>{ const l=log.filter(x=>x.dom===d.id); if(!l.length||l.every(x=>x.goed)){ p[d.id]=niv; return }
+    const goedOp=l.filter(x=>x.goed&&(x.zeker!==false||!l.some(y=>!y.goed&&y.niv<=x.niv))).map(x=>x.niv); const foutOnder=l.filter(x=>!x.goed&&x.niv<=niv).map(x=>x.niv);
     let e=goedOp.length?Math.min(niv,Math.max(...goedOp)):niv-1;
     if(foutOnder.length&&!goedOp.some(g=>g>=Math.min(...foutOnder))) e=Math.min(e,Math.min(...foutOnder)-1);
     p[d.id]=Math.max(nivMin(),Math.min(niv,e)) });
@@ -13083,10 +13130,10 @@ function toetsHerkDoms(n){ // domeinen die na een niet-gehaalde toets nog moeten
   return laatste.terug&&laatste.terug.length?laatste.terug:null;
 }
 SCHERMEN.toetsIntro=function(p){
-  const n=p.niv, herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6;
-  return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Formatieve taaltoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
+  const n=p.niv, herk=toetsHerkDoms(n); const alle=DOMEINEN.map(d=>d.id); const doms=herk||alle; const per=herk?Math.min(8,Math.floor(6*alle.length/herk.length)):6;
+  return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Niveautoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
-   <p>${herk?`Je maakt alleen opgaven uit de domeinen die de vorige keer onder 80% bleven: <b>${doms.map(d=>DOM[d].naam).join(', ')}</b>.`:'Een gemengde toets over alle vier de domeinen: leesteksten, woorden, spelling en zinnen, met open en gesloten vragen en minstens één Saboteur.'}</p>
+   <p>${herk?`Je maakt alleen opgaven uit de domeinen die de vorige keer onder 80% bleven: <b>${doms.map(d=>DOM[d].naam).join(', ')}</b>.`:'Een gemengde toets over alle vier de domeinen: leesteksten, woorden, spelling en zinnen, met open en gesloten vragen.'}</p>
    <ul class="lijst"><li>${doms.length*per} opgaven. Je krijgt pas na de toets te zien wat goed en fout was.</li><li>Gehaald als je per domein minstens 80% goed hebt. Zit je in een domein net onder die grens, dan krijg je daar 4 extra vragen. Met 70% van alle vragen in dat domein goed haal je het dan alsnog.${n<nivMax()?` Dan ga je door naar Niveau ${n+1}.`:''}</li><li>Lees rustig. Bij leesvragen mag je de tekst zo vaak teruglezen als je wilt.</li></ul>
    <div class="voet"><button class="knop groot" onclick="startToets(${n})">Start de toets</button></div></div></div>`;
 };
@@ -13096,7 +13143,7 @@ function jongVorm(it,ld,kans=0.4){ if(!it||it.vorm!=='mc'||typeof invoerStap!=='
   const vs=(typeof nietMcVormen==='function'?nietMcVormen(ld):[]).filter(v=>v==='tik'||v==='koppel');
   for(const vorm of shuffle(vs)){ try{ const n=maakItem(ld.id,{trede:3,vorm,bron:it.bron}); if(n&&n.vorm===vorm) return n }catch(e){} } return it }
 function startToets(n){
-  const herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6; const items=[];
+  const herk=toetsHerkDoms(n); const alle=DOMEINEN.map(d=>d.id); const doms=herk||alle; const per=herk?Math.min(8,Math.floor(6*alle.length/herk.length)):6; const items=[];
   doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); it=jongVorm(it,ld); items.push(it) } });
   // minstens 3 toetsopgaven in de stijl van de doorstroomtoets (als het niveau ze heeft)
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
@@ -13159,7 +13206,7 @@ function toonToetsUitslag(){
    <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(t.perDomein).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(t.perDomein[d],DOM[d].k)}<b>${t.perDomein[d]}%</b></div>`).join('')}</div>
    ${(t.verlengd||[]).length?`<p class="zacht klein">Extra vragen gehad in ${t.verlengd.map(d=>DOM[d].naam).join(', ')}. Daar telde 70% over alle vragen van dat domein.</p>`:''}
    ${t.geslaagd?'':`<p>Je gaat terug naar <b>${t.terug.map(d=>DOM[d].naam).join(', ')}</b>. Staat dat weer op 80%, dan maak je een herkansing met alleen die domeinen.</p>`}
-   ${fout?`<p>Je had ${fout} vragen fout. Bekijk ze nu: per vraag zie je de uitwerking en kies je zelf wat er misging.</p>`:''}
+   ${fout?`<p>Je had ${fout} ${fout===1?'vraag':'vragen'} fout. Bekijk ze nu: per vraag zie je de uitwerking en kies je zelf wat er misging.</p>`:''}
    <div class="voet" style="justify-content:center">${fout?`<button class="knop" onclick="SES.ri=0;toonReview()">Bekijk je fouten</button>`:`<button class="knop" onclick="go('home')">Naar dashboard</button>`}</div></div></div>`});
 }
 // na de toets: per foute vraag de uitwerking, zelf het fouttype kiezen, daarna 2 spiegelopgaven uit het zwakste onderdeel
@@ -13184,7 +13231,7 @@ function naReview(){
   const ld=ldsVan(t.niveau,d).sort((a,b)=>ldS(a.id).b-ldS(b.id).b)[0];
   const ctx={modus:'ld',ld:ld.id,niv:t.niveau};
   SES={soort:'oefen',ctx,titel:'Gericht oefenen: '+ld.naam,n:2,i:0,res:[],recent:[],start:{b:DOMEINEN.map(x=>domB(t.niveau,x.id))}};
-  melding('Nu 2 gerichte opgaven uit je zwakste onderdeel.');
+  melding('Nu 2 opgaven uit het onderdeel dat nog lastig is.');
   toonItem(maakItem(ld.id,{trede:3,vorm:LD[ld.id].antw?'open':'mc',bron:'oefen'}));
 }
 // toets: na de laatste vraag naar de uitslag
@@ -13209,11 +13256,22 @@ const toetsSleutel=()=>'opn-toets-'+((typeof OPN_VAK!=='undefined'&&OPN_VAK.id)|
 function toetsWis(){ try{ localStorage.removeItem(toetsSleutel()) }catch(e){} }
 function toetsBewaar(){ if(!SES||!['toets','instap'].includes(SES.soort)||SES.meting||!S) return;
   try{ localStorage.setItem(toetsSleutel(),JSON.stringify({v:1,t:Date.now(),id:S.id||'',niv:S.niv||0,nT:(S.toetsen||[]).length,rest:SES.eind?Math.max(0,SES.eind-Date.now()):0,ses:SES})) }catch(e){} }
+// Na herladen de vragen opnieuw opbouwen uit leerdoel, seed en vorm: JSON bewaart geen functies (zoals v.toon bij "samen 100") en
+// geen RNG, dan liep de toets vast bij een fout antwoord (2e controle 1-1-2027). Velden die de toets later toevoegde blijven staan.
+function toetsHerbouw(ses){ if(typeof maakItem!=='function') return;
+  const bouw=o=>{ if(!o||typeof o!=='object') return o; if(Array.isArray(o)) return o.map(bouw);
+    if(o.ld&&o.seed!=null&&o.vorm&&typeof LD!=='undefined'&&LD[o.ld]){ try{ const n=maakItem(o.ld,{seed:o.seed,vorm:o.vorm,trede:o.trede,bron:o.bron,beeldStap:o.beeldStap});
+        if(n&&n.ld===o.ld&&n.vorm===o.vorm){ Object.keys(o).forEach(k=>{ if(!(k in n)) n[k]=o[k] }); return n } }catch(e){} return o }
+    Object.keys(o).forEach(k=>{ const w=o[k]; if(w&&typeof w==='object') o[k]=bouw(w) }); return o };
+  Object.keys(ses).forEach(k=>{ if(k!=='gezien'&&ses[k]&&typeof ses[k]==='object') ses[k]=bouw(ses[k]) }) }
 function toetsHervat(){ let x=null; try{ x=JSON.parse(localStorage.getItem(toetsSleutel())||'null') }catch(e){}
   if(!x) return false;
   const geldig=x.v===1&&x.ses&&S&&Date.now()-x.t<864e5&&(x.id||'')===(S.id||'')&&(x.niv||0)===(S.niv||0)&&x.nT===(S.toetsen||[]).length&&['toets','instap'].includes(x.ses.soort)&&x.ses.i<x.ses.n;
   if(!geldig||!confirm('Je was bezig met de '+String(x.ses.titel||'toets').replace(/^./,c=>c.toLowerCase())+'. Wil je verder gaan waar je was?')){ toetsWis(); return false }
-  SES=x.ses; if(SES.eind) SES.eind=Date.now()+Math.max(60000,x.rest||0);
+  SES=x.ses; toetsHerbouw(SES);
+  // JSON maakt van een Set een leeg object: zet SES.gezien terug uit de vragen die al geweest zijn (2e controle 1-1-2027: anders liep de toets vast)
+  if(SES.gezien&&!(SES.gezien instanceof Set)) SES.gezien=new Set((SES.items||(SES.log||[]).map(a=>a&&a.it)).concat(SES.blok||[]).filter(Boolean).flatMap(it=>typeof sleutelsVan==='function'?sleutelsVan(it):[]));
+  if(SES.eind) SES.eind=Date.now()+Math.max(60000,x.rest||0);
   volgendeItem(); if(SES.eind&&typeof toetsKlokStart==='function') toetsKlokStart(); return true }
 
 // ===== Taalflits: automatiseringsronde van 2 minuten (spelling, werkwoorden, woorden: snel en foutloos) =====
@@ -13731,7 +13789,7 @@ SCHERMEN.docentLogin=function(){
   if(gsMaster()&&gsMasterCode()&&DATA_ENDPOINT_URL&&!DOC.data&&!DOC.masterBezig){ DOC.masterBezig=true; setTimeout(()=>masterIn(gsMasterCode(),true),0) }
   return `<div class="wrap" style="max-width:520px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Docent</span><h2 style="margin:6px 0 10px">Docentendashboard</h2>
    ${serverModus()?`<label class="label">Docentcode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop vol" onclick="docentIn()">Inloggen</button></div>`:
-   `<p class="zacht">Testmodus: er is nog geen server ingesteld. Je ziet alleen de leerling op dit apparaat.</p><div class="voet"><button class="knop vol" onclick="docentLokaal()">Bekijk leerling op dit apparaat</button></div>
+   `<p class="zacht">Alleen op dit apparaat: er is nog geen server ingesteld. Je ziet alleen de leerling op dit apparaat.</p><div class="voet"><button class="knop vol" onclick="docentLokaal()">Bekijk leerling op dit apparaat</button></div>
    <label class="label">Ontwikkelaarscode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop zacht" onclick="docentIn()">Ontgrendel</button></div>`}
    <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'home':'inloggen')">← Terug</button></div></div></div>`;
 };
@@ -14093,7 +14151,7 @@ const EXAMENS=[
   {id:'doorstroom',naam:'Doorstroomtoets groep 8 · taal',ref:'1F/2F',niveaus:[5,6],n:30,min:50,voor:'Voor groep 7 en 8',info:'Opgebouwd zoals het taaldeel van de doorstroomtoets: ongeveer de helft leesvragen bij teksten, de rest taalverzorging (spelling, werkwoorden, leestekens, zinsbouw) en woordenschat. Je krijgt een uitslag voor 1F en voor 2F.',
     verdeling:{L:.5,W:.1,S:.25,Z:.15},refNiv:{5:'1F',6:'2F'}},
   {id:'2F',naam:'Oefentoets op 2F-niveau',ref:'2F',niveaus:[7,8],n:30,min:60,voor:'Voor vmbo en de onderbouw van havo en vwo',info:'Leesteksten, woordenschat, spelling en grammatica op 2F-niveau, het eindniveau van het vmbo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
-  {id:'3F',naam:'Oefentoets op 3F-niveau',ref:'3F',niveaus:[10,11],n:30,min:75,voor:'Voor havo bovenbouw',info:'Zakelijke teksten en betogen, verwarwoorden, werkwoordspelling en formuleren op 3F-niveau, het eindniveau van havo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
+  {id:'3F',naam:'Oefentoets op 3F-niveau',ref:'3F',niveaus:[10,11],n:30,min:75,voor:'Voor havo bovenbouw',info:'Zakelijke teksten en betogen, woorden die je makkelijk verwart, werkwoordspelling en formuleren op 3F-niveau, het eindniveau van havo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
   {id:'4F',naam:'Oefentoets op 4F-niveau',ref:'4F',niveaus:[12],n:30,min:90,voor:'Voor vwo bovenbouw',info:'Complexe betogen analyseren en beoordelen, precies formuleren en taalverzorging op 4F-niveau, het eindniveau van vwo.',verdeling:{L:.55,W:.1,S:.15,Z:.2}},
 ];
 SCHERMEN.oefentoets=function(){
@@ -14151,7 +14209,7 @@ eindeToets=function(){
   if(SES.meting) return metingKlaar(t);
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Oefentoets ${esc(e.naam)}</span>
    <div class="cijfer ${totaal>=DREMPEL?'vold':''}">${totaal}%</div>
-   <h2>${totaal>=80?'Sterk! Op dit niveau ben je klaar voor de echte toets.':totaal>=60?'Bijna. Oefen nog gericht op je zwakste domein.':'Hier valt nog veel te winnen. Begin bij je zwakste domein.'}</h2>
+   <h2>${totaal>=80?'Sterk! Op dit niveau ben je klaar voor de echte toets.':totaal>=60?'Bijna. Oefen nog het onderdeel dat je lastig vindt.':'Nog even oefenen. Begin bij het onderdeel dat nog lastig is.'}</h2>
    <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(per).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(per[d],DOM[d].k)}<b>${per[d]}%</b></div>`).join('')}</div>
    ${Object.keys(perRef).length?`<div style="text-align:left;margin:16px auto;max-width:420px"><span class="eyebrow">Per referentieniveau</span>${Object.entries(perRef).map(([r,x])=>`<div class="minirij"><span>${r}</span>${balk(x,'var(--knop)')}<b>${x}%</b></div>`).join('')}<p class="zacht klein">${perRef['2F']>=REF_GRENS?'Je beheerst 1F en zit op 2F-niveau.':perRef['1F']>=REF_GRENS?'Je beheerst 1F. Voor 2F valt nog wat te winnen.':'Oefen eerst verder op 1F-niveau.'} Dit is een indicatie: de echte doorstroomtoets maakt geen grens bekend, wij rekenen met ${REF_GRENS}% goed.</p></div>`:''}
    <p class="zacht">${SES.antw.length} opgaven in ${t.duurMin} minuten.</p>
@@ -14396,7 +14454,7 @@ function metingLeerdoelen(niv,doms,mag){
 function startMeting(soort){
   const m=metingStaat(); let niv, lds;
   if(soort==='Voormeting'){ niv=S.niv; lds=metingLeerdoelen(niv,DOMEINEN,x=>!x.oefen&&(x.antw||x.opties)) }
-  else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
+  else { if(!m.voor){ melding('Maak eerst de startmeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
   SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:metingNaam(soort)+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(zonderTweelingen(items)),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
@@ -14760,7 +14818,7 @@ SCHERMEN.inloggen = function () {
     <label class="label" for="hId">Leerling-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. K1-K7QM">
     <label class="label" for="hCode">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6" onkeydown="if(event.key==='Enter')herstelAccount()">
     <div class="voet"><button class="knop vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>` :
-    `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}
+    `<div class="kaart"><h3 style="margin-top:0">Alleen op dit apparaat</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}
    <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Eerste keer</span><h3 style="margin:6px 0 0">Ik ben nieuw</h3>
     ${serverModus() ? `<p class="zacht" style="margin:6px 0 0;font-size:15px">Op school log je in met het kaartje van je leerkracht. Thuis oefenen? Dan maakt je ouder een <a href="${VP.basis}">ouderaccount</a> op op-niveau.nl.</p></div></div>` :
     `<label class="label" for="wNaam">Je bijnaam (geen echte naam)</label><input type="text" id="wNaam" autocomplete="off">
@@ -14836,10 +14894,10 @@ const OPN_VAK = {
     return { n: S.niv, p: d.reduce((a, b) => a + b, 0) / d.length, d, h: this.teHerhalen() };
   },
   // h = hoeveel er klaarstaat om te herhalen: herhalingen die op tijd terug moeten komen + fouten uit de foutenbank
-  teHerhalen() { return onderhoudDue().length + fbDue().length; },
+  teHerhalen() { return onderhoudDue(dagEinde()).length + fbDue(dagEinde()).length; },
   slim() { if (S && S.niv) startOefen({ modus: 'slim' }); },
   // Slimme Start deel 1 (herhalen): eerst wat op tijd terug moet komen, dan de foutenbank; is er niets, dan gewoon slim oefenen
-  herhaal() { if (!S || !S.niv) return; startOefen({ modus: onderhoudDue().length ? 'herhaal' : fbDue().length ? 'fouten' : 'slim' }); },
+  herhaal() { if (!S || !S.niv) return; startOefen({ modus: onderhoudDue(dagEinde()).length ? 'herhaal' : fbDue(dagEinde()).length ? 'fouten' : 'slim' }); },
   // Slimme Start: de ronde is klaar, maar het blok van 10 minuten loopt nog (opnapp.js opnSlimNaRonde). Na het herhalen
   // nieuwe stof in het onderdeel dat het meest terugkwam (de motor kiest net boven wat je al kunt); daarna gewoon slim oefenen.
   verder(vorig) {

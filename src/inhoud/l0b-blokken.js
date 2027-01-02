@@ -112,7 +112,8 @@ function printCertificaat(){
   el=document.createElement('div'); el.id='printcert';
   el.innerHTML=`<div class="pc-rand"><h1>Lettercertificaat</h1><p class="pc-kop">Deze letters heb ik geleerd:</p>${FEESTBLOKKEN.map(b=>`<p class="pc-rij">${b.nieuw.join('&nbsp;&nbsp;&nbsp;')}</p>`).join('')}
     <p class="pc-feest">🎉</p><p class="pc-lijn">Naam: ..............................................</p><p class="pc-lijn">Datum: ............................................</p><p class="pc-voet">Taal op Niveau</p></div>
-    <div class="pc-knoppen"><button class="knop" onclick="window.print()">Printen</button> <button class="knop zacht" onclick="document.getElementById('printcert').remove()">Sluiten</button></div>`;
-  document.body.appendChild(el);
+    <div class="pc-knoppen"><button class="knop" onclick="window.print()">Printen</button> <button class="knop zacht" onclick="sluitCertificaat()">Sluiten</button></div>`;
+  document.body.appendChild(el); document.body.classList.add('printcert-open');
 }
+function sluitCertificaat(){ const el=document.getElementById('printcert'); if(el) el.remove(); document.body.classList.remove('printcert-open') }
 BADGES.push({id:'letterfeest',e:'🎉',naam:'Letterfeest',uit:'Alle letters van groep 3 geleerd',test:letterFeest});
