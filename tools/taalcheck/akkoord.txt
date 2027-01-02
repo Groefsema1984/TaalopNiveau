@@ -630,6 +630,8 @@ MORFOLOGIK_RULE_NL_NL | ge-heim-zin-nig | Welk woord staat er? ge-heim-zin-nig
 MORFOLOGIK_RULE_NL_NL | gedownloadt | 1 Ik heb gisteren een nieuwe app gedownloadt.
 MORFOLOGIK_RULE_NL_NL | gedownloadt | 3 Gisteren heb ik een nieuwe app gedownloadt.
 MORFOLOGIK_RULE_NL_NL | gee-maild | Zonder streepjes lees je gee-maild. De streepjes laten zien: ge-e-maild.
+MORFOLOGIK_RULE_NL_NL | genretaal | Genres herkennen aan genretaal en doel
+MORFOLOGIK_RULE_NL_NL | genretaal | Waaraan herken je genretaal van een reportage?
 MORFOLOGIK_RULE_NL_NL | gepunctueerd | Welke zin is het best gepunctueerd?
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | geüpdated | 1 Het programma is gisteren geüpdated.
