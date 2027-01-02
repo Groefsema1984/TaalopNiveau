@@ -409,6 +409,7 @@ MORFOLOGIK_RULE_NL_NL | -ën | Woorden op -ee krijgen -ën: zeeën.
 MORFOLOGIK_RULE_NL_NL | -’s | Engelse leenwoorden schrijf je meestal zoals in het Engels: computer, meeting, deadline. Het meervoud krijgt meestal -s (computers, meetings). Woorden op -y kri
 MORFOLOGIK_RULE_NL_NL | Aemstel | In welke tijd werd Gijsbrecht van Aemstel voor het eerst opgevoerd?
 MORFOLOGIK_RULE_NL_NL | Aemstel | Wie schreef het toneelstuk Gijsbrecht van Aemstel?
+MORFOLOGIK_RULE_NL_NL | Aoede | aan (stem van Google, Aoede)
 MORFOLOGIK_RULE_NL_NL | Bij ee | Bij ee en e botsen de klinkers. Daarom komt er een streepje: zee-egel.
 MORFOLOGIK_RULE_NL_NL | Bra-ve | Bra-ve: de a staat aan het eind van de klankgroep, dus één a.
 MORFOLOGIK_RULE_NL_NL | Bra-ve | Bra-ve: de a staat achteraan, dus één a.
@@ -456,7 +457,6 @@ MORFOLOGIK_RULE_NL_NL | Regenschirm | In het Duits heet het Regenschirm.
 MORFOLOGIK_RULE_NL_NL | Ruimtekat | De Ruimtekat
 MORFOLOGIK_RULE_NL_NL | Ruimtekat | Hoe laat is De Ruimtekat afgelopen?
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
-MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Skeer | Skeer gaat over geld.
 MORFOLOGIK_RULE_NL_NL | Spanjereis | Afleidingen van aardrijkskundige namen houden de hoofdletter: Amsterdams, Fries, Nederlandse. Bij een voorvoegsel voor een naam komt er een koppelteken en houdt
 MORFOLOGIK_RULE_NL_NL | Tenminsten | Tenminsten bestaat niet. Je schrijft ten minste.
