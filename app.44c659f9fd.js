@@ -438,7 +438,7 @@ if(/^#gsm=/.test(location.hash)){
 // Alleen tests zetten window.TON_ENDPOINT: '' = testmodus (alleen op dit apparaat), een adres = nagebootste oude server.
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.TON_ENDPOINT==="string")?window.TON_ENDPOINT:"";
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");   // de echte app: online met scholenplatform en ouderomgeving
-const BOUW = '3f1a44f5db';
+const BOUW = '44c659f9fd';
 const APP_NAAM = 'Taal op Niveau';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
@@ -7222,15 +7222,15 @@ P({id:'L10.genre',niv:10,dom:'L',sub:'kritisch',naam:'Genres herkennen aan genre
  'Welk genre is dit? <i>Het kabinet belooft al jaren betaalbare woningen. Nu blijkt het plan weer vertraagd. Dat is onbegrijpelijk, en jongeren betalen de prijs.</i>|commentaar|reportage§Een reportage beschrijft wat de schrijver zelf meemaakt. Hier geeft de krant een oordeel.|uiteenzetting§De schrijver geeft een duidelijk oordeel. Dat doet een uiteenzetting niet.',
  'Welk genre is dit? <i>Als bewoner van de Dorpsstraat wil ik reageren op uw artikel van 3 maart. U schrijft dat er geen overlast is. Dat klopt niet.</i>|ingezonden brief|column§Een column schrijft een vaste schrijver. Hier reageert een lezer op een artikel.|nieuwsbericht§Een nieuwsbericht is niet gericht aan de krant zelf.',
  'Waaraan herken je genretaal van een reportage?|veel zintuiglijke details, vaak in de tegenwoordige tijd|een duidelijk standpunt en het woord daarom aan het eind§Dat past bij een betoog.|vragen en antwoorden om en om§Dat past bij een interview.',
- 'Wat onderscheidt een essay van een betoog?|Een essay mag twijfelen, een betoog kiest.|Een essay gaat altijd over literatuur.§Een essay kan over elk onderwerp gaan.|Een betoog mag nooit langer zijn dan een bladzijde.§De lengte bepaalt het genre niet.',
+ 'Wat onderscheidt een essay van een betoog?|Een essay mag twijfelen, een betoog kiest.|Een essay geeft alleen feiten, een betoog ook meningen.§Een essay is juist persoonlijk: de schrijver denkt hardop na.|Een essay is een kort betoog over een actueel onderwerp.§Een betoog kiest één standpunt. Een essay verkent en twijfelt.',
  'Een column over files eindigt met: <i>Misschien moet ik ook eens de trein nemen. Of gewoon thuisblijven.</i> Welke twee doelen heeft deze column?|amuseren en aan het denken zetten|instrueren en de lezer feiten geven§Een column geeft geen stappen of feiten op een rij.|activeren en verkopen§Er wordt niets verkocht en niemand krijgt een opdracht.',
  'Een tekst eindigt met: <i>Teken vandaag nog de petitie op onze site.</i> Wat is het communicatieve doel van dit slot?|activeren|amuseren§Het slot wil dat je iets doet, niet dat je lacht.|informeren§Het slot vraagt je om te handelen. Dat is meer dan informeren.',
  'Welke zin hoort het meest bij een uiteenzetting?|Een dijk heeft een kern van zand en een laag klei.|Ik vind dat de dijken veel te laag zijn.§Dat is een mening. Die hoort niet in een uiteenzetting.|Gelukkig heeft Nederland de beste dijken van de wereld!§Dat is een oordeel met een uitroep.',
  'Welk genre past bij deze kop? <i>"Ik wist niet dat ik zo sterk was" — een zwemster over haar comeback</i>|interview|handleiding§Een handleiding geeft stappen. De kop citeert iemand.|beschouwing§Een beschouwing zet kanten naast elkaar. De aanhalingstekens wijzen op een gesprek.',
- 'Waarom staat een recensie vaak in een krant naast het nieuws?|De lezer wil weten of iets de moeite waard is.|Een recensie moet altijd neutraal zijn, net als nieuws.§Een recensie geeft juist een eigen oordeel.|Een recensie vertelt alleen de hele inhoud na.§Een recensie beoordeelt. Ze vertelt niet alles na.',
+ 'Waarom lezen mensen een recensie?|Ze willen weten of iets de moeite waard is.|Ze willen vooral weten waar het verhaal over gaat.§Een recensie vertelt wel iets over de inhoud, maar het doel is het oordeel.|Ze willen de neutrale feiten over een film of boek.§Een recensie geeft juist een eigen oordeel.',
  'Welk signaalwoord past het best in een beschouwing?|daar staat tegenover|kortom, dus moeten we§Dat sluit af met een standpunt, zoals in een betoog.|draai vervolgens de dop los§Dat hoort bij een handleiding.',
  'Een schrijver schrijft elke week op dezelfde plek in de krant, onder eigen naam, over iets wat hem opviel. Welk genre is dat?|column|reportage§Een reportage verschijnt niet wekelijks op een vaste plek.|interview§Een interview bestaat uit vragen en antwoorden van een ander.',
- 'Waarom kan een tekst twee communicatieve doelen hebben?|Een column kan amuseren en overtuigen.|Elke tekst moet volgens de regels twee doelen hebben.§Veel teksten hebben één hoofddoel.|Een tweede doel betekent dat de tekst mislukt is.§Twee doelen kunnen juist goed samengaan.'
+ 'Waarom kan een tekst twee communicatieve doelen hebben?|Een schrijver wil soms meer bereiken, zoals amuseren én overtuigen.|Omdat het tekstdoel per lezer verschilt.§Het doel is wat de schrijver wil bereiken, niet wat de lezer ermee doet.|Omdat de lezer zelf kiest welk doel hij eruit haalt.§Het doel ligt bij de schrijver, niet bij de lezer.'
 ]);
 
 // ===== Uitbreiding: extra leerdoelen woordenschat, spelling en grammatica/schrijven =====
